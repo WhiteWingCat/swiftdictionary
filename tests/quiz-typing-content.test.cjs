@@ -150,9 +150,9 @@ test("full-sentence Quiz typing has at least three approved items per course and
   }
   const countIds=(source,pattern)=>(source.match(pattern)||[]).length;
   assert.equal(countIds(chinese,/'u31-zh-sentence-en-00[123]'/g),6);
-  assert.equal(countIds(chinese,/'u31-zh-sentence-ms-00[123]'/g),3);
+  assert.equal(countIds(chinese,/'u31-zh-sentence-ms-00[123]'/g),6);
   assert.equal(countIds(englishMalay,/'u31-en-sentence-(?:zh|en|ms)-00[123]'/g),18);
-  assert.equal(countIds(englishMalay,/'u31-ms-sentence-(?:en|zh)-00[123]'/g),6);
+  assert.equal(countIds(englishMalay,/'u31-ms-sentence-(?:en|zh)-00[123]'/g),12);
   const rows=englishMalay.split("\n").filter(line=>/^\('u31-(?:en|ms)-sentence-/.test(line));
   assert.equal(rows.length,15);
   for(const row of rows) assert.equal((row.match(/\{\{blank\}\}/g)||[]).length,2,"each full-sentence bank row needs one blank in each prompt");
