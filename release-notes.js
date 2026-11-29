@@ -8,6 +8,7 @@
   let DATA = null;
   let activeUserId = null;
   let opened = false;
+  let returnFocus = null;
   let syncToken = 0;
 
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => {
@@ -63,7 +64,7 @@
     document.body.appendChild(backdrop);
     backdrop.querySelectorAll(".swift-release-close,.swift-release-done").forEach(button => button.addEventListener("click", markSeenAndClose));
     backdrop.addEventListener("click", event => { if (event.target === backdrop) markSeenAndClose(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && !backdrop.hidden) markSeenAndClose(); });
+    document.addEventListener("keydown", handleDialogKeydown);
     const groups = [["added","✨","Added"],["changed","🔄","Changed"],["fixed","🛠️","Fixed"],["removed","🗑️","Removed"]];
     document.getElementById("swiftReleaseSections").innerHTML = groups.map(([key,icon,label]) => {
       const items = Array.isArray(DATA.sections?.[key]) ? DATA.sections[key] : [];
@@ -97,9 +98,37 @@
       await supabaseClient.from(TABLE).upsert({user_id:userId,page_key:pageKey(),dismissed_at:new Date().toISOString()},{onConflict:"user_id,page_key"});
     } catch {}
   }
+  function handleDialogKeydown(event) {
+    const backdrop = document.getElementById("swiftReleaseBackdrop");
+    if (!backdrop || backdrop.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      markSeenAndClose();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const dialog = backdrop.querySelector(".swift-release-dialog");
+    const items = Array.from(dialog?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])') || [])
+      .filter(item => item.getClientRects().length > 0);
+    if (!items.length) {
+      event.preventDefault();
+      dialog?.focus();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
   function openNotes() {
     if (!DATA) return;
     ensureDialog();
+    if (!opened) returnFocus = document.activeElement;
     opened = true;
     document.getElementById("swiftReleaseBackdrop").hidden = false;
     document.body.style.overflow = "hidden";
@@ -110,6 +139,11 @@
     if (node) node.hidden = true;
     document.body.style.overflow = "";
     opened = false;
+    const target = returnFocus && returnFocus !== document.body && returnFocus.isConnected
+      ? returnFocus
+      : document.querySelector(".brand");
+    returnFocus = null;
+    target?.focus?.();
   }
   function markSeenAndClose() {
     const userId = activeUserId || currentUserId();
