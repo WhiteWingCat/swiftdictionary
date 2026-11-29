@@ -802,3 +802,8 @@ Latest head `505faf4f4b3c9fc6f3fe62f6890d32c4a5e9dd30`: U3.1 regression `4624474
 ### Phase 6 — direct multi-character Lesson matcher coverage
 
 Added direct matcher assertions for Chinese full expressions: `十二个月` and `星期二` are accepted; the incomplete `二` is rejected for both. Latest U3.1 run on `508c30f225cf5a8c357a9e58318eb759347e5071` passed (Lesson 13/13, Quiz 19/19, architecture/content 150/150); Cloudflare routing guard passed. Latest Pages deployment succeeded at `https://ccc1adc5.swiftdictionary.pages.dev`. Cross-version regressions are being rerun on this head; Quiz DB foundation remains in authenticated Chromium browser tests. Staging content inventory remains 441 approved typed questions with 441 private keys, zero invalid blank counts and zero missing Chinese pinyin.
+
+
+### Phase 6 — broad database and browser regression completion
+
+Broad Quiz database foundation workflow `46244742567` completed successfully on `505faf4`: PostgreSQL Quiz DB foundation and Local Supabase Auth/RPC integration both passed. Authenticated Chromium Quiz runtime: 26 passed; signed-out Flashcards/Preferences: 7 passed; permanent Lessons allowance/Daily Learning: 2 passed; Chinese dictionary/pinyin/category/course switching: 6 passed. The previously blocked Malay end-to-end test now passes after the test waits for the async Learning Guide and dismisses it. Local Supabase security advisor passed with `--fail-on error`, and disposable services stopped successfully. U2.5/U2.6/U2.7/U2.9 cross-version workflows passed on `508c30f`; U2.3 remains in progress. A fresh broad DB run for `508c30f` is underway. U3.1 latest regression remains green at 150/150; latest Pages preview `https://ccc1adc5.swiftdictionary.pages.dev` deployed successfully.
