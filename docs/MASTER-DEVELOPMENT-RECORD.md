@@ -3,10 +3,10 @@
 > Durable project handover and source-of-truth summary for future development conversations.
 >
 > **Repository:** https://github.com/WhiteWingCat/swiftdictionary  
-> **Last consolidated:** 2026-11-27 (U2.9.1 remains production baseline; U3.0 Phase 3 Malay Quiz runtime and 240-question staging content release are applied to isolated staging; Cloudflare preview deployed; PR #20 remains draft/unmerged.)
-**Current baseline:** Update 2.9.1 — Dashboard "Your Collections" Cloudflare Pages loading fix — merged to `main` at `4ab30af1c9c1ef7eb2fe35cdf015755a5e87e16d`. Cloudflare Pages production deployment succeeded. Live Supabase remains on the verified U2.9.0 schema; U2.9.1 requires no database migration.  
-**Current work:** U3.0 staging preview is available from feature/update-3.0-phase-0-audit, current head 0d9f847a928a5b10c26668868f8606595be2b834. Staging project ivatvkfrtifgfheeaelj is healthy with all U3.0 migrations through 20261127190000; 240 Malay Quiz questions are approved for staging, and 72 Malay lessons / 60 Topic / 60 Application / 93 Discovery catalogue records are active. Full machine-assisted Dictionary translation coverage (2,041 headwords / 2,756 senses) was generated and validated; content remains draft pending human Malay review. Dashboard Malay favourites, Collections lookup, Daily History naming and Flashcards course-switch preservation are implemented. Flashcards now reads the generated Dictionary Malay corpus before curated gloss fallback; static checks pass and Chromium is running after cache version ms13. Baseline CI on e19731b passed the complete major suite; current latest-head cross-version reruns remain queued/running. English/Chinese lesson practice prompts/options and English/Chinese Quiz target-Malay packs remain outstanding. Staging OAuth and latest Cloudflare publication are not independently verified. PR #20 remains draft/unmerged; production untouched. Preview: https://feature-update-3-0-phase-0-a.swiftdictionary.pages.dev.
-**Record status:** U2.9.0/U2.9.1 production work is complete. U3.0 architecture and Phase 2/3 Malay staging implementation are complete enough for owner staging preview; PR #20 remains draft/unmerged. Staging contains 240 approved Malay Quiz questions, 650 Malay Dictionary Flashcard source entries, 72 Malay permanent lessons and the 60/60/93 Daily Learning catalogue. Machine-assisted translation corpus covers 1,316 English headwords / 1,931 senses and 725 Chinese headwords / 825 senses; all generated text remains draft pending human Malaysian Standard Malay review. Remaining translation gaps: English/Chinese lesson practice prompts/options and English/Chinese Quiz target-Malay packs. Flashcards now consult the full generated Dictionary corpus, but latest Chromium validation is still in progress. Baseline CI on e19731b passed all major cross-version suites; current ms13 latest-head reruns are not yet all complete. Staging Google OAuth and latest Cloudflare publication remain unverified. Production remains untouched.
+> **Last consolidated:** 2026-11-29 (U3.0 is complete as a development/release milestone. Update 3.0.1 is merged to production `main` at `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages deployment and the exact post-hotfix Live Supabase migration state remain to be independently verified.)  
+**Current baseline:** SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix — merged to `main` on 2026-11-29 at `34a62af35440cfc4399016eb3583f8da56c7b3a3`. The current `main` README documents the 3.0.0 three-language expansion and 3.0.1 hotfix. Cloudflare Pages production deployment is not independently confirmed in the current handover; verify it before claiming deployment success. Verify the Live Supabase migration ledger before any future database operation.  
+**Current work:** Update 3.1 planning — Fill-in-the-Blank typing questions for Lessons and Quiz. Owner-confirmed initial scope: one missing word per question; English, Simplified Chinese and Malay; shared reusable interface; language-specific deterministic validation; multiple blanks and AI grading deferred; Quiz answer keys protected from browser-side exposure. Planning draft: `docs/UPDATE-3.1-PLAN.md`. No U3.1 implementation, feature branch, SQL migration, staging deployment or production change is authorised yet.  
+**Record status:** U3.0 development/release milestone is complete with 3.0.1 merged to `main`. Remaining operational verification is limited to confirming the merge-triggered Cloudflare Pages deployment and checking the exact Live Supabase post-hotfix migration state. U3.1 is in planning only; unresolved product and technical decisions are listed in its plan.
 
 ## 1. Project identity and goals
 
@@ -5479,3 +5479,51 @@ Owner instruction: pre-release human linguistic/editorial review is waived; the 
 - Human review is waived before launch, but automated coverage, lexical, source-alignment and answer-quality checks remain mandatory.
 - These UI/performance changes add no personal-data fields, tracking, third-party sharing or new processing purposes. Existing Malaysia Copyright Act 1987, PDPA 2010/2024 amendment, cross-border processing, source provenance, model/corpus licensing and attribution remain public-release considerations.
 - PR #20 remains draft/unmerged. Production hosting and database remain untouched. Leaked-password protection remains excluded by the owner's explicit instruction.
+
+
+## 2026-11-29 — U3.0 completion and U3.1 planning
+
+The current `main` README confirms:
+
+- Update 3.0.1 — Malay Course Reliability Hotfix — is merged to `main` on 2026-11-29.
+- Merge commit: `34a62af35440cfc4399016eb3583f8da56c7b3a3`.
+- The hotfix covers Malay dictionary preference hydration, Malay saved-word storage and Dashboard favourites, preservation of Malay saved words during navigation, Malay permanent-lesson lifecycle support, and database validation/constraint updates.
+- The README records the broader U3.0.0 three-language learning expansion, including Malay Dictionary, Lessons, Daily Learning, Quiz and Flashcards.
+- README/What's New release documentation on `main` identifies 3.0.1 as the current release.
+
+**Owner decision:** U3.0 is marked complete as a development/release milestone, with 3.0.1 merged to production `main`.
+
+**Verification caveat:** The current README says Cloudflare Pages production deployment should follow the merge but was not independently confirmed at the time of this record. The exact Live Supabase post-hotfix migration state was also not independently checked in this session. Record these as post-merge operational verification items; do not claim they passed and do not perform additional production changes without explicit approval.
+
+
+The owner-confirmed 2026-11-26 scope is carried forward:
+
+- Fill-in-the-Blank typing questions in both Lessons and Quiz.
+- One missing word per question initially.
+- English, Simplified Chinese and planned Malay support.
+- One shared reusable interface with language-specific validation.
+- Multiple blanks deferred.
+- Deterministic expected-answer and explicitly reviewed alternative matching.
+- No AI/semantic grading in the initial scope.
+- Quiz answer keys must remain protected from browser-side exposure.
+
+Created `docs/UPDATE-3.1-PLAN.md` as a planning draft. It covers proposed Lessons/Quiz behaviour, answer data and language normalisation, Quiz server-side validation/security, data minimisation, accessibility/IME handling, integration safeguards, phased work, acceptance criteria, preliminary Malaysia/general legal and privacy checks, and unresolved owner decisions.
+
+The proposed defaults in that plan are recommendations, not owner-approved product decisions. No implementation, feature branch, SQL migration, staging deployment or production change was started or authorised.
+
+
+### Legal, privacy and licensing planning
+
+- No new personal-data collection is approved. The plan recommends not persisting raw typed responses and retaining only the minimum outcome data required by existing progress/assessment models.
+- Quiz answer keys must remain server-controlled; no client-side answer exposure or client-authoritative scoring.
+- Review Malaysia PDPA 2010 and 2024 amendments, international privacy/age obligations for the intended 16+ audience, cross-border processing, content provenance/licensing and accessibility before implementation/release.
+- This is preliminary planning, not legal advice or a compliance certification.
+
+
+### Exact recovery point
+
+- Production/application baseline: `main` at Update 3.0.1 merge commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`.
+- Documentation branch: `docs/master-development-record`.
+- U3.1 plan: `docs/UPDATE-3.1-PLAN.md`.
+- U3.1 status: planning only; obtain owner decisions and approve the detailed implementation plan before creating an application feature branch.
+- Do not use the old November 28 U3.0 continuation checkpoint as current state.
