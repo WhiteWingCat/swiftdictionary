@@ -67,3 +67,10 @@ Production `delete-account` Edge Function v1 is active with JWT verification. Th
 - Added `tests/browser/u3-1-age-gate.spec.js`, included by the existing Playwright browser suite.
 - Browser cases cover the accessible blocking dialog, focus trap and restoration, keyboard Escape containment, 16+ confirmation RPC, under-16 local sign-out without writing a confirmation, and deduplication of concurrent age checks.
 - Latest feature head is `e9104dacc60d7be000015a83b8213d5b31747993`. Its new-head CI is queued/pending; do not report the browser tests as passed until the workflow completes.
+
+
+### Follow-up — staging Quiz QA helper syntax fix (29 November 2026)
+- Older Chromium regression logs pinpointed `Uncaught SyntaxError: Invalid or unexpected token` at `typing-qa-mode.js:129`. The source contained literal backslash-n tokens both in a JavaScript statement and in a CSS template literal.
+- Replaced the literal tokens with actual line breaks. The source now has zero literal escaped-newline sequences.
+- Added explicit CI syntax checks for `age-gate.js`, `typing-qa-mode.js` and `release-notes.js`; the U3.1 static suite now VM-parses the age gate, QA helper and inline application scripts.
+- The old-head U2.7 browser run failed due the QA helper syntax defect; the old-head U2.3 browser run was cancelled after repeated authenticated Quiz initialization failures. New-head browser and cross-version workflows are queued/pending on `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`; do not claim the fix is verified until they pass.
