@@ -104,3 +104,21 @@ test("duplicate Quiz typing examples are replaced with distinct contexts", () =>
   assert.ok(migration.includes("在走廊不小心撞到同学时"));
   assert.ok(migration.includes("accepted_alternatives"));
 });
+
+test("all previously missing Chinese Quiz knowledge prompts receive pinyin", () => {
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129200000_swiftdictionary_update_3_1_complete_chinese_quiz_pinyin.sql"),"utf8");
+  assert.equal((migration.match(/\('zh-en-/g)||[]).length,69);
+  const fixes=fs.readFileSync(path.join(root,"supabase/migrations/20261129210000_swiftdictionary_update_3_1_chinese_pinyin_quality_fix.sql"),"utf8");
+  assert.ok(fixes.includes("gǎndào gāo ______"));
+  assert.ok(fixes.includes("fùchū de rènkě"));
+  assert.ok(fixes.includes("fāshēng de bǐ yùqī wǎn"));
+});
+test("Quiz translation and answer contexts are tightened across English and Malay", () => {
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129203000_swiftdictionary_update_3_1_translation_context_and_ambiguity.sql"),"utf8");
+  assert.ok(migration.includes("indefinite article before the vowel-sound word"));
+  assert.ok(migration.includes("fixed English expression “pay attention”"));
+  assert.ok(migration.includes("Aina menyiram pokok di halaman"));
+  assert.ok(migration.includes("At night, my younger sibling reads a few pages"));
+  const restore=fs.readFileSync(path.join(root,"supabase/migrations/20261129204500_swiftdictionary_update_3_1_malay_prompt_restore.sql"),"utf8");
+  assert.ok(restore.includes("Untuk meminta izin masuk ke sebuah bilik"));
+});
