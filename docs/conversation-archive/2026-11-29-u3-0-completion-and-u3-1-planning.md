@@ -59,3 +59,12 @@ The proposed defaults in that plan are recommendations, not owner-approved produ
 - U3.1 plan: `docs/UPDATE-3.1-PLAN.md`.
 - U3.1 status: planning only; obtain owner decisions and approve the detailed implementation plan before creating an application feature branch.
 - Do not use the old November 28 U3.0 continuation checkpoint as current state.
+
+
+## Owner's follow-up direction — 2026-11-29
+
+The owner approved the proposed U3.1 development sequence (Phases 0–7) and confirmed that no staging preview should be made available until Phase 5 multilingual content preparation is complete. The standing staging-handoff rule additionally requires Phase 6 internal verification to pass before presenting a preview for owner testing.
+
+The owner explicitly prioritises forward progress: surface issues may be resolved, but repeated failures or unexpectedly prolonged processes must be time-boxed. Record the failure and evidence, defer or route around it safely, and continue independent work; revisit the blocker at a planned checkpoint. Do not hide failures, weaken tests, silently alter acceptance criteria, or bypass security/data-integrity gates. A blocker stops dependent work, not unrelated work.
+
+These approvals do not authorise production main changes, production deployment or Live Supabase migrations. Existing explicit approval and migration sequencing rules remain in force.
