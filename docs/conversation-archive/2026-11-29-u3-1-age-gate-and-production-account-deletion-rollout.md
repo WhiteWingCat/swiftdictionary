@@ -166,3 +166,8 @@ Cross-version U2.3/U2.7 browser jobs, other compatibility checks and Cloudflare 
 - The earlier Quiz DB integration migration error was traced to a staging-only QA helper revoke assumption and corrected to be environment-safe. A second test assumption that every Quiz question had four options was corrected for typed rows (`options = null`). Latest-head rerun is the source of truth.
 - README and in-app What's New 3.1.0 are updated on the feature branch. README status will be refreshed on main after merge.
 - Remaining caveats: PostgREST's configured exposed-schema list is not readable through the authorized connected tools; no grant changes were made. Malaysian PDPA/privacy governance remains owner/legal follow-up. No production Pages app deployment has yet occurred.
+
+### Follow-up — 16+ attestation fixtures in legacy browser suites (29 November 2026, 12:11 UTC)
+- Identified a compatibility gap introduced by the new age gate: older signed-in Playwright mocks created authenticated users without a matching `user_age_verifications` row, so the new gate correctly blocked account hydration in unrelated legacy Lessons/Daily Learning flows. The U2.4 local Quiz runtime helper likewise created disposable Auth users without the synthetic 16+ attestation.
+- Added an already-attested row for synthetic test users in both U2.3 browser mock paths and in the U2.4 local Quiz runtime account seed. This does not weaken the production age gate; dedicated U3.1 tests continue to verify first-sign-in and under-16 behaviour.
+- New feature head: `eef74131ffb45660d7df9aeeb99bd44faaea1882`. PR #22 body now distinguishes previous-head passes from latest-head CI, which has been queued/running. No production schema or user data changed.
