@@ -6025,3 +6025,7 @@ Added `tests/browser/u3-1-age-gate.spec.js` to the existing Playwright browser s
 
 ### Follow-up — staging Quiz QA helper syntax regression (29 November 2026)
 Older Chromium logs exposed literal escaped-newline sequences in `typing-qa-mode.js` that caused `Invalid or unexpected token` and blocked authenticated Quiz initialization. Replaced both sequences with actual line breaks. Added explicit CI syntax checks for age-gate, QA helper and release-notes scripts plus VM parsing of inline application scripts. Old-head U2.7 browser job failed due the defect; old-head U2.3 browser job was cancelled after repeated Quiz initialization failures. New-head cross-version/browser CI is pending on `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`.
+
+
+### Follow-up — 164-test U3.1 regression after QA helper repair (29 November 2026)
+Feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193`: Lesson typing 13/13, Quiz typing 19/19, static/content/security/accessibility 164/164 passed. Explicit syntax checks for age-gate, typing QA helper and release-notes modules passed, as did VM parsing of inline app scripts. Latest-head cross-version U2.3/U2.7 browser and other compatibility workflows remain queued/pending.
