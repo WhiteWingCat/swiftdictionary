@@ -5595,3 +5595,13 @@ Current English, Simplified Chinese and all Malay permanent Lesson source files 
 Verification: GitHub Actions run `46226716888` on final head `4710bbcf16033f61f8a1b13adb48b4d284bf7e3a` passed. Dedicated Lesson typing tests: 8/8; full existing architecture/content suite: 108/108; module syntax, content validators and Cloudflare build-routing checks also passed. No real-browser/manual interaction test was performed yet; that is reserved for Phase 6 after content readiness.
 
 This phase changed code only on the feature branch and documentation on this MDR branch. No staging or Live database, schema, migration, production deployment, main branch or README/What's New was changed. No preview is authorised before Phase 5 completion and Phase 6 internal verification. Phase 4 secure Quiz integration is next.
+
+## 2026-11-29 — U3.1 Phase 4 secure Quiz typing integration
+
+Implemented on `feature/update-3.1-phase-4-quiz` (includes Phase 3), based on main `a303ed30cce32f271e10369783caa45103e579ae`; Phase 4 head `fd5dddae47db7042dced843c53ddac79aba788d7`.
+
+Added private bank answer keys and immutable per-session key snapshots, typed answer save and generic position RPCs, server-side normalisation/evaluation, active-payload answer-key redaction, completed-review canonical answer access, and typed correctness-based submission scoring. Added the explicit-save Quiz input, resume-without-raw-text behaviour, navigation/submission draft guard and completed review rendering. Existing MC scoring, session length, allowance and answer editing semantics remain unchanged.
+
+Automated verification: GitHub Actions run `46227708999` passed; Lesson typing 8/8, Quiz typing 7/7, full architecture/content suite 115/115, existing Malay Quiz validation and syntax/build checks passed.
+
+Boundaries and known gaps: no typed questions are currently selected into sessions; Phase 5 must add threshold-gated session-start selection once content is ready. The SQL normaliser uses ICU lowercasing plus common Latin full-fold exceptions, but complete Unicode default casefold parity remains unverified and is a Phase 6 release gate. No real browser, SQL migration execution or authenticated RPC integration test was run. The Supabase CLI is unavailable locally; the migration file was created with the repository's timestamp naming convention and remains unapplied. No staging or Live database was modified, no preview/deployment was made, and main remains unchanged. Staging DB approval is still required before Phase 6 database tests.
