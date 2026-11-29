@@ -858,3 +858,39 @@ Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chi
 8. Obtain explicit owner approval before merging PR #22; production Supabase migration and publication remain separate, separately approved steps.
 
 **Boundary:** PR #22 remains open and unmerged. No main branch, production Supabase, production Cloudflare settings or production data were modified during this phase.
+
+
+## 13. Final technical verification and outstanding release gates (29 November 2026)
+
+### Technical completion evidence
+- Latest feature head: `a3885cc8362c0795dcd4aa7ad3a834095ca44c84`.
+- U3.1 workflow `46248630655`: Lesson typing 13/13, Quiz typing 19/19, architecture/content/accessibility 155/155 — passed.
+- Cloudflare routing guard `46248630724` — passed.
+- Latest-head cross-version workflows all passed: U2.3 `46248630649`, U2.5 `46248630632`, U2.6 `46248630651`, U2.7 `46248630650`, U2.9 `46248630660`.
+- Broad Quiz DB/Auth/RPC workflow `46248630645`: PostgreSQL foundation and Local Supabase Auth/RPC integration jobs both completed successfully.
+- Latest Cloudflare Pages deployment succeeded at `https://27ccc8ab.swiftdictionary.pages.dev`; stable branch preview: `https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev`.
+
+### Fresh staging integrity/security checks
+- All 23 standard U3.1 migration source files are represented in the staging migration ledger.
+- Staging `private.quiz_question_bank`: 441 approved typed questions; all 441 have exactly one blank in both prompts.
+- Staging `private.quiz_typed_answer_keys`: 441 rows; zero orphan keys.
+- Zero approved Chinese typed questions missing prompt pinyin.
+- Neither `anon` nor `authenticated` can execute the two answer-revealing staging QA RPCs. Neither role has direct table grants on private-schema tables; `anon` has no private-schema USAGE. `authenticated` retains schema USAGE for the existing RPC wrapper architecture but no direct table grants.
+- Staging Health Advisor is clean. Security Advisor reports 12 INFO notices for private-schema RLS/no-policy tables and the previously deferred leaked-password-protection WARN. Do not add broad private-table policies or change the deferred Auth setting as a shortcut.
+- The connected tools cannot read the PostgREST `db_schemas` setting. The owner must verify in Supabase Dashboard that `private` is excluded from Data API exposed schemas; SQL table-grant checks do not replace this check.
+
+### Production boundary verified
+- Production project `pzymiesazmpyvnfvsbsc` remains at migration `20261129024527 / swiftdictionary_update_3_0_1_malay_course_runtime`; no U3.1 migration is recorded.
+- Production has no deployed Edge Functions. The `delete-account` v3 function is staging-only; production self-service account deletion is not operational.
+- No production schema, data, Auth settings, Edge Functions, Cloudflare settings or `main` changes were made.
+
+### Outstanding release gates
+1. Owner tests the latest preview on a real browser/device, including Chinese IME candidate confirmation, complete multi-character/multi-word/full-sentence responses, save/edit behaviour, submitted-vs-expected review, course/translation switching, mobile layout, keyboard and assistive technology.
+2. Owner confirms PostgREST/Data API exposed schemas exclude `private`.
+3. Malaysian counsel reviews Act 709 scope/lawful bases, Regulation 3(3) for 16–17-year-olds, DPO/controller obligations, Section 129 cross-border arrangements and Terms enforceability. The DPIA, Privacy Notice and Terms remain drafts, not legal clearance.
+4. Owner approves controller identity/contact route, mailbox verification, retention periods, privacy-request process and incident-playbook rehearsal.
+5. Remove the temporary staging-only personal-test exemption/QA allowlist after owner QA.
+6. Production account deletion requires separate approval, staging cascade/session tests and a separately approved production Edge Function deployment.
+7. Explicit owner approval is required before PR #22 can be merged. Any required Live Supabase migration must be separately approved, applied and verified before the dependent production `main` update.
+
+PR #22 remains open, unmerged and review-only. This technical completion record does not authorize production migration, merge or publication. See `docs/conversation-archive/2026-11-29-u3-1-pre-merge-verification-and-release-gates.md`.
