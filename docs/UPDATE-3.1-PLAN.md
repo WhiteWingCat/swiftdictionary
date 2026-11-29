@@ -684,3 +684,16 @@ Opened review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull
 Cloudflare Pages project `swiftdictionary` reported **Deploy successful** for commit `1ccdd87e149c24040fbd391904f79b755178ac2f`. Verified branch preview URL: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev (deployment URL: https://f820fd6e.swiftdictionary.pages.dev). The configured non-main branch build path resolves to the isolated staging Supabase project. The old `swiftdictionary-testing` Workers build webhook also posted a failure, but it is the obsolete Workers integration and is not the active Pages project; the active Pages deployment succeeded.
 
 The preview is now available for owner browser/device/IME/accessibility testing. Automated PR checks are still completing; U3.1 regression and Cloudflare build-routing checks passed on the preceding tested head. Do not merge PR #22 or publish until owner acceptance and Malaysia PDPA/security review.
+
+
+## 20. Staging-only U3.1 QA mode (2026-11-29)
+
+**Status: Code and staging RPC migration deployed; owner allowlist activation and authenticated runtime verification pending.**
+
+- Added exact-host/staging-project guarded `typing-qa-mode.js` to the current feature branch. The panel loads up to 20 approved fill-blank questions per selected language pair and difficulty, with answer checking through private-key server evaluation. It creates no Quiz session, reservation, progress, history, or allowance usage.
+- The staging-only SQL script lives under `supabase/staging-only/`, not the normal production migration directory. It is applied only to staging and extends the existing personal testing exemption to provide unlimited Quiz allowance for an allowlisted account.
+- QA RPC privileges were inspected: anon cannot execute; authenticated can execute, with a server-side private allowlist guard. Staging allowlist currently has zero entries, so owner access has not yet been enabled.
+- U3.1 Quiz typing regression and Cloudflare routing workflows passed on commit `26c4f4f54e736f18c25d7c87836186780b7525f0`. Active Pages preview deployment succeeded at https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev.
+- The synthetic authenticated integration test for the new QA RPCs was blocked by the SQL execution safety layer; runtime verification remains pending. Do not claim the QA panel is owner-ready until allowlist activation and a real authenticated test pass.
+
+**Next:** ask the owner for the email used on the staging preview, add only that staging auth UUID to `private.learning_limit_exemptions`, then verify both unlimited normal Lesson/Quiz allowance and no-write QA behaviour. Production Supabase, main, README, What's New, and production Cloudflare remain untouched.
