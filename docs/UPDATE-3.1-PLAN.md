@@ -660,3 +660,18 @@ GitHub Actions run `46229728051` passed on head `6349bd2d985582a719e18dace8123ed
 - Seed checks confirm 20 bank rows and 20 private keys per language, exactly one blank in each learning/translation prompt, and no Quiz content leakage into client-loaded Lesson files.
 
 The migration remains source-only: it has not been parsed or executed against PostgreSQL. No authenticated RPC/session issuance test, real-browser/device/IME/accessibility test or raw-answer logging verification has been performed. No staging or Live database was accessed; main remains unchanged; no preview or deployment was created.
+
+
+## 20. Phase 5 content completion and Phase 6 staging verification (2026-11-29)
+
+**Phase 5 is complete in source.** The feature branch now contains 420 approved Quiz fill-blank records with 420 private answer keys. The seven server/session translation pairs are English→Chinese, English→Malay, English→English support snapshot, Chinese→English, Chinese→Malay, Malay→English and Malay→Chinese. Each pair contains 20 questions at Beginner, Intermediate and Advanced. The English→English snapshot supports the current UI behavior where English learners selecting Malay receive Malay display overlays while the backend session retains an English snapshot. The Malay support translation pack contains matching overlays for the new English/Chinese typed question IDs. The browser assets contain no canonical answer keys.
+
+**Phase 6 database verification is complete on staging only.** Six U3.1 migrations have been applied to staging project `ivatvkfrtifgfheeaelj`. Staging reports 420 approved typed questions and 420 private answer keys. The authenticated rollback-based RPC test passed for Chinese→English, Malay→English, Malay→Chinese and English with the Malay support display path. It covers session start, typed item issuance, answer-key redaction from active payloads, typed answer saving, submission and completed review. Synthetic fixtures roll back. Direct anon/authenticated reads of private answer-key tables are denied. No production database or main branch changes were made.
+
+The initial migration attempts exposed and corrected two issues before successful application: malformed Beginner seed INSERT terminators and an incorrect public/private catalogue schema reference. The final selector joins `private.learning_content_catalog`. Security advisor results contain no new U3.1 finding; pre-existing RLS informational notices and the previously deferred leaked-password-protection warning remain unchanged.
+
+GitHub Actions run `46231264197` passed the U3.1 syntax, Lesson, Quiz, Malay content, full architecture/content and Cloudflare build-routing checks. The expanded four-route staging SQL test was then run successfully after the CI-tested code head.
+
+### 20.1 Current release gate
+
+Phase 5 and Phase 6 internal verification are complete. The remaining step before owner acceptance is a Cloudflare Pages staging preview. Create a non-merge PR from `feature/update-3.1-phase-5-content` to `main` only to trigger the configured Pages branch preview. Confirm that build routing uses the isolated staging project and that Cloudflare reports a successful Pages deployment before sharing its exact URL. Do not merge, modify main, update production Supabase, or publish Update 3.1 until the owner has completed browser/device/IME/accessibility review and the Malaysia PDPA/security pre-publication review.
