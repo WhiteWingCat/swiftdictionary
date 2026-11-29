@@ -107,3 +107,22 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.equal(migration.split("private.apply_typed_quiz_questions(v_session)").length-1,2);
   assert.ok(migration.includes("private.start_my_quiz_impl(p_difficulty," + "'en'" + ",v_translation)"));
 });
+
+
+test("English Beginner Quiz typed seed reaches 20 private keyed records without client answer leakage",()=>{
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const index=migration.indexOf("-- English Beginner Quiz typing content");
+  const bankStart=migration.indexOf("insert into private.quiz_question_bank(",index);
+  const bankEnd=migration.indexOf(";",bankStart);
+  const bank=migration.slice(bankStart,bankEnd);
+  assert.equal((bank.match(/u31-en-beg-\\d{3}/g)||[]).length,20);
+  const keyStart=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankEnd);
+  const keyEnd=migration.indexOf(";",keyStart);
+  const keys=migration.slice(keyStart,keyEnd);
+  assert.equal((keys.match(/u31-en-beg-\\d{3}/g)||[]).length,20);
+  assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const lessonData=fs.readFileSync(path.join(root,"data/typing/lesson-typed-practices.js"),"utf8");
+  assert.ok(!html.includes("u31-en-beg-"));
+  assert.ok(!lessonData.includes("u31-en-beg-"));
+});
