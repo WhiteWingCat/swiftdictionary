@@ -62,7 +62,7 @@
         <label>Translation language<select id="swiftQaTranslation"></select></label>
         <label>Difficulty<select id="swiftQaDifficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
       </div>
-      <div class="qa-actions"><button type="button" id="swiftQaLoad">Load 20-question set</button><button type="button" id="swiftQaClose">Close QA</button></div>
+      <div class="qa-actions"><button type="button" id="swiftQaLoad">Load all approved questions</button><button type="button" id="swiftQaClose">Close QA</button></div>
       <p id="swiftQaStatus" class="qa-note" role="status" aria-live="polite">Choose a course, translation and difficulty, then load a set.</p>
       <div id="swiftQaQuestion" hidden>
         <p class="qa-note" id="swiftQaCounter"></p>
