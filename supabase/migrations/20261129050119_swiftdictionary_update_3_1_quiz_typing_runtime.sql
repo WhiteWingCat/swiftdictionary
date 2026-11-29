@@ -157,7 +157,7 @@ begin
   end if;
   v_expected:=private.normalize_quiz_typed_answer(new.expected_answer,new.answer_language_code);
   if v_expected is null or v_expected='' or pg_catalog.char_length(v_expected)>128
-     or pg_catalog.position('{{blank}}' in v_expected)>0 then
+     or pg_catalog.strpos(v_expected,'{{blank}}')>0 then
     raise exception 'Typed expected answer is invalid' using errcode='23514';
   end if;
   foreach v_alt in array new.accepted_alternatives loop
@@ -166,7 +166,7 @@ begin
     end if;
     v_alt:=private.normalize_quiz_typed_answer(v_alt,new.answer_language_code);
     if v_alt is null or v_alt='' or pg_catalog.char_length(v_alt)>128
-       or pg_catalog.position('{{blank}}' in v_alt)>0
+       or pg_catalog.strpos(v_alt,'{{blank}}')>0
        or v_alt=v_expected or v_alt=any(v_seen) then
       raise exception 'Typed accepted alternatives must be unique valid answers' using errcode='23514';
     end if;
@@ -198,7 +198,7 @@ begin
     end if;
     v_blank_count := (pg_catalog.char_length(new.prompt_learning)
       - pg_catalog.char_length(pg_catalog.replace(new.prompt_learning,'{{blank}}',''))) / 9;
-    if v_blank_count<>1 or pg_catalog.position('{{blank}}' in new.prompt_translation)=0
+    if v_blank_count<>1 or pg_catalog.strpos(new.prompt_translation,'{{blank}}')=0
        or (pg_catalog.char_length(new.prompt_translation)
          - pg_catalog.char_length(pg_catalog.replace(new.prompt_translation,'{{blank}}',''))) / 9 <> 1 then
       raise exception 'Fill-blank Quiz prompts must contain exactly one blank marker'
@@ -258,9 +258,8 @@ declare
 begin
   if new.question_type_snapshot='fill_blank' then
     if new.options_snapshot is not null or new.option_order is not null
-       or new.correct_option_id_snapshot is not null
-       or new.selected_option_id is not null or new.typed_is_correct is not null
-       or new.answered_at is not null then
+       or new.correct_option_id_snapshot is not null or new.selected_option_id is not null
+       or ((new.answered_at is null) <> (new.typed_is_correct is null)) then
       raise exception 'Fill-blank session snapshots cannot contain multiple-choice answers'
         using errcode='23514';
     end if;
