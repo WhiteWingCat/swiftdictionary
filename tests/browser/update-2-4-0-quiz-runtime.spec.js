@@ -1357,6 +1357,7 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   console.log("MALAY HOTFIX CHECKPOINT: dashboard favourite shown");
 
   await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
   await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
 
   await page.locator('[data-page="lessons"]').click();
