@@ -1,0 +1,82 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const migration = fs.readFileSync(path.join(root, "supabase/migrations/20261129130000_swiftdictionary_update_3_1_quiz_typing_intermediate_content.sql"), "utf8");
+
+function readSeedSections() {
+  const sections = [];
+  let cursor = 0;
+  while ((cursor = migration.indexOf("insert into private.quiz_question_bank", cursor)) >= 0) {
+    const keysStart = migration.indexOf("insert into private.quiz_typed_answer_keys", cursor);
+    assert.ok(keysStart > cursor, "each question bank insert must be followed by private answer keys");
+    const bankText = migration.slice(cursor, keysStart);
+    const keysEnd = migration.indexOf("update private.quiz_question_bank", keysStart);
+    assert.ok(keysEnd > keysStart, "each private answer-key insert must be followed by approval update");
+    const keyText = migration.slice(keysStart, keysEnd);
+    const bankRows = bankText.split("\n").filter(line => /^\('u31-(?:en|zh|ms)-int-\d{3}'/.test(line));
+    const keyRows = keyText.split("\n").filter(line => /^\('u31-(?:en|zh|ms)-int-\d{3}'/.test(line));
+    sections.push({bankRows, keyRows, approvalText: migration.slice(keysEnd, migration.indexOf("insert into private.quiz_question_bank", keysEnd) < 0 ? migration.length : migration.indexOf("insert into private.quiz_question_bank", keysEnd))});
+    cursor = keysEnd + 1;
+  }
+  return sections;
+}
+
+test("Intermediate Quiz typing content has 20 distinct questions per supported learning language", () => {
+  const sections = readSeedSections();
+  assert.equal(sections.length, 3);
+  const allBank = sections.flatMap(section => section.bankRows);
+  const allKeys = sections.flatMap(section => section.keyRows);
+  assert.equal(allBank.length, 60);
+  assert.equal(allKeys.length, 60);
+
+  const allowedSources = {
+    en: new Set(["i-perfect", "i-phrasal", "i-collocations", "i-word-families", "i-conditionals"]),
+    zh: new Set(["zh-i-measure-words", "zh-i-grammar-particles", "zh-i-time-expressions", "zh-i-comparisons", "zh-i-sentence-expansion"]),
+    ms: new Set(["ms-i-imbuhan-meN", "ms-i-penjodoh-bilangan", "ms-i-kata-ganda"])
+  };
+  const bank = allBank.map(line => {
+    const match = line.match(/^\('([^']+)',\d+,'(en|zh|ms)','(en|zh|ms)','([^']+)','([^']+)','intermediate'/);
+    assert.ok(match, "malformed Intermediate Quiz bank row: " + line);
+    const [, id, language, translation, sourceLesson, topic] = match;
+    assert.equal((line.match(/\{\{blank\}\}/g) || []).length, 2, id + " must have one blank in both language prompts");
+    assert.ok(allowedSources[language].has(sourceLesson), id + " must reference an active permanent lesson unit");
+    assert.ok(topic.length > 0, id + " must have a topic");
+    assert.notEqual(language, translation, id + " must use a distinct translation language");
+    return {id, language};
+  });
+  for (const language of ["en", "zh", "ms"]) {
+    assert.equal(bank.filter(row => row.language === language).length, 20, language + " question count");
+  }
+  const ids = bank.map(row => row.id);
+  assert.equal(new Set(ids).size, ids.length, "question IDs must be unique");
+
+  const keys = allKeys.map(line => {
+    const match = line.match(/^\('([^']+)',1,'(en|zh|ms)','([^']+)'/);
+    assert.ok(match, "malformed private answer-key row: " + line);
+    return {id: match[1], language: match[2], answer: match[3]};
+  });
+  assert.equal(new Set(keys.map(row => row.id)).size, 60, "private answer-key IDs must be unique");
+  for (const row of bank) {
+    const key = keys.find(item => item.id === row.id);
+    assert.ok(key, row.id + " must have a private answer key");
+    assert.equal(key.language, row.language, row.id + " answer language must match the learning language");
+    assert.ok(key.answer.trim().length > 0, row.id + " answer must not be empty");
+  }
+  for (const section of sections) {
+    assert.ok(section.approvalText.includes("set status='approved'"), "seed rows should only be approved after private keys are inserted");
+  }
+});
+
+test("Intermediate Quiz answer keys remain server-side and are not copied into client assets", () => {
+  for (const file of ["index.html", "quiz-typing-practice.js", "data/typing/lesson-typed-practices.js"]) {
+    const content = fs.readFileSync(path.join(root, file), "utf8");
+    assert.ok(!content.includes("u31-en-int-"), file + " must not contain Quiz answer seed IDs");
+    assert.ok(!content.includes("u31-zh-int-"), file + " must not contain Quiz answer seed IDs");
+    assert.ok(!content.includes("u31-ms-int-"), file + " must not contain Quiz answer seed IDs");
+  }
+  assert.ok(migration.includes("private.quiz_typed_answer_keys"));
+  assert.ok(migration.includes("private.quiz_question_bank"));
+});
