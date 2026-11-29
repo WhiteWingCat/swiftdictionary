@@ -66,8 +66,8 @@ test("Every supported learning/translation pair has 20 approved typed questions 
   }
   assert.equal(allBank.length, 420, "seven session translation pairs × three difficulties × twenty questions");
   assert.equal(allKeys.length, 420, "every Quiz typing question has one private key");
-  assert.equal(new Set(allBank.map(row => row.id)).size, 360, "question IDs are globally unique");
-  assert.equal(new Set(allKeys.map(row => row.id)).size, 360, "private key IDs are globally unique");
+  assert.equal(new Set(allBank.map(row => row.id)).size, 420, "question IDs are globally unique");
+  assert.equal(new Set(allKeys.map(row => row.id)).size, 420, "private key IDs are globally unique");
 
   const pairs = [["en","zh"],["en","ms"],["en","en"],["zh","en"],["zh","ms"],["ms","en"],["ms","zh"]];
   for (const [learning,translation] of pairs) {
