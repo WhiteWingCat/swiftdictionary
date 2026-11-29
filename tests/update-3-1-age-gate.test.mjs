@@ -74,7 +74,7 @@ test("Chinese IME composition keystrokes are not intercepted by typed-answer con
 test("age-gate and inline application scripts parse as valid JavaScript", () => {
   assert.doesNotThrow(() => new vm.Script(gate), "age-gate.js must parse");
   assert.doesNotThrow(() => new vm.Script(typingQa), "typing-qa-mode.js must parse");
-  assert.doesNotMatch(typingQa, /\\\\n/, "QA helper source must not contain escaped newline tokens");
+  assert.doesNotMatch(typingQa, /\\n/, "QA helper source must not contain escaped newline tokens");
   const inlineScripts = [];
   for (const part of index.split("</script>")) {
     const tagStart = part.lastIndexOf("<script");
