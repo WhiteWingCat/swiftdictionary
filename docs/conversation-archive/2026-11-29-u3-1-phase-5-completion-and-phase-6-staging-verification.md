@@ -75,3 +75,14 @@ PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) is open as rev
 - Active Pages project: `swiftdictionary`; non-main preview build routes to isolated staging Supabase.
 - An obsolete `swiftdictionary-testing` Workers webhook reported a failed build, but the active Pages deployment succeeded. Do not use the obsolete Workers project.
 - Owner browser/device/IME/accessibility review is now the next gate. Do not merge PR #22 or modify production before owner acceptance and Malaysia PDPA/security review.
+
+
+## Staging-only QA mode follow-up
+
+Owner approved adding a staging-only U3.1 typing QA panel and unlimited staging Lesson/Quiz test allowance. The feature branch now contains `typing-qa-mode.js` and the index wiring. The panel is restricted to the exact U3.1 Pages preview hostname and staging Supabase project; it is shown only to an account in the private staging allowlist. It loads real approved Quiz typing prompts for the seven available language pairs and three difficulties, checks answers server-side, and writes no Quiz session, reservation, learning history, or progress.
+
+The script `supabase/staging-only/20261129_u31_typing_qa.sql` is intentionally outside the standard production migration folder and was applied only to staging as `u31_staging_typing_qa_and_quiz_allowance`. It extends the existing account-specific exemption to make Quiz allowance unlimited for the allowlisted staging account. QA RPC privileges were verified: anon denied, authenticated allowed subject to the private allowlist check. The staging allowlist is still empty, so the owner's allowance and QA panel are not yet active.
+
+The new authenticated RPC integration test was attempted but the SQL execution safety layer blocked synthetic auth-user/allowlist setup. Runtime verification remains pending. U3.1 Quiz typing CI `46233294566` and Cloudflare routing guard `46233294564` passed. Cloudflare Pages confirmed successful deployment for `26c4f4f54e736f18c25d7c87836186780b7525f0` at https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev. The obsolete Workers webhook failures are not the active Pages deployment.
+
+Next step: obtain the exact staging sign-in email from the owner, map it to the staging auth UUID, add only that UUID to the private allowlist, and run a real authenticated check confirming unlimited Lesson/Quiz allowance and no-write QA behaviour. PR #22 remains review-only and unmerged; production and main remain unchanged.
