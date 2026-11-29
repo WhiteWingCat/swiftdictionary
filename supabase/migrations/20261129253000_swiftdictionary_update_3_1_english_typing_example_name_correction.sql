@@ -1,4 +1,4 @@
--- SwiftDictionary Update 3.1 — replace the repeated Maya name in English typing content.
+-- SwiftDictionary Update 3.1 — replace the repeated English example name in English typing content.
 -- Update the English source and its Chinese/Malay support variants together.
 begin;
 
