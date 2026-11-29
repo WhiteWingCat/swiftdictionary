@@ -14,7 +14,7 @@
     style.id = "swiftAgeGateStyles";
     style.textContent = `
       .swift-age-overlay[hidden]{display:none!important}
-      .swift-age-overlay{position:fixed;inset:0;z-index:40000;display:grid;place-items:center;padding:18px;background:rgba(5,8,14,.88);backdrop-filter:blur(9px)}
+      .swift-age-overlay{position:fixed;inset:0;z-index:60000;display:grid;place-items:center;padding:18px;background:rgba(5,8,14,.88);backdrop-filter:blur(9px)}
       .swift-age-dialog{width:min(520px,100%);max-height:90dvh;overflow:auto;padding:26px;border:1px solid #465574;border-radius:20px;background:linear-gradient(145deg,#202a3b,#171d29);color:#f3f5fb;box-shadow:0 24px 70px #000b}
       .swift-age-dialog h2{margin:0 0 12px;font-size:1.45rem}
       .swift-age-dialog p{color:#c5cfdf;line-height:1.6}
@@ -98,16 +98,44 @@
 
     if (error) {
       const dialog = showDialog();
-      dialog.confirm.disabled = true;
-      dialog.decline.disabled = true;
-      dialog.status.textContent = "We could not check your age confirmation. Please refresh and try again; account access remains locked until this check succeeds.";
+      dialog.status.textContent = "We could not check your age confirmation. Please retry or sign out; account access remains locked until this check succeeds.";
       return new Promise((resolve) => {
-        // A reload is the safe recovery path for a failed eligibility lookup.
-        dialog.confirm.disabled = false;
-        dialog.confirm.onclick = () => {
+        let settled = false;
+        const finish = (value) => {
+          if (settled) return;
+          settled = true;
+          dialog.confirm.onclick = null;
+          dialog.decline.onclick = null;
+          hideDialog();
+          resolve(value);
+        };
+        dialog.confirm.onclick = async () => {
           dialog.confirm.disabled = true;
+          dialog.decline.disabled = true;
           dialog.status.textContent = "Checking your account confirmation…";
-          ensure(user, client).then(resolve);
+          try {
+            const allowed = await ensure(user, client);
+            finish(allowed);
+          } catch {
+            dialog.confirm.disabled = false;
+            dialog.decline.disabled = false;
+            dialog.status.textContent = "The check is still unavailable. Please retry or sign out.";
+          }
+        };
+        dialog.decline.onclick = async () => {
+          dialog.confirm.disabled = true;
+          dialog.decline.disabled = true;
+          dialog.status.textContent = "Signing you out…";
+          try {
+            const { error: signOutError } = await client.auth.signOut({ scope: "local" });
+            if (signOutError) throw signOutError;
+            finish(false);
+          } catch (signOutError) {
+            dialog.confirm.disabled = false;
+            dialog.decline.disabled = false;
+            dialog.status.textContent = "We could not complete sign-out. Please try again.";
+            console.error("SwiftDictionary age-gate sign-out failed:", signOutError);
+          }
         };
       });
     }
