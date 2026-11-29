@@ -227,3 +227,21 @@ test("answer-revealing staging QA RPCs are no longer executable through the auth
   assert.ok(!html.includes('quizCall("check_my_quiz_typing_qa_answer"'));
   assert.ok(!html.includes('quizCall("get_my_quiz_typing_qa_questions"'));
 });
+
+
+test("English typing examples consistently replace Maya with Isabella across support variants",()=>{
+  const files=[
+    "data/typing/lesson-typed-practices.js",
+    "data/typing/lesson-typed-translations.js",
+    "data/languages/malay-learning-support-translations.js",
+    "supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql",
+    "supabase/migrations/20261129150000_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql",
+    "supabase/migrations/20261129170000_swiftdictionary_update_3_1_quiz_typing_english_support_snapshot.sql",
+    "supabase/migrations/20261129253000_swiftdictionary_update_3_1_english_typing_example_name_correction.sql"
+  ];
+  for(const file of files){
+    const source=fs.readFileSync(path.join(root,file),"utf8");
+    assert.ok(!source.includes("Maya"),file+" must not retain the old English-course example name");
+    assert.ok(source.includes("Isabella"),file+" must use the approved replacement name");
+  }
+});
