@@ -29,7 +29,7 @@ The owner approved:
 - README and What's New 3.1.0 were updated; added `tests/update-3-1-age-gate.test.mjs`.
 
 ## Latest automated checks
-- U3.1 workflow `46251585278`: Lesson typing 13/13, Quiz typing 19/19 and 161/161 static/content/security/accessibility tests — passed.
+- U3.1 workflow `46252114711`: Lesson typing 13/13, Quiz typing 19/19 and 162/162 static/content/security/accessibility tests — passed on feature head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`.
 - Cloudflare routing guard `46251585313` and U2.9 QA `46251585342` — passed.
 - U2.3/U2.5/U2.6/U2.7 and broad Quiz DB workflows were still running at the latest check.
 - PR #22 remains open and unmerged at feature head `3c294c16d36e4af14f945d2ca3392fb49b3da54e`. Its description records the age gate and production function deployment.
@@ -53,3 +53,11 @@ The owner approved:
 Production `delete-account` Edge Function v1 is active with JWT verification. The age-gate schema is present in both staging and production; production does not yet enforce the prompt because the app code remains on the unmerged feature branch. No production age migration, main update or Cloudflare production app deployment occurred.
 
 **PR #22 remains review-only and unmerged.**
+
+
+### Follow-up — account hydration isolation and latest regression (29 November 2026)
+- Main `refreshAccount` now clears account context before each eligibility check, waits for the shared age-gate promise, rechecks the current Supabase session identity, and only then assigns `currentUser`. If the age-gate script fails to load, the app fails closed.
+- `age-gate.js` deduplicates concurrent checks by user ID so multiple account-aware modules cannot open competing dialogs or hydrate independently.
+- Cache-busting was updated for the age gate and What's New assets.
+- Latest U3.1 workflow `46252114711` passed Lesson 13/13, Quiz 19/19 and 162/162 static/content/security/accessibility tests.
+- The new-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, Quiz DB and Cloudflare routing guard runs remain queued/pending at this checkpoint.
