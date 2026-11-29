@@ -171,3 +171,12 @@ test("Quiz review compares the learner's saved typed response with the expected 
   assert.ok(html.includes("<strong>Expected answer</strong>"));
   assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
 });
+
+
+test("Chinese Quiz time questions require complete multi-character expressions",()=>{
+ const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql"),"utf8");
+ assert.ok(migration.includes("'十二个月'"));
+ assert.ok(migration.includes("'星期二'"));
+ assert.ok(migration.includes("一年有{{blank}}。"));
+ assert.ok(migration.includes("星期一的下一天是{{blank}}。"));
+});
