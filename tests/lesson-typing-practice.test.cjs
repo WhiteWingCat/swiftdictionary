@@ -56,3 +56,33 @@ test("enables typed practice only after 10 approved items across 3 lesson units"
   assert.equal(typing.readiness(lessons.slice(0,2),"en").ready,false);
   assert.equal(typing.readiness(lessons,"zh").ready,false);
 });
+
+test("rejects a duplicate typed-question ID across lesson units", () => {
+  const item = {id:"en-shared-001",language:"en",prompt:"A {{blank}} day.",answer:"sunny",provenance:"authored",reviewStatus:"approved"};
+  const lessons = [
+    {id:"lesson-a",typedPractices:[item]},
+    {id:"lesson-b",typedPractices:[{...item}]},
+    {id:"lesson-c",typedPractices:Array.from({length:8},(_,i)=>({...item,id:"en-unique-"+i}))}
+  ];
+  const result = typing.readiness(lessons,"en");
+  assert.equal(result.ready,false);
+  assert.equal(result.reason,"duplicate-question-id");
+});
+
+test("Lesson renderer wires the typed mode behind the language readiness gate", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const css = fs.readFileSync("lessons-ui.css", "utf8");
+  const build = fs.readFileSync("build.sh", "utf8");
+  assert.ok(html.indexOf('src="lesson-typing-practice.js') < html.indexOf("const lessonData="), "typing matcher must load before the inline app runtime");
+  assert.ok(html.includes("function lessonTypedPractice(x)"));
+  assert.ok(html.includes("typing.readiness(allLessonsForTypedReadiness(),course)"));
+  assert.ok(html.includes('class="lesson-typed-answer"'));
+  assert.ok(html.includes('class="check-lesson-typed-answer"'));
+  assert.ok(html.includes('q.prompt.split("{{blank}}")'));
+  assert.ok(html.includes('questionCount=practice.length+typedPractice.length'));
+  assert.ok(html.includes('p_question_count:questionCount'));
+  assert.ok(css.includes(".lesson-typed-answer:focus-visible"));
+  assert.ok(css.includes(".lesson-typed-hint"));
+  assert.ok(css.includes("prefers-reduced-motion:reduce"));
+  assert.ok(build.includes("lessons-ui.css") && build.includes("3.1.0-p3"));
+});
