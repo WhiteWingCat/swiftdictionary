@@ -85,3 +85,25 @@ test("Quiz submission scores typed rows server-side and requires answered_at", (
   assert.ok(body.includes("q.typed_is_correct is true"));
   assert.ok(body.includes("insert into public.learning_activity_log"));
 });
+
+
+test("Quiz session start uses threshold-gated typed replacement without changing topic or difficulty slots",()=>{
+  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const start=migration.indexOf("create or replace function private.apply_typed_quiz_questions");
+  const end=migration.indexOf("$function$;",start);
+  const body=migration.slice(start,end);
+  assert.ok(start>0 && end>start);
+  assert.ok(body.includes("count(distinct b.question_id)"));
+  assert.ok(body.includes("if v_bank_count<20 then"));
+  assert.ok(body.includes("b.learning_language_code=v_session.learning_language_code"));
+  assert.ok(body.includes("b.translation_language_code=v_session.translation_language_code"));
+  assert.ok(body.includes("b.difficulty=v_slot.source_difficulty"));
+  assert.ok(body.includes("b.topic_id=v_slot.topic_id"));
+  assert.ok(body.includes("q.question_type_snapshot='knowledge'"));
+  assert.ok(body.includes("private.quiz_daily_question_reservations"));
+  assert.ok(body.includes("'fill_blank'"));
+  assert.ok(!body.includes("typed_expected_answer"));
+  const wrappers=[...migration.matchAll(/create or replace function public\\.start_my_quiz\\([\\s\\S]*?\\$function\\$;/g)].map(m=>m[0]);
+  assert.equal(wrappers.length,2);
+  for(const wrapper of wrappers) assert.ok(wrapper.includes("private.apply_typed_quiz_questions(v_session)"));
+});
