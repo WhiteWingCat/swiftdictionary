@@ -7,6 +7,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const helper = fs.readFileSync(path.join(root,"lesson-typing-practice.js"),"utf8");
 const content = fs.readFileSync(path.join(root,"data/typing/lesson-typed-practices.js"),"utf8");
+const translations = fs.readFileSync(path.join(root,"data/typing/lesson-typed-translations.js"),"utf8");
 
 function loadPack(language, lessons) {
   const window = {
@@ -17,6 +18,7 @@ function loadPack(language, lessons) {
   const context = {window};
   vm.runInNewContext(helper,context,{filename:"lesson-typing-practice.js"});
   vm.runInNewContext(content,context,{filename:"lesson-typed-practices.js"});
+  vm.runInNewContext(translations,context,{filename:"lesson-typed-translations.js"});
   return {window,api:window.SwiftLessonTyping};
 }
 
@@ -70,6 +72,7 @@ test("Lesson typed content uses independent language-owned prompts and exact sin
         assert.equal((item.prompt.match(/\\{\\{blank\\}\\}/g)||[]).length,1,item.id);
         assert.equal(item.language,language,item.id);
         assert.equal(item.reviewStatus,"approved",item.id);
+        assert.ok(item.promptTranslations && Object.keys(item.promptTranslations).length===2,item.id);
         assert.ok(item.provenance.includes("Original SwiftDictionary"),item.id);
         assert.equal(api.evaluate(item.answer,item.answer,item.acceptedAnswers,language).correct,true,item.id);
       }
