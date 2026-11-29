@@ -92,3 +92,10 @@ No production migration is expected for this hotfix.
 - The obsolete Workers Builds integration check reports failure. It is not an active deployment path and was not treated as a blocker; Cloudflare Pages is the sole active build/deployment platform.
 - No Supabase migration or production database change was needed. No user/account data was modified by this hotfix.
 - Release state: **Update 3.1.1 merged to main; Cloudflare Pages main check succeeded.**
+
+
+### Final production Pages confirmation
+
+- README release status was first refreshed in `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`.
+- A final README note records the successful Pages result in `44fb81e58ebb04389697d9e702ad808585355d72`.
+- The Cloudflare Pages check on that final main commit completed successfully. This is the active production deployment path; the retired Workers Builds check remains irrelevant.
