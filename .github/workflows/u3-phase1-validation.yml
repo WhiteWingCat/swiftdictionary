@@ -1,15 +1,18 @@
-name: SwiftDictionary U3.1 Lessons integration regression
+name: SwiftDictionary U3.1 Quiz typing integration regression
 
 on:
   push:
     branches:
       - feature/update-3.0-phase-0-audit
       - feature/update-3.1-phase-3-lessons
+      - feature/update-3.1-phase-4-quiz
     paths:
       - "index.html"
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
+      - "quiz-typing-practice.js"
+      - "supabase/migrations/**"
       - "js/**"
       - "data/**"
       - "content/**"
@@ -38,12 +41,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-lessons-validation-${{ github.ref }}
+  group: u3-quiz-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   architecture-and-content-regression:
-    name: Lessons typing, architecture and content regression
+    name: Quiz typing, security and content regression
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -56,6 +59,7 @@ jobs:
       - name: Check U3.0 runtime module syntax
         run: |
           node --check lesson-typing-practice.js
+          node --check quiz-typing-practice.js
           node --check js/core/language-registry.js
           node --check js/core/content-contracts.js
           node --check js/core/content-packages.js
@@ -84,6 +88,8 @@ jobs:
           node --check scripts/content/validation-core.mjs
       - name: Validate Lesson typing interaction
         run: node --test tests/lesson-typing-practice.test.cjs
+      - name: Validate secure Quiz typing integration
+        run: node --test tests/quiz-typing-integration.test.cjs
       - name: Validate Malay Quiz draft banks
         run: node scripts/quiz/validate-malay-question-bank.mjs
       - name: Run all architecture and content regression tests
