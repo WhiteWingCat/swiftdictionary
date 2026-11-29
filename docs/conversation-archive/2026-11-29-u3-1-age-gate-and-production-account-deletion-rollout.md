@@ -198,3 +198,15 @@ Owner authorized completion and merge of U3.1 to `main`, with README, What's New
 - New feature head: `25ce708c9a42d12c53c69caf1c900d9b5b2e335f`. Latest-head workflows were triggered. U3.1 passed; U2.3, U2.7 browser, U2.9, Quiz Auth/RPC, U2.6 and Flashcards were still running or queued at the time of this archive update.
 - README and in-app What's New are updated on the feature branch. Refresh README's current-release status with the final merge SHA after merge. No main merge or Pages production deployment has occurred at this checkpoint.
 - Unverified caveats remain: authorized PostgREST exposed-schema configuration read is unavailable through connected tools; the production account-deletion lifecycle has not been exercised with a disposable production account; Malaysian PDPA/privacy governance still requires owner/legal review. No real user account was deleted and no age confirmation was recorded.
+
+## 2026-11-29 — Update 3.1.0 final merge and documentation close-out
+
+Owner authorized completing U3.1 and pushing to `main` with README, What's New and Live Supabase migration requirements.
+
+- PR #22 was squash-merged successfully as `aa93b15bbb0f39189504b3dd7cc21c0aeef7f063` from feature head `25ce708c9a42d12c53c69caf1c900d9b5b2e335f`.
+- Latest-head verification passed U3.1 content/security/accessibility and Chromium age-gate (3/3), Cloudflare build-routing, U2.3 browser/Auth/PostgreSQL, U2.6 ACL, U2.7 Chinese dictionary/Lessons/Daily Learning, U2.9 English dictionary, Quiz PostgreSQL foundation and local Supabase Auth/RPC integration. The local Auth/RPC job also passed signed-out Flashcards/Preferences, Lessons allowance and Chinese dictionary/course-switching browser regressions, plus local security advisors.
+- The standalone U2.5 Flashcards workflow remained queued behind an older running attempt. The relevant current-head signed-out Flashcards/Preferences regression subset passed within the Quiz foundation workflow; the duplicate queued workflow was not treated as a blocker.
+- Production Supabase ledger contains all 24 U3.1 migrations. Live verification confirmed 441 approved typed Quiz questions, 441 private canonical answer keys, zero session answer snapshots and zero age confirmations. Both private answer-key tables remain RLS-enabled with no direct policies and no direct SELECT grants to `anon` or `authenticated`. No migrations were replayed after merge.
+- README's main-branch release heading/status and migration history were refreshed in follow-up commit `7c3543fcc6f465848c930a269dbb630848f6d35d`. In-app What's New (`data/release-notes.json`) is at 3.1.0 and was included in the merge.
+- Cloudflare Pages production deployment is expected from the main-branch update, but its completion has not been independently confirmed in the connected tools.
+- Unresolved caveats remain explicit: authorized PostgREST exposed-schema config read unavailable; no disposable production account/token was available for full delete-account lifecycle test; Malaysian PDPA/privacy governance remains owner/legal review. No real account was deleted, no age confirmation was recorded and no private grants were broadened.
