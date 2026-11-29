@@ -79,3 +79,29 @@ test("Lesson typed content uses independent language-owned prompts and exact sin
     }
   }
 });
+
+
+test("typed Lesson content attaches to real language package lesson IDs",()=>{
+  const window={};
+  const context={window};
+  for(const file of [
+    "data/languages/english-lessons.js",
+    "data/chinese-lessons.js",
+    "data/malay-lessons.js"
+  ]) vm.runInNewContext(fs.readFileSync(path.join(root,file),"utf8"),context,{filename:file});
+  vm.runInNewContext(helper,context,{filename:"lesson-typing-practice.js"});
+  vm.runInNewContext(content,context,{filename:"lesson-typed-practices.js"});
+  vm.runInNewContext(translations,context,{filename:"lesson-typed-translations.js"});
+  const catalogues=[
+    ["en",window.SWIFT_ENGLISH_LESSONS],
+    ["zh",window.SWIFT_CHINESE_LESSONS],
+    ["ms",window.SWIFT_MALAY_LESSONS]
+  ];
+  for(const [language,pack] of catalogues) {
+    const lessons=["beginner","intermediate","advanced"].flatMap(level=>pack[level]||[]);
+    const result=window.SwiftLessonTyping.readiness(lessons,language);
+    assert.equal(result.ready,true,language+" real package readiness");
+    assert.ok(result.count>=10,language+" real package count");
+    assert.ok(result.lessonCount>=3,language+" real package units");
+  }
+});
