@@ -6001,3 +6001,12 @@ No main merge or production Pages app deployment occurred. The production Edge F
 
 ### Follow-up — migration source/ledger version alignment (29 November 2026)
 The age-attestation migration source file is now named `20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql`, matching the canonical Live migration ledger version. Staging's single migration-ledger row was safely normalized from tool-generated version `20261129101327` to `20261129102028`; no table/function data or schema was changed by this metadata repair. Production and staging now both record the same migration version and name, matching the source file. The superseded `20261129260000` source filename was removed from the feature branch.
+
+
+### Follow-up — pre-hydration isolation and 162-test pass (29 November 2026)
+Feature head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`:
+- Main `refreshAccount` clears account context before each eligibility check, awaits the shared age-gate promise, rechecks the current Supabase session identity and only then assigns `currentUser`.
+- Age-gate checks are deduplicated by user ID so independent account-aware modules cannot hydrate before confirmation or create competing prompts.
+- Asset cache-busting updated for the age gate and What's New.
+- Latest U3.1 workflow `46252114711`: Lesson 13/13, Quiz 19/19, static/content/security/accessibility 162/162 — passed.
+- New-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing runs are queued/pending at this checkpoint.
