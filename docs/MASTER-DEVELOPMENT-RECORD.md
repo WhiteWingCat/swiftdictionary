@@ -6285,3 +6285,14 @@ This is the baseline production asset inventory. Do not repeat a blanket unused-
 - PR #25 was reconciled onto the new main commit. Its README now preserves the 3.1.2 release notes and adds production build hygiene; `build.sh` retains the `daily-learning.js?v=3.1.2-r1` cache-busting rule and applies production-only pruning; the workflow retains the U3.1.2 branch trigger and no longer syntax-checks the removed QA panel.
 - The reconciled cleanup branch head is `b9031edb40133a14595f6a77847a72b491ef1842`. It is mergeable. Cloudflare Pages preview and the active application checks observed so far have passed; the remaining CI jobs are still running. Do not merge PR #25 until all application-relevant checks complete successfully. The retired Workers Builds integration remains excluded from release criteria.
 - PR #25 still requires no Supabase migration. Production artifact cleanup remains pending until CI finishes and the cleanup PR is merged.
+
+
+## 2026-11-29 — Update 3.1.2 and production artifact cleanup completed
+
+- PR #25 was squash-merged into `main` as `b467aeb1d219233a9cb459236fd4d8568bd55e05`. The current `main` head is this commit.
+- PR #25 latest-head validation completed: all 15 application-relevant checks passed, including Cloudflare Pages preview, production/preview build-routing, browser smoke, Flashcards, Chinese dictionary, age-gate, Quiz, Supabase local Auth/RPC, PostgreSQL migration/ACL/allowance and content checks. The only failed check is the retired `Workers Builds: swiftdictionary-testing` integration; it is not the active deployment platform and is excluded from release criteria.
+- The merge-triggered active Cloudflare Pages check for the production commit completed successfully. Update 3.1.2 had also already deployed successfully through its own main-commit Pages check.
+- Verified on `main`: README begins with production build hygiene and retains the Update 3.1.2 release entry; `data/release-notes.json` has `currentVersion: 3.1.2` and includes the cross-language Daily Application/session fix; `build.sh` retains the `daily-learning.js?v=3.1.2-r1` cache-busting rule and production-only pruning; the obsolete QA panel/bridge is absent from `index.html`.
+- Production Pages build pruning removes the mock-testing script tag/file, obsolete QA script, test/development tooling, authoring/draft content, internal docs, migration sources and test fixtures from the deployed artifact. Those useful development sources remain in Git. Public legal notices and active runtime assets are retained.
+- No Supabase migration was required for either PR. Both production code changes are merged and the active Cloudflare Pages production checks passed.
+- This completes the one-time unused-code / production-artifact hygiene audit. Do not repeat blanket unused-script scans unless the runtime asset graph or build pipeline changes or a concrete dependency issue is reported.
