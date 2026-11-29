@@ -116,6 +116,8 @@ test("English Beginner Quiz typed seed reaches 20 private keyed records without 
   const bankEnd=migration.indexOf(";\n\ninsert into private.quiz_typed_answer_keys",bankStart);
   const bank=migration.slice(bankStart,bankEnd);
   assert.equal((bank.match(/u31-en-beg-[0-9]{3}/g)||[]).length,20);
+  const englishRows=bank.split("\n").filter(line=>line.includes("u31-en-beg-"));
+  for(const row of englishRows) assert.equal(row.split("{{blank}}").length-1,2);
   const keyStart=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankEnd);
   const keyEnd=migration.indexOf(";\n\nupdate private.quiz_question_bank",keyStart);
   const keys=migration.slice(keyStart,keyEnd);
@@ -140,6 +142,8 @@ test("Chinese and Malay Beginner Quiz typed seeds also meet the private 20-item 
   for(const prefix of ["u31-zh-beg-","u31-ms-beg-"]) {
     const pattern=new RegExp(prefix+"[0-9]{3}","g");
     assert.equal((bank.match(pattern)||[]).length,20,prefix+" bank rows");
+    const rows=bank.split("\n").filter(line=>line.includes(prefix));
+    for(const row of rows) assert.equal(row.split("{{blank}}").length-1,2,prefix+" prompt markers");
     assert.equal((keys.match(pattern)||[]).length,20,prefix+" private keys");
   }
   assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
