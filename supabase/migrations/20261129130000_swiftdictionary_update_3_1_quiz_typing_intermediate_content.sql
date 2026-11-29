@@ -27,7 +27,7 @@ insert into private.quiz_question_bank(
 ('u31-en-int-016',1,'en','zh','i-word-families','word-formation','intermediate','Regular practice can lead to a steady {{blank}} in confidence.','持续练习可以让信心稳步{{blank}}。','en','u31-en-intermediate-word-formation','fill_blank',null,null,'A noun is needed after the adjective steady.','steady 后面需要名词。','draft'),
 ('u31-en-int-017',1,'en','zh','i-word-families','word-formation','intermediate','The report provides a useful {{blank}} of the survey results.','这份报告对调查结果作了有用的{{blank}}。','en','u31-en-intermediate-word-formation','fill_blank',null,null,'The sentence needs a noun meaning a brief account.','句中需要一个表示简要概述的名词。','draft'),
 ('u31-en-int-018',1,'en','zh','i-word-families','word-formation','intermediate','The instructions were written {{blank}} to avoid confusion.','说明写得很{{blank}}，以避免混淆。','en','u31-en-intermediate-word-formation','fill_blank',null,null,'An adverb describes how the instructions were written.','副词用来描述说明的撰写方式。','draft'),
-('u31-en-int-019',1,'en','zh','i-conditionals','conditional-sentences','intermediate','If the train is delayed, we {{blank}} the bus instead.','如果火车晚点，我们就改{{blank}}巴士。','en','u31-en-intermediate-conditional-sentences','fill_blank',null,null,'Use the first conditional for a real future possibility.','第一条件句用于真实的未来可能性。','draft'),
+('u31-en-int-019',1,'en','zh','i-conditionals','conditional-sentences','intermediate','If the train is delayed, we can {{blank}} the bus instead.','如果火车晚点，我们就改{{blank}}巴士。','en','u31-en-intermediate-conditional-sentences','fill_blank',null,null,'Use the first conditional for a real future possibility.','第一条件句用于真实的未来可能性。','draft'),
 ('u31-en-int-020',1,'en','zh','i-conditionals','conditional-sentences','intermediate','If I {{blank}} more time, I would join the course.','如果我{{blank}}更多时间，我就会参加这门课程。','en','u31-en-intermediate-conditional-sentences','fill_blank',null,null,'The second conditional uses a past-form verb in the if-clause.','第二条件句的 if 从句使用过去式动词。','draft');
 
 insert into private.quiz_typed_answer_keys(question_id,revision,answer_language_code,expected_answer,accepted_alternatives) values
@@ -36,11 +36,11 @@ insert into private.quiz_typed_answer_keys(question_id,revision,answer_language_
 ('u31-en-int-003',1,'en','had','{}'::text[]),
 ('u31-en-int-004',1,'en','for','{}'::text[]),
 ('u31-en-int-005',1,'en','was','{}'::text[]),
-('u31-en-int-006',1,'en','fill in','{}'::text[]),
-('u31-en-int-007',1,'en','put off','{}'::text[]),
-('u31-en-int-008',1,'en','look up','{}'::text[]),
-('u31-en-int-009',1,'en','take off','{}'::text[]),
-('u31-en-int-010',1,'en','take off','{}'::text[]),
+('u31-en-int-006',1,'en','complete','{}'::text[]),
+('u31-en-int-007',1,'en','postpone','{}'::text[]),
+('u31-en-int-008',1,'en','find','{}'::text[]),
+('u31-en-int-009',1,'en','depart','{}'::text[]),
+('u31-en-int-010',1,'en','remove','{}'::text[]),
 ('u31-en-int-011',1,'en','make','{}'::text[]),
 ('u31-en-int-012',1,'en','have','{}'::text[]),
 ('u31-en-int-013',1,'en','take','{}'::text[]),
@@ -49,7 +49,7 @@ insert into private.quiz_typed_answer_keys(question_id,revision,answer_language_
 ('u31-en-int-016',1,'en','improvement','{}'::text[]),
 ('u31-en-int-017',1,'en','summary','{}'::text[]),
 ('u31-en-int-018',1,'en','clearly','{}'::text[]),
-('u31-en-int-019',1,'en','will take','{}'::text[]),
+('u31-en-int-019',1,'en','take','{}'::text[]),
 ('u31-en-int-020',1,'en','had','{}'::text[]);
 
 update private.quiz_question_bank set status='approved'
