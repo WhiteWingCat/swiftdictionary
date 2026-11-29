@@ -5605,3 +5605,21 @@ Added private bank answer keys and immutable per-session key snapshots, typed an
 Automated verification: GitHub Actions run `46227708999` passed; Lesson typing 8/8, Quiz typing 7/7, full architecture/content suite 115/115, existing Malay Quiz validation and syntax/build checks passed.
 
 Boundaries and known gaps: no typed questions are currently selected into sessions; Phase 5 must add threshold-gated session-start selection once content is ready. The SQL normaliser uses ICU lowercasing plus common Latin full-fold exceptions, but complete Unicode default casefold parity remains unverified and is a Phase 6 release gate. No real browser, SQL migration execution or authenticated RPC integration test was run. The Supabase CLI is unavailable locally; the migration file was created with the repository's timestamp naming convention and remains unapplied. No staging or Live database was modified, no preview/deployment was made, and main remains unchanged. Staging DB approval is still required before Phase 6 database tests.
+
+
+## 2026-11-29 — U3.1 Phase 5 multilingual Lesson content checkpoint
+
+Phase 5 is underway on `feature/update-3.1-phase-4-quiz`. The current tested feature head is `f82e870de850e9a9858bdd881ba084dd531e6a27`.
+
+Completed this checkpoint:
+- Added 11 original English typing Lesson questions across three Beginner units.
+- Added 10 original Simplified Chinese typing Lesson questions across three Beginner units.
+- Added 10 original Malaysian Standard Malay typing Lesson questions across three Beginner units.
+- Added localized prompt and hint strings for the other supported translation languages and wired the Lesson renderer to follow the selected translation language.
+- Kept all existing multiple-choice lesson practice content unchanged. Each language independently meets the Phase 1 readiness minimum of 10 approved typed questions across three lesson units.
+
+Automated GitHub Actions run `46228715231` passed on the latest tested head: Lesson typing tests 8/8, Quiz typing tests 7/7, full architecture/content suite 118/118, syntax checks, Malay Quiz bank validation and Cloudflare build-routing checks. No real-browser/device/accessibility/IME test is claimed.
+
+Phase 5 is **not complete**. Remaining work includes preparing at least 20 distinct approved Quiz typed questions per language and difficulty, then adding threshold-gated typed selection to the English/Chinese/Malay session-start paths while preserving session size, source composition, topic diversity, reservations, no-repeat and allowance behaviour. Quiz answer keys must remain private and must not be placed in client-loaded content. The Phase 4 migration is still source-only and has not been executed or parsed against Postgres. Unicode case-fold parity and runtime security/logging checks remain release gates.
+
+No staging or Live Supabase database was accessed or modified. No migration was applied, no preview or deployment was created, and main/README/What's New remain unchanged. The staging preview gate remains: Phase 5 completion plus successful Phase 6 internal verification.
