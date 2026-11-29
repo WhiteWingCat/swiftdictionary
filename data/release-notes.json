@@ -2,16 +2,18 @@
   "currentVersion": "3.1.0",
   "title": "SwiftDictionary Update 3.1.0",
   "releasedAt": "2026-11-29",
-  "intro": "Multilingual typing practice arrives in Lessons and Quiz, with contextual prompts, saved responses and answer review.",
+  "intro": "Multilingual typing practice, account-level 16+ confirmation and stronger account privacy controls arrive in the Update 3.1 staging candidate.",
   "sections": {
     "added": [
       "One-blank typing practice is available in English, Simplified Chinese and Malaysian Standard Malay Lessons and Quiz.",
       "Typing questions include complete words, multi-word phrases and full-sentence practice, including Chinese expressions.",
-      "Quiz review compares your submitted typed answer with the expected answer and explains the result."
+      "Quiz review compares your submitted typed answer with the expected answer and explains the result.",
+      "A first-sign-in age confirmation asks account holders to confirm they are 16 or older. The choice is saved to the account; no date of birth or identity document is collected."
     ],
     "changed": [
       "Quiz typed answers can be saved and edited before final submission. After saving, the page confirms that the answer is saved and can be changed by typing again.",
-      "English typing examples use Isabella instead of the repeated name Maya."
+      "English typing examples use Isabella instead of the repeated name Maya.",
+      "Account hydration waits until the 16+ confirmation is complete. People who indicate they are under 16 are signed out."
     ],
     "fixed": [
       "Corrected Chinese typing prompts that previously accepted only a partial character where a complete expression was required, including 十二个月 and 星期二.",
