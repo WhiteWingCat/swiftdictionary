@@ -293,3 +293,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-11-28 — U3.0 regression corrections and validation](2026-11-28-u3-regression-corrections-and-validation.md) — records the 895/1,447 Chinese Flashcard Malay-definition recount, Quiz legacy translation override fix, Lesson option correction, exact commits, CI status and remaining authenticated/regression gates.
 - [2026-11-28 — U3.0 regression corrections and validation](2026-11-28-u3-regression-corrections-and-validation.md) — expanded with the deterministic Flashcard per-card review browser test, staging audit of the two historical Malay sessions missing snapshots, current private-table privilege checks and latest recovery point.
 - [2026-11-28 — U3.0 regression corrections and validation](2026-11-28-u3-regression-corrections-and-validation.md) — now includes the historical Flashcard partial-review fallback, migration/SQL/mock/browser coverage, and the requirement to pass CI before staging application.
+
+
+## 2026-11-29
+
+- [U3.0 completion and U3.1 Fill-in-the-Blank planning](2026-11-29-u3-0-completion-and-u3-1-planning.md) — reconciles the current main-branch 3.0.1 merge, marks U3.0 complete with deployment/database verification caveats, and starts U3.1 planning with the previously owner-confirmed typing-question scope.
