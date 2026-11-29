@@ -160,3 +160,16 @@ This section consolidates owner-reported observations from the Supabase and Clou
 - No numeric operator-controlled application-data retention periods are approved.
 
 **Evidence type:** Owner-reported dashboard observations plus current public provider documentation, 20 November 2026. No provider settings, deployments, database contents, user records or logs were modified or queried beyond the observations explicitly recorded above.
+
+
+## U3.1 typed-answer retention update — 29 November 2026
+
+| Data category | Active-system record / location | Deletion trigger or control | Backup / provider retention still to verify | Proposed decision |
+|---|---|---|---|---|
+| Lesson typed response text | Browser input and in-memory lesson state only; no raw response is sent to Supabase | Cleared when the page/lesson state is discarded; no separate server deletion is required for raw text | Browser/runtime memory lifetime is not a provider retention schedule | Do not persist raw Lesson answers |
+| Quiz typed response text | Transmitted to authenticated Supabase RPC for grading; held in browser page memory for immediate completed-Quiz comparison | Not stored in application database; browser memory is discarded on page reload/navigation | Exact Supabase API/function request logging and provider-side transient processing must be verified; do not assume request body is never logged | Keep raw response out of database and logs where configurable; do not invent a numeric retention period |
+| Quiz typed correctness result | `typed_is_correct` and `answered_at` on the user's private Quiz session-question record | Delete Learning History/account deletion according to the verified deletion implementation | Database backups and provider operations remain subject to provider retention | Retain only while the associated Quiz history is needed; numeric period remains unapproved |
+
+U3.1 does not retain the raw typed Quiz response in the database. This is distinct from existing multiple-choice Quiz data, which continues to include selected option IDs and question/session snapshots. A privacy notice must describe both accurately.
+
+**No numeric operator-controlled retention period has been approved by this update.** Provider API logs, Auth audit logs, database backups and browser-local data must remain separate categories in the final schedule.
