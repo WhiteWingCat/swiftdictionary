@@ -95,3 +95,12 @@ test("Chinese sentence typing prompt uses full-sentence placeholder guidance", (
   assert.ok(html.includes("isFullSentenceQuestion(q)"));
   assert.ok(html.includes("Type the complete Chinese sentence"));
 });
+
+test("duplicate Quiz typing examples are replaced with distinct contexts", () => {
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129190000_swiftdictionary_update_3_1_duplicate_quiz_content_replacements.sql"),"utf8");
+  assert.ok(migration.includes("u31-ms-beg-001"));
+  assert.ok(migration.includes("Pada pukul 1.00 tengah hari"));
+  assert.ok(migration.includes("u31-zh-beg-001"));
+  assert.ok(migration.includes("在走廊不小心撞到同学时"));
+  assert.ok(migration.includes("accepted_alternatives"));
+});
