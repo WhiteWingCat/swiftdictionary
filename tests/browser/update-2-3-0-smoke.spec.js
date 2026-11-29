@@ -687,6 +687,7 @@ window.__SWIFT_TEST_INITIAL_USER = ${JSON.stringify(initialUser)};`
         oauthCalls: [],
         tables: {
           profiles: [],
+          user_age_verifications: [],
           user_preferences: [],
           saved_words: [],
           user_entitlements: [],
@@ -700,6 +701,9 @@ window.__SWIFT_TEST_INITIAL_USER = ${JSON.stringify(initialUser)};`
           if (!user) return;
           if (!this.tables.profiles.some(row => row.user_id === user.id)) {
             this.tables.profiles.push({ user_id:user.id, display_name:"Test Learner", avatar_icon:"📘", saved_words:[] });
+          }
+          if (!this.tables.user_age_verifications.some(row => row.user_id === user.id)) {
+            this.tables.user_age_verifications.push({ user_id:user.id, confirmed_16_plus:true, policy_version:"2026-11-29-v1" });
           }
           if (!this.tables.user_preferences.some(row => row.user_id === user.id)) {
             this.tables.user_preferences.push({
@@ -790,6 +794,7 @@ window.__SWIFT_TEST_INITIAL_USER = { id: ${JSON.stringify(userId)}, email: ${JSO
         ],
         tables: {
           profiles: [],
+          user_age_verifications: [{ user_id: ${JSON.stringify(userId)}, confirmed_16_plus: true, policy_version: "2026-11-29-v1" }],
           saved_words: [],
           user_preferences: [{
             user_id: ${JSON.stringify(userId)},
