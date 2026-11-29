@@ -632,7 +632,7 @@ begin
   loop
     select count(distinct b.question_id)::integer into v_bank_count
     from private.quiz_question_bank b
-    join public.learning_content_catalog c
+    join private.learning_content_catalog c
       on c.activity_type='permanent_lesson'
      and c.content_id=b.source_lesson_id
      and c.language_code=b.learning_language_code
@@ -669,7 +669,7 @@ begin
 
       select b.* into v_candidate
       from private.quiz_question_bank b
-      join public.learning_content_catalog c
+      join private.learning_content_catalog c
         on c.activity_type='permanent_lesson'
        and c.content_id=b.source_lesson_id
        and c.language_code=b.learning_language_code
