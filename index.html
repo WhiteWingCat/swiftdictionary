@@ -2186,6 +2186,7 @@ function lessonTypedPractice(x){
   const readiness=typing.readiness(allLessonsForTypedReadiness(),course);
   return readiness.ready?typing.approvedForLesson(x,course):[];
 }
+function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
     const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
     const el=id=>document.getElementById(id);
@@ -2311,9 +2312,9 @@ function lessonTopicKey(x){
       const typedPracticeHtml=typedQs.map((q,i)=>{
         const stateIndex=qs.length+i;
         const promptParts=q.prompt.split("{{blank}}");
-        const promptHtml=lessonRenderText(promptParts[0])+'<span class="lesson-typed-blank"><input class="lesson-typed-answer" id="lessonTypedAnswer'+i+'" type="text" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="'+escapeHTML((course==="zh"?"第 "+(i+1)+" 题缺失词语答案":"Missing word for typing question "+(i+1)))+'" value="'+escapeHTML(ls.typedDrafts[i]||"")+'" /></span>'+lessonRenderText(promptParts[1]);
-        const hint=q.hint?'<p class="lesson-typed-hint" id="lessonTypedHint'+i+'"'+(ls.practiceFirstTry[stateIndex]===false?'':' hidden')+'><strong>'+(course==="zh"?"提示：":"Hint: ")+'</strong>'+lessonRenderText(q.hint)+'</p>':"";
-        return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'"><h4 class="lesson-question-title">'+(i+qs.length+1)+'. '+promptHtml+'</h4><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+(course==="zh"?"检查答案":"Check answer")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
+        const promptHtml=lessonRenderText(promptParts[0])+'<span class="lesson-typed-blank"><input class="lesson-typed-answer" id="lessonTypedAnswer'+i+'" type="text" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="'+escapeHTML(lessonTypingCopy("Missing word for typing question "+(i+1),"第 "+(i+1)+" 题缺失词语答案","第 "+(i+1)+" 题缺失词语答案"))+'" value="'+escapeHTML(ls.typedDrafts[i]||"")+'" /></span>'+lessonRenderText(promptParts[1]);
+        const hint=q.hint?'<p class="lesson-typed-hint" id="lessonTypedHint'+i+'"'+(ls.practiceFirstTry[stateIndex]===false?'':' hidden')+'><strong>'+lessonTypingCopy("Hint: ","提示：","提示：")+'</strong>'+lessonRenderText(q.hint)+'</p>':"";
+        return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'"><h4 class="lesson-question-title">'+(i+qs.length+1)+'. '+promptHtml+'</h4><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+lessonTypingCopy("Check answer","检查答案","Semak jawapan")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
       }).join("");
       const practiceBox='<div class="lesson-practice-box"><h3>'+(zh?"练习":"Practice")+'</h3><p class="lesson-practice-intro">'+(zh?"完成所有题目并答对，才能结束本课。":"Answer each question correctly. You can retry a question at any time.")+'</p><div class="lesson-practice-progress"><span>'+(zh?"练习进度":"Practice progress")+'</span><strong id="lessonPracticeProgress">0 / '+practiceTotal+' correct</strong></div>'+qs.map((q,i)=>{const compactAnswers=q.options.every(o=>String(o&&typeof o==="object"?(o.zh||o.en||""):o).length<=24);return '<div class="lesson-question" role="group" aria-labelledby="lessonQuestionTitle'+i+'"><h4 class="lesson-question-title" id="lessonQuestionTitle'+i+'">'+(i+1)+'. '+lessonRenderText(q.q)+'</h4><div class="lesson-answer-options'+(compactAnswers?' compact':'')+'">'+q.options.map((o,j)=>'<label><input type="radio" name="lessonAnswer'+i+'" value="'+j+'"> '+lessonRenderText(o)+'</label>').join("")+'</div><button class="secondary-button check-lesson-answer" type="button" data-question="'+i+'">'+(zh?"检查答案":"Check answer")+'</button><p class="lesson-question-feedback" id="lessonAnswerFeedback'+i+'" role="status"></p></div>';}).join("")+typedPracticeHtml+'</div>';
       const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
@@ -2363,7 +2364,7 @@ function lessonTopicKey(x){
             el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
             el("lessonCompletionState").classList.remove("is-ready");
             el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent="○";
-            el("lessonFinishNote").textContent=course==="zh"?"答案已更改，请重新检查。":"Answer changed. Check it again to update your progress.";
+            el("lessonFinishNote").textContent=lessonTypingCopy("Answer changed. Check it again to update your progress.","答案已更改，请重新检查。","Jawapan telah diubah. Semak semula untuk mengemas kini kemajuan anda.");
           }else if(feedback&&current.valid&&current.value!==checked){
             feedback.textContent="";
             input.removeAttribute("aria-invalid");
@@ -2375,7 +2376,7 @@ function lessonTopicKey(x){
         const input=document.getElementById("lessonTypedAnswer"+i),feedback=el("lessonTypedFeedback"+i);
         const result=window.SwiftLessonTyping.evaluate(input?.value??"",q.answer,q.acceptedAnswers,course);
         if(!result.valid){
-          feedback.textContent=result.reason==="too-long"?(course==="zh"?"答案不能超过 128 个字符。":"Keep your answer within 128 Unicode characters."):(course==="zh"?"请输入答案。":"Enter an answer first.");
+          feedback.textContent=result.reason==="too-long"?lessonTypingCopy("Keep your answer within 128 Unicode characters.","答案不能超过 128 个字符。","Jawapan tidak boleh melebihi 128 aksara Unicode."):lessonTypingCopy("Enter an answer first.","请输入答案。","Masukkan jawapan dahulu.");
           feedback.style.color="#f0a0a0";
           return;
         }
@@ -2390,13 +2391,13 @@ function lessonTopicKey(x){
         }
         ls.practicePassed[stateIndex]=correct;
         input.setAttribute("aria-invalid",correct?"false":"true");
-        feedback.textContent=correct?(course==="zh"?"正确，做得好！":"Correct — well done."):(course==="zh"?"还不正确。请再试一次。":"Not quite. Try again.");
+        feedback.textContent=correct?lessonTypingCopy("Correct — well done.","正确，做得好！","Betul — bagus!"):lessonTypingCopy("Not quite. Try again.","还不正确。请再试一次。","Belum tepat. Cuba lagi.");
         feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
         const hint=el("lessonTypedHint"+i);
         if(!correct&&hint)hint.hidden=false;
         const passed=ls.practicePassed.filter(Boolean).length;
         el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonFinishNote").textContent=done?(course==="zh"?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(course==="zh"?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(course==="zh"?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
+        el("lessonFinishNote").textContent=done?lessonTypingCopy("This lesson is already completed. You can revisit it at any time.","本课已完成，你可以随时重新学习。","Pelajaran ini telah selesai. Anda boleh mengulang kajinya pada bila-bila masa."):passed===practiceTotal?lessonTypingCopy("All answers correct. Saving your lesson progress…","全部答对！正在保存课程进度……","Semua jawapan betul! Kemajuan pelajaran sedang disimpan…"):lessonTypingCopy("Answer every practice question correctly to complete the lesson.","请正确完成所有练习题。","Jawab semua soalan latihan dengan betul untuk melengkapkan pelajaran.");
         el("lessonCompletionState").classList.toggle("is-ready",passed===practiceTotal||done);
         el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done?"✓":passed===practiceTotal?"✓":"○";
         if(passed===practiceTotal&&!ls.completing){if(done)void saveCompletedLessonPractice(x);else void completeLesson(x);}
@@ -3010,7 +3011,7 @@ async function completeLesson(x){
         const practiceHtml=practice.map((question,index)=>'<article class="lesson-question"><h4 class="lesson-question-title">'+(index+1)+'. '+lessonRenderText(question.q)+'</h4><ol class="lesson-review-options">'+question.options.map((option,optionIndex)=>'<li class="'+(optionIndex===question.answer?'is-correct':'')+'">'+lessonRenderText(option)+(optionIndex===question.answer?'<small>'+(zh?'正确答案':'Correct answer')+'</small>':'')+'</li>').join("")+'</ol></article>').join("")+typedPractice.map((question,index)=>{
           const parts=question.prompt.split("{{blank}}");
           const prompt=lessonRenderText(parts[0])+'<strong class="lesson-typed-review-answer">'+lessonRenderText(question.answer)+'</strong>'+lessonRenderText(parts[1]);
-          return '<article class="lesson-question lesson-typed-question"><h4 class="lesson-question-title">'+(practice.length+index+1)+'. '+prompt+'</h4><p class="muted-note">'+(zh?'参考答案':'Expected answer')+': '+lessonRenderText(question.answer)+'</p></article>';
+          return '<article class="lesson-question lesson-typed-question"><h4 class="lesson-question-title">'+(practice.length+index+1)+'. '+prompt+'</h4><p class="muted-note">'+lessonTypingCopy('Expected answer','参考答案','Jawapan yang dijangka')+': '+lessonRenderText(question.answer)+'</p></article>';
         }).join("");
         const topic=targetCourse==="zh"?lessonRenderText(lesson.topicDisplay):escapeHTML(field("topic")||"");
         const html='<article class="dashboard-lesson-review"><span class="lesson-review-complete">'+(zh?"已完成 · 只读复习":"Completed · Read-only review")+'</span><p class="eyebrow">'+escapeHTML(difficulty.toUpperCase())+' · '+topic+'</p><h2>'+lessonRenderText(field("title"))+'</h2><p class="page-intro">'+lessonRenderText(field("summary"))+'</p><div class="lesson-content-box"><h3>'+(zh?"本课目标":"What you will learn")+'</h3><ul>'+points+'</ul><h3>'+(zh?"讲解":"Explanation")+'</h3>'+explanationHtml+breakdownHtml+'<h3>'+(zh?"语境例句":"Examples in context")+'</h3>'+examples+'<h3>'+(zh?"常见错误":"Common mistakes")+'</h3><ul>'+mistakes+'</ul><h3>'+(zh?"练习题":"Practice questions")+'</h3><p class="muted-note">'+(zh?"只读复习：显示正确答案，不会重新提交练习或更改进度。":"Read-only review: correct answers are shown. No practice is resubmitted and progress is unchanged.")+'</p>'+practiceHtml+'</div></article>';
