@@ -84,7 +84,7 @@ test("Intermediate Quiz answer keys remain server-side and are not copied into c
 test("Chinese Quiz feedback migration provides complete pinyin and sentence-typing sets", () => {
   const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129180000_swiftdictionary_update_3_1_chinese_typing_feedback.sql"),"utf8");
   assert.equal((migration.match(/\('u31-zh-(?:beg|int|adv)-\d{3}'/g)||[]).length,60);
-  assert.equal((migration.match(/'u31-zh-sentence-(?:en|ms)-00[123]'/g)||[]).length,6);
+  assert.equal((migration.match(/'u31-zh-sentence-(?:en|ms)-00[123]'/g)||[]).length,12);
   assert.ok(migration.includes("prompt_pinyin"));
   assert.ok(migration.includes("A year has ten plus {{blank}} months."));
   assert.ok(migration.includes("Setahun mempunyai sepuluh tambah {{blank}} bulan."));
