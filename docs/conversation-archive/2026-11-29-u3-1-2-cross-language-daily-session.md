@@ -57,3 +57,12 @@ PR #24 is still open and mergeable at `c29ba73f2704134b452b181711db5e82f773ada9`
 The separate production hygiene PR #25 is open and mergeable at `e6708d42fe0738258887760f2e422b92843bb36d`. All application-relevant checks passed, including the new production artifact pruning and architecture tests; Cloudflare Pages preview passed. Only the same retired Workers Builds integration failed. No production deployment or database change has occurred.
 
 Both PRs await explicit owner approval before merge. If approved, merge PR #24 first, then verify PR #25 against the updated main before merging the cleanup.
+
+
+## Final latest-head verification — 2026-11-29
+
+Rechecked PR #24 head `c29ba73f2704134b452b181711db5e82f773ada9` directly. All 17 check runs have completed. All application-relevant checks passed: local Supabase Auth/RPC integration, Quiz DB foundation, active Cloudflare Pages deployment preview, Chromium mock Flashcards, Flashcards, Quiz typing/security/content regression, PostgreSQL migration/allowance, 16+ age-gate accessibility/account flow, Supabase CLI Auth compatibility, Chinese dictionary static/Chromium checks, PostgreSQL ACL regression, Cloudflare build routing, browser regression smoke and U2.7 lesson-start allowance. The only failed check is `Workers Builds: swiftdictionary-testing`, a retired integration unrelated to the active Pages project. The GitHub status endpoint has no conventional status entries; GitHub Actions check runs are complete.
+
+PR #24 remains open and mergeable. The branch preview deployed successfully. No Supabase migration or production database mutation is required. No merge or production deployment has occurred.
+
+PR #25 was also rechecked at `e6708d42fe0738258887760f2e422b92843bb36d`; its application-relevant checks and Cloudflare Pages preview passed, with only the same retired Workers Builds failure. However, PR #25 is based on the same older main as PR #24 and overlaps README/build/workflow files. It must be rebased and retested after PR #24 is merged, preserving the 3.1.2 release entry, cache-busting version and U3.1.2 workflow trigger.
