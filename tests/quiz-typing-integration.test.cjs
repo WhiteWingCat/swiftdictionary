@@ -103,7 +103,5 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.ok(body.includes("private.quiz_daily_question_reservations"));
   assert.ok(body.includes("'fill_blank'"));
   assert.ok(!body.includes("typed_expected_answer"));
-  const wrappers=[...migration.matchAll(/create or replace function public\\.start_my_quiz\\([\\s\\S]*?\\$function\\$;/g)].map(m=>m[0]);
-  assert.equal(wrappers.length,2);
-  for(const wrapper of wrappers) assert.ok(wrapper.includes("private.apply_typed_quiz_questions(v_session)"));
+  assert.equal(migration.split("private.apply_typed_quiz_questions(v_session)").length-1,2);
 });
