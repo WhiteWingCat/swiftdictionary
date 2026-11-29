@@ -76,3 +76,8 @@ Owner approved the planned sequence. PR #24 was squash-merged into `main` as `ad
 ## Production deployment confirmation — 2026-11-29
 
 PR #24 was squash-merged as `adfb776296965404d85e2b2a591136cae5a791f0`. Its merge-triggered GitHub Pages workflow deploy check and the active Cloudflare Pages check both completed successfully. The production branch now contains the 3.1.2 cross-language session recovery fix. No Live Supabase migration was required.
+
+
+### README and final Pages status
+
+The README release label was corrected from "Hotfix candidate" to "Current production release" after merge verification. README-only commit: `fc542722c57678d5df5bde26c96713a4fdce29e1`. Its build and active Cloudflare Pages checks both passed. The current main head after this release-status correction is `fc542722c57678d5df5bde26c96713a4fdce29e1`.
