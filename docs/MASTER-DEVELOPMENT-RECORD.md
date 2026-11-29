@@ -5623,3 +5623,21 @@ Automated GitHub Actions run `46228715231` passed on the latest tested head: Les
 Phase 5 is **not complete**. Remaining work includes preparing at least 20 distinct approved Quiz typed questions per language and difficulty, then adding threshold-gated typed selection to the English/Chinese/Malay session-start paths while preserving session size, source composition, topic diversity, reservations, no-repeat and allowance behaviour. Quiz answer keys must remain private and must not be placed in client-loaded content. The Phase 4 migration is still source-only and has not been executed or parsed against Postgres. Unicode case-fold parity and runtime security/logging checks remain release gates.
 
 No staging or Live Supabase database was accessed or modified. No migration was applied, no preview or deployment was created, and main/README/What's New remain unchanged. The staging preview gate remains: Phase 5 completion plus successful Phase 6 internal verification.
+
+
+## 2026-11-29 — U3.1 Phase 5 Quiz selection integration checkpoint
+
+Phase 5 work now continues on `feature/update-3.1-phase-5-content`, based on Phase 4 tested head `f82e870de850e9a9858bdd881ba084dd531e6a27`. Latest tested feature head: `2b0c7cc100f8826b51043c1d63fb6c23f5fc0107`.
+
+In addition to the Lesson content already recorded in the Phase 5 checkpoint, the feature branch now contains a threshold-gated Quiz selection helper in the existing U3.1 migration source:
+- The two public `start_my_quiz` overloads route newly created sessions through the helper; existing active sessions are returned unchanged.
+- A learning-language/translation-language/source-difficulty combination is eligible only with at least 20 distinct approved typed questions linked to active permanent lesson catalogue records.
+- The helper replaces up to 20% of eligible `knowledge` slots (at least one if eligible slots exist) with typed items from the same source difficulty and topic. This preserves the session size, source composition, topic distribution, required word-definition/Chinese-translation items, and reservation/no-repeat behaviour.
+- Session ownership and lock ordering are retained; the helper is idempotent and relies on the private Phase 4 answer-key snapshot trigger.
+- The legacy one-argument English start route uses the current language-aware private implementation.
+
+**Quiz typed content is still missing.** No approved Quiz fill-blank records have been seeded, so the selector is intentionally dormant. The remaining Phase 5 work is to prepare the 20-item bank for every language/difficulty/translation variant, store answer keys only in the private table, and run content validation.
+
+GitHub Actions run `46229269929` passed on the latest tested head: Lesson typing 8/8, Quiz typing 8/8, full architecture/content suite 119/119, syntax checks, Malay Quiz validation and Cloudflare build-routing checks.
+
+The migration is source-only and has not been parsed or executed against PostgreSQL. No authenticated RPC/session issuance, staging DB test, real browser/device/IME/accessibility test or end-to-end raw-answer logging test has been performed. No staging/Live database was accessed or changed. Main remains unchanged at `a303ed30cce32f271e10369783caa45103e579ae`; no preview or deployment was made.
