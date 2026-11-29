@@ -59,3 +59,17 @@ Reconciled cleanup head: `b9031edb40133a14595f6a77847a72b491ef1842`.
 The combined README contains the 3.1.2 hotfix release entry plus the production artifact hygiene note. The build script retains `daily-learning.js?v=3.1.2-r1` and adds production-only pruning. The workflow retains the U3.1.2 branch trigger and drops the obsolete QA-panel syntax check. GitHub now reports the PR as mergeable. Cloudflare Pages preview passed; the remaining application checks are still running. Do not merge until they finish successfully.
 
 No Supabase migration is required for either PR. The production cleanup has not yet been merged.
+
+
+## Merge and production verification — 2026-11-29
+
+PR #25 was squash-merged as `b467aeb1d219233a9cb459236fd4d8568bd55e05`; this is the verified current `main` head. All 15 application-relevant checks on the reconciled cleanup head passed, including the active Cloudflare Pages preview and build-routing/pruning regression. The only failed check was the retired Workers Builds integration for `swiftdictionary-testing`. The merge-triggered Cloudflare Pages production check completed successfully.
+
+Verified production-branch content:
+- README contains the 3.1.2 release entry and production hygiene note.
+- `data/release-notes.json` reports `currentVersion: 3.1.2` and includes the Daily Learning cross-language session fix in What's New.
+- `build.sh` retains the `daily-learning.js?v=3.1.2-r1` cache version and prunes development/test/source assets only for the production build.
+- The obsolete QA bridge and script are absent from `index.html`; the production build removes the preview-only mock adapter script tag and file.
+- Runtime assets and public legal notices are retained; source materials remain in Git for development and future planned implementation.
+
+No Supabase migration was required. The one-time production asset hygiene audit is complete; no recurring blanket unused-code scan is needed.
