@@ -3778,8 +3778,12 @@ async function completeLesson(x){
       catch(error){quizStatus("Could not restore the saved Quiz: "+error.message,true);}
     }
     async function quizMove(position){
-      const s=quizPageState.session;if(!s||quizPageState.saving)return;
+      const s=quizPageState.session,q=quizCurrentQuestion();if(!s||!q||quizPageState.saving)return;
       const next=Math.max(1,Math.min(s.question_count,position));if(next===s.current_position)return;
+      if(window.SwiftQuizTyping?.isTypedQuestion(q)){
+        const draft=quizEl("quizTypedAnswer")?.value||"";
+        if(draft.trim()){quizStatus("Save your typed answer before moving to another question.",true);quizEl("quizTypedAnswer")?.focus();return;}
+      }
       const direction=next>s.current_position?"next":"previous";
       try{await quizSaveCurrent(next);quizPageState.session.current_position=next;quizRenderSession(direction);}
       catch{}
