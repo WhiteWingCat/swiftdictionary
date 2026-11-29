@@ -31,20 +31,20 @@
       target: window.SWIFT_CHINESE_LESSONS,
       lessons: {
         "zh-b-greetings-introductions": [
-          ["zh-b-greetings-01","别人说“谢谢”时，可以回答“不{{blank}}”。","客气","这是常见的礼貌回应。"],
-          ["zh-b-greetings-02","初次见面时，可以说“很高{{blank}}认识你”。","兴","“高兴”表示愉快。"],
-          ["zh-b-greetings-03","询问近况时，可以说“你{{blank}}吗？”","好","这是常见的问候句式。"],
-          ["zh-b-greetings-04","介绍自己的名字时，可以说“我{{blank}}李明”。","叫","用这个动词说明姓名。"]
+          ["zh-b-greetings-01","同学帮你捡起掉在地上的书，你可以说：“不{{blank}}。”","客气","这是接受感谢时常用的礼貌回应。""],
+          ["zh-b-greetings-02","主持人介绍两位新同事认识时，其中一人可以说：“很高{{blank}}认识你。”","兴","“高兴”表示见面时感到愉快。""],
+          ["zh-b-greetings-03","早上在办公室遇见同事时，你可以问：“你{{blank}}吗？”","好","这是询问对方近况的常见问候。""],
+          ["zh-b-greetings-04","新同学向班级介绍自己时说：“我{{blank}}李明。”","叫","这个动词用于说明一个人的名字。""]
         ],
         "zh-b-numbers-dates-time": [
-          ["zh-b-time-01","一年有十{{blank}}个月。","二","十加二组成十二。"],
-          ["zh-b-time-02","星期一的下一天是星期{{blank}}。","二","按星期顺序往后数一天。"],
-          ["zh-b-time-03","晚上十二点也可以说“夜里{{blank}}点”。","零","十二点对应零点。"]
+          ["zh-b-time-01","日历上，一年有十{{blank}}个月，而不是十一个月。","二","把十和缺少的数合起来，组成十二。""],
+          ["zh-b-time-02","如果今天是星期一，明天就是星期{{blank}}。","二","按照星期的顺序向后数一天。""],
+          ["zh-b-time-03","24 小时制的时间显示 00:00，也就是夜里{{blank}}点。","零","24 小时制用零点表示午夜。""]
         ],
         "zh-b-pronouns-basic-sentences": [
-          ["zh-b-pronoun-01","“我”和“你”都是人称{{blank}}词。","代","它们用来指代说话者或听话者。"],
-          ["zh-b-pronoun-02","“他们”通常指多个{{blank}}。","人","这个词表示一群人。"],
-          ["zh-b-pronoun-03","“她”通常用来指女性；“他”通常用来指{{blank}}性。","男","注意这两个代词的常见书写区别。"]
+          ["zh-b-pronoun-01","在“我来帮你”这句话里，“我”和“你”都是人称{{blank}}词。","代","这类词用来代替人物名称或身份。""],
+          ["zh-b-pronoun-02","老师说“他们已经到教室了”，这里的“他们”指多个{{blank}}。","人","这个词在此指一群人。""],
+          ["zh-b-pronoun-03","写人物介绍时，“她”指女性，而“他”通常指{{blank}}性。","男","注意这两个代词常见的书写区别。""]
         ]
       }
     },
@@ -52,20 +52,20 @@
       target: window.SWIFT_MALAY_LESSONS,
       lessons: {
         "ms-b-greetings": [
-          ["ms-b-greetings-01","Pada waktu pagi, kita mengucapkan “Selamat {{blank}}”.","pagi","Gunakan sapaan yang sesuai pada awal hari."],
-          ["ms-b-greetings-02","“Terima kasih” boleh dibalas dengan “Sama-{{blank}}”.","sama","Ini ialah ungkapan balasan yang sopan."],
-          ["ms-b-greetings-03","Soalan “Apa khabar?” bertujuan bertanya tentang {{blank}} seseorang.","keadaan","Fikirkan perkara yang ingin diketahui melalui sapaan itu."],
-          ["ms-b-greetings-04","“Selamat malam” digunakan pada waktu {{blank}}.","malam","Sapaan ini sepadan dengan waktu selepas petang."]
+          ["ms-b-greetings-01","Apabila tiba di pejabat pada awal hari, kita menyapa rakan dengan “Selamat {{blank}}”.","pagi","Pilih sapaan yang sesuai untuk waktu sebelum tengah hari."],
+          ["ms-b-greetings-02","Selepas menerima bantuan jiran, anda boleh membalas “Sama-{{blank}}” apabila dia mengucapkan terima kasih.","sama","Lengkapkan ungkapan balasan yang sopan."],
+          ["ms-b-greetings-03","Apabila bertanya “Apa khabar?”, kita ingin mengetahui {{blank}} seseorang.","keadaan","Perkataan ini merujuk kepada situasi atau kesihatan seseorang."],
+          ["ms-b-greetings-04","Sebelum pulang selepas makan malam, kita boleh mengucapkan “Selamat {{blank}}”.","malam","Pilih sapaan yang sesuai pada penghujung hari."]
         ],
         "ms-b-personal-information": [
-          ["ms-b-personal-01","Untuk memperkenalkan nama, kita boleh berkata “Nama {{blank}} Aina”.","saya","Ungkapan ini bermaksud “My name is Aina”."],
-          ["ms-b-personal-02","“Saya tinggal {{blank}} Shah Alam” menyatakan tempat kediaman.","di","Gunakan kata sendi yang menunjukkan lokasi."],
-          ["ms-b-personal-03","“Saya berasal {{blank}} Johor” menyatakan tempat asal.","dari","Kata sendi ini membawa maksud “from”."],
+          ["ms-b-personal-01","Semasa memperkenalkan diri kepada kelas baharu, Aina berkata, “Nama {{blank}} Aina.”","saya","Kata ganti nama ini merujuk kepada orang yang sedang bercakap."],
+          ["ms-b-personal-02","Dalam borang alamat, Aina menulis, “Saya tinggal {{blank}} Shah Alam.”","di","Kata sendi ini menunjukkan lokasi tempat tinggal."],
+          ["ms-b-personal-03","Apabila ditanya tentang negeri asal, Farid menjawab, “Saya berasal {{blank}} Johor.”","dari","Kata sendi ini menunjukkan tempat seseorang datang."],
         ],
         "ms-b-basic-sentence-order": [
-          ["ms-b-order-01","Ayat penyata lazimnya mempunyai subjek dan {{blank}}.","predikat","Bahagian ini memberikan maklumat tentang subjek."],
-          ["ms-b-order-02","Dalam ayat “Kakak memasak nasi”, perkataan “Kakak” ialah {{blank}}.","subjek","Kenal pasti pihak yang melakukan perbuatan."],
-          ["ms-b-order-03","Ayat “Adik tidur” sudah lengkap kerana mempunyai subjek dan {{blank}}.","predikat","Kata kerja memberikan maklumat tentang subjek."]
+          ["ms-b-order-01","Dalam tatabahasa, bahagian selepas subjek yang menerangkan subjek dikenali sebagai {{blank}}.","predikat","Istilah ini melengkapkan struktur asas ayat penyata."],
+          ["ms-b-order-02","Dalam ayat “Kakak memasak nasi untuk keluarga”, perkataan “Kakak” ialah {{blank}}.","subjek","Kenal pasti perkara atau orang yang diterangkan dalam ayat."],
+          ["ms-b-order-03","Dalam ayat ringkas “Adik tidur”, perkataan “tidur” membentuk bahagian {{blank}}.","predikat","Bahagian ini menyatakan sesuatu tentang subjek."]
         ]
       }
     }
