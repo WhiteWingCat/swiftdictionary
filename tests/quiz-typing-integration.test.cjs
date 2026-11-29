@@ -191,3 +191,39 @@ test("Chinese Malay-support Quiz variants also require complete expressions",()=
  assert.ok(migration.includes("Setahun mempunyai"));
  assert.ok(migration.includes("selepas hari Isnin"));
 });
+
+
+test("Quiz typed-answer save confirmation keeps the learner's editable draft",()=>{
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
+  assert.ok(html.includes("quizPageState.typedAnswersForReview?.[q.question_id]||''"));
+  assert.ok(html.includes("typedAnswersForReview={...(quizPageState.typedAnswersForReview||{}),[q.question_id]:submittedAnswer}"));
+});
+
+test("completed Quiz review compares the submitted response with the canonical expected answer",()=>{
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes("const submittedTypedAnswer=quizPageState.typedAnswersForReview?.[q.question_id]"));
+  assert.ok(html.includes("<strong>Your answer</strong>"));
+  assert.ok(html.includes("<strong>Expected answer</strong>"));
+  assert.ok(html.includes("q.typed_expected_answer"));
+  assert.ok(html.includes("Your submitted answer is not available in this browser session."));
+});
+
+test("Chinese complete-expression Quiz corrections cover English and Malay support variants",()=>{
+  const english=fs.readFileSync(path.join(root,"supabase/migrations/20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql"),"utf8");
+  const malay=fs.readFileSync(path.join(root,"supabase/migrations/20261129251000_swiftdictionary_update_3_1_chinese_malay_complete_expression_answers.sql"),"utf8");
+  for(const migration of [english,malay]){
+    assert.ok(migration.includes("'十二个月'"));
+    assert.ok(migration.includes("'星期二'"));
+    assert.ok(migration.includes("prompt_pinyin"));
+  }
+});
+
+test("answer-revealing staging QA RPCs are no longer executable through the authenticated API",()=>{
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129252000_swiftdictionary_update_3_1_revoke_quiz_typing_qa_rpcs.sql"),"utf8");
+  assert.ok(migration.includes("revoke execute on function public.check_my_quiz_typing_qa_answer(text,text) from authenticated"));
+  assert.ok(migration.includes("revoke execute on function public.get_my_quiz_typing_qa_questions(text,text,text) from authenticated"));
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(!html.includes('quizCall("check_my_quiz_typing_qa_answer"'));
+  assert.ok(!html.includes('quizCall("get_my_quiz_typing_qa_questions"'));
+});
