@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1 — Fill-in-the-Blank Planning
 
-**Status:** U3.1 Phase 5 content and the earlier Phase 6 staging/RPC verification are complete. A further owner-feedback correction batch is implemented on `feature/update-3.1-phase-5-content`; the Chinese complete-expression Quiz migration is applied and verified on staging. Final-head regression and refreshed Pages deployment confirmation are pending. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
+**Status (29 November 2026):** U3.1 implementation, staging migrations, owner feedback fixes and automated Phase 6 validation are complete on latest feature head `dae1267c2a83648249d9c51b3c800bf99492a129`. Latest U3.1 regression passed 155/155, Cloudflare routing guard passed, and Cloudflare Pages deployed the latest head successfully at `https://f1649fe2.swiftdictionary.pages.dev`. U2.9 cross-version checks have passed; U2.3/U2.5/U2.6/U2.7 and the latest broad Quiz DB/browser workflow are still running on this head. Pre-merge hardening adds accessible Lesson typing question grouping, keyboard focus trapping/restoration in What's New, and U3.1 README/release notes. Legal/DPIA drafts have been updated on the documentation branch. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
 
 ## 1. Goal
 
@@ -821,3 +821,40 @@ Latest feature head `508c30f225cf5a8c357a9e58318eb759347e5071` passed the full a
 Staging audit: 441 approved typed Quiz records and 441 private keys, zero invalid blank counts, zero missing Chinese pinyin. Full Chinese answers and multiword English/Malay sentences pass server normalization; partial `二` is rejected for the corrected Chinese questions. QA answer-revealing RPC grants are revoked for anon/authenticated. No production resources changed.
 
 Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chinese IME/accessibility acceptance and Malaysia PDPA/security pre-publication review. PR #22 remains review-only/unmerged; production/main changes require explicit owner approval.
+
+
+## 12. Phase 7 — pre-merge hardening and release gates (29 November 2026)
+
+### Completed technical work
+- Lesson typing question markup now exposes a labelled question group, a programmatic input name and an associated live feedback region. The visual inline blank remains intact.
+- Added automated accessibility regression checks for Lesson/Quiz input labels, group naming, live feedback, visible keyboard focus, reduced-motion styles and no implicit form submission.
+- The What's New dialog now traps Tab/Shift+Tab focus within the dialog and restores focus to the invoking control when closed.
+- README documents Update 3.1 as a staging-only release candidate, not a production release.
+- Versioned What's New content is prepared for 3.1.0 and its manifest cache key is refreshed.
+- Latest U3.1 CI on head dae1267 passed Lesson typing 13/13, Quiz typing 19/19 and architecture/content 155/155. Cloudflare routing guard passed. Latest Pages deployment succeeded at https://f1649fe2.swiftdictionary.pages.dev.
+
+### Current regression status on latest head
+- U2.9 English dictionary QA: passed.
+- U2.3 allowances/Dashboard, U2.5 Flashcards, U2.6 ACL and U2.7 Chinese dictionary checks: running at last status inspection.
+- Broad Quiz database foundation/Auth/RPC/browser regression: running at last status inspection. The previous test-equivalent run passed PostgreSQL foundation, authenticated Quiz 26/26, signed-out Flashcards/Preferences 7/7, Lessons allowance/Daily Learning 2/2, Chinese dictionary 6/6 and local security advisor.
+- Owner manual browser/device/Chinese IME/assistive-technology acceptance is not replaced by static tests or CI.
+
+### PDPA, privacy and security preparation
+- Updated the bilingual Privacy Notice working draft for U3.1 typed-answer processing. Lesson raw responses remain browser-side; Quiz raw responses are transiently processed by an authenticated RPC and not stored in application tables; correctness and answer timestamp are stored; the browser keeps response text only in page memory for immediate review.
+- Updated Terms, retention schedule, legal approval register, DPIA screening and incident playbook.
+- Created a full DPIA working draft at docs/reference/FULL-DPIA-DRAFT-2026-11-29.md. It is not approved and is not legal advice.
+- Read-only production/staging security checks: 13/13 public tables have RLS in each project; direct SELECT on private tables is absent for anon/authenticated (production 0/14, staging 0/16); anon has no private-schema USAGE, while authenticated has USAGE for the RPC wrapper design. The PostgREST/Data API exposed-schema setting still needs owner verification to confirm private is excluded.
+- Security advisor INFO notices remain (10 production, 12 staging); leaked-password protection remains WARN and was previously deferred by owner. No production settings/migrations changed.
+- Production Supabase currently has no Edge Functions; the delete-account Edge Function is active as version 3 in staging only. Production self-service account deletion is not operational and must not be promised until separately approved, deployed and tested.
+
+### Remaining before merge preparation
+1. Finish the latest-head cross-version and broad Quiz database/browser workflows; fix any failures before treating Phase 6 as final.
+2. Owner manually tests the latest preview, including Chinese IME candidate confirmation, complete multi-character/multi-word answers, submitted-vs-expected review, saved-answer editing and keyboard/screen-reader navigation.
+3. Owner verifies PostgREST exposed schemas in Supabase Dashboard and confirms private is not exposed to the Data API.
+4. Complete Malaysian counsel review: Act 709 applicability, processing bases, Regulation 3(3) for 16–17-year-olds, DPO appointment criteria, controller registration, Section 129 transfers and Terms enforceability.
+5. Approve the public controller identity/contact route, verify the mailbox externally, approve retention periods, complete the full DPIA, and rehearse the incident playbook.
+6. Separately approve and deploy production account deletion after staging cascade/session tests; do not claim it is operational while production has no Edge Function.
+7. Finalise and publish bilingual Privacy Notice and Terms only after legal review; implement versioned Terms acceptance, Privacy Notice acknowledgement and any separate consent/age process after counsel approves the design.
+8. Obtain explicit owner approval before merging PR #22; production Supabase migration and publication remain separate, separately approved steps.
+
+**Boundary:** PR #22 remains open and unmerged. No main branch, production Supabase, production Cloudflare settings or production data were modified during this phase.
