@@ -23,6 +23,8 @@ test("Quiz typing input has a programmatic label and an announced save/status me
   assert.match(html, /id="quizStatus" class="muted-note" role="status" aria-live="polite"/);
   assert.match(html, /quiz-typed-save" data-quiz-typed-save/);
   assert.match(html, /Answer has been saved\. You can type again to change the answer\./);
+  assert.match(html, /答案已保存。你可以继续输入以更改答案。/);
+  assert.match(html, /Jawapan telah disimpan\. Anda boleh menaip semula untuk mengubah jawapan\./);
 });
 
 test("Typing controls retain visible keyboard focus and reduced-motion support", () => {
