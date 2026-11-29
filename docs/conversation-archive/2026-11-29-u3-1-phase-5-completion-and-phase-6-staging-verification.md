@@ -64,3 +64,14 @@ The later feature commit `b0871d3ebb782c9654f4c26d3221b089b7fa485c` only expande
 - Malaysia PDPA/security review remains a pre-publication gate.
 
 No production database, GitHub main branch or production deployment was modified.
+
+
+## Staging preview created
+
+PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) is open as review-only and remains unmerged. The active Cloudflare Pages project `swiftdictionary` reported a successful deployment for commit `1ccdd87e149c24040fbd391904f79b755178ac2f`.
+
+- Branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
+- Deployment URL: https://f820fd6e.swiftdictionary.pages.dev
+- Active Pages project: `swiftdictionary`; non-main preview build routes to isolated staging Supabase.
+- An obsolete `swiftdictionary-testing` Workers webhook reported a failed build, but the active Pages deployment succeeded. Do not use the obsolete Workers project.
+- Owner browser/device/IME/accessibility review is now the next gate. Do not merge PR #22 or modify production before owner acceptance and Malaysia PDPA/security review.
