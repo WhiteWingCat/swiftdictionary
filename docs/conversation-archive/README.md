@@ -330,3 +330,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 
 - [2026-11-29 — U3.1 16+ age gate and production account-deletion rollout](2026-11-29-u3-1-age-gate-and-production-account-deletion-rollout.md) — records the approved production delete-account Edge Function v1 deployment, cascade inspection, staging-only 16+ self-attestation UI/schema/RLS/RPC, 161/161 U3.1 regression pass, PostgREST exposure verification limitation, and remaining legal/device/release gates.
+
+
+- [2026-11-29 — U3.1 Live Quiz migration and release authorization](2026-11-29-u3-1-age-gate-and-production-account-deletion-rollout.md) — follow-up recording owner merge approval, all 23 remaining Live Quiz-typing migrations, 441 approved questions and 441 private answer keys, exact migration-version alignment, staging QA exemption cleanup, CI compatibility-test fixes, README/What's New updates and outstanding privacy/deletion/PostgREST caveats.
