@@ -5641,3 +5641,17 @@ In addition to the Lesson content already recorded in the Phase 5 checkpoint, th
 GitHub Actions run `46229269929` passed on the latest tested head: Lesson typing 8/8, Quiz typing 8/8, full architecture/content suite 119/119, syntax checks, Malay Quiz validation and Cloudflare build-routing checks.
 
 The migration is source-only and has not been parsed or executed against PostgreSQL. No authenticated RPC/session issuance, staging DB test, real browser/device/IME/accessibility test or end-to-end raw-answer logging test has been performed. No staging/Live database was accessed or changed. Main remains unchanged at `a303ed30cce32f271e10369783caa45103e579ae`; no preview or deployment was made.
+
+
+## 2026-11-29 — U3.1 Phase 5 Beginner Quiz content checkpoint
+
+The Phase 5 feature branch `feature/update-3.1-phase-5-content` now contains 60 original Beginner Quiz typing questions in the private seed portion of the existing U3.1 migration:
+- 20 English learning questions with Simplified Chinese translation.
+- 20 Simplified Chinese learning questions with English translation.
+- 20 Malaysian Standard Malay learning questions with English translation.
+
+Each question has exactly one blank marker in both its learning-language and translation prompt. The migration inserts the bank row as draft, inserts the canonical answer into `private.quiz_typed_answer_keys`, then marks the bank row approved. The answers remain in private SQL tables and are not added to client-loaded JavaScript. The three listed Beginner language/translation combinations now meet the 20-item threshold in source. Intermediate/Advanced and alternate translation variants remain below threshold and stay MC-only.
+
+Latest tested feature head: `6349bd2d985582a719e18dace8123ed0af100659`. GitHub Actions run `46229728051` passed: Lesson tests 8/8, Quiz tests 10/10, full architecture/content suite 121/121, syntax checks, existing Malay Quiz validation and Cloudflare build-routing checks.
+
+This is not Phase 5 completion. The migration has not been parsed or executed against Postgres; no authenticated RPC/session issuance or browser/device/IME/accessibility tests have been performed. No staging/Live database was accessed or changed, no preview/deployment was created, and main remains unchanged. Continue preparing all remaining language/difficulty/translation content, then complete Phase 6 before any preview.
