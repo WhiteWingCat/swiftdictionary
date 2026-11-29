@@ -180,3 +180,14 @@ test("Chinese Quiz time questions require complete multi-character expressions",
  assert.ok(migration.includes("一年有{{blank}}。"));
  assert.ok(migration.includes("星期一的下一天是{{blank}}。"));
 });
+
+
+test("Chinese Malay-support Quiz variants also require complete expressions",()=>{
+ const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129251000_swiftdictionary_update_3_1_chinese_malay_complete_expression_answers.sql"),"utf8");
+ assert.ok(migration.includes("'u31-zh-beg-ms-005'"));
+ assert.ok(migration.includes("'u31-zh-beg-ms-006'"));
+ assert.ok(migration.includes("'十二个月'"));
+ assert.ok(migration.includes("'星期二'"));
+ assert.ok(migration.includes("Setahun mempunyai"));
+ assert.ok(migration.includes("selepas hari Isnin"));
+});
