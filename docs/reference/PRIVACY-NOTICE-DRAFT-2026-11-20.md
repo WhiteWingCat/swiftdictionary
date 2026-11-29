@@ -94,7 +94,7 @@ SwiftDictionary should retain personal data only for as long as necessary for th
 
 Deleting learning history through the Profile control removes the categories described in the application confirmation. It does not delete the account, saved words, profile/preferences or current allowance usage. It also does not promise immediate removal from provider-controlled logs or backups.
 
-The application includes an account-deletion flow in Profile → Preferences. Before publication, verify that the currently deployed production deletion endpoint, Auth session revocation, full account-data cascade and retry/failure handling match the user-facing wording. Do not promise immediate deletion from provider-controlled logs or backups.
+The application source contains a Delete account control in Profile → Preferences, but the `delete-account` Edge Function is currently deployed only to Singapore staging (active version 3); no Edge Function is deployed to the production Supabase project as of 29 November 2026. Therefore, production self-service account deletion is not yet available and must not be promised in this notice. Before publication, deploy and test the approved production endpoint, Auth session revocation, full account-data cascade and retry/failure handling. Do not promise immediate deletion from provider-controlled logs or backups.
 
 [Before publication: insert verified active-system periods, backup expiry, log retention, provider-controlled retention and legal-retention exceptions. Do not promise immediate deletion from backups unless verified.]
 
