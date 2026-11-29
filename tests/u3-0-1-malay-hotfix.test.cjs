@@ -18,6 +18,8 @@ test("Malay saved words retain their course identity and Dashboard catalogue", (
   assert.match(html, /if \(storedCourse === "ms"\) return "ms";/);
   assert.match(html, /renderGroup\("ms","favoriteMalayGrid"\)/);
   assert.match(html, /const catalogue = dictionaryEntriesFor\(code\);/);
+  assert.match(html, /saved\.clear\(\);[\s\S]{0,400}correctlyClassifiedSavedWords\.forEach\(row =>/);
+  assert.match(html, /persistSaved\(\);[\s\S]{0,100}if \(activeWord\) updateSaveButton\(\);/);
 });
 
 test("Malay permanent lesson runtime accepts the full lesson lifecycle", () => {
