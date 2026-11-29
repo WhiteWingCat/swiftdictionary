@@ -28,7 +28,8 @@ if [[ -f index.html ]]; then
   sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r1#g' index.html
   sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r1#g' index.html
   sed -i -E 's#(lessons-ui[.]css)([?]v=[^"]*)?#\1?v=3.1.0-p3#g' index.html
-  sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p5#g' index.html
+  sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' index.html
+  sed -i -E 's#(lesson-typed-practices[.]js)([?]v=[^"]*)?#\\1?v=3.1.0-p6#g' index.html
   if ! grep -q 'permanent-lesson-confirmation.js' index.html; then
     sed -i 's#</body>#<script src="permanent-lesson-confirmation.js?v=2.7.0-r3"></script></body>#' index.html
   fi
