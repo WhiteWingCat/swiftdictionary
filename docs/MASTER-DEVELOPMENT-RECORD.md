@@ -6,7 +6,7 @@
 
 **Last consolidated:** 2026-11-29 — Update 3.1 release authorization and Live Supabase Quiz-typing migration are recorded below.
 
-**Current baseline:** Update 3.1.1 is merged to production `main` in PR #23, squash commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. README release-status follow-up: `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`. The Cloudflare Pages check for the latest main README commit completed successfully. No Supabase migration was required; the existing U3.1 Live migration state is unchanged.
+**Current baseline:** Update 3.1.1 is merged to production `main` in PR #23, squash commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. README release-status follow-up: `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`; final Cloudflare confirmation commit: `44fb81e58ebb04389697d9e702ad808585355d72`. The Cloudflare Pages check for the final main README commit completed successfully. No Supabase migration was required; the existing U3.1 Live migration state is unchanged.
 
 **Current work:** Update 3.1.1 hotfix is merged and released to `main`. No active implementation branch remains for this issue. The U3.1.1 PR-head test matrix passed all relevant U3.1, U2.3, U2.5, U2.6, U2.7, Quiz DB, PostgreSQL, local Supabase Auth/RPC, Cloudflare build-routing and Cloudflare Pages checks. The retired Workers Builds integration still reports a failure and is not an active deployment path.
 
