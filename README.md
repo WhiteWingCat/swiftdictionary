@@ -2,6 +2,24 @@
 
 > **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
 
+## Update 3.1.0 — Multilingual typing (staging release candidate; not yet published)
+
+> **Release status:** This candidate is on `feature/update-3.1-phase-5-content` and is available only through the isolated Cloudflare Pages staging preview. It has not been merged to `main`, and its Supabase migrations have not been applied to production.
+
+- Adds one-blank typing practice to permanent Lessons and Quiz for English, Simplified Chinese and Malaysian Standard Malay.
+- Supports complete words, multi-word phrases and full-sentence responses, including Chinese expressions and sentence typing.
+- Adds contextual hints, save/edit behaviour and post-Quiz review that compares the learner's submitted response with the expected answer.
+- Keeps Quiz answer keys and grading server-side. Raw typed Quiz responses are not retained in database records; the browser keeps the submitted text temporarily for the immediate review screen. If the page/session is reloaded, the raw text is not restored, although the saved correctness result remains.
+- Adds a direct regression for full Chinese expressions such as `十二个月` and `星期二`, rejecting incomplete `二` responses for those prompts.
+- Replaces the repeated English example name Maya with Isabella in the affected English typing examples and support translations.
+- Adds accessibility regression checks for input names, question grouping, live feedback, keyboard focus visibility, reduced motion and the absence of implicit form submission.
+- No dictionary search restrictions, new subscription/allowance categories, analytics or advertising trackers are introduced by this update.
+
+**Remaining before release:** final owner browser/device/Chinese IME and assistive-technology acceptance; legal/privacy approval and publication of the required bilingual Privacy Notice and Terms; final security/production migration preflight; explicit approval to merge and separately migrate production.
+
+---
+> **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
+
 ## Update 3.0.1 — Malay course reliability
 
 - Fixes signed-in preference hydration replacing the selected Malay dictionary with the English dictionary when the website opens or account preferences finish loading.
