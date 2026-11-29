@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const translations = {
-    "en-b-sentence-01": {zh:"Maya 每天晚上读一本{{blank}}。",ms:"Maya membaca sebuah {{blank}} setiap petang."},
+    "en-b-sentence-01": {zh:"Isabella 每天晚上读一本{{blank}}。",ms:"Isabella membaca sebuah {{blank}} setiap petang."},
     "en-b-sentence-02": {zh:"孩子们在花园里{{blank}}花。",ms:"Kanak-kanak itu {{blank}} bunga di taman."},
     "en-b-sentence-03": {zh:"房间里{{blank}}三把椅子。",ms:"Terdapat tiga buah kerusi di dalam bilik."},
     "en-b-sentence-04": {zh:"描述性形容词通常放在名词{{blank}}。",ms:"Kata adjektif penerang biasanya diletakkan {{blank}} kata nama."},
