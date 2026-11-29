@@ -823,7 +823,7 @@ Staging audit: 441 approved typed Quiz records and 441 private keys, zero invali
 Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chinese IME/accessibility acceptance and Malaysia PDPA/security pre-publication review. PR #22 remains review-only/unmerged; production/main changes require explicit owner approval.
 
 
-## 12. Phase 7 — pre-merge hardening and release gates (29 November 2026)
+## 12. Phase 7 — pre-merge hardening and release gates (historical snapshot at a3885cc; superseded by Section 14)
 
 ### Completed technical work
 - Lesson typing question markup now exposes a labelled question group, a programmatic input name and an associated live feedback region. The visual inline blank remains intact.
@@ -860,7 +860,7 @@ Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chi
 **Boundary:** PR #22 remains open and unmerged. No main branch, production Supabase, production Cloudflare settings or production data were modified during this phase.
 
 
-## 13. Final technical verification and outstanding release gates (29 November 2026)
+## 13. Final technical verification and outstanding release gates (historical snapshot at a3885cc; superseded by Section 14)
 
 ### Technical completion evidence
 - Latest feature head: `a3885cc8362c0795dcd4aa7ad3a834095ca44c84`.
@@ -894,3 +894,46 @@ Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chi
 7. Explicit owner approval is required before PR #22 can be merged. Any required Live Supabase migration must be separately approved, applied and verified before the dependent production `main` update.
 
 PR #22 remains open, unmerged and review-only. This technical completion record does not authorize production migration, merge or publication. See `docs/conversation-archive/2026-11-29-u3-1-pre-merge-verification-and-release-gates.md`.
+
+
+## 14. Owner-approved age gate, production deletion deployment and latest pre-merge status (29 November 2026)
+
+This section supersedes the earlier Phase 7 snapshots in Sections 12–13.
+
+### Current application head and CI
+- Feature branch: `feature/update-3.1-phase-5-content`.
+- Latest known head: `a710456ff2bae210079f43d2619dbff5dcae7c00`.
+- U3.1 regression passed on immediately preceding head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`: Lesson typing 13/13, Quiz typing 19/19, 162/162 static/content/security/accessibility tests.
+- A new static regression was added for Chinese IME safety: Lesson and Quiz typing controls do not intercept keydown/keypress/keyup during native composition; Lesson drafts use input events and Quiz saves by explicit button click. Latest-head U3.1 run `46252394648` is queued.
+- Latest-head U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing guard runs are queued/pending. Earlier runs on prior heads passed some component checks but their Chromium/Auth jobs remained in progress; do not treat them as final-head acceptance.
+
+### Production account deletion
+- Production `delete-account` Edge Function v1 is active with JWT verification enabled. Deployed source SHA-256 matches reviewed main-branch implementation.
+- Production Auth-user FK inspection confirms application-owned public/private user data cascades on Auth user deletion. No real account was deleted.
+- End-to-end endpoint/lifecycle testing still requires a disposable production test account and an endpoint invocation path; no available connector action can safely invoke the endpoint in this session.
+
+### 16+ sign-in gate
+- The first-sign-in self-attestation is implemented in `age-gate.js` and integrated before account context is exposed to other modules. The main refresh path clears account context before each age check, shares/deduplicates the check by user ID, rechecks the current Supabase session identity, then assigns `currentUser`.
+- Under-16 selection signs out locally. No DOB or identity documents are collected. This is self-attestation, not independent age assurance.
+- Canonical migration file: `supabase/migrations/20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
+- Production and staging both record version `20261129102028` with the same migration name. Staging's tool-generated version was normalized in the migration ledger to this canonical version; no schema or application data was changed by that metadata-only repair.
+- Both databases: RLS enabled; anon cannot SELECT/INSERT or execute the confirmation RPC; authenticated can SELECT own row under RLS, cannot INSERT/UPDATE directly, and can execute the restricted RPC; zero confirmations stored.
+- Production schema is ready, but the age-gate UI remains on the unmerged feature branch and is not active in production.
+- Security Advisor's new authenticated SECURITY DEFINER warning is intentional for the no-argument self-attestation RPC; it derives identity only from `auth.uid()`, accepts no caller-controlled user ID and is executable only by authenticated users.
+
+### PostgREST and manual acceptance
+- The connected SQL session returns NULL for `current_setting('pgrst.db_schemas', true)` even as `authenticator`; connected Supabase tools do not expose the project's Data API exposed-schema setting. Direct HTTP probing was unavailable. Direct table grants on private tables remain absent, but authenticated retains private-schema USAGE because existing public SECURITY INVOKER wrappers call private implementations.
+- Owner Dashboard confirmation that `private` is excluded from Data API exposed schemas remains required.
+- Static/accessibility regression covers labelled controls, live feedback, focus visibility, reduced motion, modal focus trap/restore and no keydown interception on typed inputs. It cannot replace real Chinese IME candidate selection or screen-reader/device acceptance.
+
+### Remaining gates
+1. Latest-head U3.1, cross-version and Cloudflare routing workflows complete successfully.
+2. Real browser/device Chinese IME, keyboard, screen-reader and mobile acceptance.
+3. Owner confirms PostgREST exposed schemas exclude `private`.
+4. Safe disposable production account-deletion endpoint/cascade test.
+5. Malaysian counsel/owner legal and privacy review: Act 709, Regulation 3(3), DPO/controller obligations, Section 129 transfers, Terms, Privacy Notice and full DPIA.
+6. Controller/contact identity, mailbox verification, retention periods, privacy request handling and incident playbook approval.
+7. Remove staging-only QA exemption after testing.
+8. Explicit owner release timing/merge approval.
+
+PR #22 remains open and unmerged. No production main update or Cloudflare Pages production app deployment occurred. Production changes are limited to the owner-approved Edge Function v1 and additive age-attestation migration.
