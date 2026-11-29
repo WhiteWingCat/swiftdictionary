@@ -1953,3 +1953,14 @@ On the merged PR head `7dc6c3119d1779c6e82e2234c6f36f421d80fb3b`:
 - Existing saved-word account scoping and RLS remain in place; the fix adds Malay to the existing supported-course path and does not introduce a new category of personal data.
 - Malay dictionary and lesson content remains machine-assisted draft content, not independently human-reviewed.
 - Existing public-release legal/provenance/licensing and privacy checks remain outstanding: model/source rights and attribution, Malaysia Copyright Act 1987, PDPA 2010 and 2024 amendments, and cross-border processing. Leaked-password protection remains excluded by owner instruction.
+
+
+### Post-merge Quiz/Auth E2E result — 2026-11-29
+
+The previously running Quiz database foundation workflow has now completed:
+- `quiz-db-foundation`: passed.
+- Local Supabase Auth/RPC integration: **failed one authenticated Chromium end-to-end test by timeout**; the other 25 Quiz runtime browser tests passed.
+
+The failing test is `Malay dictionary, Dashboard favourites and permanent lesson start work end to end`. Its log confirms that the Malay course was selected, the Malay dictionary loaded, the save action ran, and Dashboard Favorite Words displayed `ada`. It then timed out later in the same scenario. The CI output did not preserve the Playwright error-context artifact, so the exact subsequent action is not yet identified. This remains an outstanding regression-test investigation; do not record the full three-step scenario as end-to-end passed solely from the earlier checkpoints.
+
+The production hotfix has already been merged at the owner's explicit request. The database migration itself and SQL foundation assertions passed. Follow-up work should isolate the failing browser step, fix the underlying UI or test setup as appropriate, and add a passing rerun. Cloudflare Pages production deployment remains unconfirmed by the available GitHub PR workflow feed.
