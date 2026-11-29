@@ -5583,3 +5583,15 @@ The design adds a dedicated authenticated typed-answer save/evaluation RPC. The 
 A critical privacy check remains before release: Supabase API/Postgres/platform logging may capture RPC arguments. Current logging settings were not verified, so the project must inspect/test actual logs before claiming that raw answer input is never logged. Also verify PostgreSQL Unicode case-fold equivalence before implementation.
 
 Detailed design, schema constraints, transaction/concurrency model, security/grants, test matrix, migration sequence and implementation checks are recorded in Section 16 of `docs/UPDATE-3.1-PLAN.md` and the dated Phase 2 archive. Phase 2 changed documentation only. The design does not grant approval for staging DB access, Live migration, production deployment or main merge. Owner review/approval of the architecture is required before Phase 3/4 implementation.
+
+## 2026-11-29 — U3.1 Phase 3 Lessons integration
+
+Phase 3 Lessons integration was implemented on `feature/update-3.1-phase-3-lessons`, based on main commit `a303ed30cce32f271e10369783caa45103e579ae`. Final feature-branch head: `4710bbcf16033f61f8a1b13adb48b4d284bf7e3a`.
+
+Implemented the shared Lesson-side single-blank matcher/validator, deterministic multilingual matching, approved-content readiness gate (10 items across 3 Lesson units per language), accessible text input/check interaction, unlimited retries, optional post-error hint, combined progress/completion aggregates, Dashboard completed-review answer rendering and transient-only answer handling. Existing multiple-choice Lesson content and translations remain unchanged.
+
+Current English, Simplified Chinese and all Malay permanent Lesson source files contain no typed-practice items. The readiness gate therefore keeps the new mode hidden until Phase 5 authors at least 10 approved questions across 3 lesson units for each language. No draft or partial content is exposed.
+
+Verification: GitHub Actions run `46226716888` on final head `4710bbcf16033f61f8a1b13adb48b4d284bf7e3a` passed. Dedicated Lesson typing tests: 8/8; full existing architecture/content suite: 108/108; module syntax, content validators and Cloudflare build-routing checks also passed. No real-browser/manual interaction test was performed yet; that is reserved for Phase 6 after content readiness.
+
+This phase changed code only on the feature branch and documentation on this MDR branch. No staging or Live database, schema, migration, production deployment, main branch or README/What's New was changed. No preview is authorised before Phase 5 completion and Phase 6 internal verification. Phase 4 secure Quiz integration is next.
