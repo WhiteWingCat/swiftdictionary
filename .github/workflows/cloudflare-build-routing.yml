@@ -29,6 +29,7 @@ jobs:
         run: |
           node --check account-deletion.js
           node --test tests/update-2-6-0/account-deletion-static.test.mjs
+          node --test tests/u3-0-1-malay-hotfix.test.cjs
           deno check supabase/functions/delete-account/index.ts
           deno test supabase/functions/delete-account/deno.test.ts
       - name: Verify environment routing safeguards
