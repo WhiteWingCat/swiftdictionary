@@ -113,7 +113,7 @@ test("Malay Quiz support translations cover every English and Chinese typed ques
         const id = "u31-" + language + "-" + difficulty + "-" + String(index).padStart(3,"0");
         const row = support[language][id];
         assert.ok(row, id + " needs a Malay Quiz support translation");
-        assert.equal((row.promptLearning.match(/\\{\\{blank\\}\\}/g)||[]).length, 1, id + " Malay prompt");
+        assert.equal((row.promptLearning.match(/\{\{blank\}\}/g)||[]).length, 1, id + " Malay prompt");
         assert.ok(row.explanationLearning && row.explanationLearning.trim(), id + " Malay explanation");
       }
     }
