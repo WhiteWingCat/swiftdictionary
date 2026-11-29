@@ -74,3 +74,13 @@ Production `delete-account` Edge Function v1 is active with JWT verification. Th
 - Replaced the literal tokens with actual line breaks. The source now has zero literal escaped-newline sequences.
 - Added explicit CI syntax checks for `age-gate.js`, `typing-qa-mode.js` and `release-notes.js`; the U3.1 static suite now VM-parses the age gate, QA helper and inline application scripts.
 - The old-head U2.7 browser run failed due the QA helper syntax defect; the old-head U2.3 browser run was cancelled after repeated authenticated Quiz initialization failures. New-head browser and cross-version workflows are queued/pending on `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`; do not claim the fix is verified until they pass.
+
+
+### Follow-up — latest U3.1 syntax and content regression passed (29 November 2026)
+On feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193` passed:
+- Lesson typing: 13/13.
+- Quiz typing: 19/19.
+- Static/content/security/accessibility: 164/164.
+- Explicit `node --check` for age-gate, staging QA helper and What's New modules.
+- VM syntax parsing of inline application scripts.
+Cross-version U2.3/U2.7 browser jobs, other compatibility checks and Cloudflare routing guard remain queued/pending.
