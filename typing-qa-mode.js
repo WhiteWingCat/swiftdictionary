@@ -34,7 +34,7 @@
     #swiftTypingQaPanel label{display:grid;gap:5px;color:#cbd8eb;font-size:.78rem;font-weight:800}
     #swiftTypingQaPanel select,#swiftTypingQaPanel input{min-width:0;width:100%;padding:10px;border:1px solid #637b9e;border-radius:9px;background:#101a2a;color:#fff}
     #swiftTypingQaPanel .qa-prompt{padding:16px;border:1px solid #435a7b;border-radius:12px;background:#111d30;margin:14px 0}
-    #swiftTypingQaPanel .qa-prompt strong{display:block;color:#9eb9e2;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+    #swiftTypingQaPanel .qa-prompt strong{display:block;color:#9eb9e2;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}\n    #swiftTypingQaPanel .qa-pinyin{margin:8px 0 0;color:#a9c5e8;font-size:.92rem;line-height:1.55}
     #swiftTypingQaPanel .qa-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
     #swiftTypingQaPanel button{padding:9px 13px;border:1px solid #7188ac;border-radius:9px;background:#2a4164;color:#fff;font-weight:750}
     #swiftTypingQaPanel button:disabled{opacity:.45;cursor:not-allowed}
@@ -66,7 +66,7 @@
       <p id="swiftQaStatus" class="qa-note" role="status" aria-live="polite">Choose a course, translation and difficulty, then load a set.</p>
       <div id="swiftQaQuestion" hidden>
         <p class="qa-note" id="swiftQaCounter"></p>
-        <div class="qa-prompt"><strong>Learning prompt</strong><div id="swiftQaPrompt"></div></div>
+        <div class="qa-prompt"><strong>Learning prompt</strong><div id="swiftQaPrompt"></div><p id="swiftQaPinyin" class="qa-pinyin" hidden></p></div>
         <div class="qa-prompt"><strong>Translation prompt</strong><div id="swiftQaTranslationPrompt"></div></div>
         <label for="swiftQaAnswer">Your answer</label>
         <input id="swiftQaAnswer" type="text" maxlength="128" autocomplete="off" placeholder="Type one answer…">
@@ -126,7 +126,7 @@
     index=Math.max(0,Math.min(questions.length-1,next));
     const q=questions[index],saved=checked.get(q.question_id);
     document.getElementById("swiftQaCounter").textContent="Question "+(index+1)+" of "+questions.length+" · "+q.difficulty;
-    document.getElementById("swiftQaPrompt").textContent=escapeText(q.prompt_learning).replaceAll("{{blank}}","□□□□");
+    document.getElementById("swiftQaPrompt").textContent=escapeText(q.prompt_learning).replaceAll("{{blank}}","□□□□");\n    const pinyin=document.getElementById("swiftQaPinyin");if(pinyin){pinyin.textContent=escapeText(q.prompt_pinyin);pinyin.hidden=!(q.learning_language_code==="zh"&&q.prompt_pinyin);}
     document.getElementById("swiftQaTranslationPrompt").textContent=escapeText(q.prompt_translation).replaceAll("{{blank}}","□□□□");
     document.getElementById("swiftQaAnswer").value=saved?.answer||"";
     const result=document.getElementById("swiftQaResult");
