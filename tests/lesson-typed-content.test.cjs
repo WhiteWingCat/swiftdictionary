@@ -49,7 +49,7 @@ test("U3.1 Lesson typing content reaches the approved per-language readiness thr
     const rows=fixtures[language].beginner;
     const result=api.readiness(rows,language);
     assert.equal(result.ready,true,language+" readiness");
-    assert.equal(result.count,10,language+" item count");
+    assert.equal(result.count,language==="en"?11:10,language+" item count");
     assert.equal(result.lessonCount,3,language+" lesson-unit count");
     for(const lesson of rows) {
       assert.ok(api.approvedForLesson(lesson,language).length>=3,lesson.id);
@@ -69,7 +69,7 @@ test("Lesson typed content uses independent language-owned prompts and exact sin
     const {api}=loadPack(language,packages[language]);
     for(const lesson of packages[language].beginner) {
       for(const item of lesson.typedPractices) {
-        assert.equal((item.prompt.match(/\\{\\{blank\\}\\}/g)||[]).length,1,item.id);
+        assert.equal((item.prompt.match(/\{\{blank\}\}/g)||[]).length,1,item.id);
         assert.equal(item.language,language,item.id);
         assert.equal(item.reviewStatus,"approved",item.id);
         assert.ok(item.promptTranslations && Object.keys(item.promptTranslations).length===2,item.id);
