@@ -1,18 +1,26 @@
 {
-  "currentVersion": "3.0.1",
-  "title": "SwiftDictionary Update 3.0.1",
+  "currentVersion": "3.1.0",
+  "title": "SwiftDictionary Update 3.1.0",
   "releasedAt": "2026-11-29",
-  "intro": "A reliability hotfix that completes the Malay dictionary, saved-word and permanent lesson experience.",
+  "intro": "Update 3.1.0 brings multilingual typing practice to Lessons and Quiz, adds a first-sign-in 16+ account confirmation, and improves typed-answer review and accessibility.",
   "sections": {
-    "added": [],
+    "added": [
+      "One-blank typing practice is available in English, Simplified Chinese and Malaysian Standard Malay Lessons and Quiz.",
+      "Typing questions include complete words, multi-word phrases and full-sentence practice, including Chinese expressions.",
+      "Quiz review compares your submitted typed answer with the expected answer and explains the result.",
+      "A first-sign-in age confirmation asks account holders to confirm they are 16 or older. The choice is saved to the account; no date of birth or identity document is collected.",
+      "Lesson typing practice includes contextual hints, immediate feedback and retry support."
+    ],
     "changed": [
-      "Malay saved words now use the same account-synchronised storage and Dashboard Favorite Words experience as English and Simplified Chinese.",
-      "Malay permanent lessons now support the complete start, resume, completion and practice-history lifecycle."
+      "Quiz typed answers can be saved and edited before final submission. After saving, the page confirms that the answer is saved and can be changed by typing again.",
+      "English typing examples use Isabella instead of the repeated name Maya.",
+      "Account hydration waits until the 16+ confirmation is complete. People who indicate they are under 16 are signed out.",
+      "Quiz answer keys remain private on the server; only the correctness outcome is stored for the typed response."
     ],
     "fixed": [
-      "Fixed the selected Malay dictionary reverting to English after signed-in account preferences finish loading or the website is reopened.",
-      "Fixed Malay saved words being rejected by the database, missing from Dashboard Favorite Words and disappearing after switching between Dashboard and Dictionary.",
-      "Fixed Malay permanent lessons being rejected by the lesson-start validation and the related lesson-practice database functions."
+      "Corrected Chinese typing prompts that previously accepted only a partial character where a complete expression was required, including 十二个月 and 星期二.",
+      "Improved accessible labels and grouping for Lesson typing questions, with live feedback and keyboard-focus support.",
+      "Improved context and replaced duplicate prompts so typed Quiz questions are distinct from existing multiple-choice lesson practice."
     ],
     "removed": []
   }

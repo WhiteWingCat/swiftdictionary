@@ -3,6 +3,12 @@
 \set ON_ERROR_STOP on
 begin;
 
+-- This U3.0 release regression validates the four-option Malay bank. U3.1
+-- fill_blank selection and typed-answer RPCs are validated separately.
+update private.quiz_question_bank
+set status='draft'
+where question_type='fill_blank' and status='approved';
+
 insert into auth.users(id) values
  ('f0a00000-0000-4000-8000-000000000011'),
  ('f0a00000-0000-4000-8000-000000000012')

@@ -60,6 +60,7 @@
       lesson_practice_results:[],
       daily_activity_sessions:[],
       learning_page_introduction_preferences:[],
+      user_age_verifications:[{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}],
       quiz_sessions:[],
       flashcard_collections:[],flashcard_cards:[],flashcard_mastery:[],flashcard_sessions:[],flashcard_review_items:[],flashcard_allowance_events:[]
     };
@@ -71,6 +72,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.tables) {
           // Keep the mock entitlement fixture aligned with the fixed Test User A/B plan assignment.
+          parsed.tables.user_age_verifications ||= [{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}];
           parsed.tables.user_entitlements = [{user_id:user.id,plan_code:user.plan || "free",status:"active",valid_from:null,valid_until:null}];
           parsed.tables.learning_plan_limits = planLimits(user.plan || "free");
           return parsed;
@@ -130,7 +132,7 @@
   const supportedTables = new Set([
     "profiles","user_preferences","user_entitlements","learning_plan_limits","saved_words",
     "lesson_progress","learning_activity_log","lesson_practice_results","daily_activity_sessions",
-    "learning_page_introduction_preferences"
+    "learning_page_introduction_preferences","user_age_verifications"
   ]);
   class MockQuery {
     constructor(table) {

@@ -11,6 +11,9 @@ on:
       - feature/update-2-8-0-chinese-quiz-flashcards
       - feature/u2-9-0-collections-feedback
       - feature/update-3.0-phase-0-audit
+      - feature/update-3.1-phase-3-lessons
+      - feature/update-3.1-phase-4-quiz
+      - feature/update-3.1-phase-5-content
   pull_request:
     branches:
       - main
@@ -224,6 +227,15 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261127210000_swiftdictionary_update_3_0_flashcard_snapshot_evaluation_hardening.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261128133000_swiftdictionary_update_3_0_partial_legacy_flashcard_review.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcard_review_persistence_repair.sql"
+
+      - name: Apply all U3.1 Quiz typing and age-attestation migrations in timestamp order
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          for migration in "$GITHUB_WORKSPACE"/supabase/migrations/20261129*_swiftdictionary_update_3_1_*.sql; do
+            echo "Applying $(basename "$migration")"
+            psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$migration"
+          done
 
       - name: Verify explicit grants for all staged public tables
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase

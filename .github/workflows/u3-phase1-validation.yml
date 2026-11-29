@@ -1,11 +1,21 @@
-name: SwiftDictionary U3.0 Phase 1 architecture regression
+name: SwiftDictionary U3.1 Quiz typing integration regression
 
 on:
   push:
     branches:
       - feature/update-3.0-phase-0-audit
+      - feature/update-3.1-phase-3-lessons
+      - feature/update-3.1-phase-4-quiz
+      - feature/update-3.1-phase-5-content
     paths:
       - "index.html"
+      - "age-gate.js"
+      - "tests/browser/u3-1-age-gate.spec.js"
+      - "build.sh"
+      - "lessons-ui.css"
+      - "lesson-typing-practice.js"
+      - "quiz-typing-practice.js"
+      - "supabase/migrations/**"
       - "js/**"
       - "data/**"
       - "content/**"
@@ -18,6 +28,9 @@ on:
       - main
     paths:
       - "index.html"
+      - "build.sh"
+      - "lessons-ui.css"
+      - "lesson-typing-practice.js"
       - "js/**"
       - "data/**"
       - "content/**"
@@ -31,12 +44,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-phase1-validation-${{ github.ref }}
+  group: u3-quiz-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   architecture-and-content-regression:
-    name: Architecture, adapter, translation and content parity tests
+    name: Quiz typing, security and content regression
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -48,6 +61,13 @@ jobs:
           node-version: 22
       - name: Check U3.0 runtime module syntax
         run: |
+          node --check age-gate.js
+          node --check typing-qa-mode.js
+          node --check release-notes.js
+          node --check lesson-typing-practice.js
+          node --check quiz-typing-practice.js
+          node --check data/typing/lesson-typed-practices.js
+          node --check data/typing/lesson-typed-translations.js
           node --check js/core/language-registry.js
           node --check js/core/content-contracts.js
           node --check js/core/content-packages.js
@@ -74,7 +94,32 @@ jobs:
           node --check data/malay-daily-learning.js
           node --check daily-learning.js
           node --check scripts/content/validation-core.mjs
+      - name: Validate Lesson typing interaction
+        run: node --test tests/lesson-typing-practice.test.cjs
+      - name: Validate secure Quiz typing integration
+        run: node --test tests/quiz-typing-integration.test.cjs
       - name: Validate Malay Quiz draft banks
         run: node scripts/quiz/validate-malay-question-bank.mjs
       - name: Run all architecture and content regression tests
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
+
+  age-gate-browser:
+    name: Chromium 16+ age-gate accessibility and account-flow tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install chromium
+      - name: Run 16+ age-gate browser tests
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-1-age-gate.spec.js --config=playwright.config.js --workers=1 --retries=0

@@ -3,6 +3,12 @@
 \set ON_ERROR_STOP on
 begin;
 
+-- This legacy regression covers the original Quiz question envelope. U3.1
+-- fill_blank selection and typed-answer RPCs are covered in the dedicated suite.
+update private.quiz_question_bank
+set status='draft'
+where question_type='fill_blank' and status='approved';
+
 insert into auth.users(id)
 values ('cccccccc-cccc-4ccc-8ccc-cccccccccccc')
 on conflict (id) do nothing;

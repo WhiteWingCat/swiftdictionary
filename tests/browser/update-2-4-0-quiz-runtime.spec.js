@@ -53,6 +53,17 @@ async function createRuntimeUser(label, plan) {
     });
     if (!response.ok()) throw new Error("Could not seed disposable " + label + " " + table + ": " + await response.text());
   }
+
+  // Use the same authenticated RPC as the real first-sign-in flow. The age
+  // table intentionally has no direct INSERT grant, including for API clients.
+  const attestationSession = await signIn(email, password);
+  const ageResponse = await api.post(apiUrl + "/rest/v1/rpc/confirm_my_age_eligibility", {
+    headers: { apikey: anonKey, Authorization: "Bearer " + attestationSession.access_token },
+    data: {}
+  });
+  if (!ageResponse.ok()) {
+    throw new Error("Could not attest disposable " + label + " account: " + await ageResponse.text());
+  }
   return { id: user.id, email, password };
 }
 
@@ -1361,6 +1372,17 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
 
   await page.locator('[data-page="lessons"]').click();
+  // First-time learners see the in-site learning guide; dismiss it before
+  // interacting with the lesson cards, as the modal intentionally blocks input.
+  const learningGuide = page.locator("#learningIntroBackdrop");
+  // The guide is scheduled after the account-scoped preference request resolves.
+  // Wait briefly for that async route before deciding there is no guide to dismiss.
+  await learningGuide.waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
+  if (await learningGuide.isVisible()) {
+    await expect(learningGuide).toContainText("Do I need to finish a lesson in one sitting?");
+    await page.locator("#learningIntroDismiss").click();
+    await expect(learningGuide).toBeHidden();
+  }
   const firstLesson = page.locator("#lessonCards .lesson-card").first();
   await expect(firstLesson).toBeVisible({ timeout: 15000 });
   const lessonId = await firstLesson.getAttribute("data-lesson-id");

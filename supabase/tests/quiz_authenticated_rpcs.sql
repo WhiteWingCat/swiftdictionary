@@ -1,6 +1,14 @@
 \set ON_ERROR_STOP on
 begin;
 
+-- This legacy lifecycle suite exercises the four-option Quiz contract. Typed Quiz
+-- submission and grading are covered by quiz_typing_authenticated_rpcs.sql.
+-- Keep typed bank rows out of this isolated transaction so its MC-only fixtures
+-- never attempt to save an option ID for a fill_blank question.
+update private.quiz_question_bank
+set status='draft'
+where question_type='fill_blank' and status='approved';
+
 -- Deterministic, fictional test accounts; all data rolls back at the end.
 insert into auth.users(id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
@@ -225,7 +233,9 @@ begin
   end if;
   if exists(
     select 1 from jsonb_array_elements(v_first->'questions') q,
-      lateral jsonb_array_elements(q->'options') o
+      lateral jsonb_array_elements(
+        case when jsonb_typeof(q->'options')='array' then q->'options' else '[]'::jsonb end
+      ) o
     where o ? 'pinyin'
   ) then
     raise exception 'Active Quiz payload leaked option Pinyin answer hints';
@@ -289,8 +299,11 @@ begin
       and column_name='explanation_pinyin_snapshot'
   ) into v_pinyin_review_supported;
   if v_pinyin_review_supported and not exists(
-    select 1 from jsonb_array_elements(v_result->'questions'->0->'options') o
-    where o ? 'pinyin'
+    select 1 from jsonb_array_elements(v_result->'questions') q,
+      lateral jsonb_array_elements(
+        case when jsonb_typeof(q->'options')='array' then q->'options' else '[]'::jsonb end
+      ) o
+    where q->>'question_type'<>'fill_blank' and o ? 'pinyin'
   ) then
     raise exception 'U2.8.0 completed review should retain option Pinyin for learning feedback';
   end if;
@@ -393,7 +406,9 @@ begin
     select 1 from jsonb_array_elements(v_session->'questions') q
     where q->>'question_type'='chinese_translation'
       and exists (
-        select 1 from jsonb_array_elements(q->'options') o
+        select 1 from jsonb_array_elements(
+          case when jsonb_typeof(q->'options')='array' then q->'options' else '[]'::jsonb end
+        ) o
         where nullif(o->>'translation_text','') is null
       )
   ) then

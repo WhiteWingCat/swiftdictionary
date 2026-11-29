@@ -2,6 +2,28 @@
 
 > **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
 
+## Update 3.1.0 — Multilingual typing
+
+> **Release status:** Owner-approved Update 3.1.0 release. The application changes are on `feature/update-3.1-phase-5-content` pending the final merge to `main`; the isolated Cloudflare Pages preview is available for reference. All 23 U3.1 Quiz-typing migrations and the previously applied 16+ age-attestation migration are now applied to Live Supabase and verified. The 16+ UI becomes active when the application release is deployed.
+
+- Adds one-blank typing practice to permanent Lessons and Quiz for English, Simplified Chinese and Malaysian Standard Malay.
+- Supports complete words, multi-word phrases and full-sentence responses, including Chinese expressions and sentence typing.
+- Adds contextual hints, save/edit behaviour and post-Quiz review that compares the learner's submitted response with the expected answer.
+- Keeps Quiz answer keys and grading server-side. Raw typed Quiz responses are not retained in database records; the browser keeps the submitted text temporarily for the immediate review screen. If the page/session is reloaded, the raw text is not restored, although the saved correctness result remains.
+- Adds a direct regression for full Chinese expressions such as `十二个月` and `星期二`, rejecting incomplete `二` responses for those prompts.
+- Replaces the repeated English example name Maya with Isabella in the affected English typing examples and support translations.
+- Adds accessibility regression checks for input names, question grouping, live feedback, keyboard focus visibility, reduced motion and the absence of implicit form submission.
+- No dictionary search restrictions, new subscription/allowance categories, analytics or advertising trackers are introduced by this update.
+
+- Adds a first-sign-in **16+ age confirmation** for signed-in accounts. The confirmation is stored per account and re-requested when the policy version changes; no date of birth or identity document is collected. Users who indicate they are under 16 are signed out before account data is hydrated. This is a self-attestation prompt, not independent age verification or legal certification.
+- Applies the additive `user_age_verifications` table, RLS policy and restricted confirmation RPC to Live Supabase as a pre-release prerequisite. No age confirmations have been recorded; the UI remains on the unmerged feature branch until release.
+- Deploys the existing hardened `delete-account` Edge Function to production with JWT verification enabled. Production endpoint/lifecycle verification remains in progress; do not infer that the complete deletion lifecycle has passed end-to-end testing.
+
+**Operational follow-up:** the age prompt is an account-level self-attestation, not independent age verification or legal certification. Malaysian PDPA/privacy obligations, controller/contact details, retention and incident-response documentation should continue to receive owner/legal review. The production account-deletion function is deployed and source-reviewed, but its end-to-end deletion lifecycle has not yet been exercised with a disposable production account. PostgREST's configured exposed-schema list could not be read through the connected project tools; no private-schema grants were changed. No real account has been deleted and no age confirmations are stored.
+
+---
+> **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
+
 ## Update 3.0.1 — Malay course reliability
 
 - Fixes signed-in preference hydration replacing the selected Malay dictionary with the English dictionary when the website opens or account preferences finish loading.
