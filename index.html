@@ -1949,9 +1949,9 @@
       async function refreshAccount(sessionSnapshot) {
         const nextUser = sessionSnapshot?.user || null;
         const previousUserId = currentUser?.id || null;
-        // Clear a previous account immediately when identity changes, but do
-        // not expose the new user to other modules before age confirmation.
-        if (nextUser && previousUserId !== nextUser.id) currentUser = null;
+        // Keep all account-aware modules signed out until this session has
+        // passed the current age check, including same-account policy refreshes.
+        if (nextUser) currentUser = null;
         if (nextUser) {
           if (!window.SwiftAgeGate?.ensure) {
             throw new Error("The age eligibility check could not load. Account data remains locked.");
