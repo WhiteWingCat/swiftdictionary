@@ -93,3 +93,15 @@ try {
   }
 } catch {}
 EOF
+
+# Production Pages output contains only runtime assets and public legal notices.
+# Keep development, authoring, test, migration and internal documentation sources
+# in Git, but do not publish them as part of the live website.
+if [[ "$branch" == "main" ]]; then
+  # The mock adapter is used by local/preview regression tests only.
+  sed -i -E '/<script src="mock-testing[.]js([?][^"]*)?"><\/script>/d' index.html
+  rm -f mock-testing.js typing-qa-mode.js README.md build.sh playwright.config.js
+  rm -f SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql
+  rm -rf .github content docs scripts supabase tests
+  echo "Pruned development-only sources, draft content, tests and migrations from the production Pages artifact."
+fi

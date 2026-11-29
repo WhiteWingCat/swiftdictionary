@@ -4336,13 +4336,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       showHashPage();
     });
 
-    // Narrow read-only bridge for the exact-host staging U3.1 QA panel.
-    window.SWIFT_DICTIONARY_QA_CONTEXT = Object.freeze({
-      getClient: () => supabaseClient,
-      getUser: () => currentUser,
-      getCourse: () => course,
-      getTranslationLanguage: () => translationLanguage
-    });  </script>
+  </script>
 
   <script src="data/english-lessons-expansion.js?v=3.0.0"></script>
   <script src="data/languages/malay-dictionary.js?v=3.0.0"></script>
@@ -4370,7 +4364,6 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
   <script src="premium-plan.js?v=2.9.0-p3"></script>
   <script src="favorite-collections.js?v=2.9.1"></script>
   <script src="release-notes.js?v=3.1.0-r2"></script>
-  <script src="typing-qa-mode.js?v=3.1.0-qa2"></script>
 <div id="preferenceRefreshToast" class="preference-refresh-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

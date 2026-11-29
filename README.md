@@ -1,3 +1,11 @@
+## Production build hygiene (2026-11-29)
+
+- The production Cloudflare Pages artifact excludes development/test tooling, authoring and draft content, internal documentation, migration sources and test fixtures. These remain in the Git repository for maintenance, CI and future approved work.
+- The local/preview mock-account adapter remains available to development and regression tests but is not downloaded or published by the production build.
+- Retired the one-off Update 3.1 staging typing QA panel and its application bridge.
+
+---
+
 # SwiftDictionary Update 3.1.2 — Cross-language Daily Session Hotfix
 
 > **Hotfix candidate (2026-11-29):** Fixes Daily Learning session recovery after switching learning courses. If the server resumes an unfinished activity from another language, the client safely abandons that answer-free session and requests a session for the active course. No database migration is required.

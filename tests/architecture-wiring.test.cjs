@@ -49,3 +49,10 @@ test("architecture migration design retains safe migration gates",()=>{
  assert.match(design,/no staging preview/i);
  assert.match(design,/Phase 3 is complete/i);
 });
+
+test("obsolete staging-only typing QA panel is not part of the application",()=>{
+ const html=read("index.html");
+ assert.doesNotMatch(html,/typing-qa-mode\.js/);
+ assert.doesNotMatch(html,/SWIFT_DICTIONARY_QA_CONTEXT/);
+ assert.equal(fs.existsSync(path.join(root,"typing-qa-mode.js")),false);
+});
