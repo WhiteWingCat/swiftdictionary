@@ -1,0 +1,82 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+require("../quiz-typing-practice.js");
+const typing = globalThis.SwiftQuizTyping;
+const root = path.resolve(__dirname, "..");
+
+test("Quiz typing UI helper recognises only fill_blank questions", () => {
+  assert.equal(typing.isTypedQuestion({question_type:"fill_blank"}), true);
+  assert.equal(typing.isTypedQuestion({question_type:"knowledge"}), false);
+  assert.equal(typing.isTypedQuestion(null), false);
+});
+
+test("Quiz typing answered state supports saved typed and existing MC answers", () => {
+  assert.equal(typing.isAnswered({is_answered:true}), true);
+  assert.equal(typing.isAnswered({selected_option_id:"A"}), true);
+  assert.equal(typing.isAnswered({is_answered:false}), false);
+});
+
+test("Quiz typing input validation normalises NFC and whitespace without grading", () => {
+  assert.deepEqual(typing.validateDraft("  cafe\u0301   au lait  "), {valid:true});
+  assert.deepEqual(typing.validateDraft("   "), {valid:false,reason:"empty"});
+  assert.deepEqual(typing.validateDraft(null), {valid:false,reason:"invalid"});
+  assert.deepEqual(typing.validateDraft("😀".repeat(129)), {valid:false,reason:"too-long"});
+  assert.deepEqual(typing.validateDraft("😀".repeat(128)), {valid:true});
+});
+
+test("Quiz browser code sends typed answers only through the authenticated RPC and contains no keys", () => {
+  const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes('src="quiz-typing-practice.js?v=3.1.0-p4"'));
+  assert.ok(html.includes('quizCall("save_my_quiz_typed_answer"'));
+  assert.ok(html.includes('data-quiz-typed-save'));
+  assert.ok(html.includes('quizCall("set_my_quiz_position"'));
+  assert.ok(html.includes('q.question_type==="fill_blank"'));
+  assert.ok(!html.includes("accepted_alternatives"));
+  assert.ok(!html.includes("typed_expected_answer"));
+  assert.ok(!html.includes("expected_answer"));
+  assert.ok(!html.includes('quizTypedAnswer").addEventListener("keydown"'));
+  assert.ok(html.includes("is_answered"));
+});
+
+test("Quiz migration stores only typed correctness and private immutable key snapshots", () => {
+  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  assert.ok(migration.includes("private.quiz_typed_answer_keys"));
+  assert.ok(migration.includes("private.quiz_session_typed_answer_keys"));
+  assert.ok(migration.includes("snapshot_quiz_typed_answer_key"));
+  assert.ok(migration.includes("prevent_quiz_session_typed_key_update"));
+  assert.ok(migration.includes("typed_is_correct"));
+  assert.ok(migration.includes("answered_at"));
+  assert.ok(migration.includes("private.save_my_quiz_typed_answer_impl"));
+  assert.ok(migration.includes("public.save_my_quiz_typed_answer"));
+  assert.ok(migration.includes("normalize(p_answer,NFC)"));
+  assert.ok(!/raw_answer|submitted_answer|answer_hash|normalized_response/i.test(migration));
+});
+
+test("active Quiz payload omits answer keys and correctness; completed review adds only canonical answer", () => {
+  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const start = migration.indexOf("create or replace function private.quiz_session_payload");
+  const end = migration.indexOf("$function$;",start);
+  const body = migration.slice(start,end);
+  const reviewStart = body.indexOf("case when p_include_review then");
+  assert.ok(reviewStart > 0);
+  const activePart = body.slice(0,reviewStart);
+  assert.ok(activePart.includes("'is_answered'"));
+  assert.ok(!activePart.includes("typed_expected_answer"));
+  assert.ok(!activePart.includes("typed_is_correct"));
+  const reviewPart = body.slice(reviewStart);
+  assert.ok(reviewPart.includes("'typed_expected_answer'"));
+  assert.ok(reviewPart.includes("'is_correct'"));
+  assert.ok(!reviewPart.includes("accepted_alternatives"));
+});
+
+test("Quiz submission scores typed rows server-side and requires answered_at", () => {
+  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const start = migration.indexOf("create or replace function private.submit_my_quiz_impl");
+  const body = migration.slice(start);
+  assert.ok(body.includes("q.answered_at is not null"));
+  assert.ok(body.includes("q.typed_is_correct is true"));
+  assert.ok(body.includes("insert into public.learning_activity_log"));
+});
