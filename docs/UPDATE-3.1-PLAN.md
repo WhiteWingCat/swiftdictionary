@@ -1042,3 +1042,13 @@ PR #22 remains open and unmerged. No production main update or Cloudflare Pages 
 - Latest-head GitHub Actions checks were still running at the checkpoint. Do not claim CI, preview, merge or production deployment success until each is verified.
 - No Supabase migration or production database change is required. No new personal data or tracking is introduced.
 - Archive: [2026-11-29 Update 3.1.1 Daily Application reader hotfix](conversation-archive/2026-11-29-u3-1-1-daily-application-reader-hotfix.md).
+
+
+### Final release — Update 3.1.1 merged to main (29 November 2026)
+
+- PR #23 was squash-merged to `main` as `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`.
+- README was updated on `main` in `bc03d18e5396a707a5b9af61876bb5e9bcdbe755` to record 3.1.1 as the current release. In-app What's New is version 3.1.1 and retains the 3.1.0 typing/age-gate release notes alongside the new Daily Application fix.
+- Latest PR-head regression passed 168/168 U3.1 tests. 16+ age-gate browser, Quiz DB foundation, PostgreSQL allowance/ACL, local Supabase Auth/RPC, U2.3, U2.5, U2.7, Cloudflare build-routing and Cloudflare Pages checks passed.
+- The retired Workers Builds check failed but is not an active deployment path. Cloudflare Pages is the sole active build/deployment platform; the Cloudflare Pages check on the latest main README commit succeeded.
+- No production Supabase migration was needed or applied. No account, allowance or personal data was changed.
+- Final archive: `docs/conversation-archive/2026-11-29-u3-1-1-daily-application-reader-hotfix.md`.
