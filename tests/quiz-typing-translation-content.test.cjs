@@ -8,7 +8,8 @@ const migrationFiles = [
   "supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql",
   "supabase/migrations/20261129130000_swiftdictionary_update_3_1_quiz_typing_intermediate_content.sql",
   "supabase/migrations/20261129140000_swiftdictionary_update_3_1_quiz_typing_advanced_content.sql",
-  "supabase/migrations/20261129150000_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql"
+  "supabase/migrations/20261129150000_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql",
+  "supabase/migrations/20261129170000_swiftdictionary_update_3_1_quiz_typing_english_support_snapshot.sql"
 ];
 
 function parseSqlValues(line) {
@@ -63,12 +64,12 @@ test("Every supported learning/translation pair has 20 approved typed questions 
     allBank.push(...result.bank);
     allKeys.push(...result.keys);
   }
-  assert.equal(allBank.length, 360, "six translation pairs × three difficulties × twenty questions");
-  assert.equal(allKeys.length, 360, "every Quiz typing question has one private key");
+  assert.equal(allBank.length, 420, "seven session translation pairs × three difficulties × twenty questions");
+  assert.equal(allKeys.length, 420, "every Quiz typing question has one private key");
   assert.equal(new Set(allBank.map(row => row.id)).size, 360, "question IDs are globally unique");
   assert.equal(new Set(allKeys.map(row => row.id)).size, 360, "private key IDs are globally unique");
 
-  const pairs = [["en","zh"],["en","ms"],["zh","en"],["zh","ms"],["ms","en"],["ms","zh"]];
+  const pairs = [["en","zh"],["en","ms"],["en","en"],["zh","en"],["zh","ms"],["ms","en"],["ms","zh"]];
   for (const [learning,translation] of pairs) {
     for (const difficulty of ["beginner","intermediate","advanced"]) {
       const rows = allBank.filter(row => row.language === learning && row.translation === translation && row.difficulty === difficulty);
@@ -110,11 +111,16 @@ test("Malay Quiz support translations cover every English and Chinese typed ques
   for (const language of ["en","zh"]) {
     for (const difficulty of ["beg","int","adv"]) {
       for (let index=1; index<=20; index++) {
-        const id = "u31-" + language + "-" + difficulty + "-" + String(index).padStart(3,"0");
-        const row = support[language][id];
-        assert.ok(row, id + " needs a Malay Quiz support translation");
-        assert.equal((row.promptLearning.match(/\{\{blank\}\}/g)||[]).length, 1, id + " Malay prompt");
-        assert.ok(row.explanationLearning && row.explanationLearning.trim(), id + " Malay explanation");
+        const suffix = String(index).padStart(3,"0");
+        const ids = language === "en"
+          ? ["u31-en-" + difficulty + "-" + suffix, "u31-en-" + difficulty + "-en-" + suffix]
+          : ["u31-zh-" + difficulty + "-" + suffix];
+        for (const id of ids) {
+          const row = support[language][id];
+          assert.ok(row, id + " needs a Malay Quiz support translation");
+          assert.equal((row.promptLearning.match(/\{\{blank\}\}/g)||[]).length, 1, id + " Malay prompt");
+          assert.ok(row.explanationLearning && row.explanationLearning.trim(), id + " Malay explanation");
+        }
       }
     }
   }
