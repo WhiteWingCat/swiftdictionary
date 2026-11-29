@@ -4,7 +4,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const migration = fs.readFileSync(path.join(root, "supabase/migrations/20261129140000_swiftdictionary_update_3_1_quiz_typing_advanced_content.sql"), "utf8");
+const migrationDirectory = path.join(root, "supabase", "migrations");
+const migrationFileNames = fs.readdirSync(migrationDirectory);
+function readMigration(stableName) {
+  const fileName = migrationFileNames.find(name => name.endsWith("_" + stableName + ".sql"));
+  assert.ok(fileName, "Missing migration source: " + stableName);
+  return fs.readFileSync(path.join(migrationDirectory, fileName), "utf8");
+}
+const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_advanced_content");
 
 test("Advanced Quiz typing content reaches 20 distinct questions per supported language", () => {
   const expectedSources = {
