@@ -783,3 +783,10 @@ The staging security advisor revealed two answer-revealing SECURITY DEFINER QA R
 U3.1 latest-head workflow `46244398604` passed: Lesson typing 12/12, Quiz typing 18/18, full architecture/content suite 148/148. Cloudflare build-routing guard `46244398627` passed. Latest Pages deployment for `f299e50f0d076b1017695e0ff13fabb434ab5faa` succeeded at `https://4cd25d4f.swiftdictionary.pages.dev`.
 
 A broad Quiz database foundation run failed in an existing Malay end-to-end browser test because the first-time in-site Learning Guide modal intercepted a lesson-card click. The test did not dismiss the modal. Updated the test to explicitly verify and dismiss the guide before interacting with the lesson list. No product UI change was required. Fresh cross-version regression workflows are running; Quiz database foundation remains queued. Continue to full completion before owner retest.
+
+
+### Phase 6 — English example-name correction and latest validation
+
+A PR-wide audit found residual `Maya` references in the English Quiz seed and Chinese/Malay support overlays. Corrected all affected Lesson/Quiz examples and support translations to `Isabella`, added migration `20261129253000_swiftdictionary_update_3_1_english_typing_example_name_correction.sql`, and applied it only to staging project `ivatvkfrtifgfheeaelj`. Verified all three approved English Quiz variants now use Isabella and added a cross-file regression assertion.
+
+Latest head `eefe1616690173efd6ee6d9f97065c7b8af553f0`: U3.1 run `46244567080` passed (Lesson 12/12, Quiz 19/19, architecture/content 149/149); latest Pages deployment succeeded at `https://f2087ded.swiftdictionary.pages.dev`. U2.3/U2.6/U2.7/U2.9 cross-version checks passed on preceding head `f299e50`; U2.5 and broad Quiz DB foundation are still being rerun/verified on latest head. Manual owner browser/IME/accessibility and PDPA/security review remain outstanding.
