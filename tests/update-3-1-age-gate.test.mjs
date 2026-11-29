@@ -7,7 +7,7 @@ const gate = readFileSync("age-gate.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
 
 test("age gate loads before the main app can hydrate an account", () => {
-  assert.ok(index.indexOf('age-gate.js?v=3.1.0-age2') < index.indexOf("async function refreshAccount"));
+  assert.ok(index.indexOf('age-gate.js?v=3.1.0-age3') < index.indexOf("async function refreshAccount"));
   assert.match(index, /SwiftAgeGate\.ensure\(nextUser, supabaseClient\)/);
   assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
 });
@@ -46,4 +46,13 @@ test("confirmation is account-scoped and persisted through a restricted RPC", ()
 test("age gate does not trust browser-supplied user IDs for confirmation", () => {
   assert.match(migration, /v_user_id uuid := auth\.uid\(\)/);
   assert.doesNotMatch(gate, /user_id:\s*user\.id/);
+});
+
+test("account-aware modules cannot see a signed-in user before age confirmation resolves", () => {
+  const start = index.indexOf("async function refreshAccount");
+  const end = index.indexOf("function enqueueAccountRefresh", start);
+  const refresh = index.slice(start, end);
+  assert.ok(refresh.indexOf("await window.SwiftAgeGate.ensure(nextUser, supabaseClient)") < refresh.indexOf("currentUser = nextUser"));
+  assert.match(refresh, /if \(nextUser\) currentUser = null/);
+  assert.match(gate, /pendingChecks.get\(user.id\)/);
 });
