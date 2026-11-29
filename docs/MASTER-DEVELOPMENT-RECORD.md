@@ -6269,3 +6269,10 @@ Cloudflare Pages preview succeeded for the initial cleanup branch head. The firs
 ### Standing decision
 
 This is the baseline production asset inventory. Do not repeat a blanket unused-script audit on every update. Revisit only when a new runtime asset is introduced, the build/deployment pipeline changes, or a concrete bug/unused dependency is reported. Apply standing rule 13 to all future changes.
+
+
+## 2026-11-29 — Final CI and Pages verification after production hygiene review
+
+- PR #24 remains open and mergeable at head `c29ba73f2704134b452b181711db5e82f773ada9`. All application-relevant checks passed: U3.1 integration, Daily Learning regression, browser smoke/age-gate/Chinese dictionary/Flashcards checks, local Supabase Auth/RPC, PostgreSQL migration/ACL/allowance checks, and Cloudflare build routing. The active Cloudflare Pages preview check passed. The only failed check is the legacy `Workers Builds: swiftdictionary-testing` integration for the retired Workers Builds project; it is separate from the successful Cloudflare Pages deployment and is not a release blocker. No Supabase migration is required. PR #24 has not been merged to main.
+- Production asset cleanup PR #25 is open and mergeable at head `e6708d42fe0738258887760f2e422b92843bb36d`. All application checks passed, including the updated architecture regression and production/preview build-pruning test. Cloudflare Pages preview passed. The same retired Workers Builds integration is the only failed check. PR #25 has not been merged to main.
+- Do not merge either PR or modify production until the owner explicitly approves the production/main update. After approval, merge Update 3.1.2 first, then recheck/rebase the cleanup PR against the updated main and verify the final Pages production deployment.
