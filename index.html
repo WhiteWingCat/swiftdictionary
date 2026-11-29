@@ -3774,7 +3774,7 @@ async function completeLesson(x){
       }finally{
         quizPageState.saving=false;
         quizRenderSession();
-        if(saved)quizStatus("Answer has been saved. You can type again to change the answer.");
+        if(saved)quizStatus(quizTypingT("Answer has been saved. You can type again to change the answer.","答案已保存。你可以继续输入以更改答案。","Jawapan telah disimpan. Anda boleh menaip semula untuk mengubah jawapan."));
       }
     }
     async function quizReloadActive(){
