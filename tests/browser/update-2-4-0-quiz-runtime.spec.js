@@ -1345,6 +1345,10 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
     return (await response.json()).length;
   }).toBe(1);
 
+  // The dictionary detail drawer intentionally blocks the rest of the page.
+  // Close it before navigating to Dashboard, just as a learner would.
+  await page.locator("#closeButton").click();
+  await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="favourites"]').click();
