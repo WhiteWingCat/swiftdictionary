@@ -1058,6 +1058,7 @@
     const dictionaryEntriesFor = code => {
       const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(code);
       if(contentPackage?.dictionary?.entries) return contentPackage.dictionary.entries.map(entry=>entry.legacySource||entry);
+      if (code === "ms" && Array.isArray(window.SWIFT_MALAY_DICTIONARY)) return window.SWIFT_MALAY_DICTIONARY;
       return isChineseCourse(code) ? chineseWords : isEnglishCourse(code) ? englishWords : [];
     };
     let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
@@ -2698,7 +2699,12 @@ async function completeLesson(x){
           || (point >= 0xF900 && point <= 0xFAFF);
       });
       if (hasHan) return "zh";
+      // Preserve the stored course when the same headword exists in more than one language.
+      if (storedCourse === "ms" && Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+          && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
       if (englishWords.some(entry => entry.word === value)) return "en";
+      if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+          && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
       if (chineseWords.some(entry => entry.word === value)) return "zh";
       // Unknown legacy entries are not guessed or moved.
       return storedCourse;
@@ -3073,7 +3079,7 @@ async function completeLesson(x){
           course = safeLearningLanguage;
           translationLanguage = safeTranslationLanguage;
           try { localStorage.setItem(preferenceStorageKey, JSON.stringify({learning_language:course,translation_language:translationLanguage})); } catch {}
-          words = isChineseCourse() ? chineseWords : englishWords;
+          words = dictionaryEntriesFor(course);
           document.getElementById("categoryRow").hidden = isChineseCourse();
           grid.classList.toggle("character-grid", isChineseCourse());
           search.placeholder = isChineseCourse() ? "搜索汉字或拼音（可不标声调）…" : "Search a word...";
