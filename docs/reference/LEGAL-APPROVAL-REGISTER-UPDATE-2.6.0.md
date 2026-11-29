@@ -100,3 +100,14 @@ Official JPDP reference materials reviewed for this checkpoint:
 - DPO criteria FAQ: https://www.pdp.gov.my/en/faq/
 - Cross-border transfer guideline: https://www.pdp.gov.my/en/akta/personal-data-protection-guidelines-on-cross-border-transfer-of-personal-data-cbpdt/
 - Data breach notification guideline (72-hour Commissioner notification where threshold is met): https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf
+
+
+### Phase 7 — full DPIA and production account-deletion status (29 November 2026)
+
+- Created the structured full DPIA working draft at [FULL-DPIA-DRAFT-2026-11-29.md](FULL-DPIA-DRAFT-2026-11-29.md). This is not an approved DPIA, legal opinion or compliance certification.
+- Updated the bilingual Privacy Notice, Terms, retention schedule and incident response playbook for U3.1 typed-answer processing. Raw Quiz typed text is transiently processed by the authenticated RPC but is not persisted in application tables; correctness and answered_at are persisted. Provider request logging remains unverified.
+- Read-only Edge Function inventory: production project has zero deployed Edge Functions; staging project has delete-account version 3 active. The application source contains a Delete account control, but production self-service deletion is not operational until a production function is separately approved, deployed and tested.
+- Read-only database review: both environments have 13/13 public tables with RLS; no anon/authenticated direct SELECT on private tables (production 0/14, staging 0/16); anon has no private-schema USAGE; authenticated has private-schema USAGE for the RPC wrapper design. The PostgREST/Data API exposed-schema list has not been independently verified; confirm private is excluded.
+- Production/staging health advisors: zero findings. Security advisor: production 10 INFO private-schema RLS/no-policy notices plus owner-deferred leaked-password-protection WARN; staging 12 INFO notices plus same WARN. The owner-deferred setting was not changed.
+- The age gate, final public legal pages, versioned acceptance flow, monitored privacy contact, access/correction/portability request process and approved numeric retention schedule remain unresolved.
+- No production migrations, Edge Functions, settings or data were modified.
