@@ -1,10 +1,10 @@
-# SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix
+# SwiftDictionary Update 3.1.0 — Multilingual Typing
 
-> **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
+> **Current main release (2026-11-29):** Update 3.1.0 has been squash-merged to `main` as commit `aa93b15bbb0f39189504b3dd7cc21c0aeef7f063`. Cloudflare Pages is the production deployment platform; the merge-triggered deployment is expected, but its completion has not yet been independently confirmed.
 
 ## Update 3.1.0 — Multilingual typing
 
-> **Release status:** Owner-approved Update 3.1.0 release. The application changes are on `feature/update-3.1-phase-5-content` pending the final merge to `main`; the isolated Cloudflare Pages preview is available for reference. All 23 U3.1 Quiz-typing migrations and the previously applied 16+ age-attestation migration are now applied to Live Supabase and verified. The 16+ UI becomes active when the application release is deployed.
+> **Release status:** Update 3.1.0 is merged into `main` as commit `aa93b15bbb0f39189504b3dd7cc21c0aeef7f063`. All 23 U3.1 Quiz-typing migrations and the 16+ age-attestation migration are applied to Live Supabase and verified. The 16+ UI is included in the main release and becomes active with the Cloudflare Pages production deployment.
 
 - Adds one-blank typing practice to permanent Lessons and Quiz for English, Simplified Chinese and Malaysian Standard Malay.
 - Supports complete words, multi-word phrases and full-sentence responses, including Chinese expressions and sentence typing.
@@ -172,7 +172,7 @@ Premium entitlement infrastructure exists, but this project does not currently i
 
 ## Supabase migration history
 
-The authoritative migration files are under `supabase/migrations/`. The current production schema includes the U2.8.0 foundation and the eight U2.9.0 migrations applied and verified on 2026-11-26. U2.9.1 is frontend/build-only and required no migration. The historical U2.7.0/U2.8.0 notes elsewhere in this README describe their original development/testing stages and must not be treated as the current production migration ledger. Always inspect the actual Live Supabase migration history and schema before preparing or applying future migrations.
+The authoritative migration files are under `supabase/migrations/`. Live Production (`pzymiesazmpyvnfvsbsc`) contains all 24 U3.1 migration entries: the 16+ age-attestation migration plus 23 Quiz-typing migrations. The release rollout verified 441 approved `fill_blank` Quiz questions and 441 matching private answer keys, with zero session answer snapshots and zero age-confirmation rows at rollout. Both private typed-answer key tables retain RLS, no direct policies and no direct SELECT grants to `anon` or `authenticated`. U3.1 required no further schema replay at merge time because all migrations were already recorded in Production. U2.9.1 was frontend/build-only and required no migration. Always inspect the actual Live Supabase migration history and schema before preparing or applying future migrations.
 
 ## Build, hosting and configuration
 
