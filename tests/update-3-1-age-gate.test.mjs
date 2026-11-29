@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const index = readFileSync("index.html", "utf8");
 const gate = readFileSync("age-gate.js", "utf8");
@@ -70,12 +71,20 @@ test("Chinese IME composition keystrokes are not intercepted by typed-answer con
 });
 
 test("age-gate and inline application scripts parse as valid JavaScript", () => {
-  const vm = require("node:vm");
   assert.doesNotThrow(() => new vm.Script(gate), "age-gate.js must parse");
-  const inlineScripts = [...index.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(([, attributes, body]) => !/\\bsrc\\s*=/.test(attributes) && body.trim() &&
-      (!/\\btype\\s*=/.test(attributes) || /type\\s*=\\s*["']text\\/javascript["']/i.test(attributes)))
-    .map(([, , body]) => body);
+  const inlineScripts = [];
+  for (const part of index.split("</script>")) {
+    const tagStart = part.lastIndexOf("<script");
+    if (tagStart < 0) continue;
+    const tag = part.slice(tagStart);
+    const tagEnd = tag.indexOf(">");
+    if (tagEnd < 0) continue;
+    const attributes = tag.slice("<script".length, tagEnd);
+    const body = tag.slice(tagEnd + 1);
+    if (/\bsrc\s*=/.test(attributes)) continue;
+    if (/\btype\s*=/.test(attributes) && !/text\/javascript/i.test(attributes)) continue;
+    if (body.trim()) inlineScripts.push(body);
+  }
   assert.ok(inlineScripts.length > 0, "expected inline application scripts");
   for (const [i, source] of inlineScripts.entries()) {
     assert.doesNotThrow(() => new vm.Script(source), `inline application script ${i + 1} must parse`);
