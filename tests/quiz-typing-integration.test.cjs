@@ -102,6 +102,8 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.ok(body.includes("b.topic_id=v_slot.topic_id"));
   assert.ok(body.includes("q.question_type_snapshot='knowledge'"));
   assert.ok(body.includes("private.quiz_daily_question_reservations"));
+  assert.ok(body.includes("private.learning_content_catalog"));
+  assert.ok(!body.includes("public.learning_content_catalog"));
   assert.ok(body.includes("'fill_blank'"));
   assert.ok(!body.includes("typed_expected_answer"));
   assert.equal(migration.split("private.apply_typed_quiz_questions(v_session)").length-1,2);
