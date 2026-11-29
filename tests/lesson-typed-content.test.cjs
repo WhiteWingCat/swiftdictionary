@@ -1,0 +1,78 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const helper = fs.readFileSync(path.join(root,"lesson-typing-practice.js"),"utf8");
+const content = fs.readFileSync(path.join(root,"data/typing/lesson-typed-practices.js"),"utf8");
+
+function loadPack(language, lessons) {
+  const window = {
+    SWIFT_ENGLISH_LESSONS: language==="en" ? lessons : undefined,
+    SWIFT_CHINESE_LESSONS: language==="zh" ? lessons : undefined,
+    SWIFT_MALAY_LESSONS: language==="ms" ? lessons : undefined
+  };
+  const context = {window};
+  vm.runInNewContext(helper,context,{filename:"lesson-typing-practice.js"});
+  vm.runInNewContext(content,context,{filename:"lesson-typed-practices.js"});
+  return {window,api:window.SwiftLessonTyping};
+}
+
+test("U3.1 Lesson typing content reaches the approved per-language readiness threshold",()=>{
+  const fixtures = {
+    en: {
+      beginner:[
+        {id:"b-sentence"},{id:"b-present"},{id:"b-articles"}
+      ]
+    },
+    zh: {
+      beginner:[
+        {id:"zh-b-greetings-introductions"},
+        {id:"zh-b-numbers-dates-time"},
+        {id:"zh-b-pronouns-basic-sentences"}
+      ]
+    },
+    ms: {
+      beginner:[
+        {id:"ms-b-greetings"},
+        {id:"ms-b-personal-information"},
+        {id:"ms-b-basic-sentence-order"}
+      ]
+    }
+  };
+  for(const language of ["en","zh","ms"]) {
+    const {window,api}=loadPack(language,fixtures[language]);
+    const rows=fixtures[language].beginner;
+    const result=api.readiness(rows,language);
+    assert.equal(result.ready,true,language+" readiness");
+    assert.equal(result.count,10,language+" item count");
+    assert.equal(result.lessonCount,3,language+" lesson-unit count");
+    for(const lesson of rows) {
+      assert.ok(api.approvedForLesson(lesson,language).length>=3,lesson.id);
+      for(const item of lesson.typedPractices) assert.equal(api.validateItem(item,language),true,item.id);
+    }
+    assert.ok(window.SwiftLessonTyping);
+  }
+});
+
+test("Lesson typed content uses independent language-owned prompts and exact single blanks",()=>{
+  const packages = {
+    en: {beginner:[{id:"b-sentence"},{id:"b-present"},{id:"b-articles"}]},
+    zh: {beginner:[{id:"zh-b-greetings-introductions"},{id:"zh-b-numbers-dates-time"},{id:"zh-b-pronouns-basic-sentences"}]},
+    ms: {beginner:[{id:"ms-b-greetings"},{id:"ms-b-personal-information"},{id:"ms-b-basic-sentence-order"}]}
+  };
+  for(const language of ["en","zh","ms"]) {
+    const {api}=loadPack(language,packages[language]);
+    for(const lesson of packages[language].beginner) {
+      for(const item of lesson.typedPractices) {
+        assert.equal((item.prompt.match(/\\{\\{blank\\}\\}/g)||[]).length,1,item.id);
+        assert.equal(item.language,language,item.id);
+        assert.equal(item.reviewStatus,"approved",item.id);
+        assert.ok(item.provenance.includes("Original SwiftDictionary"),item.id);
+        assert.equal(api.evaluate(item.answer,item.answer,item.acceptedAnswers,language).correct,true,item.id);
+      }
+    }
+  }
+});
