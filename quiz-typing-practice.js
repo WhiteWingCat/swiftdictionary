@@ -5,7 +5,7 @@
   "use strict";
   const MAX_CODE_POINTS=128;
   function isTypedQuestion(question){return question?.question_type==="fill_blank";}
-  function isFullSentenceQuestion(question){return typeof question?.question_id==="string"&&question.question_id.startsWith("u31-zh-sentence-");}
+  function isFullSentenceQuestion(question){return typeof question?.prompt_learning==="string"&&question.prompt_learning.startsWith("请完整写出这句话：");}
   function isAnswered(question){return Boolean(question?.is_answered||question?.answered_at||question?.selected_option_id);}
   function validateDraft(value){
     if(typeof value!=="string")return {valid:false,reason:"invalid"};
