@@ -48,3 +48,14 @@ At PR #25 head `e6708d42fe0738258887760f2e422b92843bb36d`, all application-relev
 **Merge sequencing dependency:** PR #25 was created from the same pre-3.1.2 `main` base as PR #24. It overlaps PR #24 in `README.md`, `build.sh` and `.github/workflows/u3-phase1-validation.yml`. Do not merge PR #25 as-is after PR #24: rebase/update it against the resulting main, preserve the 3.1.2 README release entry, the `daily-learning.js?v=3.1.2-r1` cache-busting rule, and the U3.1.2 workflow branch trigger, then rerun Pages and application checks. The PR #25 cleanup must not roll back the hotfix metadata or cache version.
 
 PR #25 remains unmerged. No production Pages deployment or Supabase change has occurred.
+
+
+## Reconciliation after Update 3.1.2 merge — 2026-11-29
+
+PR #24 was merged first as `adfb776296965404d85e2b2a591136cae5a791f0`. PR #25 was then reconciled onto that exact main commit using a new tree/commit based on the main tree, preserving all cleanup file changes while carrying forward the 3.1.2 main changes.
+
+Reconciled cleanup head: `b9031edb40133a14595f6a77847a72b491ef1842`.
+
+The combined README contains the 3.1.2 hotfix release entry plus the production artifact hygiene note. The build script retains `daily-learning.js?v=3.1.2-r1` and adds production-only pruning. The workflow retains the U3.1.2 branch trigger and drops the obsolete QA-panel syntax check. GitHub now reports the PR as mergeable. Cloudflare Pages preview passed; the remaining application checks are still running. Do not merge until they finish successfully.
+
+No Supabase migration is required for either PR. The production cleanup has not yet been merged.
