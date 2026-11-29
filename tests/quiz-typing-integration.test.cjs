@@ -38,7 +38,7 @@ test("Quiz browser code sends typed answers only through the authenticated RPC a
   assert.ok(!html.includes("typed_expected_answer"));
   assert.ok(!html.includes("expected_answer"));
   assert.ok(!html.includes('quizTypedAnswer").addEventListener("keydown"'));
-  assert.ok(html.includes("is_answered"));
+  assert.ok(html.includes("isAnswered(x)"));
 });
 
 test("Quiz migration stores only typed correctness and private immutable key snapshots", () => {
