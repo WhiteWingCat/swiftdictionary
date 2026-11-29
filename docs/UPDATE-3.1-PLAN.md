@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1 — Fill-in-the-Blank Planning
 
-**Status:** Planning started on 2026-11-29. Owner-confirmed scope is carried forward from the 2026-11-26 scope-confirmation archive. This document is a planning draft; implementation, database changes, staging deployment and production deployment have not been authorised by this planning entry.
+**Status:** U3.1 implementation and staging verification for the current owner feedback batch are complete as of 2026-11-29. The refreshed Cloudflare Pages staging preview is available for owner re-test. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
 
 ## 1. Goal
 
@@ -700,3 +700,50 @@ The preview is now available for owner browser/device/IME/accessibility testing.
 
 
 Owner staging account activation (2026-11-29): the owner supplied `wingcatwhite@gmail.com`; the matching auth UUID was found in the staging project only and added to `private.learning_limit_exemptions` with the U3.1 staging QA reason. An authenticated-context SQL check using that UUID confirmed `private.quiz_request_context()` returns `personal_test_access=true`, `daily_limit=2147483647`, `remaining_count=2147483647`, and `plan_enabled=true` for the owner staging account. `public.is_personal_learning_test_access()` also returned true under authenticated role. The exemption applies to Lesson and Quiz limit logic through the existing helper. This is not a production entitlement and must be removed from the staging allowlist when U3.1 staging QA is complete. The owner should refresh/sign in again on the preview; full browser-side panel interaction has not yet been personally confirmed.
+
+
+## 21. Owner feedback corrections and expanded sentence typing (2026-11-29)
+
+The owner tested the previous preview and reported seven items. The implementation remains on `feature/update-3.1-phase-5-content`; production remains untouched.
+
+1. Replaced Quiz typing prompts that duplicated existing four-option permanent Lesson practice with distinct question content and examples.
+2. Added discriminating context to ambiguous Quiz typing prompts and corrected wording so the target answer is clear in both learning and translation languages. Natural sentence variants are accepted only where explicitly curated.
+3. Updated both Lessons and Quiz descriptions to recommend a Chinese keyboard whenever the learning course is Chinese. English and Chinese descriptions both include the recommendation.
+4. Corrected translation prompts where the translated blank did not represent the same concept as the learning-language blank.
+5. Completed missing Chinese Quiz prompt pinyin and corrected known mismatches across Beginner, Intermediate and Advanced content, including alternate translation variants. The staging QA reader includes pinyin beneath Chinese prompts.
+6. Added three full-sentence typing questions for each of the seven supported learning/translation pairs. The learner must translate the complete sentence into the learning language. This yields 21 sentence questions total (three per supported pair).
+7. Permanent Lesson typing reveals the expected answer after the third failed check.
+
+### 21.1 Staging database results
+
+The final two full-sentence migrations were applied only to staging project `ivatvkfrtifgfheeaelj`:
+
+- `20261129074417` — `20261129232000_swiftdictionary_update_3_1_all_course_sentence_typing`
+- `20261129074421` — `20261129240000_swiftdictionary_update_3_1_english_malay_sentence_typing`
+
+Verified staging content:
+
+- 441 approved typed Quiz questions and 441 matching private answer keys.
+- All 441 rows have exactly one blank in both the learning and translation prompts.
+- 126 approved Chinese-course typed Quiz questions have prompt pinyin; zero Chinese typed rows are missing pinyin.
+- Every supported learning/translation pair has three full-sentence Beginner questions.
+- All 21 sentence questions have private answer keys, and all 21 canonical answers passed the server-side QA answer checker.
+- QA read/check RPCs returned the expected approved question counts for all seven pairs and all three difficulties. Canonical answer check passed; an unrelated answer was rejected.
+- QA remains no-write and does not create sessions, reserve questions, update progress/history or consume allowance.
+
+The account-specific unlimited Lesson/Quiz testing exemption remains staging-only until owner QA is complete. Remove it after acceptance; it is not a production entitlement.
+
+### 21.2 Automated verification and preview
+
+- U3.1 Quiz typing integration regression passed on commit `277f9d093440418f7a8566cb881b9b5ee863d254`.
+- Cloudflare build-routing guard passed on that commit.
+- Active Cloudflare Pages project `swiftdictionary` reported a successful deployment for that commit.
+- Deployment URL: https://9cb5d998.swiftdictionary.pages.dev
+- Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
+- Review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) remains open and unmerged.
+
+The Supabase security advisor continues to show existing private-schema RLS informational notices and the previously deferred leaked-password-protection warning. It also reports two warnings for the staging-only SECURITY DEFINER QA RPCs; these require an authenticated caller and the private test allowlist. Keep those QA RPCs/migrations out of production. Other legacy GitHub workflows were still completing at the time of this checkpoint; do not treat the entire repository workflow matrix as green based solely on the U3.1 and Cloudflare checks.
+
+### 21.3 Release gates
+
+Owner must re-test the refreshed preview, including Chinese IME behaviour, Chinese pinyin alignment, translation blanks, full-sentence Quiz items across courses, and the third-failure Lesson answer reveal. Any additional feedback must be fixed on the feature branch and validated. Malaysia PDPA/security review and explicit owner approval remain required before merge and production migration. Do not merge PR #22 or modify main, README, What's New, production Supabase or production Cloudflare without explicit approval.
