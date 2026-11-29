@@ -9,7 +9,7 @@
       target: window.SWIFT_ENGLISH_LESSONS,
       lessons: {
         "b-sentence": [
-          ["en-b-sentence-01","Before bed, Maya borrows a story {{blank}} from the school library.","book","Choose the item that contains a written story."],
+          ["en-b-sentence-01","Before bed, Isabella borrows a story {{blank}} from the school library.","book","Choose the item that contains a written story."],
           ["en-b-sentence-02","During the gardening club, the children {{blank}} sunflower seeds in small pots.","plant","Choose the verb for putting seeds into soil."],
           ["en-b-sentence-03","When the guests arrive, there {{blank}} three empty seats near the window.","are","The noun after the blank is plural."],
           ["en-b-sentence-04","In “a quiet street”, the adjective quiet appears {{blank}} the noun street.","before","In the usual English adjective order, the describing word comes first."]
@@ -37,8 +37,8 @@
           ["zh-b-greetings-04","新同学向班级介绍自己时说：“我{{blank}}李明。”","叫","这个动词用于说明一个人的名字。"]
         ],
         "zh-b-numbers-dates-time": [
-          ["zh-b-time-01","日历上，一年有十{{blank}}个月，而不是十一个月。","二","把十和缺少的数合起来，组成十二。"],
-          ["zh-b-time-02","如果今天是星期一，明天就是星期{{blank}}。","二","按照星期的顺序向后数一天。"],
+          ["zh-b-time-01","日历上，一年有{{blank}}。","十二个月","一年有十二个月；请写出完整的数量表达。"],
+          ["zh-b-time-02","星期一的下一天是{{blank}}。","星期二","按照星期的顺序向后数一天，并写出完整的星期名称。"],
           ["zh-b-time-03","24 小时制的时间显示 00:00，也就是夜里{{blank}}点。","零","24 小时制用零点表示午夜。"]
         ],
         "zh-b-pronouns-basic-sentences": [
