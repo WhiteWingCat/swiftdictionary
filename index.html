@@ -2257,7 +2257,7 @@ function lessonTopicKey(x){
     }
     function renderLessons(){
       const lessonsIntro=document.querySelector("#lessonsPage .learning-banner .page-intro");
-      if(lessonsIntro)lessonsIntro.textContent=course==="zh"?(translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."):(course==="ms"?"Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.":"Build English skills through guided explanations, examples and short practice.");
+      if(lessonsIntro){if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.";else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice."; }
       const topic=el("lessonTopicFilter");
       const currentLessons=lessons();
       const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
