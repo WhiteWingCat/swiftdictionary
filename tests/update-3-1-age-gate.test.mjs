@@ -58,3 +58,13 @@ test("account-aware modules cannot see a signed-in user before age confirmation 
   assert.match(refresh, /if \(nextUser\) currentUser = null/);
   assert.match(gate, /pendingChecks.get\(user.id\)/);
 });
+
+test("Chinese IME composition keystrokes are not intercepted by typed-answer controls", () => {
+  const lessonStart = index.indexOf('document.querySelectorAll(".lesson-typed-answer")');
+  const lessonEnd = index.indexOf('document.querySelectorAll(".check-lesson-typed-answer")', lessonStart);
+  const lessonHandlers = index.slice(lessonStart, lessonEnd);
+  assert.ok(lessonHandlers.includes('input.addEventListener("input"'));
+  assert.doesNotMatch(lessonHandlers, /addEventListener\("(?:keydown|keypress|keyup)"/);
+  assert.doesNotMatch(index, /quizEl\("quizTypedAnswer"\)\.addEventListener\("(?:keydown|keypress|keyup)"/);
+  assert.ok(index.includes('quizEl("quizQuestionArea").addEventListener("click"'));
+});
