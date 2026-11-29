@@ -6,6 +6,8 @@
 - [U3.0 Phase 2 Malay Dictionary batch 04](2026-11-26-update-3-0-phase-2-dictionary-batch-04.md) — records 54 additional unique Malaysian Standard Malay headwords, 177 total headwords/199 senses/398 support-translation drafts, CI alias-collision corrections and final 39/39 architecture/content test success; Malay remains inactive and human review is pending.
 # SwiftDictionary conversation archive
 
+- [U3.1 multilingual typing answer-length and review corrections (2026-11-29)](2026-11-29-u3-1-multilingual-typing-answer-length-and-review-corrections.md) — corrects complete Chinese Lesson/Quiz answers, adds submitted-vs-expected Quiz review, save confirmation, Isabella example naming, staging migration verification and Phase 6 regression recovery steps.
+
 - [U3.1 Phase 5 Beginner Quiz content checkpoint (2026-11-29)](2026-11-29-u3-1-phase-5-beginner-quiz-content.md) — records 20 private Beginner Quiz typing items for each of English/Chinese/Malay default translation pairs, private answer-key seeding, 121/121 regression success, and remaining Intermediate/Advanced content.
 
 - [U3.1 Phase 5 Quiz selector integration checkpoint (2026-11-29)](2026-11-29-u3-1-phase-5-quiz-selection-checkpoint.md) — records the 20-item threshold-gated session selector, preservation of session composition/reservations, 119/119 regression success, and the remaining Quiz content-bank requirement.
