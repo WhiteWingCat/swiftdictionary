@@ -1,0 +1,84 @@
+# SwiftDictionary Update 3.2 — Performance and Scalability Plan
+
+**Status:** Owner-approved direction and scope; implementation has not started.  
+**Date:** 2026-11-29  
+**Documentation branch:** docs/update-3.2-performance-plan
+
+## 1. Goal
+
+Make SwiftDictionary faster and more scalable as dictionary catalogues, learning content and supported languages grow. Reduce unnecessary initial downloads, JavaScript parsing/execution and runtime memory while preserving current functionality and keeping dictionary search free and unlimited.
+
+## 2. Owner-approved scope
+
+- Feature-level code splitting: load feature engines on demand rather than eagerly at initial application load.
+- Language/content-level lazy loading: load only the selected course's relevant language package and only the active feature's catalogues.
+- Dictionary indexing/partitioning/sharding: ordinary searches should not require full-catalogue downloads as dictionaries grow.
+- Cache and delivery policy: distinguish immutable versioned application assets, public language/content packages and private account data.
+- Runtime memory optimization: profile long sessions and feature/language switching; avoid unnecessary retention and duplicate parsed structures.
+- Reproducible performance baseline and before/after comparison across desktop/mobile and constrained network/CPU conditions.
+
+## 3. Excluded scope
+
+No PWA, service worker, offline-first implementation, install prompt, Google Play/App Store packaging, Capacitor/Tauri/Electron wrapper, native mobile app or desktop app in Update 3.2. Wordmine/Games expansion is postponed to a later update. No new language launch is part of U3.2; the architecture must prepare for future languages.
+
+## 4. Proposed phases
+
+### Phase 0 — Baseline and architecture audit
+Read-only audit of production source, script loading, dependency/global initialization order, language data, cache headers, network requests, browser storage and runtime memory. Establish repeatable desktop/mobile test scenarios and record measured values. No production changes.
+
+### Phase 1 — Application shell and module boundaries
+Map shared dependencies, identify safe feature boundaries, define initialization lifecycle, loading/error/retry states and rollback plan.
+
+### Phase 2 — Feature-level code splitting
+Move feature-specific code behind dynamic imports or equivalent boundaries. Ensure opening Dictionary does not initialize Quiz/Lessons/Games unnecessarily.
+
+### Phase 3 — Language/content-level lazy loading
+Load selected language packages and feature-specific content on demand. Test course/translation switching, stale-state prevention, rapid switching, retries and network failures.
+
+### Phase 4 — Dictionary indexing and partitioning
+Benchmark indexed, prefix/range sharding or another suitable low-cost retrieval model against current search semantics and projected catalogue growth. Select based on measured trade-offs, not assumptions. Preserve unlimited free lookup.
+
+### Phase 5 — Cache and memory optimization
+Set cache policies by asset/data class; ensure changed releases invalidate safely and private account data is never put into shared public caches. Profile and reduce long-lived memory, duplicated data and unnecessary listeners/state.
+
+### Phase 6 — Performance comparison and regression
+Repeat baseline scenarios and compare cold/warm load, bytes transferred, request count, time-to-usable Dictionary, feature-navigation latency, JS work, long tasks and heap/memory where measurable. Run full regression for authentication, accounts, saved words, collections, progress, Daily Learning, Lessons, Quiz, Games/Flashcards, Chinese stroke order, translations, accessibility and all language courses.
+
+### Phase 7 — Release preparation
+Update README and What's New only for the actual release; update MDR/archive; assess migration need; obtain explicit approval before merge/deployment. Follow the existing Live Supabase migration-before-main rule if a migration is genuinely required.
+
+## 5. Performance measurement principles
+
+- Record browser/device, viewport, CPU/network throttling, browser version and cache state for each benchmark.
+- Compare like-for-like cold and warm runs.
+- Report compressed transfer sizes where available, not only repository raw file sizes.
+- Separate network cache/storage from JavaScript heap/runtime memory.
+- Record p50/p75 or multiple-run ranges where practical rather than relying on one run.
+- Use browser performance traces/heap snapshots and real browser tests where tools permit.
+- Label unavailable measurements and static estimates explicitly.
+- Do not set arbitrary numeric targets before the Phase 0 baseline; establish owner-reviewable targets from evidence.
+
+## 6. Permanent engineering rules
+
+The MDR standing development rules are updated to require:
+1. Lean shared application shell and on-demand feature modules.
+2. Active-language and active-feature content loading only.
+3. Indexed/partitioned dictionary retrieval as catalogue size requires, without full downloads for ordinary lookup.
+4. Explicit differentiated caching for public immutable assets, public content and private account data.
+5. Memory profiling and cleanup of unused datasets/duplicated structures where practical.
+6. Repeatable before/after performance measurement across desktop/mobile and constrained conditions.
+7. No regressions to unlimited free dictionary search, privacy, accessibility, account isolation or existing functionality.
+8. Free/current infrastructure preference; no recurring paid services without approval.
+
+## 7. Dependencies and safeguards
+
+- Recheck U3.1.2 PR #24 and current production main before creating an application feature branch.
+- Use a focused temporary feature branch from current main and the approved staging project for implementation.
+- Do not touch production main or production Supabase without explicit approval.
+- Do not provide a staging preview until implementation and internal verification are complete.
+- Legal/privacy and licensing checks remain part of planning for any changed data processing or content distribution.
+- PWA and native application distribution remain candidates for a later update, not U3.2.
+
+## 8. Current status
+
+Planning only. No application code, database, production branch or deployment was changed by this plan.
