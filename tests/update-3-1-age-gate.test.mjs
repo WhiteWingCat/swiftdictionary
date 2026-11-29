@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const index = readFileSync("index.html", "utf8");
 const gate = readFileSync("age-gate.js", "utf8");
-const migration = readFileSync("supabase/migrations/20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
+const migration = readFileSync("supabase/migrations/20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
 
 test("age gate loads before the main app can hydrate an account", () => {
   assert.ok(index.indexOf('age-gate.js?v=3.1.0-age3') < index.indexOf("async function refreshAccount"));
