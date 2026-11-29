@@ -99,7 +99,7 @@ test("permanent Lesson typing reveals the answer after three failed checks", () 
 });
 test("Lesson typing prompts use distinct contextual examples", () => {
   const content=fs.readFileSync("data/typing/lesson-typed-practices.js","utf8");
-  assert.ok(content.includes("Before bed, Maya borrows a story {{blank}}"));
+  assert.ok(content.includes("Before bed, Isabella borrows a story {{blank}}"));
   assert.ok(content.includes("主持人介绍两位新同事认识时"));
   assert.ok(content.includes("Apabila tiba di pejabat pada awal hari"));
 });
@@ -111,4 +111,13 @@ test("Chinese Lessons and Quiz descriptions recommend a Chinese keyboard", () =>
   assert.ok(html.includes("Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."));
   assert.ok(html.includes("通过不同主题的问题练习中文。建议使用中文键盘。"));
   assert.ok(html.includes("Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended."));
+});
+
+
+test("Chinese multi-character typing questions require complete expressions", () => {
+  const content=fs.readFileSync("data/typing/lesson-typed-practices.js","utf8");
+  assert.ok(content.includes('日历上，一年有{{blank}}。","十二个月"'));
+  assert.ok(content.includes('星期一的下一天是{{blank}}。","星期二"'));
+  assert.ok(!content.includes('一年有十{{blank}}个月'));
+  assert.ok(!content.includes('星期{{blank}}。","二"'));
 });
