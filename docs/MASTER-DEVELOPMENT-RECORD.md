@@ -5709,3 +5709,23 @@ Opened review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull
 Cloudflare Pages project `swiftdictionary` reported **Deploy successful** for commit `1ccdd87e149c24040fbd391904f79b755178ac2f`. Verified branch preview URL: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev (deployment URL: https://f820fd6e.swiftdictionary.pages.dev). The configured non-main branch build path resolves to the isolated staging Supabase project. The old `swiftdictionary-testing` Workers build webhook also posted a failure, but it is the obsolete Workers integration and is not the active Pages project; the active Pages deployment succeeded.
 
 The preview is now available for owner browser/device/IME/accessibility testing. Automated PR checks are still completing; U3.1 regression and Cloudflare build-routing checks passed on the preceding tested head. Do not merge PR #22 or publish until owner acceptance and Malaysia PDPA/security review.
+
+
+## 2026-11-29 — U3.1 staging-only typing QA and allowance support
+
+Owner approved a staging-only QA mode after daily Quiz allowance limited manual multilingual testing. Work remains on `feature/update-3.1-phase-5-content`; no main, production Supabase, or production Cloudflare changes were made.
+
+Implemented on the feature branch:
+- Added `typing-qa-mode.js`, guarded by the exact U3.1 Cloudflare Pages preview hostname and the staging Supabase project URL. The panel is exposed only after the signed-in account passes the existing private `learning_limit_exemptions` allowlist check.
+- Added a read/check-only Quiz typing QA workflow for all seven seeded learning/translation pairs and all three difficulties. It loads up to 20 approved questions and checks answers through server-side RPCs. It does not create Quiz sessions, reserve questions, write history/progress, or consume allowance. Answer keys are returned only after an explicit answer check and only to allowlisted accounts.
+- Added `supabase/staging-only/20261129_u31_typing_qa.sql`, deliberately outside the standard production migration directory. Applied it only to staging under migration record `u31_staging_typing_qa_and_quiz_allowance`. It adds the QA RPCs and makes the existing account-specific exemption provide unlimited Quiz allowance on staging. Lesson test exemption remains account-specific.
+- Added a narrow read-only JavaScript bridge for the QA panel and an explicit “Unlimited · Staging QA” allowance label when the server returns the staging test limit.
+
+Staging checks:
+- Confirmed the three new/updated functions exist and anon cannot execute either QA RPC; authenticated can execute them (the functions still enforce the private allowlist internally).
+- Confirmed the staging allowlist currently has zero entries. No account was added because the owner’s staging sign-in email has not yet been supplied; therefore the QA panel and unlimited Quiz allowance are not yet enabled for the owner.
+- A rollback-based end-to-end test was attempted but the SQL execution safety layer blocked its synthetic auth-user/allowlist setup. Do not claim the new RPC runtime test has passed yet. Re-run an authenticated staging check after the owner account is allowlisted.
+- GitHub Actions U3.1 Quiz typing regression run `46233294566` passed; Cloudflare build-routing guard `46233294564` passed. Other unrelated workflows were still in progress at this checkpoint.
+- Active Cloudflare Pages project `swiftdictionary` confirmed a successful preview deployment for commit `26c4f4f54e736f18c25d7c87836186780b7525f0`. Branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev. Obsolete `swiftdictionary-testing` Workers webhook failures remain unrelated.
+
+Next gate: obtain the exact email used by the owner to sign in on the staging preview, map it to the staging-only `auth.users` row, and add only that UUID to `private.learning_limit_exemptions`. Then verify the owner can load/check the seven question-pair sets, see unlimited Lesson/Quiz test allowance, and confirm QA activity leaves progress/history/allowance unchanged. Keep PR #22 open and unmerged; no production changes are authorised.
