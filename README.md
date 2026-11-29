@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1.1 — Daily Application Reader Hotfix
 
-> **Hotfix candidate (2026-11-29):** Fixes Daily Application startup when a saved session's content ID no longer resolves in the active language package. The reader now recovers matching active-course content where possible, rejects missing question sets before opening, and restores page scrolling if opening fails. This hotfix introduces no database migration or new personal-data processing. Merge/deployment status is tracked separately from the 3.1.0 release below.
+> **Current main release (2026-11-29):** Update 3.1.1 was squash-merged to `main` as commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. Cloudflare Pages deployment is triggered by the main update and is being verified independently. No Supabase migration was required.
 
 ## Update 3.1.1 — Daily Application reliability
 
