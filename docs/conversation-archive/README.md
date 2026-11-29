@@ -327,3 +327,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 
 - [2026-11-29 — U3.1 pre-merge verification and remaining release gates](2026-11-29-u3-1-pre-merge-verification-and-release-gates.md) — records latest-head U3.1 and cross-version CI passes, broad Quiz DB/Auth/RPC pass, fresh 441-question/441-key staging integrity checks, private-schema privilege checks, PR #22 description refresh, production isolation, and remaining owner/legal/PostgREST/release approvals.
+
+
+- [2026-11-29 — U3.1 16+ age gate and production account-deletion rollout](2026-11-29-u3-1-age-gate-and-production-account-deletion-rollout.md) — records the approved production delete-account Edge Function v1 deployment, cascade inspection, staging-only 16+ self-attestation UI/schema/RLS/RPC, 161/161 U3.1 regression pass, PostgREST exposure verification limitation, and remaining legal/device/release gates.
