@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const dismissReleaseNotes = () => {
       const backdrop = document.getElementById("swiftReleaseBackdrop");
@@ -14,6 +15,7 @@ const { test, expect } = require("@playwright/test");
     if (document.documentElement) start();
     else document.addEventListener("DOMContentLoaded", start, { once: true });
   });
+});
 
 async function installCollectionsFixture(page) {
   await page.addInitScript(() => {
