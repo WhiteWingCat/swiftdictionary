@@ -29,7 +29,7 @@ test("Quiz typing input validation normalises NFC and whitespace without grading
 
 test("Quiz browser code sends typed answers only through the authenticated RPC and contains no keys", () => {
   const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes('src="quiz-typing-practice.js?v=3.1.0-p5"'));
+  assert.ok(html.includes('src="quiz-typing-practice.js?v=3.1.0-p6"'));
   assert.ok(html.includes('quizCall("save_my_quiz_typed_answer"'));
   assert.ok(html.includes('data-quiz-typed-save'));
   assert.ok(html.includes('quizCall("set_my_quiz_position"'));
