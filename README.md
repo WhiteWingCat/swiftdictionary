@@ -2,9 +2,9 @@
 
 > **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
 
-## Update 3.1.0 — Multilingual typing (staging release candidate; not yet published)
+## Update 3.1.0 — Multilingual typing
 
-> **Release status:** This candidate is on `feature/update-3.1-phase-5-content` and is available only through the isolated Cloudflare Pages staging preview. It has not been merged to `main`. The U3.1 typing/content migrations remain staging-only; the additive 16+ age-attestation schema migration was applied to Live Supabase on 2026-11-29 as a pre-release prerequisite. The 16+ UI is not active in production until the application code is released.
+> **Release status:** Owner-approved Update 3.1.0 release. The application changes are on `feature/update-3.1-phase-5-content` pending the final merge to `main`; the isolated Cloudflare Pages preview is available for reference. All 23 U3.1 Quiz-typing migrations and the previously applied 16+ age-attestation migration are now applied to Live Supabase and verified. The 16+ UI becomes active when the application release is deployed.
 
 - Adds one-blank typing practice to permanent Lessons and Quiz for English, Simplified Chinese and Malaysian Standard Malay.
 - Supports complete words, multi-word phrases and full-sentence responses, including Chinese expressions and sentence typing.
@@ -19,7 +19,7 @@
 - Applies the additive `user_age_verifications` table, RLS policy and restricted confirmation RPC to Live Supabase as a pre-release prerequisite. No age confirmations have been recorded; the UI remains on the unmerged feature branch until release.
 - Deploys the existing hardened `delete-account` Edge Function to production with JWT verification enabled. Production endpoint/lifecycle verification remains in progress; do not infer that the complete deletion lifecycle has passed end-to-end testing.
 
-**Remaining before release:** final owner browser/device/Chinese IME and assistive-technology acceptance; legal/privacy approval and publication of the required bilingual Privacy Notice and Terms; final security/production migration preflight; explicit approval to merge and separately migrate production.
+**Operational follow-up:** the age prompt is an account-level self-attestation, not independent age verification or legal certification. Malaysian PDPA/privacy obligations, controller/contact details, retention and incident-response documentation should continue to receive owner/legal review. The production account-deletion function is deployed and source-reviewed, but its end-to-end deletion lifecycle has not yet been exercised with a disposable production account. PostgREST's configured exposed-schema list could not be read through the connected project tools; no private-schema grants were changed. No real account has been deleted and no age confirmations are stored.
 
 ---
 > **Current main release (2026-11-29):** Update 3.0.1 has been merged to `main` as commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages production deployment should follow the main-branch update; deployment completion has not yet been independently confirmed. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
