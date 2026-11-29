@@ -33,7 +33,7 @@
         "zh-b-greetings-introductions": [
           ["zh-b-greetings-01","别人说“谢谢”时，可以回答“不{{blank}}”。","客气","这是常见的礼貌回应。"],
           ["zh-b-greetings-02","初次见面时，可以说“很高{{blank}}认识你”。","兴","“高兴”表示愉快。"],
-          ["zh-b-greetings-03","询问近况时，可以说“你{{blank}}吗？”","好吗","这是常见的问候句式。"],
+          ["zh-b-greetings-03","询问近况时，可以说“你{{blank}}吗？”","好","这是常见的问候句式。"],
           ["zh-b-greetings-04","介绍自己的名字时，可以说“我{{blank}}李明”。","叫","用这个动词说明姓名。"]
         ],
         "zh-b-numbers-dates-time": [
