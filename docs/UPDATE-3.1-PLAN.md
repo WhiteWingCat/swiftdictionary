@@ -249,3 +249,83 @@ The owner has approved the development sequence only. This does not grant approv
 6. Phase 1 must settle retry/resubmission, hint, punctuation, scoring, answer-reveal and content-rollout behaviour before implementation. The existing Lessons unlimited-retry and Quiz edit-until-final-submit behaviours are sensible compatibility defaults, not yet newly approved U3.1 requirements.
 
 **Phase 0 outcome:** architecture and production schema baseline are now documented. No U3.1 feature branch, application code, SQL migration or staging deployment was created. Proceed to Phase 1 only after the product contract is approved; then complete the detailed secure Quiz design before implementation.
+
+
+## 15. Phase 1 — interaction and validation contract (owner-approved 2026-11-29)
+
+**Status: approved product contract documented.** The owner approved the recommended defaults from the Phase 0 review. The details below convert those defaults into implementable acceptance rules. No application code, SQL, staging or production resource was changed in Phase 1.
+
+### 15.1 Shared interaction contract
+
+- Lessons and Quiz use the same accessible one-blank typing interaction and shared input component/state model. The evaluator and persistence path remain separate.
+- Exactly one blank is supported in this release. A typed question must identify one answer slot; multiple/missing blank definitions fail content validation.
+- The blank has a programmatic label, visible focus, keyboard support, mobile-friendly text input, clear correct/incorrect feedback where allowed, and screen-reader status announcements. Respect reduced-motion preferences.
+- Enter submits only when the input is not in an active IME composition. For Chinese, composition start/end must be tracked; Enter used to select a candidate must never submit the answer.
+- The component must not auto-translate, autocorrect, stem words, infer synonyms, or call AI. Do not silently replace user-entered characters.
+
+### 15.2 Lessons behaviour
+
+- Unlimited retries, preserving current practice behaviour.
+- A hint becomes available only after the first incorrect attempt. A hint is optional authored content; if absent, do not render a dead hint control. Hints do not affect completion or scoring.
+- Check correctness locally against the public Lesson typed-answer content, consistent with the existing public lesson-practice trust model. Do not treat this as a secure assessment boundary.
+- On a correct response, show success feedback and continue through the existing lesson flow. Incorrect responses allow another attempt.
+- Keep the raw response only in transient component memory for the active interaction. Do not add raw typed responses to progress, practice summaries, analytics or logs.
+- Existing completion, lesson progress and first-try/retry aggregate behaviour must remain intact. For new typed questions, first-try correctness and retry count may be aggregated without retaining the response text.
+
+### 15.3 Quiz behaviour
+
+- One final session submission. Before final submission, a learner may revisit and edit any answer, including a typed answer. No per-question resubmission/finalisation.
+- Do not reveal correctness, accepted alternatives, answer hints or answer keys while the session is in progress. Do not show green/red correctness feedback on each typed answer.
+- Typed questions carry the same one-point weight as every other Quiz question. Existing session totals, percentage rounding and completion/allowance transaction remain authoritative.
+- A typed answer is sent transiently to an authenticated server-side evaluation RPC. The server compares it to the private expected answer/accepted-alternative snapshot and stores only the resulting correctness boolean and answered timestamp (plus existing question/session metadata). It must not store raw typed text in a table, JSON snapshot, error detail, analytics or logs.
+- The active-session payload may return prompt, input type, position and saved/answered status, but must never return expected answers, accepted alternatives, normalised expected strings, correctness booleans or explanation/review fields.
+- If an unfinished session is resumed, the previously entered raw text is not restored because it is intentionally not persisted. Show the question as requiring re-entry to change/confirm the answer; saving a new answer replaces the stored correctness result. Explain this in the UI when a saved typed response cannot be restored. Do not imply the previous text is recoverable.
+- Final submit validates every question is answered, calculates the score on the server and commits the completion/allowance transaction atomically. Only the completed review endpoint may return the expected answer and explanation, after verifying session ownership and completed status. Review displays the canonical expected answer; accepted alternatives are not exposed as an exhaustive list unless separately approved.
+- Preserve existing one-active-session-per-account, answer-editing, abandon/resume, session snapshots, course/translation language binding and ownership checks.
+
+### 15.4 Deterministic answer normalisation and matching
+
+Normalisation is deliberately narrow and identical in client Lesson checks and server Quiz checks where the language rules overlap. The server is authoritative for Quiz.
+
+1. Require a string input; reject non-string values, empty values and values over the agreed safe input-length bound (initial implementation target: 128 Unicode code points after trimming).
+2. Apply Unicode NFC canonical composition. Do not use NFKC compatibility folding because it may merge visually/semantically distinct characters.
+3. Trim leading/trailing Unicode whitespace and collapse each internal whitespace run to one ordinary space. Do not strip internal spaces.
+4. English and Malay: compare with locale-independent Unicode case folding. Do not strip accents/diacritics, remove punctuation, stem words, or transliterate.
+5. Simplified Chinese: compare case-sensitively after NFC and whitespace handling. Do not convert Traditional/Simplified characters, remove tone marks, transliterate pinyin, or perform character/word segmentation.
+6. Punctuation adjacent to the blank belongs to the surrounding prompt and is not part of the answer. Punctuation typed inside the answer must match exactly after NFC. Do not silently map straight/curly apostrophes, hyphen variants or full-width punctuation.
+7. An answer is accepted only if it matches the canonical expected answer or one explicitly curated accepted alternative after the above language normalisation. No fuzzy threshold, substring match, token reorder, synonym lookup or semantic grading.
+8. Apply the same length and normalisation contract server-side. Avoid returning normalised submitted/expected text in errors or logs.
+
+### 15.5 Content contract and readiness thresholds
+
+- Introduce a dedicated typed-practice content schema rather than overloading the dictionary entry/translation contracts or current multiple-choice 'q/options/answer' shape.
+- Each record must have a stable unique ID, learning language, course/lesson association, prompt with exactly one blank marker, expected answer, optional explicitly reviewed accepted alternatives, optional Lesson hint, difficulty/topic metadata where applicable, and provenance/review status.
+- Expected answers and alternatives must be strings, non-empty after normalisation, unique after normalisation, within the length bound and not contain the blank marker. Reject duplicate IDs and contradictory answer definitions.
+- Every alternative must be explicitly authored/reviewed for the exact prompt and intended learning objective. No auto-generated alternative expansion.
+- Lessons typed practice can be enabled for a language only when at least 10 approved typed questions exist and they are distributed across at least 3 lesson units. This gates only the typed question mode, not the course or dictionary.
+- Quiz typed question selection can be enabled for a language/difficulty only when at least 20 approved, distinct typed questions exist for that exact language and difficulty, sufficient to fill the largest existing 20-question session without repeats. If the threshold is not met, omit typed questions for that language/difficulty; do not lower the threshold or repeat items to fill a session.
+- English, Simplified Chinese and Malaysian Standard Malay are validated independently. A language failing readiness remains unavailable for this question type only; other language features continue normally.
+
+### 15.6 Security, privacy, retention and operational rules
+
+- Quiz expected answers and accepted alternatives live only in the private Quiz bank and immutable per-session private snapshots. No expected answer may appear in public static files, HTML, JavaScript bundles, browser storage, network payloads before final review, or error text.
+- The Quiz RPC must authenticate the caller, lock/verify the owned in-progress session, verify the question belongs to that session and is a typed question, evaluate server-side, update only correctness/answered state, and return no correctness signal before submission.
+- Keep private tables inaccessible through direct anon/authenticated Data API grants. Use narrow authenticated RPC wrappers; SECURITY DEFINER functions must retain an empty search_path, explicit auth.uid()/owner checks, and safe grants.
+- Do not store raw typed responses, including temporary JSON/session columns. Do not add answer-text logging or telemetry. Existing data deletion/account isolation rules must cover any new boolean answer state and snapshots.
+- No new allowance category or charge is introduced. Existing server-side completion and Asia/Kuala_Lumpur reset rules remain unchanged.
+- Do not use paid services or introduce recurring costs for answer evaluation.
+
+### 15.7 Phase 1 acceptance checklist
+
+- [ ] Shared single-blank input and state contract; separate Lesson and Quiz evaluation/persistence.
+- [ ] Lessons: unlimited retries; optional hint after first incorrect attempt; no hint penalty.
+- [ ] Quiz: one final submission; edits allowed until submission; no pre-submit correctness; equal point weight.
+- [ ] Quiz raw input transient only; server stores correctness state only; resume clearly requests re-entry if editing.
+- [ ] Correct answers revealed only in owner-verified completed review.
+- [ ] NFC + whitespace rules and distinct English/Malay case folding vs Chinese case-sensitive rules covered by tests.
+- [ ] Punctuation boundary/internal punctuation behaviour specified; no fuzzy, stemming, synonym or transliteration acceptance.
+- [ ] Lesson and Quiz per-language readiness thresholds enforced without gating the rest of a course.
+- [ ] Accessibility, keyboard, mobile, screen-reader, reduced-motion and Chinese IME behaviours included in implementation tests.
+- [ ] Privacy/legal and content provenance checks retained for Phase 5/6/release review.
+
+**Phase 1 outcome:** product interaction and validation defaults are now approved and sufficiently specified for Phase 2 secure Quiz architecture design. Implementation still must not begin until Phase 2 is designed and reviewed. Staging preview remains blocked until Phase 5 is complete and Phase 6 internal verification passes. Production 'main', Live Supabase and production deployment remain separately approval-gated.
