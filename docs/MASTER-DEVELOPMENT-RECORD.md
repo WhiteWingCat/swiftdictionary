@@ -5985,3 +5985,15 @@ The owner approved final Chinese IME/accessibility acceptance work, PostgREST pr
 - Remaining gates: complete cross-version CI; actual browser/device Chinese IME and keyboard/screen-reader/mobile acceptance; safe disposable production account-deletion endpoint/cascade test; apply/verify production age migration before main merge; Malaysian legal/privacy/DPIA/governance approvals; staging QA cleanup; explicit release timing approval.
 
 Full checkpoint: `docs/conversation-archive/2026-11-29-u3-1-age-gate-and-production-account-deletion-rollout.md`.
+
+
+### Follow-up — Live age-gate migration applied (29 November 2026)
+After staging verification, the owner-approved additive age-attestation migration was also applied to Live Supabase project `pzymiesazmpyvnfvsbsc` before the dependent main merge:
+- Production migration ledger: `20261129102028 / swiftdictionary_update_3_1_age_16_plus_attestation`.
+- Table exists and RLS is enabled.
+- `anon` cannot SELECT the table or execute the confirmation RPC.
+- `authenticated` can SELECT its own row under RLS and execute the restricted confirmation RPC.
+- Zero age confirmations are stored. The production UI remains unchanged until the feature branch is released.
+- Production Security Advisor reports the intentional self-attestation SECURITY DEFINER RPC warning; leaked-password-protection remains owner-deferred.
+
+No main merge or production Pages app deployment occurred. The production Edge Function v1 and additive age-gate schema are the only approved production changes.
