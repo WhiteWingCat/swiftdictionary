@@ -59,6 +59,9 @@ jobs:
           node-version: 22
       - name: Check U3.0 runtime module syntax
         run: |
+          node --check age-gate.js
+          node --check typing-qa-mode.js
+          node --check release-notes.js
           node --check lesson-typing-practice.js
           node --check quiz-typing-practice.js
           node --check data/typing/lesson-typed-practices.js
