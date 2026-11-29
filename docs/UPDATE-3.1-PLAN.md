@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1 — Fill-in-the-Blank Planning
 
-**Status (29 November 2026):** U3.1 implementation, staging migrations, owner feedback fixes and automated Phase 6 validation are complete on latest feature head `dae1267c2a83648249d9c51b3c800bf99492a129`. Latest U3.1 regression passed 155/155, Cloudflare routing guard passed, and Cloudflare Pages deployed the latest head successfully at `https://f1649fe2.swiftdictionary.pages.dev`. U2.9 cross-version checks have passed; U2.3/U2.5/U2.6/U2.7 and the latest broad Quiz DB/browser workflow are still running on this head. Pre-merge hardening adds accessible Lesson typing question grouping, keyboard focus trapping/restoration in What's New, and U3.1 README/release notes. Legal/DPIA drafts have been updated on the documentation branch. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
+**Status (29 November 2026):** U3.1 implementation, staging migrations, owner feedback fixes and automated Phase 6 validation are complete on latest feature head `dbb7edb7b90215742d0d7848b1ff6a1779cf4f6f`. Latest U3.1 regression passed 155/155, Cloudflare routing guard passed, and Cloudflare Pages deployed the latest head successfully at `https://06fa4180.swiftdictionary.pages.dev`. U2.9 cross-version checks have passed; U2.3/U2.5/U2.6/U2.7 and the latest broad Quiz DB/browser workflow are still running on this head. Pre-merge hardening adds accessible Lesson typing question grouping, keyboard focus trapping/restoration in What's New, and U3.1 README/release notes. Legal/DPIA drafts have been updated on the documentation branch. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
 
 ## 1. Goal
 
@@ -831,7 +831,7 @@ Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chi
 - The What's New dialog now traps Tab/Shift+Tab focus within the dialog and restores focus to the invoking control when closed.
 - README documents Update 3.1 as a staging-only release candidate, not a production release.
 - Versioned What's New content is prepared for 3.1.0 and its manifest cache key is refreshed.
-- Latest U3.1 CI on head dae1267 passed Lesson typing 13/13, Quiz typing 19/19 and architecture/content 155/155. Cloudflare routing guard passed. Latest Pages deployment succeeded at https://f1649fe2.swiftdictionary.pages.dev.
+- Latest U3.1 CI on head dbb7edb passed Lesson typing 13/13, Quiz typing 19/19 and architecture/content 155/155. Cloudflare routing guard passed. Latest Pages deployment succeeded at https://06fa4180.swiftdictionary.pages.dev.
 
 ### Current regression status on latest head
 - U2.9 English dictionary QA: passed.
