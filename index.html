@@ -3819,6 +3819,10 @@ async function completeLesson(x){
     }
     async function quizSubmit(){
       const s=quizPageState.session;if(!s||quizPageState.saving)return;
+      const currentQuestion=quizCurrentQuestion();
+      if(window.SwiftQuizTyping?.isTypedQuestion(currentQuestion)&&quizEl("quizTypedAnswer")?.value.trim()){
+        quizStatus("Save your typed answer before submitting the Quiz.",true);quizEl("quizTypedAnswer")?.focus();return;
+      }
       const missing=s.questions.filter(q=>!(window.SwiftQuizTyping?.isAnswered(q)||q.selected_option_id)).length;
       if(missing){quizStatus("Please answer all "+missing+" remaining question"+(missing===1?"":"s")+" before submitting.",true);return;}
       const sessionId=s.session_id,userId=currentUser?.id||null,translationCode=quizEffectiveTranslationCode(s),useChinese=translationCode==="zh";
