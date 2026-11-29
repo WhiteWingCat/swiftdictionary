@@ -97,7 +97,7 @@ The Privacy Notice is a separate document. Acceptance of these Terms is not, by 
 
 The operator may restrict or suspend access where reasonably necessary to protect the service, users, security, legal compliance or the rights of others. Where appropriate and lawful, the operator will explain the reason and provide a route to raise a concern.
 
-You may stop using SwiftDictionary at any time. The application currently provides a Delete Learning History feature, which is separate from account deletion. A self-service account-deletion feature is not confirmed as implemented. The final Terms must accurately explain the approved account-deletion request process once it exists.
+You may stop using SwiftDictionary at any time. The application currently provides a Delete Learning History feature, which is separate from account deletion. The application source contains a Delete account control, but its required Supabase Edge Function is deployed only to staging; no production Edge Function is deployed as of 29 November 2026. Production self-service deletion must not be described as available until the function is separately approved, deployed and tested. The final Terms must accurately describe the working production request/deletion process.
 
 ## 12. Third-party services
 
