@@ -519,3 +519,52 @@ GitHub Actions workflow run `46226716888` on final branch head `4710bbcf16033f61
 No Supabase schema, migration, table, RPC or user data was changed. No staging database or preview was used. No Live database, production deployment, main branch, README or What's New file was changed. The feature branch is not merged. Main merge and production deployment still require explicit owner approval. No preview before Phase 5 content completion and successful Phase 6 internal verification.
 
 **Phase 3 outcome:** Lessons integration code and automated tests are complete. Phase 4 secure Quiz integration is next; Phase 5 content preparation will activate typing only after each language independently meets its approved content threshold.
+
+## 18. Phase 4 — secure Quiz typing integration (2026-11-29)
+
+**Status: secure typed-answer backend contract and Quiz UI integration implemented on a feature branch; runtime database validation and typed-question issuance remain gated.** Feature branch: `feature/update-3.1-phase-4-quiz`. It includes Phase 3 and is based on main commit `a303ed30cce32f271e10369783caa45103e579ae`. Phase 4 implementation head: `fd5dddae47db7042dced843c53ddac79aba788d7`.
+
+### 18.1 Implemented in the feature branch
+
+- Added a private typed answer-key bank keyed by the existing question ID/revision, with one canonical answer and curated alternatives. Approved bank rows require a key and use a separate `fill_blank` type; the existing MC four-option validation remains intact.
+- Added a private per-session answer-key snapshot keyed to the issued session-question row. An insert trigger copies the exact revision's canonical answer and accepted alternatives into the session snapshot. Session snapshots reject updates and cascade with their owning session question.
+- Added a server-owned normalisation helper: NFC, outer trim, internal whitespace collapse, case-sensitive Simplified Chinese, and ICU lowercasing plus explicit full-fold exceptions for common Latin cases in English/Malay. **Known parity gap:** this SQL implementation has not yet been demonstrated equivalent to the complete Unicode default CaseFolding data for every code point. Before Phase 6 release verification, either implement a complete versioned Unicode case-fold map or provide a passing parity test set covering the full accepted character domain. Do not describe this as fully verified Unicode casefold yet.
+- Added authenticated `save_my_quiz_typed_answer` and `set_my_quiz_position` RPCs. The save path locks the owned in-progress session, validates the session question/type, reads the private session snapshot, evaluates on the server and persists only `typed_is_correct` plus `answered_at`. Raw text, normalized text and hashes are not written to tables.
+- Updated the active payload to include only an answered status for typed questions. It does not include correctness, expected answers, accepted alternatives or explanation. Completed owner-verified review adds only the canonical expected answer, correctness and the existing explanation snapshot; it never returns accepted alternatives.
+- Updated server submission scoring to count all answered rows using `answered_at` and calculate typed correctness from the private saved boolean, while retaining the existing MC scoring, completed-session idempotency and allowance transaction.
+- Added a Quiz typing input component with explicit Save answer action, server-only grading, no Enter-key submit handler, draft-loss guard when navigating/submitting, no raw answer restoration on resume, and English/Chinese/Malay control copy. Completed review renders the canonical answer only after submission.
+- Added cache-version handling, CI coverage and seven dedicated Quiz integration/security tests.
+
+### 18.2 Typed-question issuance boundary
+
+Current session-start selection functions still issue the existing approved MC question types only. They do not yet select `fill_blank` rows. This is intentional while all three language banks have zero approved typed Quiz items. Phase 5 must extend the language-specific session selection paths to include typed items only when each language/difficulty independently meets the Phase 1 threshold of at least 20 approved distinct items, preserving session size, topic/source composition, daily reservations and no-repeat rules. Until then, the new Quiz input remains dormant and existing Quiz sessions are unchanged.
+
+### 18.3 Privacy and logging inspection
+
+A read-only Live configuration check found:
+- `log_statement=ddl`
+- `log_min_duration_statement=-1`
+- `log_min_error_statement=error`
+- `log_parameter_max_length_on_error=0`
+
+The current unified-log metadata-key inventory includes request path, method, headers and content length, but no request-body field was present in the inspected edge/PostgREST log schema. No typed-answer RPC was invoked and no new code/migration was applied to Live, so this is a configuration/schema inspection—not an end-to-end logging test. Confirm actual typed RPC logging on an approved staging environment before release. Do not log answer values in application code.
+
+### 18.4 Verification and limits
+
+GitHub Actions workflow run `46227708999` passed on Phase 4 head `fd5dddae47db7042dced843c53ddac79aba788d7`:
+- Lesson typing tests: 8 passed.
+- Dedicated Quiz typing tests: 7 passed.
+- Full architecture/content regression suite: 115 passed.
+- Existing Malay Quiz bank validation and module/build syntax checks: passed.
+
+**Not performed:** no real-browser or device test; no SQL migration execution or Postgres parser/runtime validation; no authenticated RPC integration test; no typed-question session issuance test. The Supabase CLI is not installed in the available workspace and GitHub network access from the local shell is unavailable, so the migration file was created using the repository's timestamped migration naming convention rather than the CLI generator. The migration is present in source only and has not been applied.
+
+### 18.5 Database and release boundaries
+
+- No staging database was accessed; U3.1 staging DB use remains unapproved.
+- No Live schema, migration ledger, data, or settings were changed.
+- No main branch, README, What's New, Cloudflare deployment or preview was changed.
+- No production merge or deployment is authorised by this phase.
+- Phase 5 content work and selection-path integration must complete before Phase 6. Phase 6 needs explicit staging database approval before any staging migration/RPC testing. No preview before Phase 5 completion and Phase 6 internal verification.
+
+**Phase 4 outcome:** the private answer-key snapshot/evaluation model and Quiz typing UI are in the feature branch with automated source-level regression coverage. The next phase is multilingual typed-content preparation plus session-start selection integration; runtime database verification remains a release gate.
