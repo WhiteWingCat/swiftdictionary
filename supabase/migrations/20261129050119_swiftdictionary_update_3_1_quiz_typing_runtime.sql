@@ -892,4 +892,101 @@ set status='approved'
 where question_id in ('u31-en-beg-001','u31-en-beg-002','u31-en-beg-003','u31-en-beg-004','u31-en-beg-005','u31-en-beg-006','u31-en-beg-007','u31-en-beg-008','u31-en-beg-009','u31-en-beg-010','u31-en-beg-011','u31-en-beg-012','u31-en-beg-013','u31-en-beg-014','u31-en-beg-015','u31-en-beg-016','u31-en-beg-017','u31-en-beg-018','u31-en-beg-019','u31-en-beg-020')
   and revision=1 and question_type='fill_blank';
 
+-- Simplified Chinese and Malaysian Standard Malay Beginner Quiz typing content.
+insert into private.quiz_question_bank(
+ question_id,revision,learning_language_code,translation_language_code,
+ source_lesson_id,topic_id,difficulty,prompt_learning,prompt_translation,
+ answer_language_code,learning_objective_id,question_type,options,correct_option_id,
+ explanation_learning,explanation_translation,status
+) values
+('u31-zh-beg-001','1','zh','en','zh-b-greetings-introductions','zh-greetings-introductions','beginner','别人说“谢谢”时，可以回答“不{{blank}}”。','When someone says thank you, you can reply “You''re welcome”.','zh','greetings-and-introductions','fill_blank',null,null,'这是常见的礼貌回应。','This is a common polite reply.','draft'),
+('u31-zh-beg-002','1','zh','en','zh-b-greetings-introductions','zh-greetings-introductions','beginner','初次见面时，可以说“很高{{blank}}认识你”。','When meeting someone for the first time, you can say “Nice to meet you”.','zh','greetings-and-introductions','fill_blank',null,null,'“高兴”表示愉快。','“高兴” expresses pleasure.','draft'),
+('u31-zh-beg-003','1','zh','en','zh-b-greetings-introductions','zh-greetings-introductions','beginner','介绍自己的名字时，可以说“我{{blank}}李明”。','To introduce your name, you can say “My name is Li Ming”.','zh','greetings-and-introductions','fill_blank',null,null,'用这个动词说明姓名。','Use this verb to state a person''s name.','draft'),
+('u31-zh-beg-004','1','zh','en','zh-b-greetings-introductions','zh-greetings-introductions','beginner','“你{{blank}}？”是询问近况的常见问候。','“How are you?” is a common greeting.','zh','greetings-and-introductions','fill_blank',null,null,'这是常见的问候句式。','This is a common greeting pattern.','draft'),
+('u31-zh-beg-005','1','zh','en','zh-b-numbers-dates-time','zh-numbers-dates-time','beginner','一年有十{{blank}}个月。','There are twelve months in a year.','zh','numbers-dates-time','fill_blank',null,null,'十加二组成十二。','Ten plus two makes twelve.','draft'),
+('u31-zh-beg-006','1','zh','en','zh-b-numbers-dates-time','zh-numbers-dates-time','beginner','星期一的下一天是星期{{blank}}。','The day after Monday is Tuesday.','zh','numbers-dates-time','fill_blank',null,null,'按星期顺序往后数一天。','Move forward one day in the weekly sequence.','draft'),
+('u31-zh-beg-007','1','zh','en','zh-b-numbers-dates-time','zh-numbers-dates-time','beginner','晚上十二点也可以说“夜里{{blank}}点”。','Twelve at night can also be called zero o''clock.','zh','numbers-dates-time','fill_blank',null,null,'十二点对应零点。','Twelve midnight corresponds to zero o''clock.','draft'),
+('u31-zh-beg-008','1','zh','en','zh-b-pronouns-basic-sentences','zh-pronouns-basic-sentences','beginner','“我”和“你”都是人称{{blank}}词。','“I” and “you” are both personal pronouns.','zh','pronouns-and-basic-sentences','fill_blank',null,null,'它们用来指代说话者或听话者。','These words refer to the speaker or listener.','draft'),
+('u31-zh-beg-009','1','zh','en','zh-b-pronouns-basic-sentences','zh-pronouns-basic-sentences','beginner','“他们”通常指多个{{blank}}。','“They” usually refers to multiple people.','zh','pronouns-and-basic-sentences','fill_blank',null,null,'这个词表示一群人。','The word refers to a group of people.','draft'),
+('u31-zh-beg-010','1','zh','en','zh-b-pronouns-basic-sentences','zh-pronouns-basic-sentences','beginner','“她”通常用来指女性；“他”通常用来指{{blank}}性。','“她” usually refers to a female; “他” usually refers to a male.','zh','pronouns-and-basic-sentences','fill_blank',null,null,'注意这两个代词的常见书写区别。','Notice the common written distinction between the two pronouns.','draft'),
+('u31-zh-beg-011','1','zh','en','zh-b-common-actions','zh-common-actions','beginner','我每天早上{{blank}}水。','I drink water every morning.','zh','common-actions','fill_blank',null,null,'“喝”表示饮用液体。','“喝” means to drink a liquid.','draft'),
+('u31-zh-beg-012','1','zh','en','zh-b-common-actions','zh-common-actions','beginner','她喜欢看{{blank}}。','She likes reading books.','zh','common-actions','fill_blank',null,null,'“看书”是常见的动宾搭配。','“看书” is a common verb-object phrase.','draft'),
+('u31-zh-beg-013','1','zh','en','zh-b-common-actions','zh-common-actions','beginner','他正在{{blank}}饭。','He is eating a meal.','zh','common-actions','fill_blank',null,null,'用这个动词表示进食。','Use this verb to describe eating.','draft'),
+('u31-zh-beg-014','1','zh','en','zh-b-common-actions','zh-common-actions','beginner','我正在{{blank}}中文。','I am studying Chinese.','zh','common-actions','fill_blank',null,null,'这个动词表示学习知识或技能。','This verb means to study or learn a skill.','draft'),
+('u31-zh-beg-015','1','zh','en','zh-b-places-getting-around','zh-places-getting-around','beginner','我每天去{{blank}}学习。','I go to school to study every day.','zh','places-and-directions','fill_blank',null,null,'这是学生上课和学习的地方。','This is the place where students attend classes and study.','draft'),
+('u31-zh-beg-016','1','zh','en','zh-b-places-getting-around','zh-places-getting-around','beginner','请问，{{blank}}在哪里？','Excuse me, where is the station?','zh','places-and-directions','fill_blank',null,null,'这是人们乘车出行的地点。','This is a place where people board public transport.','draft'),
+('u31-zh-beg-017','1','zh','en','zh-b-places-getting-around','zh-places-getting-around','beginner','我去{{blank}}借书。','I go to the library to borrow books.','zh','places-and-directions','fill_blank',null,null,'这个地方提供借阅书籍的服务。','This place provides a book-lending service.','draft'),
+('u31-zh-beg-018','1','zh','en','zh-b-questions-negation','zh-questions-negation','beginner','他{{blank}}老师。','He is not a teacher.','zh','questions-and-negation','fill_blank',null,null,'用“不是”表达对身份或事实的否定。','Use “不是” to negate an identity or fact.','draft'),
+('u31-zh-beg-019','1','zh','en','zh-b-questions-negation','zh-questions-negation','beginner','你{{blank}}去哪里？','Where are you going?','zh','questions-and-negation','fill_blank',null,null,'“要”可以表示打算或将要做某事。','“要” can express an intention or something one is going to do.','draft'),
+('u31-zh-beg-020','1','zh','en','zh-b-questions-negation','zh-questions-negation','beginner','你喜欢茶{{blank}}咖啡？','Do you prefer tea or coffee?','zh','questions-and-negation','fill_blank',null,null,'在选择疑问句中，用“还是”连接选项。','Use “还是” to connect alternatives in a choice question.','draft'),
+('u31-ms-beg-001','1','ms','en','ms-b-greetings','ms-greetings','beginner','Pada waktu pagi, kita mengucapkan “Selamat {{blank}}”.','In the morning, we say “Good morning”.','ms','greetings-in-context','fill_blank',null,null,'Gunakan sapaan yang sesuai pada awal hari.','Use the greeting that matches the start of the day.','draft'),
+('u31-ms-beg-002','1','ms','en','ms-b-greetings','ms-greetings','beginner','Balasan lazim bagi “Terima kasih” ialah “Sama-{{blank}}”.','A common reply to “Thank you” is “You''re welcome”.','ms','polite-responses','fill_blank',null,null,'Ini ialah ungkapan balasan yang sopan.','This is a common polite response.','draft'),
+('u31-ms-beg-003','1','ms','en','ms-b-greetings','ms-greetings','beginner','Jawapan biasa bagi “Apa khabar?” ialah “Khabar {{blank}}, terima kasih”.','A common reply to “How are you?” is “I''m well, thank you”.','ms','greeting-response-to-wellbeing','fill_blank',null,null,'Ungkapan ini menyatakan keadaan yang positif.','This word describes a positive condition.','draft'),
+('u31-ms-beg-004','1','ms','en','ms-b-greetings','ms-greetings','beginner','“Selamat malam” digunakan pada waktu {{blank}}.','“Good night” is used at night.','ms','greetings-in-context','fill_blank',null,null,'Sapaan ini sepadan dengan waktu selepas petang.','This greeting matches the time after the afternoon.','draft'),
+('u31-ms-beg-005','1','ms','en','ms-b-personal-information','ms-personal-information','beginner','Untuk memperkenalkan nama, kita boleh berkata “Nama {{blank}} Aina”.','To introduce a name, we can say “My name is Aina”.','ms','name-introduction','fill_blank',null,null,'Ungkapan ini bermaksud “My name is Aina”.','This expression means “My name is Aina”.','draft'),
+('u31-ms-beg-006','1','ms','en','ms-b-personal-information','ms-personal-information','beginner','“Saya tinggal {{blank}} Shah Alam” menyatakan tempat kediaman.','“I live in Shah Alam” states a place of residence.','ms','residence-statement','fill_blank',null,null,'Gunakan kata sendi yang menunjukkan lokasi.','Use the preposition that indicates a location.','draft'),
+('u31-ms-beg-007','1','ms','en','ms-b-personal-information','ms-personal-information','beginner','“Saya berasal {{blank}} Johor” menyatakan tempat asal.','“I come from Johor” states a place of origin.','ms','introducing-personal-details','fill_blank',null,null,'Kata sendi ini membawa maksud “from”.','This preposition means “from”.','draft'),
+('u31-ms-beg-008','1','ms','en','ms-b-personal-information','ms-personal-information','beginner','Ayat “Nama saya Farid” digunakan untuk memperkenalkan {{blank}}.','The sentence “My name is Farid” is used to introduce a name.','ms','name-introduction','fill_blank',null,null,'Fikirkan maklumat diri yang dinyatakan dalam ayat itu.','Think about the personal detail stated in the sentence.','draft'),
+('u31-ms-beg-009','1','ms','en','ms-b-basic-sentence-order','ms-basic-sentence-order','beginner','Murid itu {{blank}} buku di perpustakaan.','The pupil reads a book in the library.','ms','simple-word-order','fill_blank',null,null,'Pilih kata kerja yang sesuai dengan objek “buku”.','Choose the verb that naturally takes “book” as its object.','draft'),
+('u31-ms-beg-010','1','ms','en','ms-b-basic-sentence-order','ms-basic-sentence-order','beginner','Dalam ayat “Kakak memasak nasi”, “Kakak” ialah {{blank}}.','In “Older sister cooks rice”, “older sister” is the subject.','ms','subject-predicate-structure','fill_blank',null,null,'Kenal pasti pihak yang melakukan perbuatan.','Identify who performs the action.','draft'),
+('u31-ms-beg-011','1','ms','en','ms-b-basic-sentence-order','ms-basic-sentence-order','beginner','Ayat penyata lazimnya mempunyai subjek dan {{blank}}.','A statement commonly has a subject and a predicate.','ms','subject-predicate-structure','fill_blank',null,null,'Bahagian ini memberikan maklumat tentang subjek.','This part gives information about the subject.','draft'),
+('u31-ms-beg-012','1','ms','en','ms-b-basic-sentence-order','ms-basic-sentence-order','beginner','Dalam ayat “Adik tidur”, “tidur” ialah bahagian {{blank}}.','In “Younger sibling sleeps”, “sleeps” is part of the predicate.','ms','subject-predicate-structure','fill_blank',null,null,'Bahagian ini menerangkan perkara tentang subjek.','This part tells us something about the subject.','draft'),
+('u31-ms-beg-013','1','ms','en','ms-b-asking-for-help','ms-topic-asking-for-help','beginner','Untuk meminta bantuan dengan sopan, kita boleh berkata “Boleh saya {{blank}} bantuan?”','To ask for help politely, we can say “May I ask for help?”','ms','polite-help-request','fill_blank',null,null,'Kata kerja ini digunakan untuk menyatakan permintaan.','This verb is used to make a request.','draft'),
+('u31-ms-beg-014','1','ms','en','ms-b-asking-for-help','ms-topic-asking-for-help','beginner','“Boleh kamu {{blank}} saya?” ialah permintaan bantuan.','“Can you help me?” is a request for help.','ms','polite-help-request-2','fill_blank',null,null,'Pilih kata kerja yang bermaksud memberi pertolongan.','Choose the verb that means to provide assistance.','draft'),
+('u31-ms-beg-015','1','ms','en','ms-b-community-places','ms-topic-community-places','beginner','Kita boleh meminjam buku di {{blank}}.','We can borrow books at a library.','ms','community-place-vocabulary','fill_blank',null,null,'Tempat ini menyediakan perkhidmatan pinjaman buku.','This place provides a book-lending service.','draft'),
+('u31-ms-beg-016','1','ms','en','ms-b-community-places','ms-topic-community-places','beginner','Pesakit boleh mendapatkan rawatan asas di {{blank}}.','Patients can receive basic treatment at a clinic.','ms','community-service-place','fill_blank',null,null,'Tempat ini menyediakan pemeriksaan dan rawatan kesihatan asas.','This place provides basic health checks and treatment.','draft'),
+('u31-ms-beg-017','1','ms','en','ms-b-daily-activities','ms-topic-daily-activities','beginner','Saya {{blank}} sebelum pergi bekerja.','I have breakfast before going to work.','ms','daily-activity-verb','fill_blank',null,null,'Kata kerja ini bermaksud mengambil hidangan pagi.','This verb means to have the morning meal.','draft'),
+('u31-ms-beg-018','1','ms','en','ms-b-daily-activities','ms-topic-daily-activities','beginner','Mereka {{blank}} ke sekolah pada pukul tujuh.','They go to school at seven o''clock.','ms','daily-activity-verb','fill_blank',null,null,'Gunakan kata kerja yang menyatakan pergerakan ke sesuatu tempat.','Use the verb that describes moving to a place.','draft'),
+('u31-ms-beg-019','1','ms','en','ms-b-daily-activities','ms-topic-daily-activities','beginner','Selepas bangun tidur, saya {{blank}} muka.','After waking up, I wash my face.','ms','daily-activity-verb','fill_blank',null,null,'Pilih kata kerja yang bermaksud membersihkan dengan air.','Choose the verb that means to clean with water.','draft'),
+('u31-ms-beg-020','1','ms','en','ms-b-daily-activities','ms-topic-daily-activities','beginner','Pada waktu malam, adik {{blank}} sebelum tidur.','At night, my younger sibling reads before sleeping.','ms','daily-activity-verb','fill_blank',null,null,'Aktiviti ini dilakukan dengan melihat dan memahami tulisan.','This activity involves looking at and understanding written text.','draft');
+
+insert into private.quiz_typed_answer_keys(
+ question_id,revision,answer_language_code,expected_answer,accepted_alternatives
+) values
+('u31-zh-beg-001',1,'zh','客气','{}'::text[]),
+('u31-zh-beg-002',1,'zh','兴','{}'::text[]),
+('u31-zh-beg-003',1,'zh','叫','{}'::text[]),
+('u31-zh-beg-004',1,'zh','好吗','{}'::text[]),
+('u31-zh-beg-005',1,'zh','二','{}'::text[]),
+('u31-zh-beg-006',1,'zh','二','{}'::text[]),
+('u31-zh-beg-007',1,'zh','零','{}'::text[]),
+('u31-zh-beg-008',1,'zh','代','{}'::text[]),
+('u31-zh-beg-009',1,'zh','人','{}'::text[]),
+('u31-zh-beg-010',1,'zh','男','{}'::text[]),
+('u31-zh-beg-011',1,'zh','喝','{}'::text[]),
+('u31-zh-beg-012',1,'zh','书','{}'::text[]),
+('u31-zh-beg-013',1,'zh','吃','{}'::text[]),
+('u31-zh-beg-014',1,'zh','学习','{}'::text[]),
+('u31-zh-beg-015',1,'zh','学校','{}'::text[]),
+('u31-zh-beg-016',1,'zh','车站','{}'::text[]),
+('u31-zh-beg-017',1,'zh','图书馆','{}'::text[]),
+('u31-zh-beg-018',1,'zh','不是','{}'::text[]),
+('u31-zh-beg-019',1,'zh','要','{}'::text[]),
+('u31-zh-beg-020',1,'zh','还是','{}'::text[]),
+('u31-ms-beg-001',1,'ms','pagi','{}'::text[]),
+('u31-ms-beg-002',1,'ms','sama','{}'::text[]),
+('u31-ms-beg-003',1,'ms','baik','{}'::text[]),
+('u31-ms-beg-004',1,'ms','malam','{}'::text[]),
+('u31-ms-beg-005',1,'ms','saya','{}'::text[]),
+('u31-ms-beg-006',1,'ms','di','{}'::text[]),
+('u31-ms-beg-007',1,'ms','dari','{}'::text[]),
+('u31-ms-beg-008',1,'ms','nama','{}'::text[]),
+('u31-ms-beg-009',1,'ms','membaca','{}'::text[]),
+('u31-ms-beg-010',1,'ms','subjek','{}'::text[]),
+('u31-ms-beg-011',1,'ms','predikat','{}'::text[]),
+('u31-ms-beg-012',1,'ms','predikat','{}'::text[]),
+('u31-ms-beg-013',1,'ms','minta','{}'::text[]),
+('u31-ms-beg-014',1,'ms','bantu','{}'::text[]),
+('u31-ms-beg-015',1,'ms','perpustakaan','{}'::text[]),
+('u31-ms-beg-016',1,'ms','klinik','{}'::text[]),
+('u31-ms-beg-017',1,'ms','bersarapan','{}'::text[]),
+('u31-ms-beg-018',1,'ms','pergi','{}'::text[]),
+('u31-ms-beg-019',1,'ms','membasuh','{}'::text[]),
+('u31-ms-beg-020',1,'ms','membaca','{}'::text[]);
+
+update private.quiz_question_bank
+set status='approved'
+where question_id in ('u31-zh-beg-001','u31-zh-beg-002','u31-zh-beg-003','u31-zh-beg-004','u31-zh-beg-005','u31-zh-beg-006','u31-zh-beg-007','u31-zh-beg-008','u31-zh-beg-009','u31-zh-beg-010','u31-zh-beg-011','u31-zh-beg-012','u31-zh-beg-013','u31-zh-beg-014','u31-zh-beg-015','u31-zh-beg-016','u31-zh-beg-017','u31-zh-beg-018','u31-zh-beg-019','u31-zh-beg-020','u31-ms-beg-001','u31-ms-beg-002','u31-ms-beg-003','u31-ms-beg-004','u31-ms-beg-005','u31-ms-beg-006','u31-ms-beg-007','u31-ms-beg-008','u31-ms-beg-009','u31-ms-beg-010','u31-ms-beg-011','u31-ms-beg-012','u31-ms-beg-013','u31-ms-beg-014','u31-ms-beg-015','u31-ms-beg-016','u31-ms-beg-017','u31-ms-beg-018','u31-ms-beg-019','u31-ms-beg-020')
+  and revision=1 and question_type='fill_blank';
+
 commit;
