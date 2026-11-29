@@ -15,7 +15,7 @@ test("Malay dictionary remains selected after signed-in preference hydration", (
 
 test("Malay saved words retain their course identity and Dashboard catalogue", () => {
   const html = read("index.html");
-  assert.match(html, /storedCourse === "ms"[\s\S]{0,220}SWIFT_MALAY_DICTIONARY/);
+  assert.match(html, /if \(storedCourse === "ms"\) return "ms";/);
   assert.match(html, /renderGroup\("ms","favoriteMalayGrid"\)/);
   assert.match(html, /const catalogue = dictionaryEntriesFor\(code\);/);
 });
