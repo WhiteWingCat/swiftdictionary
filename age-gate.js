@@ -6,6 +6,7 @@
 
   const POLICY_VERSION = "2026-11-29-v1";
   let activeDialog = null;
+  let returnFocus = null;
 
   function ensureDialog() {
     if (activeDialog) return activeDialog;
@@ -72,6 +73,7 @@
 
   function showDialog() {
     const dialog = ensureDialog();
+    if (dialog.overlay.hidden) returnFocus = document.activeElement;
     dialog.status.textContent = "";
     dialog.confirm.disabled = false;
     dialog.decline.disabled = false;
@@ -85,6 +87,9 @@
     if (!activeDialog) return;
     activeDialog.overlay.hidden = true;
     document.body.removeAttribute("aria-busy");
+    const target = returnFocus && returnFocus.isConnected ? returnFocus : null;
+    returnFocus = null;
+    target?.focus?.();
   }
 
   async function ensure(user, client) {
