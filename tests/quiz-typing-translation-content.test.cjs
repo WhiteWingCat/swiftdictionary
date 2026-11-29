@@ -99,3 +99,23 @@ test("All 360 Quiz typed answer keys stay out of browser-loaded assets", () => {
     assert.ok(!source.includes("u31-ms-"),file);
   }
 });
+
+
+test("Malay Quiz support translations cover every English and Chinese typed question", () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(root, "data/languages/malay-learning-support-translations.js"), "utf8");
+  const window = {};
+  vm.runInNewContext(source, {window});
+  const support = window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS.quiz;
+  for (const language of ["en","zh"]) {
+    for (const difficulty of ["beg","int","adv"]) {
+      for (let index=1; index<=20; index++) {
+        const id = "u31-" + language + "-" + difficulty + "-" + String(index).padStart(3,"0");
+        const row = support[language][id];
+        assert.ok(row, id + " needs a Malay Quiz support translation");
+        assert.equal((row.promptLearning.match(/\\{\\{blank\\}\\}/g)||[]).length, 1, id + " Malay prompt");
+        assert.ok(row.explanationLearning && row.explanationLearning.trim(), id + " Malay explanation");
+      }
+    }
+  }
+});
