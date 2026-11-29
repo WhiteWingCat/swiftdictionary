@@ -162,3 +162,12 @@ test("full-sentence question IDs use the sentence-level answer guidance", () => 
   assert.equal(typing.isFullSentenceQuestion({prompt_learning:"别人说谢谢时，可以回答不{{blank}}。"}), false);
   assert.equal(typing.isFullSentenceQuestion(null), false);
 });
+
+
+test("Quiz review compares the learner's saved typed response with the expected answer", () => {
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes("typedAnswersForReview"));
+  assert.ok(html.includes("<strong>Your answer</strong>"));
+  assert.ok(html.includes("<strong>Expected answer</strong>"));
+  assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
+});
