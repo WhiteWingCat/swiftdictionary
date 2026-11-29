@@ -5570,3 +5570,16 @@ The owner approved the Phase 0 recommended defaults. The detailed contract is in
 - Quiz answer keys and accepted alternatives remain private; no direct private-table grants; authenticated owner-bound RPC; no raw answer logs/telemetry; no new allowance or recurring service cost.
 
 Phase 1 changed documentation only. Phase 2 secure Quiz architecture design is next. The owner-approved no-preview-before-Phase-5 and Phase-6 verification gate and all production approval gates remain binding.
+
+
+## 2026-11-29 — U3.1 Phase 2 secure Quiz architecture
+
+Phase 2 technical design was completed after read-only inspection of the Live production Quiz schema, migration ledger and the exact save, payload, review and submit RPC definitions. No staging database was accessed and no application, schema, migration history, user data, feature branch, Live Supabase or production deployment was changed.
+
+The design recommends extending the existing Quiz question/session model with a distinct `fill_blank` type while keeping expected answers and accepted alternatives in dedicated private bank-key and immutable per-session snapshot tables. It preserves the current multiple-choice schema/behaviour, session ownership and locking, active-payload redaction, completed owner-verified review, one-point scoring, 10/15/20 session sizes and atomic allowance completion.
+
+The design adds a dedicated authenticated typed-answer save/evaluation RPC. The server derives language and answer keys from the owned session snapshot, normalises and evaluates server-side, and stores only correctness plus the existing answered timestamp. Raw and normalised responses, hashes and answer JSON are not persisted. Active/resume payloads expose answered status only; completed review may reveal the canonical answer, not the accepted-alternative list.
+
+A critical privacy check remains before release: Supabase API/Postgres/platform logging may capture RPC arguments. Current logging settings were not verified, so the project must inspect/test actual logs before claiming that raw answer input is never logged. Also verify PostgreSQL Unicode case-fold equivalence before implementation.
+
+Detailed design, schema constraints, transaction/concurrency model, security/grants, test matrix, migration sequence and implementation checks are recorded in Section 16 of `docs/UPDATE-3.1-PLAN.md` and the dated Phase 2 archive. Phase 2 changed documentation only. The design does not grant approval for staging DB access, Live migration, production deployment or main merge. Owner review/approval of the architecture is required before Phase 3/4 implementation.
