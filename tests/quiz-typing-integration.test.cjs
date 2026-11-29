@@ -113,13 +113,13 @@ test("English Beginner Quiz typed seed reaches 20 private keyed records without 
   const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
   const index=migration.indexOf("-- English Beginner Quiz typing content");
   const bankStart=migration.indexOf("insert into private.quiz_question_bank(",index);
-  const bankEnd=migration.indexOf(";\n\ninsert into private.quiz_typed_answer_keys",bankStart);
+  const bankEnd=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankStart);
   const bank=migration.slice(bankStart,bankEnd);
   assert.equal((bank.match(/u31-en-beg-[0-9]{3}/g)||[]).length,20);
   const englishRows=bank.split("\n").filter(line=>line.includes("u31-en-beg-"));
   for(const row of englishRows) assert.equal(row.split("{{blank}}").length-1,2);
   const keyStart=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankEnd);
-  const keyEnd=migration.indexOf(";\n\nupdate private.quiz_question_bank",keyStart);
+  const keyEnd=migration.indexOf("update private.quiz_question_bank",keyStart);
   const keys=migration.slice(keyStart,keyEnd);
   assert.equal((keys.match(/u31-en-beg-[0-9]{3}/g)||[]).length,20);
   assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
