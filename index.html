@@ -1013,6 +1013,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
   <script src="supabase-config.js"></script>
+  <script src="age-gate.js?v=3.1.0-age1"></script>
   <script src="js/core/language-registry.js?v=3.0.0-ms1"></script>
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
@@ -1949,6 +1950,12 @@
         const nextUser = sessionSnapshot?.user || null;
         const previousUserId = currentUser?.id || null;
         currentUser = nextUser;
+        // Do not hydrate any account data or expose signed-in pages until the
+        // account has completed the current 16+ eligibility confirmation.
+        if (nextUser && window.SwiftAgeGate) {
+          const ageEligible = await window.SwiftAgeGate.ensure(nextUser, supabaseClient);
+          if (!ageEligible || currentUser?.id !== nextUser.id) return;
+        }
         document.getElementById("accountButtonLabel").textContent = currentUser ? "Account" : "Sign in";
         document.getElementById("accountMenuEmail").textContent = currentUser ? (currentUser.email || "Signed-in account") : "Not signed in";
         document.getElementById("menuSignIn").hidden = !!currentUser;
