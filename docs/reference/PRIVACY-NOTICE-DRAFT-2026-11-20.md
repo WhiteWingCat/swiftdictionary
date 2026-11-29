@@ -1,18 +1,18 @@
-# SwiftDictionary Privacy Notice — Working Draft (20 November 2026)
+# SwiftDictionary Privacy Notice — Working Draft (updated 29 November 2026 for U3.1)
 
 <mark>NOT APPROVED FOR PUBLICATION — legal, operator, provider and retention review required.</mark>
 
-**Version:** Working draft 0.3  
+**Version:** Working draft 0.4  
 **Effective date:** [Set after approval]  
 **Data controller / operator:** [Legal identity and capacity to be confirmed]  
 **Privacy contact:** [Create and verify a monitored contact route]  
 **Postal/contact address:** [Confirm lawful and safe public contact details; do not publish a private home address without legal advice]
 
-This draft describes the current Update 2.5.0 product baseline and the Update 2.6.0 security work in progress. It is not a legal opinion. Before publication, verify every statement against the deployed production build, current provider settings and contracts, and advice from a qualified Malaysian privacy lawyer.
+This draft reflects the Update 3.0 production baseline and the Update 3.1 staging release candidate. Update 3.1 is not yet in production. This is still an internal draft, not a published notice or legal opinion. It is not a legal opinion. Before publication, verify every statement against the deployed production build, current provider settings and contracts, and advice from a qualified Malaysian privacy lawyer.
 
 ## 1. About SwiftDictionary
 
-SwiftDictionary is an individually operated vocabulary dictionary and language-learning service. It currently provides English and Simplified Chinese learning experiences. Dictionary word-grid search is intended to remain free and unlimited. Learning features may have daily usage limits shown in the application.
+SwiftDictionary is an individually operated vocabulary dictionary and language-learning service. It currently provides English, Simplified Chinese and Malaysian Standard Malay learning experiences. Dictionary word-grid search is intended to remain free and unlimited. Learning features may have daily usage limits shown in the application.
 
 The service is intended for people aged 16 or older. The current application has not yet implemented the proposed age-confirmation gate. The legal and consent approach for users aged 16–17 remains under review.
 
@@ -26,18 +26,18 @@ Depending on whether you sign in and which features you use, SwiftDictionary may
 | Profile | Display name, selected avatar and timestamps | Displaying and maintaining your profile |
 | Preferences | Learning language, translation language, IANA timezone and Daily Learning settings | Personalising the interface and calculating local-day learning limits |
 | Saved dictionary items | Words or Chinese characters you save, course and timestamps | Saving and synchronising your vocabulary |
-| Lessons and practice | Lesson identifiers, difficulty, progress/completion state, correct-answer totals, question totals, topic and timestamps | Showing progress and identifying topics for revision |
+| Lessons and practice | Lesson identifiers, difficulty, progress/completion state, correct-answer totals, question totals, topic and timestamps; typed Lesson practice is evaluated in the browser | Showing progress and identifying topics for revision |
 | Daily Learning | Activity type, language, topic/content identifier, difficulty, status, local date/timezone, answer totals and timestamps | Delivering activities, showing history and supporting adaptive revision |
-| Quiz | Session settings and results; question and option snapshots; correct-option snapshots; selected option IDs and answer timestamps | Running Quiz, showing results and preserving session history |
+| Quiz | Session settings and results; question and option snapshots; correct-option snapshots; selected option IDs; typed-answer correctness flags and answer timestamps | Running Quiz, evaluating typed responses, showing results and preserving session history |
 | Flashcards | Private collection names, user-created card text, examples/translations, dictionary references and card order | Storing and displaying your own flashcard collections |
 | Flashcard review | Per-card mastery/review counts, streaks, last result and review timestamps; game mode and session summaries | Review scheduling, weak-card prioritisation and progress display |
 | Plan and allowance state | Learning-plan/entitlement state and usage counts or window timestamps | Enforcing the learning limits displayed in the app |
-| Browser storage | Course/translation preferences, avatar, signed-out saved words and a persisted Supabase sign-in session | Remembering preferences, local saved items and keeping you signed in |
+| Browser storage and temporary memory | Course/translation preferences, avatar, signed-out saved words, a persisted Supabase sign-in session, and the submitted Quiz typed response held temporarily in page memory for immediate review | Remembering preferences, local saved items, keeping you signed in and comparing the submitted response during the active review flow |
 | Provider/network metadata | Standard connection, request, security and diagnostic information that providers may process, such as IP address, browser/device details, request URL and timestamps | Website delivery, authentication, security and provider operations |
 
 **Quiz accuracy note:** The service stores selected option identifiers and question/session snapshots. This is more detailed than an aggregate score alone. The previous privacy-policy draft incorrectly said individual selected answers were not stored; that statement is withdrawn.
 
-The application uses browser local storage for certain preferences, signed-out saved words and its authentication session. This is not the same as using GPS or collecting a precise physical location. The reviewed source did not show a GPS/geolocation API, advertising tracker or analytics package; this must be rechecked against the production build before publication.
+For U3.1 Quiz typing, the raw response is sent over the authenticated Supabase RPC for server-side matching. The database stores only the correctness result and answer timestamp, not the raw typed text or accepted-answer list. The browser temporarily retains the submitted text in page memory so the immediate completed-Quiz review can compare it with the expected answer; that text is not restored after a page reload. Lesson typed responses are checked in the browser and are not sent to the server as raw text. These statements describe the application database/client behaviour, not a guarantee about every provider's transient request processing or logs; account-specific provider logging still requires verification.\n\nThe application uses browser local storage for certain preferences, signed-out saved words and its authentication session. This is not the same as using GPS or collecting a precise physical location. The reviewed source did not show a GPS/geolocation API, advertising tracker or analytics package; this must be rechecked against the production build before publication.
 
 ### Sources of data and whether it is required
 
@@ -51,7 +51,7 @@ The current purposes are to:
 
 - authenticate users and maintain accounts;
 - synchronise saved words, preferences and learning progress across devices;
-- provide dictionary, lesson, Daily Learning, Quiz and Flashcard features;
+- provide dictionary, lesson, Daily Learning, Quiz and Flashcard features, including checking typed responses and showing the expected answer after a completed Quiz;
 - calculate and display progress and learning results;
 - identify weak topics/cards to support revision;
 - enforce the learning allowances shown in the application;
@@ -94,7 +94,7 @@ SwiftDictionary should retain personal data only for as long as necessary for th
 
 Deleting learning history through the Profile control removes the categories described in the application confirmation. It does not delete the account, saved words, profile/preferences or current allowance usage. It also does not promise immediate removal from provider-controlled logs or backups.
 
-A self-service account-deletion control is not currently confirmed as implemented. The separate account-deletion workflow remains a development item. Do not rely on this draft as a promise that account deletion is already available.
+The application includes an account-deletion flow in Profile → Preferences. Before publication, verify that the currently deployed production deletion endpoint, Auth session revocation, full account-data cascade and retry/failure handling match the user-facing wording. Do not promise immediate deletion from provider-controlled logs or backups.
 
 [Before publication: insert verified active-system periods, backup expiry, log retention, provider-controlled retention and legal-retention exceptions. Do not promise immediate deletion from backups unless verified.]
 
@@ -139,21 +139,21 @@ This working draft is intended to be completed in Bahasa Malaysia and English be
 
 ---
 
-# Notis Privasi SwiftDictionary — Draf Kerja (20 November 2026)
+# Notis Privasi SwiftDictionary — Draf Kerja (dikemas kini 29 November 2026 untuk U3.1)
 
 <mark>BELUM DILULUSKAN UNTUK PENERBITAN — memerlukan semakan undang-undang, identiti pengendali, penyedia perkhidmatan dan tempoh penyimpanan.</mark>
 
-**Versi:** Draf kerja 0.2  
+**Versi:** Draf kerja 0.3  
 **Tarikh kuat kuasa:** [Tetapkan selepas kelulusan]  
 **Pengawal data / pengendali:** [Identiti undang-undang dan kapasiti perlu disahkan]  
 **Hubungan privasi:** [Sediakan saluran hubungan yang dipantau]  
 **Alamat untuk dihubungi:** [Sahkan butiran hubungan yang sesuai; jangan terbitkan alamat rumah persendirian tanpa nasihat undang-undang]
 
-Draf ini menerangkan garis besar pemprosesan data bagi asas produk Update 2.5.0 dan kerja keselamatan Update 2.6.0 yang masih berjalan. Ia bukan nasihat undang-undang. Sebelum diterbitkan, setiap kenyataan mesti disahkan berdasarkan versi produksi sebenar, tetapan dan kontrak penyedia semasa, serta nasihat peguam privasi Malaysia yang berkelayakan.
+Draf ini mencerminkan asas produksi Update 3.0 dan calon keluaran staging Update 3.1. Update 3.1 belum berada dalam produksi. Ini masih draf dalaman, bukan notis yang diterbitkan atau nasihat undang-undang. Ia bukan nasihat undang-undang. Sebelum diterbitkan, setiap kenyataan mesti disahkan berdasarkan versi produksi sebenar, tetapan dan kontrak penyedia semasa, serta nasihat peguam privasi Malaysia yang berkelayakan.
 
 ## 1. Mengenai SwiftDictionary
 
-SwiftDictionary ialah perkhidmatan kamus kosa kata dan pembelajaran bahasa yang dikendalikan secara individu. Perkhidmatan ini menyediakan pengalaman pembelajaran Bahasa Inggeris dan Bahasa Cina Ringkas. Carian grid perkataan kamus bertujuan kekal percuma dan tanpa had. Ciri pembelajaran mungkin mempunyai had penggunaan harian seperti yang dipaparkan dalam aplikasi.
+SwiftDictionary ialah perkhidmatan kamus kosa kata dan pembelajaran bahasa yang dikendalikan secara individu. Perkhidmatan ini menyediakan pengalaman pembelajaran Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu Standard Malaysia. Carian grid perkataan kamus bertujuan kekal percuma dan tanpa had. Ciri pembelajaran mungkin mempunyai had penggunaan harian seperti yang dipaparkan dalam aplikasi.
 
 Perkhidmatan ini disasarkan kepada individu berumur 16 tahun ke atas. Aplikasi semasa belum melaksanakan langkah pengesahan umur yang dicadangkan. Pendekatan undang-undang dan persetujuan bagi pengguna berumur 16–17 tahun masih dalam semakan.
 
@@ -167,18 +167,18 @@ Bergantung pada sama ada anda log masuk dan ciri yang digunakan, SwiftDictionary
 | Profil | Nama paparan, avatar pilihan dan cap masa | Memaparkan dan mengurus profil |
 | Tetapan pilihan | Bahasa pembelajaran, bahasa terjemahan, zon waktu IANA dan tetapan Daily Learning | Memperibadikan antara muka dan mengira had pembelajaran mengikut hari tempatan |
 | Item kamus tersimpan | Perkataan atau aksara Cina yang disimpan, kursus dan cap masa | Menyimpan dan menyegerakkan kosa kata |
-| Pelajaran dan latihan | ID pelajaran, tahap kesukaran, status kemajuan/penyelesaian, jumlah jawapan betul, jumlah soalan, topik dan cap masa | Memaparkan kemajuan dan mengenal pasti topik untuk ulang kaji |
+| Pelajaran dan latihan | ID pelajaran, tahap kesukaran, status kemajuan/penyelesaian, jumlah jawapan betul, jumlah soalan, topik dan cap masa; latihan menaip Pelajaran dinilai dalam pelayar | Memaparkan kemajuan dan mengenal pasti topik untuk ulang kaji |
 | Daily Learning | Jenis aktiviti, bahasa, ID topik/kandungan, kesukaran, status, tarikh/zon waktu tempatan, jumlah jawapan dan cap masa | Menyediakan aktiviti, memaparkan sejarah dan menyokong ulang kaji adaptif |
-| Quiz | Tetapan dan keputusan sesi; salinan soalan dan pilihan jawapan; salinan jawapan betul; ID pilihan yang dipilih dan cap masa jawapan | Menjalankan Quiz, memaparkan keputusan dan menyimpan sejarah sesi |
+| Quiz | Tetapan dan keputusan sesi; salinan soalan dan pilihan jawapan; salinan jawapan betul; ID pilihan yang dipilih; penanda ketepatan jawapan menaip dan cap masa jawapan | Menjalankan Quiz, menilai jawapan menaip, memaparkan keputusan dan menyimpan sejarah sesi |
 | Flashcards | Nama koleksi peribadi, teks kad ciptaan pengguna, contoh/terjemahan, rujukan kamus, susunan kad | Menyimpan dan memaparkan koleksi kad imbas anda |
 | Ulang kaji Flashcard | Bilangan penguasaan/ulangkaji setiap kad, rentetan, keputusan terakhir dan cap masa; mod permainan dan ringkasan sesi | Menjadualkan ulang kaji, mengutamakan kad yang lemah dan memaparkan kemajuan |
 | Pelan dan had penggunaan | Status pelan/kelayakan pembelajaran serta bilangan penggunaan atau cap masa tempoh | Menguatkuasakan had pembelajaran yang dipaparkan dalam aplikasi |
-| Storan pelayar | Tetapan bahasa, avatar, perkataan tersimpan semasa tidak log masuk dan sesi log masuk Supabase yang disimpan | Mengingati tetapan, item tempatan dan mengekalkan sesi log masuk |
+| Storan dan memori sementara pelayar | Tetapan bahasa, avatar, perkataan tersimpan semasa tidak log masuk, sesi log masuk Supabase yang disimpan dan teks jawapan Quiz yang disimpan sementara dalam memori halaman untuk semakan segera | Mengingati tetapan, item tempatan, mengekalkan sesi log masuk dan membandingkan jawapan semasa aliran semakan aktif |
 | Metadata rangkaian/penyedia | Maklumat sambungan, permintaan, keselamatan dan diagnostik biasa yang mungkin diproses penyedia, seperti alamat IP, butiran pelayar/peranti, URL permintaan dan cap masa | Penghantaran laman web, pengesahan, keselamatan dan operasi penyedia |
 
 **Maklumat ketepatan Quiz:** Perkhidmatan menyimpan pengecam pilihan jawapan yang dipilih serta salinan soalan dan sesi. Ini lebih terperinci daripada jumlah markah sahaja. Draf dasar privasi terdahulu yang menyatakan bahawa pilihan jawapan individu tidak disimpan adalah tidak tepat dan ditarik balik.
 
-Aplikasi menggunakan storan tempatan pelayar untuk tetapan tertentu, perkataan tersimpan semasa tidak log masuk dan sesi pengesahan. Ini bukan penggunaan GPS atau pengumpulan lokasi fizikal tepat. Kod sumber yang disemak tidak menunjukkan API GPS/geolokasi, penjejak pengiklanan atau pakej analitik; perkara ini mesti disemak semula terhadap binaan produksi sebelum penerbitan.
+Bagi menaip Quiz U3.1, jawapan mentah dihantar melalui RPC Supabase yang disahkan untuk pemadanan di pelayan. Pangkalan data hanya menyimpan keputusan ketepatan dan cap masa jawapan, bukan teks jawapan mentah atau senarai jawapan alternatif. Pelayar menyimpan teks yang dihantar buat sementara dalam memori halaman supaya semakan Quiz yang baru selesai boleh membandingkannya dengan jawapan yang dijangka; teks itu tidak dipulihkan selepas halaman dimuat semula. Jawapan menaip Lessons diperiksa dalam pelayar dan tidak dihantar ke pelayan sebagai teks mentah. Kenyataan ini menerangkan tingkah laku pangkalan data aplikasi/pelayar, bukan jaminan tentang semua pemprosesan sementara atau log penyedia; log penyedia khusus akaun masih perlu disahkan.\n\nAplikasi menggunakan storan tempatan pelayar untuk tetapan tertentu, perkataan tersimpan semasa tidak log masuk dan sesi pengesahan. Ini bukan penggunaan GPS atau pengumpulan lokasi fizikal tepat. Kod sumber yang disemak tidak menunjukkan API GPS/geolokasi, penjejak pengiklanan atau pakej analitik; perkara ini mesti disemak semula terhadap binaan produksi sebelum penerbitan.
 
 ### Sumber data dan sama ada data diperlukan
 
@@ -192,7 +192,7 @@ Tujuan semasa termasuk:
 
 - mengesahkan pengguna dan mengurus akaun;
 - menyegerakkan perkataan tersimpan, tetapan dan kemajuan pembelajaran antara peranti;
-- menyediakan ciri kamus, Lessons, Daily Learning, Quiz dan Flashcards;
+- menyediakan ciri kamus, Lessons, Daily Learning, Quiz dan Flashcards, termasuk menyemak jawapan menaip dan memaparkan jawapan yang dijangka selepas Quiz selesai;
 - mengira dan memaparkan kemajuan serta keputusan pembelajaran;
 - mengenal pasti topik/kad yang lemah untuk menyokong ulang kaji;
 - menguatkuasakan had pembelajaran yang dipaparkan dalam aplikasi;
