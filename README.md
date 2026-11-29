@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix
 
-> **Current production release (2026-11-29):** Update 3.0.1 completes the Malay course dictionary, saved-word and permanent lesson database paths. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
+> **Update 3.0.1 release candidate (2026-11-29):** This hotfix completes the Malay course dictionary, saved-word and permanent lesson database paths. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
 
 ## Update 3.0.1 — Malay course reliability
 
