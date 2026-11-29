@@ -7,7 +7,7 @@
 **Operator:** [Legal identity and capacity to be confirmed]  
 **Contact:** [Approved support/legal contact route]
 
-These draft Terms are intended to describe the current free SwiftDictionary dictionary and learning service. They are not legal advice and do not create a binding agreement until reviewed, approved, published and presented to users through an appropriate acceptance flow.
+These draft Terms are intended to describe the current free SwiftDictionary dictionary and learning service, including the Update 3.1 staging candidate. Update 3.1 is not yet published. They are not legal advice and do not create a binding agreement until reviewed, approved, published and presented to users through an appropriate acceptance flow.
 
 ## 1. About these Terms
 
@@ -19,7 +19,7 @@ By using an account-based feature, you will be asked to accept the final Terms i
 
 SwiftDictionary is intended for people aged 16 or older. You must not create or use an account if you are below the minimum age.
 
-The service's age-confirmation process is not yet implemented. The operator must obtain legal advice on the requirements applicable to users aged 16–17, including whether parental or guardian consent is required for any processing under Malaysia's Personal Data Protection Regulations 2013. The final Terms and sign-up flow must not suggest that a simple self-declaration overrides a legal consent requirement.
+The service's age-confirmation process is not yet implemented. The owner has previously approved a 16+ intended minimum, but the proposed gate remains blocked pending the Malaysian legal assessment of users aged 16–17 and Regulation 3(3). The operator must obtain legal advice on the requirements applicable to users aged 16–17, including whether parental or guardian consent is required for any processing under Malaysia's Personal Data Protection Regulations 2013. The final Terms and sign-up flow must not suggest that a simple self-declaration overrides a legal consent requirement.
 
 ## 3. Accounts and sign-in
 
@@ -37,14 +37,14 @@ SwiftDictionary supports account switching. If a device is shared, sign out and 
 
 SwiftDictionary currently provides:
 - dictionary word-grid search, intended to remain free and unlimited;
-- English and Simplified Chinese learning experiences;
+- English, Simplified Chinese and Malaysian Standard Malay learning experiences;
 - Lessons and Daily Learning activities;
-- Quiz; and
+- Quiz, including one-blank typing questions with multi-word or full-sentence responses; and
 - Flashcards, including private user-created collections.
 
 Some learning features have usage limits. The current limits, eligible activities and reset behaviour are shown in the application and may differ by account entitlement and the user's configured timezone. The application display is the operational source for the current allowance. Dictionary word-grid search is not subject to the learning completion allowance.
 
-The service is currently free. No paid subscription, automatic renewal, payment collection, refund or billing arrangement is offered under this draft. If a paid tier is introduced, separate pricing, billing, cancellation, refund and consumer terms must be published before users are charged.
+The service is currently free. The initial typing feature does not introduce a new subscription or allowance category. No paid subscription, automatic renewal, payment collection, refund or billing arrangement is offered under this draft. If a paid tier is introduced, separate pricing, billing, cancellation, refund and consumer terms must be published before users are charged.
 
 ## 5. Acceptable use
 
