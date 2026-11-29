@@ -6097,3 +6097,11 @@ Feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193`:
 - Identified a compatibility gap introduced by the new age gate: older signed-in Playwright mocks created authenticated users without a matching `user_age_verifications` row, so the new gate correctly blocked account hydration in unrelated legacy Lessons/Daily Learning flows. The U2.4 local Quiz runtime helper likewise created disposable Auth users without the synthetic 16+ attestation.
 - Added an already-attested row for synthetic test users in both U2.3 browser mock paths and in the U2.4 local Quiz runtime account seed. This does not weaken the production age gate; dedicated U3.1 tests continue to verify first-sign-in and under-16 behaviour.
 - New feature head: `eef74131ffb45660d7df9aeeb99bd44faaea1882`. PR #22 body now distinguishes previous-head passes from latest-head CI, which has been queued/running. No production schema or user data changed.
+
+
+### Latest-head cross-version browser verification (29 November 2026, 12:15 UTC)
+- Current feature head remains `eef74131ffb45660d7df9aeeb99bd44faaea1882`.
+- Latest-head U3.1 content/security/integration suite passed 164/164; dedicated 16+ age-gate suite passed 3/3. Cloudflare build-routing guard, U2.6 ACL regression, and U2.9 English dictionary QA passed. Quiz DB PostgreSQL foundation passed; local Auth/RPC Chromium runtime job is in progress.
+- Latest U2.7 browser run passed 34 Lessons/Daily Learning tests, 6 Chinese dictionary filter tests, and the Chinese Lessons/pinyin regression (1 test). Its PostgreSQL lesson-start allowance regression also passed.
+- U2.5 Flashcards static/functional checks passed; its Chromium mock-user browser suite is still running. U2.3 allowance/dashboard browser, Auth and PostgreSQL jobs remain queued.
+- Synthetic user fixtures were corrected to include the 16+ attestation, not to bypass the production gate. No production data was changed. PR #22 remains open/unmerged; main SHA remains unchanged.
