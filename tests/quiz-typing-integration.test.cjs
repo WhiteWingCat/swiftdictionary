@@ -150,3 +150,10 @@ test("Chinese and Malay Beginner Quiz typed seeds also meet the private 20-item 
   }
   assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
 });
+
+test("full-sentence question IDs use the sentence-level answer guidance", () => {
+  assert.equal(typing.isFullSentenceQuestion({question_id:"u31-zh-sentence-en-001"}), true);
+  assert.equal(typing.isFullSentenceQuestion({question_id:"u31-zh-sentence-ms-003"}), true);
+  assert.equal(typing.isFullSentenceQuestion({question_id:"u31-zh-beg-001"}), false);
+  assert.equal(typing.isFullSentenceQuestion(null), false);
+});
