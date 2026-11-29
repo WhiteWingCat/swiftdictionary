@@ -484,3 +484,38 @@ Before writing the migration, implementation must verify:
 - whether the Unicode case-fold implementation available in PostgreSQL exactly matches the approved locale-independent contract. If not, implement a deterministic, tested server-side function without introducing an external paid service.
 
 **Phase 2 outcome:** secure Quiz architecture design completed; no application, staging or production resource changed. The owner-approved Phase 5/6 preview gate and all production approval gates remain binding. Phase 3 Lessons integration and Phase 4 Quiz implementation remain blocked until the owner reviews/approves this technical design.
+
+## 17. Phase 3 — Lessons typing integration (2026-11-29)
+
+**Status: implementation integration complete; typed-question content remains intentionally deferred to Phase 5.** Work is on feature branch `feature/update-3.1-phase-3-lessons`, based on main commit `a303ed30cce32f271e10369783caa45103e579ae`. Final branch head: `4710bbcf16033f61f8a1b13adb48b4d284bf7e3a`.
+
+### 17.1 Implemented
+
+- Added `lesson-typing-practice.js`, a shared Lesson-side matcher and typed-content validator, loaded before the main inline application runtime.
+- Implemented NFC, outer trim and internal whitespace collapse; Unicode default case-folding for English/Malay; case-sensitive Simplified Chinese; 128 Unicode-code-point maximum; no NFKC, diacritic stripping, fuzzy matching, punctuation rewriting, synonyms, stemming, transliteration or semantic grading.
+- Validates stable item ID, language, exactly one `{{blank}}` marker, canonical answer, unique accepted alternatives after normalisation, optional hint, provenance and `reviewStatus: "approved"`.
+- Enforced the Phase 1 Lesson readiness gate: at least 10 approved typed questions across at least 3 distinct lesson units for the current learning language. Duplicate question IDs invalidate readiness. Below threshold, existing Lesson experience remains unchanged.
+- Integrated one accessible text input and explicit Check answer button. No Enter-key submit handler or form submission exists, so Chinese IME candidate confirmation cannot accidentally submit.
+- Added unlimited retries, first-try/retry aggregates, optional hint after the first incorrect attempt, combined progress and completion across MC plus typed questions.
+- Extended existing aggregate-only completion/replay RPC calls with combined question count and first-try correctness. No new RPC, table, migration, allowance or persistent answer-response field.
+- Added typed expected-answer rendering to completed Dashboard Lesson review.
+- Raw drafts and last-checked values remain in component memory only; drafts clear when leaving/closing Lesson or changing course. No raw answer is written to localStorage, Supabase, progress, summaries, analytics or logs.
+- Added responsive dark-blue styling, visible keyboard focus, accessible labels/status feedback, mobile layout, reduced-motion handling and English/Chinese/Malay control copy.
+
+### 17.2 Content readiness
+
+A source audit of current English, Chinese and all Malay permanent Lesson packages found no `typedPractices` records. The UI is intentionally dormant for all three courses until Phase 5 authors enough approved items to meet the Phase 1 threshold. No draft or under-threshold questions are shown. Existing MC packs and translations remain unchanged.
+
+### 17.3 Verification
+
+GitHub Actions workflow run `46226716888` on final branch head `4710bbcf16033f61f8a1b13adb48b4d284bf7e3a` completed successfully:
+- Dedicated Lesson typing tests: 8 passed, 0 failed.
+- Full architecture/content regression suite: 108 passed, 0 failed.
+- Runtime syntax, content export/validation and Cloudflare build-routing checks: passed.
+- No real-browser/manual interaction test was performed; browser/device/accessibility regression remains in Phase 6 after content is ready.
+
+### 17.4 Boundaries
+
+No Supabase schema, migration, table, RPC or user data was changed. No staging database or preview was used. No Live database, production deployment, main branch, README or What's New file was changed. The feature branch is not merged. Main merge and production deployment still require explicit owner approval. No preview before Phase 5 content completion and successful Phase 6 internal verification.
+
+**Phase 3 outcome:** Lessons integration code and automated tests are complete. Phase 4 secure Quiz integration is next; Phase 5 content preparation will activate typing only after each language independently meets its approved content threshold.
