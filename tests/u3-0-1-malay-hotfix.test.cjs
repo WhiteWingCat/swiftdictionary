@@ -10,6 +10,8 @@ test("Malay dictionary remains selected after signed-in preference hydration", (
   const html = read("index.html");
   assert.match(html, /if \(code === "ms" && Array\.isArray\(window\.SWIFT_MALAY_DICTIONARY\)\) return window\.SWIFT_MALAY_DICTIONARY;/);
   assert.match(html, /words = dictionaryEntriesFor\(course\);/);
+  assert.match(html, /words=dictionaryEntriesFor\(course\);/);
+  assert.doesNotMatch(html, /words\s*=\s*isChineseCourse\(\)\s*\?\s*chineseWords\s*:\s*englishWords/);
   assert.doesNotMatch(html, /words = isChineseCourse\(\) \? chineseWords : englishWords;/);
 });
 
