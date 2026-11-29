@@ -5700,3 +5700,12 @@ GitHub Actions run `46231264197` passed on tested code head `07036275c8590535c61
 - Real-browser/device/IME/accessibility and visual QA: **pending staging preview**.
 - Staging preview: **not yet created**. The next step is a non-merge pull request to `main` solely to trigger the Cloudflare Pages preview. Do not merge the PR or modify production. Once Cloudflare reports a successful Pages preview routed to staging Supabase, provide that verified preview URL for owner acceptance.
 - Malaysia PDPA/security review remains a pre-publication gate. No new personal-data category or third-party processor was introduced by typed Quiz content.
+
+
+### Staging preview deployment update (2026-11-29)
+
+Opened review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) from `feature/update-3.1-phase-5-content` to `main` solely to trigger the active Cloudflare Pages preview. PR remains open and unmerged; no production/main/production-Supabase change was made.
+
+Cloudflare Pages project `swiftdictionary` reported **Deploy successful** for commit `1ccdd87e149c24040fbd391904f79b755178ac2f`. Verified branch preview URL: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev (deployment URL: https://f820fd6e.swiftdictionary.pages.dev). The configured non-main branch build path resolves to the isolated staging Supabase project. The old `swiftdictionary-testing` Workers build webhook also posted a failure, but it is the obsolete Workers integration and is not the active Pages project; the active Pages deployment succeeded.
+
+The preview is now available for owner browser/device/IME/accessibility testing. Automated PR checks are still completing; U3.1 regression and Cloudflare build-routing checks passed on the preceding tested head. Do not merge PR #22 or publish until owner acceptance and Malaysia PDPA/security review.
