@@ -297,3 +297,25 @@
 /* U2.8.0 Quiz review spacing: keep the score panel clear of the top-right close control. */
 .quiz-review-score{margin-right:120px}
 @media(max-width:620px){.quiz-review-score{width:calc(100% - 104px);margin-right:104px}}
+
+
+/* U3.1 Phase 3 — accessible single-blank Lesson typing practice. */
+#lessonReaderContent .lesson-typed-question{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px}
+#lessonReaderContent .lesson-typed-question .lesson-question-title{grid-column:1/-1;line-height:1.85}
+#lessonReaderContent .lesson-typed-blank{display:inline-flex;vertical-align:baseline;min-width:min(190px,42vw);margin:0 5px}
+#lessonReaderContent .lesson-typed-answer{width:100%;min-width:0;min-height:42px;padding:7px 11px;border:1px solid #647da5;border-radius:9px;background:#0d1522;color:#f5f8ff;font:inherit;font-weight:650;line-height:1.35;box-shadow:inset 0 1px 3px #0004;accent-color:#91b4ee}
+#lessonReaderContent .lesson-typed-answer:focus-visible{outline:3px solid #a9c4f5;outline-offset:3px;border-color:#a9c4f5}
+#lessonReaderContent .lesson-typed-answer[aria-invalid="true"]{border-color:#c77b7b}
+#lessonReaderContent .lesson-typed-question .check-lesson-typed-answer{justify-self:start;min-height:40px}
+#lessonReaderContent .lesson-typed-hint{grid-column:1/-1;margin:0;padding:10px 13px;border:1px solid #647da555;border-left:3px solid #91b4ee;border-radius:9px;background:#30436366;color:#e5eefc;line-height:1.65}
+#lessonReaderContent .lesson-typed-question .lesson-question-feedback{grid-column:1/-1;margin:0;min-height:1.4em}
+#lessonReaderContent .lesson-typed-review-answer{display:inline-block;margin:0 4px;padding:2px 8px;border:1px solid #6c91c6;border-radius:6px;background:#385681;color:#fff}
+@media(max-width:600px){
+  #lessonReaderContent .lesson-typed-question{grid-template-columns:minmax(0,1fr)}
+  #lessonReaderContent .lesson-typed-question .lesson-question-title{grid-column:1}
+  #lessonReaderContent .lesson-typed-blank{min-width:min(160px,55vw)}
+  #lessonReaderContent .lesson-typed-question .lesson-question-feedback,#lessonReaderContent .lesson-typed-hint{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #lessonReaderContent .lesson-typed-answer{transition:none!important}
+}
