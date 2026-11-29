@@ -5527,3 +5527,16 @@ The proposed defaults in that plan are recommendations, not owner-approved produ
 - U3.1 plan: `docs/UPDATE-3.1-PLAN.md`.
 - U3.1 status: planning only; obtain owner decisions and approve the detailed implementation plan before creating an application feature branch.
 - Do not use the old November 28 U3.0 continuation checkpoint as current state.
+
+
+## 13. Owner-approved execution controls (2026-11-29)
+
+The owner approved the proposed Phase 0–7 development sequence and added the following binding delivery instruction:
+
+- **No staging preview handoff before Phase 5 is complete.** After multilingual content preparation, Phase 6 internal regression and verification must also pass before a preview is presented for owner testing, in accordance with the standing staging-handoff rule.
+- A preview must represent the consolidated, implemented feature—not a partial prototype, build-only success or unfinished integration.
+- **Forward-progress / blocker policy:** investigate a surface issue proportionately. If the same issue repeatedly fails or a tool/environment/process step takes longer than reasonably expected, record the exact failure and evidence, time-box further attempts, then defer or route around it where safe and continue with independent work. Revisit the blocker at a planned checkpoint or when its dependency is reached.
+- Do not conceal failures, weaken tests, change acceptance criteria silently, claim unverified success, or bypass security/data-integrity requirements. If a blocker is a genuine release/security/data-integrity gate, stop only the dependent work, explain the impact, and continue with unrelated tasks.
+- Keep work in manageable sequential phases and deliver one consolidated result per phase. Maintain the MDR and dated conversation archive/index at meaningful milestones.
+
+The owner has approved the development sequence only. This does not grant approval to modify production `main`, deploy production, or apply Live Supabase migrations. Existing production approval gates remain unchanged.
