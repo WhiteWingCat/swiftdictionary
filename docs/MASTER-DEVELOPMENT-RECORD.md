@@ -6021,3 +6021,7 @@ Feature head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`:
 
 ### Follow-up — Chromium age-gate interaction tests (29 November 2026)
 Added `tests/browser/u3-1-age-gate.spec.js` to the existing Playwright browser suite. It tests the accessible modal, keyboard focus containment/restoration, confirmation RPC, under-16 local sign-out without a confirmation write, and concurrent age-check deduplication. Latest feature head `e9104dacc60d7be000015a83b8213d5b31747993`; CI remains queued/pending.
+
+
+### Follow-up — staging Quiz QA helper syntax regression (29 November 2026)
+Older Chromium logs exposed literal escaped-newline sequences in `typing-qa-mode.js` that caused `Invalid or unexpected token` and blocked authenticated Quiz initialization. Replaced both sequences with actual line breaks. Added explicit CI syntax checks for age-gate, QA helper and release-notes scripts plus VM parsing of inline application scripts. Old-head U2.7 browser job failed due the defect; old-head U2.3 browser job was cancelled after repeated Quiz initialization failures. New-head cross-version/browser CI is pending on `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`.
