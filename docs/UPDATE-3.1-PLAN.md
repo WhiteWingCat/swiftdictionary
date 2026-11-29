@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1 — Fill-in-the-Blank Planning
 
-**Status:** U3.1 implementation and staging verification for the current owner feedback batch are complete as of 2026-11-29. The refreshed Cloudflare Pages staging preview is available for owner re-test. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
+**Status:** U3.1 Phase 5 content and the earlier Phase 6 staging/RPC verification are complete. A further owner-feedback correction batch is implemented on `feature/update-3.1-phase-5-content`; the Chinese complete-expression Quiz migration is applied and verified on staging. Final-head regression and refreshed Pages deployment confirmation are pending. U3.1 remains pre-release: production deployment, main merge and Live Supabase migration are not authorised.
 
 ## 1. Goal
 
@@ -747,3 +747,12 @@ The Supabase security advisor continues to show existing private-schema RLS info
 ### 21.3 Release gates
 
 Owner must re-test the refreshed preview, including Chinese IME behaviour, Chinese pinyin alignment, translation blanks, full-sentence Quiz items across courses, the third-failure Lesson answer reveal, and the translation-language-localized Lessons description. Any additional feedback must be fixed on the feature branch and validated. Malaysia PDPA/security review and explicit owner approval remain required before merge and production migration. Do not merge PR #22 or modify main, README, What's New, production Supabase or production Cloudflare without explicit approval.
+
+
+## 22. Owner feedback — complete Chinese answers, Quiz review comparison and save confirmation (2026-11-29)
+
+The owner reported that some Chinese typing prompts accepted only one character even where the intended response was a complete expression. The two corresponding Chinese Lesson and Quiz items are now corrected to expect `十二个月` and `星期二`. The Lesson examples replace `Maya` with `Isabella`. The Quiz completed review displays the learner's submitted response alongside the expected answer. Submitted text is retained only in active page memory, not persisted, preserving the privacy-first no-raw-answer-storage decision; a later historical review cannot reconstruct it. Successful saves display the exact confirmation requested and keep the response editable. Typing assets use p6 cache versions.
+
+A new additive migration, `20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql`, was applied only to staging `ivatvkfrtifgfheeaelj` (ledger version `20261129083627`). Read-only verification confirmed both corrected prompts, keys, approval state and pinyin. Issued Quiz snapshots remain immutable; new sessions use corrected bank content.
+
+The earlier U3.1 regression run `46243174627` and Cloudflare build-routing run `46243174670` passed on commit `e9d6f1d71bded9bcd33104e1eb9b3f4df77df228`, before the final Quiz migration/cache-bust/test commits. Fresh CI and refreshed branch-preview deployment verification are still required for latest head `f5862fca00affd2053a1a539442d114983e4b046`. Continue Phase 6 with complete Chinese content audit, full U3.1 and cross-version regression, authenticated staging session/save/submit/review verification, IME/mobile/accessibility/course-switch checks and Cloudflare Pages staging-route verification. PR #22 remains review-only; no main/production changes or Live migration are authorised.
