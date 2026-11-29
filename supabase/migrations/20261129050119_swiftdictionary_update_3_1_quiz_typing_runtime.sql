@@ -655,9 +655,7 @@ begin
 
     v_topic_cap:=ceil(v_session.question_count*0.40)::integer;
     v_target:=case
-      when v_session.learning_language_code='zh'
-       and v_session.translation_language_code in ('en','ms')
-       and v_difficulty.source_difficulty='beginner' then 3
+      when v_difficulty.source_difficulty='beginner' then 3
       else greatest(1,floor(v_difficulty.slot_count*0.20)::integer)
     end;
     v_added:=0;
@@ -689,10 +687,10 @@ begin
         and b.answer_language_code=v_session.learning_language_code
         and b.difficulty=v_slot.source_difficulty
         and b.learning_objective_id is not null
-        and (v_session.learning_language_code<>'zh'
-          or v_session.translation_language_code not in ('en','ms')
-          or v_slot.source_difficulty<>'beginner'
-          or b.prompt_learning like '请完整写出这句话：%')
+        and (v_slot.source_difficulty<>'beginner'
+          or (v_session.learning_language_code='zh' and b.prompt_learning like '请完整写出这句话：%')
+          or (v_session.learning_language_code='en' and b.prompt_learning like 'Write the complete English sentence:%')
+          or (v_session.learning_language_code='ms' and b.prompt_learning like 'Tulis keseluruhan ayat bahasa Melayu:%'))
         and (select count(*) from private.quiz_session_questions existing
           where existing.session_id=v_session.id and existing.user_id=v_user
             and existing.topic_id=b.topic_id and existing.id<>v_slot.id)<v_topic_cap
