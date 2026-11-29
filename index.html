@@ -2700,8 +2700,7 @@ async function completeLesson(x){
       });
       if (hasHan) return "zh";
       // Preserve the stored course when the same headword exists in more than one language.
-      if (storedCourse === "ms" && Array.isArray(window.SWIFT_MALAY_DICTIONARY)
-          && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
+      if (storedCourse === "ms") return "ms";
       if (englishWords.some(entry => entry.word === value)) return "en";
       if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
           && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
