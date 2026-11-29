@@ -1924,3 +1924,32 @@ Before the migration, Live `saved_words` contained 16 English rows, 37 Chinese r
 - Cloudflare build-routing, U3.0 architecture, Chinese dictionary and PostgreSQL ACL regression checks passed on the release candidate. Quiz DB foundation passed on the previous candidate head; the latest full CI run is still in progress after the additional browser regression was added.
 - README and What's New are updated to 3.0.1. The README currently marks 3.0.1 as a release candidate until PR #21 is merged and the Cloudflare Pages production deployment is verified.
 - PR #21 has been retitled `SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix` and remains draft pending the latest CI results. Production database migration is applied; application code has not yet been merged/deployed.
+
+
+### Update 3.0.1 main-branch merge — 2026-11-29
+
+**Merged successfully** as squash commit `34a62af35440cfc4399016eb3583f8da56c7b3a3` (PR #21). The merge includes the three Malay course reliability fixes, the production migration reconciliation, updated README, and What's New metadata set to `3.0.1`.
+
+The README banner was then updated in a follow-up documentation commit `a303ed30cce32f271e10369783caa45103e579ae` to identify 3.0.1 as merged to main. It deliberately does not claim that the Cloudflare Pages production deployment has completed; that deployment was not independently confirmed in this workflow.
+
+### Final CI status at merge
+
+On the merged PR head `7dc6c3119d1779c6e82e2234c6f36f421d80fb3b`:
+- U3.0 Phase 1 architecture regression: passed.
+- Cloudflare build-routing guard: passed.
+- U2.9.0 English dictionary QA: passed.
+- U2.6 ACL drift regression: passed.
+- U2.7 Chinese dictionary filters: passed.
+- U2.3 allowance and Dashboard regression: passed.
+- U2.5 Flashcards checks: passed.
+- Quiz database foundation: passed.
+- Local Supabase Auth/RPC integration with authenticated Chromium Quiz tests was still running when the merge was made at the owner's explicit request to proceed without waiting on the Supabase-related check. No failure had been reported for that running job at the last inspection.
+
+### Release and data notes
+
+- `data/release-notes.json` reports `currentVersion: 3.0.1`; `release-notes.js` cache-busts the data URL with `v=3.0.1-r1`.
+- README now records the merge commit and distinguishes merge completion from verified Cloudflare Pages deployment.
+- Live migration `20261129100000_swiftdictionary_update_3_0_1_malay_course_runtime.sql` had already been applied and SQL-verified in staging and Live before the merge. No additional production database operation was required during this final merge step.
+- Existing saved-word account scoping and RLS remain in place; the fix adds Malay to the existing supported-course path and does not introduce a new category of personal data.
+- Malay dictionary and lesson content remains machine-assisted draft content, not independently human-reviewed.
+- Existing public-release legal/provenance/licensing and privacy checks remain outstanding: model/source rights and attribution, Malaysia Copyright Act 1987, PDPA 2010 and 2024 amendments, and cross-border processing. Leaked-password protection remains excluded by owner instruction.
