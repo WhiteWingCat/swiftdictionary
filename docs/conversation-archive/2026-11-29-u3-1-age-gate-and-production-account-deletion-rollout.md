@@ -61,3 +61,9 @@ Production `delete-account` Edge Function v1 is active with JWT verification. Th
 - Cache-busting was updated for the age gate and What's New assets.
 - Latest U3.1 workflow `46252114711` passed Lesson 13/13, Quiz 19/19 and 162/162 static/content/security/accessibility tests.
 - The new-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, Quiz DB and Cloudflare routing guard runs remain queued/pending at this checkpoint.
+
+
+### Follow-up — Chromium age-gate interaction coverage (29 November 2026)
+- Added `tests/browser/u3-1-age-gate.spec.js`, included by the existing Playwright browser suite.
+- Browser cases cover the accessible blocking dialog, focus trap and restoration, keyboard Escape containment, 16+ confirmation RPC, under-16 local sign-out without writing a confirmation, and deduplication of concurrent age checks.
+- Latest feature head is `e9104dacc60d7be000015a83b8213d5b31747993`. Its new-head CI is queued/pending; do not report the browser tests as passed until the workflow completes.
