@@ -1894,3 +1894,33 @@ During rollout, the first multi-migration tool batch partially completed before 
 ### CI follow-up — production Quiz migration guard
 
 The first post-rollout Quiz database workflow passed the Quiz database foundation job and all earlier migration/runtime assertions, but its local Auth/RPC job stopped at an obsolete shell guard that still required the Malay Quiz migration to contain `STAGING-ONLY`. That guard contradicted the intentional production-ready migration conversion. The workflow was corrected to require the production content-release header and assert that `STAGING-ONLY` is absent. A fresh Quiz database workflow was triggered on commit `229b7353efe967ee7a20afed73ddb690f90e71d2`; its result is pending. This was a CI expectation mismatch, not a production database failure.
+
+
+## Update 3.0.1 — Malay course reliability hotfix (2026-11-29)
+
+### Reported issues and code corrections
+- Malay dictionary startup: signed-in profile hydration previously selected English for every non-Chinese course. It now resolves entries using the selected language content package and has an explicit Malay dictionary fallback.
+- Malay saved words: saved-word course normalisation now preserves an explicitly stored `ms` course. Dashboard favourites resolve saved Malay words against the Malay dictionary catalogue.
+- Malay permanent lessons: the production lesson-start guard, completion RPC, completed-lesson practice summary function and practice-attempt function previously accepted only `en` and `zh`. They now also accept `ms`.
+
+### Database rollout
+Migration `20261129100000_swiftdictionary_update_3_0_1_malay_course_runtime.sql` was applied successfully to both staging and Live Supabase on 2026-11-29. Live migration ledger version: `20261129024527`.
+
+The migration:
+- Extends `public.saved_words_course_check` to allow `en`, `zh` and `ms`.
+- Extends `private.lesson_practice_attempts_learning_language_check` to allow `en`, `zh` and `ms`.
+- Updates lesson-start, lesson-completion and lesson-practice validation functions for Malay.
+- Does not delete or rewrite existing learner data.
+
+The SQL regression assertions in `supabase/tests/u3_0_1_malay_course_hotfix.sql` passed against staging and Live. Production constraints were independently inspected and show `ms` enabled. Function privilege inspection confirms the public completion RPC remains executable by authenticated users and not by anonymous users; private helper functions are not directly executable by authenticated/anonymous roles. The existing security-advisor informational findings remain unchanged; leaked-password protection is still excluded by owner instruction.
+
+### Data recovery note
+Before the migration, Live `saved_words` contained 16 English rows, 37 Chinese rows and zero Malay rows. The old constraint rejected Malay inserts, so previously attempted Malay saves were not stored in the cloud and cannot be restored from the database. Future Malay saves can now persist normally. Existing English and Chinese rows remain intact.
+
+### Regression and release status
+- Added `tests/u3-0-1-malay-hotfix.test.cjs` for dictionary hydration, course identity, Malay catalogue, lesson runtime and What's New metadata.
+- Added an authenticated Chromium end-to-end test for Malay dictionary loading, saving a word, Dashboard Favourite display, returning to Dictionary with the saved marker retained, and starting a Malay permanent lesson.
+- Added local Supabase CI application and SQL assertion coverage for the 3.0.1 migration.
+- Cloudflare build-routing, U3.0 architecture, Chinese dictionary and PostgreSQL ACL regression checks passed on the release candidate. Quiz DB foundation passed on the previous candidate head; the latest full CI run is still in progress after the additional browser regression was added.
+- README and What's New are updated to 3.0.1. The README currently marks 3.0.1 as a release candidate until PR #21 is merged and the Cloudflare Pages production deployment is verified.
+- PR #21 has been retitled `SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix` and remains draft pending the latest CI results. Production database migration is applied; application code has not yet been merged/deployed.
