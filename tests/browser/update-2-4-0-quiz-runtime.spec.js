@@ -1311,3 +1311,58 @@ test("Dashboard allowance progress is presented as actionable tasks and Daily Hi
   const historyColumns=await page.locator("#dashboardDailyHistory").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").filter(Boolean).length);
   expect(historyColumns).toBe(1);
 });
+
+
+test("Malay dictionary, Dashboard favourites and permanent lesson start work end to end", async ({ page }) => {
+  const user = await createRuntimeUser("malay-hotfix", "free");
+  await updateLearningPreference(user.id, "ms", "en");
+  const session = await signIn(user.email, user.password);
+  await openQuiz(page, session);
+
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  await page.locator('[data-page="dictionary"]').click();
+  const dictionaryWord = page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first();
+  await expect(dictionaryWord).toBeVisible({ timeout: 15000 });
+  await dictionaryWord.click();
+  await page.locator("#saveButton").click();
+
+  await expect.poll(async () => {
+    const response = await api.get(
+      apiUrl + "/rest/v1/saved_words?user_id=eq." + encodeURIComponent(user.id) +
+      "&course=eq.ms&word=eq.ada&select=word,course",
+      { headers: { apikey: serviceRoleKey, Authorization: "Bearer " + serviceRoleKey } }
+    );
+    if (!response.ok()) throw new Error("Could not verify Malay saved word: " + await response.text());
+    return (await response.json()).length;
+  }).toBe(1);
+
+  await page.locator("#accountButton").click();
+  await page.locator("#menuProfile").click();
+  await page.locator('[data-dashboard-tab="favourites"]').click();
+  await expect(page.locator("#favoriteMalayGrid")).toContainText("ada");
+
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
+
+  await page.locator('[data-page="lessons"]').click();
+  const firstLesson = page.locator("#lessonCards .lesson-card").first();
+  await expect(firstLesson).toBeVisible({ timeout: 15000 });
+  const lessonId = await firstLesson.getAttribute("data-lesson-id");
+  expect(lessonId).toBeTruthy();
+  await firstLesson.click();
+  await expect(page.locator(".lesson-start-confirm-backdrop")).toBeVisible();
+  await page.locator('.lesson-start-confirm-backdrop [data-confirm="yes"]').click();
+  await expect(page.locator("#lessonReader")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator("#lessonReaderContent")).toContainText("Bahasa Melayu");
+
+  await expect.poll(async () => {
+    const response = await api.get(
+      apiUrl + "/rest/v1/lesson_progress?user_id=eq." + encodeURIComponent(user.id) +
+      "&learning_language=eq.ms&lesson_id=eq." + encodeURIComponent(lessonId) +
+      "&select=lesson_id,status",
+      { headers: { apikey: serviceRoleKey, Authorization: "Bearer " + serviceRoleKey } }
+    );
+    if (!response.ok()) throw new Error("Could not verify Malay lesson start: " + await response.text());
+    return (await response.json()).length;
+  }).toBe(1);
+});
