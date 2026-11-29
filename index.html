@@ -2199,6 +2199,7 @@ function lessonTypedPractice(x){
   return readiness.ready?typing.approvedForLesson(x,course):[];
 }
 function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
+function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
     const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
     const el=id=>document.getElementById(id);
@@ -2323,7 +2324,7 @@ function lessonTopicKey(x){
       const contentBox='<div class="lesson-content-box"><h3>'+(zh?"本课目标":"What you will learn")+'</h3>'+keyPoints+'<h3>'+(zh?"讲解":"Explanation")+'</h3>'+explanationHtml+breakdownHtml+'<h3>'+(zh?"语境例句":"Examples in context")+'</h3>'+examples+'<h3>'+(zh?"常见错误":"Common mistakes")+'</h3><ul>'+lessonField(x,"mistakes").map(m=>'<li>'+lessonRenderText(m)+'</li>').join("")+'</ul></div>';
       const typedPracticeHtml=typedQs.map((q,i)=>{
         const stateIndex=qs.length+i;
-        const promptParts=q.prompt.split("{{blank}}");
+        const promptParts=lessonTypedText(q,"prompt").split("{{blank}}");
         const promptHtml=lessonRenderText(promptParts[0])+'<span class="lesson-typed-blank"><input class="lesson-typed-answer" id="lessonTypedAnswer'+i+'" type="text" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="'+escapeHTML(lessonTypingCopy("Missing word for typing question "+(i+1),"第 "+(i+1)+" 题缺失词语答案","第 "+(i+1)+" 题缺失词语答案"))+'" value="'+escapeHTML(ls.typedDrafts[i]||"")+'" /></span>'+lessonRenderText(promptParts[1]);
         const hint=q.hint?'<p class="lesson-typed-hint" id="lessonTypedHint'+i+'"'+(ls.practiceFirstTry[stateIndex]===false?'':' hidden')+'><strong>'+lessonTypingCopy("Hint: ","提示：","提示：")+'</strong>'+lessonRenderText(q.hint)+'</p>':"";
         return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'"><h4 class="lesson-question-title">'+(i+qs.length+1)+'. '+promptHtml+'</h4><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+lessonTypingCopy("Check answer","检查答案","Semak jawapan")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
@@ -4330,6 +4331,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
   <script src="data/malay-lessons-expansion-07.js?v=3.0.0-p7"></script>
   <script src="data/malay-lessons-expansion-08.js?v=3.0.0-p8"></script>
   <script src="data/typing/lesson-typed-practices.js?v=3.1.0-p5"></script>
+  <script src="data/typing/lesson-typed-translations.js?v=3.1.0-p5"></script>
   <script src="data/malay-daily-learning.js?v=3.0.0-p1"></script>
   <script src="daily-learning.js?v=3.0.0-ms3"></script>
   <script src="permanent-lesson-confirmation.js?v=2.8.0-r1"></script>
