@@ -182,3 +182,16 @@ The following should be resolved before implementation:
 Update 3.0 is recorded as complete after Update 3.0.1 merged to `main` on 2026-11-29. The verified main README records merge commit `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages deployment and the exact Live Supabase post-hotfix migration state were not independently verified during this planning session and remain operational verification items; they do not authorise any new production change.
 
 Update 3.1 is now in planning only. No feature branch, application code, SQL migration, staging deployment or production change is authorised by this document.
+
+
+## 13. Owner-approved execution controls (2026-11-29)
+
+The owner approved the proposed Phase 0–7 development sequence and added the following binding delivery instruction:
+
+- **No staging preview handoff before Phase 5 is complete.** After multilingual content preparation, Phase 6 internal regression and verification must also pass before a preview is presented for owner testing, in accordance with the standing staging-handoff rule.
+- A preview must represent the consolidated, implemented feature—not a partial prototype, build-only success or unfinished integration.
+- **Forward-progress / blocker policy:** investigate a surface issue proportionately. If the same issue repeatedly fails or a tool/environment/process step takes longer than reasonably expected, record the exact failure and evidence, time-box further attempts, then defer or route around it where safe and continue with independent work. Revisit the blocker at a planned checkpoint or when its dependency is reached.
+- Do not conceal failures, weaken tests, change acceptance criteria silently, claim unverified success, or bypass security/data-integrity requirements. If a blocker is a genuine release/security/data-integrity gate, stop only the dependent work, explain the impact, and continue with unrelated tasks.
+- Keep work in manageable sequential phases and deliver one consolidated result per phase. Maintain the MDR and dated conversation archive/index at meaningful milestones.
+
+The owner has approved the development sequence only. This does not grant approval to modify production `main`, deploy production, or apply Live Supabase migrations. Existing production approval gates remain unchanged.
