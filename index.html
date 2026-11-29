@@ -1949,13 +1949,19 @@
       async function refreshAccount(sessionSnapshot) {
         const nextUser = sessionSnapshot?.user || null;
         const previousUserId = currentUser?.id || null;
-        currentUser = nextUser;
-        // Do not hydrate any account data or expose signed-in pages until the
-        // account has completed the current 16+ eligibility confirmation.
-        if (nextUser && window.SwiftAgeGate) {
+        // Clear a previous account immediately when identity changes, but do
+        // not expose the new user to other modules before age confirmation.
+        if (nextUser && previousUserId !== nextUser.id) currentUser = null;
+        if (nextUser) {
+          if (!window.SwiftAgeGate?.ensure) {
+            throw new Error("The age eligibility check could not load. Account data remains locked.");
+          }
           const ageEligible = await window.SwiftAgeGate.ensure(nextUser, supabaseClient);
-          if (!ageEligible || currentUser?.id !== nextUser.id) return;
+          if (!ageEligible) return;
+          const { data: latestSession } = await supabaseClient.auth.getSession();
+          if (latestSession?.session?.user?.id !== nextUser.id) return;
         }
+        currentUser = nextUser;
         document.getElementById("accountButtonLabel").textContent = currentUser ? "Account" : "Sign in";
         document.getElementById("accountMenuEmail").textContent = currentUser ? (currentUser.email || "Signed-in account") : "Not signed in";
         document.getElementById("menuSignIn").hidden = !!currentUser;
