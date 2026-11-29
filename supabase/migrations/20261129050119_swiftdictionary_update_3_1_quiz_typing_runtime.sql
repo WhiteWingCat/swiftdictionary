@@ -598,6 +598,7 @@ declare
   v_target integer;
   v_added integer;
   v_reserved integer;
+  v_topic_cap integer;
 begin
   if v_user is null then
     raise exception 'Authentication required' using errcode='42501';
@@ -652,7 +653,13 @@ begin
       continue;
     end if;
 
-    v_target:=greatest(1,floor(v_difficulty.slot_count*0.20)::integer);
+    v_topic_cap:=ceil(v_session.question_count*0.40)::integer;
+    v_target:=case
+      when v_session.learning_language_code='zh'
+       and v_session.translation_language_code in ('en','ms')
+       and v_difficulty.source_difficulty='beginner' then 3
+      else greatest(1,floor(v_difficulty.slot_count*0.20)::integer)
+    end;
     v_added:=0;
 
     for v_slot in
@@ -681,8 +688,14 @@ begin
         and b.translation_language_code=v_session.translation_language_code
         and b.answer_language_code=v_session.learning_language_code
         and b.difficulty=v_slot.source_difficulty
-        and b.topic_id=v_slot.topic_id
         and b.learning_objective_id is not null
+        and (v_session.learning_language_code<>'zh'
+          or v_session.translation_language_code not in ('en','ms')
+          or v_slot.source_difficulty<>'beginner'
+          or b.prompt_learning like '请完整写出这句话:%')
+        and (select count(*) from private.quiz_session_questions existing
+          where existing.session_id=v_session.id and existing.user_id=v_user
+            and existing.topic_id=b.topic_id and existing.id<>v_slot.id)<v_topic_cap
         and not exists (
           select 1 from private.quiz_daily_question_reservations r
           where r.user_id=v_user
@@ -731,9 +744,9 @@ begin
         v_session.id,v_user,v_session.local_date,v_candidate.question_id,
         v_candidate.revision,v_slot.position,null,
         v_candidate.prompt_learning,v_candidate.prompt_translation,
-        null,null,null,
+        v_candidate.prompt_pinyin,null,null,
         v_candidate.explanation_learning,v_candidate.explanation_translation,
-        null,v_candidate.source_lesson_id,v_candidate.topic_id,
+        v_candidate.explanation_pinyin,v_candidate.source_lesson_id,v_candidate.topic_id,
         v_candidate.difficulty,'fill_blank',v_candidate.answer_language_code,
         v_session.learning_language_code,v_candidate.learning_objective_id,
         null,null,null
