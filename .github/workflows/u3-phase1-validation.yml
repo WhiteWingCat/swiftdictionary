@@ -6,6 +6,8 @@ on:
       - feature/update-3.0-phase-0-audit
     paths:
       - "index.html"
+      - "lesson-typing-practice.js"
+      - "lessons-ui.css"
       - "js/**"
       - "data/**"
       - "content/**"
@@ -48,6 +50,7 @@ jobs:
           node-version: 22
       - name: Check U3.0 runtime module syntax
         run: |
+          node --check lesson-typing-practice.js
           node --check js/core/language-registry.js
           node --check js/core/content-contracts.js
           node --check js/core/content-packages.js
@@ -74,6 +77,8 @@ jobs:
           node --check data/malay-daily-learning.js
           node --check daily-learning.js
           node --check scripts/content/validation-core.mjs
+      - name: Validate Lesson typing interaction
+        run: node --test tests/lesson-typing-practice.test.cjs
       - name: Validate Malay Quiz draft banks
         run: node scripts/quiz/validate-malay-question-bank.mjs
       - name: Run all architecture and content regression tests
