@@ -568,3 +568,47 @@ GitHub Actions workflow run `46227708999` passed on Phase 4 head `fd5dddae47db70
 - Phase 5 content work and selection-path integration must complete before Phase 6. Phase 6 needs explicit staging database approval before any staging migration/RPC testing. No preview before Phase 5 completion and Phase 6 internal verification.
 
 **Phase 4 outcome:** the private answer-key snapshot/evaluation model and Quiz typing UI are in the feature branch with automated source-level regression coverage. The next phase is multilingual typed-content preparation plus session-start selection integration; runtime database verification remains a release gate.
+
+
+## 19. Phase 5 — multilingual content preparation (checkpoint, 2026-11-29)
+
+**Status: Lesson content readiness completed for all three languages; Quiz typed bank preparation and threshold-gated session issuance remain in progress.** Work is on `feature/update-3.1-phase-4-quiz`, latest tested head `f82e870de850e9a9858bdd881ba084dd531e6a27`. No database, main-branch or deployment change was made.
+
+### 19.1 Lesson typed content prepared
+
+Added `data/typing/lesson-typed-practices.js` with original language-owned Lesson questions:
+
+| Learning language | Approved typed items | Distinct Lesson units | Readiness |
+|---|---:|---:|---|
+| English | 11 | 3 | Meets Phase 1 threshold |
+| Simplified Chinese | 10 | 3 | Meets Phase 1 threshold |
+| Malaysian Standard Malay | 10 | 3 | Meets Phase 1 threshold |
+
+- Each item has exactly one `{{blank}}`, a canonical answer, optional hint, explicitly curated alternatives (currently none), provenance and approved status.
+- Items are attached to the matching existing language-owned Lesson records after the language packages load. Existing MC practice data is unchanged.
+- Added localized prompt and hint text for the available translation languages in `data/typing/lesson-typed-translations.js`; the Lesson renderer resolves these using the current translation selector and falls back to course-language text if no translation is present.
+- Existing runtime readiness validation continues to enforce 10 approved questions across at least 3 Lesson units independently for each language.
+
+### 19.2 Automated verification checkpoint
+
+GitHub Actions run `46228715231` passed on `f82e870de850e9a9858bdd881ba084dd531e6a27`:
+- Lesson typing tests: 8/8.
+- Quiz typing tests: 7/7.
+- Full architecture/content regression suite: 118/118.
+- Syntax checks, Malay Quiz bank validation and Cloudflare build-routing checks: passed.
+
+This is automated source/content verification only. Real browser, mobile, keyboard/IME, screen-reader and visual checks remain for Phase 6.
+
+### 19.3 Remaining Phase 5 work
+
+- Author and validate at least 20 distinct approved Quiz typed questions for every language/difficulty pair: English, Simplified Chinese and Malaysian Standard Malay × Beginner, Intermediate and Advanced.
+- Keep Quiz answer keys and curated alternatives private; do not place them in client-loaded JS or public lesson content.
+- Extend the English, Chinese and Malay Quiz session-start paths so typed questions are selected only when the exact language/difficulty bank meets the 20-item threshold.
+- Preserve the existing 10/15/20 session sizes, source-difficulty composition, topic diversity, daily reservation, no-repeat, allowance and active-session rules.
+- Add content inventory, selection, privacy and regression tests.
+
+Phase 4's Quiz SQL migration remains source-only and has not been executed or parsed against PostgreSQL. No staging or Live database was accessed. The complete Unicode default case-fold parity issue remains a Phase 6 release gate.
+
+### 19.4 Boundaries
+
+No staging/Live database, production schema, migration ledger, user data, Cloudflare deployment, preview, main branch, README or What's New was changed. The no-preview-before-Phase-5-and-Phase-6-verification rule remains binding.
