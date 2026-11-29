@@ -1,7 +1,7 @@
 # SwiftDictionary — Update 3.2 performance and scalability direction
 
 **Date:** 2026-11-29  
-**Documentation branch:** docs/update-3.2-performance-plan  
+**Documentation branch:** docs/master-development-record  
 **Production baseline at planning time:** Update 3.1.1 merged; Update 3.1.2 PR #24 recorded open and must be rechecked before implementation.  
 **Status:** Owner-approved direction and scope; no application implementation, production deployment or database change authorised by this record.
 
@@ -77,4 +77,4 @@ Detailed implementation and numerical success thresholds must follow Phase 0 evi
 
 ## Recovery point
 
-The documentation-only work is on docs/update-3.2-performance-plan. The current U3.1.2 PR #24 status must be rechecked before implementation. No application code, production branch, Supabase project or deployment was modified by this planning record.
+The documentation-only work is on docs/master-development-record. The current U3.1.2 PR #24 status must be rechecked before implementation. No application code, production branch, Supabase project or deployment was modified by this planning record.
