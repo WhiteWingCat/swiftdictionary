@@ -49,3 +49,54 @@ This is an internal project-control document, not legal advice. Owner decisions 
 ## Acceptance implementation design
 
 A separate proposed technical design is recorded at `docs/reference/LEGAL-DOCUMENT-ACCEPTANCE-AND-AGE-GATE-DESIGN.md`. It separates Terms acceptance, Privacy Notice acknowledgement and any consent that must be separately obtained; uses server-derived identity and timestamps; preserves versioned records; and explicitly leaves the 16–17-year-old consent approach unresolved pending Malaysian legal advice. No acceptance UI, age gate or schema has been implemented.
+
+
+## 2026-11-29 — U3.1 pre-release technical and data-flow update
+
+This addendum records current technical evidence only. It does not close any legal decision, approve publication, or replace counsel's review.
+
+### U3.1 processing change
+
+- Permanent Lesson typing is evaluated in the browser against the published lesson practice content. Raw Lesson responses are not sent to Supabase; the existing aggregate practice/progress model remains the server-side record.
+- Quiz typed responses are sent to an authenticated Supabase RPC for server-side matching against private answer-key snapshots. The RPC stores only `typed_is_correct` and `answered_at`; it does not store raw submitted text, a raw-answer hash, or accepted alternatives.
+- The browser keeps the submitted text temporarily in page memory to show the learner's response beside the expected answer in the immediate completed-Quiz review. A reload does not restore the raw response; correctness remains available. This is not a guarantee about all provider-side transient processing or logs.
+- Existing multiple-choice Quiz selections, question/session snapshots and other learning records continue to be stored as described in the current product data map.
+
+### Current Supabase security evidence (read-only)
+
+| Check | Production `pzymiesazmpyvnfvsbsc` (Tokyo) | Staging `ivatvkfrtifgfheeaelj` (Singapore) |
+|---|---:|---:|
+| Public tables with RLS enabled | 13/13 | 13/13 |
+| Private tables directly SELECTable by anon/authenticated | 0/14 | 0/16 |
+| Anon USAGE on `private` schema | No | No |
+| Authenticated USAGE on `private` schema | Yes | Yes |
+| Public SELECT policies without `auth.uid()` condition | Active languages and enabled learning-plan limits | Active languages and readable learning-plan limits |
+| Health advisor lints | 0 | 0 |
+
+Authenticated USAGE on the private schema is present in both environments and is part of the current RPC invocation model. The application relies on public invoker wrappers calling private SECURITY DEFINER implementations. The private schema's inclusion/exclusion in the PostgREST/Data API exposed-schema setting was not independently verified through the available account interface; confirm that `private` is not exposed before release. Do not infer API exposure solely from schema grants.
+
+Staging-specific checks:
+- 441 approved typed Quiz questions and 441 private answer keys; zero invalid blank counts and zero Chinese rows missing pinyin.
+- Both answer-revealing QA helper RPCs are revoked from anon and authenticated.
+- The U3.1 authenticated answer and review functions use SECURITY DEFINER implementations with empty search_path, derive the user from `auth.uid()`, and check session ownership/status before reading or writing.
+- Security advisor reports 12 INFO-level private-schema RLS/no-policy notices and one WARN for leaked-password protection disabled. The latter is an existing owner-deferred item and was not changed. The 12 private-table notices are consistent with the RPC-only design but must continue to be evaluated alongside schema exposure and effective grants.
+
+Production baseline:
+- The production migration ledger still ends at Update 3.0.1; no U3.1 migration has been applied.
+- Production security advisor reports 10 INFO-level private-schema RLS/no-policy notices and the same leaked-password-protection WARN. Production health advisor reports zero lints.
+- Production read-only checks found 13/13 public tables with RLS, zero direct SELECT grants on 14 private tables for anon/authenticated, no anon USAGE on private, and authenticated USAGE on private.
+
+### Current blockers unchanged
+
+- Malaysian counsel has not resolved Act 709 applicability, processing basis, Regulation 3(3) for 16–17-year-olds, DPO screening, cross-border transfer conditions or Terms enforceability.
+- The age gate, final Privacy Notice/Terms pages, versioned acceptance flow, privacy request/export process and numeric application retention schedule are not implemented/approved.
+- Public operator identity and monitored privacy contact route are not approved. The previously created contact mailbox must be externally tested before publication.
+- Supabase/Cloudflare/Google/jsDelivr/GitHub account-specific contracts, subprocessors, transfer safeguards and exact log/backup retention remain incomplete.
+- Full DPIA remains recommended as a precaution; no completed DPIA or legal sign-off exists.
+- Owner browser/device/Chinese IME/assistive-technology acceptance remains outstanding.
+
+Official JPDP reference materials reviewed for this checkpoint:
+- Privacy Notice guide (Section 7 notice; Bahasa Malaysia and English): https://www.pdp.gov.my/wp-content/uploads/2025/01/A-Quick-Guide-to-PRIVACY-NOTICE.pdf
+- DPO criteria FAQ: https://www.pdp.gov.my/en/faq/
+- Cross-border transfer guideline: https://www.pdp.gov.my/en/akta/personal-data-protection-guidelines-on-cross-border-transfer-of-personal-data-cbpdt/
+- Data breach notification guideline (72-hour Commissioner notification where threshold is met): https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf
