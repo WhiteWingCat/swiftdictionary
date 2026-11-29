@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const index = readFileSync("index.html", "utf8");
+const gate = readFileSync("age-gate.js", "utf8");
+const migration = readFileSync("supabase/migrations/20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
+
+test("age gate loads before the main app can hydrate an account", () => {
+  assert.ok(index.indexOf('age-gate.js?v=3.1.0-age1') < index.indexOf("async function refreshAccount"));
+  assert.match(index, /SwiftAgeGate\.ensure\(nextUser, supabaseClient\)/);
+  assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
+});
+
+test("age confirmation is a first-sign-in self-attestation, not DOB collection", () => {
+  assert.match(gate, /I confirm that I am 16 or older/);
+  assert.match(gate, /I am under 16/);
+  assert.match(gate, /no date of birth or identity document is collected/i);
+  assert.doesNotMatch(gate, /dateOfBirth|birth_date|dobInput/i);
+});
+
+test("under-16 users are signed out and cannot continue account hydration", () => {
+  assert.match(gate, /client\.auth\.signOut\(\{ scope: "local" \}\)/);
+  assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
+});
+
+test("age dialog is accessible, modal, keyboard-contained and reduced-motion aware", () => {
+  assert.match(gate, /role="dialog" aria-modal="true"/);
+  assert.match(gate, /aria-labelledby="swiftAgeTitle"/);
+  assert.match(gate, /event\.key === "Tab"/);
+  assert.match(gate, /prefers-reduced-motion:reduce/);
+  assert.match(gate, /z-index:60000/);
+});
+
+test("confirmation is account-scoped and persisted through a restricted RPC", () => {
+  assert.match(gate, /from\("user_age_verifications"\)/);
+  assert.match(gate, /rpc\("confirm_my_age_eligibility"\)/);
+  assert.match(migration, /references auth\.users\(id\) on delete cascade/i);
+  assert.match(migration, /enable row level security/i);
+  assert.match(migration, /revoke all on table public\.user_age_verifications from anon, authenticated/i);
+  assert.match(migration, /grant select on table public\.user_age_verifications to authenticated/i);
+  assert.match(migration, /revoke all on function public\.confirm_my_age_eligibility\(\) from public, anon/i);
+  assert.match(migration, /grant execute on function public\.confirm_my_age_eligibility\(\) to authenticated/i);
+});
+
+test("age gate does not trust browser-supplied user IDs for confirmation", () => {
+  assert.match(migration, /v_user_id uuid := auth\.uid\(\)/);
+  assert.doesNotMatch(gate, /user_id:\s*user\.id/);
+});
