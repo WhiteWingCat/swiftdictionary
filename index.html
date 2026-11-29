@@ -3088,6 +3088,18 @@ async function completeLesson(x){
         updateAvatarDisplay();
         const correctlyClassifiedSavedWords = await normaliseSavedWordCourses(savedWordsQ.data || []);
         if (!stillSameAccount()) return;
+        // Dashboard and Dictionary must share the same account-scoped saved set.
+        // Rebuild it from the successful cloud read so a navigation refresh cannot
+        // leave Dashboard showing a favorite while the Dictionary loses its marker.
+        saved.clear();
+        correctlyClassifiedSavedWords.forEach(row => {
+          if (row && activeLanguage(row.course) && typeof row.word === "string") {
+            saved.add(savedKey(row.course,row.word));
+          }
+        });
+        persistSaved();
+        if (activeWord) updateSaveButton();
+        render();
         renderFavoriteWords(correctlyClassifiedSavedWords);
         document.getElementById("displayNameInput").value = profileQ.data?.display_name || "";
         document.getElementById("preferenceLearning").value = preferenceSelectionChanged ? course : effectivePrefs.learning_language;
