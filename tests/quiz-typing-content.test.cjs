@@ -80,3 +80,18 @@ test("Intermediate Quiz answer keys remain server-side and are not copied into c
   assert.ok(migration.includes("private.quiz_typed_answer_keys"));
   assert.ok(migration.includes("private.quiz_question_bank"));
 });
+
+test("Chinese Quiz feedback migration provides complete pinyin and sentence-typing sets", () => {
+  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129180000_swiftdictionary_update_3_1_chinese_typing_feedback.sql"),"utf8");
+  assert.equal((migration.match(/\('u31-zh-(?:beg|int|adv)-\d{3}'/g)||[]).length,60);
+  assert.equal((migration.match(/'u31-zh-sentence-(?:en|ms)-00[123]'/g)||[]).length,6);
+  assert.ok(migration.includes("prompt_pinyin"));
+  assert.ok(migration.includes("A year has ten plus {{blank}} months."));
+  assert.ok(migration.includes("Setahun mempunyai sepuluh tambah {{blank}} bulan."));
+  assert.ok(migration.includes("We are going to the library to study tomorrow."));
+});
+test("Chinese sentence typing prompt uses full-sentence placeholder guidance", () => {
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes("isFullSentenceQuestion(q)"));
+  assert.ok(html.includes("Type the complete Chinese sentence"));
+});
