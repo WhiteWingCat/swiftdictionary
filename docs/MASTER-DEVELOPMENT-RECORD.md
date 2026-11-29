@@ -3,10 +3,10 @@
 > Durable project handover and source-of-truth summary for future development conversations.
 >
 > **Repository:** https://github.com/WhiteWingCat/swiftdictionary  
-> **Last consolidated:** 2026-11-29 (U3.0 is complete as a development/release milestone. Update 3.0.1 is merged to production `main` at `34a62af35440cfc4399016eb3583f8da56c7b3a3`. Cloudflare Pages deployment and the exact post-hotfix Live Supabase migration state remain to be independently verified.)  
+> **Last consolidated:** 2026-11-29 (U3.0 is complete with 3.0.1 merged to production `main`; U3.1 owner-feedback implementation, staging verification and refreshed Pages preview are recorded at the end of this document. Production verification caveats for 3.0.1 remain unchanged.)  
 **Current baseline:** SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix — merged to `main` on 2026-11-29 at `34a62af35440cfc4399016eb3583f8da56c7b3a3`. The current `main` README documents the 3.0.0 three-language expansion and 3.0.1 hotfix. Cloudflare Pages production deployment is not independently confirmed in the current handover; verify it before claiming deployment success. Verify the Live Supabase migration ledger before any future database operation.  
-**Current work:** Update 3.1 planning — Fill-in-the-Blank typing questions for Lessons and Quiz. Owner-confirmed initial scope: one missing word per question; English, Simplified Chinese and Malay; shared reusable interface; language-specific deterministic validation; multiple blanks and AI grading deferred; Quiz answer keys protected from browser-side exposure. Planning draft: `docs/UPDATE-3.1-PLAN.md`. No U3.1 implementation, feature branch, SQL migration, staging deployment or production change is authorised yet.  
-**Record status:** U3.0 development/release milestone is complete with 3.0.1 merged to `main`. Remaining operational verification is limited to confirming the merge-triggered Cloudflare Pages deployment and checking the exact Live Supabase post-hotfix migration state. U3.1 is in planning only; unresolved product and technical decisions are listed in its plan.
+**Current work:** Update 3.1 implementation — Fill-in-the-Blank typing for Lessons and Quiz across English, Simplified Chinese and Malaysian Standard Malay. The seven-item owner feedback batch is implemented on `feature/update-3.1-phase-5-content`; staging database verification and the refreshed Cloudflare Pages preview are complete. Planning and technical record: `docs/UPDATE-3.1-PLAN.md`. U3.1 remains pre-release and awaits owner re-test/acceptance; production deployment is not authorised.  
+**Record status:** U3.0 development/release milestone is complete with 3.0.1 merged to `main`. U3.1 is staged for owner re-test on a review-only, unmerged PR. Main, production Supabase, production Cloudflare configuration, README and What's New remain unchanged. Remaining U3.1 gates are owner acceptance, Malaysia PDPA/security review, explicit merge approval and the separately approved production migration.
 
 ## 1. Project identity and goals
 
@@ -5732,3 +5732,46 @@ Next gate: obtain the exact email used by the owner to sign in on the staging pr
 
 
 Owner staging account activation (2026-11-29): the owner supplied `wingcatwhite@gmail.com`; the matching auth UUID was found in the staging project only and added to `private.learning_limit_exemptions` with the U3.1 staging QA reason. An authenticated-context SQL check using that UUID confirmed `private.quiz_request_context()` returns `personal_test_access=true`, `daily_limit=2147483647`, `remaining_count=2147483647`, and `plan_enabled=true` for the owner staging account. `public.is_personal_learning_test_access()` also returned true under authenticated role. The exemption applies to Lesson and Quiz limit logic through the existing helper. This is not a production entitlement and must be removed from the staging allowlist when U3.1 staging QA is complete. The owner should refresh/sign in again on the preview; full browser-side panel interaction has not yet been personally confirmed.
+
+
+## 2026-11-29 — U3.1 owner feedback corrections and refreshed staging preview
+
+The owner tested the prior U3.1 preview and reported seven issues/requests. The changes below were made on `feature/update-3.1-phase-5-content`; PR #22 remains review-only and unmerged. No production Supabase, main-branch, README, What's New or production Cloudflare change was made.
+
+### Feedback completed
+
+1. Replaced Quiz typing prompts that duplicated existing four-option permanent Lesson practice with distinct examples and contexts.
+2. Added discriminating context to Quiz typing prompts and aligned the expected answer with what the translation prompt actually asks. Natural full-sentence alternatives are curated rather than broadly inferred.
+3. Added Chinese keyboard recommendations to both Lessons and Quiz descriptions whenever Chinese is the learning course, in both English and Chinese copy.
+4. Corrected mismatches between the learning prompt blank and the translation prompt blank.
+5. Added missing Chinese Quiz pinyin and corrected known mismatches across all three difficulties and alternate translation variants. The staging QA reader also displays the pinyin field for Chinese learning prompts.
+6. Added three full-sentence typing questions to each of the seven supported learning/translation pairs (English→Chinese, English→Malay, English→English support snapshot, Chinese→English, Chinese→Malay, Malay→English, Malay→Chinese). The learner types the full sentence in the learning language.
+7. Permanent Lesson typing reveals the expected answer after three failed checks.
+
+### Staging-only database and content validation
+
+Two final migrations were applied only to staging project `ivatvkfrtifgfheeaelj`:
+
+- `20261129074417` — `20261129232000_swiftdictionary_update_3_1_all_course_sentence_typing`
+- `20261129074421` — `20261129240000_swiftdictionary_update_3_1_english_malay_sentence_typing`
+
+Staging now contains 441 approved typed Quiz questions and 441 matching private answer keys. A SQL audit confirmed that all 441 questions have exactly one blank in both learning and translation prompts. All 126 Chinese-course typed questions have non-empty pinyin; zero are missing. Each of the seven supported language pairs has exactly three full-sentence Beginner questions. All 21 sentence questions have private keys, and the server-side QA answer checker accepted every canonical answer. The QA reader returned the expected question bank for all seven pairs and all three difficulties. A canonical answer passed and an unrelated answer was rejected.
+
+The QA flow remains read/check-only: it does not create Quiz sessions, reserve questions, write history/progress or consume allowance. The owner-specific unlimited test exemption remains only in the staging allowlist for the current QA period and must be removed after U3.1 QA is complete.
+
+Security advisor review after the QA setup reports the pre-existing private-schema RLS informational notices and the previously deferred leaked-password-protection warning. It also reports two warnings for the intentionally staging-only SECURITY DEFINER QA RPCs. Both functions require an authenticated user and the private personal-test allowlist. Keep the QA SQL under `supabase/staging-only/`; do not include it in production migrations.
+
+### CI and current Pages preview
+
+- U3.1 Quiz typing integration regression passed on commit `277f9d093440418f7a8566cb881b9b5ee863d254`.
+- Cloudflare build-routing guard passed on the same commit.
+- Active Cloudflare Pages project `swiftdictionary` reported **Deploy successful** for that commit.
+- Deployment URL: https://9cb5d998.swiftdictionary.pages.dev
+- Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
+- Review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) remains open and unmerged.
+
+The obsolete `swiftdictionary-testing` Workers webhook continues to produce failed/in-progress notices on its retired project; it is not the active Pages deployment. Other legacy GitHub workflows were still completing at this checkpoint, so only the U3.1 and Cloudflare checks above are claimed as passed.
+
+### Remaining gates
+
+The refreshed preview is ready for owner re-test. Focus on Chinese IME composition, Chinese pinyin accuracy/alignment, translation blanks, full-sentence typing across courses and the third-failure Lesson answer reveal. Fix any new feedback on the feature branch. Owner acceptance and Malaysia PDPA/security review remain required before any merge or production migration. Do not merge PR #22 or modify main, production Supabase, README, What's New or production Cloudflare without explicit approval.
