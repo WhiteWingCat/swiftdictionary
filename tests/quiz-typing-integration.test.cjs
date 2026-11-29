@@ -35,8 +35,12 @@ test("Quiz browser code sends typed answers only through the authenticated RPC a
   assert.ok(html.includes('quizCall("set_my_quiz_position"'));
   assert.ok(html.includes('q.question_type==="fill_blank"'));
   assert.ok(!html.includes("accepted_alternatives"));
-  assert.ok(!html.includes("typed_expected_answer"));
-  assert.ok(!html.includes("expected_answer"));
+  const sessionRenderStart=html.indexOf("function quizRenderSession");
+  const reviewRenderStart=html.indexOf("function quizBuildResultMarkup");
+  assert.ok(sessionRenderStart>=0 && reviewRenderStart>sessionRenderStart);
+  assert.ok(!html.slice(sessionRenderStart,reviewRenderStart).includes("typed_expected_answer"));
+  assert.ok(html.slice(reviewRenderStart).includes("typed_expected_answer"));
+  assert.ok(!html.includes("accepted_alternatives"));
   assert.ok(!html.includes('quizTypedAnswer").addEventListener("keydown"'));
   assert.ok(html.includes("isAnswered(x)"));
 });
