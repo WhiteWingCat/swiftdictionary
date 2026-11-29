@@ -41,6 +41,8 @@ Prefer workflows that respect free-plan/service constraints and avoid unnecessar
 10. **Development-session records and branch separation are mandatory.** For every meaningful SwiftDictionary conversation or development session, update the Master Development Record and create a dated, structured Markdown archive in `docs/conversation-archive/` on `docs/master-development-record`; update the archive index there as well. Record owner decisions, scope, implementation/files, branch/commit/PR references, test evidence (including failures and corrections), outstanding risks and the exact recovery point. Archive only SwiftDictionary-relevant user-visible material; never include hidden reasoning, credentials, secrets or unrelated personal information. Treat repository content as potentially public. The `main` branch is the production website/source branch and must not receive the Master Development Record, conversation archives or internal planning notes. Documentation-only commits stay on `docs/master-development-record`; never open or merge a documentation PR into `main`. Application changes use one focused temporary feature branch per active task, created from current `main`; merge only after validation and explicit owner approval, then delete the merged feature branch when safe. Close obsolete draft PRs and remove stale branches only after confirming they contain no unmerged work.
 11. **Course/translation selection refresh and translation QA are mandatory.** Whenever a user changes the learning-course language or translation language, verify that the relevant page and all dependent content refresh to reflect the new selection without requiring unrelated navigation or leaving stale text, labels, explanations, feedback or cached content visible. Test both selection controls and their interactions, including switching back and forth and changing selections from relevant learning pages. Verify that translations are complete, accurate, context-appropriate and consistent with the selected language pair; do not treat a changed language label or a partial string swap as proof. Include these checks in feature-specific regression testing for Lessons, Quiz, Flashcards and any future course/translation-aware feature.
 
+12. **Performance and content scalability are mandatory architectural requirements.** New features, language packages and content expansions must avoid unnecessary initial downloads, parsing, execution and long-lived memory retention. Load feature code and language/content datasets only when required; keep shared application-shell code small; use indexed, partitioned or sharded retrieval for large dictionaries rather than requiring full-catalogue downloads for ordinary searches; reuse cached immutable public assets safely; and release or deactivate unneeded feature/language data when practical. Preserve free and unlimited dictionary search, account isolation, privacy and existing functionality. Measure before and after changes on representative desktop/mobile devices and constrained networks; record transfer size, startup/navigation timings, JavaScript work and memory where tooling permits. Do not claim performance gains from source inspection or bundle-size estimates alone. Prefer free/current infrastructure and do not introduce recurring paid services without explicit owner approval.
+
 ## 3. Product and interface baseline
 
 ### Main navigation and pages
@@ -4222,6 +4224,7 @@ The current intended sequence for major language expansions is:
 | Major update | Planned language expansion |
 |---|---|
 | **Update 3.0** | Malay |
+| **Update 3.2** | Performance and scalability foundation (no new language; Wordmine deferred) |
 | **Update 4.0** | Japanese |
 | **Update 5.0** | Korean |
 
@@ -6161,3 +6164,71 @@ Feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193`:
 - PR latest head at archive time: `8de2e603b59e0f8697e7a078da7e55e65fccd5f6`. Latest-head U3.1, age-gate, browser, PostgreSQL, ACL, Auth, build-routing and Cloudflare Pages checks were queued/in progress. Do not claim success until all latest-head checks finish.
 - No production Supabase migration or direct database mutation was performed.
 - Next: inspect latest-head CI and preview, resolve any failures, then merge after verified. Update README on main and MDR/archive with final deployment evidence.
+
+
+## 2026-11-29 — Owner-approved Update 3.2 performance and scalability direction
+
+**Owner decision:** Reprioritise Update 3.2 as a dedicated performance and scalability update. Defer Wordmine/Games expansion to a later update (tentatively 3.3; numbering can be revisited). Update 3.2 is not to include PWA implementation, Google Play/App Store packaging, native mobile apps or desktop application packaging. Application distribution strategy can be revisited in a later release. No implementation or production change is authorised by this planning decision alone.
+
+### Update 3.2 objective
+
+Create a scalable loading and content-delivery foundation so SwiftDictionary can expand its dictionaries, learning content and supported languages without requiring every user to download and initialize every feature and language on each visit. The update should improve actual user-perceived performance on mobile and desktop, including lower-powered devices and slower networks.
+
+### Approved direction and scope
+
+1. **Feature-level code splitting:** Keep a lean shared application shell. Load Dictionary, Lessons, Quiz, Games/Flashcards, Profile and supporting engines only when their feature is entered or otherwise required. Remove unnecessary synchronous startup script loading where safe; use dynamic imports or equivalent feature boundaries with reliable loading/error states.
+2. **Language/content-level lazy loading:** Load the active course's dictionary and supporting content only when required. Load lesson, daily-learning, quiz and game catalogues on feature entry rather than eagerly at application startup. Switching course/translation must load the correct resources, refresh dependent views and avoid stale language content.
+3. **Dictionary scale strategy:** Investigate and implement an indexed, partitioned or sharded dictionary retrieval design appropriate to the existing static Cloudflare Pages/Supabase architecture. Ordinary word lookup must not require downloading the entire growing catalogue. Preserve the existing search experience, matching behaviour and free/unlimited access. Choose the implementation after measuring trade-offs; do not introduce unnecessary paid search infrastructure.
+4. **Caching and delivery:** Define separate policies for versioned application assets, public language/content packages and user-specific/account data. Reuse unchanged immutable assets, invalidate changed content predictably, avoid stale releases, and do not cache private/account data in shared public caches. Browser cache growth is not to be assumed; verify actual cache headers, transfer behaviour and storage usage.
+5. **Runtime memory and responsiveness:** Profile memory and CPU/long tasks while opening and switching features/languages. Avoid retaining large unused datasets or duplicated parsed structures where practical. Release references or isolate feature state when no longer needed, without breaking navigation, progress, saved words or in-progress sessions.
+6. **Performance measurement:** Establish a reproducible pre-change baseline and compare final results using the same test scenarios. Record cold/warm load, transferred bytes (compressed and uncompressed where available), request count, time to usable Dictionary/search, feature-navigation latency, JavaScript parse/compile/execute work, long tasks and heap/memory snapshots where supported. Test representative desktop and mobile viewports/devices and throttled network/CPU conditions. Distinguish measured results from static estimates and disclose unavailable measurements.
+7. **Regression and resilience:** Preserve Google sign-in, account switching, preferences, saved-word sync, Collections, progress, Daily Learning sessions, Lessons, Quiz, Flashcards/Games, Chinese stroke order, translation switching, accessibility, and all language-specific behaviours. Add tests for lazy-load failures, retries, offline/network interruption where relevant, cache version changes and rapid language/feature switching.
+8. **Cost/privacy constraints:** Prefer Cloudflare Pages and existing Supabase capabilities; do not introduce recurring paid services without explicit owner approval. Do not add third-party analytics or collect extra personal/practice data merely to measure performance. Use local/browser profiling and privacy-preserving aggregate test evidence where possible.
+
+### Explicitly excluded from Update 3.2
+
+- PWA manifest, service-worker/offline-first implementation, install prompts or home-screen installation.
+- Google Play Store or Apple App Store release.
+- Capacitor, Tauri, Electron or other native/hybrid packaging.
+- Native mobile or desktop application development.
+- Wordmine implementation or major Games redesign.
+- New dictionary-language content expansion as a goal of this update (architecture must prepare for future languages, but no new language launch is included).
+- New recurring paid hosting, search, analytics or monitoring services without separate approval.
+
+### Proposed phase sequence
+
+- **Phase 0 — Baseline and architecture audit:** inspect current production source, scripts, content catalogues, cache headers, network requests, storage use and runtime dependencies. Build reproducible desktop/mobile baseline scenarios. No production changes.
+- **Phase 1 — Application-shell and feature boundaries:** design safe module boundaries and loading lifecycle; identify global dependencies and initialization order; define rollback strategy.
+- **Phase 2 — Feature-level code splitting:** implement and test on a dedicated feature branch/staging environment, loading each major feature on demand.
+- **Phase 3 — Language/content lazy loading:** isolate language packages and load feature-specific catalogues only when needed; test rapid switching and fallback/error recovery.
+- **Phase 4 — Dictionary indexing and partitioning:** benchmark approaches against current search behaviour and catalogue growth; select and implement the lowest-cost viable architecture.
+- **Phase 5 — Cache and memory optimization:** apply explicit cache policy, prevent stale content, reduce duplicated data and verify runtime cleanup.
+- **Phase 6 — Full performance comparison and regression:** repeat baseline scenarios and compare results; complete multilingual, account, session, accessibility and cross-version regression.
+- **Phase 7 — Release preparation:** update README and What's New for the actual release, update MDR/archive, assess whether any database migration is needed, and obtain explicit owner approval before merge/deploy. No migration should be introduced unless the selected design truly requires one.
+
+Phases are a proposed implementation sequence; detailed technical choices and success thresholds must be set after Phase 0 measurements. Do not optimise against arbitrary numbers before collecting a reliable baseline.
+
+### Performance acceptance principles
+
+- Initial application load must not fetch/execute every feature engine and every language catalogue.
+- Opening Dictionary must not require loading Quiz, Lessons or Games implementation/content unless a documented shared dependency requires it.
+- Opening one course must not eagerly download all other course dictionaries and learning catalogues.
+- Large dictionary growth must not force full-catalogue transfer for each ordinary lookup; search results and matching semantics must remain correct and unlimited.
+- Feature/language switching must remain correct, responsive and free of stale content.
+- Cache policies must distinguish public immutable assets from user-specific data and support reliable release invalidation.
+- No unbounded accumulation of duplicate datasets or per-navigation listeners/state; memory behaviour must be profiled on long sessions.
+- Performance claims must be backed by repeatable before/after measurements, not only code inspection, Lighthouse scores in isolation or raw source file sizes.
+- Existing features, accessibility, privacy and security must not regress.
+- No PWA/app-store/desktop packaging work is included in this update.
+
+### Release baseline and recovery notes
+
+At the time this direction was recorded, the MDR baseline lists Update 3.1.1 as merged to production main; Update 3.1.2 PR #24 (fix/update-3.1.2-cross-language-daily-session) is recorded as open and must be rechecked before any new application branch is created. This documentation-only change is isolated on docs/update-3.2-performance-plan, based on docs/master-development-record. Do not modify main, production Supabase or the active U3.1.2 branch as part of this planning record. Re-read the latest PR #24 status and current main before starting Update 3.2 implementation.
+
+### Owner decisions captured
+
+- Update 3.2 is dedicated to performance and scalability; Wordmine is postponed to a later update.
+- Combine feature-level code splitting with language/content-level lazy loading.
+- Future dictionaries should use an appropriate indexed/partitioned/sharded retrieval design so catalogue growth does not require full-catalogue downloads for ordinary lookup.
+- Update 3.2 must not include PWA, Google Play/App Store, native mobile or desktop packaging; revisit application distribution in a later update.
+- Performance rules are permanent development requirements and apply to future features and language expansions.
