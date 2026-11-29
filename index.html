@@ -3340,7 +3340,12 @@ async function completeLesson(x){
         ]);
         if (profileSave.error) throw profileSave.error;
         if (prefSave.error) throw prefSave.error;
-        course=learning; translationLanguage=translation; words=isChineseCourse()?chineseWords:englishWords;
+        course=learning;
+        translationLanguage=translation;
+        // Resolve the full dictionary package for all active courses. A binary
+        // Chinese/English fallback silently substituted English for Malay.
+        words=dictionaryEntriesFor(course);
+        syncMalayTargetOptionAvailability();
         document.getElementById("courseSelect").value=learning;
         document.getElementById("translationSelect").value=translation;
         updateGlobalCourseControlLabels();
