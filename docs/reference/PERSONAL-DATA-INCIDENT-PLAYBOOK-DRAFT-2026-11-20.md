@@ -32,7 +32,7 @@ A vulnerability report without evidence of personal-data access is still a secur
 
 For each confirmed or suspected personal-data breach:
 
-- Assess the current JPDP Data Breach Notification Guideline and Circular No. 2/2025 to determine whether the breach meets a notification criterion, including significant harm or significant scale.
+- Assess the current JPDP Data Breach Notification Guideline and Circular No. 1/2025 to determine whether the breach meets a notification criterion, including significant harm or significant scale.
 - If notification to the Commissioner is required, the current JPDP guideline states notification should be made as soon as practicable and no later than 72 hours from the occurrence/detection point defined by the guideline.
 - Where significant harm to affected individuals triggers user notification, apply the current guideline's content and timing requirements. The published guideline describes notification to affected data subjects without unnecessary delay and no later than seven days after the initial Commissioner notification.
 - If the breach is not notifiable, document why, what evidence was considered and what corrective action was taken.
@@ -111,4 +111,4 @@ Under the current JPDP Data Breach Notification Guideline:
 - Notify affected data subjects when significant harm applies, without unnecessary delay and no later than seven days after the initial Commissioner notification.
 - A processor incident must be escalated to the controller promptly; do not assume provider notice replaces the controller's own assessment and filing.
 
-Recheck the official guideline and any amendments at the time of an incident. This playbook remains an internal draft and has not been approved or rehearsed.
+JPDP's current official index identifies Circular No. 1/2025 as the Data Breach Notification circular and Circular No. 2/2025 as the DPO Appointment circular. Recheck the official guideline and any amendments at the time of an incident. This playbook remains an internal draft and has not been approved or rehearsed.
