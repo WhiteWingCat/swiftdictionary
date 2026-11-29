@@ -23,7 +23,7 @@ The owner approved:
 ## 16+ first-sign-in prompt
 - Added `age-gate.js` and integrated it into `refreshAccount` before profile/preferences/learning data hydration.
 - The accessible blocking dialog asks users to confirm they are 16 or older. Users who select under 16 are signed out. No date of birth or identity documents are collected.
-- Confirmation is account-scoped, versioned and stored in `public.user_age_verifications`; migration `20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
+- Confirmation is account-scoped, versioned and stored in `public.user_age_verifications`; migration `20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
 - Migration is applied to staging only. RLS is enabled; anon cannot read the table or execute the confirmation RPC; authenticated can read only their own row and execute the restricted `confirm_my_age_eligibility()` RPC.
 - Staging Security Advisor reports one intentional SECURITY DEFINER warning for the self-attestation RPC. It accepts no identity argument, derives the owner only from `auth.uid()`, and is executable only by authenticated users. The previously owner-deferred leaked-password-protection WARN remains.
 - README and What's New 3.1.0 were updated; added `tests/update-3-1-age-gate.test.mjs`.
