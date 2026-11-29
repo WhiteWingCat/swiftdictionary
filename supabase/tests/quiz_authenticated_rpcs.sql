@@ -1,6 +1,14 @@
 \set ON_ERROR_STOP on
 begin;
 
+-- This legacy lifecycle suite exercises the four-option Quiz contract. Typed Quiz
+-- submission and grading are covered by quiz_typing_authenticated_rpcs.sql.
+-- Keep typed bank rows out of this isolated transaction so its MC-only fixtures
+-- never attempt to save an option ID for a fill_blank question.
+update private.quiz_question_bank
+set status='draft'
+where question_type='fill_blank' and status='approved';
+
 -- Deterministic, fictional test accounts; all data rolls back at the end.
 insert into auth.users(id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
