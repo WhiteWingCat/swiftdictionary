@@ -115,11 +115,11 @@ test("English Beginner Quiz typed seed reaches 20 private keyed records without 
   const bankStart=migration.indexOf("insert into private.quiz_question_bank(",index);
   const bankEnd=migration.indexOf(";",bankStart);
   const bank=migration.slice(bankStart,bankEnd);
-  assert.equal((bank.match(/u31-en-beg-\\d{3}/g)||[]).length,20);
+  assert.equal((bank.match(/u31-en-beg-[0-9]{3}/g)||[]).length,20);
   const keyStart=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankEnd);
   const keyEnd=migration.indexOf(";",keyStart);
   const keys=migration.slice(keyStart,keyEnd);
-  assert.equal((keys.match(/u31-en-beg-\\d{3}/g)||[]).length,20);
+  assert.equal((keys.match(/u31-en-beg-[0-9]{3}/g)||[]).length,20);
   assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   const lessonData=fs.readFileSync(path.join(root,"data/typing/lesson-typed-practices.js"),"utf8");
