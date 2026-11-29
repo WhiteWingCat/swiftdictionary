@@ -587,6 +587,7 @@
     .quiz-typed-answer-wrap label{color:#dce6f8;font-weight:700}
     .quiz-typed-answer{width:100%;min-height:52px;padding:12px 14px;border:1px solid #607493;border-radius:11px;background:#111c2c;color:#f4f6fc;font:inherit;font-size:1rem}
     .quiz-typed-answer:focus-visible{outline:3px solid #9bb9ed;outline-offset:2px;border-color:#b8cbf3}
+    .quiz-blank-slot{display:inline-block;min-width:4.5em;margin:0 .12em;padding:0 .35em;border-bottom:3px solid #9bb9ed;color:#b8cbf3;text-align:center;letter-spacing:.12em}
     .quiz-typed-save{justify-self:start;min-height:42px;padding:10px 16px;border:1px solid #718db8;border-radius:10px;background:#344d76;color:#fff;font:inherit;font-weight:750;cursor:pointer}
     .quiz-typed-save:disabled{opacity:.55;cursor:not-allowed}
     .quiz-typed-note{margin:0;color:#b9c7df;font-size:.88rem;line-height:1.5}
@@ -3517,6 +3518,7 @@ async function completeLesson(x){
     }
 
     function quizT(en,zh){return translationLanguage==="zh"?zh:en;}
+    function quizTypingT(en,zh,ms){return translationLanguage==="zh"?zh:(translationLanguage==="ms"||course==="ms"?ms:en);}
     function quizApplyPageTranslation(){
       const page=quizEl("quizPage");if(!page)return;
       const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
@@ -3682,14 +3684,14 @@ async function completeLesson(x){
         const secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,option,s.learning_language_code):(s.learning_language_code==="zh"?"":(chineseTranslationQuestion?(effectiveTranslation==="en"?option.learning_text:""):(showTranslation?option.translation_text:"")));
         return '<button type="button" class="quiz-option" data-quiz-option="'+quizEscape(option.id)+'" aria-pressed="'+(q.selected_option_id===option.id)+'"><span class="quiz-option-letter">'+String.fromCharCode(65+index)+'</span><span class="quiz-option-copy"><span>'+quizEscape(primaryText)+'</span>'+(secondaryText?'<small>'+quizEscape(secondaryText)+'</small>':'')+'</span></button>';
       }).join("");
-      const promptMarkup=typedQuestion?quizEscape(q.prompt_learning).replace(/\\{\\{blank\\}\\}/g,'<span class="quiz-blank-slot" aria-label="missing word">________</span>'):quizEscape(q.prompt_learning);
-      const supportMarkup=typedQuestion?quizEscape(promptSupport).replace(/\\{\\{blank\\}\\}/g,'<span class="quiz-blank-slot" aria-hidden="true">________</span>'):quizEscape(promptSupport);
+      const promptMarkup=typedQuestion?quizEscape(q.prompt_learning).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot" aria-label="missing word">________</span>'):quizEscape(q.prompt_learning);
+      const supportMarkup=typedQuestion?quizEscape(promptSupport).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot" aria-hidden="true">________</span>'):quizEscape(promptSupport);
       const typedAnswered=window.SwiftQuizTyping?.isAnswered(q)===true;
       const typedNote=typedAnswered
-        ?quizT("A response is saved, but its text is not restored. Re-enter an answer only if you want to replace it.","已保存作答，但不会恢复原文。如需修改，请重新输入。")
-        :"Your response is saved only after you select Save answer. Correctness stays hidden until final submission.";
+        ?quizTypingT("A response is saved, but its text is not restored. Re-enter an answer only if you want to replace it.","已保存作答，但不会恢复原文。如需修改，请重新输入。","Jawapan telah disimpan, tetapi teksnya tidak dipulihkan. Masukkan semula hanya jika mahu menggantikannya.")
+        :quizTypingT("Your response is saved only after you select Save answer. Correctness stays hidden until final submission.","只有选择保存答案后才会保存作答。正确与否会在最终提交前隐藏。","Jawapan hanya disimpan selepas anda memilih Simpan jawapan. Ketepatan dirahsiakan sehingga penghantaran akhir.");
       const typedMarkup=typedQuestion
-        ?'<div class="quiz-typed-answer-wrap"><label for="quizTypedAnswer">'+quizT("Your answer","你的答案")+'</label><input id="quizTypedAnswer" class="quiz-typed-answer" type="text" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="quizTypedNote" placeholder="'+quizT("Type one word or short phrase","输入一个词或短语")+'"><p id="quizTypedNote" class="quiz-typed-note" role="status">'+quizEscape(typedNote)+'</p><button type="button" class="quiz-typed-save" data-quiz-typed-save>'+quizT("Save answer","保存答案")+'</button></div>'
+        ?'<div class="quiz-typed-answer-wrap"><label for="quizTypedAnswer">'+quizTypingT("Your answer","你的答案","Jawapan anda")+'</label><input id="quizTypedAnswer" class="quiz-typed-answer" type="text" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="quizTypedNote" placeholder="'+quizTypingT("Type one word or short phrase","输入一个词或短语","Taip satu perkataan atau frasa ringkas")+'"><p id="quizTypedNote" class="quiz-typed-note" role="status">'+quizEscape(typedNote)+'</p><button type="button" class="quiz-typed-save" data-quiz-typed-save>'+quizTypingT("Save answer","保存答案","Simpan jawapan")+'</button></div>'
         :'<div class="quiz-options" role="group" aria-label="'+quizEscape(quizT("Answer options","答案选项"))+'">'+options+'</div>';
       area.innerHTML='<article class="quiz-question-card"><div class="quiz-question-card-head"><span class="quiz-question-index">'+quizT("QUESTION "+pos,"第 "+pos+" 题")+'</span><span class="quiz-question-topic">'+quizEscape(topicLabel)+'</span></div><h2 class="quiz-question-prompt">'+promptMarkup+'</h2>'+(s.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+supportMarkup+'</p>':'')+typedMarkup+'</article>';
       area.setAttribute("aria-label",typedQuestion?quizT("Question and typed answer","题目与输入答案"):quizT("Question and answer options","题目与答案选项"));
@@ -3756,22 +3758,19 @@ async function completeLesson(x){
       }
       quizPageState.saving=true;quizEl("quizSubmit").disabled=true;
       const pos=Number(s.current_position)||1;
+      let saved=false;
       try{
         const {data,error}=await quizCall("save_my_quiz_typed_answer",{
           p_session_id:s.session_id,p_question_id:q.question_id,p_answer:input.value,p_current_position:pos
         });
         if(error)throw error;
-        quizPageState.session=data;
-        quizRenderSession();
-        quizStatus("Answer saved. Correctness remains hidden until you submit the Quiz.");
+        quizPageState.session=data;saved=true;
       }catch(error){
         quizStatus("Your answer could not be saved. Please try again.",true);
       }finally{
         quizPageState.saving=false;
-        const current=quizPageState.session,currentPosition=Number(current?.current_position)||1;
-        quizEl("quizPrevious").disabled=!current||currentPosition<=1;
-        quizEl("quizNext").disabled=!current||currentPosition>=Number(current.question_count||0);
         quizRenderSession();
+        if(saved)quizStatus("Answer saved. Correctness remains hidden until you submit the Quiz.");
       }
     }
     async function quizReloadActive(){
@@ -3851,7 +3850,9 @@ async function completeLesson(x){
     function quizBuildResultMarkup(data){
       const score=Number(data.correct_count)||0,total=Number(data.question_count)||0,pct=Number(data.percentage)||0,effectiveTranslation=quizEffectiveTranslationCode(data),showTranslation=effectiveTranslation!==(data.learning_language_code||"en")&&quizTranslationVisible(effectiveTranslation),questions=data.questions||[];
       const questionCards=questions.map((q,index)=>{
-        const chineseTranslationQuestion=q.question_type==="chinese_translation",chosen=q.options?.find(o=>o.id===q.selected_option_id),isCorrect=!!chosen&&chosen.id===q.correct_option_id;
+        const typed=q.question_type==="fill_blank",chineseTranslationQuestion=q.question_type==="chinese_translation";
+        const chosen=q.options?.find(o=>o.id===q.selected_option_id);
+        const isCorrect=typed?q.is_correct===true:!!chosen&&chosen.id===q.correct_option_id;
         const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,data.learning_language_code):null;
         const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
         const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||""):q.explanation_translation;
@@ -3860,7 +3861,11 @@ async function completeLesson(x){
           const correct=o.id===q.correct_option_id,selected=o.id===q.selected_option_id,primaryText=chineseTranslationQuestion?o.translation_text:o.learning_text,secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,o,data.learning_language_code):(chineseTranslationQuestion?(effectiveTranslation==="en"?" · "+o.learning_text:""):(showTranslation?" · "+o.translation_text:""));
           return '<div class="quiz-review-option '+(correct?'correct':selected?'chosen-wrong':'')+'"><span class="quiz-review-option-letter">'+String.fromCharCode(65+i)+'</span><div class="quiz-review-option-copy"><strong>'+quizEscape(primaryText)+'</strong>'+(data.learning_language_code==="zh"&&o.pinyin?'<small class="quiz-option-pinyin">'+quizEscape(o.pinyin)+'</small>':'')+(secondaryText?'<small>'+quizEscape(secondaryText)+'</small>':'')+'</div><span class="quiz-review-option-status">'+(correct?'✓ Correct':selected?'Your answer':'')+'</span></div>';
         }).join("");
-        return '<article class="quiz-review-question"><header class="quiz-review-question-head"><span>QUESTION '+(index+1)+'</span><span class="quiz-review-result-pill '+(isCorrect?'is-correct':'is-incorrect')+'">'+(isCorrect?'Correct':'Review needed')+'</span></header><h3>'+quizEscape(q.prompt_learning)+'</h3>'+(data.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+quizEscape(promptSupport)+'</p>':'')+'<div class="quiz-review-options">'+opts+'</div><div class="quiz-review-explanation"><strong>Why this is correct</strong><p>'+quizEscape(q.explanation_learning)+'</p>'+(data.learning_language_code==="zh"&&q.explanation_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.explanation_pinyin)+'</p>':'')+(showTranslation?'<p>'+quizEscape(explanationSupport)+'</p>':'')+'</div></article>';
+        const promptHtml=typed?quizEscape(q.prompt_learning).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot">________</span>'):quizEscape(q.prompt_learning);
+        const answerBlock=typed
+          ?'<div class="quiz-review-typed-answer"><strong>Expected answer</strong><p>'+quizEscape(q.typed_expected_answer||"")+'</p></div>'
+          :'<div class="quiz-review-options">'+opts+'</div>';
+        return '<article class="quiz-review-question"><header class="quiz-review-question-head"><span>QUESTION '+(index+1)+'</span><span class="quiz-review-result-pill '+(isCorrect?'is-correct':'is-incorrect')+'">'+(isCorrect?'Correct':'Review needed')+'</span></header><h3>'+promptHtml+'</h3>'+(data.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+quizEscape(promptSupport)+'</p>':'')+answerBlock+'<div class="quiz-review-explanation"><strong>Why this is correct</strong><p>'+quizEscape(q.explanation_learning)+'</p>'+(data.learning_language_code==="zh"&&q.explanation_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.explanation_pinyin)+'</p>':'')+(showTranslation?'<p>'+quizEscape(explanationSupport)+'</p>':'')+'</div></article>';
       }).join("");
       return '<div class="quiz-review-summary"><div class="quiz-review-heading"><span class="eyebrow">QUIZ COMPLETED</span><h2>Answer review</h2><p>Your answers and the correct explanations are shown below.</p></div><div class="quiz-review-score"><strong>'+pct+'%</strong><span>'+score+' / '+total+' correct</span></div><button type="button" class="secondary-button quiz-review-close-top" data-quiz-review-close aria-label="Close Quiz review" title="Close">×</button></div><div class="quiz-review-list">'+questionCards+'</div>';
     }
