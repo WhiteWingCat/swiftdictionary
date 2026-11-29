@@ -95,6 +95,7 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.ok(start>0 && end>start);
   assert.ok(body.includes("count(distinct b.question_id)"));
   assert.ok(body.includes("if v_bank_count<20 then"));
+  assert.ok(body.includes("existing.question_type_snapshot"));
   assert.ok(body.includes("b.learning_language_code=v_session.learning_language_code"));
   assert.ok(body.includes("b.translation_language_code=v_session.translation_language_code"));
   assert.ok(body.includes("b.difficulty=v_slot.source_difficulty"));
