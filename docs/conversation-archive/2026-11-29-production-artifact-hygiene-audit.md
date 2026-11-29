@@ -39,3 +39,12 @@ Initial PR check found a stale dependency in `tests/update-3-1-age-gate.test.mjs
 MDR standing rule 13 now requires production artifact hygiene, a live/development/historical/future classification for assets, exclusion of test and authoring content from production, removal of obsolete runtime code, and automated inventory checks. This is the baseline audit; do not repeat a blanket scan every release. Revisit when the runtime asset graph or build pipeline changes or a concrete unused dependency is reported.
 
 No production main branch, live deployment or Supabase project was changed by this audit.
+
+
+## Final latest-head check — 2026-11-29
+
+At PR #25 head `e6708d42fe0738258887760f2e422b92843bb36d`, all application-relevant checks passed, including architecture/content regression, build-routing/pruning, browser tests, Supabase local Auth/RPC, PostgreSQL/ACL/allowance and the active Cloudflare Pages preview. The only failed check is the retired Workers Builds integration for `swiftdictionary-testing`; the Pages preview succeeded independently.
+
+**Merge sequencing dependency:** PR #25 was created from the same pre-3.1.2 `main` base as PR #24. It overlaps PR #24 in `README.md`, `build.sh` and `.github/workflows/u3-phase1-validation.yml`. Do not merge PR #25 as-is after PR #24: rebase/update it against the resulting main, preserve the 3.1.2 README release entry, the `daily-learning.js?v=3.1.2-r1` cache-busting rule, and the U3.1.2 workflow branch trigger, then rerun Pages and application checks. The PR #25 cleanup must not roll back the hotfix metadata or cache version.
+
+PR #25 remains unmerged. No production Pages deployment or Supabase change has occurred.
