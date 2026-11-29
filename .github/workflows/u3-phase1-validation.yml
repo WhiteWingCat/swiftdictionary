@@ -1,11 +1,14 @@
-name: SwiftDictionary U3.0 Phase 1 architecture regression
+name: SwiftDictionary U3.1 Lessons integration regression
 
 on:
   push:
     branches:
       - feature/update-3.0-phase-0-audit
+      - feature/update-3.1-phase-3-lessons
     paths:
       - "index.html"
+      - "build.sh"
+      - "lessons-ui.css"
       - "lesson-typing-practice.js"
       - "lessons-ui.css"
       - "js/**"
@@ -33,12 +36,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-phase1-validation-${{ github.ref }}
+  group: u3-lessons-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   architecture-and-content-regression:
-    name: Architecture, adapter, translation and content parity tests
+    name: Lessons typing, architecture and content regression
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
