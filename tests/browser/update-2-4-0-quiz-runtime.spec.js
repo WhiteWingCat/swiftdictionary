@@ -1361,6 +1361,14 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
 
   await page.locator('[data-page="lessons"]').click();
+  // First-time learners see the in-site learning guide; dismiss it before
+  // interacting with the lesson cards, as the modal intentionally blocks input.
+  const learningGuide = page.locator("#learningIntroBackdrop");
+  if (await learningGuide.isVisible()) {
+    await expect(learningGuide).toContainText("Do I need to finish a lesson in one sitting?");
+    await page.locator("#learningIntroDismiss").click();
+    await expect(learningGuide).toBeHidden();
+  }
   const firstLesson = page.locator("#lessonCards .lesson-card").first();
   await expect(firstLesson).toBeVisible({ timeout: 15000 });
   const lessonId = await firstLesson.getAttribute("data-lesson-id");
