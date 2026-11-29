@@ -812,3 +812,12 @@ Broad Quiz database foundation workflow `46244742567` completed successfully on 
 ### Phase 6 — all cross-version checks passed
 
 On latest head `508c30f225cf5a8c357a9e58318eb759347e5071`, U2.3/U2.5/U2.6/U2.7/U2.9 cross-version workflows all passed. U3.1 regression passed 150/150; Cloudflare routing guard and Pages deployment passed. Staging server normalizer accepts full Chinese `十二个月`/`星期二` and complete English/Malay sentence responses, and rejects the partial `二` for both Chinese questions. Full Quiz DB foundation/Local Supabase Auth+RPC workflow passed on test-equivalent `505faf4` (26 Quiz, 7 Flashcards/Preferences, 2 Lessons allowance/Daily Learning, 6 Chinese dictionary browser checks); the fresh latest-head run remains in its authenticated Chromium Quiz step.
+
+
+### Phase 6 — automated validation and regression complete (2026-11-29)
+
+Latest feature head `508c30f225cf5a8c357a9e58318eb759347e5071` passed the full automated matrix: U3.1 Lesson typing 13/13, Quiz typing 19/19, architecture/content 150/150; Cloudflare routing guard; U2.3/U2.5/U2.6/U2.7/U2.9 cross-version workflows; Quiz database foundation; authenticated Quiz browser 26/26; signed-out Flashcards/Preferences 7/7; Lessons allowance/Daily Learning 2/2; Chinese dictionary/pinyin/category/course switching 6/6; local Supabase security advisor. The Learning Guide browser fixture now waits for the async guide and dismisses it correctly. Latest Pages deployment succeeded at `https://ccc1adc5.swiftdictionary.pages.dev`.
+
+Staging audit: 441 approved typed Quiz records and 441 private keys, zero invalid blank counts, zero missing Chinese pinyin. Full Chinese answers and multiword English/Malay sentences pass server normalization; partial `二` is rejected for the corrected Chinese questions. QA answer-revealing RPC grants are revoked for anon/authenticated. No production resources changed.
+
+Automated Phase 6 is complete. Remaining release gates: owner browser/device/Chinese IME/accessibility acceptance and Malaysia PDPA/security pre-publication review. PR #22 remains review-only/unmerged; production/main changes require explicit owner approval.
