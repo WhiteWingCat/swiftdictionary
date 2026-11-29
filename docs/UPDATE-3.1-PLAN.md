@@ -776,3 +776,10 @@ Latest commit `dabc3adff30f033a24874c22c77ef32880554f6b` has a successful Cloudf
 ### Phase 6 — staging security QA RPC hardening
 
 The staging security advisor revealed two answer-revealing SECURITY DEFINER QA RPCs still executable by authenticated users. Added and applied `20261129252000_swiftdictionary_update_3_1_revoke_quiz_typing_qa_rpcs.sql` only on staging project `ivatvkfrtifgfheeaelj`. Verified both `anon` and `authenticated` now lack EXECUTE. The follow-up advisor no longer flags those functions. Remaining findings: 12 INFO private-schema RLS/no-policy notices and the leaked-password protection warning previously intentionally deferred by owner. Latest commit `d75fd015c59a227f6477e909d8f8d0f9e51c1d4d` has passing U3.1 typing regression and Cloudflare routing guard. Cloudflare Pages latest deployment is successful at `https://64c5cab0.swiftdictionary.pages.dev`; branch preview URL remains `https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev`. Cross-version regressions restarted on latest head; Quiz database foundation run is queued. Continue before owner retest.
+
+
+### Phase 6 — latest CI and test-fixture correction
+
+U3.1 latest-head workflow `46244398604` passed: Lesson typing 12/12, Quiz typing 18/18, full architecture/content suite 148/148. Cloudflare build-routing guard `46244398627` passed. Latest Pages deployment for `f299e50f0d076b1017695e0ff13fabb434ab5faa` succeeded at `https://4cd25d4f.swiftdictionary.pages.dev`.
+
+A broad Quiz database foundation run failed in an existing Malay end-to-end browser test because the first-time in-site Learning Guide modal intercepted a lesson-card click. The test did not dismiss the modal. Updated the test to explicitly verify and dismiss the guide before interacting with the lesson list. No product UI change was required. Fresh cross-version regression workflows are running; Quiz database foundation remains queued. Continue to full completion before owner retest.
