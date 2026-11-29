@@ -1,0 +1,55 @@
+# SwiftDictionary U3.1 — 16+ age gate and production account-deletion rollout
+
+**Date:** 29 November 2026  
+**Feature branch:** `feature/update-3.1-phase-5-content`  
+**Feature head:** `3c294c16d36e4af14f945d2ca3392fb49b3da54e`  
+**PR:** [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22), open and unmerged  
+**Documentation branch:** `docs/master-development-record`
+
+## Owner approvals
+The owner approved:
+- Chinese IME and accessibility acceptance work.
+- PostgREST private-schema exposure verification.
+- Production account-deletion Edge Function deployment.
+- Integration of a 16+ first-sign-in prompt.
+
+## Production account deletion deployment
+- Deployed the reviewed `main` implementation of `supabase/functions/delete-account` to production project `pzymiesazmpyvnfvsbsc` as Edge Function version 1.
+- `verify_jwt=true`; deployed source SHA-256 matches the reviewed source hash `c355d6b02a492a2e75bd183c131919cda0fbc18a7da3c94aae1d6ee2a76ab9ba`.
+- Function verifies the user from the bearer token, requires recent interactive authentication and explicit confirmation, revokes refreshable sessions, deletes the Auth user and verifies that the user no longer exists.
+- Production Auth-user foreign-key inspection confirms cascade deletion for application-owned public/private records (profiles, preferences, saved words, learning records, collections, quiz/flashcard sessions and related data). Auth SCIM user records use SET NULL.
+- No real account was deleted for testing. A safe disposable production test account and an endpoint invocation path are still needed for end-to-end lifecycle verification. The deployment is active; do not claim lifecycle acceptance is complete.
+
+## 16+ first-sign-in prompt
+- Added `age-gate.js` and integrated it into `refreshAccount` before profile/preferences/learning data hydration.
+- The accessible blocking dialog asks users to confirm they are 16 or older. Users who select under 16 are signed out. No date of birth or identity documents are collected.
+- Confirmation is account-scoped, versioned and stored in `public.user_age_verifications`; migration `20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
+- Migration is applied to staging only. RLS is enabled; anon cannot read the table or execute the confirmation RPC; authenticated can read only their own row and execute the restricted `confirm_my_age_eligibility()` RPC.
+- Staging Security Advisor reports one intentional SECURITY DEFINER warning for the self-attestation RPC. It accepts no identity argument, derives the owner only from `auth.uid()`, and is executable only by authenticated users. The previously owner-deferred leaked-password-protection WARN remains.
+- README and What's New 3.1.0 were updated; added `tests/update-3-1-age-gate.test.mjs`.
+
+## Latest automated checks
+- U3.1 workflow `46251585278`: Lesson typing 13/13, Quiz typing 19/19 and 161/161 static/content/security/accessibility tests — passed.
+- Cloudflare routing guard `46251585313` and U2.9 QA `46251585342` — passed.
+- U2.3/U2.5/U2.6/U2.7 and broad Quiz DB workflows were still running at the latest check.
+- PR #22 remains open and unmerged at feature head `3c294c16d36e4af14f945d2ca3392fb49b3da54e`. Its description records the age gate and production function deployment.
+
+## PostgREST exposure check and boundaries
+- The connected Supabase SQL session returns NULL for `current_setting('pgrst.db_schemas', true)`, including when switched to the `authenticator` role; no role-level PostgREST schema setting was found. Supabase connector tools do not expose the project's API exposed-schema configuration, and direct HTTP probing was unavailable in this runtime.
+- Direct anon/authenticated table grants on private-schema tables are absent. `anon` has no private schema USAGE; authenticated retains private schema USAGE because existing public SECURITY INVOKER RPC wrappers call private implementation functions. Revoking that USAGE without redesigning wrappers would break existing app flows.
+- Therefore PostgREST exposure has not been conclusively verified. Owner Dashboard confirmation that `private` is excluded from Data API exposed schemas remains a release gate.
+
+## Remaining gates
+1. Finish remaining cross-version CI.
+2. Complete real browser/device Chinese IME candidate confirmation and keyboard/screen-reader/mobile acceptance; automated static accessibility tests are not a substitute.
+3. Owner confirms PostgREST exposed schemas exclude `private`.
+4. Run safe disposable production account-deletion endpoint/cascade test without deleting any real user's account.
+5. Apply and verify the production age-gate migration before the dependent main merge, after final staging acceptance.
+6. Malaysian counsel and owner review of Act 709, Regulation 3(3), DPO/controller obligations, Section 129 cross-border transfers, Terms, Privacy Notice and DPIA.
+7. Owner approval of controller/contact identity, mailbox verification, retention, privacy request handling and incident playbook.
+8. Remove staging QA exemption after owner QA; obtain explicit merge/release timing approval.
+
+## Production boundary
+Production `delete-account` Edge Function v1 is active with JWT verification. The age-gate schema is staging-only; production does not yet enforce the prompt. No production age migration, main update or Cloudflare production app deployment occurred.
+
+**PR #22 remains review-only and unmerged.**
