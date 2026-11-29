@@ -65,8 +65,8 @@ Security advisor review after the staging migrations still reports pre-existing 
 - U3.1 Quiz typing integration regression passed on the latest recorded feature head.
 - Cloudflare build-routing guard passed, confirming the non-main preview build route.
 - The current PR remains review-only: [PR #22](https://github.com/WhiteWingCat/swiftdictionary/pull/22), from `feature/update-3.1-phase-5-content` to `main`. It is open and unmerged.
-- Cloudflare Pages project `swiftdictionary` reported a successful Pages deployment for commit `277f9d093440418f7a8566cb881b9b5ee863d254`.
-- Deployment URL: https://9cb5d998.swiftdictionary.pages.dev
+- Cloudflare Pages project `swiftdictionary` reported a successful Pages deployment for commit `99973c6d8e9875f3896a362b37b7d99690300392`.
+- Deployment URL: https://6dcc3e7c.swiftdictionary.pages.dev
 - Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
 
 The obsolete `swiftdictionary-testing` Workers webhook may continue to report failed/in-progress builds; it is not the active Pages project. The active Pages deployment above is the authoritative preview result.
@@ -78,4 +78,6 @@ The obsolete `swiftdictionary-testing` Workers webhook may continue to report fa
 - Full production release still requires owner acceptance, Malaysia PDPA/security review, explicit merge approval, production Supabase migration approval and the normal README/What's New update when main is updated.
 - PR #22 must remain unmerged until explicit approval. Production Supabase, main, README, What's New and production Cloudflare configuration remain unchanged.
 
-**Recovery point:** feature branch `feature/update-3.1-phase-5-content`; latest recorded source head `277f9d093440418f7a8566cb881b9b5ee863d254`; review-only PR #22; staging project `ivatvkfrtifgfheeaelj`; active branch preview URL above.
+**Additional regression fix:** a legacy Chromium test caught that the Lessons description did not follow the selected Chinese translation language while learning English. Updated `renderLessons()` to localize the English-course intro when the support language is Chinese, while preserving the Chinese-course keyboard recommendation. U3.1 integration regression and Cloudflare build-routing guard passed on the refreshed head. The separate U2.5 browser workflow was still rerunning at the checkpoint and must not be called green until it completes.
+
+**Recovery point:** feature branch `feature/update-3.1-phase-5-content`; latest recorded source head `99973c6d8e9875f3896a362b37b7d99690300392`; review-only PR #22; staging project `ivatvkfrtifgfheeaelj`; active branch preview URL above.
