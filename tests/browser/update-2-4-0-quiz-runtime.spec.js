@@ -40,7 +40,10 @@ async function createRuntimeUser(label, plan) {
 
   for (const [table, body] of [
     ["user_preferences", { user_id: user.id, learning_language: "en", translation_language: "zh", timezone: "Asia/Kuala_Lumpur" }],
-    ["user_entitlements", { user_id: user.id, plan_code: plan, status: "active", valid_from: null, valid_until: null }]
+    ["user_entitlements", { user_id: user.id, plan_code: plan, status: "active", valid_from: null, valid_until: null }],
+    // Synthetic local accounts are treated as already-attested so these legacy
+    // Quiz tests exercise Quiz runtime behaviour, not the separate first-sign-in gate.
+    ["user_age_verifications", { user_id: user.id, confirmed_16_plus: true, policy_version: "2026-11-29-v1" }]
   ]) {
     const response = await api.post(apiUrl + "/rest/v1/" + table + "?on_conflict=user_id", {
       headers: {
