@@ -1,0 +1,41 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const html = fs.readFileSync("index.html", "utf8");
+const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
+
+test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
+  assert.match(html, /class="lesson-question lesson-typed-question"[^']*role="group" aria-labelledby="lessonTypedQuestionTitle\+i\+"/);
+  assert.match(html, /class="lesson-question-title" id="lessonTypedQuestionTitle\+i\+"/);
+  assert.match(html, /class="lesson-typed-answer"[^']*aria-label=/);
+  assert.match(html, /aria-describedby="lessonTypedFeedback'\+i\+"/);
+  assert.match(html, /id="lessonTypedFeedback'\+i\+'" role="status" aria-live="polite"/);
+  assert.match(html, /check-lesson-typed-answer" type="button"/);
+});
+
+test("Quiz typing input has a programmatic label and an announced save/status message", () => {
+  assert.match(html, /<label for="quizTypedAnswer">/);
+  assert.match(html, /id="quizTypedAnswer" class="quiz-typed-answer"/);
+  assert.match(html, /aria-describedby="quizTypedNote"/);
+  assert.match(html, /id="quizTypedNote" class="quiz-typed-note" role="status"/);
+  assert.match(html, /id="quizStatus" class="muted-note" role="status" aria-live="polite"/);
+  assert.match(html, /quiz-typed-save" data-quiz-typed-save/);
+  assert.match(html, /Answer has been saved\. You can type again to change the answer\./);
+});
+
+test("Typing controls retain visible keyboard focus and reduced-motion support", () => {
+  assert.match(html, /button:focus-visible, input:focus-visible/);
+  assert.match(html, /\.quiz-typed-answer:focus-visible/);
+  assert.match(lessonCss, /#lessonReaderContent \.lesson-typed-answer:focus-visible/);
+  assert.match(lessonCss, /prefers-reduced-motion:reduce/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
+});
+
+test("Typed-answer controls do not use implicit form submission", () => {
+  const quizRender = html.slice(html.indexOf("function quizRenderSession"), html.indexOf("function quizRefreshVisibleTranslation"));
+  assert.ok(quizRender.includes('type="text"'));
+  assert.ok(quizRender.includes('type="button"'));
+  assert.ok(!quizRender.includes("<form"));
+  assert.ok(!quizRender.includes('type="submit"'));
+});
