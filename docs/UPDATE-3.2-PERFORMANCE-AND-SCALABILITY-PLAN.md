@@ -2,7 +2,7 @@
 
 **Status:** Owner-approved direction and scope; implementation has not started.  
 **Date:** 2026-11-29  
-**Documentation branch:** docs/update-3.2-performance-plan
+**Documentation branch:** docs/master-development-record
 
 ## 1. Goal
 
