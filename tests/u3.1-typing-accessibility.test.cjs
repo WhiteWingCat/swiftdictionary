@@ -7,7 +7,7 @@ const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
 
 test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
   assert.ok(html.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
-  assert.match(html, /class="lesson-question-title" id="lessonTypedQuestionTitle\+i\+"/);
+  assert.ok(html.includes(`class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">`));
   assert.match(html, /<input class="lesson-typed-answer"[^>]*aria-label=/s);
   assert.ok(html.includes(`aria-describedby="lessonTypedFeedback'+i+'"`));
   assert.ok(html.includes(`id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"`));
