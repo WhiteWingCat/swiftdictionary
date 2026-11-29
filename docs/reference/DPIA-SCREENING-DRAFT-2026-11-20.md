@@ -109,3 +109,8 @@ The existing DPIA recommendation remains unchanged. The combination of under-18 
 - PostgREST/Data API schema exposure for `private` has not been independently verified and remains a release check.
 - Staging's answer-revealing QA helper RPCs are not executable by anon/authenticated.
 - Production security advisor: 10 INFO-level private-schema RLS/no-policy notices plus the previously deferred leaked-password-protection WARN. Staging: 12 INFO-level private-schema RLS/no-policy notices plus the same WARN. Both health advisors are clear. The owner-deferred leaked-password setting was not changed.
+
+
+## Full DPIA draft prepared — 29 November 2026
+
+A structured full DPIA working draft has been created at docs/reference/FULL-DPIA-DRAFT-2026-11-29.md. It incorporates the U3.1 typed-answer flow, current production/staging security evidence, adaptive learning, under-18 users, cross-border processing, account-deletion and retention gaps. It remains unapproved and is not a legal determination. The screening conclusion remains that a full DPIA is recommended before broader public onboarding as a precaution.
