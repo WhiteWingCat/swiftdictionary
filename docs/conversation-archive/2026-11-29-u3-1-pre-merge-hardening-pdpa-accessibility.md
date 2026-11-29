@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Implementation branch:** feature/update-3.1-phase-5-content  
-**Latest implementation head:** dae1267c2a83648249d9c51b3c800bf99492a129  
+**Latest implementation head:** dbb7edb7b90215742d0d7848b1ff6a1779cf4f6f  
 **Documentation branch:** docs/master-development-record  
 **Pull request:** #22, open and unmerged; review-only.  
 **Production boundary:** No main changes, production Supabase migrations, production Edge Functions, production Cloudflare settings or production data changes were made.
@@ -20,12 +20,12 @@ The owner asked to continue the remaining work before preparing Update 3.1 for m
 - Prepared versioned What's New content for 3.1.0 and refreshed the release-notes manifest cache key.
 - Kept the existing 3.0.1 release history in README; adjusted its test so the latest 3.1.0 What's New manifest does not erase historical release documentation.
 
-Latest U3.1 regression on head dae1267 passed:
+Latest U3.1 regression on head dbb7edb passed:
 - Lesson typing: 13/13.
 - Quiz typing: 19/19.
 - Architecture/content suite: 155/155.
 - Cloudflare build-routing guard: passed.
-- Latest Pages deployment: successful at https://f1649fe2.swiftdictionary.pages.dev; stable branch preview https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev.
+- Latest Pages deployment: successful at https://06fa4180.swiftdictionary.pages.dev; stable branch preview https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev.
 
 Cross-version latest-head checks:
 - U2.9 English dictionary QA: passed.
@@ -99,8 +99,8 @@ Authenticated USAGE on private is part of the current RPC wrapper design. The Po
 ## 8. Recovery point
 
 - Implementation branch: feature/update-3.1-phase-5-content.
-- Latest implementation head: dae1267c2a83648249d9c51b3c800bf99492a129.
+- Latest implementation head: dbb7edb7b90215742d0d7848b1ff6a1779cf4f6f.
 - PR #22: open, review-only and unmerged.
-- Latest preview: https://f1649fe2.swiftdictionary.pages.dev.
+- Latest preview: https://06fa4180.swiftdictionary.pages.dev.
 - Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev.
 - Production remains unchanged.
