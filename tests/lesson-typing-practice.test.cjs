@@ -89,3 +89,17 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
   assert.ok(build.includes("3.1.0-p3"));
 });
+
+test("permanent Lesson typing reveals the answer after three failed checks", () => {
+  const html=fs.readFileSync("index.html","utf8");
+  assert.ok(html.includes("typedFailedAttempts"));
+  assert.ok(html.includes("ls.typedFailedAttempts[i]>=3"));
+  assert.ok(html.includes("Correct answer: "));
+  assert.ok(html.includes("正确答案是："));
+});
+test("Lesson typing prompts use distinct contextual examples", () => {
+  const content=fs.readFileSync("data/typing/lesson-typed-practices.js","utf8");
+  assert.ok(content.includes("Before bed, Maya borrows a story {{blank}}"));
+  assert.ok(content.includes("主持人介绍两位新同事认识时"));
+  assert.ok(content.includes("Apabila tiba di pejabat pada awal hari"));
+});
