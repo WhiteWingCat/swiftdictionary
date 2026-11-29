@@ -5,7 +5,7 @@
 **Version:** Working draft 0.4  
 **Effective date:** [Set after approval]  
 **Data controller / operator:** [Legal identity and capacity to be confirmed]  
-**Privacy contact:** [Create and verify a monitored contact route]  
+**Proposed privacy contact:** swiftdictionary.contact@tutamail.com (mailbox created; deliverability, monitoring and owner approval not yet verified — do not publish until confirmed)  
 **Postal/contact address:** [Confirm lawful and safe public contact details; do not publish a private home address without legal advice]
 
 This draft reflects the Update 3.0 production baseline and the Update 3.1 staging release candidate. Update 3.1 is not yet in production. This is still an internal draft, not a published notice or legal opinion. It is not a legal opinion. Before publication, verify every statement against the deployed production build, current provider settings and contracts, and advice from a qualified Malaysian privacy lawyer.
@@ -102,7 +102,7 @@ The application source contains a Delete account control in Profile → Preferen
 
 Subject to applicable law, you may have rights to request access to personal data, correction of inaccurate data, information about processing, and data portability where the statutory conditions and technical feasibility requirements are met. Where consent is the applicable basis, you may also be able to withdraw consent, subject to legal requirements and the effect this may have on features that depend on the relevant processing. You may raise a concern about processing or ask about deletion.
 
-**Privacy request contact:** [Insert monitored privacy contact route after owner approval.]
+**Proposed privacy request contact:** swiftdictionary.contact@tutamail.com (created but not externally tested or approved for publication; confirm that it is monitored and can receive/respond to requests before publishing).
 
 The process must explain how to submit a request, how identity/account control will be checked, how requests from a parent/guardian or authorised representative are handled where legally required, and the applicable response period.
 
@@ -146,7 +146,7 @@ This working draft is intended to be completed in Bahasa Malaysia and English be
 **Versi:** Draf kerja 0.3  
 **Tarikh kuat kuasa:** [Tetapkan selepas kelulusan]  
 **Pengawal data / pengendali:** [Identiti undang-undang dan kapasiti perlu disahkan]  
-**Hubungan privasi:** [Sediakan saluran hubungan yang dipantau]  
+**Cadangan hubungan privasi:** swiftdictionary.contact@tutamail.com (peti mel telah diwujudkan; kebolehhantaran, pemantauan dan kelulusan pengendali belum disahkan — jangan terbitkan sehingga disahkan)  
 **Alamat untuk dihubungi:** [Sahkan butiran hubungan yang sesuai; jangan terbitkan alamat rumah persendirian tanpa nasihat undang-undang]
 
 Draf ini mencerminkan asas produksi Update 3.0 dan calon keluaran staging Update 3.1. Update 3.1 belum berada dalam produksi. Ini masih draf dalaman, bukan notis yang diterbitkan atau nasihat undang-undang. Ia bukan nasihat undang-undang. Sebelum diterbitkan, setiap kenyataan mesti disahkan berdasarkan versi produksi sebenar, tetapan dan kontrak penyedia semasa, serta nasihat peguam privasi Malaysia yang berkelayakan.
@@ -243,7 +243,7 @@ Kawalan pemadaman akaun kendiri belum disahkan sebagai ciri yang telah dilaksana
 
 Tertakluk kepada undang-undang yang terpakai, anda mungkin mempunyai hak untuk meminta akses kepada data peribadi, pembetulan data yang tidak tepat, maklumat tentang pemprosesan dan kemudahalihan data jika syarat statutori serta keperluan kebolehlaksanaan teknikal dipenuhi. Jika persetujuan ialah asas pemprosesan yang terpakai, anda juga mungkin boleh menarik balik persetujuan, tertakluk kepada keperluan undang-undang dan kesannya terhadap ciri yang bergantung pada pemprosesan tersebut. Anda boleh membangkitkan kebimbangan tentang pemprosesan atau bertanya tentang pemadaman.
 
-**Hubungan permintaan privasi:** [Masukkan saluran hubungan privasi yang dipantau selepas kelulusan pengendali.]
+**Cadangan hubungan permintaan privasi:** swiftdictionary.contact@tutamail.com (telah diwujudkan tetapi belum diuji secara luaran atau diluluskan untuk penerbitan; sahkan pemantauan dan keupayaan menerima/menjawab permintaan sebelum diterbitkan).
 
 Proses ini mesti menerangkan cara menghantar permintaan, cara identiti/kawalan akaun disahkan, cara permintaan daripada ibu bapa/penjaga atau wakil yang diberi kuasa dikendalikan jika diwajibkan undang-undang, dan tempoh maklum balas yang terpakai.
 
