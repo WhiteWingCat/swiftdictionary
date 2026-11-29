@@ -1339,6 +1339,7 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="favourites"]').click();
+  await page.locator("#dashboardTabFavourites details").filter({ hasText: "Bahasa Melayu" }).locator("summary").click();
   await expect(page.locator("#favoriteMalayGrid")).toContainText("ada");
 
   await page.locator('[data-page="dictionary"]').click();
@@ -1353,7 +1354,7 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await expect(page.locator(".lesson-start-confirm-backdrop")).toBeVisible();
   await page.locator('.lesson-start-confirm-backdrop [data-confirm="yes"]').click();
   await expect(page.locator("#lessonReader")).toBeVisible({ timeout: 15000 });
-  await expect(page.locator("#lessonReaderContent")).toContainText("Bahasa Melayu");
+  await expect(page.locator("#lessonReaderContent")).toContainText("Memberi salam dan menyapa");
 
   await expect.poll(async () => {
     const response = await api.get(
