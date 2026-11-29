@@ -71,3 +71,8 @@ PR #25 was also rechecked at `e6708d42fe0738258887760f2e422b92843bb36d`; its app
 ## Owner approval and merge — 2026-11-29
 
 Owner approved the planned sequence. PR #24 was squash-merged into `main` as `adfb776296965404d85e2b2a591136cae5a791f0`. The cross-language session fix is now part of the production branch. No Live Supabase migration was required. The merge-triggered Cloudflare Pages production deployment still needs independent confirmation.
+
+
+## Production deployment confirmation — 2026-11-29
+
+PR #24 was squash-merged as `adfb776296965404d85e2b2a591136cae5a791f0`. Its merge-triggered GitHub Pages workflow deploy check and the active Cloudflare Pages check both completed successfully. The production branch now contains the 3.1.2 cross-language session recovery fix. No Live Supabase migration was required.
