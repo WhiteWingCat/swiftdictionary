@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.1.1 — Daily Application Reader Hotfix
 
-> **Current main release (2026-11-29):** Update 3.1.1 was squash-merged to `main` as commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. Cloudflare Pages deployment is triggered by the main update and is being verified independently. No Supabase migration was required.
+> **Current main release (2026-11-29):** Update 3.1.1 was squash-merged to `main` as commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. The Cloudflare Pages production check completed successfully for the main release-status commit. No Supabase migration was required.
 
 ## Update 3.1.1 — Daily Application reliability
 
