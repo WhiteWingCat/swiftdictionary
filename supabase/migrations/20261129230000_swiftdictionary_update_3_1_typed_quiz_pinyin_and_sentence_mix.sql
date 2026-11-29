@@ -109,7 +109,7 @@ begin
         and (v_session.learning_language_code<>'zh'
           or v_session.translation_language_code not in ('en','ms')
           or v_slot.source_difficulty<>'beginner'
-          or b.prompt_learning like '请完整写出这句话:%')
+          or b.prompt_learning like '请完整写出这句话：%')
         and (select count(*) from private.quiz_session_questions existing
           where existing.session_id=v_session.id and existing.user_id=v_user
             and existing.topic_id=b.topic_id and existing.id<>v_slot.id)<v_topic_cap
