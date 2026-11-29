@@ -613,6 +613,13 @@ begin
   if v_session.status<>'in_progress' then
     return;
   end if;
+  if exists (
+    select 1 from private.quiz_session_questions existing
+    where existing.session_id=v_session.id
+      and existing.question_type_snapshot='fill_blank'
+  ) then
+    return;
+  end if;
 
   for v_difficulty in
     select q.source_difficulty,count(*)::integer as slot_count
