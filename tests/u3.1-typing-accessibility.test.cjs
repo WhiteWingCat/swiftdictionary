@@ -4,6 +4,7 @@ const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
 const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
+const releaseJs = fs.readFileSync("release-notes.js", "utf8");
 
 test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
   assert.ok(html.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
@@ -38,4 +39,13 @@ test("Typed-answer controls do not use implicit form submission", () => {
   assert.ok(quizRender.includes('type="button"'));
   assert.ok(!quizRender.includes("<form"));
   assert.ok(!quizRender.includes('type="submit"'));
+});
+
+test("What's New dialog traps keyboard focus and restores the invoking control", () => {
+  assert.match(releaseJs, /function handleDialogKeydown\(event\)/);
+  assert.match(releaseJs, /event\.shiftKey/);
+  assert.match(releaseJs, /first\.focus\(\)/);
+  assert.match(releaseJs, /last\.focus\(\)/);
+  assert.match(releaseJs, /returnFocus = document\.activeElement/);
+  assert.match(releaseJs, /target\?\.focus\?\.\(\)/);
 });
