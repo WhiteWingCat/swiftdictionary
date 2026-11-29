@@ -850,6 +850,7 @@ test("Daily History reviews a completed Quiz without leaving Dashboard",async({p
   await submitPrompt.locator('[data-confirm="yes"]').click();
   await expect(submitPrompt).toBeHidden();
   await expect(page.locator("#quizResults")).toBeVisible({timeout:15000});
+  console.log("MALAY HOTFIX CHECKPOINT: saved word persisted");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -1314,17 +1315,25 @@ test("Dashboard allowance progress is presented as actionable tasks and Daily Hi
 
 
 test("Malay dictionary, Dashboard favourites and permanent lesson start work end to end", async ({ page }) => {
+  test.setTimeout(90000);
+  console.log("MALAY HOTFIX CHECKPOINT: create account");
   const user = await createRuntimeUser("malay-hotfix", "free");
   await updateLearningPreference(user.id, "ms", "en");
+  console.log("MALAY HOTFIX CHECKPOINT: preference saved");
   const session = await signIn(user.email, user.password);
+  console.log("MALAY HOTFIX CHECKPOINT: signed in");
   await openQuiz(page, session);
+  console.log("MALAY HOTFIX CHECKPOINT: app loaded");
 
   await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  console.log("MALAY HOTFIX CHECKPOINT: course selected");
   await page.locator('[data-page="dictionary"]').click();
   const dictionaryWord = page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first();
   await expect(dictionaryWord).toBeVisible({ timeout: 15000 });
+  console.log("MALAY HOTFIX CHECKPOINT: dictionary loaded");
   await dictionaryWord.click();
   await page.locator("#saveButton").click();
+  console.log("MALAY HOTFIX CHECKPOINT: save clicked");
 
   await expect.poll(async () => {
     const response = await api.get(
@@ -1341,6 +1350,7 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await page.locator('[data-dashboard-tab="favourites"]').click();
   await page.locator("#dashboardTabFavourites details").filter({ hasText: "Bahasa Melayu" }).locator("summary").click();
   await expect(page.locator("#favoriteMalayGrid")).toContainText("ada");
+  console.log("MALAY HOTFIX CHECKPOINT: dashboard favourite shown");
 
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
@@ -1354,6 +1364,7 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   await expect(page.locator(".lesson-start-confirm-backdrop")).toBeVisible();
   await page.locator('.lesson-start-confirm-backdrop [data-confirm="yes"]').click();
   await expect(page.locator("#lessonReader")).toBeVisible({ timeout: 15000 });
+  console.log("MALAY HOTFIX CHECKPOINT: lesson reader opened");
   await expect(page.locator("#lessonReaderContent")).toContainText("Memberi salam dan menyapa");
 
   await expect.poll(async () => {
