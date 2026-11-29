@@ -139,3 +139,23 @@ test("typed Quiz snapshots preserve pinyin and include three Chinese Beginner se
   assert.ok(migration.includes("then 3"));
   assert.ok(migration.includes("请完整写出这句话：%"));
 });
+
+
+test("full-sentence Quiz typing has at least three approved items per course and supported translation", () => {
+  const chinese=fs.readFileSync(path.join(root,"supabase/migrations/20261129180000_swiftdictionary_update_3_1_chinese_typing_feedback.sql"),"utf8");
+  const englishMalay=fs.readFileSync(path.join(root,"supabase/migrations/20261129240000_swiftdictionary_update_3_1_english_malay_sentence_typing.sql"),"utf8");
+  const selector=fs.readFileSync(path.join(root,"supabase/migrations/20261129232000_swiftdictionary_update_3_1_all_course_sentence_typing.sql"),"utf8");
+  for(const language of ["en","zh","ms"]) {
+    assert.ok(selector.includes(language==="en"?"Write the complete English sentence:%":language==="zh"?"请完整写出这句话：%":"Tulis keseluruhan ayat bahasa Melayu:%"));
+  }
+  const countIds=(source,pattern)=>(source.match(pattern)||[]).length;
+  assert.equal(countIds(chinese,/'u31-zh-sentence-en-00[123]'/g),3);
+  assert.equal(countIds(chinese,/'u31-zh-sentence-ms-00[123]'/g),3);
+  assert.equal(countIds(englishMalay,/'u31-en-sentence-(?:zh|en|ms)-00[123]'/g),9);
+  assert.equal(countIds(englishMalay,/'u31-ms-sentence-(?:en|zh)-00[123]'/g),6);
+  const rows=englishMalay.split("\\n").filter(line=>/^\\('u31-(?:en|ms)-sentence-/.test(line));
+  assert.equal(rows.length,15);
+  for(const row of rows) assert.equal((row.match(/\\{\\{blank\\}\\}/g)||[]).length,2,"each full-sentence bank row needs one blank in each prompt");
+  assert.equal(countIds(englishMalay,/'u31-(?:en|ms)-sentence-(?:zh|en|ms)-00[123]'/g),30,"every sentence question must have a private answer-key row as well as a bank row");
+  assert.ok(englishMalay.includes("set status='approved'"));
+});
