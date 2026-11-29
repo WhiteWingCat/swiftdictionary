@@ -772,7 +772,7 @@ begin
   elsif v_learning='ms' then
     v_result:=private.start_my_malay_quiz_impl(p_difficulty,'ms',v_translation);
   else
-    v_result:=private.start_my_quiz_impl(p_difficulty);
+    v_result:=private.start_my_quiz_impl(p_difficulty,'en',v_translation);
   end if;
 
   v_session:=nullif(v_result->>'session_id','')::uuid;
