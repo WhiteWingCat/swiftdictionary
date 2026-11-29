@@ -1364,6 +1364,9 @@ test("Malay dictionary, Dashboard favourites and permanent lesson start work end
   // First-time learners see the in-site learning guide; dismiss it before
   // interacting with the lesson cards, as the modal intentionally blocks input.
   const learningGuide = page.locator("#learningIntroBackdrop");
+  // The guide is scheduled after the account-scoped preference request resolves.
+  // Wait briefly for that async route before deciding there is no guide to dismiss.
+  await learningGuide.waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
   if (await learningGuide.isVisible()) {
     await expect(learningGuide).toContainText("Do I need to finish a lesson in one sitting?");
     await page.locator("#learningIntroDismiss").click();
