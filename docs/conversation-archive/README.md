@@ -306,3 +306,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-11-29 — U3.1 Phase 1 interaction and validation contract](2026-11-29-u3-1-phase-1-contract.md) — records the owner-approved single-blank typing behaviour, Lesson/Quiz retry and submission rules, deterministic multilingual answer matching, privacy/security constraints and per-language content readiness thresholds.
 
 - [2026-11-29 — U3.1 Phase 2 secure Quiz architecture](2026-11-29-u3-1-phase-2-secure-quiz-architecture.md) — records the read-only production schema/RPC inspection, private answer-key and immutable snapshot design, typed save/evaluation lifecycle, payload redaction, scoring/concurrency model, privacy logging gate and implementation test matrix.
+
+- [2026-11-29 — U3.1 Phase 3 Lessons integration](2026-11-29-u3-1-phase-3-lessons-integration.md) — records the shared Lesson typing matcher/UI, language readiness gate, retries/hints, aggregate-only progress integration, transient answer handling, CI results and deferred Phase 5 content requirement.
