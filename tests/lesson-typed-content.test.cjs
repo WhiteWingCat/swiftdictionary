@@ -73,6 +73,7 @@ test("Lesson typed content uses independent language-owned prompts and exact sin
         assert.equal(item.language,language,item.id);
         assert.equal(item.reviewStatus,"approved",item.id);
         assert.ok(item.promptTranslations && Object.keys(item.promptTranslations).length===2,item.id);
+        assert.ok(item.hintTranslations && Object.keys(item.hintTranslations).length===2,item.id);
         assert.ok(item.provenance.includes("Original SwiftDictionary"),item.id);
         assert.equal(api.evaluate(item.answer,item.answer,item.acceptedAnswers,language).correct,true,item.id);
       }
