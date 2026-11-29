@@ -73,3 +73,8 @@ Verified production-branch content:
 - Runtime assets and public legal notices are retained; source materials remain in Git for development and future planned implementation.
 
 No Supabase migration was required. The one-time production asset hygiene audit is complete; no recurring blanket unused-code scan is needed.
+
+
+### Final release-status README update
+
+After the production cleanup merge, the README's 3.1.2 status was updated to "Current production release" and the successful merge-triggered Pages deployment was recorded. The README-only commit is `fc542722c57678d5df5bde26c96713a4fdce29e1`; its build and active Cloudflare Pages checks both passed. This is the verified current `main` head.
