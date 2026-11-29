@@ -43,6 +43,8 @@ Prefer workflows that respect free-plan/service constraints and avoid unnecessar
 
 12. **Performance and content scalability are mandatory architectural requirements.** New features, language packages and content expansions must avoid unnecessary initial downloads, parsing, execution and long-lived memory retention. Load feature code and language/content datasets only when required; keep shared application-shell code small; use indexed, partitioned or sharded retrieval for large dictionaries rather than requiring full-catalogue downloads for ordinary searches; reuse cached immutable public assets safely; and release or deactivate unneeded feature/language data when practical. Preserve free and unlimited dictionary search, account isolation, privacy and existing functionality. Measure before and after changes on representative desktop/mobile devices and constrained networks; record transfer size, startup/navigation timings, JavaScript work and memory where tooling permits. Do not claim performance gains from source inspection or bundle-size estimates alone. Prefer free/current infrastructure and do not introduce recurring paid services without explicit owner approval.
 
+13. **Production artifact hygiene and dead-code retirement are mandatory.** Classify application assets as live runtime, development/test tooling, historical/source material, legal notices or explicitly approved future work. Keep the production Pages artifact limited to current runtime assets, required public pages and legal notices. Development/test harnesses, draft content, internal documentation, migration sources and fixtures may remain in Git for CI, maintenance and approved future work, but must not be published or downloaded by live users unless runtime use is demonstrated. Remove obsolete runtime code that has no live purpose and is not on the approved roadmap. Keep test and historical sources when they provide ongoing maintenance value; do not confuse "not shipped" with "safe to delete from source control." Maintain a one-time production asset inventory and automated build checks; revisit it when the app shell/build pipeline or asset graph changes, not as a repetitive manual audit every release. QA/mock tooling must never be downloaded by production users.
+
 ## 3. Product and interface baseline
 
 ### Main navigation and pages
@@ -6232,3 +6234,38 @@ At the time this direction was recorded, the MDR baseline lists Update 3.1.1 as 
 - Future dictionaries should use an appropriate indexed/partitioned/sharded retrieval design so catalogue growth does not require full-catalogue downloads for ordinary lookup.
 - Update 3.2 must not include PWA, Google Play/App Store, native mobile or desktop packaging; revisit application distribution in a later update.
 - Performance rules are permanent development requirements and apply to future features and language expansions.
+
+
+## 2026-11-29 — Production runtime inventory and artifact hygiene audit
+
+**Owner request:** Identify code/features not used by the live website, remove genuinely obsolete code, and avoid repeatedly re-auditing the same unused scripts. Retain only approved future work and necessary maintenance/test sources.
+
+### Audit method and scope
+
+Reviewed the production main application shell, script/style/page references, Cloudflare Pages build script, top-level source inventory, runtime data loading references, test and QA tooling, and current page links. This was a static repository/reference audit, not a browser performance or deployed-artifact measurement. Every retained live application script is either referenced by index.html or intentionally injected by build.sh. The linked Terms, Feedback and Data Sources pages, Premium page navigation, banner asset, application styles and license notices were checked as well.
+
+### Confirmed findings and decisions
+
+1. **Retired and removed `typing-qa-mode.js`.** This was a one-off U3.1 QA panel guarded to a specific historical staging preview host. It was not a live user feature and had no remaining approved roadmap purpose. Removed the file, its application script tag and the narrow inline `SWIFT_DICTIONARY_QA_CONTEXT` bridge. Removed its syntax check and obsolete test fixture references.
+2. **Keep `mock-testing.js` only as development/test support.** It is actively used by local/preview regression tests and therefore remains in Git. It is not a live feature. The production Pages build now strips its script tag and file; local and non-main preview builds retain it for tests.
+3. **Exclude source-only directories from the production Pages artifact.** The live app does not load `.github/`, `content/`, `docs/`, `scripts/`, `supabase/` or `tests/`. These remain in the repository for CI, content authoring/validation, draft question/card banks, migration history, internal documentation and approved future work, but are removed from the production deployment output. This also prevents draft quiz/flashcard content and answer-key fixtures from being shipped as static public files.
+4. **Exclude root development/historical files from production output.** README, build script, Playwright config and duplicate historical root migration SQL files are not browser runtime dependencies and are removed from the Pages artifact. The canonical sources remain in Git.
+5. **Retain public/legal and live assets.** `ARPHICPL.TXT` and `THIRD_PARTY_NOTICES.md` are retained as legal notices. The banner SVG, live HTML pages, CSS, Supabase client config, dictionary/lesson/daily/flashcard assets, feature modules and shared runtime registries remain because they are referenced by the live app or the Pages build pipeline.
+6. **No other orphaned top-level live feature scripts were identified.** The remaining application scripts are explicitly referenced by index.html or injected by build.sh (including permanent lesson confirmation and lesson-topic highlights). Terms, Feedback and Data Sources pages are linked from the live site; Premium Plan is opened by its navigation handler.
+
+### Implementation branch / PR
+
+- Cleanup branch: `chore/prune-development-only-production-assets`.
+- PR #25: https://github.com/WhiteWingCat/swiftdictionary/pull/25
+- Latest recorded head after fixing one test's obsolete QA fixture reference: `e6708d42fe0738258887760f2e422b92843bb36d`.
+- Production-only build pruning is covered by `tests/cloudflare-build-routing.sh`: local/preview builds must retain mock tooling and source fixtures; production builds must remove them while retaining legal notices and runtime pages.
+- `tests/architecture-wiring.test.cjs` guards against reintroducing the retired QA panel/bridge.
+- README is updated on the cleanup branch. No live deployment, production main change or Supabase migration has occurred from this cleanup work.
+
+### Validation status at this archive checkpoint
+
+Cloudflare Pages preview succeeded for the initial cleanup branch head. The first broad CI run exposed one expected stale test dependency: `tests/update-3-1-age-gate.test.mjs` still read the retired QA file. That test reference was removed, and a new CI run was triggered for the latest head. Other checks were still running at the checkpoint; do not claim PR #25 complete until the latest-head checks finish. The legacy Workers Builds check still reports failure for the retired `swiftdictionary-testing` integration; the active Cloudflare Pages check is separate.
+
+### Standing decision
+
+This is the baseline production asset inventory. Do not repeat a blanket unused-script audit on every update. Revisit only when a new runtime asset is introduced, the build/deployment pipeline changes, or a concrete bug/unused dependency is reported. Apply standing rule 13 to all future changes.
