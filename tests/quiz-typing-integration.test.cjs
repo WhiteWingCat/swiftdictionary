@@ -132,10 +132,10 @@ test("Chinese and Malay Beginner Quiz typed seeds also meet the private 20-item 
   const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
   const marker=migration.indexOf("-- Simplified Chinese and Malaysian Standard Malay Beginner Quiz typing content");
   const bankStart=migration.indexOf("insert into private.quiz_question_bank(",marker);
-  const bankEnd=migration.indexOf(";",bankStart);
+  const bankEnd=migration.indexOf(";\n\ninsert into private.quiz_typed_answer_keys",bankStart);
   const bank=migration.slice(bankStart,bankEnd);
   const keyStart=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankEnd);
-  const keyEnd=migration.indexOf(";",keyStart);
+  const keyEnd=migration.indexOf(";\n\nupdate private.quiz_question_bank",keyStart);
   const keys=migration.slice(keyStart,keyEnd);
   for(const prefix of ["u31-zh-beg-","u31-ms-beg-"]) {
     const pattern=new RegExp(prefix+"[0-9]{3}","g");
