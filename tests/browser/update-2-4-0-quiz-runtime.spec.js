@@ -40,10 +40,7 @@ async function createRuntimeUser(label, plan) {
 
   for (const [table, body] of [
     ["user_preferences", { user_id: user.id, learning_language: "en", translation_language: "zh", timezone: "Asia/Kuala_Lumpur" }],
-    ["user_entitlements", { user_id: user.id, plan_code: plan, status: "active", valid_from: null, valid_until: null }],
-    // Synthetic local accounts are treated as already-attested so these legacy
-    // Quiz tests exercise Quiz runtime behaviour, not the separate first-sign-in gate.
-    ["user_age_verifications", { user_id: user.id, confirmed_16_plus: true, policy_version: "2026-11-29-v1" }]
+    ["user_entitlements", { user_id: user.id, plan_code: plan, status: "active", valid_from: null, valid_until: null }]
   ]) {
     const response = await api.post(apiUrl + "/rest/v1/" + table + "?on_conflict=user_id", {
       headers: {
@@ -55,6 +52,17 @@ async function createRuntimeUser(label, plan) {
       data: body
     });
     if (!response.ok()) throw new Error("Could not seed disposable " + label + " " + table + ": " + await response.text());
+  }
+
+  // Use the same authenticated RPC as the real first-sign-in flow. The age
+  // table intentionally has no direct INSERT grant, including for API clients.
+  const attestationSession = await signIn(email, password);
+  const ageResponse = await api.post(apiUrl + "/rest/v1/rpc/confirm_my_age_eligibility", {
+    headers: { apikey: anonKey, Authorization: "Bearer " + attestationSession.access_token },
+    data: {}
+  });
+  if (!ageResponse.ok()) {
+    throw new Error("Could not attest disposable " + label + " account: " + await ageResponse.text());
   }
   return { id: user.id, email, password };
 }
