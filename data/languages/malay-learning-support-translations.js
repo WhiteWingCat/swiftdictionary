@@ -2782,8 +2782,8 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
         }
       },
       "quiz-intermediate-004": {
-        "promptLearning": "Selama pertemuan, Maya menjadi isu penting tentang dukungan pelanggan.",
-        "promptTranslation": "Selama pertemuan itu, Maya mengajukan isu penting mengenai dukungan klien.",
+        "promptLearning": "Selama pertemuan, Isabella menjadi isu penting tentang dukungan pelanggan.",
+        "promptTranslation": "Selama pertemuan itu, Isabella mengajukan isu penting mengenai dukungan klien.",
         "explanationLearning": "\\\"Raise an issue\\\" berarti membawa masalah atau tunduk pada perhatian orang.",
         "explanationTranslation": "\\\"Raise an issue\\\" menyarankan untuk mengajukan pertanyaan atau menarik perhatian kepada suatu isu.",
         "options": {
@@ -7494,8 +7494,8 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
       "u31-en-beg-en-003": {"promptLearning":"Kedai itu {{blank}} pada pukul sembilan setiap pagi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-beg-004": {"promptLearning":"Dia biasanya {{blank}} teh pada waktu petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-beg-en-004": {"promptLearning":"Dia biasanya {{blank}} teh pada waktu petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-005": {"promptLearning":"Maya membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-005": {"promptLearning":"Maya membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
+      "u31-en-beg-005": {"promptLearning":"Isabella membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
+      "u31-en-beg-en-005": {"promptLearning":"Isabella membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-beg-006": {"promptLearning":"Kanak-kanak itu {{blank}} bunga di taman.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-beg-en-006": {"promptLearning":"Kanak-kanak itu {{blank}} bunga di taman.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-beg-007": {"promptLearning":"{{blank}} tiga buah kerusi di dalam bilik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
