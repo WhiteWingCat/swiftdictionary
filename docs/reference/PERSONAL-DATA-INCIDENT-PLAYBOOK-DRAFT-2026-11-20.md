@@ -1,6 +1,6 @@
 # SwiftDictionary — Personal Data Incident Response Playbook (Working Draft)
 
-**Date:** 20 November 2026  
+**Date:** 29 November 2026 — reviewed for U3.1  
 **Status:** Internal draft; requires operator approval and legal review.  
 **Incident owner:** [Name/role to be confirmed]  
 **Privacy contact:** [Monitored route to be created]
@@ -32,7 +32,7 @@ A vulnerability report without evidence of personal-data access is still a secur
 
 For each confirmed or suspected personal-data breach:
 
-- Assess the current JPDP Data Breach Notification Guideline and Circular No. 1/2025 to determine whether the breach meets a notification criterion, including significant harm or significant scale.
+- Assess the current JPDP Data Breach Notification Guideline and Circular No. 2/2025 to determine whether the breach meets a notification criterion, including significant harm or significant scale.
 - If notification to the Commissioner is required, the current JPDP guideline states notification should be made as soon as practicable and no later than 72 hours from the occurrence/detection point defined by the guideline.
 - Where significant harm to affected individuals triggers user notification, apply the current guideline's content and timing requirements. The published guideline describes notification to affected data subjects without unnecessary delay and no later than seven days after the initial Commissioner notification.
 - If the breach is not notifiable, document why, what evidence was considered and what corrective action was taken.
@@ -93,3 +93,22 @@ Do not speculate, minimise impact or promise that no harm occurred before invest
 - [ ] Prepare user notification templates in Bahasa Malaysia and English.
 - [ ] Run a tabletop exercise using synthetic data.
 - [ ] Review the playbook at least annually and after material provider/product changes.
+
+
+## U3.1 operational data-flow update — 29 November 2026
+
+- Lesson typed responses are evaluated in the browser and raw text is not sent to Supabase.
+- Quiz typed responses are transmitted to an authenticated Supabase RPC for grading. The application database stores only correctness and answer timestamp, not raw typed text. Provider-side transient processing and API/request logging still need verification.
+- Production Supabase currently has no deployed Edge Functions. The delete-account Edge Function is active as version 3 in Singapore staging only; production self-service deletion is not operational.
+- Production and staging security advisor snapshots still include private-schema RLS/no-policy INFO notices and the owner-deferred leaked-password-protection WARN. The private schema must be confirmed excluded from the PostgREST/Data API exposed-schema list.
+- Assign an incident owner and backup before public launch; the current incident mailbox/contact route is not approved or externally verified.
+
+### Current JPDP notification thresholds to use in the incident checklist
+
+Under the current JPDP Data Breach Notification Guideline:
+- Notify the Commissioner when a personal-data breach causes or is likely to cause significant harm, or is of significant scale (more than 1,000 affected data subjects).
+- Where notification is required, submit it as soon as practicable and no later than 72 hours.
+- Notify affected data subjects when significant harm applies, without unnecessary delay and no later than seven days after the initial Commissioner notification.
+- A processor incident must be escalated to the controller promptly; do not assume provider notice replaces the controller's own assessment and filing.
+
+Recheck the official guideline and any amendments at the time of an incident. This playbook remains an internal draft and has not been approved or rehearsed.
