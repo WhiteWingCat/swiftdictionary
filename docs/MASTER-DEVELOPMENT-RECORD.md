@@ -6010,3 +6010,10 @@ Feature head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`:
 - Asset cache-busting updated for the age gate and What's New.
 - Latest U3.1 workflow `46252114711`: Lesson 13/13, Quiz 19/19, static/content/security/accessibility 162/162 — passed.
 - New-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing runs are queued/pending at this checkpoint.
+
+
+### Follow-up — native IME input and latest 163-test pass (29 November 2026)
+- Added a static regression proving Lesson and Quiz typing controls do not intercept keydown/keypress/keyup, so native Chinese IME candidate composition is not interrupted by app keyboard handlers. Lesson draft capture remains on the input event; Quiz answers save through an explicit click action.
+- Latest feature head: `a710456ff2bae210079f43d2619dbff5dcae7c00`.
+- U3.1 workflow `46252394648`: Lesson 13/13, Quiz 19/19, static/content/security/accessibility 163/163 — passed.
+- Latest-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing workflows remain queued/pending.
