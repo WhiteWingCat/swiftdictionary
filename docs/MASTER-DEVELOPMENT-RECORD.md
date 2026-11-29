@@ -5655,3 +5655,48 @@ Each question has exactly one blank marker in both its learning-language and tra
 Latest tested feature head: `6349bd2d985582a719e18dace8123ed0af100659`. GitHub Actions run `46229728051` passed: Lesson tests 8/8, Quiz tests 10/10, full architecture/content suite 121/121, syntax checks, existing Malay Quiz validation and Cloudflare build-routing checks.
 
 This is not Phase 5 completion. The migration has not been parsed or executed against Postgres; no authenticated RPC/session issuance or browser/device/IME/accessibility tests have been performed. No staging/Live database was accessed or changed, no preview/deployment was created, and main remains unchanged. Continue preparing all remaining language/difficulty/translation content, then complete Phase 6 before any preview.
+
+
+## 2026-11-29 — U3.1 Phase 5 completion and Phase 6 staging database verification
+
+The Phase 5 feature branch `feature/update-3.1-phase-5-content` now contains 420 original Quiz fill-blank bank rows and 420 corresponding private answer keys. Current feature branch head at this documentation checkpoint: `b0871d3ebb782c9654f4c26d3221b089b7fa485c`.
+
+Content coverage is 20 distinct questions per difficulty for each of these seven server/session translation pairs:
+- English → Simplified Chinese.
+- English → Malay (alternate authored translation package).
+- English → English support snapshot (used by the website when English learners select Malay as the display/support language).
+- Simplified Chinese → English.
+- Simplified Chinese → Malay (alternate authored translation package).
+- Malaysian Standard Malay → English.
+- Malaysian Standard Malay → Simplified Chinese.
+
+Each pair has 20 Beginner, 20 Intermediate and 20 Advanced items. All 420 prompts have one blank marker in the learning prompt and one in the paired translation prompt. Question IDs are unique; every approved row has a matching private answer key; all lesson/topic references were matched against active permanent lesson catalogue records. English typed answers are single-token, and the source validation checks answer-key completeness, uniqueness, question/translation blank markers, and client asset separation.
+
+The Malay support-translation pack now includes 180 display overlays for English/Chinese typed questions: 60 English default-pair IDs, 60 English support-snapshot IDs, and 60 Chinese IDs. The support prompts and explanations are in the browser, but expected answers and accepted alternatives remain only in private SQL tables. The asset cache key was advanced to `3.1.0-p1`.
+
+### Phase 6 database work completed on isolated staging
+
+Applied six U3.1 migrations to the approved staging project `ivatvkfrtifgfheeaelj` (SwiftDictionary Indie Staging):
+1. `swiftdictionary_update_3_1_quiz_typing_runtime`.
+2. `swiftdictionary_update_3_1_quiz_typing_intermediate_content`.
+3. `swiftdictionary_update_3_1_quiz_typing_advanced_content`.
+4. `swiftdictionary_update_3_1_quiz_typing_alternate_translation_content`.
+5. `swiftdictionary_update_3_1_quiz_typing_catalog_schema_fix`.
+6. `swiftdictionary_update_3_1_quiz_typing_english_support_snapshot`.
+
+The first runtime migration attempt exposed malformed Beginner INSERT terminators; these were corrected before successful application. Authenticated staging integration then exposed a wrong schema qualifier in the typed selector's catalogue join; a follow-up migration corrected it to `private.learning_content_catalog`. Both failed attempts rolled back; the corrected migrations were applied successfully. No production Supabase project was accessed or changed.
+
+Staging verification confirms 420 approved typed bank rows and 420 private answer keys. The rollback-based authenticated RPC integration test passed for Chinese→English, Malay→English, Malay→Chinese, and English with the Malay support display path (server snapshot English/English). It exercised the real three-argument `start_my_quiz` RPC, typed question selection, active-payload answer-key redaction, `save_my_quiz_typed_answer`, mixed-question submission, and completed review answer visibility. Synthetic accounts, sessions and Quiz attempts were rolled back; no staging user data was retained. The test is saved as `supabase/tests/quiz_typing_authenticated_rpcs.sql`.
+
+Security checks on staging confirm anon and authenticated roles cannot directly select either private typed-answer-key table; anon has no private-schema usage; public typed-answer save/submit/start RPCs are executable by authenticated users and not anon. The security advisor showed no new U3.1 finding; only the existing private-schema RLS informational notices and the previously deferred leaked-password-protection warning remain. Unicode normalization spot checks passed for NFC/decomposed accents, sharp-s, and Greek final sigma equivalence.
+
+GitHub Actions run `46231264197` passed on tested code head `07036275c8590535c61bcf46b9c2437f1f13541a`: U3.1 syntax checks, Lesson typing, secure Quiz typing, Malay content validation, full architecture/content regression and Cloudflare build-routing checks all passed. The subsequent feature-branch change `b0871d3` only expanded the rollback-based staging SQL test to include the Malay→Chinese translation route; that expanded test was executed successfully against staging.
+
+### Status and remaining gates
+
+- Phase 5 content preparation and automated validation: **complete**.
+- Phase 6 staging migrations and authenticated RPC integration: **complete**.
+- Production database, `main`, README and What's New: **unchanged**.
+- Real-browser/device/IME/accessibility and visual QA: **pending staging preview**.
+- Staging preview: **not yet created**. The next step is a non-merge pull request to `main` solely to trigger the Cloudflare Pages preview. Do not merge the PR or modify production. Once Cloudflare reports a successful Pages preview routed to staging Supabase, provide that verified preview URL for owner acceptance.
+- Malaysia PDPA/security review remains a pre-publication gate. No new personal-data category or third-party processor was introduced by typed Quiz content.
