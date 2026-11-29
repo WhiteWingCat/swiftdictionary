@@ -6,7 +6,6 @@ import vm from "node:vm";
 const index = readFileSync("index.html", "utf8");
 const gate = readFileSync("age-gate.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
-const typingQa = readFileSync("typing-qa-mode.js", "utf8");
 
 test("age gate loads before the main app can hydrate an account", () => {
   assert.ok(index.indexOf('age-gate.js?v=3.1.0-age3') < index.indexOf("async function refreshAccount"));
@@ -73,8 +72,6 @@ test("Chinese IME composition keystrokes are not intercepted by typed-answer con
 
 test("age-gate and inline application scripts parse as valid JavaScript", () => {
   assert.doesNotThrow(() => new vm.Script(gate), "age-gate.js must parse");
-  assert.doesNotThrow(() => new vm.Script(typingQa), "typing-qa-mode.js must parse");
-  assert.doesNotMatch(typingQa, /\\n/, "QA helper source must not contain escaped newline tokens");
   const inlineScripts = [];
   for (const part of index.split("</script>")) {
     const tagStart = part.lastIndexOf("<script");

@@ -25,7 +25,22 @@ trap 'rm -rf "$TMP"' EXIT
 cp "$ROOT/build.sh" "$TMP/build.sh"
 cp "$ROOT/index.html" "$TMP/index.html"
 cp "$ROOT/favorite-collections.js" "$TMP/favorite-collections.js"
+cp "$ROOT/mock-testing.js" "$TMP/mock-testing.js"
+cp "$ROOT/README.md" "$TMP/README.md"
+cp "$ROOT/playwright.config.js" "$TMP/playwright.config.js"
+cp "$ROOT/ARPHICPL.TXT" "$TMP/ARPHICPL.TXT"
+cp "$ROOT/THIRD_PARTY_NOTICES.md" "$TMP/THIRD_PARTY_NOTICES.md"
+cp "$ROOT/SUPABASE-MIGRATION-2.2.0.sql" "$TMP/SUPABASE-MIGRATION-2.2.0.sql"
+cp "$ROOT/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql" "$TMP/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql"
+mkdir -p "$TMP/.github/workflows" "$TMP/content/quiz" "$TMP/docs" "$TMP/scripts" "$TMP/supabase/migrations" "$TMP/tests"
+printf "fixture" > "$TMP/.github/workflows/example.yml"
+printf "fixture" > "$TMP/content/quiz/example.json"
+printf "fixture" > "$TMP/docs/example.md"
+printf "fixture" > "$TMP/scripts/example.sh"
+printf "fixture" > "$TMP/supabase/migrations/example.sql"
+printf "fixture" > "$TMP/tests/example.test.js"
 cd "$TMP"
+cp build.sh build-test.sh
 
 write_sample_config() {
   cat > supabase-config.js <<'EOF'
@@ -42,16 +57,19 @@ EOF
 
 # Local development must not overwrite the checked-in configuration.
 printf '%s\n' 'local-config-sentinel' > supabase-config.js
-bash build.sh >/dev/null
+bash build-test.sh >/dev/null
 grep -q '^local-config-sentinel$' supabase-config.js
 
 # Preview branches use the Singapore staging project and its checked-in key.
 write_sample_config
 env CF_PAGES=1 CF_PAGES_BRANCH=feature/test \
   SWIFT_SUPABASE_URL=https://ivatvkfrtifgfheeaelj.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build.sh >/dev/null
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
+test -f mock-testing.js
+grep -q 'mock-testing.js' index.html
+test -d content && test -d tests && test -d scripts && test -d supabase && test -d docs && test -d .github
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_TAG" index.html
 test -f favorite-collections.js
@@ -63,27 +81,39 @@ fi
 # Production requires its explicit environment variables and project URL.
 env CF_PAGES=1 CF_PAGES_BRANCH=main \
   SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build.sh >/dev/null
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build-test.sh >/dev/null
 grep -q 'pzymiesazmpyvnfvsbsc.supabase.co' supabase-config.js
 grep -q 'sb_publishable_production_test' supabase-config.js
+if grep -q 'mock-testing.js' index.html; then
+  echo "ERROR: production HTML still loads the local mock adapter" >&2
+  exit 1
+fi
+for path in mock-testing.js README.md playwright.config.js SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql .github content docs scripts supabase tests build.sh; do
+  if [[ -e "$path" ]]; then
+    echo "ERROR: production artifact still contains development-only path: $path" >&2
+    exit 1
+  fi
+done
+test -f ARPHICPL.TXT
+test -f THIRD_PARTY_NOTICES.md
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_TAG" index.html
 
 # Cross-environment mistakes and invalid keys must fail closed.
 if env CF_PAGES=1 CF_PAGES_BRANCH=main \
   SWIFT_SUPABASE_URL=https://ivatvkfrtifgfheeaelj.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build.sh >/dev/null 2>&1; then
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build-test.sh >/dev/null 2>&1; then
   echo "ERROR: production accepted the staging project URL" >&2
   exit 1
 fi
 write_sample_config
 env CF_PAGES=1 CF_PAGES_BRANCH=feature/test \
   SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=legacy-anon-key bash build.sh >/dev/null
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=legacy-anon-key bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
 if env CF_PAGES=1 SWIFT_SUPABASE_URL=https://ivatvkfrtifgfheeaelj.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build.sh >/dev/null 2>&1; then
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build-test.sh >/dev/null 2>&1; then
   echo "ERROR: build accepted a missing branch identifier" >&2
   exit 1
 fi
@@ -91,7 +121,7 @@ fi
 # Preview builds can omit optional Cloudflare variables and still resolve staging safely.
 write_sample_config
 env -u SWIFT_SUPABASE_URL -u SWIFT_SUPABASE_PUBLISHABLE_KEY \
-  CF_PAGES=1 CF_PAGES_BRANCH=feature/test bash build.sh >/dev/null
+  CF_PAGES=1 CF_PAGES_BRANCH=feature/test bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
 
@@ -99,19 +129,19 @@ grep -q 'sb_publishable_preview_test' supabase-config.js
 write_sample_config
 env CF_PAGES=1 CF_PAGES_BRANCH=feature/test \
   SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
-  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build.sh >/dev/null
+  SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_production_test bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
 
 # Missing staging key and missing production variables both fail closed.
 printf '%s\n' 'no-staging-key' > supabase-config.js
 if env -u SWIFT_SUPABASE_URL -u SWIFT_SUPABASE_PUBLISHABLE_KEY \
-  CF_PAGES=1 CF_PAGES_BRANCH=feature/test bash build.sh >/dev/null 2>&1; then
+  CF_PAGES=1 CF_PAGES_BRANCH=feature/test bash build-test.sh >/dev/null 2>&1; then
   echo "ERROR: preview accepted a missing staging publishable key" >&2
   exit 1
 fi
 if env -u SWIFT_SUPABASE_URL -u SWIFT_SUPABASE_PUBLISHABLE_KEY \
-  CF_PAGES=1 CF_PAGES_BRANCH=main bash build.sh >/dev/null 2>&1; then
+  CF_PAGES=1 CF_PAGES_BRANCH=main bash build-test.sh >/dev/null 2>&1; then
   echo "ERROR: production accepted missing environment variables" >&2
   exit 1
 fi
