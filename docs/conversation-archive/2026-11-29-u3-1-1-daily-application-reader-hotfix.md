@@ -81,3 +81,14 @@ GitHub Actions checks were running at the time of this archive. No passing CI re
 5. Confirm the main-branch Pages deployment and refresh MDR with the final merge/deployment evidence.
 
 No production migration is expected for this hotfix.
+
+
+## Final merge and verification — 29 November 2026
+
+- PR #23 was squash-merged to `main`: `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`.
+- README was refreshed on `main` in commit `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`, recording Update 3.1.1 as the current main release.
+- Latest PR-head U3.1 typing/content/security regression passed **168/168**; the 16+ age-gate Chromium suite passed; Quiz DB foundation passed; PostgreSQL allowance and ACL tests passed; local Supabase Auth/RPC compatibility passed; U2.3 browser/Auth/PostgreSQL checks passed; U2.5 Flashcards browser checks passed; U2.7 Chinese dictionary/Lessons/Daily Learning browser and PostgreSQL checks passed; Cloudflare build-routing passed.
+- Cloudflare Pages preview check passed on the PR head. The Cloudflare Pages check for the main README follow-up commit `bc03d18e5396a707a5b9af61876bb5e9bcdbe755` also completed successfully.
+- The obsolete Workers Builds integration check reports failure. It is not an active deployment path and was not treated as a blocker; Cloudflare Pages is the sole active build/deployment platform.
+- No Supabase migration or production database change was needed. No user/account data was modified by this hotfix.
+- Release state: **Update 3.1.1 merged to main; Cloudflare Pages main check succeeded.**
