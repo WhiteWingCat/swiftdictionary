@@ -5540,3 +5540,18 @@ The owner approved the proposed Phase 0–7 development sequence and added the f
 - Keep work in manageable sequential phases and deliver one consolidated result per phase. Maintain the MDR and dated conversation archive/index at meaningful milestones.
 
 The owner has approved the development sequence only. This does not grant approval to modify production `main`, deploy production, or apply Live Supabase migrations. Existing production approval gates remain unchanged.
+
+
+## 2026-11-29 — U3.1 Phase 0 audit
+
+Phase 0 read-only inspection was completed against current application `main` and Live Supabase production metadata. No application code, database rows, schema, migration history or staging project was changed.
+
+- Main application structure: static `index.html` contains the Lessons and Quiz runtime; language content is split into language-owned data files and shared registry/adapter scripts.
+- Lessons use public static practice data with a local answer index and local correctness check; progress/completion and minimal attempt aggregates are saved through authenticated RPCs. Existing Lesson practice records have `q`, `options`, and numeric `answer` fields. Current retry behaviour is unlimited.
+- Quiz uses private `quiz_question_bank`, `quiz_sessions`, `quiz_session_questions`, and `quiz_daily_question_reservations`; all have RLS enabled, with no direct anon/authenticated table grants. Authenticated RPCs mediate the lifecycle. The active-session payload omits answer keys/correctness/explanations; the completed review path checks ownership and completed status before returning them. Scoring is server-side.
+- Live Quiz bank inventory at audit time: English 199 approved, Simplified Chinese 145 approved, Malaysian Standard Malay 240 approved; 133 Chinese records are retired. This is an inventory count, not an editorial quality certification.
+- Production migration ledger latest entry: `20261129024527 / swiftdictionary_update_3_0_1_malay_course_runtime`. This verifies the recorded Live migration state for the U3.0.1 runtime migration. Cloudflare Pages deployment remains unverified.
+- Supabase security advisor returned ten informational private-table RLS/no-policy findings; after checking direct table grants, the Quiz private tables deny direct Data API access. Leaked-password protection remains disabled, but this was explicitly excluded by the owner and was not changed.
+- Existing test source includes `scripts/quiz/validate-quiz-frontend.mjs` and Node `node:test` suites. Tests were inspected but not run in this session; no test pass is claimed.
+
+Phase 0 design conclusions and remaining Phase 1 product decisions are recorded in `docs/UPDATE-3.1-PLAN.md` Section 14. No U3.1 feature branch, app code, migration or staging deployment was created. Continue with Phase 1 after owner approval of the interaction/validation contract. The owner-approved staging preview gate (not before Phase 5 and successful Phase 6 verification) remains binding.
