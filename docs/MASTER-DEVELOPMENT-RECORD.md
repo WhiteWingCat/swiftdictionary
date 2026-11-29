@@ -6223,7 +6223,7 @@ Phases are a proposed implementation sequence; detailed technical choices and su
 
 ### Release baseline and recovery notes
 
-At the time this direction was recorded, the MDR baseline lists Update 3.1.1 as merged to production main; Update 3.1.2 PR #24 (fix/update-3.1.2-cross-language-daily-session) is recorded as open and must be rechecked before any new application branch is created. This documentation-only change is isolated on docs/update-3.2-performance-plan, based on docs/master-development-record. Do not modify main, production Supabase or the active U3.1.2 branch as part of this planning record. Re-read the latest PR #24 status and current main before starting Update 3.2 implementation.
+At the time this direction was recorded, the MDR baseline lists Update 3.1.1 as merged to production main; Update 3.1.2 PR #24 (fix/update-3.1.2-cross-language-daily-session) is recorded as open and must be rechecked before any new application branch is created. This documentation-only change is isolated on docs/master-development-record, based on docs/master-development-record. Do not modify main, production Supabase or the active U3.1.2 branch as part of this planning record. Re-read the latest PR #24 status and current main before starting Update 3.2 implementation.
 
 ### Owner decisions captured
 
