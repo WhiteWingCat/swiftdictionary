@@ -27,18 +27,18 @@ where question_id in ('u31-ms-beg-010','u31-ms-beg-zh-010') and revision=1;
 
 update private.quiz_question_bank q
 set prompt_learning=case
- when q.question_id like 'u31-en-beg-001%' then 'In the present simple, the third-person singular form of “travel” is {{blank}}.'
- when q.question_id like 'u31-en-beg-002%' then 'After the auxiliary “does”, the base form of “goes” is {{blank}}.'
- when q.question_id like 'u31-en-beg-008%' then 'Choose the correct indefinite article before the vowel-sound word “umbrella”: {{blank}}.'
- when q.question_id like 'u31-en-beg-009%' then 'Choose the correct indefinite article before the vowel-sound word “owl”: {{blank}}.'
- when q.question_id like 'u31-en-beg-010%' then 'When referring to a specific door already known to both speakers, the definite article is {{blank}}.'
- when q.question_id like 'u31-en-beg-014%' then 'In the fixed English expression “pay attention”, the verb is {{blank}}.'
- when q.question_id like 'u31-en-beg-016%' then 'In the fixed English expression “take a break”, the verb is {{blank}}.'
- when q.question_id like 'u31-en-beg-017%' then 'Complete the polite English reply to “thank you”: “You’re {{blank}}.”'
- when q.question_id like 'u31-en-beg-018%' then 'Complete the common English greeting used before noon: “Good {{blank}}.”'
- when q.question_id like 'u31-ms-beg-002%' then 'Untuk meminta izin masuk ke sebuah bilik, anda boleh berkata “Boleh saya {{blank}}?”'
- when q.question_id like 'u31-ms-beg-010%' then 'Dalam ayat “Aina menyiram pokok di halaman”, kata kerja yang menunjukkan perbuatan ialah {{blank}}.'
- when q.question_id like 'u31-ms-beg-020%' then 'Pada waktu malam, adik membaca beberapa halaman buku cerita sebelum tidur.'
+ when q.question_id like '%-001' then 'In the present simple, the third-person singular form of “travel” is {{blank}}.'
+ when q.question_id like '%-002' then 'After the auxiliary “does”, the base form of “goes” is {{blank}}.'
+ when q.question_id like '%-008' then 'Choose the correct indefinite article before the vowel-sound word “umbrella”: {{blank}}.'
+ when q.question_id like '%-009' then 'Choose the correct indefinite article before the vowel-sound word “owl”: {{blank}}.'
+ when q.question_id like '%-010' then 'When referring to a specific door already known to both speakers, the definite article is {{blank}}.'
+ when q.question_id like '%-014' then 'In the fixed English expression “pay attention”, the verb is {{blank}}.'
+ when q.question_id like '%-016' then 'In the fixed English expression “take a break”, the verb is {{blank}}.'
+ when q.question_id like '%-017' then 'Complete the polite English reply to “thank you”: “You’re {{blank}}.”'
+ when q.question_id like '%-018' then 'Complete the common English greeting used before noon: “Good {{blank}}.”'
+ when q.question_id like '%-002' then 'Untuk meminta izin masuk ke sebuah bilik, anda boleh berkata “Boleh saya {{blank}}?”'
+ when q.question_id like '%-010' then 'Dalam ayat “Aina menyiram pokok di halaman”, kata kerja yang menunjukkan perbuatan ialah {{blank}}.'
+ when q.question_id like '%-020' then 'Pada waktu malam, adik {{blank}} beberapa halaman buku cerita sebelum tidur.'
  else q.prompt_learning end,
  prompt_translation=case
  when q.learning_language_code='en' and q.translation_language_code='zh' then case
