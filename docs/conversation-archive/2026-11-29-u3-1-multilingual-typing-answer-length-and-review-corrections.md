@@ -72,3 +72,8 @@ Continue Phase 6 against the consolidated branch head:
 ## Release and privacy boundary
 
 PR #22 remains review-only and unmerged. No changes were made to `main`, production Supabase, production Cloudflare configuration, root README or What's New. Do not merge, migrate production, or publish Update 3.1 without explicit owner approval. The Malaysia PDPA/security pre-publication review remains outstanding. The transient in-memory response cache avoids introducing raw-answer persistence or a new personal-data retention category.
+
+
+## Latest-head CI correction and Phase 6 checkpoint
+
+The first U3.1 run after the p6 cache-bust change (`46243367279`) failed only because the Quiz integration test still asserted the old p5 script version. All 12 Lesson typing tests passed; 12/13 Quiz tests passed. The stale assertion was corrected in commit `aa7c7293dbfd4f50769f5c96abf55e8bf839e480`. Latest U3.1 run `46243531584` passed: Lesson typing 12/12, Quiz typing 13/13, secure Quiz integration, Malay bank validation and full architecture/content regression. Cloudflare build-routing guard `46243531534` passed on the same head. Cross-version U2.3/U2.5/U2.6/U2.7/U2.9 and Quiz database foundation workflows were still running or queued at the latest check. Staging normalization verification confirmed both full Chinese answers match and the old one-character answer `二` is rejected. Latest Pages deployment remains unconfirmed.
