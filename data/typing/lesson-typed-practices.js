@@ -9,21 +9,21 @@
       target: window.SWIFT_ENGLISH_LESSONS,
       lessons: {
         "b-sentence": [
-          ["en-b-sentence-01","Maya reads a {{blank}} every evening.","book","Use the object that can be read."],
-          ["en-b-sentence-02","The children {{blank}} flowers in the garden.","plant","The verb describes putting seeds or young plants in soil."],
-          ["en-b-sentence-03","There {{blank}} three chairs in the room.","are","Use the plural form of there be."],
-          ["en-b-sentence-04","A descriptive adjective usually comes {{blank}} its noun.","before","Think about the usual position of adjectives in English."]
+          ["en-b-sentence-01","Before bed, Maya borrows a story {{blank}} from the school library.","book","Choose the item that contains a written story."],
+          ["en-b-sentence-02","During the gardening club, the children {{blank}} sunflower seeds in small pots.","plant","Choose the verb for putting seeds into soil."],
+          ["en-b-sentence-03","When the guests arrive, there {{blank}} three empty seats near the window.","are","The noun after the blank is plural."],
+          ["en-b-sentence-04","In “a quiet street”, the adjective quiet appears {{blank}} the noun street.","before","In the usual English adjective order, the describing word comes first."]
         ],
         "b-present": [
-          ["en-b-present-01","She {{blank}} tennis on Sundays.","plays","With she, he or it, add the usual present-simple ending."],
-          ["en-b-present-02","My brother {{blank}} to work by train every day.","travels","The subject is third-person singular."],
-          ["en-b-present-03","They {{blank}} like coffee.","don't","Use the present-simple negative with they."],
-          ["en-b-present-04","Does he {{blank}} here?","work","After does, use the base form of the main verb."]
+          ["en-b-present-01","Every Sunday, Aisha {{blank}} badminton with her cousins at the community hall.","plays","The subject is one person, and the activity is a regular habit."],
+          ["en-b-present-02","Because parking is expensive, my brother {{blank}} to work by train each weekday.","travels","The sentence describes a repeated weekday routine."],
+          ["en-b-present-03","The children prefer juice; they {{blank}} drink coffee in the morning.","don't","Use the present-simple negative form with they."],
+          ["en-b-present-04","The shop is hiring. Does your neighbour {{blank}} nearby?","work","After does, the main verb stays in its base form."]
         ],
         "b-articles": [
-          ["en-b-articles-01","She packed {{blank}} umbrella.","an","Choose the article by the first sound."],
-          ["en-b-articles-02","I saw {{blank}} owl near the tree.","an","Owl begins with a vowel sound."],
-          ["en-b-articles-03","Please close {{blank}} door.","the","The listener can identify the particular door."]
+          ["en-b-articles-01","The weather forecast predicted rain, so Lina packed {{blank}} umbrella in her bag.","an","The next word begins with a vowel sound."],
+          ["en-b-articles-02","During the night walk, we spotted {{blank}} owl resting on a branch.","an","Use the article that comes before a vowel sound."],
+          ["en-b-articles-03","Cold air is coming into the room; please close {{blank}} door beside you.","the","The sentence points to one identifiable door."]
         ]
       }
     },
