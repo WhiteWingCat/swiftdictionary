@@ -5967,7 +5967,7 @@ The owner approved final Chinese IME/accessibility acceptance work, PostgREST pr
 ### 16+ first-sign-in prompt
 - Added `age-gate.js` and integrated it into `refreshAccount` before profile/preferences/learning data hydration.
 - The accessible blocking dialog asks users to confirm they are 16 or older. Users who select under 16 are signed out. No date of birth or identity documents are collected.
-- Confirmation is account-scoped, versioned and stored in `public.user_age_verifications`; migration `20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
+- Confirmation is account-scoped, versioned and stored in `public.user_age_verifications`; migration `20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql`.
 - Migration is applied to staging only. RLS is enabled; anon cannot read the table or execute the confirmation RPC; authenticated can read only their own row and execute the restricted `confirm_my_age_eligibility()` RPC.
 - Staging Security Advisor reports one intentional SECURITY DEFINER warning for this RPC. It accepts no identity argument, derives the owner only from `auth.uid()`, and is executable only by authenticated users. Existing leaked-password-protection WARN remains owner-deferred.
 - README and What's New 3.1.0 updated; added `tests/update-3-1-age-gate.test.mjs`.
@@ -5997,3 +5997,7 @@ After staging verification, the owner-approved additive age-attestation migratio
 - Production Security Advisor reports the intentional self-attestation SECURITY DEFINER RPC warning; leaked-password-protection remains owner-deferred.
 
 No main merge or production Pages app deployment occurred. The production Edge Function v1 and additive age-gate schema are the only approved production changes.
+
+
+### Follow-up — migration source/ledger version alignment (29 November 2026)
+The age-attestation migration source file is now named `20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql`, matching the canonical Live migration ledger version. Staging's single migration-ledger row was safely normalized from tool-generated version `20261129101327` to `20261129102028`; no table/function data or schema was changed by this metadata repair. Production and staging now both record the same migration version and name, matching the source file. The superseded `20261129260000` source filename was removed from the feature branch.
