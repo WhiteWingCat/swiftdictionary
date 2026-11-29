@@ -4,7 +4,7 @@
 
 ## Update 3.1.0 — Multilingual typing (staging release candidate; not yet published)
 
-> **Release status:** This candidate is on `feature/update-3.1-phase-5-content` and is available only through the isolated Cloudflare Pages staging preview. It has not been merged to `main`, and its Supabase migrations have not been applied to production.
+> **Release status:** This candidate is on `feature/update-3.1-phase-5-content` and is available only through the isolated Cloudflare Pages staging preview. It has not been merged to `main`. The U3.1 typing/content migrations remain staging-only; the additive 16+ age-attestation schema migration was applied to Live Supabase on 2026-11-29 as a pre-release prerequisite. The 16+ UI is not active in production until the application code is released.
 
 - Adds one-blank typing practice to permanent Lessons and Quiz for English, Simplified Chinese and Malaysian Standard Malay.
 - Supports complete words, multi-word phrases and full-sentence responses, including Chinese expressions and sentence typing.
@@ -16,6 +16,7 @@
 - No dictionary search restrictions, new subscription/allowance categories, analytics or advertising trackers are introduced by this update.
 
 - Adds a first-sign-in **16+ age confirmation** for signed-in accounts. The confirmation is stored per account and re-requested when the policy version changes; no date of birth or identity document is collected. Users who indicate they are under 16 are signed out before account data is hydrated. This is a self-attestation prompt, not independent age verification or legal certification.
+- Applies the additive `user_age_verifications` table, RLS policy and restricted confirmation RPC to Live Supabase as a pre-release prerequisite. No age confirmations have been recorded; the UI remains on the unmerged feature branch until release.
 - Deploys the existing hardened `delete-account` Edge Function to production with JWT verification enabled. Production endpoint/lifecycle verification remains in progress; do not infer that the complete deletion lifecycle has passed end-to-end testing.
 
 **Remaining before release:** final owner browser/device/Chinese IME and assistive-technology acceptance; legal/privacy approval and publication of the required bilingual Privacy Notice and Terms; final security/production migration preflight; explicit approval to merge and separately migrate production.
