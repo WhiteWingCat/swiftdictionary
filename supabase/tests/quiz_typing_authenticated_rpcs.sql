@@ -6,13 +6,15 @@ begin;
 insert into auth.users(id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
- ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee')
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'),
+ ('11111111-1111-4111-8111-111111111111')
 on conflict(id) do nothing;
 
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','zh','en','Asia/Kuala_Lumpur'),
  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','ms','en','Asia/Kuala_Lumpur'),
- ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','en','ms','Asia/Kuala_Lumpur')
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','en','ms','Asia/Kuala_Lumpur'),
+ ('11111111-1111-4111-8111-111111111111','ms','zh','Asia/Kuala_Lumpur')
 on conflict(user_id) do update set
  learning_language=excluded.learning_language,
  translation_language=excluded.translation_language,
@@ -21,14 +23,16 @@ on conflict(user_id) do update set
 insert into public.user_entitlements(user_id,plan_code,status) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','premium','active'),
  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','premium','active'),
- ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','premium','active')
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','premium','active'),
+ ('11111111-1111-4111-8111-111111111111','premium','active')
 on conflict(user_id) do update set
  plan_code='premium',status='active',valid_from=null,valid_until=null;
 
 insert into auth.sessions(id,user_id,created_at,not_after) values
  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',now(),now()+interval '1 hour'),
  ('dddddddd-dddd-4ddd-8ddd-dddddddddddd','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',now(),now()+interval '1 hour'),
- ('ffffffff-ffff-4fff-8fff-ffffffffffff','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',now(),now()+interval '1 hour')
+ ('ffffffff-ffff-4fff-8fff-ffffffffffff','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',now(),now()+interval '1 hour'),
+ ('22222222-2222-4222-8222-222222222222','11111111-1111-4111-8111-111111111111',now(),now()+interval '1 hour')
 on conflict(id) do update set
  user_id=excluded.user_id,created_at=excluded.created_at,not_after=excluded.not_after;
 
@@ -50,6 +54,11 @@ select set_config('request.jwt.claim.sub','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
 select set_config('request.jwt.claims','{"sub":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","session_id":"ffffffff-ffff-4fff-8fff-ffffffffffff"}',true);
 insert into u31_quiz_test_payload
 select 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','ffffffff-ffff-4fff-8fff-ffffffffffff',public.start_my_quiz('beginner','en','en');
+
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","session_id":"22222222-2222-4222-8222-222222222222"}',true);
+insert into u31_quiz_test_payload
+select '11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222',public.start_my_quiz('beginner','ms','zh');
 reset role;
 
 do $test$
