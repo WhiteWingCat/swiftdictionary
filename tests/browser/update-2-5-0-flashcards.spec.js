@@ -701,8 +701,7 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
   await expect(page.locator("#flashSetupTitle")).toBeHidden();
-  await page.waitForTimeout(5200);
-  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/);
+  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/, { timeout: 8000 });
 });
 
 test("Flashcards home panels match Lessons and Quiz styling; weak-memory items can be dismissed individually",async({page})=>{
