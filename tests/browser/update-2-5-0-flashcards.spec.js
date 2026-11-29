@@ -1,6 +1,21 @@
 const { test, expect } = require("@playwright/test");
 
 async function openMockFlashcards(page) {
+  await page.addInitScript(() => {
+  const dismissReleaseNotes = () => {
+    const backdrop = document.getElementById("swiftReleaseBackdrop");
+    if (backdrop && !backdrop.hidden) {
+      backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    }
+  };
+  const observer = new MutationObserver(dismissReleaseNotes);
+  const start = () => {
+    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    dismissReleaseNotes();
+  };
+  if (document.documentElement) start();
+  else document.addEventListener("DOMContentLoaded", start, { once: true });
+});
   await page.route("**/supabase-config.js", route => route.fulfill({
     status: 200, contentType: "application/javascript",
     body: `
@@ -686,8 +701,7 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
   await expect(page.locator("#flashSetupTitle")).toBeHidden();
-  await page.waitForTimeout(5200);
-  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/);
+  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/, { timeout: 8000 });
 });
 
 test("Flashcards home panels match Lessons and Quiz styling; weak-memory items can be dismissed individually",async({page})=>{

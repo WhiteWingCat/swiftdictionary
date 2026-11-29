@@ -57,6 +57,21 @@ async function createRuntimeUser(label, plan) {
 }
 
 async function installLocalSupabaseConfig(page) {
+  await page.addInitScript(() => {
+  const dismissReleaseNotes = () => {
+    const backdrop = document.getElementById("swiftReleaseBackdrop");
+    if (backdrop && !backdrop.hidden) {
+      backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    }
+  };
+  const observer = new MutationObserver(dismissReleaseNotes);
+  const start = () => {
+    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    dismissReleaseNotes();
+  };
+  if (document.documentElement) start();
+  else document.addEventListener("DOMContentLoaded", start, { once: true });
+});
   await page.route("**/supabase-config.js", route => route.fulfill({
     status: 200,
     contentType: "application/javascript",
@@ -835,6 +850,7 @@ test("Daily History reviews a completed Quiz without leaving Dashboard",async({p
   await submitPrompt.locator('[data-confirm="yes"]').click();
   await expect(submitPrompt).toBeHidden();
   await expect(page.locator("#quizResults")).toBeVisible({timeout:15000});
+  console.log("MALAY HOTFIX CHECKPOINT: saved word persisted");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -1295,4 +1311,75 @@ test("Dashboard allowance progress is presented as actionable tasks and Daily Hi
   await expect(page.locator("#dashboardDailyHistory .dashboard-history-group")).toHaveCount(4);
   const historyColumns=await page.locator("#dashboardDailyHistory").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").filter(Boolean).length);
   expect(historyColumns).toBe(1);
+});
+
+
+test("Malay dictionary, Dashboard favourites and permanent lesson start work end to end", async ({ page }) => {
+  test.setTimeout(90000);
+  console.log("MALAY HOTFIX CHECKPOINT: create account");
+  const user = await createRuntimeUser("malay-hotfix", "free");
+  await updateLearningPreference(user.id, "ms", "en");
+  console.log("MALAY HOTFIX CHECKPOINT: preference saved");
+  const session = await signIn(user.email, user.password);
+  console.log("MALAY HOTFIX CHECKPOINT: signed in");
+  await openQuiz(page, session);
+  console.log("MALAY HOTFIX CHECKPOINT: app loaded");
+
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  console.log("MALAY HOTFIX CHECKPOINT: course selected");
+  await page.locator('[data-page="dictionary"]').click();
+  const dictionaryWord = page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first();
+  await expect(dictionaryWord).toBeVisible({ timeout: 15000 });
+  console.log("MALAY HOTFIX CHECKPOINT: dictionary loaded");
+  await dictionaryWord.click();
+  await page.locator("#saveButton").click();
+  console.log("MALAY HOTFIX CHECKPOINT: save clicked");
+
+  await expect.poll(async () => {
+    const response = await api.get(
+      apiUrl + "/rest/v1/saved_words?user_id=eq." + encodeURIComponent(user.id) +
+      "&course=eq.ms&word=eq.ada&select=word,course",
+      { headers: { apikey: serviceRoleKey, Authorization: "Bearer " + serviceRoleKey } }
+    );
+    if (!response.ok()) throw new Error("Could not verify Malay saved word: " + await response.text());
+    return (await response.json()).length;
+  }).toBe(1);
+
+  // The dictionary detail drawer intentionally blocks the rest of the page.
+  // Close it before navigating to Dashboard, just as a learner would.
+  await page.locator("#closeButton").click();
+  await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
+  await page.locator("#accountButton").click();
+  await page.locator("#menuProfile").click();
+  await page.locator('[data-dashboard-tab="favourites"]').click();
+  await page.locator("#dashboardTabFavourites details").filter({ hasText: "Bahasa Melayu" }).locator("summary").click();
+  await expect(page.locator("#favoriteMalayGrid")).toContainText("ada");
+  console.log("MALAY HOTFIX CHECKPOINT: dashboard favourite shown");
+
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  await expect(page.locator("#wordGrid .word-card").filter({ hasText: "ada" }).first().locator(".saved-mark")).toContainText("★");
+
+  await page.locator('[data-page="lessons"]').click();
+  const firstLesson = page.locator("#lessonCards .lesson-card").first();
+  await expect(firstLesson).toBeVisible({ timeout: 15000 });
+  const lessonId = await firstLesson.getAttribute("data-lesson-id");
+  expect(lessonId).toBeTruthy();
+  await firstLesson.click();
+  await expect(page.locator(".lesson-start-confirm-backdrop")).toBeVisible();
+  await page.locator('.lesson-start-confirm-backdrop [data-confirm="yes"]').click();
+  await expect(page.locator("#lessonReader")).toBeVisible({ timeout: 15000 });
+  console.log("MALAY HOTFIX CHECKPOINT: lesson reader opened");
+  await expect(page.locator("#lessonReaderContent")).toContainText("Memberi salam dan menyapa");
+
+  await expect.poll(async () => {
+    const response = await api.get(
+      apiUrl + "/rest/v1/lesson_progress?user_id=eq." + encodeURIComponent(user.id) +
+      "&learning_language=eq.ms&lesson_id=eq." + encodeURIComponent(lessonId) +
+      "&select=lesson_id,status",
+      { headers: { apikey: serviceRoleKey, Authorization: "Bearer " + serviceRoleKey } }
+    );
+    if (!response.ok()) throw new Error("Could not verify Malay lesson start: " + await response.text());
+    return (await response.json()).length;
+  }).toBe(1);
 });

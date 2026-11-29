@@ -1,3 +1,27 @@
+# SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix
+
+> **Update 3.0.1 release candidate (2026-11-29):** This hotfix completes the Malay course dictionary, saved-word and permanent lesson database paths. This focused reliability hotfix introduces no new tracking or paid features and does not change English/Chinese learning allowances.
+
+## Update 3.0.1 — Malay course reliability
+
+- Fixes signed-in preference hydration replacing the selected Malay dictionary with the English dictionary when the website opens or account preferences finish loading.
+- Extends account-owned saved-word storage to accept Malay (`ms`) entries. Malay words now remain synchronised across devices and appear in Dashboard **Favorite Words** under the Malay collection.
+- Preserves saved Malay words when navigating between Dictionary and Dashboard. Dashboard favourites resolve against the Malay dictionary catalogue so saved entries can be opened.
+- Enables Malay permanent lessons across the complete lifecycle: start, resume, complete, replay-practice summary and per-attempt statistics.
+- Updates database validation functions and constraints to accept Malay without changing existing English/Chinese records or deleting learner data.
+- Adds static, SQL and authenticated Chromium end-to-end regression coverage for Malay dictionary hydration, saving a word, Dashboard Favorite Words, returning to Dictionary with the saved marker intact, and starting a permanent Malay lesson.
+- No new personal-data categories are collected. Saved words remain account-scoped under existing Row Level Security policies; dictionary search remains free and unlimited.
+
+## Update 3.0.0 — Three-language learning expansion
+
+- Adds Malaysian Standard Malay as a learning and translation course, with a dedicated dictionary and expanded permanent lesson library.
+- Adds Malay support across Daily Learning, Quiz and Flashcards, alongside English and Simplified Chinese.
+- Adds 240 approved Malay Quiz questions to the Live question bank: 120 with English support and 120 with Simplified Chinese support.
+- Expands Daily Topic, Daily Application and Daily Discovery content, with adaptive Daily Revision.
+- Improves Flashcard per-card review persistence, support-language snapshots and recovery of older incomplete review sessions.
+- Malay dictionary and lesson content remain machine-assisted drafts pending independent human Malaysian Standard Malay editorial review.
+
+---
 # SwiftDictionary Update 2.9.1 — Dashboard Collections Loading Fix
 
 > **Current production release (2026-11-26):** Update 2.9.1 is merged to `main` and deployed successfully through Cloudflare Pages. Update 2.9.0 is also merged, with all eight Live Supabase migrations applied and verified. Cloudflare Workers Builds is retired and no longer in operation; Cloudflare Pages is the sole active build/deployment platform.
@@ -25,10 +49,9 @@
 
 ## Previous release baseline
 
+> **Historical baseline:** Update 2.7.0 was merged into `main` on 2026-11-22. Its features remain part of the current application, with later releases adding further language and learning support. The historical migration note below is superseded by later production schema rollouts; use the current Live Supabase migration ledger, not this historical section, to determine database state.
 
-> **Released:** Update 2.7.0 was merged into `main` on 2026-11-22. Its features are part of the current production baseline. The historical migration note below is superseded by later production schema rollouts; use the current Live Supabase migration ledger, not this historical section, to determine database state.
-
-SwiftDictionary is a vocabulary and language-learning web application currently supporting English and Simplified Chinese. The platform is being prepared for a language-independent architecture ahead of the planned Malay expansion in Update 3.0. It includes a searchable dictionary, structured lessons, daily learning activities, quizzes, flashcards, saved words, account-based synchronisation, learner progress and Dashboard Collections.
+SwiftDictionary is a vocabulary and language-learning web application supporting English, Simplified Chinese and Malaysian Standard Malay. It includes a searchable dictionary, structured lessons, daily learning activities, quizzes, flashcards, saved words, account-based synchronisation, learner progress and Dashboard Collections.
 
 The dictionary remains free and unlimited. Daily learning allowances apply to learning activities, not dictionary searches.
 
