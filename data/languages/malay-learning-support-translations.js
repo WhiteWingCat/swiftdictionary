@@ -7604,7 +7604,7 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
       "u31-en-adv-en-018": {"promptLearning":"Reluctant bermaksud tidak rela, manakala hesitant menunjukkan {{blank}} sebelum bertindak.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-adv-019": {"promptLearning":"Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-adv-en-019": {"promptLearning":"Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-020": {"promptLearning":"Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."}
+      "u31-en-adv-020": {"promptLearning":"Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
       "u31-en-adv-en-020": {"promptLearning":"Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."}
     },
     "zh": {
