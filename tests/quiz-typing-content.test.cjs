@@ -130,7 +130,7 @@ test("Chinese sentence Quiz questions have Malay support overlays", () => {
   assert.ok(overlay.includes("Esok, kami akan pergi ke perpustakaan untuk belajar"));
   assert.ok(overlay.includes("Oleh sebab hujan turun hari ini, saya membawa payung"));
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes("malay-learning-support-translations.js?v=3.1.0-p2"));
+  assert.ok(html.includes("malay-learning-support-translations.js?v=3.1.0-p3"));
 });
 test("typed Quiz snapshots preserve pinyin and include three Chinese Beginner sentence items", () => {
   const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129230000_swiftdictionary_update_3_1_typed_quiz_pinyin_and_sentence_mix.sql"),"utf8");
