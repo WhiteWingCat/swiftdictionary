@@ -735,15 +735,15 @@ The account-specific unlimited Lesson/Quiz testing exemption remains staging-onl
 
 ### 21.2 Automated verification and preview
 
-- U3.1 Quiz typing integration regression passed on commit `277f9d093440418f7a8566cb881b9b5ee863d254`.
+- U3.1 Quiz typing integration regression passed on commit `99973c6d8e9875f3896a362b37b7d99690300392`.
 - Cloudflare build-routing guard passed on that commit.
 - Active Cloudflare Pages project `swiftdictionary` reported a successful deployment for that commit.
-- Deployment URL: https://9cb5d998.swiftdictionary.pages.dev
+- Deployment URL: https://6dcc3e7c.swiftdictionary.pages.dev
 - Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
 - Review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) remains open and unmerged.
 
-The Supabase security advisor continues to show existing private-schema RLS informational notices and the previously deferred leaked-password-protection warning. It also reports two warnings for the staging-only SECURITY DEFINER QA RPCs; these require an authenticated caller and the private test allowlist. Keep those QA RPCs/migrations out of production. Other legacy GitHub workflows were still completing at the time of this checkpoint; do not treat the entire repository workflow matrix as green based solely on the U3.1 and Cloudflare checks.
+The Supabase security advisor continues to show existing private-schema RLS informational notices and the previously deferred leaked-password-protection warning. It also reports two warnings for the staging-only SECURITY DEFINER QA RPCs; these require an authenticated caller and the private test allowlist. Keep those QA RPCs/migrations out of production. A legacy Chromium workflow exposed a Lessons intro localization regression (English learning course with Chinese support language); this was corrected on commit `99973c6d8e9875f3896a362b37b7d99690300392`. The U3.1 and Cloudflare checks passed on that head. The U2.5 browser rerun and unrelated legacy workflows were still completing at this checkpoint; do not treat the entire repository workflow matrix as green.
 
 ### 21.3 Release gates
 
-Owner must re-test the refreshed preview, including Chinese IME behaviour, Chinese pinyin alignment, translation blanks, full-sentence Quiz items across courses, and the third-failure Lesson answer reveal. Any additional feedback must be fixed on the feature branch and validated. Malaysia PDPA/security review and explicit owner approval remain required before merge and production migration. Do not merge PR #22 or modify main, README, What's New, production Supabase or production Cloudflare without explicit approval.
+Owner must re-test the refreshed preview, including Chinese IME behaviour, Chinese pinyin alignment, translation blanks, full-sentence Quiz items across courses, the third-failure Lesson answer reveal, and the translation-language-localized Lessons description. Any additional feedback must be fixed on the feature branch and validated. Malaysia PDPA/security review and explicit owner approval remain required before merge and production migration. Do not merge PR #22 or modify main, README, What's New, production Supabase or production Cloudflare without explicit approval.
