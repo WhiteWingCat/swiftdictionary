@@ -122,3 +122,20 @@ test("Quiz translation and answer contexts are tightened across English and Mala
   const restore=fs.readFileSync(path.join(root,"supabase/migrations/20261129204500_swiftdictionary_update_3_1_malay_prompt_restore.sql"),"utf8");
   assert.ok(restore.includes("Untuk meminta izin masuk ke sebuah bilik"));
 });
+
+test("Chinese sentence Quiz questions have Malay support overlays", () => {
+  const overlay=fs.readFileSync(path.join(root,"data/languages/malay-learning-support-translations.js"),"utf8");
+  for(const id of ["u31-zh-sentence-en-001","u31-zh-sentence-en-002","u31-zh-sentence-en-003"]) assert.ok(overlay.includes(id));
+  assert.ok(overlay.includes("Saya seorang pelajar universiti. Tulis keseluruhan ayat dalam bahasa Cina"));
+  assert.ok(overlay.includes("Esok, kami akan pergi ke perpustakaan untuk belajar"));
+  assert.ok(overlay.includes("Oleh sebab hujan turun hari ini, saya membawa payung"));
+  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(html.includes("malay-learning-support-translations.js?v=3.1.0-p2"));
+});
+test("typed Quiz snapshots preserve pinyin and include three Chinese Beginner sentence items", () => {
+  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129230000_swiftdictionary_update_3_1_typed_quiz_pinyin_and_sentence_mix.sql"),"utf8");
+  assert.ok(migration.includes("v_candidate.prompt_pinyin"));
+  assert.ok(migration.includes("v_candidate.explanation_pinyin"));
+  assert.ok(migration.includes("then 3"));
+  assert.ok(migration.includes("请完整写出这句话：%"));
+});
