@@ -5,12 +5,14 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const migrationFiles = [
-  "supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql",
-  "supabase/migrations/20261129130000_swiftdictionary_update_3_1_quiz_typing_intermediate_content.sql",
-  "supabase/migrations/20261129140000_swiftdictionary_update_3_1_quiz_typing_advanced_content.sql",
-  "supabase/migrations/20261129150000_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql",
-  "supabase/migrations/20261129170000_swiftdictionary_update_3_1_quiz_typing_english_support_snapshot.sql"
+  "swiftdictionary_update_3_1_quiz_typing_runtime",
+  "swiftdictionary_update_3_1_quiz_typing_intermediate_content",
+  "swiftdictionary_update_3_1_quiz_typing_advanced_content",
+  "swiftdictionary_update_3_1_quiz_typing_alternate_translation_content",
+  "swiftdictionary_update_3_1_quiz_typing_english_support_snapshot"
 ];
+const migrationDirectory = path.join(root, "supabase", "migrations");
+const migrationFileNames = fs.readdirSync(migrationDirectory);
 
 function parseSqlValues(line) {
   let source = line.trim().replace(/,$/, "").replace(/^\(/, "").replace(/\)$/, "");
@@ -30,14 +32,16 @@ function parseSqlValues(line) {
   return values;
 }
 
-function readMigration(file) {
-  const source = fs.readFileSync(path.join(root, file), "utf8");
+function readMigration(stableName) {
+  const fileName = migrationFileNames.find(name => name.endsWith("_" + stableName + ".sql"));
+  assert.ok(fileName, "Missing migration source: " + stableName);
+  const source = fs.readFileSync(path.join(migrationDirectory, fileName), "utf8");
   const bank = [];
   const keys = [];
   let cursor = 0;
   while ((cursor = source.indexOf("insert into private.quiz_question_bank", cursor)) >= 0) {
     const keyStart = source.indexOf("insert into private.quiz_typed_answer_keys", cursor);
-    assert.ok(keyStart > cursor, file + " question rows must be followed by private keys");
+    assert.ok(keyStart > cursor, stableName + " question rows must be followed by private keys");
     const bankText = source.slice(cursor, keyStart);
     for (const line of bankText.split("\n")) {
       if (!/^\('u31-(?:en|zh|ms)-/.test(line) || !line.includes("'fill_blank'")) continue;
@@ -45,7 +49,7 @@ function readMigration(file) {
       bank.push({id:v[0],language:v[2],translation:v[3],lesson:v[4],topic:v[5],difficulty:v[6],promptLearning:v[7],promptTranslation:v[8]});
     }
     const keyEnd = source.indexOf("update private.quiz_question_bank", keyStart);
-    assert.ok(keyEnd > keyStart, file + " private keys must be followed by approval update");
+    assert.ok(keyEnd > keyStart, stableName + " private keys must be followed by approval update");
     for (const line of source.slice(keyStart, keyEnd).split("\n")) {
       if (!/^\('u31-(?:en|zh|ms)-/.test(line) || !line.includes("'{}'::text[]")) continue;
       const v = parseSqlValues(line);
