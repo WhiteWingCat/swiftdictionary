@@ -958,3 +958,12 @@ PR #22 remains open and unmerged. No production main update or Cloudflare Pages 
 - Supabase PostgREST exposed-schema setting remains unverified through the available API/SQL connector. The direct SQL alternative confirmed `anon` lacks `USAGE` on `private`, while `authenticated` retains it for security-invoker wrappers. No grant was changed. Stop trying the unavailable Dashboard setting; keep this as a documented configuration uncertainty unless an accessible configuration endpoint becomes available.
 - Production delete-account function source and deployment were inspected; version 1 is active with JWT verification. Its code validates POST/explicit confirmation/recent auth, verifies the token with Auth, derives the UID from the token, revokes refresh sessions, deletes the Auth user, and checks absence before success. A full live deletion test remains unperformed because no disposable production user's fresh access token or safe invocation route is available through connected tools. No real account was touched.
 - Production main and Pages deployment remain unchanged. The 16+ UI is not active in production until merge/deploy.
+
+
+### Latest cross-version run status (29 November 2026, 11:05 UTC)
+- Latest feature head remains `149d0195d128bb74033d035307865b6c17467c24`.
+- Latest U3.1 run `46255324328` completed successfully: static/content/security suite and dedicated Chromium age-gate browser suite both passed.
+- Latest Cloudflare build-routing guard `46255324346`, U2.6 ACL regression `46255324337`, and U2.9 dictionary QA `46255324434` passed.
+- Latest U2.3 run `46255324304`: Supabase CLI local Auth compatibility and PostgreSQL 17 migration/allowance jobs passed; Chromium smoke tests remain in progress.
+- Latest U2.7 run `46255324297`: PostgreSQL 17 lesson-start allowance passed; Chinese dictionary/Lessons Chromium browser suite remains in progress.
+- Latest U2.5 Flashcards run `46255324303` and Quiz DB foundation run `46255324335` remain pending with no jobs started at the time of this check. The Quiz DB workflow includes the new U3.1 migrations step and feature-branch trigger; its run has not yet begun, so the original missing-age-migration failure is corrected in workflow source but the corrected end-to-end integration is not yet verified.
