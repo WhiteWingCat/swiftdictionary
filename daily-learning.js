@@ -1113,16 +1113,36 @@
       : document.querySelector('[data-start-daily="' + activityType + '"]'));
     if (button) { button.disabled = true; button.textContent = dailyUi("Opening…","正在打开…"); }
     try {
-      const {data,error} = await supabaseClient.rpc("start_daily_activity_session",{
+      const sessionArgs={
         p_activity_type:activityType,
         p_content_id:selected.id,
         p_topic_id:activityType === "daily_discovery" ? null : selected.topicId || null,
         p_difficulty:activityType === "daily_discovery" ? null : selected.difficulty || null,
         p_source:activityType === "daily_revision" ? "adaptive_revision" : "daily"
-      });
+      };
+      let {data,error} = await supabaseClient.rpc("start_daily_activity_session",sessionArgs);
       if (error) throw error;
-      const session = Array.isArray(data) ? data[0] : data;
+      let session = Array.isArray(data) ? data[0] : data;
       if (!session) throw new Error("The daily activity session could not be opened.");
+
+      // The server RPC historically resumed any in-progress session in this
+      // activity category without checking its language_code. If the learner
+      // switched courses, retire that unfinished (answer-free) session and
+      // request a fresh one for the currently selected language.
+      if (session.status === "in_progress"
+          && session.language_code
+          && session.language_code !== snapshot.learningLanguage) {
+        const {error:abandonError}=await supabaseClient.rpc("abandon_daily_activity_session",{
+          p_session_id:session.id
+        });
+        if (abandonError) throw new Error("A previous activity from another learning course could not be safely closed. Please refresh Daily Learning and try again.");
+        const retry=await supabaseClient.rpc("start_daily_activity_session",sessionArgs);
+        if (retry.error) throw retry.error;
+        session=Array.isArray(retry.data)?retry.data[0]:retry.data;
+      }
+      if (!session || session.language_code !== snapshot.learningLanguage) {
+        throw new Error("The activity session does not match your selected learning course. Please refresh Daily Learning and try again.");
+      }
       const content = resolveSessionContent(activityType,session,selected);
       if(!content || (activityType==="daily_application" && (!Array.isArray(content.questions) || content.questions.length===0))){
         throw new Error("This Daily Application is temporarily unavailable. Please refresh Daily Learning and try again.");
