@@ -15,6 +15,9 @@
 - Adds accessibility regression checks for input names, question grouping, live feedback, keyboard focus visibility, reduced motion and the absence of implicit form submission.
 - No dictionary search restrictions, new subscription/allowance categories, analytics or advertising trackers are introduced by this update.
 
+- Adds a first-sign-in **16+ age confirmation** for signed-in accounts. The confirmation is stored per account and re-requested when the policy version changes; no date of birth or identity document is collected. Users who indicate they are under 16 are signed out before account data is hydrated. This is a self-attestation prompt, not independent age verification or legal certification.
+- Deploys the existing hardened `delete-account` Edge Function to production with JWT verification enabled. Production endpoint/lifecycle verification remains in progress; do not infer that the complete deletion lifecycle has passed end-to-end testing.
+
 **Remaining before release:** final owner browser/device/Chinese IME and assistive-technology acceptance; legal/privacy approval and publication of the required bilingual Privacy Notice and Terms; final security/production migration preflight; explicit approval to merge and separately migrate production.
 
 ---
