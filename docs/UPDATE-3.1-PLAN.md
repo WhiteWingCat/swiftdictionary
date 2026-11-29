@@ -902,7 +902,7 @@ This section supersedes the earlier Phase 7 snapshots in Sections 12–13.
 
 ### Current application head and CI
 - Feature branch: `feature/update-3.1-phase-5-content`.
-- Latest known head: `e9104dacc60d7be000015a83b8213d5b31747993`.
+- Latest known head: `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`.
 - U3.1 regression passed on immediately preceding head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`: Lesson typing 13/13, Quiz typing 19/19, 162/162 static/content/security/accessibility tests.
 - A new static regression for Chinese IME safety confirms Lesson and Quiz typing controls do not intercept keydown/keypress/keyup during native composition; Lesson drafts use input events and Quiz saves by explicit button click. This test passed in latest-head U3.1 run `46252394648`.
 - Latest-head U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing guard runs are queued/pending. Earlier runs on prior heads passed some component checks but their Chromium/Auth jobs remained in progress; do not treat them as final-head acceptance.
