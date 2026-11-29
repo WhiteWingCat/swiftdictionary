@@ -329,3 +329,158 @@ Normalisation is deliberately narrow and identical in client Lesson checks and s
 - [ ] Privacy/legal and content provenance checks retained for Phase 5/6/release review.
 
 **Phase 1 outcome:** product interaction and validation defaults are now approved and sufficiently specified for Phase 2 secure Quiz architecture design. Implementation still must not begin until Phase 2 is designed and reviewed. Staging preview remains blocked until Phase 5 is complete and Phase 6 internal verification passes. Production 'main', Live Supabase and production deployment remain separately approval-gated.
+
+
+## 16. Phase 2 — secure Quiz architecture (2026-11-29)
+
+**Status: technical design completed from read-only inspection of the current Live Quiz schema and RPC definitions.** This phase changed documentation only. No staging database was accessed; no schema, migration history, rows, application code, feature branch, Live Supabase or production deployment was changed.
+
+### 16.1 Existing architecture facts that constrain the design
+
+The current Quiz implementation has a well-defined authenticated server boundary:
+
+- `private.quiz_question_bank` currently stores multiple-choice questions. Its row includes `question_type`, four-option `options`, `correct_option_id`, language/difficulty/source metadata, prompt and explanation fields. Its validation trigger and CHECK constraints enforce the four-option contract.
+- `private.quiz_session_questions` snapshots the prompt, options, correct option ID, explanation, language and question metadata. It stores `selected_option_id` and an existing `answered_at` timestamp. Its validation trigger currently requires a four-option snapshot and valid correct option.
+- `private.quiz_sessions` owns the account/session lifecycle and final score. The save RPC locks the owned session row and checks in-progress status; submit also locks that row, checks all questions are answered, calculates score on the server, and records completion through the existing allowance transaction.
+- `private.quiz_session_payload(session_id,false)` is the active/resume payload; it currently omits correctness, correct option ID and explanations. Review payload is gated by owner and completed status.
+- Public RPC wrappers are invoker functions with controlled authenticated execution. Private implementation functions are SECURITY DEFINER with empty search_path and explicit `auth.uid()` / ownership checks. Private tables have no direct anon/authenticated Data API grants.
+
+These facts were confirmed by read-only inspection of the Live production schema and current function definitions. The live migration ledger still ends at `20261129024527 / swiftdictionary_update_3_0_1_malay_course_runtime`. This is not permission to change Live.
+
+### 16.2 Recommended schema extension
+
+**Recommendation: extend the existing Quiz bank/session model with a distinct typed question type, while storing answer keys in dedicated private tables.** Do not overload the current four-option data with fake options, and do not store typed answers in public content.
+
+1. Extend the allowed question-type domain with a single explicit type such as `fill_blank`. Keep existing `knowledge`, `word_definition` and `chinese_translation` rows unchanged.
+2. Amend the question-bank constraints and `validate_quiz_question_bank_row` trigger with mutually exclusive branches:
+   - Existing multiple-choice types continue to require exactly four unique options and one valid `correct_option_id`.
+   - `fill_blank` requires a valid single-blank prompt, no options and no multiple-choice correct-option ID. All existing language, status, provenance, source lesson, difficulty and revision checks remain in force.
+3. Add a private bank-key table, proposed name `private.quiz_typed_answer_keys`, keyed by the bank question ID and tied to the current bank revision. Store one canonical expected answer and a bounded array of explicitly reviewed accepted alternatives. Keep the answer language inherited from the bank row, not client-supplied.
+4. Add a private per-session snapshot table, proposed name `private.quiz_session_typed_answer_keys`, keyed by the corresponding `quiz_session_questions.id`. At session creation, copy the canonical answer, accepted alternatives and answer-language/revision identity into this table. The snapshot is immutable for the lifetime of the session, even if the source bank row is later edited or retired.
+5. Extend `private.quiz_session_questions` with a nullable typed correctness field (for example `typed_is_correct boolean`). Reuse the existing `answered_at` field. For typed rows, `selected_option_id` remains NULL; for multiple-choice rows, the current selected-option behaviour remains unchanged. Make option/correct-option snapshot columns nullable only for `fill_blank`, and update the row validation trigger to enforce the correct per-type shape. Do not relax constraints for existing question types.
+6. Preserve the existing question/session ownership, local-date, reservation, source-composition, difficulty and question-count invariants. The existing 10/15/20 session sizes and one-point-per-question score model do not change.
+
+The migration must inspect and preserve the actual bank primary/unique keys and foreign-key behaviour before writing the final DDL. The design above does not assume that a revision can be added to a foreign key unless the required unique key exists.
+
+### 16.3 Session creation and immutable snapshot lifecycle
+
+- The existing authenticated start-session implementation remains the only entry point. Its selection query can include eligible `fill_blank` rows only when the exact learning-language/difficulty readiness threshold from Phase 1 is met (20 approved, distinct typed items for that language/difficulty).
+- Keep the existing question composition, topic-diversity, daily reservation, no-repeat and session-count rules. Typed items occupy an ordinary one-point slot; they do not increase the session length.
+- Snapshot the prompt, translation prompt, language metadata, explanation and answer key in the same transaction that creates the session question. The answer key snapshot is written only to the private snapshot table.
+- Do not join the live bank to evaluate an in-progress session. All evaluation uses the immutable per-session key snapshot, so later editorial changes cannot change a learner's score.
+- If the session creation transaction cannot create a complete eligible set and all required snapshots, roll the entire transaction back. Do not create a partially populated session.
+
+### 16.4 Typed-answer save/evaluation RPC
+
+Add a separate narrow authenticated RPC, proposed public wrapper `save_my_quiz_typed_answer` and private implementation `private.save_my_quiz_typed_answer_impl`. Keep the existing multiple-choice `save_my_quiz_answer` signature and behaviour intact.
+
+Input contract:
+- Session UUID, question ID, current position and one raw answer string. The server derives user identity, answer language, question type and expected answers from owned database rows.
+- Reject unauthenticated callers, null identifiers, invalid positions, strings over 128 Unicode code points after trimming, and invalid/empty answers. Do not echo the submitted value in errors.
+- Validate that the question belongs to the specified session and caller, is a `fill_blank` item, and that the session is still `in_progress`.
+
+Transaction and evaluation:
+1. Lock the owned `quiz_sessions` row with `FOR UPDATE`, matching the existing save and submit lifecycle. This serialises answer edits against final submission.
+2. Lock or read the matching session-question and private answer-key snapshot only after session ownership and state have been established.
+3. Apply exactly the Phase 1 normalisation on the server: NFC; trim and collapse whitespace; English/Malay locale-independent Unicode case-fold; Simplified Chinese case-sensitive; no NFKC, diacritic stripping, punctuation rewriting, transliteration, fuzzy matching or semantic inference.
+4. Compare against the canonical answer and explicitly curated alternatives from the session snapshot.
+5. Persist only `typed_is_correct` and `answered_at`. Never persist raw input, its normalised form, a digest/hash, or a submitted-answer JSON object.
+6. Update `quiz_sessions.current_position/updated_at` as the existing save RPC does.
+7. Return the ordinary active payload. It may confirm that the question is answered, but must not return correctness, the canonical answer, accepted alternatives, or any derived value that reveals correctness.
+
+A subsequent save replaces the prior correctness result. If the user leaves the input blank, the UI should treat it as unanswered and not call the save RPC; the server must reject empty strings rather than recording an answered-but-empty response.
+
+### 16.5 Active payload, resume and completed review
+
+**Active/resume payload (`p_include_review=false`):**
+- May return prompt, translation prompt, question type, answer language, position, question ID and an answered boolean/status.
+- Must not return `typed_is_correct`, canonical answer, alternatives, normalised answer strings, explanation or any answer-key table fields.
+- Do not restore typed raw input. A resumed typed item is presented as answered-but-text-not-restored, with clear UI copy that re-entry is required to replace/confirm it. The server retains the saved correctness result until a new answer replaces it or the session is submitted.
+- The payload must not reveal correctness through conditional fields, error messages, different response shapes, or timing-dependent client behaviour.
+
+**Completed review:**
+- Keep the existing owner-verified completed review endpoint and gate.
+- Only after the session is completed and ownership is verified may the review payload include the canonical expected answer, the persisted correctness result and the existing explanation snapshot.
+- Return the canonical expected answer only. Do not return the full accepted-alternative list.
+- For multiple-choice rows, preserve the existing review fields and behaviour.
+- An abandoned or in-progress session must never obtain answer keys through the review function, payload helper or an alternate RPC path.
+
+### 16.6 Final submission and scoring
+
+- Change the answered count to use the existing `answered_at IS NOT NULL` state (or an equally explicit per-type answered predicate), not only `selected_option_id IS NOT NULL`; otherwise typed questions would be permanently counted as unanswered.
+- Compute the correct count with mutually exclusive type-aware logic:
+  - multiple-choice: selected option equals the snapshotted correct option ID;
+  - fill-blank: `typed_is_correct IS TRUE`.
+- Enforce exactly one answered state per question and reject malformed rows (for example, a typed row with a selected option or an MC row with typed correctness).
+- Preserve the existing server-owned score, percentage rounding, session completion and `public.learning_activity_log` allowance transaction. Any failure must roll back both score and completion/allowance changes.
+- Preserve idempotent completed-session submission behaviour. A second submit on a completed session returns the already-completed review result, never re-evaluates against the current bank.
+
+### 16.7 Security, grants, privacy and abuse controls
+
+- Keep both new answer-key tables in the non-exposed `private` schema, with RLS enabled and no direct anon/authenticated Data API grants. Do not add broad policies.
+- Public RPC wrapper: invoker security, empty search_path, execute granted only to authenticated and revoked from anon/PUBLIC as appropriate. Private implementation: SECURITY DEFINER only where required by the established private-table pattern, empty search_path, fully qualified object references, explicit `auth.uid()`, owner/session/question checks, and no dynamic SQL.
+- Restrict direct execute on private implementation/helper functions. Run Supabase security and performance advisors after any eventual migration.
+- Bound raw input at the API boundary and in the database function. Do not include input in exception messages, notices, structured details, application logs, analytics, telemetry or debugging output. Avoid logging request bodies in any client/server proxy.
+- **Logging verification is a release gate:** an RPC argument is necessarily transmitted to the backend. The current read-only audit did not establish whether Supabase API gateway, Postgres statement logging, platform diagnostics or retained log exports capture function arguments. Before implementation is declared privacy-complete, inspect current project logging settings and test representative requests against available logs. If raw arguments are captured, change the transport/logging design before release; do not claim “no raw answer logs” based only on not writing an application log.
+- Do not store a hash of the answer as a substitute: short vocabulary answers are vulnerable to dictionary enumeration and the Phase 1 contract requires no raw/derived response persistence.
+- Apply per-session ownership and state checks on every call. Do not trust client-supplied user ID, answer language, correctness, score, question type, session status or accepted answers.
+- Existing account deletion must cascade/remove both bank/session snapshot data where applicable and all user-linked session correctness state. Bank content is not user data; session snapshots are deleted with the owning session.
+
+### 16.8 Concurrency and transaction rules
+
+- Both MC save and typed save lock the same session row before updating the question; submit already locks that row. Keep lock acquisition order consistent: session row first, then session-question row, then typed key snapshot.
+- Submit and save therefore serialize. If submit wins, later save sees completed status and fails. If save wins, submit sees the committed latest answer state.
+- Start-session daily allowance/advisory locking and question reservation uniqueness remain unchanged.
+- Ensure typed snapshot creation, session question creation and daily reservation are one transaction. Any duplicate question, missing key, stale revision or incomplete snapshot aborts session creation.
+- Keep transactions short; no network calls or external language services inside SQL transactions.
+
+### 16.9 Required test matrix before Phase 4 is complete
+
+**Schema/content integrity**
+- Existing MC rows validate unchanged; typed rows require no options/correct-option ID and exactly one blank marker.
+- Missing/duplicate answer-key rows, stale revisions, empty/overlength answers, duplicate alternatives after normalisation and invalid language codes are rejected.
+- Snapshot keys remain unchanged after bank edits/revisions and survive resume; deleting the session removes its snapshots.
+
+**RPC authorization and leakage**
+- Anonymous call denied; authenticated owner succeeds; another account cannot save, submit or review the session.
+- Question from another session, wrong type, wrong session, completed session and abandoned session all fail safely.
+- Inspect active/start/resume/history payloads, errors, HTML/JS/browser storage and network responses for canonical answers, alternatives, correctness and raw typed text.
+- Verify review rejects in-progress/abandoned/foreign sessions and returns canonical expected answer only after completed owner check.
+- Confirm private tables have no direct Data API grants and wrappers have least-privilege execute grants.
+
+**Matching and lifecycle**
+- English/Malay case-fold and NFC/whitespace rules; Chinese case sensitivity; punctuation exactness; curated alternatives; reject fuzzy, partial, token-order, pinyin and Traditional-character substitutions.
+- Re-edit replaces correctness; no answer text restored after resume; answered state survives resume; empty response cannot be submitted.
+- Submit refuses any unanswered question; score counts MC and typed items correctly at 10/15/20 sizes; percentages and allowance semantics remain unchanged.
+- Concurrent save-vs-submit tests prove serialisation and no post-completion edits; duplicate submit remains idempotent.
+- Account deletion removes user-linked correctness/snapshots and existing history remains isolated.
+
+**Regression and operations**
+- Existing English, Chinese and Malay Quiz bank selection, translation binding, question composition, daily reservations, allowance, history, review and account isolation continue to pass.
+- Test all three languages and each difficulty independently against the Phase 1 readiness threshold.
+- Verify logs do not retain raw answer arguments before declaring privacy acceptance.
+- Run security/performance advisors and verify indexes on all new foreign keys and lookup paths.
+
+### 16.10 Migration and rollout sequence (design only)
+
+1. Implement on a dedicated U3.1 feature branch only after Phase 2 design approval; do not modify `main`.
+2. Write and review a forward-only migration with additive tables/columns first. Update existing validation triggers/constraints in the same migration so old MC rows remain valid. No Live or staging DB work is authorised by this design.
+3. Deploy code that can read old MC sessions and new typed sessions; ensure old active sessions remain compatible and do not become invalid.
+4. Seed/approve typed bank content only after Phase 5 content validation. Do not make a language/difficulty eligible before the 20-question readiness gate passes.
+5. Test migrations, RPCs, grants, logs and concurrency against an explicitly approved non-production database. Staging DB use still requires separate owner approval.
+6. Do not expose a preview until Phase 5 is complete and Phase 6 internal verification passes. Live migration, production deployment and main merge each require explicit owner approval under the standing rules.
+7. Rollback planning must preserve completed Quiz history. Prefer disabling typed selection and rolling forward a corrective migration over dropping snapshots or rewriting completed results. Never delete user Quiz records as a rollback shortcut.
+
+### 16.11 Phase 2 outcome and open implementation checks
+
+The architecture is now specified sufficiently to plan Phase 3/4 implementation. The key compatibility requirement is that existing MC semantics stay unchanged while the new type has an independent answer-key snapshot and save/evaluation path.
+
+Before writing the migration, implementation must verify:
+- exact current question-bank primary/unique constraints and revision semantics;
+- exact question-bank and session-question trigger/check definitions and all start-session implementations (English, Chinese, Malay);
+- exact wrapper grants and function dependency graph;
+- exact user/session deletion cascades;
+- current Supabase logging configuration and whether RPC arguments are captured;
+- whether the Unicode case-fold implementation available in PostgreSQL exactly matches the approved locale-independent contract. If not, implement a deterministic, tested server-side function without introducing an external paid service.
+
+**Phase 2 outcome:** secure Quiz architecture design completed; no application, staging or production resource changed. The owner-approved Phase 5/6 preview gate and all production approval gates remain binding. Phase 3 Lessons integration and Phase 4 Quiz implementation remain blocked until the owner reviews/approves this technical design.
