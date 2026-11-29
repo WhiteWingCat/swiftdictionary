@@ -155,3 +155,14 @@ Cross-version U2.3/U2.7 browser jobs, other compatibility checks and Cloudflare 
 - Production `delete-account` Edge Function v1 is deployed and source-reviewed, but the full deletion lifecycle remains untested because no disposable production user and safe invocation token are available. No real account has been deleted.
 - Malaysian PDPA/privacy, controller/contact, retention and incident-response governance remains an owner/legal follow-up. The 16+ gate is a self-attestation, not independent age verification or legal certification.
 - No main merge or Cloudflare Pages production app deployment has occurred at this checkpoint.
+
+## Latest U3.1 release verification checkpoint — 29 November 2026, 11:58 UTC
+
+- Owner approved completing the remaining U3.1 work and merging to main.
+- Feature branch head is `1514f17a01dd4936c5e7a339b4d5a3bf78a36a09`; PR #22 is open/unmerged; main remains `a303ed30cce32f271e10369783caa45103e579ae`.
+- U3.1 content/security/integration checks passed 164/164; Chromium 16+ age-gate tests passed 3/3. Cloudflare build-routing guard, U2.6 ACL and U2.9 English dictionary QA passed. Quiz DB foundation PostgreSQL job passed; local Supabase Auth/RPC integration remains queued. U2.5 Flashcards static/functional checks passed and its Chromium job is in progress; U2.3 and U2.7 cross-version checks remain queued.
+- Live Supabase recheck: 441 approved typed Quiz rows, 441 matching private answer keys, 441 language-matched keys, zero age confirmations; both private key tables have RLS enabled, no direct policies, and no SELECT grants for anon/authenticated. All 24 U3.1 migration ledger entries are present.
+- `delete-account` Edge Function v1 is ACTIVE with JWT verification. Full deletion lifecycle was not exercised because no disposable production user and safe invocation credential are available; no real account has been deleted.
+- The earlier Quiz DB integration migration error was traced to a staging-only QA helper revoke assumption and corrected to be environment-safe. A second test assumption that every Quiz question had four options was corrected for typed rows (`options = null`). Latest-head rerun is the source of truth.
+- README and in-app What's New 3.1.0 are updated on the feature branch. README status will be refreshed on main after merge.
+- Remaining caveats: PostgREST's configured exposed-schema list is not readable through the authorized connected tools; no grant changes were made. Malaysian PDPA/privacy governance remains owner/legal follow-up. No production Pages app deployment has yet occurred.
