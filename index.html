@@ -2547,7 +2547,7 @@ async function completeLesson(x){
         document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=false);
       }finally{ls.completing=false;}
     }
-    function closeLesson(){el("lessonReader").hidden=true;ls.active=null;renderLessons();showPage("lessons");}
+    function closeLesson(){el("lessonReader").hidden=true;ls.active=null;ls.typedDrafts=[];ls.practiceLastChecked=[];renderLessons();showPage("lessons");}
     el("lessonBack").onclick=closeLesson;el("lessonTopicFilter").onchange=e=>{ls.topic=e.target.value;renderLessons();};
     document.querySelectorAll("[data-difficulty]").forEach(b=>b.onclick=async()=>{ls.difficulty=b.dataset.difficulty;ls.topic="all";document.querySelectorAll("[data-difficulty]").forEach(x=>x.classList.toggle("active",x===b));el("lessonReader").hidden=true;el("lessonLibrary").hidden=false;try{await loadLessonProgress();renderLessons();}catch(e){el("lessonStatus").textContent=e.message;}});
     async function initialiseLessons(){try{await loadLessonProgress();await loadLessonAllowance();renderLessons();}catch(e){el("lessonCards").textContent=e.message;}}
@@ -2559,6 +2559,7 @@ async function completeLesson(x){
     function showPage(page, updateHash = true, options = {}) {
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
       if (page === "lessonDetail" && !currentUser) page = "lessons";
+      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
       if (!pageIds[page]) page = "dictionary";
       if (updateHash && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
       Object.entries(pageIds).forEach(([key,id]) => document.getElementById(id).hidden = key !== page);
@@ -4151,7 +4152,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       const requestedCourse=event.detail?.learningLanguage||quizEl("courseSelect").value||course;
       const quizCourseSwitchRequest=++quizCourseSwitchRequestId;
       ls.topic="all";
-      if(lessonDetailWasOpen){ls.active=null;el("lessonReader").hidden=true;showPage("lessons");}
+      if(lessonDetailWasOpen){ls.active=null;ls.typedDrafts=[];ls.practiceLastChecked=[];el("lessonReader").hidden=true;showPage("lessons");}
       applyLearningCourseAvailability();
       // A course switch changes the Quiz catalogue, not just its labels.
       // Drop any session/result snapshot tied to the previous course so it
