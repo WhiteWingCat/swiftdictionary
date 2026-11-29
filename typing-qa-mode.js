@@ -174,9 +174,23 @@
     }catch(_){}
   }
   function watch() {
-    enableForAllowlistedAccount();
-    const original=ctx.onAuthReady;
-    if(typeof original==="function")original(enableForAllowlistedAccount);
+    let checks=0;
+    const poll=window.setInterval(()=>{
+      checks++;
+      if(ctx.getClient?.() && ctx.getUser?.()){
+        window.clearInterval(poll);
+        enableForAllowlistedAccount();
+        ctx.getClient().auth.onAuthStateChange((event)=>{
+          if(["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event)){
+            window.setTimeout(()=>{
+              const button=document.getElementById("swiftTypingQaButton");
+              if(!ctx.getUser?.()){if(button)button.hidden=true;return;}
+              enableForAllowlistedAccount();
+            },0);
+          }
+        });
+      }else if(checks>=60)window.clearInterval(poll);
+    },500);
     document.getElementById("quizRefresh")?.addEventListener("click",enableForAllowlistedAccount);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch,{once:true});
