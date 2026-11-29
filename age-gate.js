@@ -7,6 +7,7 @@
   const POLICY_VERSION = "2026-11-29-v1";
   let activeDialog = null;
   let returnFocus = null;
+  const pendingChecks = new Map();
 
   function ensureDialog() {
     if (activeDialog) return activeDialog;
@@ -92,7 +93,7 @@
     target?.focus?.();
   }
 
-  async function ensure(user, client) {
+  async function ensureInternal(user, client) {
     if (!user?.id || !client) return false;
 
     const { data, error } = await client
@@ -119,7 +120,7 @@
           dialog.decline.disabled = true;
           dialog.status.textContent = "Checking your account confirmation…";
           try {
-            const allowed = await ensure(user, client);
+            const allowed = await ensureInternal(user, client);
             finish(allowed);
           } catch {
             dialog.confirm.disabled = false;
@@ -195,6 +196,15 @@
         }
       };
     });
+  }
+
+  function ensure(user, client) {
+    if (!user?.id || !client) return Promise.resolve(false);
+    const existing = pendingChecks.get(user.id);
+    if (existing) return existing;
+    const pending = ensureInternal(user, client).finally(() => pendingChecks.delete(user.id));
+    pendingChecks.set(user.id, pending);
+    return pending;
   }
 
   window.SwiftAgeGate = Object.freeze({ ensure, policyVersion: POLICY_VERSION });
