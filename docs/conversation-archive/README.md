@@ -6,6 +6,8 @@
 - [U3.0 Phase 2 Malay Dictionary batch 04](2026-11-26-update-3-0-phase-2-dictionary-batch-04.md) — records 54 additional unique Malaysian Standard Malay headwords, 177 total headwords/199 senses/398 support-translation drafts, CI alias-collision corrections and final 39/39 architecture/content test success; Malay remains inactive and human review is pending.
 # SwiftDictionary conversation archive
 
+- [U3.1 Phase 5 Quiz selector integration checkpoint (2026-11-29)](2026-11-29-u3-1-phase-5-quiz-selection-checkpoint.md) — records the 20-item threshold-gated session selector, preservation of session composition/reservations, 119/119 regression success, and the remaining Quiz content-bank requirement.
+
 - [U3.1 Phase 5 multilingual content checkpoint (2026-11-29)](2026-11-29-u3-1-phase-5-multilingual-content-checkpoint.md) — records original Lesson typing content for English (11), Simplified Chinese (10) and Malaysian Standard Malay (10), localized prompts/hints, 118/118 regression success, and remaining Quiz content/selection work.
 
 - [Supabase leaked-password protection plan blocker (2026-11-28)](2026-11-28-supabase-leaked-password-protection-plan-blocker.md) — verifies the organisation is on the Free tier, the current app uses Google OAuth only, and records the Pro-plan upgrade and Auth-setting verification gate.
