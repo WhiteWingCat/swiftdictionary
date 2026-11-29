@@ -807,3 +807,8 @@ Added direct matcher assertions for Chinese full expressions: `十二个月` and
 ### Phase 6 — broad database and browser regression completion
 
 Broad Quiz database foundation workflow `46244742567` completed successfully on `505faf4`: PostgreSQL Quiz DB foundation and Local Supabase Auth/RPC integration both passed. Authenticated Chromium Quiz runtime: 26 passed; signed-out Flashcards/Preferences: 7 passed; permanent Lessons allowance/Daily Learning: 2 passed; Chinese dictionary/pinyin/category/course switching: 6 passed. The previously blocked Malay end-to-end test now passes after the test waits for the async Learning Guide and dismisses it. Local Supabase security advisor passed with `--fail-on error`, and disposable services stopped successfully. U2.5/U2.6/U2.7/U2.9 cross-version workflows passed on `508c30f`; U2.3 remains in progress. A fresh broad DB run for `508c30f` is underway. U3.1 latest regression remains green at 150/150; latest Pages preview `https://ccc1adc5.swiftdictionary.pages.dev` deployed successfully.
+
+
+### Phase 6 — all cross-version checks passed
+
+On latest head `508c30f225cf5a8c357a9e58318eb759347e5071`, U2.3/U2.5/U2.6/U2.7/U2.9 cross-version workflows all passed. U3.1 regression passed 150/150; Cloudflare routing guard and Pages deployment passed. Staging server normalizer accepts full Chinese `十二个月`/`星期二` and complete English/Malay sentence responses, and rejects the partial `二` for both Chinese questions. Full Quiz DB foundation/Local Supabase Auth+RPC workflow passed on test-equivalent `505faf4` (26 Quiz, 7 Flashcards/Preferences, 2 Lessons allowance/Daily Learning, 6 Chinese dictionary browser checks); the fresh latest-head run remains in its authenticated Chromium Quiz step.
