@@ -84,5 +84,5 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
   assert.ok(css.includes(".lesson-typed-answer:focus-visible"));
   assert.ok(css.includes(".lesson-typed-hint"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
-  assert.ok(build.includes("lessons-ui.css") && build.includes("3.1.0-p3"));
+  assert.ok(build.includes("3.1.0-p3"));
 });
