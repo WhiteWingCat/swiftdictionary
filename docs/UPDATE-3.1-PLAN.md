@@ -766,3 +766,8 @@ The U3.1 CI initially exposed one test-only mismatch: the Quiz integration test 
 ### Phase 6 checkpoint — Chinese translation-variant audit
 
 A read-only audit of approved Chinese Quiz items with one-character keys found two further partial-answer records in the Chinese→Malay support variant. Added migration `20261129251000_swiftdictionary_update_3_1_chinese_malay_complete_expression_answers.sql` and applied it only to staging (`ivatvkfrtifgfheeaelj`, ledger `20261129084040`). All four English/Malay-support variants now use `十二个月` and `星期二`, with matching pinyin. The remaining one-character Chinese answers are intentional character/grammar/classifier exercises. Latest-head U3.1 regression run `46243704506` passed (Lesson 12/12, Quiz 14/14, architecture/content 144/144); Cloudflare build-routing guard `46243704524` passed. Cross-version workflows remain in progress/queued, and latest Pages deployment confirmation remains outstanding.
+
+
+### Phase 6 deployment and cross-version regression update
+
+Latest commit `dabc3adff30f033a24874c22c77ef32880554f6b` has a successful Cloudflare Pages deployment on the actual `swiftdictionary` project: `https://8f224427.swiftdictionary.pages.dev` (branch preview `https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev`). The obsolete `swiftdictionary-testing` Workers Builds failure notification is separate and not the Pages deployment. U2.3/U2.5/U2.6/U2.7/U2.9 cross-version checks have passed. Quiz database foundation workflow `46243704484` is still executing authenticated Chromium Quiz tests; signed-out Flashcards/Preferences, Lessons allowance, Chinese Dictionary and local Supabase advisor steps remain queued. Owner browser/IME/accessibility acceptance and PDPA/security review remain open.
