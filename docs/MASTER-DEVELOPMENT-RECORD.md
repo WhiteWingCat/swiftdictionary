@@ -5,7 +5,7 @@
 > **Repository:** https://github.com/WhiteWingCat/swiftdictionary  
 > **Last consolidated:** 2026-11-29 (U3.0 is complete with 3.0.1 merged to production `main`; U3.1 owner-feedback implementation, staging verification and refreshed Pages preview are recorded at the end of this document. Production verification caveats for 3.0.1 remain unchanged.)  
 **Current baseline:** SwiftDictionary Update 3.0.1 — Malay Course Reliability Hotfix — merged to `main` on 2026-11-29 at `34a62af35440cfc4399016eb3583f8da56c7b3a3`. The current `main` README documents the 3.0.0 three-language expansion and 3.0.1 hotfix. Cloudflare Pages production deployment is not independently confirmed in the current handover; verify it before claiming deployment success. Verify the Live Supabase migration ledger before any future database operation.  
-**Current work:** Update 3.1 implementation — Fill-in-the-Blank typing for Lessons and Quiz across English, Simplified Chinese and Malaysian Standard Malay. The seven-item owner feedback batch is implemented on `feature/update-3.1-phase-5-content`; staging database verification and the refreshed Cloudflare Pages preview are complete. Planning and technical record: `docs/UPDATE-3.1-PLAN.md`. U3.1 remains pre-release and awaits owner re-test/acceptance; production deployment is not authorised.  
+**Current work:** Update 3.1 — multilingual Fill-in-the-Blank typing for Lessons and Quiz. The latest owner feedback correction batch is implemented on `feature/update-3.1-phase-5-content`; the Chinese complete-expression correction is applied and verified on isolated staging. The latest feature head is `f5862fca00affd2053a1a539442d114983e4b046`. The earlier U3.1 CI run passed before the final migration/cache-bust commits; fresh final-head regression and refreshed Pages deployment confirmation remain pending. PR #22 remains review-only and unmerged. Planning and technical record: `docs/UPDATE-3.1-PLAN.md`. U3.1 remains pre-release; production deployment and Live migration are not authorised.  
 **Record status:** U3.0 development/release milestone is complete with 3.0.1 merged to `main`. U3.1 is staged for owner re-test on a review-only, unmerged PR. Main, production Supabase, production Cloudflare configuration, README and What's New remain unchanged. Remaining U3.1 gates are owner acceptance, Malaysia PDPA/security review, explicit merge approval and the separately approved production migration.
 
 ## 1. Project identity and goals
@@ -5775,3 +5775,75 @@ The obsolete `swiftdictionary-testing` Workers webhook continues to produce fail
 ### Remaining gates
 
 The refreshed preview is ready for owner re-test. Focus on Chinese IME composition, Chinese pinyin accuracy/alignment, translation blanks, full-sentence typing across courses and the third-failure Lesson answer reveal. Fix any new feedback on the feature branch. Owner acceptance and Malaysia PDPA/security review remain required before any merge or production migration. Do not merge PR #22 or modify main, production Supabase, README, What's New or production Cloudflare without explicit approval.
+
+
+## 2026-11-29 — U3.1 answer-length, review and save-feedback corrections
+
+
+After testing the latest staging preview, the owner reported:
+1. Some typing questions appeared to accept only a single word/character even when the complete answer should be a multi-character or multi-word expression, particularly in Chinese.
+2. Completed Quiz review should compare the learner's submitted text with the expected answer.
+3. Replace the English-course example name "Maya" with another name; suggested examples included Isabella, Jay, Gloria and Steven.
+4. After saving a Quiz typed answer, show: "Answer has been saved. You can type again to change the answer."
+The owner also asked to proceed into the next planned phase, identified as validation and regression.
+
+## Implementation
+
+Work continued on `feature/update-3.1-phase-5-content`; review-only PR #22 remains open and unmerged.
+
+- Corrected Chinese permanent Lesson typing item `zh-b-time-01`: the prompt now asks for the complete expression `十二个月`, rather than inserting only `二` into a sentence that already supplied `十` and `个月`.
+- Corrected `zh-b-time-02`: the prompt now asks for the complete weekday `星期二`, rather than only `二`.
+- Replaced the English Lesson example's "Maya" with "Isabella".
+- Confirmed the Lesson input is a text input with a 256-character HTML cap and the deterministic validator accepts up to 128 Unicode code points; it is not restricted to one word or one Chinese character. The input presentation has a responsive minimum width and expands to its container.
+- Quiz review now displays separate "Your answer" and "Expected answer" blocks for typed questions.
+- Quiz typed responses are retained only in the active page's in-memory state so the immediate post-submission review can show what the learner entered. Raw responses are not added to the database or persisted to browser storage. If the user opens a historical review in a later page session, the raw submitted text is unavailable by design; the review indicates that limitation and still shows the expected answer.
+- After a successful typed-answer save, the Quiz status message now reads: "Answer has been saved. You can type again to change the answer." The saved text is restored into the input from the in-memory state, allowing edits and another save.
+- Bumped typing script cache versions to U3.1 p6 in the HTML and Cloudflare Pages build routing so the updated content is not hidden by an older cached asset.
+
+## Quiz content correction and staging migration
+
+The same two Chinese time questions existed in the private Quiz bank and needed a separate server-side correction. Added:
+- `supabase/migrations/20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql`
+
+The additive migration temporarily moves the two approved bank rows to draft, updates their private answer keys while the bank rows are draft (the existing validator intentionally prevents editing approved keys), updates the learning/translation prompts and pinyin, then re-approves the rows. Existing issued session snapshots remain immutable; newly issued sessions use the corrected prompt and canonical answer.
+
+Applied only to staging project `ivatvkfrtifgfheeaelj`. Staging migration ledger records version `20261129083627`, name `swiftdictionary_update_3_1_chinese_complete_expression_answers`. A read-only verification query returned:
+- `u31-zh-beg-005`: prompt `一年有{{blank}}。`, expected answer `十二个月`.
+- `u31-zh-beg-006`: prompt `星期一的下一天是{{blank}}。`, expected answer `星期二`.
+Both rows are approved and include aligned English prompts and Chinese pinyin.
+
+No production Supabase project was modified.
+
+## Source commits
+
+Feature branch `feature/update-3.1-phase-5-content`, in order:
+- `9ac34099a2df4d933e7835c6c01acc6a7d96ae87` — Quiz review comparison, transient submitted-answer cache and save confirmation.
+- `469723434a3640d836c44c3ad516ac361acb69fd` — complete-expression Chinese Lesson items and Isabella name.
+- `8f7de839d060dee39180b9d2fe1436ec28fb894b` — Lesson typing regression assertions.
+- `e9d6f1d71bded9bcd33104e1eb9b3f4df77df228` — Quiz review/save feedback regression assertions.
+- `04169db37ff133a20fc74a282548fe128c0dd87c` — Chinese Quiz complete-expression migration.
+- `4fa8d50290402e81af971e8d773e6b06e92acb6b` — typing asset cache version updates in HTML.
+- `223fbbd9c3995131cb9f9abc65f02b694537a2e1` — Pages build cache-busting rule for the Lesson typing content.
+- `f5862fca00affd2053a1a539442d114983e4b046` — Quiz migration regression assertions; latest recorded branch head at archive time.
+
+## Validation evidence and limits
+
+- GitHub Actions U3.1 Quiz typing integration regression run `46243174627` passed on the earlier feedback-fix commit `e9d6f1d71bded9bcd33104e1eb9b3f4df77df228`; all job steps passed, including Lesson typing, secure Quiz integration, Malay Quiz bank checks and full architecture/content regression.
+- Cloudflare build-routing guard run `46243174670` passed on that same tested head.
+- The later Quiz database migration, cache-bust changes and final migration assertion commit were made after that run. A fresh CI result for the latest head `f5862fca00affd2053a1a539442d114983e4b046` was not available at archive time. Do not treat the earlier green run as proof that the latest commits passed.
+- The staging SQL migration applied successfully. A direct staging query verified the exact two approved prompts, expected answers and pinyin.
+- The branch preview's refreshed deployment for the latest commit has not yet been independently confirmed.
+- Real browser retesting of the new comparison UI, save/edit cycle, Chinese IME behaviour, mobile layout and language/translation switching remains pending owner confirmation.
+
+## Phase 6 regression scope
+
+Continue Phase 6 against the consolidated branch head:
+- Run U3.1 syntax, Lesson, Quiz, content, architecture, Cloudflare build-routing and all existing major-version regression workflows.
+- Check all Chinese Lesson typing items for answer-length/prompt scope mismatches, not only the two corrected examples.
+- Check Chinese Quiz typed prompts and their private canonical keys, including all difficulty and translation variants; retain the 128-code-point cap and verify full expressions are accepted.
+- Verify answer comparison for correct and incorrect typed Quiz responses; verify historical reviews degrade clearly without persisting raw answers.
+- Verify saved answers remain editable, including after navigating away/back within the active session where supported; ensure the confirmation is announced accessibly.
+- Verify English, Chinese and Malay course switching, translation-language switching, pinyin, IME composition, mobile widths, screen-reader status feedback, allowance/session lifecycle, account isolation and no-answer-key leakage.
+- Verify the new migration in staging and run authenticated session issuance/save/submit/review checks for the corrected Chinese questions.
+- Confirm the refreshed Cloudflare Pages branch preview routes to staging project `ivatvkfrtifgfheeaelj`.
+
