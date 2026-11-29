@@ -1029,3 +1029,16 @@ PR #22 remains open and unmerged. No production main update or Cloudflare Pages 
 - README was refreshed on `main` in commit `7c3543fcc6f465848c930a269dbb630848f6d35d`, including current release status and authoritative U3.1 migration facts. In-app What's New `data/release-notes.json` is at version 3.1.0 and was included in the squash merge.
 - Cloudflare Pages is expected to deploy from the main update, but the deployment completion has not been independently confirmed through the available tools. Production app deployment must not be claimed as verified.
 - Outstanding caveats remain documented: PostgREST exposed-schema configuration could not be read through the available authorized tools; the production delete-account lifecycle was not exercised with a disposable production account; Malaysian PDPA/privacy governance remains owner/legal follow-up. No real account was deleted, no age confirmation was recorded, and no private-schema grants were broadened.
+
+
+### Follow-up — Update 3.1.1 Daily Application reader hotfix (29 November 2026)
+
+- Owner reported a live production failure when starting Daily Application: `Cannot read properties of null (reading 'questions')`, followed by a page scroll lock. Owner requested a patch to `main` as Update 3.1.1.
+- U3.1.0 had already been merged to `main` in PR #22. This is a separate focused hotfix branch: `fix/update-3.1.1-daily-application-reader`.
+- Diagnosis: `resolveSessionContent()` returned null when a saved session content ID did not match the current language-package catalogue; the Chinese-course Daily Application path did not use the fallback. The reader then dereferenced `content.questions`. Reader setup applied the body scroll lock before all rendering had completed, so a setup exception could strand it.
+- Implemented same-ID fallback preservation, same-topic active-course recovery for Daily Application, pre-open question validation, reader-boundary validation, and failure cleanup that hides/clears the stale reader and restores body scrolling.
+- Added focused regression tests for content recovery, null/questionless validation, scroll-lock ordering and cleanup. Updated the U3.1 workflow trigger/path filters, Daily Learning cache version, README and What's New 3.1.1.
+- PR #23: https://github.com/WhiteWingCat/swiftdictionary/pull/23. Latest recorded head at the time of this note: `c52ea3d3fcb1a635894c66fa4c53ac0532ee10d4`.
+- Latest-head GitHub Actions checks were still running at the checkpoint. Do not claim CI, preview, merge or production deployment success until each is verified.
+- No Supabase migration or production database change is required. No new personal data or tracking is introduced.
+- Archive: [2026-11-29 Update 3.1.1 Daily Application reader hotfix](conversation-archive/2026-11-29-u3-1-1-daily-application-reader-hotfix.md).
