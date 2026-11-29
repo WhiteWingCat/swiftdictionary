@@ -829,8 +829,23 @@
       return word?{...word,id:session.content_id,title:word.word||word.title,example:examples[0],examples:examples.slice(1),zh:word.definitionZh}:((session.status==="completed"||isChineseLearningCourse())?null:fallback);
     }
     const pools={daily_topic:dailyTopicPool(),daily_application:dailyApplicationPool()};
-    const item=(pools[activityType] || []).find(item => item.id === session.content_id);
-    return item || ((session.status==="completed"||isChineseLearningCourse())?null:fallback);
+    const pool=pools[activityType] || [];
+    const item=pool.find(item => item.id === session.content_id);
+    if(item) return item;
+    // A session can outlive a content-package refresh. Keep the exact selected
+    // item when its ID still matches; otherwise recover an item from the same
+    // topic in the active course instead of returning null to the reader.
+    if(fallback && fallback.id===session.content_id) return fallback;
+    if(activityType==="daily_application"){
+      const sameTopic=pool.find(candidate=>candidate.topicId===session.topic_id
+        && Array.isArray(candidate.questions) && candidate.questions.length>0);
+      if(sameTopic) return {...sameTopic,id:session.content_id,topicId:session.topic_id||sameTopic.topicId};
+    }
+    if(activityType==="daily_topic"){
+      const sameTopic=pool.find(candidate=>candidate.topicId===session.topic_id);
+      if(sameTopic) return {...sameTopic,id:session.content_id,topicId:session.topic_id||sameTopic.topicId};
+    }
+    return null;
   }
 
   async function loadDailyData() {
@@ -1109,8 +1124,21 @@
       const session = Array.isArray(data) ? data[0] : data;
       if (!session) throw new Error("The daily activity session could not be opened.");
       const content = resolveSessionContent(activityType,session,selected);
+      if(!content || (activityType==="daily_application" && (!Array.isArray(content.questions) || content.questions.length===0))){
+        throw new Error("This Daily Application is temporarily unavailable. Please refresh Daily Learning and try again.");
+      }
       renderReader(activityType,content,session);
     } catch (error) {
+      // A failed open must never leave a stale modal or page scroll lock behind.
+      const reader=byId("dailyActivityReader");
+      if(reader && !reader.classList.contains("open")){
+        reader.hidden=true;
+        reader.classList.remove("closing");
+        reader.setAttribute("aria-hidden","true");
+        reader.innerHTML="";
+        readerState=null;
+        document.body.style.overflow="";
+      }
       byId("dailyLearningStatus").textContent = error.message || "The activity could not be opened. Please try again.";
     } finally {
       if (button) { button.disabled = false; button.textContent = button.dataset.label || "Start / Resume"; }
@@ -1118,6 +1146,11 @@
   }
 
   function renderReader(activityType,content,session,existingState=null,options={}) {
+    if(!content || !session || !activityMeta[activityType]) throw new Error("The daily activity content could not be loaded.");
+    if((activityType==="daily_application" || activityType==="daily_revision")
+      && (!Array.isArray(content.questions) || content.questions.length===0)){
+      throw new Error("This activity has no available questions. Please refresh Daily Learning and try again.");
+    }
     const reader = byId("dailyActivityReader");
     if(reader.parentElement!==document.body)document.body.appendChild(reader);
     const isDiscovery = activityType === "daily_discovery";

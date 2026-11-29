@@ -7,12 +7,14 @@ on:
       - feature/update-3.1-phase-3-lessons
       - feature/update-3.1-phase-4-quiz
       - feature/update-3.1-phase-5-content
+      - fix/update-3.1.1-daily-application-reader
     paths:
       - "index.html"
       - "age-gate.js"
       - "tests/browser/u3-1-age-gate.spec.js"
       - "build.sh"
       - "lessons-ui.css"
+      - "daily-learning.js"
       - "lesson-typing-practice.js"
       - "quiz-typing-practice.js"
       - "supabase/migrations/**"
@@ -28,6 +30,7 @@ on:
       - main
     paths:
       - "index.html"
+      - "daily-learning.js"
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"

@@ -1,3 +1,18 @@
+# SwiftDictionary Update 3.1.1 — Daily Application Reader Hotfix
+
+> **Hotfix candidate (2026-11-29):** Fixes Daily Application startup when a saved session's content ID no longer resolves in the active language package. The reader now recovers matching active-course content where possible, rejects missing question sets before opening, and restores page scrolling if opening fails. This hotfix introduces no database migration or new personal-data processing. Merge/deployment status is tracked separately from the 3.1.0 release below.
+
+## Update 3.1.1 — Daily Application reliability
+
+- Prevents the `Cannot read properties of null (reading 'questions')` failure when a Daily Application session cannot be resolved to its current content record.
+- Recovers a valid question set from the active course and matching topic when the original content ID is unavailable after a content-package refresh.
+- Validates Daily Application content before opening the reader; unavailable content now produces a recoverable refresh message rather than a runtime exception.
+- Ensures failed reader startup clears stale modal state and restores page scrolling.
+- Adds regression coverage for content recovery, pre-open question validation and scroll-lock cleanup.
+- No Supabase schema, migration, allowance, account, or personal-data changes are introduced.
+
+---
+
 # SwiftDictionary Update 3.1.0 — Multilingual Typing
 
 > **Current main release (2026-11-29):** Update 3.1.0 has been squash-merged to `main` as commit `aa93b15bbb0f39189504b3dd7cc21c0aeef7f063`. Cloudflare Pages is the production deployment platform; the merge-triggered deployment is expected, but its completion has not yet been independently confirmed.
