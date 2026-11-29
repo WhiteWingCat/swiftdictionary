@@ -2201,7 +2201,7 @@ function lessonTypedPractice(x){
 function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
 function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
-    const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
+    const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],typedFailedAttempts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
     const el=id=>document.getElementById(id);
     const chineseLessonData=window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
     const lessons=()=>{
@@ -2256,6 +2256,8 @@ function lessonTopicKey(x){
       return (isChineseCourse() || isMalayCourse()) ? (x.topic_id || "") : lessonField(x,"topic");
     }
     function renderLessons(){
+      const lessonsIntro=document.querySelector("#lessonsPage .learning-banner .page-intro");
+      if(lessonsIntro)lessonsIntro.textContent=course==="zh"?(translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."):(course==="ms"?"Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.":"Build English skills through guided explanations, examples and short practice.");
       const topic=el("lessonTopicFilter");
       const currentLessons=lessons();
       const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
@@ -2305,7 +2307,7 @@ function lessonTopicKey(x){
       if(!preservePractice||!Array.isArray(ls.typedDrafts)||ls.typedDrafts.length!==typedQs.length)ls.typedDrafts=typedQs.map((q,i)=>selectedTypedAnswers[i]??"");
       if(!preservePractice||!Array.isArray(ls.practicePassed)||ls.practicePassed.length!==practiceTotal)ls.practicePassed=Array.from({length:practiceTotal},()=>false);
       if(!preservePractice||!Array.isArray(ls.practiceFirstTry)||ls.practiceFirstTry.length!==practiceTotal)ls.practiceFirstTry=Array.from({length:practiceTotal},()=>null);
-      if(!preservePractice||!Array.isArray(ls.practiceAttemptCounts)||ls.practiceAttemptCounts.length!==practiceTotal){ls.practiceAttemptCounts=Array.from({length:practiceTotal},()=>0);ls.practiceLastChecked=Array.from({length:practiceTotal},()=>null);ls.practiceIncorrectAttemptCount=0;ls.practiceRetryCount=0;}
+      if(!preservePractice||!Array.isArray(ls.practiceAttemptCounts)||ls.practiceAttemptCounts.length!==practiceTotal){ls.practiceAttemptCounts=Array.from({length:practiceTotal},()=>0);ls.practiceLastChecked=Array.from({length:practiceTotal},()=>null);ls.typedFailedAttempts=Array.from({length:typedQs.length},()=>0);ls.practiceIncorrectAttemptCount=0;ls.practiceRetryCount=0;}
       const zh=translationLanguage==="zh";
       const examples=lessonExpandableGroup(lessonField(x,"examples"),(s,extra)=>'<div class="lesson-example lesson-expandable-item"'+(extra?' data-expandable-extra hidden':'')+'>'+lessonRenderText(s)+'</div>',zh);
       const explanationValue=lessonField(x,"explanation");
@@ -2395,6 +2397,7 @@ function lessonTopicKey(x){
         }
         const correct=result.correct,submittedValue=result.normalized;
         ls.typedDrafts[i]=input.value;
+        if(!correct)ls.typedFailedAttempts[i]=(ls.typedFailedAttempts[i]||0)+1;
         if(ls.practiceFirstTry[stateIndex]===null){
           ls.practiceFirstTry[stateIndex]=correct;ls.practiceAttemptCounts[stateIndex]=1;ls.practiceLastChecked[stateIndex]=submittedValue;
           if(!correct)ls.practiceIncorrectAttemptCount++;
@@ -2404,7 +2407,7 @@ function lessonTopicKey(x){
         }
         ls.practicePassed[stateIndex]=correct;
         input.setAttribute("aria-invalid",correct?"false":"true");
-        feedback.textContent=correct?lessonTypingCopy("Correct — well done.","正确，做得好！","Betul — bagus!"):lessonTypingCopy("Not quite. Try again.","还不正确。请再试一次。","Belum tepat. Cuba lagi.");
+        feedback.textContent=correct?lessonTypingCopy("Correct — well done.","正确，做得好！","Betul — bagus!"):(ls.typedFailedAttempts[i]>=3?lessonTypingCopy("Not quite. Correct answer: ","还不正确。正确答案是：","Belum tepat. Jawapan yang betul: ")+q.answer:lessonTypingCopy("Not quite. Try again.","还不正确。请再试一次。","Belum tepat. Cuba lagi."));
         feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
         const hint=el("lessonTypedHint"+i);
         if(!correct&&hint)hint.hidden=false;
@@ -3532,7 +3535,7 @@ async function completeLesson(x){
       const heroStat=page.querySelector(".quiz-home-hero-stat span");if(heroStat)heroStat.textContent=quizT("questions per session","每场题目数");
       const sessionLabel=page.querySelector(".quiz-session-label");if(sessionLabel)sessionLabel.textContent=quizT("IN PROGRESS","进行中");
       set("#quizHeading","Quiz","测验");
-      set(".learning-banner .page-intro","Test your understanding with mixed-topic questions. There is no timer and no pass or fail.","通过不同主题的问题检验你的理解。测验没有计时，也没有通过或不通过的判定。");
+      set(".learning-banner .page-intro",course==="zh"?"Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended. There is no timer.":"Test your understanding with mixed-topic questions. There is no timer and no pass or fail.",course==="zh"?"通过不同主题的问题练习中文。建议使用中文键盘。测验没有计时。":"通过不同主题的问题检验你的理解。测验没有计时，也没有通过或不通过的判定。");
       set("#quizRefresh","Refresh","刷新");
       set("#quizChineseUnavailable h2","Quiz is unavailable for this learning language","当前学习语言暂不提供测验");
       set("#quizChineseUnavailable p","Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.","当前版本尚未提供所选学习语言的测验内容。翻译语言偏好会独立保留。");
