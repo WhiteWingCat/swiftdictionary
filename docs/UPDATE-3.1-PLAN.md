@@ -612,3 +612,28 @@ Phase 4's Quiz SQL migration remains source-only and has not been executed or pa
 ### 19.4 Boundaries
 
 No staging/Live database, production schema, migration ledger, user data, Cloudflare deployment, preview, main branch, README or What's New was changed. The no-preview-before-Phase-5-and-Phase-6-verification rule remains binding.
+
+
+### 19.5 Quiz threshold-gated selection integration (2026-11-29 checkpoint)
+
+The Phase 5 feature branch has advanced to `feature/update-3.1-phase-5-content`, current tested head `2b0c7cc100f8826b51043c1d63fb6c23f5fc0107` (based on Phase 4 head `f82e870de850e9a9858bdd881ba084dd531e6a27`).
+
+The existing U3.1 Quiz migration source now defines `private.apply_typed_quiz_questions(uuid)` and routes both public `start_my_quiz` overloads through it for newly created sessions. The helper:
+- requires at least 20 distinct approved typed questions for the exact learning-language, translation-language and source-difficulty combination, linked to active permanent lesson catalogue rows;
+- replaces a small portion (20%, minimum one when eligible slots exist) of eligible `knowledge` questions with typed items having the same source difficulty and topic;
+- preserves question count, source-difficulty composition, topic distribution, word-definition and Chinese-translation question slots, daily reservations and same-day no-repeat rules;
+- locks the owner session before session-question rows, is idempotent when a typed question is already present, and relies on the Phase 4 private answer-key snapshot trigger.
+
+The legacy one-argument public start wrapper now routes English through the current language-aware private start implementation before applying the helper.
+
+**Quiz content is not seeded yet.** The helper is intentionally dormant until the corresponding approved bank reaches the threshold. Phase 5 still requires 20 distinct approved typed Quiz items per language/difficulty and each supported translation variant, with private answer keys, plus content and selection validation. No Quiz keys are placed in browser-loaded content.
+
+### 19.6 Verification and remaining gates
+
+GitHub Actions run `46229269929` passed on head `2b0c7cc100f8826b51043c1d63fb6c23f5fc0107`:
+- Lesson typing tests: 8/8.
+- Quiz typing tests: 8/8.
+- Full architecture/content suite: 119/119.
+- Syntax checks, existing Malay Quiz bank validation and Cloudflare build-routing checks: passed.
+
+The SQL migration remains source-only and has not been parsed or executed against Postgres. No authenticated RPC/session-issuance runtime test, real-browser/device/IME/accessibility test or end-to-end raw-answer logging verification was performed. No staging or Live database was accessed. Main remains unchanged at `a303ed30cce32f271e10369783caa45103e579ae`. No preview or deployment was created.
