@@ -790,3 +790,10 @@ A broad Quiz database foundation run failed in an existing Malay end-to-end brow
 A PR-wide audit found residual `Maya` references in the English Quiz seed and Chinese/Malay support overlays. Corrected all affected Lesson/Quiz examples and support translations to `Isabella`, added migration `20261129253000_swiftdictionary_update_3_1_english_typing_example_name_correction.sql`, and applied it only to staging project `ivatvkfrtifgfheeaelj`. Verified all three approved English Quiz variants now use Isabella and added a cross-file regression assertion.
 
 Latest head `eefe1616690173efd6ee6d9f97065c7b8af553f0`: U3.1 run `46244567080` passed (Lesson 12/12, Quiz 19/19, architecture/content 149/149); latest Pages deployment succeeded at `https://f2087ded.swiftdictionary.pages.dev`. U2.3/U2.6/U2.7/U2.9 cross-version checks passed on preceding head `f299e50`; U2.5 and broad Quiz DB foundation are still being rerun/verified on latest head. Manual owner browser/IME/accessibility and PDPA/security review remain outstanding.
+
+
+### Phase 6 — asynchronous guide test hardening and latest-head CI
+
+The Learning Guide is displayed asynchronously after account-scoped preferences load. Updated the end-to-end browser test to wait up to 8 seconds for the modal, verify the expected guide text, dismiss it, and confirm hidden before clicking a lesson. This is a test fixture fix only; first-entry guide behaviour is intentional.
+
+Latest head `505faf4f4b3c9fc6f3fe62f6890d32c4a5e9dd30`: U3.1 regression `46244742604` passed (Lesson 12/12, Quiz 19/19, architecture/content 149/149); Cloudflare routing guard `46244742729` passed. Latest Pages preview succeeded at `https://b2c09841.swiftdictionary.pages.dev`. U2.3/U2.6/U2.7/U2.9 are in progress on this head; U2.5 and Quiz database foundation are queued. A previous Quiz database foundation run remains in its authenticated Chromium test step and is delaying the latest queued run. Staging permission check confirms no anon schema usage and zero direct SELECT grants to anon/authenticated across 16 private tables; INFO RLS lints are private-schema notices only. Continue until remaining regression workflows conclude.
