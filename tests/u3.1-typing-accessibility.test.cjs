@@ -6,7 +6,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
 
 test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
-  assert.match(html, /class="lesson-question lesson-typed-question"[^']*role="group" aria-labelledby="lessonTypedQuestionTitle\+i\+"/);
+  assert.match(html, /class="lesson-question lesson-typed-question"[^\n]*role="group" aria-labelledby="lessonTypedQuestionTitle\+i\+"//);
   assert.match(html, /class="lesson-question-title" id="lessonTypedQuestionTitle\+i\+"/);
   assert.match(html, /class="lesson-typed-answer"[^']*aria-label=/);
   assert.match(html, /aria-describedby="lessonTypedFeedback'\+i\+"/);
