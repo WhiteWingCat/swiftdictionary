@@ -120,3 +120,38 @@ Cross-version U2.3/U2.7 browser jobs, other compatibility checks and Cloudflare 
 - Checked current Supabase documentation for an alternative to Dashboard navigation. Supabase documents a Management API read endpoint, `GET /v1/projects/{ref}/postgrest`, which returns the effective `db_schema` (exposed schemas) setting and requires `data_api_config_read` permission. The connected Supabase tool set does not include this endpoint/action or expose a Management API token with that permission. The existing `get_project` action returns project metadata only. No authorized route is available in this session to call the endpoint.
 - Do not attempt further Dashboard navigation, direct unauthenticated API calls, or SQL grant changes. Mark private-schema exposure as unverified and skip until an authorized configuration-read capability is available. No schema/grant change was made.
 - The current feature head is `149d0195d128bb74033d035307865b6c17467c24`. Latest U3.1 suite and age-gate browser tests passed. U2.3 local Auth and PostgreSQL subtests passed, with its Chromium smoke still in progress; U2.7 PostgreSQL subtest passed, with its Chinese Lessons browser suite in progress; U2.5 static checks passed with Chromium browser test in progress. Quiz DB foundation remains pending with no job started.
+
+
+## Release-readiness follow-up — Live Quiz typing migration and release approval (29 November 2026)
+
+### Owner authorization
+- Owner explicitly approved finishing the remaining U3.1 work and pushing it to `main`, requiring README, What's New and Live Supabase migration.
+- This is release authorization, not legal advice or a certification that all Malaysian/global privacy obligations have been satisfied.
+
+### Live Supabase Quiz typing migration
+- Applied all 23 remaining U3.1 Quiz typing migrations to production project `pzymiesazmpyvnfvsbsc`; the 16+ age-attestation migration was already present.
+- Verified 24 U3.1 migration entries in the Live migration ledger.
+- Because Supabase's migration action assigns a remote version ID at apply time, source migration filenames were renamed to match the exact Live version IDs. This keeps future migration pushes from attempting to replay already-applied SQL.
+- Verified 441 approved typed Quiz questions and 441 private canonical answer keys. The bank covers English, Simplified Chinese and Malaysian Standard Malay across Beginner, Intermediate and Advanced, with the supported translation pairs.
+- The age-confirmation table contains zero rows; no production user was used to test Quiz or age-gate writes.
+- Typed answer keys remain in private tables with RLS enabled and no direct policies. No `private` schema grants were changed.
+
+### Staging QA cleanup
+- Removed the temporary owner-approved U3.1 staging-only unlimited Lesson/Quiz allowance exemption after owner preview QA.
+- Follow-up SQL count returned zero remaining U3.1 QA exemption rows.
+- Staging QA answer helper RPCs remain non-executable by `authenticated`.
+
+### CI root-cause correction
+- The corrected Quiz database workflow first exposed a migration revocation script that assumed staging-only QA RPCs existed in production/local bootstrap. The migration was made environment-safe by revoking only when each helper exists.
+- The next integration attempt exposed a legacy test assumption that every Quiz question contains an options array. New typed questions intentionally have `options = null`; the existing authenticated Quiz test was corrected to guard JSON array access and avoid treating a typed item as a four-option item.
+- Latest feature head at this checkpoint: `98785ac3777240ac63126df603332dc751558b2d`. The latest U3.1, Quiz DB/Auth, cross-version browser and routing runs were queued/pending; final CI status must be appended after completion.
+
+### README and What's New
+- Updated `README.md` on the feature branch to describe the owner-approved 3.1.0 release and record production migration status plus remaining operational caveats.
+- Updated `data/release-notes.json` so the in-app What's New content no longer describes the release as a staging candidate.
+
+### Remaining operational caveats
+- PostgREST's configured exposed-schema list is still unverified because the connected tools do not provide the authorized Management API configuration read. No grant changes were made.
+- Production `delete-account` Edge Function v1 is deployed and source-reviewed, but the full deletion lifecycle remains untested because no disposable production user and safe invocation token are available. No real account has been deleted.
+- Malaysian PDPA/privacy, controller/contact, retention and incident-response governance remains an owner/legal follow-up. The 16+ gate is a self-attestation, not independent age verification or legal certification.
+- No main merge or Cloudflare Pages production app deployment has occurred at this checkpoint.
