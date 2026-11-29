@@ -7,7 +7,7 @@ const gate = readFileSync("age-gate.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261129260000_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
 
 test("age gate loads before the main app can hydrate an account", () => {
-  assert.ok(index.indexOf('age-gate.js?v=3.1.0-age1') < index.indexOf("async function refreshAccount"));
+  assert.ok(index.indexOf('age-gate.js?v=3.1.0-age2') < index.indexOf("async function refreshAccount"));
   assert.match(index, /SwiftAgeGate\.ensure\(nextUser, supabaseClient\)/);
   assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
 });
