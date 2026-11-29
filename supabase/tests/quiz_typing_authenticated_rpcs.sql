@@ -5,12 +5,14 @@ begin;
 
 insert into auth.users(id) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),
- ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb')
+ ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee')
 on conflict(id) do nothing;
 
 insert into public.user_preferences(user_id,learning_language,translation_language,timezone) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','zh','en','Asia/Kuala_Lumpur'),
- ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','ms','en','Asia/Kuala_Lumpur')
+ ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','ms','en','Asia/Kuala_Lumpur'),
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','en','ms','Asia/Kuala_Lumpur')
 on conflict(user_id) do update set
  learning_language=excluded.learning_language,
  translation_language=excluded.translation_language,
@@ -18,13 +20,15 @@ on conflict(user_id) do update set
 
 insert into public.user_entitlements(user_id,plan_code,status) values
  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','premium','active'),
- ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','premium','active')
+ ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','premium','active'),
+ ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','premium','active')
 on conflict(user_id) do update set
  plan_code='premium',status='active',valid_from=null,valid_until=null;
 
 insert into auth.sessions(id,user_id,created_at,not_after) values
  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',now(),now()+interval '1 hour'),
- ('dddddddd-dddd-4ddd-8ddd-dddddddddddd','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',now(),now()+interval '1 hour')
+ ('dddddddd-dddd-4ddd-8ddd-dddddddddddd','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',now(),now()+interval '1 hour'),
+ ('ffffffff-ffff-4fff-8fff-ffffffffffff','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',now(),now()+interval '1 hour')
 on conflict(id) do update set
  user_id=excluded.user_id,created_at=excluded.created_at,not_after=excluded.not_after;
 
@@ -35,12 +39,17 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true);
 select set_config('request.jwt.claims','{"sub":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa","session_id":"cccccccc-cccc-4ccc-8ccc-cccccccccccc"}',true);
 insert into u31_quiz_test_payload
-select 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','cccccccc-cccc-4ccc-8ccc-cccccccccccc',public.start_my_quiz('beginner');
+select 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','cccccccc-cccc-4ccc-8ccc-cccccccccccc',public.start_my_quiz('beginner','zh','en');
 
 select set_config('request.jwt.claim.sub','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',true);
 select set_config('request.jwt.claims','{"sub":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","session_id":"dddddddd-dddd-4ddd-8ddd-dddddddddddd"}',true);
 insert into u31_quiz_test_payload
-select 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','dddddddd-dddd-4ddd-8ddd-dddddddddddd',public.start_my_quiz('beginner');
+select 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','dddddddd-dddd-4ddd-8ddd-dddddddddddd',public.start_my_quiz('beginner','ms','en');
+
+select set_config('request.jwt.claim.sub','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',true);
+select set_config('request.jwt.claims','{"sub":"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee","session_id":"ffffffff-ffff-4fff-8fff-ffffffffffff"}',true);
+insert into u31_quiz_test_payload
+select 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','ffffffff-ffff-4fff-8fff-ffffffffffff',public.start_my_quiz('beginner','en','en');
 reset role;
 
 do $test$
