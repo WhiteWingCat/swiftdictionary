@@ -320,3 +320,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-11-29 — U3.1 Phase 5 content completion and Phase 6 staging verification](2026-11-29-u3-1-phase-5-completion-and-phase-6-staging-verification.md) — records the 420-question multilingual Quiz bank, Malay support overlays, six staging migrations, authenticated RPC verification, security checks and remaining Cloudflare preview gate.
 
 - [2026-11-29 — U3.1 staging-only typing QA mode](2026-11-29-u3-1-phase-5-completion-and-phase-6-staging-verification.md) — follow-up covering the no-write multilingual Quiz QA panel, account-specific staging allowance extension, preview deployment and pending owner allowlist activation.
+
+- [2026-11-29 — U3.1 owner feedback fixes and refreshed staging preview](2026-11-29-u3-1-owner-feedback-fixes-and-staging-preview.md) — records the seven owner feedback fixes, 441 approved Quiz typing records and private keys, pinyin/blank/sentence QA, staging-only migrations, CI and latest Cloudflare Pages preview.
