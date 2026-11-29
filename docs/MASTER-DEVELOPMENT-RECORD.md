@@ -5555,3 +5555,18 @@ Phase 0 read-only inspection was completed against current application `main` an
 - Existing test source includes `scripts/quiz/validate-quiz-frontend.mjs` and Node `node:test` suites. Tests were inspected but not run in this session; no test pass is claimed.
 
 Phase 0 design conclusions and remaining Phase 1 product decisions are recorded in `docs/UPDATE-3.1-PLAN.md` Section 14. No U3.1 feature branch, app code, migration or staging deployment was created. Continue with Phase 1 after owner approval of the interaction/validation contract. The owner-approved staging preview gate (not before Phase 5 and successful Phase 6 verification) remains binding.
+
+
+## 2026-11-29 — U3.1 Phase 1 interaction and validation contract
+
+The owner approved the Phase 0 recommended defaults. The detailed contract is in Section 15 of 'docs/UPDATE-3.1-PLAN.md'. Highlights:
+
+- Shared one-blank accessible typing interaction; separate Lesson and Quiz evaluators.
+- Lessons retain unlimited retries; optional authored hint appears after first incorrect attempt; no hint penalty.
+- Quiz allows edits until one final submission, provides no pre-submit correctness/hints, gives typed items the same one-point weight, and reveals answers only in completed owner-verified review.
+- Raw typed text is transient only. Quiz evaluates on the server and persists only correctness/answered state; resumed sessions require re-entry to edit an answer whose text is intentionally not stored.
+- Deterministic NFC/whitespace matching; English/Malay case-fold, Chinese case-sensitive; punctuation inside answers remains exact; only explicitly curated alternatives accepted. No fuzzy, synonym, stemming, transliteration or semantic grading.
+- Lesson typed mode readiness: at least 10 approved items across 3 lesson units per language. Quiz typed mode readiness: at least 20 approved distinct items per language/difficulty so a 20-question session can be filled without repeats. These thresholds gate only typed questions, not a course/dictionary.
+- Quiz answer keys and accepted alternatives remain private; no direct private-table grants; authenticated owner-bound RPC; no raw answer logs/telemetry; no new allowance or recurring service cost.
+
+Phase 1 changed documentation only. Phase 2 secure Quiz architecture design is next. The owner-approved no-preview-before-Phase-5 and Phase-6 verification gate and all production approval gates remain binding.
