@@ -54,16 +54,19 @@
     const ids = new Set();
     const lessonIds = new Set();
     let count = 0;
+    let duplicateId = false;
     for (const lesson of lessons) {
       if (!lesson || typeof lesson.id !== "string" || !Array.isArray(lesson.typedPractices)) continue;
       for (const item of lesson.typedPractices) {
-        if (!validateItem(item, language) || ids.has(item.id)) continue;
+        if (!validateItem(item, language)) continue;
+        if (ids.has(item.id)) { duplicateId = true; continue; }
         ids.add(item.id);
         lessonIds.add(lesson.id);
         count++;
       }
     }
-    return {ready:count>=10 && lessonIds.size>=3,count,lessonCount:lessonIds.size,reason:count>=10&&lessonIds.size>=3?null:"below-readiness-threshold"};
+    const ready = !duplicateId && count>=10 && lessonIds.size>=3;
+    return {ready,count,lessonCount:lessonIds.size,reason:duplicateId?"duplicate-question-id":ready?null:"below-readiness-threshold"};
   }
 
   function approvedForLesson(lesson, language) {
