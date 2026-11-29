@@ -25,6 +25,7 @@ test("Quiz typing input has a programmatic label and an announced save/status me
   assert.match(html, /Answer has been saved\. You can type again to change the answer\./);
   assert.match(html, /答案已保存。你可以继续输入以更改答案。/);
   assert.match(html, /Jawapan telah disimpan\. Anda boleh menaip semula untuk mengubah jawapan\./);
+  assert.match(html, /quizStatus\(quizTypingT\("Answer has been saved/);
 });
 
 test("Typing controls retain visible keyboard focus and reduced-motion support", () => {
