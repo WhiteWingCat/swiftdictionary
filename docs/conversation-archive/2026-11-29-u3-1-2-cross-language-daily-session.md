@@ -66,3 +66,8 @@ Rechecked PR #24 head `c29ba73f2704134b452b181711db5e82f773ada9` directly. All 1
 PR #24 remains open and mergeable. The branch preview deployed successfully. No Supabase migration or production database mutation is required. No merge or production deployment has occurred.
 
 PR #25 was also rechecked at `e6708d42fe0738258887760f2e422b92843bb36d`; its application-relevant checks and Cloudflare Pages preview passed, with only the same retired Workers Builds failure. However, PR #25 is based on the same older main as PR #24 and overlaps README/build/workflow files. It must be rebased and retested after PR #24 is merged, preserving the 3.1.2 release entry, cache-busting version and U3.1.2 workflow trigger.
+
+
+## Owner approval and merge — 2026-11-29
+
+Owner approved the planned sequence. PR #24 was squash-merged into `main` as `adfb776296965404d85e2b2a591136cae5a791f0`. The cross-language session fix is now part of the production branch. No Live Supabase migration was required. The merge-triggered Cloudflare Pages production deployment still needs independent confirmation.
