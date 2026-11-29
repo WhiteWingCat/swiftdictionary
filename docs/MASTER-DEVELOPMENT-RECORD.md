@@ -5763,14 +5763,14 @@ Security advisor review after the QA setup reports the pre-existing private-sche
 
 ### CI and current Pages preview
 
-- U3.1 Quiz typing integration regression passed on commit `277f9d093440418f7a8566cb881b9b5ee863d254`.
+- U3.1 Quiz typing integration regression passed on commit `99973c6d8e9875f3896a362b37b7d99690300392`.
 - Cloudflare build-routing guard passed on the same commit.
 - Active Cloudflare Pages project `swiftdictionary` reported **Deploy successful** for that commit.
-- Deployment URL: https://9cb5d998.swiftdictionary.pages.dev
+- Deployment URL: https://6dcc3e7c.swiftdictionary.pages.dev
 - Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
 - Review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) remains open and unmerged.
 
-The obsolete `swiftdictionary-testing` Workers webhook continues to produce failed/in-progress notices on its retired project; it is not the active Pages deployment. Other legacy GitHub workflows were still completing at this checkpoint, so only the U3.1 and Cloudflare checks above are claimed as passed.
+The obsolete `swiftdictionary-testing` Workers webhook continues to produce failed/in-progress notices on its retired project; it is not the active Pages deployment. A legacy Chromium workflow exposed a Lessons intro localization regression for an English learning course with Chinese support language; this was corrected on commit `99973c6d8e9875f3896a362b37b7d99690300392`. U3.1 and Cloudflare routing checks passed on that head. The U2.5 browser rerun and unrelated legacy workflows were still completing at this checkpoint, so only the named U3.1 and Cloudflare checks are claimed as passed.
 
 ### Remaining gates
 
