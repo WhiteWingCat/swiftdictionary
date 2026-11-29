@@ -4,7 +4,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const migration = fs.readFileSync(path.join(root, "supabase/migrations/20261129130000_swiftdictionary_update_3_1_quiz_typing_intermediate_content.sql"), "utf8");
+const migrationDirectory = path.join(root, "supabase", "migrations");
+const migrationFileNames = fs.readdirSync(migrationDirectory);
+function readMigration(stableName) {
+  const fileName = migrationFileNames.find(name => name.endsWith("_" + stableName + ".sql"));
+  assert.ok(fileName, "Missing migration source: " + stableName);
+  return fs.readFileSync(path.join(migrationDirectory, fileName), "utf8");
+}
+const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_intermediate_content");
 
 function readSeedSections() {
   const sections = [];
@@ -82,7 +89,7 @@ test("Intermediate Quiz answer keys remain server-side and are not copied into c
 });
 
 test("Chinese Quiz feedback migration provides complete pinyin and sentence-typing sets", () => {
-  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129180000_swiftdictionary_update_3_1_chinese_typing_feedback.sql"),"utf8");
+  const migration = readMigration("swiftdictionary_update_3_1_chinese_typing_feedback");
   assert.equal((migration.match(/\('u31-zh-(?:beg|int|adv)-\d{3}'/g)||[]).length,60);
   assert.equal((migration.match(/'u31-zh-sentence-(?:en|ms)-00[123]'/g)||[]).length,12);
   assert.ok(migration.includes("prompt_pinyin"));
@@ -97,7 +104,7 @@ test("Chinese sentence typing prompt uses full-sentence placeholder guidance", (
 });
 
 test("duplicate Quiz typing examples are replaced with distinct contexts", () => {
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129190000_swiftdictionary_update_3_1_duplicate_quiz_content_replacements.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_duplicate_quiz_content_replacements");
   assert.ok(migration.includes("u31-ms-beg-001"));
   assert.ok(migration.includes("Pada pukul 1.00 tengah hari"));
   assert.ok(migration.includes("u31-zh-beg-001"));
@@ -106,20 +113,20 @@ test("duplicate Quiz typing examples are replaced with distinct contexts", () =>
 });
 
 test("all previously missing Chinese Quiz knowledge prompts receive pinyin", () => {
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129200000_swiftdictionary_update_3_1_complete_chinese_quiz_pinyin.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_complete_chinese_quiz_pinyin");
   assert.equal((migration.match(/\('zh-en-/g)||[]).length,69);
-  const fixes=fs.readFileSync(path.join(root,"supabase/migrations/20261129210000_swiftdictionary_update_3_1_chinese_pinyin_quality_fix.sql"),"utf8");
+  const fixes=readMigration("swiftdictionary_update_3_1_chinese_pinyin_quality_fix");
   assert.ok(fixes.includes("gǎndào gāo ______"));
   assert.ok(fixes.includes("fùchū de rènkě"));
   assert.ok(fixes.includes("fāshēng de bǐ yùqī wǎn"));
 });
 test("Quiz translation and answer contexts are tightened across English and Malay", () => {
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129203000_swiftdictionary_update_3_1_translation_context_and_ambiguity.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_translation_context_and_ambiguity");
   assert.ok(migration.includes("indefinite article before the vowel-sound word"));
   assert.ok(migration.includes("fixed English expression “pay attention”"));
   assert.ok(migration.includes("Aina menyiram pokok di halaman"));
   assert.ok(migration.includes("At night, my younger sibling reads a few pages"));
-  const restore=fs.readFileSync(path.join(root,"supabase/migrations/20261129204500_swiftdictionary_update_3_1_malay_prompt_restore.sql"),"utf8");
+  const restore=readMigration("swiftdictionary_update_3_1_malay_prompt_restore");
   assert.ok(restore.includes("Untuk meminta izin masuk ke sebuah bilik"));
 });
 
@@ -133,7 +140,7 @@ test("Chinese sentence Quiz questions have Malay support overlays", () => {
   assert.ok(html.includes("malay-learning-support-translations.js?v=3.1.0-p3"));
 });
 test("typed Quiz snapshots preserve pinyin and include three Chinese Beginner sentence items", () => {
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129230000_swiftdictionary_update_3_1_typed_quiz_pinyin_and_sentence_mix.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_typed_quiz_pinyin_and_sentence_mix");
   assert.ok(migration.includes("v_candidate.prompt_pinyin"));
   assert.ok(migration.includes("v_candidate.explanation_pinyin"));
   assert.ok(migration.includes("then 3"));
@@ -142,9 +149,9 @@ test("typed Quiz snapshots preserve pinyin and include three Chinese Beginner se
 
 
 test("full-sentence Quiz typing has at least three approved items per course and supported translation", () => {
-  const chinese=fs.readFileSync(path.join(root,"supabase/migrations/20261129180000_swiftdictionary_update_3_1_chinese_typing_feedback.sql"),"utf8");
-  const englishMalay=fs.readFileSync(path.join(root,"supabase/migrations/20261129240000_swiftdictionary_update_3_1_english_malay_sentence_typing.sql"),"utf8");
-  const selector=fs.readFileSync(path.join(root,"supabase/migrations/20261129232000_swiftdictionary_update_3_1_all_course_sentence_typing.sql"),"utf8");
+  const chinese=readMigration("swiftdictionary_update_3_1_chinese_typing_feedback");
+  const englishMalay=readMigration("swiftdictionary_update_3_1_english_malay_sentence_typing");
+  const selector=readMigration("swiftdictionary_update_3_1_all_course_sentence_typing");
   for(const language of ["en","zh","ms"]) {
     assert.ok(selector.includes(language==="en"?"Write the complete English sentence:%":language==="zh"?"请完整写出这句话：%":"Tulis keseluruhan ayat bahasa Melayu:%"));
   }
