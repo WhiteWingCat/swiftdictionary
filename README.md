@@ -8,7 +8,7 @@
 
 # SwiftDictionary Update 3.1.2 — Cross-language Daily Session Hotfix
 
-> **Hotfix candidate (2026-11-29):** Fixes Daily Learning session recovery after switching learning courses. If the server resumes an unfinished activity from another language, the client safely abandons that answer-free session and requests a session for the active course. No database migration is required.
+> **Current production release (2026-11-29):** Update 3.1.2 was squash-merged to `main` as commit `adfb776296965404d85e2b2a591136cae5a791f0`; the merge-triggered Cloudflare Pages production check succeeded. Fixes Daily Learning session recovery after switching learning courses. If the server resumes an unfinished activity from another language, the client safely abandons that answer-free session and requests a session for the active course. No database migration was required.
 
 ## Update 3.1.2 — Daily Learning course-switch reliability
 
