@@ -105,4 +105,5 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.ok(body.includes("'fill_blank'"));
   assert.ok(!body.includes("typed_expected_answer"));
   assert.equal(migration.split("private.apply_typed_quiz_questions(v_session)").length-1,2);
+  assert.ok(migration.includes("private.start_my_quiz_impl(p_difficulty," + "'en'" + ",v_translation)"));
 });
