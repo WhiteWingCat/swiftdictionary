@@ -1964,3 +1964,6 @@ The previously running Quiz database foundation workflow has now completed:
 The failing test is `Malay dictionary, Dashboard favourites and permanent lesson start work end to end`. Its log confirms that the Malay course was selected, the Malay dictionary loaded, the save action ran, and Dashboard Favorite Words displayed `ada`. It then timed out later in the same scenario. The CI output did not preserve the Playwright error-context artifact, so the exact subsequent action is not yet identified. This remains an outstanding regression-test investigation; do not record the full three-step scenario as end-to-end passed solely from the earlier checkpoints.
 
 The production hotfix has already been merged at the owner's explicit request. The database migration itself and SQL foundation assertions passed. Follow-up work should isolate the failing browser step, fix the underlying UI or test setup as appropriate, and add a passing rerun. Cloudflare Pages production deployment remains unconfirmed by the available GitHub PR workflow feed.
+
+
+The failed Quiz/Auth browser job was retriggered using GitHub Actions' failed-job rerun. At the last status check it was queued; its result is pending. The production merge remains in place.
