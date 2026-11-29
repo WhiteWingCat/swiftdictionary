@@ -48,3 +48,12 @@ PR #24 is open against `main`. At latest head `c29ba73f2704134b452b181711db5e82f
 3. Merge PR #24 after verification.
 4. Confirm the production Pages deployment and update README on main.
 5. Record final evidence in the MDR and this archive.
+
+
+## Latest-head verification update — 2026-11-29
+
+PR #24 is still open and mergeable at `c29ba73f2704134b452b181711db5e82f773ada9`. All application-relevant checks passed, including the U3.1 regression, Daily Learning fix tests, browser smoke/age-gate/Chinese dictionary/Flashcards tests, Supabase Auth/RPC, PostgreSQL migration/ACL/allowance checks and Cloudflare build routing. The active Cloudflare Pages preview passed. The only failing check is the retired `swiftdictionary-testing` Workers Builds integration, which is separate from the successful Pages deployment. No database migration is required. No merge or production deployment has occurred.
+
+The separate production hygiene PR #25 is open and mergeable at `e6708d42fe0738258887760f2e422b92843bb36d`. All application-relevant checks passed, including the new production artifact pruning and architecture tests; Cloudflare Pages preview passed. Only the same retired Workers Builds integration failed. No production deployment or database change has occurred.
+
+Both PRs await explicit owner approval before merge. If approved, merge PR #24 first, then verify PR #25 against the updated main before merging the cleanup.
