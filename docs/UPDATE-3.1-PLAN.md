@@ -195,3 +195,57 @@ The owner approved the proposed Phase 0–7 development sequence and added the f
 - Keep work in manageable sequential phases and deliver one consolidated result per phase. Maintain the MDR and dated conversation archive/index at meaningful milestones.
 
 The owner has approved the development sequence only. This does not grant approval to modify production `main`, deploy production, or apply Live Supabase migrations. Existing production approval gates remain unchanged.
+
+
+## 14. Phase 0 — codebase and data audit (2026-11-29)
+
+**Status: source and production-schema audit completed; no application or database changes made.** The audit was read-only. No staging project was accessed, no production SQL was applied, and no user data was changed.
+
+### Application architecture inspected on `main`
+
+- The main application is a static website whose page markup, styles and most application logic are embedded in the approximately 4,200-line `index.html`. Lessons and Quiz are not separate application modules; the page loads supporting language/content registries, adapters, content files and feature scripts.
+- The existing shared language registry supports `en`, `zh` and `ms`. `js/languages/adapters.js` currently provides search/display behaviour, not typed-answer validation. Its general search normalisers must not be reused as answer graders.
+- `js/core/content-contracts.js` validates dictionary entries and translations, but has no Lesson-practice or Quiz typed-question contract.
+
+### Lessons findings
+
+- Lesson catalogues are loaded from language-owned static content: `data/languages/english-lessons.js`, `data/chinese-lessons.js`, `data/malay-lessons.js`, plus English and Malay expansion/translation files.
+- Current practice records use `q`, `options` and a numeric `answer` index. Malay content can hold localized objects for prompts/options; the renderer resolves those through the selected learning/translation language.
+- The browser currently renders radio options, evaluates the answer index locally, allows unlimited retries, tracks first-try/retry aggregates in memory, and calls authenticated RPCs to save completion and aggregate practice results.
+- Lesson answer keys are part of the public static content sent to the browser. This is the existing trust model; it is acceptable only for non-secure learning practice, not for protected Quiz assessment material.
+- Progress is stored separately in `public.lesson_progress`; scored summaries use `public.lesson_practice_results`; minimal attempt aggregates use `private.lesson_practice_attempts` through authenticated RPCs. The current aggregate model does not need raw response text.
+
+### Quiz findings — production schema and runtime
+
+- The frontend uses authenticated RPCs for availability, session start/resume, answer saving, submission, abandonment, history and completed review. The browser does not directly query the private Quiz tables.
+- Production private tables are `private.quiz_question_bank` (717 rows), `private.quiz_sessions`, `private.quiz_session_questions` and `private.quiz_daily_question_reservations`. All have RLS enabled. Direct `anon` and `authenticated` SELECT/INSERT/UPDATE privileges on these private Quiz tables are false; no direct table access is granted to either role.
+- The private Quiz tables have no RLS policies. This is consistent with the current deny-by-default private-schema model when combined with the absence of direct table grants and controlled RPC access; do not add broad policies as a shortcut.
+- The inspected private Quiz RPC implementations are `SECURITY DEFINER`, use an empty `search_path`, require `auth.uid()`, and scope session reads/writes to the authenticated owner. Public wrapper RPCs are invoker functions with execute granted to authenticated and not anon.
+- `private.quiz_session_payload(session_id,false)` omits correct option IDs, correctness flags and explanations. The review payload includes those fields only when `p_include_review=true`, and the review function first verifies that the session belongs to the caller and is completed. Submission computes correctness server-side from the private snapshot and enforces that all questions are answered before marking the session complete.
+- Existing Quiz behaviour: one active session per account; answers can be edited before submission; session answer selections are saved as the learner progresses; fixed session sizes are 10/15/20; final scoring and allowance completion are server-side; completed answers are available through a separate review path.
+- Current approved Quiz bank inventory from production: English 199 (114 knowledge, 15 word-definition, 70 Chinese-translation); Simplified Chinese 145; Malaysian Standard Malay 240. There are also 133 retired Chinese records. These are current live row counts, not content quality certification.
+- The current typed-answer extension should reuse the session ownership, snapshot, answer-save and submit transaction boundaries. Expected answers and accepted alternatives must remain private; the active-session payload must not disclose correctness or answer variants.
+
+### Production migration and security inspection
+
+- The production migration ledger was read successfully. Its latest entry is `20261129024527 / swiftdictionary_update_3_0_1_malay_course_runtime`, confirming that the U3.0.1 runtime migration is recorded in Live Supabase. This verifies the migration ledger only; it does not verify the Cloudflare Pages deployment.
+- Production table metadata confirms RLS is enabled for Lesson progress/results and Quiz private tables. Lesson progress policies are owner-scoped for SELECT/UPDATE and permit owner INSERT only for in-progress rows. Quiz private tables deny direct Data API access as described above.
+- The Supabase security advisor reports ten informational `RLS enabled, no policy` findings across private-schema tables, including the Quiz tables. These are consistent with the private-table access model after checking direct grants. It also reports leaked-password protection disabled; this is an existing owner-excluded item and was not changed or brought into U3.1 scope.
+- No staging database was accessed. U3.1 staging database use remains subject to explicit approval; production changes remain separately gated.
+
+### Test and implementation readiness
+
+- The repository includes a Quiz frontend validator at `scripts/quiz/validate-quiz-frontend.mjs` and Node test files using `node:test`. The validator asserts the authenticated Quiz RPC boundary, absence of direct private-table queries, session/review UI hooks and existing course-switch safeguards.
+- The audit inspected the test source but did not execute the repository test suite: this session used GitHub file inspection and read-only Supabase metadata/query access, not a checked-out local runtime. No test pass is claimed.
+- No separate root `package.json` was found at the expected path; the repository's test/run commands and complete workflow inventory still need to be confirmed from the repository's actual CI configuration before Phase 6.
+
+### Phase 0 design conclusions
+
+1. Reuse one accessible typing UI and shared input state machine, but keep separate Lessons and Quiz answer evaluators.
+2. Lesson answers may remain in the public lesson content package under the existing client-evaluated practice model. Keep progress writes and attempt aggregates minimal; do not persist raw typed responses.
+3. Quiz accepted-answer sets must live only in the private bank and immutable per-session snapshots. Add a server-side typed-answer save/evaluation path that stores only the minimum result required for later scoring/review, returns no pre-submission correctness signal, and preserves session ownership and transaction/allowance safeguards.
+4. Add an explicit typed-practice schema contract instead of overloading the current dictionary contract. The existing search normalisers are not answer validators.
+5. English, Chinese and Malay require distinct deterministic answer-normalisation tests. Chinese IME composition handling is a UI-level requirement; it must not submit when Enter merely confirms an IME candidate.
+6. Phase 1 must settle retry/resubmission, hint, punctuation, scoring, answer-reveal and content-rollout behaviour before implementation. The existing Lessons unlimited-retry and Quiz edit-until-final-submit behaviours are sensible compatibility defaults, not yet newly approved U3.1 requirements.
+
+**Phase 0 outcome:** architecture and production schema baseline are now documented. No U3.1 feature branch, application code, SQL migration or staging deployment was created. Proceed to Phase 1 only after the product contract is approved; then complete the detailed secure Quiz design before implementation.
