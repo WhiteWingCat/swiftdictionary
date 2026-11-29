@@ -5770,7 +5770,7 @@ Security advisor review after the QA setup reports the pre-existing private-sche
 - Stable branch preview: https://feature-update-3-1-phase-5-c.swiftdictionary.pages.dev
 - Review-only PR [#22](https://github.com/WhiteWingCat/swiftdictionary/pull/22) remains open and unmerged.
 
-The obsolete `swiftdictionary-testing` Workers webhook continues to produce failed/in-progress notices on its retired project; it is not the active Pages deployment. A legacy Chromium workflow exposed a Lessons intro localization regression for an English learning course with Chinese support language; this was corrected on commit `99973c6d8e9875f3896a362b37b7d99690300392`. U3.1 and Cloudflare routing checks passed on that head. The U2.5 browser rerun and U2.3 allowance/dashboard browser smoke workflow subsequently passed. U3.1, Cloudflare routing, U2.3, U2.5, U2.6, U2.7 and U2.9 checks passed; the separate Quiz database foundation workflow remained pending at handoff.
+The obsolete `swiftdictionary-testing` Workers webhook continues to produce failed/in-progress notices on its retired project; it is not the active Pages deployment. A legacy Chromium workflow exposed a Lessons intro localization regression for an English learning course with Chinese support language; this was corrected on commit `99973c6d8e9875f3896a362b37b7d99690300392`. U3.1 and Cloudflare routing checks passed on that head. The U2.5 browser rerun and U2.3 allowance/dashboard browser smoke workflow subsequently passed. U3.1, Cloudflare routing, U2.3, U2.5, U2.6, U2.7 and U2.9 checks passed; the independent Quiz database foundation job passed; its companion Local Supabase Auth/RPC integration job was still starting the disposable Supabase services at handoff.
 
 ### Remaining gates
 
