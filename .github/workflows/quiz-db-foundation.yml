@@ -200,6 +200,13 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/staging/phase3_malay_enablement.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/quiz_malay_catalog_fixture.sql"
 
+      - name: Apply U3.0.1 Malay saved-word and permanent lesson runtime hotfix
+        working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
+        run: |
+          eval "$(supabase status --output env)"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261129100000_swiftdictionary_update_3_0_1_malay_course_runtime.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/u3_0_1_malay_course_hotfix.sql"
+
       - name: Apply U3.0 secure Malay Quiz runtime migration
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
         run: |
