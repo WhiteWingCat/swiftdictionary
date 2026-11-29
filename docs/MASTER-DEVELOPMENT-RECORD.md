@@ -6,9 +6,9 @@
 
 **Last consolidated:** 2026-11-29 — Update 3.1 release authorization and Live Supabase Quiz-typing migration are recorded below.
 
-**Current baseline:** Update 3.1.0 is merged to production `main` (merge `aa93b15bbb0f39189504b3dd7cc21c0aeef7f063`; README follow-up `7c3543fcc6f465848c930a269dbb630848f6d35d`). Production Supabase has the complete U3.1 Quiz-typing schema and content migrations applied, plus the previously applied 16+ age-attestation migration. Production verification reports 441 approved typed Quiz questions and 441 private answer keys; no age confirmations are stored. The production account-deletion Edge Function v1 is deployed with JWT verification, but the lifecycle has not been tested using a disposable production account.
+**Current baseline:** Update 3.1.1 is merged to production `main` in PR #23, squash commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. README release-status follow-up: `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`. The Cloudflare Pages check for the latest main README commit completed successfully. No Supabase migration was required; the existing U3.1 Live migration state is unchanged.
 
-**Current work:** Update 3.1.1 — Daily Application reader reliability hotfix. PR #23 is open from `fix/update-3.1.1-daily-application-reader` to `main`; latest-head CI is running. The hotfix recovers missing active-course Daily Application content, validates questions before opening, and restores scroll state after failed startup. README and What's New are updated on the feature branch. No database migration or production Supabase change is required.
+**Current work:** Update 3.1.1 hotfix is merged and released to `main`. No active implementation branch remains for this issue. The U3.1.1 PR-head test matrix passed all relevant U3.1, U2.3, U2.5, U2.6, U2.7, Quiz DB, PostgreSQL, local Supabase Auth/RPC, Cloudflare build-routing and Cloudflare Pages checks. The retired Workers Builds integration still reports a failure and is not an active deployment path.
 
 **Release boundary:** No main merge or Cloudflare Pages production app deployment has occurred at this checkpoint. PostgREST private-schema exposed-list membership remains unverified because the connected tools do not expose the required Management API configuration read; no grants were changed. Production deletion lifecycle testing remains unverified because no disposable production account/token is available. Malaysian PDPA/privacy governance remains an owner/legal follow-up; the 16+ prompt is self-attestation, not independent age verification or legal certification. See `docs/UPDATE-3.1-PLAN.md` and the latest 2026-11-29 release-readiness archive.
 
@@ -6131,6 +6131,10 @@ Feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193`:
 
 
 ## 2026-11-29 — Update 3.1.1 Daily Application reader hotfix
+
+**Release result:** PR #23 was squash-merged to `main` at `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. README release-status follow-up commit: `bc03d18e5396a707a5b9af61876bb5e9bcdbe755`. The latest Cloudflare Pages check on the README commit completed successfully. No Live Supabase migration was needed.
+
+**Latest-head verification:** U3.1 typing/content/security regression passed 168/168; 16+ age-gate browser tests passed; U2.3 PostgreSQL/Auth/Chromium browser checks passed; U2.5 Flashcards checks passed; U2.6 ACL regression passed; U2.7 Chinese dictionary/Lessons/Daily Learning browser and PostgreSQL checks passed; Quiz DB foundation passed; Cloudflare build-routing passed; Cloudflare Pages preview and main checks passed. The separate retired Workers Builds integration reports failure and is ignored because Cloudflare Pages is the sole active deployment path.
 
 - Owner reported a live-site bug: starting Daily Application could throw `Cannot read properties of null (reading 'questions')` and leave page scrolling disabled.
 - Read the current U3.1 plan, Master Development Record and latest U3.1 release archives before implementation. U3.1.0 is already merged to `main`; the hotfix is isolated from the completed typing/16+ release.
