@@ -300,3 +300,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [U3.0 completion and U3.1 Fill-in-the-Blank planning](2026-11-29-u3-0-completion-and-u3-1-planning.md) — reconciles the current main-branch 3.0.1 merge, marks U3.0 complete with deployment/database verification caveats, and starts U3.1 planning with the previously owner-confirmed typing-question scope.
 
 - [U3.1 execution rules and staging-preview gate (2026-11-29)](2026-11-29-u3-0-completion-and-u3-1-planning.md) — owner approves the Phase 0–7 sequence, prohibits staging preview handoff before Phase 5 (and internal verification), and sets a time-boxed blocker policy prioritising forward progress.
+
+- [2026-11-29 — U3.1 Phase 0 codebase and data audit](2026-11-29-u3-1-phase-0-audit.md) — records the read-only application/content architecture review, production Quiz schema/RPC security boundary, current live Quiz inventory, migration ledger verification, security advisor findings, test limitations and Phase 1 design conclusions.
