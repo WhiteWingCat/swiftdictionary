@@ -6,6 +6,13 @@ const path = require("node:path");
 require("../quiz-typing-practice.js");
 const typing = globalThis.SwiftQuizTyping;
 const root = path.resolve(__dirname, "..");
+const migrationDirectory = path.join(root, "supabase", "migrations");
+const migrationFileNames = fs.readdirSync(migrationDirectory);
+function readMigration(stableName) {
+  const fileName = migrationFileNames.find(name => name.endsWith("_" + stableName + ".sql"));
+  assert.ok(fileName, "Missing migration source: " + stableName);
+  return fs.readFileSync(path.join(migrationDirectory, fileName), "utf8");
+}
 
 test("Quiz typing UI helper recognises only fill_blank questions", () => {
   assert.equal(typing.isTypedQuestion({question_type:"fill_blank"}), true);
@@ -47,7 +54,7 @@ test("Quiz browser code sends typed answers only through the authenticated RPC a
 });
 
 test("Quiz migration stores only typed correctness and private immutable key snapshots", () => {
-  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   assert.ok(migration.includes("private.quiz_typed_answer_keys"));
   assert.ok(migration.includes("private.quiz_session_typed_answer_keys"));
   assert.ok(migration.includes("snapshot_quiz_typed_answer_key"));
@@ -61,7 +68,7 @@ test("Quiz migration stores only typed correctness and private immutable key sna
 });
 
 test("active Quiz payload omits answer keys and correctness; completed review adds only canonical answer", () => {
-  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   const start = migration.indexOf("create or replace function private.quiz_session_payload");
   const end = migration.indexOf("$function$;",start);
   const body = migration.slice(start,end);
@@ -78,7 +85,7 @@ test("active Quiz payload omits answer keys and correctness; completed review ad
 });
 
 test("Quiz submission scores typed rows server-side and requires answered_at", () => {
-  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   const start = migration.indexOf("create or replace function private.submit_my_quiz_impl");
   const body = migration.slice(start);
   assert.ok(body.includes("q.answered_at is not null"));
@@ -88,7 +95,7 @@ test("Quiz submission scores typed rows server-side and requires answered_at", (
 
 
 test("Quiz session start uses threshold-gated typed replacement with topic caps and three Chinese sentence items",()=>{
-  const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration = readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   const start=migration.indexOf("create or replace function private.apply_typed_quiz_questions");
   const end=migration.indexOf("$function$;",start);
   const body=migration.slice(start,end);
@@ -117,7 +124,7 @@ test("Quiz session start uses threshold-gated typed replacement with topic caps 
 
 
 test("English Beginner Quiz typed seed reaches 20 private keyed records without client answer leakage",()=>{
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   const index=migration.indexOf("-- English Beginner Quiz typing content");
   const bankStart=migration.indexOf("insert into private.quiz_question_bank(",index);
   const bankEnd=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankStart);
@@ -138,7 +145,7 @@ test("English Beginner Quiz typed seed reaches 20 private keyed records without 
 
 
 test("Chinese and Malay Beginner Quiz typed seeds also meet the private 20-item threshold",()=>{
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_quiz_typing_runtime");
   const marker=migration.indexOf("-- Simplified Chinese and Malaysian Standard Malay Beginner Quiz typing content");
   const bankStart=migration.indexOf("insert into private.quiz_question_bank(",marker);
   const bankEnd=migration.indexOf("insert into private.quiz_typed_answer_keys(",bankStart);
@@ -174,7 +181,7 @@ test("Quiz review compares the learner's saved typed response with the expected 
 
 
 test("Chinese Quiz time questions require complete multi-character expressions",()=>{
- const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql"),"utf8");
+ const migration=readMigration("swiftdictionary_update_3_1_chinese_complete_expression_answers");
  assert.ok(migration.includes("'十二个月'"));
  assert.ok(migration.includes("'星期二'"));
  assert.ok(migration.includes("一年有{{blank}}。"));
@@ -183,7 +190,7 @@ test("Chinese Quiz time questions require complete multi-character expressions",
 
 
 test("Chinese Malay-support Quiz variants also require complete expressions",()=>{
- const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129251000_swiftdictionary_update_3_1_chinese_malay_complete_expression_answers.sql"),"utf8");
+ const migration=readMigration("swiftdictionary_update_3_1_chinese_malay_complete_expression_answers");
  assert.ok(migration.includes("'u31-zh-beg-ms-005'"));
  assert.ok(migration.includes("'u31-zh-beg-ms-006'"));
  assert.ok(migration.includes("'十二个月'"));
@@ -210,8 +217,8 @@ test("completed Quiz review compares the submitted response with the canonical e
 });
 
 test("Chinese complete-expression Quiz corrections cover English and Malay support variants",()=>{
-  const english=fs.readFileSync(path.join(root,"supabase/migrations/20261129250000_swiftdictionary_update_3_1_chinese_complete_expression_answers.sql"),"utf8");
-  const malay=fs.readFileSync(path.join(root,"supabase/migrations/20261129251000_swiftdictionary_update_3_1_chinese_malay_complete_expression_answers.sql"),"utf8");
+  const english=readMigration("swiftdictionary_update_3_1_chinese_complete_expression_answers");
+  const malay=readMigration("swiftdictionary_update_3_1_chinese_malay_complete_expression_answers");
   for(const migration of [english,malay]){
     assert.ok(migration.includes("'十二个月'"));
     assert.ok(migration.includes("'星期二'"));
@@ -220,7 +227,7 @@ test("Chinese complete-expression Quiz corrections cover English and Malay suppo
 });
 
 test("answer-revealing staging QA RPCs are no longer executable through the authenticated API",()=>{
-  const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129252000_swiftdictionary_update_3_1_revoke_quiz_typing_qa_rpcs.sql"),"utf8");
+  const migration=readMigration("swiftdictionary_update_3_1_revoke_quiz_typing_qa_rpcs");
   assert.ok(migration.includes("revoke execute on function public.check_my_quiz_typing_qa_answer(text,text) from authenticated"));
   assert.ok(migration.includes("revoke execute on function public.get_my_quiz_typing_qa_questions(text,text,text) from authenticated"));
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
@@ -233,15 +240,21 @@ test("English typing examples consistently replace Maya with Isabella across sup
   const files=[
     "data/typing/lesson-typed-practices.js",
     "data/typing/lesson-typed-translations.js",
-    "data/languages/malay-learning-support-translations.js",
-    "supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql",
-    "supabase/migrations/20261129150000_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql",
-    "supabase/migrations/20261129170000_swiftdictionary_update_3_1_quiz_typing_english_support_snapshot.sql",
-    "supabase/migrations/20261129253000_swiftdictionary_update_3_1_english_typing_example_name_correction.sql"
+    "data/languages/malay-learning-support-translations.js"
   ];
   for(const file of files){
     const source=fs.readFileSync(path.join(root,file),"utf8");
     assert.ok(!source.includes("Maya"),file+" must not retain the old English-course example name");
     assert.ok(source.includes("Isabella"),file+" must use the approved replacement name");
+  }
+  for(const name of [
+    "swiftdictionary_update_3_1_quiz_typing_runtime",
+    "swiftdictionary_update_3_1_quiz_typing_alternate_translation_content",
+    "swiftdictionary_update_3_1_quiz_typing_english_support_snapshot",
+    "swiftdictionary_update_3_1_english_typing_example_name_correction"
+  ]){
+    const source=readMigration(name);
+    assert.ok(!source.includes("Maya"),name+" must not retain the old English-course example name");
+    assert.ok(source.includes("Isabella"),name+" must use the approved replacement name");
   }
 });
