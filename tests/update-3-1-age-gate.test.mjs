@@ -9,7 +9,8 @@ const migration = readFileSync("supabase/migrations/20261129260000_swiftdictiona
 test("age gate loads before the main app can hydrate an account", () => {
   assert.ok(index.indexOf('age-gate.js?v=3.1.0-age3') < index.indexOf("async function refreshAccount"));
   assert.match(index, /SwiftAgeGate\.ensure\(nextUser, supabaseClient\)/);
-  assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
+  assert.match(index, /if \(!ageEligible\) return/);
+  assert.match(index, /latestSession\?\.session\?\.user\?\.id !== nextUser\.id/);
 });
 
 test("age confirmation is a first-sign-in self-attestation, not DOB collection", () => {
@@ -21,7 +22,8 @@ test("age confirmation is a first-sign-in self-attestation, not DOB collection",
 
 test("under-16 users are signed out and cannot continue account hydration", () => {
   assert.match(gate, /client\.auth\.signOut\(\{ scope: "local" \}\)/);
-  assert.match(index, /if \(!ageEligible \|\| currentUser\?\.id !== nextUser\.id\) return/);
+  assert.match(index, /if \(!ageEligible\) return/);
+  assert.match(index, /latestSession\?\.session\?\.user\?\.id !== nextUser\.id/);
 });
 
 test("age dialog is accessible, modal, keyboard-contained and reduced-motion aware", () => {
