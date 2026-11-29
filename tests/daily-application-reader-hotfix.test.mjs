@@ -30,3 +30,13 @@ test("failed activity opening restores page scrolling and removes stale reader s
   assert.match(catchBody,/reader\.hidden=true/);
   assert.match(catchBody,/readerState=null/);
 });
+
+test("starting an activity after a course switch abandons only the stale-language unfinished session and retries",()=>{
+  assert.match(source,/session\.status === "in_progress"[\s\S]{0,220}session\.language_code !== snapshot\.learningLanguage/);
+  const mismatch=source.indexOf("session.language_code !== snapshot.learningLanguage");
+  const abandon=source.indexOf('rpc("abandon_daily_activity_session"',mismatch);
+  const retry=source.indexOf('rpc("start_daily_activity_session",sessionArgs)',abandon);
+  assert.ok(mismatch>=0 && abandon>mismatch && retry>abandon);
+  assert.match(source,/p_session_id:session\.id/);
+  assert.match(source,/session\.language_code !== snapshot\.learningLanguage[\s\S]{0,180}does not match your selected learning course/);
+});

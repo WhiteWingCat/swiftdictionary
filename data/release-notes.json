@@ -1,8 +1,8 @@
 {
-  "currentVersion": "3.1.1",
-  "title": "SwiftDictionary Update 3.1.1",
+  "currentVersion": "3.1.2",
+  "title": "SwiftDictionary Update 3.1.2",
   "releasedAt": "2026-11-29",
-  "intro": "Update 3.1.1 fixes Daily Application startup recovery and ensures a failed activity cannot leave page scrolling disabled.",
+  "intro": "Update 3.1.2 fixes Daily Learning session recovery after switching between learning courses.",
   "sections": {
     "added": [
       "One-blank typing practice is available in English, Simplified Chinese and Malaysian Standard Malay Lessons and Quiz.",
@@ -16,14 +16,16 @@
       "English typing examples use Isabella instead of the repeated name Maya.",
       "Account hydration waits until the 16+ confirmation is complete. People who indicate they are under 16 are signed out.",
       "Quiz answer keys remain private on the server; only the correctness outcome is stored for the typed response.",
-      "Daily Application now recovers active-course content after a content-package refresh, including a same-topic fallback when the saved content ID is no longer in the catalogue."
+      "Daily Application now recovers active-course content after a content-package refresh, including a same-topic fallback when the saved content ID is no longer in the catalogue.",
+      "When an unfinished Daily Learning session belongs to a different learning language, the app safely abandons that answer-free session and starts a session for the selected course."
     ],
     "fixed": [
       "Corrected Chinese typing prompts that previously accepted only a partial character where a complete expression was required, including 十二个月 and 星期二.",
       "Improved accessible labels and grouping for Lesson typing questions, with live feedback and keyboard-focus support.",
       "Improved context and replaced duplicate prompts so typed Quiz questions are distinct from existing multiple-choice lesson practice.",
       "Fixed a null-content error that could occur when starting or resuming a Daily Application.",
-      "Failed Daily Application startup now restores page scrolling and clears stale reader state. Missing question sets are validated before the reader opens."
+      "Failed Daily Application startup now restores page scrolling and clears stale reader state. Missing question sets are validated before the reader opens.",
+      "Fixed Chinese Daily Application startup failing when the server resumed an unfinished session from another learning language."
     ],
     "removed": []
   }

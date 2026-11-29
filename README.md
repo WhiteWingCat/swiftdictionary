@@ -1,3 +1,17 @@
+# SwiftDictionary Update 3.1.2 — Cross-language Daily Session Hotfix
+
+> **Hotfix candidate (2026-11-29):** Fixes Daily Learning session recovery after switching learning courses. If the server resumes an unfinished activity from another language, the client safely abandons that answer-free session and requests a session for the active course. No database migration is required.
+
+## Update 3.1.2 — Daily Learning course-switch reliability
+
+- Fixes Chinese Daily Application failing to start when an unfinished activity session from another learning language is resumed by the server.
+- Detects a resumed in-progress session whose `language_code` differs from the currently selected course, abandons that unfinished session through the existing trusted RPC, and retries session creation for the selected course.
+- Verifies the returned session language before resolving local content, preventing mismatched course content from reaching the reader.
+- Adds regression coverage for cross-language session detection, safe abandonment and retry ordering.
+- No Supabase schema migration, allowance changes, or personal-data changes are required.
+
+---
+
 # SwiftDictionary Update 3.1.1 — Daily Application Reader Hotfix
 
 > **Current main release (2026-11-29):** Update 3.1.1 was squash-merged to `main` as commit `f5c663823d5ffe2c89c09ccc49f7aedc918adda7`. The Cloudflare Pages production check completed successfully for the main release-status commit. No Supabase migration was required.
