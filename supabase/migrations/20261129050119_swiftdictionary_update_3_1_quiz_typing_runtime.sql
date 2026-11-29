@@ -86,7 +86,7 @@ begin
     return null;
   end if;
   v_value := pg_catalog.regexp_replace(
-    pg_catalog.btrim(pg_catalog.normalize(p_value,NFC)),
+    pg_catalog.btrim(normalize(p_value,NFC)),
     '[[:space:]]+',' ','g'
   );
   if v_value = '' then return ''; end if;
@@ -433,8 +433,10 @@ begin
   if p_session_id is null or p_question_id is null or p_current_position is null or p_answer is null then
     raise exception 'Session, question, answer and current position are required' using errcode='22023';
   end if;
-  v_input:=private.normalize_quiz_typed_answer(p_answer,'en');
-  -- Language-specific normalisation is applied again after the server reads the snapshot.
+  v_input:=pg_catalog.regexp_replace(
+    pg_catalog.btrim(normalize(p_answer,NFC)),'[[:space:]]+',' ','g'
+  );
+  -- Language-specific case-folding is applied after the server reads the snapshot.
   if pg_catalog.char_length(v_input)>128 or v_input='' then
     raise exception 'Enter a valid answer of at most 128 Unicode characters' using errcode='22023';
   end if;
