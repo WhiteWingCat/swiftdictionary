@@ -3,7 +3,7 @@
 **Date:** 2026-11-29  
 **Feature branch:** `fix/update-3.1.2-cross-language-daily-session`  
 **Pull request:** [#24](https://github.com/WhiteWingCat/swiftdictionary/pull/24)  
-**Recorded head:** `8de2e603b59e0f8697e7a078da7e55e65fccd5f6`
+**Latest recorded head:** `c29ba73f2704134b452b181711db5e82f773ada9`
 
 ## Owner retest
 
@@ -39,7 +39,7 @@ No Supabase schema migration or direct production database mutation is required.
 
 ## CI and release status at archive time
 
-PR #24 is open against `main`. At recorded head `8de2e603b59e0f8697e7a078da7e55e65fccd5f6`, the U3.1 integration, 16+ browser, Chinese dictionary, browser smoke, PostgreSQL, Auth, ACL, Cloudflare build-routing and Cloudflare Pages checks were queued or running. No pass, merge or production deployment is claimed yet.
+PR #24 is open against `main`. At latest head `c29ba73f2704134b452b181711db5e82f773ada9`, the U3.1 integration passed 169/169, age-gate tests passed, PostgreSQL allowance and U2.7 regression passed, Cloudflare build-routing passed, and Cloudflare Pages passed. Chinese dictionary browser, browser smoke, Supabase local Auth, ACL and Flashcards checks were still running at this checkpoint. No merge or production deployment is claimed yet. The earlier CI failure was a stale test expecting What's New 3.1.1; its expected version was updated to 3.1.2, after which the U3.1 suite passed.
 
 ## Next actions
 
