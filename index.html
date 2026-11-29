@@ -3661,7 +3661,7 @@ async function completeLesson(x){
       if(sessionWasHidden)quizAnimateScreen(quizEl("quizSession"));
       const pos=Math.min(Math.max(1,Number(s.current_position)||1),s.question_count);
       const q=s.questions[pos-1];if(!q){quizStatus("Question data is missing from this session.",true);return;}
-      const answered=s.questions.filter(x=>x.selected_option_id).length;
+      const answered=s.questions.filter(x=>window.SwiftQuizTyping?.isAnswered(x)||x.selected_option_id).length;
       quizEl("quizSessionDifficulty").textContent=quizT(quizDifficultyLabels[s.difficulty]||s.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[s.difficulty]||s.difficulty);
       quizEl("quizQuestionCounter").textContent=quizT("Question "+pos+" of "+s.question_count,"第 "+pos+" 题，共 "+s.question_count+" 题");
       quizEl("quizAnsweredCounter").textContent=quizT(answered+" answered","已作答 "+answered+" 题");
@@ -3672,6 +3672,7 @@ async function completeLesson(x){
       const area=quizEl("quizQuestionArea");
       area.dataset.questionType=q.question_type||"";
       const chineseTranslationQuestion=q.question_type==="chinese_translation";
+      const typedQuestion=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
       const topicLabel=q.topic_id?formatTopicName(q.topic_id):quizT("Mixed-topic question","多主题题目");
       const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,s.learning_language_code):null;
       const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
@@ -3681,8 +3682,17 @@ async function completeLesson(x){
         const secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,option,s.learning_language_code):(s.learning_language_code==="zh"?"":(chineseTranslationQuestion?(effectiveTranslation==="en"?option.learning_text:""):(showTranslation?option.translation_text:"")));
         return '<button type="button" class="quiz-option" data-quiz-option="'+quizEscape(option.id)+'" aria-pressed="'+(q.selected_option_id===option.id)+'"><span class="quiz-option-letter">'+String.fromCharCode(65+index)+'</span><span class="quiz-option-copy"><span>'+quizEscape(primaryText)+'</span>'+(secondaryText?'<small>'+quizEscape(secondaryText)+'</small>':'')+'</span></button>';
       }).join("");
-      area.innerHTML='<article class="quiz-question-card"><div class="quiz-question-card-head"><span class="quiz-question-index">'+quizT("QUESTION "+pos,"第 "+pos+" 题")+'</span><span class="quiz-question-topic">'+quizEscape(topicLabel)+'</span></div><h2 class="quiz-question-prompt">'+quizEscape(q.prompt_learning)+'</h2>'+(s.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+quizEscape(promptSupport)+'</p>':'')+'<div class="quiz-options" role="group" aria-label="'+quizEscape(quizT("Answer options","答案选项"))+'">'+options+'</div></article>';
-      area.setAttribute("aria-label",quizT("Question and answer options","题目与答案选项"));
+      const promptMarkup=typedQuestion?quizEscape(q.prompt_learning).replace(/\\{\\{blank\\}\\}/g,'<span class="quiz-blank-slot" aria-label="missing word">________</span>'):quizEscape(q.prompt_learning);
+      const supportMarkup=typedQuestion?quizEscape(promptSupport).replace(/\\{\\{blank\\}\\}/g,'<span class="quiz-blank-slot" aria-hidden="true">________</span>'):quizEscape(promptSupport);
+      const typedAnswered=window.SwiftQuizTyping?.isAnswered(q)===true;
+      const typedNote=typedAnswered
+        ?quizT("A response is saved, but its text is not restored. Re-enter an answer only if you want to replace it.","已保存作答，但不会恢复原文。如需修改，请重新输入。")
+        :"Your response is saved only after you select Save answer. Correctness stays hidden until final submission.";
+      const typedMarkup=typedQuestion
+        ?'<div class="quiz-typed-answer-wrap"><label for="quizTypedAnswer">'+quizT("Your answer","你的答案")+'</label><input id="quizTypedAnswer" class="quiz-typed-answer" type="text" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="quizTypedNote" placeholder="'+quizT("Type one word or short phrase","输入一个词或短语")+'"><p id="quizTypedNote" class="quiz-typed-note" role="status">'+quizEscape(typedNote)+'</p><button type="button" class="quiz-typed-save" data-quiz-typed-save>'+quizT("Save answer","保存答案")+'</button></div>'
+        :'<div class="quiz-options" role="group" aria-label="'+quizEscape(quizT("Answer options","答案选项"))+'">'+options+'</div>';
+      area.innerHTML='<article class="quiz-question-card"><div class="quiz-question-card-head"><span class="quiz-question-index">'+quizT("QUESTION "+pos,"第 "+pos+" 题")+'</span><span class="quiz-question-topic">'+quizEscape(topicLabel)+'</span></div><h2 class="quiz-question-prompt">'+promptMarkup+'</h2>'+(s.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+supportMarkup+'</p>':'')+typedMarkup+'</article>';
+      area.setAttribute("aria-label",typedQuestion?quizT("Question and typed answer","题目与输入答案"):quizT("Question and answer options","题目与答案选项"));
       area.classList.remove("quiz-transition-next","quiz-transition-previous");
       if(transitionDirection==="next"||transitionDirection==="previous"){
         void area.offsetWidth;
@@ -3716,7 +3726,10 @@ async function completeLesson(x){
       quizPageState.saving=true;quizEl("quizSubmit").disabled=true;
       quizEl("quizPrevious").disabled=true;quizEl("quizNext").disabled=true;
       try{
-        const {data,error}=await quizCall("save_my_quiz_answer",{p_session_id:s.session_id,p_question_id:q.question_id,p_selected_option_id:selected===undefined?q.selected_option_id:selected,p_current_position:position});
+        const typed=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
+        const {data,error}=typed
+          ?await quizCall("set_my_quiz_position",{p_session_id:s.session_id,p_question_id:q.question_id,p_current_position:position})
+          :await quizCall("save_my_quiz_answer",{p_session_id:s.session_id,p_question_id:q.question_id,p_selected_option_id:selected===undefined?q.selected_option_id:selected,p_current_position:position});
         if(error)throw error;quizPageState.session=data;return data;
       }catch(error){quizStatus("Your answer could not be saved: "+error.message,true);throw error;}
       finally{
@@ -3732,6 +3745,34 @@ async function completeLesson(x){
       q.selected_option_id=optionId;quizRenderSession();
       try{await quizSaveCurrent(s.current_position,optionId);quizRenderSession();}
       catch(error){await quizReloadActive();quizStatus("Your answer was not saved. Please check your connection and try again. "+(error.message||""),true);}
+    }
+    async function quizSaveTypedAnswer(){
+      const s=quizPageState.session,q=quizCurrentQuestion(),input=quizEl("quizTypedAnswer");
+      if(!s||!q||!input||quizPageState.saving||!window.SwiftQuizTyping?.isTypedQuestion(q))return;
+      const validation=window.SwiftQuizTyping.validateDraft(input.value);
+      if(!validation.valid){
+        quizStatus(validation.reason==="too-long"?"Keep your answer within 128 Unicode characters.":"Enter an answer before saving.",true);
+        input.focus();return;
+      }
+      quizPageState.saving=true;quizEl("quizSubmit").disabled=true;
+      const pos=Number(s.current_position)||1;
+      try{
+        const {data,error}=await quizCall("save_my_quiz_typed_answer",{
+          p_session_id:s.session_id,p_question_id:q.question_id,p_answer:input.value,p_current_position:pos
+        });
+        if(error)throw error;
+        quizPageState.session=data;
+        quizRenderSession();
+        quizStatus("Answer saved. Correctness remains hidden until you submit the Quiz.");
+      }catch(error){
+        quizStatus("Your answer could not be saved. Please try again.",true);
+      }finally{
+        quizPageState.saving=false;
+        const current=quizPageState.session,currentPosition=Number(current?.current_position)||1;
+        quizEl("quizPrevious").disabled=!current||currentPosition<=1;
+        quizEl("quizNext").disabled=!current||currentPosition>=Number(current.question_count||0);
+        quizRenderSession();
+      }
     }
     async function quizReloadActive(){
       try{const {data,error}=await quizCall("get_my_active_quiz");if(error)throw error;quizPageState.session=data||null;if(data)quizRenderSession();else await quizLoadHome();}
@@ -3775,7 +3816,7 @@ async function completeLesson(x){
     }
     async function quizSubmit(){
       const s=quizPageState.session;if(!s||quizPageState.saving)return;
-      const missing=s.questions.filter(q=>!q.selected_option_id).length;
+      const missing=s.questions.filter(q=>!(window.SwiftQuizTyping?.isAnswered(q)||q.selected_option_id)).length;
       if(missing){quizStatus("Please answer all "+missing+" remaining question"+(missing===1?"":"s")+" before submitting.",true);return;}
       const sessionId=s.session_id,userId=currentUser?.id||null,translationCode=quizEffectiveTranslationCode(s),useChinese=translationCode==="zh";
       const submitWarning=useChinese
@@ -3905,7 +3946,11 @@ async function completeLesson(x){
 
     quizEl("quizHistory").addEventListener("click",event=>{const button=event.target.closest("[data-quiz-review]");if(button)quizReview(button.dataset.quizReview);});
     quizEl("quizResume").addEventListener("click",async()=>{try{const {data,error}=await quizCall("get_my_active_quiz");if(error)throw error;if(!data)throw new Error("No unfinished Quiz was found.");quizPageState.session=data;quizRenderSession();}catch(error){quizStatus(error.message,true);}});
-    quizEl("quizQuestionArea").addEventListener("click",event=>{const button=event.target.closest("[data-quiz-option]");if(button)quizChooseOption(button.dataset.quizOption);});
+    quizEl("quizQuestionArea").addEventListener("click",event=>{
+      const typedSave=event.target.closest("[data-quiz-typed-save]");
+      if(typedSave){quizSaveTypedAnswer();return;}
+      const button=event.target.closest("[data-quiz-option]");if(button)quizChooseOption(button.dataset.quizOption);
+    });
     quizEl("quizPrevious").addEventListener("click",()=>quizMove((quizPageState.session?.current_position||1)-1));
     quizEl("quizNext").addEventListener("click",()=>quizMove((quizPageState.session?.current_position||1)+1));
     quizEl("quizSubmit").addEventListener("click",quizSubmit);
