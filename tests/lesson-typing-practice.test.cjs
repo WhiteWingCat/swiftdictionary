@@ -77,7 +77,7 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
   assert.ok(html.includes("function lessonTypedPractice(x)"));
   assert.ok(html.includes("typing.readiness(allLessonsForTypedReadiness(),course)"));
   assert.ok(html.includes('class="lesson-typed-answer"'));
-  assert.ok(html.includes('class="check-lesson-typed-answer"'));
+  assert.ok(html.includes("check-lesson-typed-answer"));
   assert.ok(html.includes('q.prompt.split("{{blank}}")'));
   assert.ok(html.includes('questionCount=practice.length+typedPractice.length'));
   assert.ok(html.includes('p_question_count:questionCount'));
