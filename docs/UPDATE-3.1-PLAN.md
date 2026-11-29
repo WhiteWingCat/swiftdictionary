@@ -637,3 +637,26 @@ GitHub Actions run `46229269929` passed on head `2b0c7cc100f8826b51043c1d63fb6c2
 - Syntax checks, existing Malay Quiz bank validation and Cloudflare build-routing checks: passed.
 
 The SQL migration remains source-only and has not been parsed or executed against Postgres. No authenticated RPC/session-issuance runtime test, real-browser/device/IME/accessibility test or end-to-end raw-answer logging verification was performed. No staging or Live database was accessed. Main remains unchanged at `a303ed30cce32f271e10369783caa45103e579ae`. No preview or deployment was created.
+
+
+### 19.7 Beginner Quiz content prepared for the three languages (2026-11-29)
+
+Latest Phase 5 feature branch: `feature/update-3.1-phase-5-content`; latest tested head `6349bd2d985582a719e18dace8123ed0af100659`.
+
+Added 60 original Beginner Quiz fill-blank items to the private seed portion of the existing unapplied U3.1 migration:
+- English learning / Simplified Chinese translation: 20.
+- Simplified Chinese learning / English translation: 20.
+- Malaysian Standard Malay learning / English translation: 20.
+
+Each bank row is inserted as draft with one `{{blank}}` in both the learning and translation prompts. The canonical answer is inserted into `private.quiz_typed_answer_keys` (curated alternatives currently empty); only after the private key exists is the bank row marked approved. No Quiz answers or question IDs are added to browser-loaded JS or Lesson content.
+
+The 20-item threshold is met in source for these three Beginner language/translation pairs. The selector remains dormant in actual user sessions until the migration is applied. Intermediate and Advanced are not ready, and other translation variants remain gated off until their own 20-item content pools exist.
+
+GitHub Actions run `46229728051` passed on head `6349bd2d985582a719e18dace8123ed0af100659`:
+- Lesson typing tests: 8/8.
+- Quiz typing tests: 10/10.
+- Full architecture/content suite: 121/121.
+- Syntax checks, existing Malay Quiz bank validation and Cloudflare build-routing checks: passed.
+- Seed checks confirm 20 bank rows and 20 private keys per language, exactly one blank in each learning/translation prompt, and no Quiz content leakage into client-loaded Lesson files.
+
+The migration remains source-only: it has not been parsed or executed against PostgreSQL. No authenticated RPC/session issuance test, real-browser/device/IME/accessibility test or raw-answer logging verification has been performed. No staging or Live database was accessed; main remains unchanged; no preview or deployment was created.
