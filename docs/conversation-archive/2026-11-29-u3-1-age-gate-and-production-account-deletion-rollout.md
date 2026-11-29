@@ -50,6 +50,6 @@ The owner approved:
 8. Remove staging QA exemption after owner QA; obtain explicit merge/release timing approval.
 
 ## Production boundary
-Production `delete-account` Edge Function v1 is active with JWT verification. The age-gate schema is staging-only; production does not yet enforce the prompt. No production age migration, main update or Cloudflare production app deployment occurred.
+Production `delete-account` Edge Function v1 is active with JWT verification. The age-gate schema is present in both staging and production; production does not yet enforce the prompt because the app code remains on the unmerged feature branch. No production age migration, main update or Cloudflare production app deployment occurred.
 
 **PR #22 remains review-only and unmerged.**
