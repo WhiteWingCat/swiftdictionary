@@ -68,3 +68,16 @@ test("Chinese IME composition keystrokes are not intercepted by typed-answer con
   assert.doesNotMatch(index, /quizEl\("quizTypedAnswer"\)\.addEventListener\("(?:keydown|keypress|keyup)"/);
   assert.ok(index.includes('quizEl("quizQuestionArea").addEventListener("click"'));
 });
+
+test("age-gate and inline application scripts parse as valid JavaScript", () => {
+  const vm = require("node:vm");
+  assert.doesNotThrow(() => new vm.Script(gate), "age-gate.js must parse");
+  const inlineScripts = [...index.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter(([, attributes, body]) => !/\\bsrc\\s*=/.test(attributes) && body.trim() &&
+      (!/\\btype\\s*=/.test(attributes) || /type\\s*=\\s*["']text\\/javascript["']/i.test(attributes)))
+    .map(([, , body]) => body);
+  assert.ok(inlineScripts.length > 0, "expected inline application scripts");
+  for (const [i, source] of inlineScripts.entries()) {
+    assert.doesNotThrow(() => new vm.Script(source), `inline application script ${i + 1} must parse`);
+  }
+});
