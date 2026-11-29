@@ -79,3 +79,33 @@ This recommendation is precautionary, based on the combination of 16–17-year-o
 - [ ] Approve risk treatment owners and target dates.
 - [ ] Complete the full DPIA if required or adopted as best practice.
 - [ ] Reassess after material product/provider changes.
+
+
+## U3.1 data-flow addendum — 29 November 2026
+
+The current candidate adds typed responses to Lessons and Quiz, with different data paths:
+
+- **Lesson typing:** the response is evaluated in the browser against static, public lesson content. Raw typed text is not submitted to Supabase. Existing completion/practice aggregates continue to record progress and correctness/retry counts without retaining the raw response.
+- **Quiz typing:** the raw response is sent to an authenticated Supabase RPC for server-side evaluation against private per-session answer-key snapshots. The database stores only a boolean correctness result and answer timestamp; no raw answer text, raw-answer hash or accepted-alternative list is persisted. The client holds the submitted text temporarily in page memory for immediate completed-Quiz comparison; the text is not restored after reload.
+- **Provider processing caveat:** the above is an application database design statement. The raw response is necessarily processed transiently by the Supabase API/function to grade it. Exact request-body logging/retention behaviour must be verified with current provider documentation and account settings; do not state that no provider can ever process or log request data.
+
+The U3.1 feature does not introduce analytics, advertising, speech recognition, AI grading or a new data category beyond transient typed response processing and the stored correctness/timestamp result.
+
+### Revised risk treatment
+
+| Processing feature | U3.1 evidence | Updated assessment |
+|---|---|---|
+| Lesson typed responses | Browser-only deterministic evaluation; raw response not sent to backend | Low additional backend exposure; still confirm browser/device accessibility and content privacy |
+| Quiz typed responses | Authenticated server RPC; raw text not persisted; correctness and answered_at stored; private answer keys remain server-side | Moderate; transient server processing and provider request logging need confirmation |
+| Quiz review comparison | Raw response retained in browser page memory for immediate review, not restored after reload | Moderate usability/privacy trade-off; notice must explain the session-only display |
+
+The existing DPIA recommendation remains unchanged. The combination of under-18 intended users, longitudinal learning history, adaptive weak-topic recommendations, answer-level Quiz records and international processing still justifies a full DPIA before broader public onboarding as a precaution. This is not a formal legal determination.
+
+### Current security evidence
+
+- Production and staging each have 13/13 public tables with RLS enabled.
+- No direct anon/authenticated SELECT privilege exists on the private tables (production 0/14; staging 0/16).
+- Anon has no USAGE on private; authenticated has USAGE to support the current RPC wrapper design.
+- PostgREST/Data API schema exposure for `private` has not been independently verified and remains a release check.
+- Staging's answer-revealing QA helper RPCs are not executable by anon/authenticated.
+- Production security advisor: 10 INFO-level private-schema RLS/no-policy notices plus the previously deferred leaked-password-protection WARN. Staging: 12 INFO-level private-schema RLS/no-policy notices plus the same WARN. Both health advisors are clear. The owner-deferred leaked-password setting was not changed.
