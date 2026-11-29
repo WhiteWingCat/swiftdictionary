@@ -11,6 +11,9 @@ on:
       - feature/update-2-8-0-chinese-quiz-flashcards
       - feature/u2-9-0-collections-feedback
       - feature/update-3.0-phase-0-audit
+      - feature/update-3.1-phase-3-lessons
+      - feature/update-3.1-phase-4-quiz
+      - feature/update-3.1-phase-5-content
   pull_request:
     branches:
       - main
