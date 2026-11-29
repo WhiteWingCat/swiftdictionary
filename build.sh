@@ -24,7 +24,7 @@ fi
 
 # Refresh browser caches for U3.1 Lesson typing and the existing learning UI assets.
 if [[ -f index.html ]]; then
-  sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age2#g' index.html
+  sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age3#g' index.html
   sed -i -E 's#(release-notes[.]js)([?]v=[^"]*)?#\1?v=3.1.0-r2#g' index.html
   sed -i -E 's#(account-deletion[.]js)([?]v=[^"]*)?#\1?v=2.6.0-r5#g' index.html
   sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r1#g' index.html
