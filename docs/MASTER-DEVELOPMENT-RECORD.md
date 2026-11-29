@@ -6296,3 +6296,10 @@ This is the baseline production asset inventory. Do not repeat a blanket unused-
 - Production Pages build pruning removes the mock-testing script tag/file, obsolete QA script, test/development tooling, authoring/draft content, internal docs, migration sources and test fixtures from the deployed artifact. Those useful development sources remain in Git. Public legal notices and active runtime assets are retained.
 - No Supabase migration was required for either PR. Both production code changes are merged and the active Cloudflare Pages production checks passed.
 - This completes the one-time unused-code / production-artifact hygiene audit. Do not repeat blanket unused-script scans unless the runtime asset graph or build pipeline changes or a concrete dependency issue is reported.
+
+
+### Final README release-status correction — 2026-11-29
+
+- After verifying both active Cloudflare Pages production checks, updated the README's 3.1.2 status from "Hotfix candidate" to "Current production release" and recorded merge commit `adfb776296965404d85e2b2a591136cae5a791f0`.
+- This README-only main commit is `fc542722c57678d5df5bde26c96713a4fdce29e1`; its active Cloudflare Pages check and build check both passed. The verified current `main` head is this commit.
+- What's New data is confirmed at `data/release-notes.json` with `currentVersion: 3.1.2`; it includes the cross-language Daily Learning session fix. No database migration was required.
