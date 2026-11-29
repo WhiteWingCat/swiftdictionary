@@ -10,7 +10,6 @@ on:
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
-      - "lessons-ui.css"
       - "js/**"
       - "data/**"
       - "content/**"
@@ -23,6 +22,9 @@ on:
       - main
     paths:
       - "index.html"
+      - "build.sh"
+      - "lessons-ui.css"
+      - "lesson-typing-practice.js"
       - "js/**"
       - "data/**"
       - "content/**"
