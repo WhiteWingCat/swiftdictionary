@@ -121,3 +121,11 @@ test("Chinese multi-character typing questions require complete expressions", ()
   assert.ok(!content.includes('一年有十{{blank}}个月'));
   assert.ok(!content.includes('星期{{blank}}。","二"'));
 });
+
+
+test("accepts complete multi-character Chinese expressions instead of partial single characters",()=>{
+  assert.equal(typing.evaluate("十二个月","十二个月",[],"zh").correct,true);
+  assert.equal(typing.evaluate("星期二","星期二",[],"zh").correct,true);
+  assert.equal(typing.evaluate("二","十二个月",[],"zh").correct,false);
+  assert.equal(typing.evaluate("二","星期二",[],"zh").correct,false);
+});
