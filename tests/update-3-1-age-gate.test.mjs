@@ -27,7 +27,7 @@ test("under-16 users are signed out and cannot continue account hydration", () =
 test("age dialog is accessible, modal, keyboard-contained and reduced-motion aware", () => {
   assert.match(gate, /role="dialog" aria-modal="true"/);
   assert.match(gate, /aria-labelledby="swiftAgeTitle"/);
-  assert.match(gate, /event\.key === "Tab"/);
+  assert.match(gate, /event\.key !== "Tab"/);
   assert.match(gate, /prefers-reduced-motion:reduce/);
   assert.match(gate, /z-index:60000/);
 });
