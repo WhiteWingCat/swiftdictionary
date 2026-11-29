@@ -87,7 +87,7 @@ test("Quiz submission scores typed rows server-side and requires answered_at", (
 });
 
 
-test("Quiz session start uses threshold-gated typed replacement without changing topic or difficulty slots",()=>{
+test("Quiz session start uses threshold-gated typed replacement with topic caps and three Chinese sentence items",()=>{
   const migration = fs.readFileSync(path.join(root,"supabase/migrations/20261129050119_swiftdictionary_update_3_1_quiz_typing_runtime.sql"),"utf8");
   const start=migration.indexOf("create or replace function private.apply_typed_quiz_questions");
   const end=migration.indexOf("$function$;",start);
@@ -99,7 +99,12 @@ test("Quiz session start uses threshold-gated typed replacement without changing
   assert.ok(body.includes("b.learning_language_code=v_session.learning_language_code"));
   assert.ok(body.includes("b.translation_language_code=v_session.translation_language_code"));
   assert.ok(body.includes("b.difficulty=v_slot.source_difficulty"));
-  assert.ok(body.includes("b.topic_id=v_slot.topic_id"));
+  assert.ok(body.includes("v_topic_cap"));
+  assert.ok(body.includes("existing.topic_id=b.topic_id"));
+  assert.ok(body.includes("then 3"));
+  assert.ok(body.includes("请完整写出这句话：%"));
+  assert.ok(body.includes("v_candidate.prompt_pinyin"));
+  assert.ok(body.includes("v_candidate.explanation_pinyin"));
   assert.ok(body.includes("q.question_type_snapshot='knowledge'"));
   assert.ok(body.includes("private.quiz_daily_question_reservations"));
   assert.ok(body.includes("private.learning_content_catalog"));
