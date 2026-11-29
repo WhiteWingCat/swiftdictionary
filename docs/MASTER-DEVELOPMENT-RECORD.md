@@ -6105,3 +6105,9 @@ Feature head `0ae8bc9cee1cf6644b3e5e7403d8152ec3dcb77e`, workflow `46252941193`:
 - Latest U2.7 browser run passed 34 Lessons/Daily Learning tests, 6 Chinese dictionary filter tests, and the Chinese Lessons/pinyin regression (1 test). Its PostgreSQL lesson-start allowance regression also passed.
 - U2.5 Flashcards static/functional checks passed; its Chromium mock-user browser suite is still running. U2.3 allowance/dashboard browser, Auth and PostgreSQL jobs remain queued.
 - Synthetic user fixtures were corrected to include the 16+ attestation, not to bypass the production gate. No production data was changed. PR #22 remains open/unmerged; main SHA remains unchanged.
+
+
+### Follow-up — Quiz test fixture uses the protected age-confirmation RPC (29 November 2026, 12:17 UTC)
+- The U2.4 local Quiz Auth/RPC browser integration failed because the first fixture correction attempted to insert into `public.user_age_verifications` through the REST table endpoint. The migration intentionally grants no direct INSERT permission, so the service-role REST seed was denied (`42501 permission denied`). No production permissions were changed.
+- Changed the fixture to sign in each synthetic local user and call the actual authenticated `confirm_my_age_eligibility()` RPC. This mirrors the real account flow and preserves the table's direct-insert restriction. The U2.3 mocked browser users retain pre-attested fixture rows, which allowed the latest U2.7 suite to pass 34 Lessons/Daily Learning tests, 6 Chinese filter tests and 1 Chinese Lessons/pinyin test.
+- New current feature head: `bfa94637f535fc6b415775d80ec0ef4d44d71f53`. PR #22 remains open/unmerged; all latest-head workflows have been queued and will be the source of truth. No production user data or schema was changed.
