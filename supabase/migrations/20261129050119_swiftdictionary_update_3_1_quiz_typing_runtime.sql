@@ -835,4 +835,61 @@ revoke all on function public.start_my_quiz(text,text,text) from public,anon;
 grant execute on function public.start_my_quiz(text,text,text) to authenticated;
 
 
+-- English Beginner Quiz typing content: 20 distinct original items.
+insert into private.quiz_question_bank(
+ question_id,revision,learning_language_code,translation_language_code,
+ source_lesson_id,topic_id,difficulty,prompt_learning,prompt_translation,
+ answer_language_code,learning_objective_id,question_type,options,correct_option_id,
+ explanation_learning,explanation_translation,status
+) values
+('u31-en-beg-001','1','en','zh','b-present','verb-tenses','beginner','She {{blank}} to work by train every day.','她每天乘火车上班。','en','present-simple-routines','fill_blank','null','null','Use the third-person singular present-simple form.','主语是第三人称单数，动词通常加 -s。','draft'),
+('u31-en-beg-002','1','en','zh','b-present','verb-tenses','beginner','Does your brother {{blank}} to school by bus?','你哥哥乘公共汽车上学吗？','en','present-simple-routines','fill_blank','null','null','After does, use the base form of the main verb.','does 后面使用动词原形。','draft'),
+('u31-en-beg-003','1','en','zh','b-present','verb-tenses','beginner','The shop {{blank}} at nine every morning.','这家商店每天早上九点开门。','en','present-simple-routines','fill_blank','null','null','A singular subject takes the third-person singular verb form.','单数主语使用第三人称单数动词形式。','draft'),
+('u31-en-beg-004','1','en','zh','b-present','verb-tenses','beginner','She usually {{blank}} tea in the evening.','她通常在晚上喝茶。','en','present-simple-routines','fill_blank','null','null','Use the present simple for a regular habit.','用一般现在时表达日常习惯。','draft'),
+('u31-en-beg-005','1','en','zh','b-sentence','sentence-basics','beginner','Maya reads a {{blank}} every evening.','Maya 每天晚上读一本书。','en','basic-sentence-structure','fill_blank','null','null','The missing word is the object of reads.','缺失的词是 reads 的宾语。','draft'),
+('u31-en-beg-006','1','en','zh','b-sentence','sentence-basics','beginner','The children {{blank}} flowers in the garden.','孩子们在花园里种花。','en','basic-sentence-structure','fill_blank','null','null','Choose the verb that describes putting flowers in soil.','选择表示把花种在土里的动词。','draft'),
+('u31-en-beg-007','1','en','zh','b-sentence','sentence-basics','beginner','There {{blank}} three chairs in the room.','房间里有三把椅子。','en','basic-sentence-structure','fill_blank','null','null','Use the plural form of there be with a plural noun.','there be 结构与复数名词搭配时使用复数形式。','draft'),
+('u31-en-beg-008','1','en','zh','b-articles','nouns-and-articles','beginner','She packed {{blank}} umbrella.','她带了一把雨伞。','en','article-use-and-sound','fill_blank','null','null','Umbrella begins with a vowel sound.','umbrella 以元音音素开头。','draft'),
+('u31-en-beg-009','1','en','zh','b-articles','nouns-and-articles','beginner','I saw {{blank}} owl near the tree.','我在树旁看见一只猫头鹰。','en','article-use-and-sound','fill_blank','null','null','Owl begins with a vowel sound.','owl 以元音音素开头。','draft'),
+('u31-en-beg-010','1','en','zh','b-articles','nouns-and-articles','beginner','Please close {{blank}} door.','请把那扇门关上。','en','article-use-and-sound','fill_blank','null','null','The particular door is identifiable from the situation.','根据情境，听话者可以辨认出是哪一扇门。','draft'),
+('u31-en-beg-011','1','en','zh','b-countable-nouns','nouns-and-quantity','beginner','We need {{blank}} information before making a decision.','做决定前，我们需要一些信息。','en','countable-and-uncountable','fill_blank','null','null','Information is uncountable in standard English.','在标准英语中，information 是不可数名词。','draft'),
+('u31-en-beg-012','1','en','zh','b-countable-nouns','nouns-and-quantity','beginner','She gave me two pieces of {{blank}}.','她给了我两条建议。','en','countable-and-uncountable','fill_blank','null','null','Use a piece of to count this uncountable noun.','使用 a piece of 来计量这个不可数名词。','draft'),
+('u31-en-beg-013','1','en','zh','b-countable-nouns','nouns-and-quantity','beginner','There isn''t {{blank}} furniture in this small room.','这间小房间里没有多少家具。','en','countable-and-uncountable','fill_blank','null','null','Furniture is uncountable, so use much in this negative sentence.','furniture 是不可数名词，因此在这个否定句中使用 much。','draft'),
+('u31-en-beg-014','1','en','zh','b-verb-combinations','everyday-vocabulary','beginner','Please {{blank}} attention to the road.','请注意路况。','en','everyday-collocations','fill_blank','null','null','The natural collocation is pay attention.','自然搭配是 pay attention。','draft'),
+('u31-en-beg-015','1','en','zh','b-verb-combinations','everyday-vocabulary','beginner','Everyone can {{blank}} a mistake when tired.','每个人疲倦时都可能犯错。','en','everyday-collocations','fill_blank','null','null','The natural collocation is make a mistake.','自然搭配是 make a mistake。','draft'),
+('u31-en-beg-016','1','en','zh','b-verb-combinations','everyday-vocabulary','beginner','Let''s {{blank}} a short break after this exercise.','这项练习后我们休息一会儿吧。','en','everyday-collocations','fill_blank','null','null','The natural collocation is take a break.','自然搭配是 take a break。','draft'),
+('u31-en-beg-017','1','en','zh','b-greetings-polite-expressions','everyday-vocabulary','beginner','You can reply “You''re {{blank}}” after someone says thank you.','别人说谢谢后，你可以回答“不客气”。','en','greetings-and-politeness','fill_blank','null','null','This is a conventional polite reply to thanks.','这是回应感谢的常见礼貌表达。','draft'),
+('u31-en-beg-018','1','en','zh','b-greetings-polite-expressions','everyday-vocabulary','beginner','“Good {{blank}}” is a common greeting before noon.','“早上好”是中午前常见的问候语。','en','greetings-and-politeness','fill_blank','null','null','Choose the greeting used in the early part of the day.','选择适用于一天较早时段的问候语。','draft'),
+('u31-en-beg-019','1','en','zh','b-places-getting-around','everyday-vocabulary','beginner','You can borrow books from a {{blank}}.','你可以从图书馆借书。','en','places-and-directions','fill_blank','null','null','This public place lends books to visitors.','这个公共场所向访客提供借书服务。','draft'),
+('u31-en-beg-020','1','en','zh','b-places-getting-around','everyday-vocabulary','beginner','A {{blank}} treats people who need basic medical care.','诊所为需要基本医疗护理的人提供服务。','en','places-and-directions','fill_blank','null','null','Choose the place that provides basic medical treatment.','选择提供基本医疗服务的场所。','draft');
+
+insert into private.quiz_typed_answer_keys(
+ question_id,revision,answer_language_code,expected_answer,accepted_alternatives
+) values
+('u31-en-beg-001',1,'en','travels','{}'::text[]),
+('u31-en-beg-002',1,'en','go','{}'::text[]),
+('u31-en-beg-003',1,'en','opens','{}'::text[]),
+('u31-en-beg-004',1,'en','drinks','{}'::text[]),
+('u31-en-beg-005',1,'en','book','{}'::text[]),
+('u31-en-beg-006',1,'en','plant','{}'::text[]),
+('u31-en-beg-007',1,'en','are','{}'::text[]),
+('u31-en-beg-008',1,'en','an','{}'::text[]),
+('u31-en-beg-009',1,'en','an','{}'::text[]),
+('u31-en-beg-010',1,'en','the','{}'::text[]),
+('u31-en-beg-011',1,'en','some','{}'::text[]),
+('u31-en-beg-012',1,'en','advice','{}'::text[]),
+('u31-en-beg-013',1,'en','much','{}'::text[]),
+('u31-en-beg-014',1,'en','pay','{}'::text[]),
+('u31-en-beg-015',1,'en','make','{}'::text[]),
+('u31-en-beg-016',1,'en','take','{}'::text[]),
+('u31-en-beg-017',1,'en','welcome','{}'::text[]),
+('u31-en-beg-018',1,'en','morning','{}'::text[]),
+('u31-en-beg-019',1,'en','library','{}'::text[]),
+('u31-en-beg-020',1,'en','clinic','{}'::text[]);
+
+update private.quiz_question_bank
+set status='approved'
+where question_id in ('u31-en-beg-001','u31-en-beg-002','u31-en-beg-003','u31-en-beg-004','u31-en-beg-005','u31-en-beg-006','u31-en-beg-007','u31-en-beg-008','u31-en-beg-009','u31-en-beg-010','u31-en-beg-011','u31-en-beg-012','u31-en-beg-013','u31-en-beg-014','u31-en-beg-015','u31-en-beg-016','u31-en-beg-017','u31-en-beg-018','u31-en-beg-019','u31-en-beg-020')
+  and revision=1 and question_type='fill_blank';
+
 commit;
