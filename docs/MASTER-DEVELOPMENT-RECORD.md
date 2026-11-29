@@ -6017,3 +6017,7 @@ Feature head `5b7d322447ea28d2ef78b4524b44a16ef70b3e82`:
 - Latest feature head: `a710456ff2bae210079f43d2619dbff5dcae7c00`.
 - U3.1 workflow `46252394648`: Lesson 13/13, Quiz 19/19, static/content/security/accessibility 163/163 — passed.
 - Latest-head cross-version U2.3/U2.5/U2.6/U2.7/U2.9, broad Quiz DB and Cloudflare routing workflows remain queued/pending.
+
+
+### Follow-up — Chromium age-gate interaction tests (29 November 2026)
+Added `tests/browser/u3-1-age-gate.spec.js` to the existing Playwright browser suite. It tests the accessible modal, keyboard focus containment/restoration, confirmation RPC, under-16 local sign-out without a confirmation write, and concurrent age-check deduplication. Latest feature head `e9104dacc60d7be000015a83b8213d5b31747993`; CI remains queued/pending.
