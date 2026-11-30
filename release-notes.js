@@ -62,6 +62,16 @@
       <div class="swift-release-footer"><button class="swift-release-done" type="button">Got it</button></div>
     </section>`;
     document.body.appendChild(backdrop);
+    const dialog = backdrop.querySelector(".swift-release-dialog");
+    // The fixed modal already blocks pointer interaction with the page. Prevent
+    // wheel/touch scrolling on the backdrop without toggling body overflow,
+    // which otherwise removes the scrollbar and causes a first-load layout shift.
+    backdrop.addEventListener("wheel",event => {
+      if (!dialog?.contains(event.target)) event.preventDefault();
+    },{passive:false});
+    backdrop.addEventListener("touchmove",event => {
+      if (!dialog?.contains(event.target)) event.preventDefault();
+    },{passive:false});
     backdrop.querySelectorAll(".swift-release-close,.swift-release-done").forEach(button => button.addEventListener("click", markSeenAndClose));
     backdrop.addEventListener("click", event => { if (event.target === backdrop) markSeenAndClose(); });
     document.addEventListener("keydown", handleDialogKeydown);
@@ -131,13 +141,11 @@
     if (!opened) returnFocus = document.activeElement;
     opened = true;
     document.getElementById("swiftReleaseBackdrop").hidden = false;
-    document.body.style.overflow = "hidden";
     document.querySelector(".swift-release-close")?.focus();
   }
   function closeNotes() {
     const node = document.getElementById("swiftReleaseBackdrop");
     if (node) node.hidden = true;
-    document.body.style.overflow = "";
     opened = false;
     const target = returnFocus && returnFocus !== document.body && returnFocus.isConnected
       ? returnFocus
