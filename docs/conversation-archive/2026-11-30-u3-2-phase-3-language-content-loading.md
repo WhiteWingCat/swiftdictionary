@@ -116,3 +116,15 @@ The newer 12-run preview comparison [46425286659](https://github.com/WhiteWingCa
 | Network requests | 24 / 24 | 24 / 24 |
 
 This sample is slower than the preceding 12-run comparison [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058) (mobile LCP 2.62 s / desktop 0.895 s). Both show the same approximately 476 KB initial transfer, 24 requests and zero CLS. The latest sample still improves LCP over the Phase 0 baseline by approximately 45% on mobile and 36% on desktop. Preserve this variance in the report and do not claim the faster sample as a guaranteed result.
+
+## Final Phase 3 regression and fixes (2026-11-30)
+
+The latest browser pass found that the Flashcards runtime cached Malay support lookups before the lazily loaded support package was ready. The runtime now invalidates its Malay glossary and support lookup caches on the relevant `swiftdictionary:content-package-ready` events. Its QA `contentStats` object is also built lazily and invalidated when packages arrive, rather than freezing empty counts at script initialization.
+
+A separate code review found the Flashcards stylesheet de-duplication guard queried inside the page root while the stylesheet element is appended to `document.head`. The guard now uses `document.getElementById("flashcardsStyles")`, avoiding repeated style-node injection on rerenders. The browser regression logs the computed panel styles for easier diagnosis.
+
+Cache compatibility was aligned across the shared Malay support override package (`3.0.0-ms5`), the feature-loader/Daily Learning/Flashcards runtime versions, and Cloudflare's build-time rewrite rules. The legacy Flashcards static check was updated to validate the lazy content loader instead of eager HTML script tags and is now run by CI.
+
+Final validation run [46429385990](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429385990) succeeded: Node architecture/content/Quiz/security suite **199 passed, 0 failed**; Chromium feature-loading/account-flow suite **115 passed, 0 failed**. The Malay Flashcards lazy-support and panel-style checks both passed.
+
+Phase 3 is complete on `perf/u3.2-feature-splitting`. No changes were made to `main`, production Cloudflare Pages or production Supabase. Next work is Phase 4 dictionary indexing/partitioning and runtime scalability.
