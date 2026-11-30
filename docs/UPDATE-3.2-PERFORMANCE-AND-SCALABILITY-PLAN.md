@@ -357,20 +357,20 @@ Latest Node architecture/content and Quiz typing/security regression: [run 46423
 
 ### Latest 12-run preview comparison
 
-The latest completed run at this checkpoint is [46420734887](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46420734887); the subsequent comparison for the newer candidate, [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058), was still running. The repeated cold-run Lighthouse medians / p75 values were:
+The latest completed 12-run comparison is [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058), run against the newer feature-splitting candidate. The repeated cold-run Lighthouse medians / p75 values were:
 
 | Metric | Mobile p50 / p75 | Desktop p50 / p75 |
 |---|---:|---:|
-| Performance score | 93 / 93 | 98 / 98 |
-| First Contentful Paint | 2,372 / 2,528 ms | 709 / 717 ms |
-| Largest Contentful Paint | 2,721 / 2,738 ms | 1,064 / 1,117 ms |
-| Speed Index | 2,372 / 2,528 ms | 709 / 717 ms |
-| Total Blocking Time | 14 / 22.5 ms | 0 / 0 ms |
+| Performance score | 95 / 96 | 99 / 99 |
+| First Contentful Paint | 1,719 / 2,311 ms | 650 / 663 ms |
+| Largest Contentful Paint | 2,618 / 2,661 ms | 895 / 938 ms |
+| Speed Index | 1,719 / 2,311 ms | 650 / 663 ms |
+| Total Blocking Time | 0 / 3 ms | 0 / 0 ms |
 | Cumulative Layout Shift | 0 / 0 | 0 / 0 |
-| Time to Interactive | 3,941 / 4,074 ms | 1,064 / 1,117 ms |
-| Total byte weight | 476,428 / 476,577 bytes | 476,148 / 476,311 bytes |
+| Time to Interactive | 2,661 / 3,759 ms | 895 / 938 ms |
+| Total byte weight | 476,315 / 476,459 bytes | 476,644 / 476,777 bytes |
 | Network requests | 24 / 24 | 24 / 24 |
 
-This remains approximately 74% lower in initial transferred byte weight and 58% fewer requests than the Phase 0 production baseline. The latest mobile LCP is around 2.72 s, and desktop LCP around 1.06 s. The candidate has zero CLS in these repeated Lighthouse runs. These are controlled lab results, not a guarantee of field performance.
+This remains approximately 74% lower in initial transferred byte weight and 58% fewer requests than the Phase 0 production baseline. The latest mobile LCP is around 2.62 s, and desktop LCP around 0.895 s (p50). The corresponding p50 reductions from Phase 0 are about 49% on mobile and 47% on desktop. The candidate has zero CLS in these repeated Lighthouse runs. These are controlled lab results, not a guarantee of field performance.
 
 The full browser suite remains the release gate; no production code, main branch or Supabase data has been changed.
