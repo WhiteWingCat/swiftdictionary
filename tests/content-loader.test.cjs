@@ -246,7 +246,7 @@ test("English Lessons with English support skips Chinese self-target translation
   "data/typing/lesson-typed-translations.js?v=3.1.0-p5"
  ]);
  await pending;
- assert.deepEqual(h.packageCalls[0].content.lessons.translations,{});
+ assert.equal(Object.keys(h.packageCalls[0].content.lessons.translations).length,0);
 });
 
 test("Malay Daily Learning loads the Malay dictionary before constructing its catalogue",async()=>{
@@ -260,7 +260,7 @@ test("Malay Daily Learning loads the Malay dictionary before constructing its ca
   "data/malay-daily-learning.js?v=3.0.0-p1"
  ]);
  const result=await pending;
- assert.equal(result.dailyLearning.topics.length,1);
+ assert.equal(result.content.dailyLearning.topics.length,1);
  assert.equal(h.packageCalls.length,2);
  assert.equal(h.packageCalls[0].content.dictionary.entries.length,1);
  assert.equal(h.packageCalls[1].content.dailyLearning.topics.length,1);
