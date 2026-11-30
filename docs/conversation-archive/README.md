@@ -349,4 +349,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-11-30 — U3.2 Phase 0 browser-measurement tooling and verified baseline](2026-11-30-u3-2-browser-measurement-tooling.md) — records the isolated Lighthouse workflow, two successful Actions runs, six-run mobile/desktop cold-load medians, deployed response-header samples, and the explicit limits of synthetic lab measurement.
 
 
+- [2026-11-30 — U3.2 Phase 2 feature-level code splitting and validation](2026-11-30-u3-2-phase-2-feature-splitting.md) — records the isolated feature-loader implementation, 115 passing browser tests, 191 passing architecture/content tests, repeated Lighthouse preview results, layout-shift and memory diagnostics, and the remaining Phase 3 language-data lazy-loading work.
 - [2026-11-30 — U3.2 Phase 1 application-shell and module-boundary design](2026-11-30-u3-2-phase-1-architecture.md) — records the evidence-based shared-shell/feature map, classic-script compatibility constraints, lazy-loading lifecycle, retry/rollback contract, privacy boundaries and Phase 2/3 acceptance matrix.
