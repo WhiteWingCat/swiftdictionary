@@ -297,3 +297,38 @@ Current implementation branch: `perf/u3.2-feature-splitting`, latest checkpoint 
 4. Proceed to dictionary indexing and runtime memory/cache refinements only after the content-loading regression gate passes.
 
 Do not create or present a staging preview until the implementation works and the full regression suite passes. Do not merge to `main` or change production Supabase without the owner's explicit approval.
+
+
+## 13. Latest feature-preview performance comparison (2026-11-30)
+
+A new 12-run Lighthouse comparison completed against the feature branch's Cloudflare Pages preview. The downloaded artifact's live HTML reports build revision `u3.2-lesson-translation-target-fix-01`, matching the implementation checkpoint. Source commit for this run: `a0984a285f32d8a11a80576d44e9315ba3f00c36`; subsequent `cfacf508...` changed regression tests only.
+
+Workflow run: [46415113735](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113735). The same profiles and methodology described in Section 11 were used: 12 cold runs per profile, 412×823 Moto G Power 2022 emulation (4× CPU, 150 ms RTT, ~1.47 Mbps) and 1350×940 desktop emulation (1× CPU, 40 ms RTT, 10 Mbps). Lighthouse CLI 12.8.2 / HeadlessChrome 158.0.0.0.
+
+### Latest preview results (median / p75)
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 96.5 / 97 | 99 / 99 |
+| FCP | 1,575 / 1,782 ms | 666 / 686 ms |
+| LCP | 2,630 / 2,643 ms | 927 / 948 ms |
+| Speed Index | 1,575 / 1,782 ms | 666 / 686 ms |
+| TBT | 0 / 8 ms | 0 / 0 ms |
+| TTI | 2,633 / 2,665 ms | 927 / 948 ms |
+| Total byte weight | 476,406 / 476,467 bytes | 476,467 / 476,551 bytes |
+| Requests | 24 / 24 | 24 / 24 |
+
+Compared with the Phase 0 production baseline in Section 11, the latest preview is approximately 73.7% lower in total byte weight (about 1.81 MB to 0.476 MB) and 57.9% lower in request count (57 to 24). Mobile median LCP improved from about 5.12 s to 2.63 s; desktop median LCP improved from about 1.69 s to 0.93 s. The new run's mobile p50 Performance score is 96.5 versus production p50 56; desktop p50 is 99 versus production p50 65. These are lab measurements, not field-user guarantees.
+
+### Runtime and layout diagnostics
+
+The matching preview runtime diagnostic is [46415113853](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113853), and the layout trace is [46415113913](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113913). The runtime diagnostic completed successfully:
+- Desktop cold: ~374 KB transfer, ~1.65 MB decoded resource data, ~3.90 MB JS heap after explicit GC, 2 long tasks / 134 ms.
+- Mobile cold: ~374 KB transfer, ~1.65 MB decoded resource data, ~3.93 MB JS heap after explicit GC, 1 long task / 63 ms.
+- Warm repeat transfer was 6.3 KB on both profiles. Post-GC heap was ~4.01 MB desktop and ~4.05 MB mobile after the warm load.
+
+The same-script layout trace reported desktop CLS 0.000378 on the preview versus 0.190911 on production. Mobile CLS was zero in both samples. The preview trace also shows the expected 15 px desktop width difference associated with a visible vertical scrollbar and body overflow returning to normal scrolling; keep browser navigation, viewport and overflow checks in the full regression gate.
+
+Sampled preview HTML and JS/CSS responses still use `Cache-Control: public, max-age=0, must-revalidate`. No Cloudflare cache policy was changed. These results demonstrate that lazy loading has materially reduced initial payload, but they do not replace the pending full Chromium feature/account-flow regression.
+
+**Current release gate:** Node architecture/content and Quiz typing/security regression passed in run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572). Its Chromium feature-loading/account-flow job was still running at this checkpoint. Do not declare Phase 3 complete or present the preview until that browser job passes.
