@@ -6,9 +6,9 @@
   "use strict";
 
 // Update 2.2.0 Lessons Foundation
-    const lessonMs=window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
-    const lessonMsPractice=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
-    const lessonMsRecord=x=>lessonMs[isChineseCourse()?"zh":"en"]?.[x.id]||null;
+    const lessonMs=()=>window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
+    const lessonMsPractice=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
+    const lessonMsRecord=x=>lessonMs()[isChineseCourse()?"zh":"en"]?.[x.id]||null;
     const lessonMsTextLookup=new Map();
     function indexLessonSupportText(source,support){
       if(source===null||source===undefined||support===null||support===undefined)return;
@@ -28,13 +28,17 @@
         for(const key of Object.keys(support))if(key in source)indexLessonSupportText(source[key],support[key]);
       }
     }
-    for(const [code,catalogue] of [["en",lessonData],["zh",window.SWIFT_CHINESE_LESSONS||{}]]){
-      const translations=lessonMs[code]||{};
-      for(const items of Object.values(catalogue||{}))for(const lesson of Array.isArray(items)?items:[]){
-        const translated=translations[lesson.id];
-        if(translated)for(const key of Object.keys(translated))indexLessonSupportText(lesson[key],translated[key]);
+    function rebuildLessonMsTextLookup(){
+      lessonMsTextLookup.clear();
+      for(const [code,catalogue] of [["en",lessonData],["zh",window.SWIFT_CHINESE_LESSONS||{}]]){
+        const translations=lessonMs()[code]||{};
+        for(const items of Object.values(catalogue||{}))for(const lesson of Array.isArray(items)?items:[]){
+          const translated=translations[lesson.id];
+          if(translated)for(const key of Object.keys(translated))indexLessonSupportText(lesson[key],translated[key]);
+        }
       }
     }
+    rebuildLessonMsTextLookup();
 
     const lessonTopicIds={
       "Sentence basics":"sentence-basics",
@@ -68,7 +72,7 @@ function lessonPractice(x){
   const support=translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
     ?lessonZh[x.id]?.practices
     :translationLanguage==="ms"&&!isMalayCourse()
-      ?lessonMsPractice[isChineseCourse()?"zh":"en"]?.[x.id]
+      ?lessonMsPractice()[isChineseCourse()?"zh":"en"]?.[x.id]
       :null;
   const orders=ls.practiceOptionOrders?.[x.id];
   const practiceValue=(source,translated)=>{
@@ -556,6 +560,7 @@ function openDashboardLessonReview(lessonId,difficulty,languageCode){
 
 
   function refreshTranslation() {
+    rebuildLessonMsTextLookup();
     const detailPage = el("lessonDetailPage");
     const lessonsPage = el("lessonsPage");
     if (detailPage && !detailPage.hidden && ls.active) {
