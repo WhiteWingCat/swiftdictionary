@@ -399,7 +399,7 @@ test("direct Lessons hash navigation loads Lessons and Daily Learning on demand"
   expect(requests.filter(path => path.endsWith("/daily-learning.js"))).toHaveLength(1);
 });
 
-test("direct Games hash navigation loads Flashcards on demand", async ({ page }) => {
+test("direct Flashcards hash navigation loads the Flashcards feature on demand", async ({ page }) => {
   const requests = [];
   page.on("request", request => {
     if (new URL(request.url()).pathname.endsWith("/flashcards.js")) requests.push(request.url());
@@ -424,6 +424,6 @@ test("direct Games hash navigation loads Flashcards on demand", async ({ page })
   await page.goto("/#flashcards");
   await expect(page.locator("#flashcardsPage")).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
-  await expect(page.locator("#flashcardsSignedOut")).toBeVisible();
+  await expect(page.locator("#flashcardsApp .learning-auth-card")).toContainText("Sign in to use Flashcards");
   expect(requests).toHaveLength(1);
 });
