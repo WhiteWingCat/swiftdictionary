@@ -141,9 +141,9 @@ test("English permanent lesson expansion adds three aligned lessons across all d
   await installDailyLearningMock(page,"u2-9-0-expanded-lesson-user");
   await page.goto("/");
   await page.locator("#translationSelect").selectOption("en");
-  await expect.poll(() => page.evaluate(() => window.__swiftEnglishLessonExpansionLoaded === true)).toBe(true);
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
+  await expect.poll(() => page.evaluate(() => window.__swiftEnglishLessonExpansionLoaded === true)).toBe(true);
   await expect(page.locator("#lessonsPage")).toBeVisible();
 
   await page.locator('[data-difficulty="beginner"]').click();
@@ -1199,7 +1199,7 @@ test("Malay Daily Discovery uses only the 93 approved dictionary-derived catalog
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
-  const pool=await page.evaluate(()=>window.SWIFT_DAILY_LEARNING_CONTENT.ms.discovery.map(item=>({id:item.id,word:item.word})));
+  const pool=await page.evaluate(()=>window.SWIFT_CONTENT_PACKAGES.get("ms").dailyLearning.discovery.map(item=>({id:item.id,word:item.legacySource?.word||item.word})));
   expect(pool).toHaveLength(93);
   expect(new Set(pool.map(item=>item.id)).size).toBe(93);
   expect(pool.every(item=>item.id.startsWith("ms-discovery-dict-"))).toBeTruthy();
