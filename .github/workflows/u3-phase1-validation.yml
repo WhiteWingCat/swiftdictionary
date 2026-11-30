@@ -39,6 +39,8 @@ on:
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
+      - "quiz-typing-practice.js"
+      - "quiz.js"
       - "js/**"
       - "data/**"
       - "content/**"
