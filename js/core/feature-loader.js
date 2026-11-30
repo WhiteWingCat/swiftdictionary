@@ -10,6 +10,14 @@
       scripts: Object.freeze(["daily-learning.js?v=3.2.0-p1"]),
       requiresContentPackages: true
     }),
+    lessons: Object.freeze({
+      scripts: Object.freeze([
+        "lesson-typing-practice.js?v=3.1.0-p3",
+        "permanent-lesson-confirmation.js?v=2.8.0-r1",
+        "lessons.js?v=3.2.0-p1"
+      ]),
+      requiresContentPackages: true
+    }),
     quiz: Object.freeze({
       scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.0-p2"]),
       requiresContentPackages: false
