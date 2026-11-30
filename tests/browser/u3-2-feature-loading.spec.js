@@ -1,5 +1,31 @@
 const { test, expect } = require("@playwright/test");
 
+
+test("the Dictionary shell remains visible while legacy content packages are still loading", async ({ page }) => {
+  let bootstrapReached = false;
+  await page.route("**/js/core/legacy-content-bootstrap.js*", async route => {
+    bootstrapReached = true;
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    await route.continue();
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+
+  await page.goto("/", { waitUntil:"commit" });
+  await expect.poll(() => bootstrapReached, { timeout:10000 }).toBe(true);
+  await expect(page.locator(".hero-banner")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")))).toBe(false);
+  await expect(page.locator("body")).not.toHaveClass(/swift-content-loading/);
+});
+
+
 test("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
   const requests = [];
   page.on("request", request => {
