@@ -186,6 +186,8 @@ test("All English and Chinese permanent Lesson practice questions have curated M
 });
 
 test("Malay support overrides are loaded after the generated translation inventory",()=>{
-  const html=read("index.html");
-  assert.ok(html.indexOf("malay-learning-support-translations.js")<html.indexOf("malay-learning-support-overrides.js"));
+  const loader=read("js/core/content-loader.js");
+  assert.match(loader,/feature === "lessons"[\s\S]*?malay-learning-support-lessons\.js/);
+  assert.match(loader,/feature === "quiz"[\s\S]*?malay-learning-support-overrides\.js/);
+  assert.match(loader,/feature === "lessons"[\s\S]*?malay-learning-support-overrides\.js/);
 });
