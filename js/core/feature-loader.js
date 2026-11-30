@@ -14,7 +14,8 @@
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p3",
         "permanent-lesson-confirmation.js?v=2.8.0-r1",
-        "lessons.js?v=3.2.0-p1"
+        "lessons.js?v=3.2.0-p1",
+        "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       requiresContentPackages: true
     }),
