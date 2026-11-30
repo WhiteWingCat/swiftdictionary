@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phase 0 complete — static audit, twelve-run mobile/desktop Lighthouse baseline, cold/warm browser measurements, feature/course/translation navigation, multilingual dictionary-search latency, JS-heap profiling and deployed content-cache headers verified. Phase 1 application-shell/module-boundary design is complete; Phase 2 feature extraction is next.
+**Status:** Phase 0 and Phase 1 are complete. Phase 2 feature-level code splitting is implemented and validated on isolated branch `perf/u3.2-feature-splitting` (115 browser tests and 191 architecture/content tests passed; repeated mobile/desktop Lighthouse preview runs succeeded). Phase 3 language/content lazy loading is next.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -158,3 +158,27 @@ A warm reload revalidated 52 resources with HTTP 304 and transferred about 15.9 
 The module map and loading contract are recorded in docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md. Phase 1 is complete. Preserve classic-script compatibility during incremental extraction; introduce one idempotent loader with sequential dependencies, shared in-flight Promises, route-generation guards, inline error/retry states and deterministic listener/timer cleanup. Keep Quiz answer evaluation and private account data on the existing authenticated Supabase boundary. No database migration is expected for feature code splitting.
 
 **Next:** Phase 2 feature extraction. No application source, production main, Supabase, production data or deployment settings have changed for U3.2.
+
+
+## 15. Phase 2 — feature-level code splitting validated
+
+**Status:** Implemented and automated regression-validated on the isolated branch `perf/u3.2-feature-splitting`; not merged to production. Latest branch revision: `9d32f7256c72bdb2c062c92cc47c023dec3ce0a2`.
+
+The feature loader now loads Lessons, Daily Learning, Quiz, Flashcards/Games, Favorite Collections and Chinese stroke-order support only when their route/action is requested. It uses shared in-flight Promises, sequential dependencies, stylesheet reuse, retryable failures, inline error UI and route-generation checks. The Quiz and Lessons inline runtime blocks were extracted into separate classic scripts. A stable Dictionary placeholder reduces initial layout reflow.
+
+Validation on the exact Pages preview revision:
+
+- Chromium browser regression: 115 passed, 26 skipped, 0 failed.
+- Node architecture/content regression: 191 passed, 0 failed, 0 skipped.
+- Lesson typing integration: 13 passed; Quiz typing integration: 19 passed.
+- Twelve-run mobile and desktop Lighthouse preview comparison completed successfully. p50/p75 mobile Performance score was 74/83, LCP 3.81/4.75 s, TBT 362/415.5 ms, CLS 0/0, total byte weight 1,549,948/1,550,043 bytes and 50/50 requests. Desktop Performance score was 93/94, LCP 1.47/1.57 s, TBT 11/11 ms, CLS 0/0, total byte weight 1,550,020/1,550,156 bytes and 50/50 requests.
+- Compared with the Phase 0 production Lighthouse baseline (57 requests and about 1.81 MB), the feature preview shows about seven fewer requests and 14% lower initial byte weight. Mobile p50 LCP improved from 5.13 s to 3.81 s; desktop p50 Performance score improved from 64.5 to 93. These are separate lab workflow runs and should be treated as directional, not real-user guarantees. The preview build still contains preview-only support, so the exact numbers are not a production release measurement.
+- A separate same-script layout-shift trace measured desktop CLS 0.19091 on production versus 0.000349 on the feature preview, with mobile CLS 0 on both. This trace is methodologically distinct from the Phase 0 Lighthouse CLS score of 0.77.
+- Feature navigation and forced-GC diagnostics showed feature activation generally around 120–304 ms on first measured load and 18–81 ms on warm repeat navigation. Post-GC JS heap stayed around 10.6–10.9 MB across the short route-switch sequence; this is synthetic Chromium JS heap, not physical-device process memory.
+- Sampled public assets still use `Cache-Control: public, max-age=0, must-revalidate`, Brotli and ETags. No cache policy has been changed.
+
+The content-loader and incremental content-package foundations are present and unit-tested, but the current page still eagerly loads the language data scripts and uses the legacy bootstrap. Do not describe language/content data as lazy-loaded yet.
+
+**Next: Phase 3 language/content lazy loading.** Wire the existing content loader into initial Dictionary startup and route-specific feature activation, then remove the eager language-data script tags and legacy bootstrap only after all English, Chinese and Malay course/translation combinations, saved-word attribution, Daily Learning, Lessons, Quiz, Games and retry/failure paths pass the browser suite. Keep Dictionary search free and unlimited.
+
+No production main, Supabase, account data, or deployment settings were changed. No database migration is expected for this feature-only phase.
