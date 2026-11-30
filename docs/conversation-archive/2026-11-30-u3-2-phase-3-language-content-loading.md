@@ -44,7 +44,7 @@ A 12-run Lighthouse preview comparison completed successfully in run [4641511373
 - Desktop p50/p75: Performance 99/99; LCP 927/948 ms; TBT 0/0 ms; byte weight 476,467/476,551 bytes; 24 requests.
 - Relative to the Phase 0 production baseline: approximately 73.7% less initial byte weight and 57.9% fewer requests. Mobile median LCP improved from about 5.12 s to 2.63 s; desktop from about 1.69 s to 0.93 s.
 - The matching runtime diagnostic completed: cold transfer ~374 KB and post-GC JS heap ~3.9 MB on both profiles; warm repeat transfer 6.3 KB.
-- Same-script layout trace: desktop CLS 0.000378 on preview versus 0.190911 on production; mobile CLS 0 on both.
+- The successful runtime diagnostic run [46415113853](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113853) contains the same-script layout trace: desktop CLS 0.000378 on preview versus 0.190911 on production; mobile CLS was zero in both samples. The separate mobile CLS workflow [46415113913](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113913) did not collect traces because its expected preview revision marker did not match the deployed candidate.
 - No Cloudflare cache headers or policy were changed; sampled assets still use `max-age=0, must-revalidate`.
 
 The full Chromium feature/account-flow browser regression in run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572) was still in progress when this note was added. The Node architecture/content and Quiz typing/security job had passed. These strong Lighthouse results do not make the branch releasable until Chromium regression passes.
