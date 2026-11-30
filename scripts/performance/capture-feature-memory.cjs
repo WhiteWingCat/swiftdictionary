@@ -24,6 +24,27 @@ async function capture(browser, profile) {
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpuSlowdownMultiplier });
   const requests = [];
   const responses = [];
+  await cdp.send("Performance.enable");
+  const collectCdpRuntime = async () => {
+    // Collect after GC so repeated feature/course cycles can be compared for retained heap.
+    await cdp.send("HeapProfiler.collectGarbage").catch(() => {});
+    const heap = await cdp.send("Runtime.getHeapUsage").catch(() => null);
+    const performance = await cdp.send("Performance.getMetrics").catch(() => ({ metrics: [] }));
+    const values = Object.fromEntries((performance.metrics || []).map(metric => [metric.name, metric.value]));
+    return {
+      runtimeHeapUsedBytes: heap?.usedSize ?? null,
+      runtimeHeapTotalBytes: heap?.totalSize ?? null,
+      runtimeEmbedderHeapUsedBytes: heap?.embedderHeapUsedSize ?? null,
+      runtimeBackingStorageBytes: heap?.backingStorageSize ?? null,
+      cdpRuntimeMetrics: Object.fromEntries(
+        ["JSHeapUsedSize", "JSHeapTotalSize", "Nodes", "Documents", "JSEventListeners",
+          "LayoutCount", "RecalcStyleCount", "TaskDuration", "ScriptDuration",
+          "LayoutDuration", "RecalcStyleDuration"]
+          .filter(name => Number.isFinite(values[name]))
+          .map(name => [name, values[name]])
+      )
+    };
+  };
   page.on("request", request => requests.push({ url: request.url(), method: request.method(), at: Date.now() }));
   page.on("response", response => {
     const headers = response.headers();
@@ -107,7 +128,7 @@ async function capture(browser, profile) {
           }
         };
       }, label);
-      return metrics;
+      return { ...metrics, ...await collectCdpRuntime() };
     };
 
     const cold = await collectLoad("cold");
@@ -186,6 +207,7 @@ async function capture(browser, profile) {
           resources
         };
       }, before);
+      const cdpRuntime = await collectCdpRuntime();
       steps.push({
         name,
         elapsedMs,
@@ -197,6 +219,7 @@ async function capture(browser, profile) {
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
         requestUrls: requests.slice(requestCountBefore).map(item => item.url),
         ...metrics,
+        ...cdpRuntime,
         error
       });
     };
@@ -323,7 +346,7 @@ async function capture(browser, profile) {
       target,
       capturedAt: new Date().toISOString(),
       browserVersion: browser.version(),
-      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; memory values use Chromium performance.memory with optional forced GC.",
+      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP. Runtime heap snapshots use CDP Runtime.getHeapUsage after a best-effort forced garbage collection; performance.memory is retained only as a secondary coarse reading.",
       results
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2));
