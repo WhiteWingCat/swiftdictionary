@@ -58,7 +58,7 @@
     flashcards: Object.freeze({
       en: Object.freeze([]),
       zh: Object.freeze(["data/chinese-flashcards.js?v=2.8.0-draft3"]),
-      ms: Object.freeze(["data/languages/malay-dictionary.js?v=3.0.0"])
+      ms: Object.freeze([])
     })
   });
 
@@ -241,7 +241,6 @@
       }
 
       const packageRecord = mergePackage(code, feature, translationCode);
-      if (feature === "dictionary") window.SwiftDictionaryShell?.refreshDictionaryData?.();
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
       }));
