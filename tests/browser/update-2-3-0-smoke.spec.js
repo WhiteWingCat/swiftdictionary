@@ -583,6 +583,13 @@ test("signed-in Daily Topic completes through the server RPC without answer-leve
 
 test("Daily Application renders nested localized question and option objects as text, not object coercions", async ({ page }) => {
   await installDailyLearningMock(page,"daily-object-question-user","free","en","ms");
+  // The feature runtime is now loaded on demand. Seed the legacy fallback before
+  // navigation so this fixture can mutate the active source before the user opens it.
+  await page.addInitScript(() => {
+    window.SWIFT_DAILY_LEARNING_CONTENT = {
+      en: { topics: [], applications: [], discovery: [] }
+    };
+  });
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
