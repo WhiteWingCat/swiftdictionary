@@ -401,7 +401,7 @@ Related compatibility work aligned the shared Malay support override asset URL t
 The isolated implementation is now Phase 3-complete. This is not a release or production deployment: `main`, the live Cloudflare Pages site and production Supabase remain unchanged. Proceed to Phase 4 on the isolated performance branch.
 ## 18. Phase 4 dictionary-search model selection (2026-11-30)
 
-A V8 microbenchmark used the current production dictionary records and actual language adapters to compare the existing filter-and-sort-per-query path with a precomputed, sorted search index and a trigram-posting alternative. The query corpus included English substring search, Chinese character and pinyin search, and Malay root/derived-form search. All candidate result lists matched the existing adapter search semantics exactly for the tested queries.
+A reproducible V8 microbenchmark is maintained at `tests/performance/benchmark-dictionary-search.mjs` and runs as an informational CI step with result-parity assertions. It uses the current production dictionary records and actual language adapters to compare the existing filter-and-sort-per-query path with a precomputed, sorted search index. A trigram-posting alternative was also evaluated separately. The query corpus included English substring search, Chinese character and pinyin search, and Malay root/derived-form search. All candidate result lists matched the existing adapter search semantics exactly for the tested queries.
 
 ### Current catalogue measurements
 
