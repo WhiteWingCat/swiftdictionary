@@ -1,7 +1,7 @@
 /* SwiftDictionary U3.0 — curated Malay support-language corrections.
  * These are model-assisted Malaysian Standard Malay drafts; owner/editor review remains pending.
  * Keep question IDs, option IDs and answer keys unchanged. */
-(() => {
+window.applySwiftMalayLearningSupportOverrides = function() {
   const pack = window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS;
   if (!pack) return;
   // Feature-scoped loading may provide Lessons or Flashcards support
@@ -1453,4 +1453,5 @@
     flashcards: { en: Object.keys(flashcardExampleCorrections), zh: Object.keys(flashcardExampleCorrectionsZh) },
     status: "model_assisted_malay_draft_pending_editorial_review"
   };
-})();
+};
+window.applySwiftMalayLearningSupportOverrides();
