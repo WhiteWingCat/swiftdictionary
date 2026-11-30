@@ -724,6 +724,21 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
+  console.log("[Flashcards style runtime diagnostic]",JSON.stringify(await page.evaluate(()=>{
+    const style=document.getElementById("flashcardsStyles");
+    const sheet=style?.sheet;
+    let ruleCount=null;
+    try{ruleCount=sheet?.cssRules?.length??null;}catch(error){ruleCount=String(error);}
+    return {
+      styleNodePresent:Boolean(style),
+      styleTextLength:style?.textContent?.length??0,
+      styleDisabled:sheet?.disabled??null,
+      styleRuleCount:ruleCount,
+      headNodes:[...document.head.children].map(node=>({tag:node.tagName,id:node.id||null,href:node.href||null,textLength:node.textContent?.length||0})),
+      pageId:document.getElementById("flashcardsPage")?.id||null,
+      firstPanel:document.querySelector("#flashcardsPage .flash-home > .flash-section")?.outerHTML?.slice(0,160)||null
+    };
+  })));
   const panelStyles=await page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.map(node=>{
     const style=getComputedStyle(node);
     return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
