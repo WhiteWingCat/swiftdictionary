@@ -20,7 +20,7 @@ test("Malay target selection is no longer coupled to Dictionary translation cove
  assert.match(index,/const available=activeLearningCode!=="ms"/);
  assert.doesNotMatch(index,/translationLanguage=requestedLanguage==="ms" && !malayDictionaryTargetReady/);
  assert.doesNotMatch(index,/if\(translation==="ms" && !malayDictionaryTargetReady\)/);
- assert.match(quiz,/const quizMalaySupport=window\.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS\?\.quiz\|\|\{\}/);
+ assert.match(quiz,/const quizMalaySupport=\(\)=>window\.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS\?\.quiz\|\|\{\}/);
  assert.match(quiz,/function quizMalayQuestion\(q,learningCode\)/);
  assert.doesNotMatch(index,/Malay support translations for English and Chinese Quiz questions are not available yet/);
 });
