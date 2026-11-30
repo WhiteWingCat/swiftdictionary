@@ -88,6 +88,10 @@ env CF_PAGES=1 CF_PAGES_BRANCH=feature/test \
   SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_preview_test bash build-test.sh >/dev/null
 grep -q 'ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
 grep -q 'sb_publishable_preview_test' supabase-config.js
+if grep -q '<script[^>]*src="lesson-typing-practice\.js' index.html || grep -q '<script[^>]*src="permanent-lesson-confirmation\.js' index.html || grep -q '<script[^>]*src="lessons\.js' index.html || grep -q '<script[^>]*src="lesson-topic-highlights\.js' index.html; then
+  echo "ERROR: preview build reintroduced an eager Lessons runtime" >&2
+  exit 1
+fi
 test -f mock-testing.js
 grep -q 'mock-testing.js' index.html
 test -d content && test -d tests && test -d scripts && test -d supabase && test -d docs && test -d .github
