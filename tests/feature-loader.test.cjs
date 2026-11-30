@@ -98,3 +98,20 @@ test("unknown feature names fail without adding script tags", async () => {
   await assert.rejects(harness.window.SwiftDictionaryFeatureLoader.load("not-a-feature"), /unknown/i);
   assert.equal(harness.appended.length, 0);
 });
+
+test("Quiz runtime dependencies load sequentially and are reused after activation", async () => {
+  const harness = createHarness();
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 1);
+  assert.equal(harness.appended[0].src, "quiz-typing-practice.js?v=3.1.0-p6");
+  harness.appended[0].onload();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 2);
+  assert.equal(harness.appended[1].src, "quiz.js?v=3.2.0-p2");
+  harness.appended[1].onload();
+  await pending;
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("quiz"), true);
+  await harness.window.SwiftDictionaryFeatureLoader.load("quiz");
+  assert.equal(harness.appended.length, 2);
+});
