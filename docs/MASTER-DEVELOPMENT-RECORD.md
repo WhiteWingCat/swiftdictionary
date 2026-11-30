@@ -6328,3 +6328,15 @@ The owner confirmed that Update 3.1.2 is complete and that the Chinese Daily App
 
 Update 3.1 is closed. Future work proceeds under the next approved roadmap update; do not leave 3.1.2 or the Chinese Daily Application issue marked as pending.
 
+
+
+## 2026-11-30 — Update 3.2 Phase 0 static architecture audit
+
+- Re-read the latest U3.2 plan, owner-approved performance direction, U3.1 completion archive and relevant U3.1 architecture/validation archives before beginning.
+- Rechecked production main and PRs #24/#25. PR #24 (U3.1.2 cross-language Daily Learning fix) merged as `adfb776296965404d85e2b2a591136cae5a791f0`; PR #25 (production artifact hygiene) merged as `b467aeb1d219233a9cb459236fd4d8568bd55e05`. Current main at audit: `fc542722c57678d5df5bde26c96713a4fdce29e1`.
+- Static source audit: `index.html` is 437,642 bytes / 4,370 lines. It directly references 28 local content-data files (6,909,624 raw bytes), 22 local runtime JS files (530,154 raw bytes including the mock adapter), and two stylesheets (34,929 raw bytes). Production build pruning removes the 59,993-byte mock adapter and leaves an estimated 7,414,714 raw bytes of referenced local JS/CSS source assets. These figures exclude HTML, are not compressed transfer sizes, and are not browser runtime measurements.
+- Largest eager data assets include Malay dictionary translations (1,355,473 bytes), Malay learning-support translations (988,873), Chinese Flashcards (965,676), English dictionary (765,645), Malay dictionary (491,266), English expansion (488,826), Malay support overrides (405,471) and Chinese character data (371,566).
+- `content-packages.js` adapts data already present as globals; `legacy-content-bootstrap.js` constructs packages for all three languages. Language manifests describe content but are not yet dynamic runtime loaders. Current shell references all course/feature catalogues as classic scripts; this is the principal structural opportunity for U3.2.
+- Confirmed U3.1.2 production build hygiene: mock adapter is pruned from production output; source-only authoring/docs/tests/migrations are excluded. Do not repeat a blanket unused-script audit unless runtime architecture or a concrete issue changes.
+- Browser HAR, real compressed transfer, cold/warm load, time-to-usable Dictionary, feature navigation latency, JS long tasks and heap/memory remain unmeasured. Deployed response cache headers and actual browser cache/storage behaviour are also unverified. No browser measurements or performance gains are claimed.
+- Archive: `docs/conversation-archive/2026-11-30-u3-2-phase-0-static-audit.md`. Phase 0 static source audit is recorded; measured baseline and cache-header verification remain pending. Next: obtain repeatable desktop/mobile cold/warm browser captures and deployed cache-header evidence, then finalise Phase 1 module boundaries/rollback plan. No application code, production main, Supabase project or deployment was modified.
