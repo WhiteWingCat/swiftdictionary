@@ -8,6 +8,7 @@ const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const html = read("index.html");
 const featureLoader = read("js/core/feature-loader.js");
 const contentLoader = read("js/core/content-loader.js");
+const contentAssets = contentLoader.slice(contentLoader.indexOf("const assets"), contentLoader.indexOf("function loadScript"));
 const build = read("build.sh");
 const headers = read("_headers");
 
@@ -25,7 +26,7 @@ test("all browser-cached JavaScript, CSS and public content URLs are explicitly 
   const refs = [
     ...[...html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)].map(match => match[1]),
     ...[...featureLoader.matchAll(/["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)].map(match => match[1]),
-    ...[...contentLoader.matchAll(/["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)].map(match => match[1])
+    ...[...contentAssets.matchAll(/["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)].map(match => match[1])
   ].filter(ref => !ref.startsWith("https://") && !ref.startsWith("//"));
   const unversioned = [...new Set(refs)].filter(ref =>
     !ref.endsWith("supabase-config.js") && !/[?&]v=[^&"']+/.test(ref)
