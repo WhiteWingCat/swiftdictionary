@@ -126,9 +126,19 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await page.locator('[data-page="dictionary"]').click();
   expect(requests.some(path => path.includes("hanzi-writer"))).toBe(false);
 
+  const lessonsLoadDiagnostics = [];
+  page.on("console", message => {
+    if (message.type() === "error") lessonsLoadDiagnostics.push(message.text());
+  });
+  page.on("pageerror", error => lessonsLoadDiagnostics.push(error.stack || error.message));
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
-  await expect.poll(() => featureRequestCount("lesson-typing-practice.js")).toBe(1);
+  try {
+    await expect.poll(() => featureRequestCount("lesson-typing-practice.js")).toBe(1);
+  } catch (error) {
+    console.log("Lessons lazy-load diagnostics:", JSON.stringify(lessonsLoadDiagnostics, null, 2));
+    throw error;
+  }
   await expect.poll(() => featureRequestCount("permanent-lesson-confirmation.js")).toBe(1);
   await expect.poll(() => featureRequestCount("lessons.js")).toBe(1);
   await expect.poll(() => featureRequestCount("lesson-topic-highlights.js")).toBe(1);
