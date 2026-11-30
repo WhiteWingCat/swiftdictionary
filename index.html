@@ -1618,6 +1618,10 @@
         const collectionPage = currentPage === "profile" ? "profile" : "dictionary";
         requestFeatureAction("collections",collectionPage,() => window.initialiseFavoriteCollections?.());
       }
+      if (currentUser) {
+        const collectionPage = currentPage === "profile" ? "profile" : "dictionary";
+        requestFeatureAction("collections",collectionPage,() => window.initialiseFavoriteCollections?.());
+      }
     }
     function closeModal() {
       backdrop.classList.remove("open");
