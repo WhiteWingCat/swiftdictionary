@@ -131,4 +131,4 @@ jobs:
       - name: Run all browser regression suites, including U3.2 lazy feature loading
         env:
           CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "signed-in lesson library renders and difficulty tabs switch independently" --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test tests/browser --config=playwright.config.js --workers=1 --retries=0
