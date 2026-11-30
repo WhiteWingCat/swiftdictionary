@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-2-production-parity-comparison
+  group: u3-2-production-parity-lighthouse
   cancel-in-progress: true
 
 jobs:
@@ -55,12 +55,6 @@ jobs:
             exit 1
           fi
           echo "Feature artifact is pinned to the approved staging Supabase project."
-
-      - name: Install Playwright for runtime diagnostics
-        run: |
-          npm init -y
-          npm install --no-save playwright@1.56.1
-          npx playwright install chromium
 
       - name: Start Brotli static server with Pages-like cache headers
         run: |
@@ -149,13 +143,6 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/ -o /dev/null
           curl -fsS https://swiftdictionary.pages.dev/ -o /dev/null
-
-      - name: Capture anonymous production and feature-artifact runtime diagnostics
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts
-          SWIFT_URL=https://swiftdictionary.pages.dev/ OUTPUT_PATH=artifacts/production-runtime-diagnostic.json node scripts/performance/capture-feature-memory.cjs
-          SWIFT_URL=http://127.0.0.1:4173/ OUTPUT_PATH=artifacts/feature-artifact-runtime-diagnostic.json node scripts/performance/capture-feature-memory.cjs
 
       - name: Collect 12 mobile and 12 desktop Lighthouse runs for each target
         run: |
@@ -257,7 +244,7 @@ jobs:
           console.log(output);
           NODE
 
-      - name: Upload raw Lighthouse and runtime diagnostics
+      - name: Upload raw Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
