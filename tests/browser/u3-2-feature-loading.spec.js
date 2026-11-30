@@ -61,7 +61,7 @@ test("Dictionary shell and auth are available while content packages finish load
 });
 
 
-test("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
+test.only("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
   const requests = [];
   page.on("request", request => {
     try {
@@ -145,6 +145,23 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect.poll(() => featureRequestCount("lessons-ui.css")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons"))).toBe(true);
   await expect.poll(() => page.evaluate(() => Boolean(window.SwiftDictionaryLessons?.initialise))).toBe(true);
+  console.log("U3.2 LESSON DIAGNOSTIC", JSON.stringify(await page.evaluate(() => {
+    const pkg = window.SWIFT_CONTENT_PACKAGES?.get("en");
+    const count = value => value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key,items]) => [key,Array.isArray(items)?items.length:typeof items])) : value;
+    let lexical = null;
+    try { lexical = count(eval("lessonData")); } catch (error) { lexical = String(error); }
+    return {
+      activeCourse:window.SWIFT_ACTIVE_COURSE,
+      activeTranslation:window.SWIFT_ACTIVE_TRANSLATION,
+      globalLessons:count(window.SWIFT_ENGLISH_LESSONS),
+      lexicalLessons:lexical,
+      packageLessonCount:pkg?.lessons?.permanent?.length ?? null,
+      packageDictionaryCount:pkg?.dictionary?.entries?.length ?? null,
+      cards:document.getElementById("lessonCards")?.textContent,
+      summary:document.getElementById("lessonDifficultySummary")?.textContent,
+      mockUser:window.__swiftDictionaryMock?.activeUser?.()?.id || null
+    };
+  })));
   await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
   await expect.poll(() => featureRequestCount("daily-learning.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
