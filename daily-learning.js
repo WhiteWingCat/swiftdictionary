@@ -455,20 +455,14 @@
       window.SWIFT_DAILY_LEARNING_CONTENT.ms.discovery=discovery;
     }
     const currentPackage=window.SWIFT_CONTENT_PACKAGES?.get("ms");
-    const legacySource=window.SWIFT_LEGACY_CONTENT_DATA?.ms;
-    if(!currentPackage||!legacySource)return;
-    legacySource.dailyLearning=malayContent;
-    window.SWIFT_CONTENT_PACKAGES.createPackage({
+    if(!currentPackage)return;
+    // The language package is assembled incrementally by the on-demand loader.
+    // Replace only Daily Learning so dictionary, Lessons and other features
+    // retain their existing package records without a legacy bootstrap object.
+    window.SWIFT_CONTENT_PACKAGES.mergePackage({
       languageCode:"ms",
       contentVersion:currentPackage.contentVersion,
-      content:{
-        dictionary:{entries:legacySource.dictionary||[]},
-        lessons:{permanent:legacySource.lessons||[],translations:legacySource.lessonTranslations||{}},
-        dailyLearning:malayContent,
-        quiz:{source:legacySource.quizSource||null},
-        flashcards:{source:legacySource.flashcards?.source||legacySource.flashcardSource||null,cards:legacySource.flashcards?.cards||[]}
-      },
-      metadata:currentPackage.metadata
+      content:{dailyLearning:malayContent}
     });
   };
   if (window.SWIFT_CONTENT_PACKAGES?.get?.("ms")) refreshMalayDailyDiscoveryPackage();
