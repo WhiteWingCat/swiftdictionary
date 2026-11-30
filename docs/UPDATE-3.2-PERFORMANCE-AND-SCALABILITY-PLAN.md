@@ -244,7 +244,15 @@ The diagnostic measured desktop CLS of approximately 0.19091 on production and 0
 
 ### Current regression gate and recovery point
 
-The preview is not ready for owner handoff. The current branch head `04bf8bb921343fdc5429d249c677023dda5d772e` produced a failed full Chromium regression run [46401853288](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46401853288): 74 passed, 41 failed, 26 skipped. Several failures show the generic feature-load retry state on Lessons/Daily Learning and downstream empty lesson/Chinese catalogues. The new preview diagnostic also timed out while opening Lessons after its content assets returned HTTP 200. The precise JavaScript rejection still needs to be captured; it must not be dismissed as flaky or bypassed.
+The preview is not ready for owner handoff. The current branch head `04bf8bb921343fdc5429d249c677023dda5d772e` produced a failed full Chromium regression run [46401853288](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46401853288): 74 passed, 41 failed, 26 skipped. Several failures show the generic feature-load retry state on Lessons/Daily Learning and downstream empty lesson/Chinese catalogues. The new preview diagnostic also timed out while opening Lessons after its content assets returned HTTP 200. The precise JavaScript rejection was captured by the browser-console diagnostic: `TypeError: Invalid translation record: translation.languages: source and target languages must differ`. The English Lessons catalogue contains English→Chinese legacy translations, but the default English-course support language is English; the content package attempted to register the Chinese map as English→English. The same loader path also passed the Chinese legacy map regardless of the selected target, which could mislabel Chinese content as Malay translations.
+
+A fix is now committed on the isolated branch:
+- `c274121459bde89acd2e1c197612e0206662bc9e`: skip legacy translation registration when source and target language are identical.
+- `d60313a653bbb840fa0b07100d451953a5883b9b`: choose the legacy lesson translation map for the actual target (English→Chinese, English/Chinese→Malay); same-language and embedded-translation pairs use an empty registry map.
+- `3ed9ad608bcf05a06209cbbd37808cfdddfd4cb5`, `133f9e98066e6b37dd084bef0d05ff03dd8c32b6`, `dcfe8f8701386314bddce87e43ce7d006e13cd50`: add same-language/target-language tests and update the typing-asset assertion for lazy loading.
+- `69f2a2944da55832b74d2c524b6b8f9414ba32eb`: give the preview a unique build-revision marker so benchmark workflows cannot mistake a stale Pages build for the current candidate.
+
+The fix is **implemented but not yet validated**. New browser regression, preview Lighthouse and runtime diagnostic runs were queued/in progress at this checkpoint. Do not mark the Lessons blocker resolved until those runs pass and the preview reports the new revision marker.
 
 The failing architecture job also contained an obsolete syntax check for the retired `js/core/legacy-content-bootstrap.js`; this check was removed on the feature branch. A targeted browser-test diagnostic was added to capture console/page errors during Lessons loading. The corresponding Actions runs were queued/in progress when this checkpoint was written. Their result must be inspected before changing the loader.
 
