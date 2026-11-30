@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phase 0 complete — static architecture audit, six-run mobile/desktop Lighthouse baseline, and deployed response-header sampling verified. Phase 1 application-shell/module-boundary design is complete; Phase 2 feature extraction is next.  
+**Status:** Phase 0 complete — static audit, twelve-run mobile/desktop Lighthouse baseline, cold/warm browser measurements, feature/course/translation navigation, multilingual dictionary-search latency, JS-heap profiling and deployed content-cache headers verified. Phase 1 application-shell/module-boundary design is complete; Phase 2 feature extraction is next.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -92,85 +92,69 @@ The read-only source audit is archived in `docs/conversation-archive/2026-11-30-
 
 ## 9. Current status and next gate
 
-Phase 0 static architecture audit and initial public-landing-page lab baseline: complete. Six cold Lighthouse runs per device profile and deployed response-header samples are recorded below. Warm-cache navigation, authenticated feature navigation, interaction latency and heap/memory snapshots remain unmeasured and are explicitly deferred to the relevant implementation/regression phases. No application code, database, production branch or deployment was changed. Phase 1 can now define safe module boundaries, loading lifecycle, error/retry contracts and rollback.
+Phase 0 is complete. The evidence includes the static architecture audit, twelve cold Lighthouse runs per profile, same-context cold/warm navigation, feature/course/translation navigation, three-language dictionary-search latency, repeated feature/language memory profiling and deployed cache-header inspection. Phase 1's module map, lifecycle/error/retry contract, privacy boundaries and rollback plan are complete in docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md.
 
+**Next gate:** Phase 2 implementation on a focused branch from current main. Start with a reversible classic-script-compatible feature loader and a standalone feature extraction. Keep the shared shell and Dictionary usable if a feature fails. No production main, production Supabase, deployment or preview handoff without the required owner approval. The benchmark branch is isolated and unmerged.
 
-## 10. Phase 0 browser-measurement tooling checkpoint (2026-11-30)
+## 10. Verified performance tooling and run evidence (2026-11-30)
 
-The browser automation feasibility investigation and isolated Lighthouse runner are documented in `docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md`.
+The tooling investigation is archived in docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md. The generic public GitHub Actions run collection became accessible after the earlier specialized workflow helper failed to show push runs. The isolated branch perf/u3.2-baseline-runner now contains repeatable Lighthouse, layout-shift and Playwright feature/memory diagnostics. Latest tooling commit: e3384112ed9d2ce4959e82081b5ebb59b6c9619a.
 
-- Existing `playwright.config.js` configures Chromium and `@playwright/test`, but no root package manifest or lockfile was found at the checked paths. The existing browser-test directory could not be enumerated with the available GitHub connector, so test coverage and installability are not yet established.
-- No general Actions workflow/run-list or dispatch capability is exposed through the available connector. No status check is currently reported for the new runner commit; its execution is unverified.
-- A read-only Lighthouse workflow was prepared on `perf/u3.2-baseline-runner` (latest commit `12d0c8c73939fd7944759ef34a2d78739c5528a3`). It is scoped to that branch/manual dispatch, targets the public production URL without modifying it, collects three mobile and three desktop runs, produces median lab metrics and captures repeated HTML/asset response headers. Raw reports are retained as a workflow artifact for 30 days.
-- The current environment cannot itself open the Pages hostname or execute browser/network requests, so no live headers or measured performance values are claimed.
-- This runner covers the initial public landing page only. It does not yet measure authenticated feature navigation, course switching, browser heap snapshots or long-session memory.
+Twelve Lighthouse runs per profile were collected across successful Actions runs [46347049056](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46347049056), [46349177383](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46349177383), [46349964508](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46349964508) and [46350404168](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46350404168). The same deployed HTML SHA was observed in all four workflow artifacts. The Playwright diagnostics completed in [run 46350437708](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46350437708), [run 46350731340](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46350731340) and [run 46350911878](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46350911878). Raw artifacts were downloaded and inspected.
 
-**Next gate:** verify a successful GitHub Actions run and inspect its raw artifact before calling the baseline measured. If workflow execution cannot be verified, change the collection route rather than claiming success. Keep Phase 0 open until delivery-header and desktop/mobile baseline evidence is recorded; then complete Phase 1 boundaries and rollback planning. No application code, production main, Supabase or production deployment has been changed.
+The benchmark workflows are read-only and unauthenticated. They do not modify production source, Supabase, account data or Pages configuration. The baseline workflow now triggers on app-source changes on the isolated branch rather than every tooling/documentation commit. The feature diagnostic is separate and can be rerun without another Lighthouse batch.
 
+## 11. Twelve-run cold Lighthouse baseline (2026-11-30)
 
-### Draft PR trigger verification follow-up (2026-11-30)
+Lighthouse CLI 12.8.2 ran on GitHub-hosted Ubuntu with HeadlessChrome 158. Mobile emulation: 412×823, Moto G Power 2022 user agent, 4× CPU slowdown, 150 ms RTT and approximately 1.47 Mbps download. Desktop emulation: 1350×940, 1× CPU slowdown, 40 ms RTT and 10 Mbps throughput. Each run cleared browser cache/storage; these are cold-navigation lab samples.
 
-A draft validation PR, [#26](https://github.com/WhiteWingCat/swiftdictionary/pull/26), was opened from `perf/u3.2-baseline-runner` with the workflow also listening for pull requests targeting `main`. It remains unmerged. The available connector returned no workflow runs and no combined status checks for its head commit; the workflow has therefore not been verified as executed. No performance figures or response-header evidence are available. See the conversation archive for details. Keep Phase 0 open and do not merge this draft PR until its execution and artifacts can be verified.
+| Metric | Mobile p50 | Mobile p75 | Desktop p50 | Desktop p75 |
+|---|---:|---:|---:|---:|
+| Performance score | 53 | 60 | 64.5 | 65 |
+| First Contentful Paint | 4,173 ms | 4,312 ms | 1,388 ms | 1,500 ms |
+| Largest Contentful Paint | 5,127 ms | 6,125 ms | 1,708 ms | 1,767 ms |
+| Speed Index | 4,341 ms | 4,667 ms | 1,388 ms | 1,500 ms |
+| Total Blocking Time | 721 ms | 777 ms | 32.5 ms | 35 ms |
+| Time to Interactive | 12,717 ms | 12,893 ms | 1,761 ms | 1,881 ms |
+| Cumulative Layout Shift | 0 | 0 | 0.77 | 0.77 |
+| Total byte weight | 1,807,596 B | 1,808,369 B | 1,807,748 B | 1,807,958 B |
+| Network requests | 57 | 57 | 57 | 57 |
 
-The temporary draft PR #26 was closed without merging because no workflow run/status could be verified; the isolated benchmark branch remains available for diagnosis. No production preview or main-branch merge is being pursued from that PR.
+Mobile LCP is slow; the hero banner is the LCP element. Desktop CLS is consistently severe at 0.77. Lighthouse identifies body > main.wrap as the dominant shifted element; the trace confirms a large main-content reflow, but the exact initiating mutation still requires targeted root-cause tracing.
 
+The landing page transfers about 1.81 MB and makes 57 requests, including 51 script requests. Scripts account for approximately 1.56 MB. Largest resources include Malay learning-support translations (196.3 KiB transferred), English dictionary (154.9 KiB), Malay dictionary translations (147.0 KiB), Chinese Flashcards (122.1 KiB), English expansion (110.8 KiB), Malay dictionary (103.0 KiB), Malay support overrides (71.7 KiB), Chinese character data (70.9 KiB) and Daily Learning runtime (63.5 KiB).
 
-## 11. Verified Phase 0 browser baseline (2026-11-30)
+The inline app script is approximately 288.8 KB raw. Lighthouse estimates render-blocking savings of about 1.09 seconds mobile / 0.98 seconds desktop, 114 KiB unused JavaScript and 18 KiB unused CSS for this landing-page scenario. These are diagnostic estimates, not a blanket dead-code removal instruction.
 
-The isolated Lighthouse runner executed successfully twice against the public production URL, with three mobile and three desktop cold-navigation runs in each workflow. The two successful runs were:
-- Push run: [GitHub Actions run 46343060573](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46343060573), runner commit `12d0c8c73939fd7944759ef34a2d78739c5528a3`.
-- Draft-PR validation run: [GitHub Actions run 46343283010](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46343283010), runner commit `5a7213ee54a0a96c84899984875e349ef6eb2986`; PR #26 was closed without merging after validation.
+The browser's automatic /favicon.ico request receives the HTML fallback (text/html, about 114.5 KiB transferred). A real favicon asset and explicit link should remove this duplicate HTML transfer.
 
-Both runs completed all Lighthouse, header-capture, summary and artifact-upload steps successfully. Raw artifacts were downloaded and inspected. Lighthouse CLI 12.8.2; GitHub-hosted Ubuntu runner; emulated mobile viewport 412×823 (Moto G Power 2022 user agent, 4× CPU slowdown, simulated 150 ms RTT and ~1.47 Mbps download); emulated desktop viewport 1350×940 (1× CPU, simulated 40 ms RTT and 10 Mbps throughput). Each Lighthouse run clears browser cache/storage before navigation, so these are cold-load samples, not warm-cache tests.
+## 12. Cold/warm, feature, memory and search diagnostics (2026-11-30)
 
-**Combined six-run medians and observed ranges:**
+Playwright Chromium 141.0.7390.37 ran against the public production site in a disposable unauthenticated context. Desktop profile: 1350×940, 40 ms RTT, 1.28 MB/s download, 1× CPU. Mobile profile: 412×823, device scale 1.75, 150 ms RTT, 204,800 B/s download, 84,375 B/s upload and 4× CPU.
 
-| Metric | Mobile median (range) | Desktop median (range) |
+| Measurement | Desktop | Constrained mobile |
 |---|---:|---:|
-| Lighthouse Performance score | 56.5 (52–70) | 64 (61–67) |
-| First Contentful Paint | 4,914 ms (2,831–5,543) | 1,454 ms (1,255–1,704) |
-| Largest Contentful Paint | 5,651 ms (4,007–6,024) | 1,671 ms (1,605–1,801) |
-| Speed Index | 4,914 ms (3,101–5,543) | 1,454 ms (1,255–1,704) |
-| Total Blocking Time | 470 ms (373–598) | 16 ms (10–29) |
-| Time to Interactive | 12,616 ms (12,049–12,870) | 1,714 ms (1,666–1,855) |
-| Cumulative Layout Shift | 0.03 (0–0.06) | 0.77 (0.77–0.77) |
-| Total transferred byte weight | 1.81 MB (1.807–1.808 MB) | 1.81 MB (1.808–1.809 MB) |
-| Network requests | 57 (57–57) | 57 (57–57) |
+| Cold DOM interactive | 1,715 ms | 9,582 ms |
+| Warm DOM interactive | 452 ms | 2,108 ms |
+| Cold transfer / decoded resources | 1.561 MB / 7.684 MB | 1.561 MB / 7.684 MB |
+| Warm transfer | 15.9 KB | 15.9 KB |
+| Warm responses | 52 × 304, 4 × 200 | 52 × 304, 4 × 200 |
+| JS heap after forced GC | 29.4 MB | 31.2 MB |
 
-The desktop CLS result is consistently severe and is a high-priority regression target. Lighthouse attributes the dominant shift to `body > main.wrap`; the precise initiating DOM mutation still needs tracing during the layout-stability work. Mobile LCP is also slow and variable. Its LCP element is the hero banner; the first run's LCP breakdown attributes 62% of the time to load delay and 23% to render delay.
+The post-GC heap remained stable through three feature/course-switch cycles. DOM nodes increased from 1,097 to 1,103 and did not grow on each repeated cycle. This is Chromium JS-heap data, not whole-process or physical-device memory.
 
-**Initial payload and blocking evidence:**
-- The landing page makes 57 requests, including 51 script requests. Lighthouse's resource summary attributes approximately 1.56 MB transferred to scripts.
-- The page transfers about 1.81 MB total on both profiles. Major initial data packages include Malay learning-support translations (~201 KB), English dictionary (~159 KB), Malay dictionary translations (~150 KB), Chinese Flashcards (~125 KB), English expansion (~114 KB), Malay dictionary (~105 KB), Malay learning-support overrides (~73 KB) and Chinese character data (~73 KB).
-- The inline application script in `index.html` is approximately 288.8 KB and contains about 132 top-level function declarations spanning Dictionary, Lessons, Quiz, Dashboard/Profile and shared account/language logic. The document has 52 script tags, including that large inline script; the production build removes the mock-testing script, but the remaining language/feature scripts are still eagerly referenced.
-- Lighthouse estimates render-blocking savings of about 1,270 ms on mobile and 850 ms on desktop. It estimates about 114 KiB of unused JavaScript and 18 KiB of unused CSS in the landing-page scenario. These are lab audit estimates, not a blanket instruction to delete source files.
-- The browser automatically requests `/favicon.ico`; the deployed response is HTTP 200 with `text/html` and about 117 KB transferred, matching the HTML fallback rather than a favicon asset. No explicit favicon link or root favicon asset was found in the inspected source. This is an avoidable request/payload issue to correct in the application work.
+Feature navigation and course/translation switching generated zero additional network requests. This confirms feature runtimes and all language data are eagerly loaded before feature use. Under the constrained mobile profile, time-to-visible was 148 ms Lessons, 126 ms Quiz and 123 ms Flashcards; course switches were 123 ms Chinese, 87 ms Malay and 63 ms English. Desktop times were 85/78/62 ms for Lessons/Quiz/Flashcards and 30/17/17 ms for Chinese/Malay/English course switching.
 
-**Deployed response-header sample:**
-- The HTML document and seven sampled local JS/CSS assets returned `Cache-Control: public, max-age=0, must-revalidate`.
-- Sampled CSS/JS assets returned ETags. The captured responses did not expose `CF-Cache-Status`, `Age` or `Content-Encoding`; do not infer Cloudflare edge-cache behaviour or compression from these missing headers.
-- This sample supports a cache-policy review; it does not establish the full Pages cache configuration for every path.
+Three dictionary-search runs per language under the constrained mobile profile measured 56–83 ms for Chinese 水, 42–58 ms for Malay air and 37–42 ms for English water. Desktop ranges were 15–19 ms, 13–14 ms and 10–11 ms respectively. These were client-side searches with no additional network requests or subscription gating.
 
-**Phase 0 measurement limits:** these are synthetic lab measurements from GitHub-hosted runners, not the owner's own hardware/network and not CrUX field data. The landing-page run does not cover authenticated Lessons/Quiz/Games/Dashboard navigation, course switching, warm-cache interaction latency, browser heap, storage growth or long-session memory. Those measurements remain required in Phase 6 and must not be inferred from this baseline.
+## 13. Cache and delivery evidence
 
-**Architecture direction for Phase 1:** preserve a small shared shell for route selection, global course/translation preferences, authentication/age-gate/session ownership and common UI services. Move Dictionary, Lessons, Daily Learning, Quiz, Games and Dashboard/Profile engines behind explicit feature boundaries. Treat language datasets as separate public content packages and load only the selected course plus the active feature's required catalogue. Keep secure account data and authenticated Quiz RPC paths separate from public static content. Introduce a single idempotent feature loader with explicit loading/ready/error/retry states, cancellation or stale-response guards, and deterministic teardown for listeners/timers/large in-memory references. Keep legacy global-script compatibility during incremental extraction rather than converting all files to ES modules in one risky step.
+Browser responses for the largest language/content packages consistently included Cache-Control: public, max-age=0, must-revalidate, ETag validators and Content-Encoding: br (Brotli). No Age or CF-Cache-Status header was exposed, so internal Cloudflare edge-cache behaviour is not inferred.
 
-**Initial evidence-based priorities:** (1) investigate and correct desktop layout shift; (2) reduce eager initial language/feature payload and parser-blocking script work; (3) improve mobile LCP and startup; (4) define immutable-versioned asset caching while keeping HTML revalidated and all account-specific responses private; (5) add a real favicon asset to eliminate the HTML fallback request. Numeric release targets should be set after Phase 1's feature-specific scenarios and the first optimization slice establish comparable measurements.
+A warm reload revalidated 52 resources with HTTP 304 and transferred about 15.9 KB. This is useful browser caching but still requires network revalidation on each navigation. The planned policy remains: HTML should revalidate; versioned immutable public application/content assets should use a long-lived immutable browser policy; private account data must remain account-scoped and outside shared public caches. Reconcile query-versioned and unversioned assets before applying immutable rules.
 
-No application source, production `main`, Supabase project, production data or deployment settings were modified by the baseline run.
+## 14. Phase 1 architecture design completed
 
-## 12. Phase 1 architecture design completed (2026-11-30)
+The module map and loading contract are recorded in docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md. Phase 1 is complete. Preserve classic-script compatibility during incremental extraction; introduce one idempotent loader with sequential dependencies, shared in-flight Promises, route-generation guards, inline error/retry states and deterministic listener/timer cleanup. Keep Quiz answer evaluation and private account data on the existing authenticated Supabase boundary. No database migration is expected for feature code splitting.
 
-The detailed module map and loading contract are in `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`; the decision record is archived in `docs/conversation-archive/2026-11-30-u3-2-phase-1-architecture.md`.
-
-Phase 1 design confirms:
-- Keep a small eager shell for routing, shared course/translation preferences, Supabase auth/session ownership, the 16+ gate and shared UI services.
-- Establish lazy boundaries for Dictionary, Lessons, Daily Learning, Quiz, Games and Dashboard/Profile/Collections.
-- Start with classic-script-compatible loading because the current inline application script and feature scripts share top-level lexical bindings. Do not convert to ES modules or rewrite the app wholesale during the first extraction.
-- Use one idempotent in-flight load per feature, sequential dependencies, explicit loading/error/retry states, route-generation guards, one-time activation, and deterministic listener/observer/timer cleanup.
-- Keep private account data and Quiz answer evaluation server-side; public static packages contain only public learning content.
-- Keep code splitting separate from Phase 3 content/data loading. The first implementation must not claim language data is lazy-loaded until network evidence confirms it.
-- Preserve current route hashes, DOM IDs, dictionary-free/unlimited access, account isolation, all three current course languages and existing feature behaviour.
-- No database migration is expected for the feature-loading refactor.
-
-**Phase 1 status:** design and rollback/acceptance contracts complete. **Next:** Phase 2 implementation on a focused feature branch, with a reversible first slice and browser regression before proceeding to the next feature. No application source, production main, Supabase project or deployment settings were changed by the design work.
+**Next:** Phase 2 feature extraction. No application source, production main, Supabase, production data or deployment settings have changed for U3.2.
