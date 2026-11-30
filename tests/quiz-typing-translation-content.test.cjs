@@ -97,7 +97,7 @@ test("Every supported learning/translation pair has 20 approved typed questions 
 });
 
 test("All 360 Quiz typed answer keys stay out of browser-loaded assets", () => {
-  for (const file of ["index.html","quiz-typing-practice.js","data/typing/lesson-typed-practices.js","data/typing/lesson-typed-translations.js"]) {
+  for (const file of ["index.html","quiz.js","quiz-typing-practice.js","data/typing/lesson-typed-practices.js","data/typing/lesson-typed-translations.js"]) {
     const source = fs.readFileSync(path.join(root,file),"utf8");
     assert.ok(!source.includes("u31-en-"),file);
     assert.ok(!source.includes("u31-zh-"),file);
