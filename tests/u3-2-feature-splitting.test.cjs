@@ -34,8 +34,10 @@ test("all inline application scripts remain syntactically valid", () => {
 
 test("Daily Learning exports activation without attaching page listeners on download", () => {
   const source = read("daily-learning.js");
-  assert.match(source, /window\.activateDailyLearning\s*=\s*activateDailyLearning/);
-  assert.match(source, /window\.initialiseDailyLearning\s*=\s*initialiseDailyLearning/);
+  assert.match(source, /activate:\s*activateDailyLearning/);
+  assert.match(source, /initialise:\s*initialiseDailyLearning/);
+  assert.doesNotMatch(source, /window\.(?:activateDailyLearning|initialiseDailyLearning)\s*=/);
+  assert.match(read("index.html"), /window\.initialiseDailyLearning\s*=\s*async/);
   assert.doesNotMatch(source, /if\s*\(location\.hash\s*===\s*["']#lessons["']\)\s*initialiseDailyLearning\s*\(/);
   assert.match(source, /function activateDailyLearning\(\)/);
 });
