@@ -6351,3 +6351,8 @@ The Phase 0 browser-automation feasibility investigation and Lighthouse runner a
 - The available GitHub connector does not expose general Actions run listing/dispatch, and no status check is currently reported for the runner commit. Workflow execution and all performance/header measurements remain unverified.
 - The current runtime cannot directly access the production Pages hostname, so no browser trace, HAR, response header or heap result is claimed.
 - No production main, Supabase, application code, production data or deployment configuration was changed. Phase 0 remains open pending verified runner output and artifact inspection. Phase 1 design follows only after the baseline evidence is available.
+
+
+### 2026-11-30 — U3.2 benchmark workflow trigger check
+
+Opened [draft PR #26](https://github.com/WhiteWingCat/swiftdictionary/pull/26) from `perf/u3.2-baseline-runner` to trigger the read-only Lighthouse workflow without merging it. The available connector returned no workflow runs and no combined status checks for the PR head commit. Execution remains unverified; no artifacts, measured performance values or deployed response headers were obtained. PR remains draft/unmerged; production main and Supabase remain unchanged. Phase 0 stays open. Details are in `docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md`.
