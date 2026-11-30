@@ -57,7 +57,7 @@ async function capture(browser, profile) {
     await page.waitForTimeout(500);
 
     const collectLoad = async label => {
-      const metrics = await page.evaluate(label => {
+      const metrics = await page.evaluate(async label => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
         const memoryBeforeGc = performance.memory?.usedJSHeapSize ?? null;
@@ -68,6 +68,17 @@ async function capture(browser, profile) {
         for (const entry of resources) {
           byType[entry.initiatorType] = (byType[entry.initiatorType] || 0) + (entry.transferSize || 0);
         }
+        let originStorageEstimate = null;
+        try {
+          const estimate = await navigator.storage?.estimate?.();
+          if (estimate) originStorageEstimate = { usageBytes: estimate.usage ?? null, quotaBytes: estimate.quota ?? null };
+        } catch {}
+        let cacheStorageNames = [];
+        try { cacheStorageNames = await caches.keys(); } catch {}
+        let indexedDBDatabaseNames = null;
+        try {
+          if (typeof indexedDB.databases === "function") indexedDBDatabaseNames = (await indexedDB.databases()).map(database => database.name).filter(Boolean);
+        } catch {}
         return {
           label,
           navigationTimingMs: nav ? {
@@ -86,7 +97,14 @@ async function capture(browser, profile) {
           forcedGcAvailable,
           domNodeCount: document.getElementsByTagName("*").length,
           longTaskCount: (window.__swiftLongTasks || []).length,
-          longTaskDurationMs: (window.__swiftLongTasks || []).reduce((sum, task) => sum + task.duration, 0)
+          longTaskDurationMs: (window.__swiftLongTasks || []).reduce((sum, task) => sum + task.duration, 0),
+          browserStorage: {
+            localStorageKeyCount: localStorage.length,
+            sessionStorageKeyCount: sessionStorage.length,
+            cacheStorageNames,
+            indexedDBDatabaseNames,
+            originStorageEstimate
+          }
         };
       }, label);
       return metrics;
