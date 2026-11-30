@@ -38,6 +38,8 @@ on:
     paths:
       - "index.html"
       - "daily-learning.js"
+      - "lessons.js"
+      - "permanent-lesson-confirmation.js"
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
