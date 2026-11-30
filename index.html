@@ -1646,6 +1646,8 @@
     updateGlobalCourseControlLabels();
 
     function rememberCoursePreferences() {
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       coursePreferenceSelectionVersion++;
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
@@ -1680,12 +1682,14 @@
     document.getElementById("courseSelect").addEventListener("change", e => {
       document.getElementById("preferenceLearning").value=e.target.value;
       course=e.target.value;
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();
       updateGlobalCourseControlLabels();
       rememberCoursePreferences();
       categoryRow.hidden=isChineseCourse();
       grid.classList.toggle("character-grid",isChineseCourse());
-      words=dictionaryEntriesFor(course);
+      words=document.getElementById("dictionaryPage")?.hidden ? dictionaryEntriesFor(course) : [];
       activeLetter="";activeCategory="all";activeChineseCategory="all";onlySaved=false;
       savedFilter.setAttribute("aria-pressed","false");
       savedFilter.textContent="☆ Saved words";
@@ -1694,7 +1698,13 @@
       currentPage=1;makeAlphabet();updateLetterButtons();
       categoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
       chineseCategoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-      render();
+      if (!document.getElementById("dictionaryPage")?.hidden) {
+        setDictionaryBootstrapState("loading");
+        render();
+        void loadDictionaryPackage(course, translationLanguage);
+      } else {
+        render();
+      }
       window.dispatchEvent(new CustomEvent("swiftdictionary:course-changed",{detail:{learningLanguage:course}}));
       // Do not race a user-initiated language change with the cloud preference
       // read. The old implementation started this read immediately, so it
@@ -1720,6 +1730,8 @@
       const selector=document.getElementById("translationSelect");
       const requestedLanguage=nextLanguage || selector.value || "en";
       translationLanguage=requestedLanguage==="ms" && course==="ms" ? "en" : requestedLanguage;
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();
       selector.value=translationLanguage;
       document.getElementById("preferenceTranslation").value=translationLanguage;
@@ -1764,6 +1776,7 @@
           :"Translation updated. This lesson has been refreshed.";
       }
       if(typeof window.SwiftDictionaryFlashcards?.refreshTranslation==="function")window.SwiftDictionaryFlashcards.refreshTranslation();
+      void refreshActiveRouteContent().catch(error => console.warn("Could not refresh active language content:", error));
     }
     document.getElementById("translationSelect").addEventListener("change", e => {
       refreshTranslationViews(e.target.value);
@@ -1940,11 +1953,84 @@
       if (page) page.setAttribute("aria-busy", state === "error" ? "false" : "true");
     }
 
+    let dictionaryLoadSequence = 0;
+    function updateLegacyDictionaryHandles(code) {
+      if (code === "en") {
+        englishWords = [
+          ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
+          ...(window.SWIFT_ENGLISH_EXPANSION || [])
+        ];
+      } else if (code === "zh") {
+        const source = [
+          ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
+          ...(window.SWIFT_CHINESE_WORDS || [])
+        ];
+        chineseWords = [...new Map(source.filter(item => item?.word).map(item => [String(item.word), item])).values()];
+      }
+    }
+    async function ensureDictionaryPackage(languageCode, translationCode) {
+      const code = window.SWIFT_LANGUAGE_REGISTRY?.normaliseCode(languageCode) || "en";
+      const targetTranslation = window.SWIFT_LANGUAGE_REGISTRY?.normaliseCode(translationCode || "en") || "en";
+      const loader = window.SwiftDictionaryContentLoader;
+      if (!loader?.ensure) throw new Error("The dictionary content loader is unavailable.");
+      await loader.ensure(code, "dictionary", targetTranslation);
+      updateLegacyDictionaryHandles(code);
+      return dictionaryEntriesFor(code);
+    }
+    async function loadDictionaryPackage(languageCode=course, translationCode=translationLanguage) {
+      const request = ++dictionaryLoadSequence;
+      setDictionaryBootstrapState("loading");
+      try {
+        await ensureDictionaryPackage(languageCode, translationCode);
+        if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
+        if (document.getElementById("dictionaryPage")?.hidden) return false;
+        words = dictionaryEntriesFor(course);
+        makeAlphabet();
+        updateLetterButtons();
+        render();
+        swiftContentPackagesReady = true;
+        if (dictionaryBootstrapTimeout !== null) {
+          window.clearTimeout(dictionaryBootstrapTimeout);
+          dictionaryBootstrapTimeout = null;
+        }
+        setDictionaryBootstrapState("ready");
+        return true;
+      } catch (error) {
+        console.error("[SwiftDictionary] Dictionary content could not be prepared:", error);
+        if (request === dictionaryLoadSequence) setDictionaryBootstrapState("error");
+        return false;
+      }
+    }
+    async function refreshActiveRouteContent() {
+      const activePage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || "dictionary";
+      if (activePage === "dictionary") {
+        await loadDictionaryPackage(course, translationLanguage);
+      } else if (activePage === "lessons") {
+        await Promise.all([
+          window.SwiftDictionaryFeatureLoader.load("lessons"),
+          window.SwiftDictionaryFeatureLoader.load("dailyLearning")
+        ]);
+        window.SwiftDictionaryLessons?.refreshTranslation?.();
+        window.refreshDailyLearningTranslation?.();
+      } else if (activePage === "preferences") {
+        await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+      } else if (activePage === "quiz") {
+        await window.SwiftDictionaryFeatureLoader.load("quiz");
+        window.quizApplyPageTranslation?.();
+      } else if (activePage === "flashcards") {
+        await window.SwiftDictionaryFeatureLoader.load("flashcards");
+        window.SwiftDictionaryFlashcards?.refreshTranslation?.();
+      }
+    }
     setDictionaryBootstrapState("loading");
     dictionaryBootstrapTimeout = window.setTimeout(() => {
-      if (!swiftContentPackagesReady) setDictionaryBootstrapState("error");
+      if (!swiftContentPackagesReady && !document.getElementById("dictionaryPage")?.hidden) {
+        setDictionaryBootstrapState("error");
+      }
     }, 20000);
-    document.getElementById("dictionaryRetryButton")?.addEventListener("click", () => window.location.reload());
+    document.getElementById("dictionaryRetryButton")?.addEventListener("click", () => {
+      void loadDictionaryPackage(course, translationLanguage);
+    });
 
     async function initAccount() {
       const btn = document.getElementById("accountButton");
@@ -2290,6 +2376,7 @@
           if(typeof initialiseQuizPage==="function")await initialiseQuizPage();
         });
       }
+      if (page === "dictionary") void loadDictionaryPackage(course, translationLanguage);
       window.scrollTo({top:0,behavior:"instant"});
     }
     pageButtons.forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
@@ -2439,7 +2526,7 @@
       ]);
     }
 
-    function inferSavedWordCourse(word,storedCourse) {
+    async function inferSavedWordCourse(word,storedCourse) {
       const value = String(word || "");
       // The Chinese dictionary is character-based. Han-script entries that
       // were historically defaulted to English are safe to classify as Chinese.
@@ -2450,12 +2537,20 @@
           || (point >= 0xF900 && point <= 0xFAFF);
       });
       if (hasHan) return "zh";
-      // Preserve the stored course when the same headword exists in more than one language.
+      // Keep the previous legacy-course correction, but fetch only the
+      // candidate catalogues required to classify an ambiguous saved word.
       if (storedCourse === "ms") return "ms";
-      if (englishWords.some(entry => entry.word === value)) return "en";
-      if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
-          && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
-      if (chineseWords.some(entry => entry.word === value)) return "zh";
+      if (storedCourse === "en") {
+        const englishCatalog = await ensureDictionaryPackage("en", "en");
+        if (englishCatalog.some(entry => entry.word === value)) return "en";
+        await ensureDictionaryPackage("ms", "en");
+        if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+            && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
+      }
+      if (storedCourse === "zh") {
+        const chineseCatalog = await ensureDictionaryPackage("zh", "en");
+        if (chineseCatalog.some(entry => entry.word === value)) return "zh";
+      }
       // Unknown legacy entries are not guessed or moved.
       return storedCourse;
     }
@@ -2465,7 +2560,7 @@
       const corrected = [];
       for (const row of sourceRows) {
         if (!row || typeof row.word !== "string" || !activeLanguage(row.course)) continue;
-        const targetCourse = inferSavedWordCourse(row.word,row.course);
+        const targetCourse = await inferSavedWordCourse(row.word,row.course);
         if (targetCourse === row.course) {
           corrected.push(row);
           continue;
@@ -2523,8 +2618,8 @@
           button.setAttribute("aria-label","Open saved word " + word);
           button.innerHTML = '<span class="word-name">' + escapeHTML(word) + '</span><span class="saved-mark" aria-hidden="true">★</span>';
           button.addEventListener("click",() => {
-            if (item) openFavoriteWord(item,code,button);
-            else accountStatus.textContent = "This saved entry is not in the current dictionary catalogue, so expanded details are unavailable.";
+            openFavoriteWord({word},code,button)
+              .catch(error => { accountStatus.textContent = error.message || "This saved entry is not available."; });
           });
           host.appendChild(button);
         });
@@ -2538,6 +2633,10 @@
     }
 
     async function openFavoriteWord(item,targetCourse,trigger=null) {
+      // Load only the language catalogue required by this saved-word detail.
+      await ensureDictionaryPackage(targetCourse, translationLanguage);
+      item = dictionaryEntriesFor(targetCourse).find(entry => entry.word === item?.word) || item;
+      if (!item?.word) throw new Error("This saved entry is not in the current dictionary catalogue.");
       // Keep the Dashboard visible; the shared detail drawer is outside the page panels.
       dashboardFavoriteModal = true;
       if (course !== targetCourse) {
@@ -2566,12 +2665,10 @@
       const detail = event.detail || {};
       const targetCourse = activeLanguage(detail.course) ? detail.course : null;
       if(!targetCourse){accountStatus.textContent="This saved word belongs to a language that is not currently active.";return;}
-      const catalog = dictionaryEntriesFor(targetCourse);
-      const item = catalog.find(entry => entry.word === detail.word);
       const liveTrigger = detail.trigger?.isConnected ? detail.trigger
         : [...document.querySelectorAll("[data-fc-open-word]")].find(node => node.dataset.fcWord === detail.word && node.dataset.fcCourse === targetCourse);
-      if (item) openFavoriteWord(item,targetCourse,liveTrigger || null);
-      else accountStatus.textContent = "This saved entry is not in the current dictionary catalogue, so expanded details are unavailable.";
+      openFavoriteWord({word:detail.word},targetCourse,liveTrigger || null)
+        .catch(error => { accountStatus.textContent = error.message || "This saved entry is not available."; });
     });
 
     function renderDashboardAllowanceBars(plan,limits,usageRows,timezone,personalLessonExemption) {
@@ -3418,38 +3515,15 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
     // redirect signed-out visitors away from public pages such as Quiz.
     showHashPage();
     // Keep the profile route inaccessible to signed-out visitors.
-    window.addEventListener("swiftdictionary:content-packages-ready", () => {
-      try {
-        words = dictionaryEntriesFor(course);
-        render();
+    window.addEventListener("swiftdictionary:content-package-ready", event => {
+      const detail = event.detail || {};
+      if (detail.feature === "dictionary") updateLegacyDictionaryHandles(detail.languageCode);
+      if (detail.feature === "lessons" && detail.languageCode === "en") {
+        lessonData = window.SWIFT_ENGLISH_LESSONS || {};
+        lessonZh = window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
         window.SwiftDictionaryLessons?.onContentPackagesReady?.();
-        swiftContentPackagesReady = true;
-        if (dictionaryBootstrapTimeout !== null) {
-          window.clearTimeout(dictionaryBootstrapTimeout);
-          dictionaryBootstrapTimeout = null;
-        }
-        setDictionaryBootstrapState("ready");
-      } catch (error) {
-        console.error("[SwiftDictionary] Dictionary content could not be prepared:", error);
-        setDictionaryBootstrapState("error");
       }
     });
-
-    window.SWIFT_LEGACY_CONTENT_DATA = {
-      en: {
-        dictionary: englishWords,
-        lessons: Object.values(lessonData).flat(),
-        lessonTranslations: lessonZh,
-        quizSource: { learningLanguage:"en", translationLanguage:"zh", sourceFiles:["content/quiz/questions.en-zh.draft.json","content/quiz/curriculum-map.en.json"] },
-        flashcardSource: { type:"dictionary-derived", curatedExpressions:true }
-      },
-      zh: {
-        dictionary: chineseWords,
-        lessons: Object.values(window.SWIFT_CHINESE_LESSONS || {}).flat(),
-        quizSource: { learningLanguage:"zh", translationLanguage:"en", sourceFiles:["content/quiz/questions.zh-en.draft.json","content/quiz/curriculum-map.zh.json"] },
-        flashcardSource: { type:"curated-bank", source:"data/chinese-flashcards.js" }
-      }
-    };
 
     initAccount().then(() => showHashPage()).catch(error => {
       document.getElementById("accountStatus").textContent = `Account initialization failed: ${error.message}`;
