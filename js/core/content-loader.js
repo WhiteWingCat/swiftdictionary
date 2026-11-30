@@ -105,7 +105,7 @@
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
     ];
     if (feature === "quiz") return [
       "data/languages/malay-learning-support-quiz.js?v=3.2.0-p1",
