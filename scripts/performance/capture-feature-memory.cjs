@@ -12,6 +12,16 @@ async function capture(browser, profile) {
     hasTouch: profile.isMobile
   });
   const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: profile.latencyMs,
+    downloadThroughput: profile.downloadBytesPerSecond,
+    uploadThroughput: profile.uploadBytesPerSecond,
+    connectionType: profile.connectionType
+  });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpuSlowdownMultiplier });
   const requests = [];
   const responses = [];
   page.on("request", request => requests.push({ url: request.url(), method: request.method(), at: Date.now() }));
@@ -240,6 +250,13 @@ async function capture(browser, profile) {
       status: response?.status() || null,
       title: await page.title(),
       viewport: profile.viewport,
+      networkProfile: {
+        latencyMs: profile.latencyMs,
+        downloadBytesPerSecond: profile.downloadBytesPerSecond,
+        uploadBytesPerSecond: profile.uploadBytesPerSecond,
+        cpuSlowdownMultiplier: profile.cpuSlowdownMultiplier,
+        connectionType: profile.connectionType
+      },
       coldWarm: {
         cold,
         warm,
@@ -261,13 +278,21 @@ async function capture(browser, profile) {
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--js-flags=--expose-gc"] });
   try {
     const results = [];
-    results.push(await capture(browser, { name: "desktop", viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1, isMobile: false }));
-    results.push(await capture(browser, { name: "mobile", viewport: { width: 412, height: 823 }, deviceScaleFactor: 2, isMobile: true }));
+    results.push(await capture(browser, {
+      name: "desktop", viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1, isMobile: false,
+      latencyMs: 40, downloadBytesPerSecond: 1280000, uploadBytesPerSecond: 0,
+      cpuSlowdownMultiplier: 1, connectionType: "ethernet"
+    }));
+    results.push(await capture(browser, {
+      name: "mobile", viewport: { width: 412, height: 823 }, deviceScaleFactor: 1.75, isMobile: true,
+      latencyMs: 150, downloadBytesPerSecond: 204800, uploadBytesPerSecond: 84375,
+      cpuSlowdownMultiplier: 4, connectionType: "cellular4g"
+    }));
     const report = {
       target,
       capturedAt: new Date().toISOString(),
       browserVersion: browser.version(),
-      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context; memory values use Chromium performance.memory with optional forced GC.",
+      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; memory values use Chromium performance.memory with optional forced GC.",
       results
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2));
