@@ -9,15 +9,19 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 
 test("the landing page loads the feature loader but not inactive feature runtimes", () => {
   const html = read("index.html");
-  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.0-p2/);
+  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.0-p3/);
   assert.ok(html.includes('js/core/ui-notifications.js?v=3.2.0-p1'));
   assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="favicon.svg'));
   assert.doesNotMatch(html, /<script[^>]+src=["']daily-learning\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']flashcards\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']lesson-typing-practice\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']permanent-lesson-confirmation\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']lessons\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']favorite-collections\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["\']quiz\.js(?:\?|["\'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["\']quiz-typing-practice\.js(?:\?|["\'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*hanzi-writer\.min\.js/i);
+  assert.match(html, /requestFeatureForPage\("lessons"/);
   assert.match(html, /requestFeatureForPage\("dailyLearning"/);
   assert.match(html, /requestFeatureForPage\("flashcards"/);
   assert.match(html, /requestFeatureForPage\("quiz"/);
@@ -25,6 +29,7 @@ test("the landing page loads the feature loader but not inactive feature runtime
   const quiz = read("quiz.js");
   const loader = read("js/core/feature-loader.js");
   assert.match(loader, /quiz:[\s\S]{0,220}quiz-typing-practice\.js[\s\S]{0,100}quiz\.js/);
+  assert.match(loader, /lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js/);
   assert.match(quiz, /async function initialiseQuizPage/);
   assert.match(html, /requestFeatureForPage\("collections"/);
   assert.match(html, /load\("strokeOrder"\)/);
