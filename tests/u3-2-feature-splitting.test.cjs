@@ -71,3 +71,16 @@ test("Flashcards and Favorite Collections expose explicit initialization", () =>
   assert.match(collections, /window\.initialiseFavoriteCollections\s*=\s*boot/);
   assert.doesNotMatch(collections.slice(-400), /document\.readyState[\s\S]*?boot\(\)/);
 });
+
+
+test("lazy language packages follow hydrated preferences and historical review/game language", () => {
+  const html = read("index.html");
+  const daily = read("daily-learning.js");
+  const games = read("flashcards.js");
+  assert.match(html, /window\.SWIFT_ACTIVE_COURSE = course;[\s\S]{0,120}window\.SWIFT_ACTIVE_TRANSLATION = translationLanguage;/);
+  assert.match(daily, /SwiftDictionaryContentLoader\?\.ensure\?\.\(language,"dailyLearning",contentTranslation\)/);
+  assert.match(daily, /async reviewFromDashboard\(row\)/);
+  assert.match(daily, /ensure\?\.\(languageCode,"dailyLearning",translationCode\)/);
+  assert.match(html, /await window\.SwiftDictionaryDailyLearning\?\.reviewFromDashboard\(reviewRow\)/);
+  assert.match(games, /await window\.SwiftDictionaryContentLoader\?\.ensure\?\.\(activeLanguage,"flashcards",activeTranslation\)/);
+});
