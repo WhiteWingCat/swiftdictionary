@@ -177,9 +177,15 @@
       const source = code === "en" ? window.SWIFT_ENGLISH_LESSONS
         : code === "zh" ? window.SWIFT_CHINESE_LESSONS
         : window.SWIFT_MALAY_LESSONS;
-      const permanent = code === "ms"
-        ? ["beginner","intermediate","advanced"].flatMap(level => source?.[level] || [])
-        : Object.values(source || {}).flatMap(items => Array.isArray(items) ? items : []);
+      // Preserve the source difficulty when converting the legacy grouped
+      // catalogues into the flat package schema. Lessons filters the package
+      // records by this field when rendering each difficulty tab.
+      const permanent = ["beginner","intermediate","advanced"].flatMap(difficulty =>
+        (Array.isArray(source?.[difficulty]) ? source[difficulty] : []).map(item => ({
+          ...item,
+          difficulty: item?.difficulty || difficulty
+        }))
+      );
       content.lessons = {
         permanent,
         translations: lessonTranslations(code, translationCode)
