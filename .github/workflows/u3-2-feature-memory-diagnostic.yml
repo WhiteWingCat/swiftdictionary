@@ -3,10 +3,18 @@ name: SwiftDictionary U3.2 Feature and Memory Diagnostic
 on:
   push:
     branches:
-      - perf/u3.2-baseline-runner
+      - perf/u3.2-feature-extraction
     paths:
       - .github/workflows/u3-2-feature-memory-diagnostic.yml
       - scripts/performance/capture-feature-memory.cjs
+      - scripts/performance/static-preview-server.cjs
+      - index.html
+      - '*.js'
+      - '*.css'
+      - js/**
+      - data/**
+      - styles/**
+      - build.sh
   workflow_dispatch:
 
 permissions:
@@ -29,6 +37,23 @@ jobs:
         with:
           node-version: 22
 
+      - name: Build isolated staging configuration
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: ${{ github.ref_name }}
+        run: bash build.sh
+
+      - name: Start local Brotli preview server
+        run: |
+          PORT=4173 node scripts/performance/static-preview-server.cjs > /tmp/swift-preview.log 2>&1 &
+          echo $! > /tmp/swift-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/swift-preview.log
+          exit 1
+
       - name: Install Playwright
         run: |
           npm init -y
@@ -37,7 +62,7 @@ jobs:
 
       - name: Capture feature navigation and memory metrics
         env:
-          SWIFT_URL: https://swiftdictionary.pages.dev/
+          SWIFT_URL: http://127.0.0.1:4173/
           OUTPUT_PATH: feature-memory-diagnostic.json
         run: node scripts/performance/capture-feature-memory.cjs
 
