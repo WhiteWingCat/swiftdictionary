@@ -95,3 +95,28 @@ test("Hanzi Writer is requested only when a Chinese word detail opens", async ({
   await card.click();
   await expect.poll(() => hanziRequests.length).toBe(1);
 });
+
+test("automatic What's New dialog does not lock body overflow or shift the page", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__swiftLayoutShifts = [];
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__swiftLayoutShifts.push(entry.value);
+      }
+    }).observe({type:"layout-shift",buffered:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+  await page.goto("/");
+  await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible();
+  await page.waitForTimeout(900);
+  const result = await page.evaluate(() => ({
+    overflow:getComputedStyle(document.body).overflow,
+    cls:(window.__swiftLayoutShifts || []).reduce((sum,value)=>sum+value,0)
+  }));
+  expect(result.overflow).not.toBe("hidden");
+  expect(result.cls).toBeLessThan(0.1);
+});
