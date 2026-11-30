@@ -85,3 +85,13 @@ test("lazy language packages follow hydrated preferences and historical review/g
   assert.match(html, /await window\.SwiftDictionaryDailyLearning\?\.reviewFromDashboard\(reviewRow\)/);
   assert.match(games, /await window\.SwiftDictionaryContentLoader\?\.ensure\?\.\(activeLanguage,"flashcards",activeTranslation\)/);
 });
+
+
+test("Malay feature support overrides do not depend on the Quiz package being loaded", () => {
+  const loader = read("js/core/content-loader.js");
+  const overrides = read("data/languages/malay-learning-support-overrides.js");
+  assert.match(loader, /const loadedPackages = new Set\(\)/);
+  assert.match(loader, /return loadedPackages\.has\(\[code,feature,translationCode\]\.join\(":"\)\)/);
+  assert.match(overrides, /const en = pack\.quiz\?\.en \|\| \{\}/);
+  assert.doesNotMatch(overrides, /if\s*\(!en\)\s*return/);
+});
