@@ -69,3 +69,22 @@ The full Chromium suite exposed integration cases beyond the isolated lazy-loadi
 Node architecture/content and Quiz typing/security tests passed in [run 46423930612](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423930612). The full Chromium suite for that run was still executing when this archive entry was written.
 
 The latest completed 12-run preview comparison at this checkpoint is [run 46420734887](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46420734887). It reported mobile p50/p75 Performance 93/93, LCP 2,721/2,738 ms, TBT 14/22.5 ms, CLS 0/0, 476,428/476,577 bytes and 24/24 requests. Desktop p50/p75 Performance 98/98, LCP 1,064/1,117 ms, TBT 0/0 ms, CLS 0/0, 476,148/476,311 bytes and 24/24 requests. Initial byte weight remains approximately 74% below Phase 0 production and request count approximately 58% lower. A newer candidate comparison was still running. No production, main-branch or Supabase changes were made.
+
+
+## Newer completed Lighthouse comparison
+
+The newer candidate comparison [run 46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058) has now completed 12 successful cold runs per profile. Updated p50/p75 results:
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 95 / 96 | 99 / 99 |
+| First Contentful Paint | 1,719 / 2,311 ms | 650 / 663 ms |
+| Largest Contentful Paint | 2,618 / 2,661 ms | 895 / 938 ms |
+| Speed Index | 1,719 / 2,311 ms | 650 / 663 ms |
+| Total Blocking Time | 0 / 3 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 2,661 / 3,759 ms | 895 / 938 ms |
+| Total byte weight | 476,315 / 476,459 bytes | 476,644 / 476,777 bytes |
+| Network requests | 24 / 24 | 24 / 24 |
+
+This latest completed run improves on the prior completed comparison: mobile p50 Performance 95 and LCP about 2.62 s; desktop p50 Performance 99 and LCP about 0.895 s. Relative to the Phase 0 baseline, LCP is down about 49% on mobile and 47% on desktop, with roughly 74% less transferred initial byte weight and 58% fewer requests. CLS remained zero on both profiles.
