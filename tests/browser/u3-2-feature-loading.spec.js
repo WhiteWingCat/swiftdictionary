@@ -60,7 +60,8 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect.poll(() => featureRequestCount("flashcards.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
 
-  await page.locator('[data-page="profile"]').click();
+  await page.locator("#accountButton").click();
+  await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect.poll(() => featureRequestCount("favorite-collections.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections"))).toBe(true);
@@ -73,6 +74,19 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
 });
 
 test("Hanzi Writer is requested only when a Chinese word detail opens", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismissRelease = () => {
+      const backdrop = document.getElementById("swiftReleaseBackdrop");
+      if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(dismissRelease);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismissRelease();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
   const hanziRequests = [];
   page.on("request", request => {
     if (request.url().includes("hanzi-writer@3.7.3")) hanziRequests.push(request.url());
