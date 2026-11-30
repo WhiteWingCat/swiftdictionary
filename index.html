@@ -681,6 +681,7 @@
 <link rel="stylesheet" href="premium-plan.css?v=2.9.0-p3">
   <script src="lesson-typing-practice.js?v=3.1.0-p3"></script>
   <script src="quiz-typing-practice.js?v=3.1.0-p6"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
 </head>
 <body>
   <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account">
@@ -1011,7 +1012,7 @@
       <div class="learning-intro-actions"><button type="button" class="secondary-button" id="learningIntroClose">Close</button><button type="button" class="primary-button" id="learningIntroDismiss">Dismiss</button></div>
     </section>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+
   <script src="supabase-config.js"></script>
   <script src="age-gate.js?v=3.1.0-age3"></script>
   <script src="js/core/language-registry.js?v=3.0.0-ms1"></script>
@@ -1019,6 +1020,7 @@
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.0.0-ms1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
+  <script src="js/core/feature-loader.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="data/chinese-characters.js"></script>
   <script src="data/chinese-daily-learning.js"></script>
@@ -1442,6 +1444,12 @@
       if (!canvas) return;
       strokeWriter=null; strokeData=null; strokeCharacter=character; strokeIndex=0; strokePlaying=false; strokePaused=false;
       canvas.innerHTML=""; setStrokeStatus("Loading stroke-order data…"); updateStrokeControls(0);
+      if (!window.HanziWriter) {
+        try { await window.SwiftDictionaryFeatureLoader.load("strokeOrder"); }
+        catch (_) {
+          setStrokeStatus("Stroke animation is unavailable because the Hanzi Writer library did not load. The written structure lesson is still available."); return;
+        }
+      }
       if (!window.HanziWriter || typeof HanziWriter.loadCharacterData!=="function") {
         setStrokeStatus("Stroke animation is unavailable because the Hanzi Writer library did not load. The written structure lesson is still available."); return;
       }
@@ -2022,8 +2030,10 @@
           accountHydrated = true;
           // Finish the active learning subpage before removing the blocking
           // initialization screen. Other pages hydrate from the shared event.
-          if (currentUser && location.hash === "#lessons" && typeof window.initialiseDailyLearning === "function") {
-            await window.initialiseDailyLearning();
+          if (currentUser && location.hash === "#lessons") {
+            await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+            if (currentUser?.id !== targetUserId) return;
+            await window.initialiseDailyLearning?.();
             window.__swiftDailyLearningHydratedFor = currentUser.id;
           }
           if (currentUser && location.hash === "#quiz" && typeof initialiseQuizPage === "function") {
@@ -2585,11 +2595,75 @@ async function completeLesson(x){
     const pageButtons = [...document.querySelectorAll("[data-page]")];
     const pageIds = { dictionary:"dictionaryPage", lessons:"lessonsPage", lessonDetail:"lessonDetailPage", quiz:"quizPage", flashcards:"flashcardsPage", profile:"profilePage", preferences:"preferencesPage" };
     let profilePreferences = null;
+    let pageNavigationVersion = 0;
+    function featureLoadCopy() {
+      const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
+      const copy = {
+        en: { message:"This section could not be loaded. Check your connection and retry.", retry:"Retry" },
+        zh: { message:"此部分暂时无法加载。请检查网络连接后重试。", retry:"重试" },
+        ms: { message:"Bahagian ini tidak dapat dimuatkan. Sila semak sambungan internet dan cuba lagi.", retry:"Cuba lagi" }
+      };
+      return copy[language];
+    }
+    function clearFeatureLoadError(page, feature) {
+      document.getElementById(pageIds[page])?.querySelector(`[data-feature-load-error="${feature}"]`)?.remove();
+    }
+    function showFeatureLoadError(page, feature, retry) {
+      const root = document.getElementById(pageIds[page]);
+      if (!root) return;
+      clearFeatureLoadError(page,feature);
+      const copy = featureLoadCopy();
+      const message = document.createElement("div");
+      message.className = "muted-note";
+      message.dataset.featureLoadError = feature;
+      message.setAttribute("role","alert");
+      const text = document.createElement("p");
+      text.textContent = copy.message;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "category-button";
+      button.textContent = copy.retry;
+      button.addEventListener("click", retry);
+      message.append(text,button);
+      root.appendChild(message);
+    }
+    function requestFeatureForPage(feature, page, version, activate) {
+      const run = async () => {
+        try {
+          await window.SwiftDictionaryFeatureLoader.load(feature);
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          clearFeatureLoadError(page,feature);
+          if (activate) await activate();
+        } catch (error) {
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          showFeatureLoadError(page,feature,() => { clearFeatureLoadError(page,feature); void run(); });
+          console.error("SwiftDictionary feature load failed:",feature,error);
+        }
+      };
+      void run();
+    }
+    function requestFeatureAction(feature, page, action) {
+      const version = pageNavigationVersion;
+      const run = async () => {
+        try {
+          await window.SwiftDictionaryFeatureLoader.load(feature);
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          clearFeatureLoadError(page,feature);
+          await action();
+        } catch (error) {
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          showFeatureLoadError(page,feature,() => { clearFeatureLoadError(page,feature); void run(); });
+          console.error("SwiftDictionary feature action failed:",feature,error);
+        }
+      };
+      void run();
+    }
     function showPage(page, updateHash = true, options = {}) {
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
       if (page === "lessonDetail" && !currentUser) page = "lessons";
-      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
       if (!pageIds[page]) page = "dictionary";
+      const navigationVersion = ++pageNavigationVersion;
+      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
       if (updateHash && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
       Object.entries(pageIds).forEach(([key,id]) => document.getElementById(id).hidden = key !== page);
       pageButtons.forEach(button => {
@@ -2597,8 +2671,25 @@ async function completeLesson(x){
         else button.removeAttribute("aria-current");
       });
       if ((page === "profile" || page === "preferences") && currentUser) loadProfileData();
-      if (page === "lessons" && currentUser) { initialiseLessons(); if (typeof initialiseDailyLearning === "function") initialiseDailyLearning(); }
-      if (page === "preferences" && currentUser && typeof initialiseDailyLearning === "function") initialiseDailyLearning();
+      if (page === "profile" && currentUser) {
+        requestFeatureForPage("collections","profile",navigationVersion,() => window.initialiseFavoriteCollections?.());
+      }
+      if (page === "lessons" && currentUser) {
+        initialiseLessons();
+        requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
+          await window.initialiseDailyLearning?.();
+        });
+      }
+      if (page === "preferences" && currentUser) {
+        requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
+          await window.initialiseDailyLearning?.();
+        });
+      }
+      if (page === "flashcards") {
+        requestFeatureForPage("flashcards","flashcards",navigationVersion,async() => {
+          await window.initialiseFlashcards?.();
+        });
+      }
       if (page === "quiz" && !options.skipQuizInitialise) {
         // Ordinary navigation (including Dashboard's Quiz shortcut) opens the
         // Quiz overview, never a stale completed-review/results subview.
@@ -2625,12 +2716,17 @@ async function completeLesson(x){
       const tabButton=event.target.closest("[data-dashboard-tab]");
       if(tabButton){setDashboardTab(tabButton.dataset.dashboardTab);return;}
       if(event.target.closest("[data-dashboard-flashcard-review]")) {
-        if(window.SwiftDictionaryFlashcards?.openReviewFromDashboard)window.SwiftDictionaryFlashcards.openReviewFromDashboard();
+        requestFeatureAction("flashcards","profile",async() => {
+          await window.SwiftDictionaryFlashcards?.openReviewFromDashboard?.();
+        });
         return;
       }
       const gameReview=event.target.closest("[data-dashboard-flashcard-review-game]");
-      if(gameReview&&window.SwiftDictionaryFlashcards?.reviewGame) {
-        window.SwiftDictionaryFlashcards.reviewGame(gameReview.dataset.dashboardFlashcardReviewGame);
+      if(gameReview) {
+        const sessionId=gameReview.dataset.dashboardFlashcardReviewGame;
+        requestFeatureAction("flashcards","profile",async() => {
+          await window.SwiftDictionaryFlashcards?.reviewGame?.(sessionId);
+        });
         return;
       }
       const quizReviewButton=event.target.closest("[data-dashboard-daily-quiz-review]");
@@ -2639,11 +2735,16 @@ async function completeLesson(x){
       if(lessonReviewButton){openDashboardLessonReview(lessonReviewButton.dataset.dashboardDailyLessonReview,lessonReviewButton.dataset.difficulty,lessonReviewButton.dataset.languageCode);return;}
       const dailyReviewButton=event.target.closest("[data-dashboard-daily-activity-review]");
       if(dailyReviewButton){
-        try{window.SwiftDictionaryDailyLearning?.reviewFromDashboard({
+        const reviewRow={
           id:dailyReviewButton.dataset.sessionId,activity_type:dailyReviewButton.dataset.activityType,
           content_id:dailyReviewButton.dataset.contentId,topic_id:dailyReviewButton.dataset.topicId,
           difficulty:dailyReviewButton.dataset.difficulty,language_code:dailyReviewButton.dataset.languageCode
-        });}catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
+        };
+        requestFeatureAction("dailyLearning","profile",async() => {
+          window.activateDailyLearning?.();
+          try{window.SwiftDictionaryDailyLearning?.reviewFromDashboard(reviewRow);}
+          catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
+        });
         return;
       }
     });
@@ -4351,18 +4452,18 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
   <script src="data/typing/lesson-typed-practices.js?v=3.1.0-p6"></script>
   <script src="data/typing/lesson-typed-translations.js?v=3.1.0-p5"></script>
   <script src="data/malay-daily-learning.js?v=3.0.0-p1"></script>
-  <script src="daily-learning.js?v=3.0.0-ms3"></script>
+
   <script src="permanent-lesson-confirmation.js?v=2.8.0-r1"></script>
   <script src="data/chinese-flashcards.js?v=2.8.0-draft3"></script>
   <script src="data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"></script>
   <script src="data/languages/malay-flashcard-translations.js?v=3.0.0-ms3"></script>
-  <script src="flashcards.js?v=3.0.0-ms31"></script>
+
   <script src="js/core/legacy-content-bootstrap.js?v=3.0.0-ms3"></script>
   <script src="account-deletion.js?v=2.6.0-r4"></script>
   <script src="english-category-filters.js?v=2.9.0-p3"></script>
   <script src="malay-category-filters.js?v=3.0.0"></script>
   <script src="premium-plan.js?v=2.9.0-p3"></script>
-  <script src="favorite-collections.js?v=2.9.1"></script>
+
   <script src="release-notes.js?v=3.1.0-r2"></script>
 <div id="preferenceRefreshToast" class="preference-refresh-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
