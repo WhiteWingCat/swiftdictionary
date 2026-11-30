@@ -1,6 +1,9 @@
 name: U3.2 Production Performance Baseline
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - perf/u3.2-baseline-runner
