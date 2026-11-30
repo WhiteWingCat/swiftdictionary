@@ -63,3 +63,5 @@ To verify the runner without merging it, the workflow was also configured for `p
 The PR remains draft and unmerged. The available GitHub connector returned no workflow runs for the PR head commit and no combined commit statuses. This does **not** prove that Actions is disabled; it means the current integration cannot verify whether the run was queued, skipped, or unavailable. No logs or artifacts were available to inspect. Do not merge the PR or report a measured baseline based on this attempt.
 
 Next investigation should use a GitHub Actions run-list/checks surface if one becomes available, or an alternative external public PageSpeed/Lighthouse measurement route. Keep production unchanged. If the repository requires an owner-side Actions enablement/approval, ask only after confirming that from actual GitHub evidence.
+
+The temporary draft PR #26 was subsequently **closed without merging** because no workflow run or check status could be verified and a PR-triggered Pages preview was unnecessary for this test. The benchmark branch remains isolated for further diagnosis; no production source or deployment was changed by merging.
