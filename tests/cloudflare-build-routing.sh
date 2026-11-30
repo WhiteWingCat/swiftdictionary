@@ -6,8 +6,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.0-p1'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.0-p1"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html"; then
+QUIZ_SCRIPT='quiz.js?v=3.2.0-p2'
+QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.0-p2"></script>'
+if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html"; then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
@@ -30,6 +32,8 @@ trap 'rm -rf "$TMP"' EXIT
 cp "$ROOT/build.sh" "$TMP/build.sh"
 cp "$ROOT/index.html" "$TMP/index.html"
 cp "$ROOT/favorite-collections.js" "$TMP/favorite-collections.js"
+cp "$ROOT/quiz.js" "$TMP/quiz.js"
+cp "$ROOT/quiz-typing-practice.js" "$TMP/quiz-typing-practice.js"
 mkdir -p "$TMP/js/core"
 cp "$ROOT/js/core/feature-loader.js" "$TMP/js/core/feature-loader.js"
 cp "$ROOT/js/core/ui-notifications.js" "$TMP/js/core/ui-notifications.js"
@@ -84,6 +88,10 @@ grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
+test -f quiz.js
+test -f quiz-typing-practice.js
+grep -Fq "$QUIZ_SCRIPT" js/core/feature-loader.js
+grep -Fq "$QUIZ_TYPING_SCRIPT" js/core/feature-loader.js
 test -f js/core/ui-notifications.js
 test -f favicon.svg
 if grep -q 'favorite-collections.js' supabase-config.js; then
