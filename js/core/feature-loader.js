@@ -9,7 +9,7 @@
     dailyLearning: Object.freeze({
       styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
       scripts: Object.freeze(["daily-learning.js?v=3.2.0-p1"]),
-      requiresContentPackages: true
+      contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
       styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
@@ -19,23 +19,21 @@
         "lessons.js?v=3.2.0-p1",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
-      requiresContentPackages: true
+      contentFeature: "lessons"
     }),
     quiz: Object.freeze({
       scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.0-p2"]),
-      requiresContentPackages: false
+      contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
       scripts: Object.freeze(["flashcards.js?v=3.2.0-p1"]),
-      requiresContentPackages: true
+      contentFeature: "flashcards"
     }),
     collections: Object.freeze({
-      scripts: Object.freeze(["favorite-collections.js?v=3.2.0-p1"]),
-      requiresContentPackages: false
+      scripts: Object.freeze(["favorite-collections.js?v=3.2.0-p1"])
     }),
     strokeOrder: Object.freeze({
-      scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"]),
-      requiresContentPackages: false
+      scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"])
     })
   });
 
@@ -45,38 +43,6 @@
   const loadingScripts = new Map();
   const loadedFeatures = new Set();
   const loadingFeatures = new Map();
-
-  let contentPackagesReadyPromise = null;
-
-  function waitForContentPackages() {
-    if (window.SWIFT_CONTENT_PACKAGES?.get?.("en")) return Promise.resolve();
-    if (contentPackagesReadyPromise) return contentPackagesReadyPromise;
-
-    contentPackagesReadyPromise = new Promise((resolve, reject) => {
-      let timeoutId = null;
-      const onReady = () => {
-        if (!window.SWIFT_CONTENT_PACKAGES?.get?.("en")) return;
-        cleanup();
-        resolve();
-      };
-      const cleanup = () => {
-        if (timeoutId !== null) window.clearTimeout(timeoutId);
-        window.removeEventListener("swiftdictionary:content-packages-ready", onReady);
-      };
-
-      timeoutId = window.setTimeout(() => {
-        cleanup();
-        reject(new Error("Learning content packages are taking too long to load."));
-      }, 15000);
-      window.addEventListener("swiftdictionary:content-packages-ready", onReady);
-      onReady();
-    }).catch(error => {
-      contentPackagesReadyPromise = null;
-      throw error;
-    });
-
-    return contentPackagesReadyPromise;
-  }
 
   function loadStyle(href) {
     if (loadedStyles.has(href)) return Promise.resolve();
@@ -133,28 +99,36 @@
   function load(featureName) {
     const definition = definitions[featureName];
     if (!definition) return Promise.reject(new Error("Unknown SwiftDictionary feature."));
-    if (loadedFeatures.has(featureName)) return Promise.resolve();
-    if (loadingFeatures.has(featureName)) return loadingFeatures.get(featureName);
+    const languageCode = window.SWIFT_ACTIVE_COURSE || "en";
+    const translationCode = window.SWIFT_ACTIVE_TRANSLATION || "en";
+    const requestKey = [featureName, languageCode, translationCode].join(":");
+    if (loadingFeatures.has(requestKey)) return loadingFeatures.get(requestKey);
 
     const promise = (async () => {
       const styleLoads = Promise.all((definition.styles || []).map(loadStyle));
-      if (definition.requiresContentPackages) {
-        await Promise.all([waitForContentPackages(), styleLoads]);
+      if (definition.contentFeature) {
+        const contentLoader = window.SwiftDictionaryContentLoader;
+        if (!contentLoader?.ensure) throw new Error("The language content loader is unavailable.");
+        await Promise.all([
+          contentLoader.ensure(languageCode, definition.contentFeature, translationCode),
+          styleLoads
+        ]);
       } else if ((definition.styles || []).length) {
         await styleLoads;
       }
+      if (loadedFeatures.has(featureName)) return;
       for (const src of definition.scripts) await loadScript(src);
       loadedFeatures.add(featureName);
     })();
 
     const tracked = promise.catch(error => {
-      loadingFeatures.delete(featureName);
+      loadingFeatures.delete(requestKey);
       throw error;
     }).finally(() => {
-      if (loadedFeatures.has(featureName)) loadingFeatures.delete(featureName);
+      if (loadedFeatures.has(featureName)) loadingFeatures.delete(requestKey);
     });
 
-    loadingFeatures.set(featureName, tracked);
+    loadingFeatures.set(requestKey, tracked);
     return tracked;
   }
 
