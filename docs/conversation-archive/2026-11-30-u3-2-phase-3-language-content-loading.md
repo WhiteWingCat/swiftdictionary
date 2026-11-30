@@ -48,3 +48,10 @@ A 12-run Lighthouse preview comparison completed successfully in run [4641511373
 - No Cloudflare cache headers or policy were changed; sampled assets still use `max-age=0, must-revalidate`.
 
 The full Chromium feature/account-flow browser regression in run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572) was still in progress when this note was added. The Node architecture/content and Quiz typing/security job had passed. These strong Lighthouse results do not make the branch releasable until Chromium regression passes.
+
+
+## Late Malay Daily Learning dependency correction
+
+A further course-switch review found that Daily Learning may be loaded while English is active, with Malay Daily Learning data arriving only after the user switches to Malay. The Malay dictionary-ready event can therefore fire before the Malay Daily Learning catalogue exists. The feature runtime now refreshes the dictionary-derived Malay Discovery pool on both the Malay dictionary-ready and Malay dailyLearning-ready package events, once both datasets are present.
+
+Latest code/test commit: `c425fa37f496318401db7c7fe07552d0e4b6a493`. New full regression run: [46416894577](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46416894577), pending at the time of this update. The previous browser run was cancelled by this follow-up change and is not considered final validation.
