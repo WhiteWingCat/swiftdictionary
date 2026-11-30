@@ -374,3 +374,12 @@ The latest completed 12-run comparison is [46423632058](https://github.com/White
 This remains approximately 74% lower in initial transferred byte weight and 58% fewer requests than the Phase 0 production baseline. The latest mobile LCP is around 2.62 s, and desktop LCP around 0.895 s (p50). The corresponding p50 reductions from Phase 0 are about 49% on mobile and 47% on desktop. The candidate has zero CLS in these repeated Lighthouse runs. These are controlled lab results, not a guarantee of field performance.
 
 The full browser suite remains the release gate; no production code, main branch or Supabase data has been changed.
+
+
+## 16. Malay feature-slice support and package readiness correction (2026-11-30)
+
+The next full browser run reduced the remaining failures to five, all within Malay support/Flashcards paths. Investigation found two causes:
+1. The shared Malay support override file returned early unless Quiz support had loaded. Under feature-scoped loading, Lessons or Flashcards may be the first feature requested. The override is now safe without Quiz data, exposed as an idempotent re-apply function, and called after each feature's Malay support assets load.
+2. The content loader's `isLoaded()` check was returning true as soon as a package request entered the in-flight map. It now tracks successfully completed packages separately and only reports true after assets, package merge and any dictionary-specific filter setup have completed.
+
+A Node regression test now verifies the in-flight/completed distinction. The latest full architecture/content and Chromium browser run for these corrections is [46425315318](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425315318); it was queued when this entry was written. Do not declare Phase 3 browser validation complete until this run passes.
