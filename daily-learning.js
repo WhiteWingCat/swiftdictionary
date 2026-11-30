@@ -1497,42 +1497,7 @@
   }
 
 
-  // A shared, accessible five-second toast for daily allowance exhaustion.
-  let allowanceToastTimer = null;
   const allowanceToastShown = new Set();
-
-  function showSwiftDictionaryToast(message, kind = "info", duration = 5000) {
-    if (!document.body) return;
-    let toast = document.getElementById("swiftDictionaryToast");
-    if (!toast) {
-      if (!document.getElementById("swiftDictionaryToastStyles")) {
-        const style = document.createElement("style");
-        style.id = "swiftDictionaryToastStyles";
-        style.textContent = `
-          #swiftDictionaryToast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:20000;max-width:min(560px,calc(100vw - 32px));padding:13px 18px;border:1px solid #52627b;border-radius:13px;background:#202a3a;color:#f5f7fb;box-shadow:0 12px 32px #0006;font-size:.94rem;line-height:1.45;text-align:center;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-          #swiftDictionaryToast[data-kind="success"]{border-color:#47785f;background:#1d342a}
-          #swiftDictionaryToast[data-kind="warning"]{border-color:#8a7443;background:#3a3020}
-          #swiftDictionaryToast.is-visible{opacity:1;transform:translate(-50%,0)}
-          @media(prefers-reduced-motion:reduce){#swiftDictionaryToast{transition:none}}
-        `;
-        document.head.appendChild(style);
-      }
-      toast = document.createElement("div");
-      toast.id = "swiftDictionaryToast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      toast.setAttribute("aria-atomic", "true");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.dataset.kind = kind;
-    toast.classList.add("is-visible");
-    if (allowanceToastTimer) window.clearTimeout(allowanceToastTimer);
-    allowanceToastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, duration);
-  }
-  window.showSwiftDictionaryToast = showSwiftDictionaryToast;
 
   function allowanceDayKey(timezone) {
     try {
@@ -1613,7 +1578,7 @@
       const message = chinese
         ? "今日" + labels[activityType] + "额度已用完，将在你的额度时区午夜重置。"
         : "You have used all of today's " + labels[activityType] + " allowance. It resets at midnight in your allowance timezone.";
-      showSwiftDictionaryToast(message, "warning", 5000);
+      window.showSwiftDictionaryToast?.(message, "warning", 5000);
     })().catch(error => {
       console.warn("Could not check the remaining learning allowance for its notification.", error);
     });
@@ -1695,7 +1660,9 @@
       } finally {
         course=previousCourse;
       }
-    }
+    },
+    initialise: initialiseDailyLearning,
+    activate: activateDailyLearning
   };
 
   let dailyLearningActivated = false;
@@ -1725,6 +1692,4 @@
     }
   }
 
-  window.activateDailyLearning = activateDailyLearning;
-  window.initialiseDailyLearning = initialiseDailyLearning;
 })();
