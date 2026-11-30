@@ -226,6 +226,7 @@ test("Malay Flashcard course and support-language content are loaded",async({pag
   await page.evaluate(async()=>{
     await window.SwiftDictionaryContentLoader.ensure("en","flashcards","ms");
     await window.SwiftDictionaryContentLoader.ensure("zh","flashcards","ms");
+    await window.SwiftDictionaryContentLoader.ensure("ms","flashcards","en");
   });
   const stats=await page.evaluate(()=>window.SwiftDictionaryFlashcards.contentStats);
   const reviewedExamples=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.flashcards.en.length);
