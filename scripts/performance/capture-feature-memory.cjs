@@ -45,6 +45,12 @@ async function capture(browser, profile) {
       let error = null;
       try {
         await action();
+        // Each learning page has a one-time guide. Dismiss it in this disposable guest context
+        // so subsequent feature navigation measures the page rather than a modal overlay.
+        const guide = page.locator("#learningIntroBackdrop");
+        if (await guide.isVisible().catch(() => false)) {
+          await page.locator("#learningIntroDismiss").click({ timeout: 3000 });
+        }
         if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
         await page.waitForTimeout(500);
       } catch (e) {
