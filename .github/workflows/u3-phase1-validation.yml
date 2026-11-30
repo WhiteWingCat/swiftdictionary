@@ -41,6 +41,7 @@ on:
       - "daily-learning.js"
       - "lessons.js"
       - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
