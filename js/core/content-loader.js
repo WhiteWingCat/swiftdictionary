@@ -98,7 +98,8 @@
   function translationAssets(code, feature, translationCode) {
     if (translationCode !== "ms" || code === "ms") return [];
     if (feature === "dictionary") return [
-      "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1"
+      "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
+      "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
     ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
@@ -140,7 +141,7 @@
     return Array.isArray(window.SWIFT_MALAY_DICTIONARY) ? window.SWIFT_MALAY_DICTIONARY : [];
   }
 
-  function mergePackage(code, feature) {
+  function mergePackage(code, feature, translationCode) {
     const api = packages();
     if (!api?.mergePackage) throw new Error("The language content-package registry is unavailable.");
     const contentVersion = code === "ms"
@@ -152,7 +153,7 @@
 
     if (feature === "dictionary") {
       const entries = dictionaryEntries(code);
-      if (code !== "ms" && window.SWIFT_ACTIVE_TRANSLATION === "ms") {
+      if (code !== "ms" && translationCode === "ms") {
         window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE ||= {};
         window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE[code] =
           window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(entries, code) || { complete:false };
@@ -193,7 +194,7 @@
     }
 
     if (!Object.keys(content).length) return api.get(code);
-    return api.mergePackage({ languageCode:code, contentVersion, content });
+    return api.mergePackage({ languageCode:code, translationLanguageCode:translationCode, contentVersion, content });
   }
 
   function assetsFor(code, feature, translationCode) {
@@ -225,13 +226,13 @@
       if (feature === "lessons" && code === "en") {
         await loadSequential(assets.lessons.en.slice(0,1));
         window.SwiftDictionaryShell?.syncLessonSources?.();
-        await loadSequential([...assets.lessons.en.slice(1), ...typingAssets]);
+        await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
       } else {
         await loadSequential(assetsFor(code, feature, translationCode));
         if (feature === "lessons") window.SwiftDictionaryShell?.syncLessonSources?.();
       }
 
-      const packageRecord = mergePackage(code, feature);
+      const packageRecord = mergePackage(code, feature, translationCode);
       if (feature === "dictionary") window.SwiftDictionaryShell?.refreshDictionaryData?.();
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
