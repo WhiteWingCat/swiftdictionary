@@ -1441,6 +1441,7 @@
   }
 
   async function initialiseDailyLearning() {
+    activateDailyLearning();
     if (!byId("dailyLearningPage")) return;
     try {
       await loadDailyData();
@@ -1697,27 +1698,33 @@
     }
   };
 
-  window.initialiseDailyLearning = initialiseDailyLearning;
-  bindPreferenceControls();
-  window.addEventListener("swift-auth-updated",() => {
-    const userId = currentUser?.id || null;
-    if (!userId) clearDailyResetTimer();
-    if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
-      window.__swiftDailyLearningHydratedFor = userId;
-      initialiseDailyLearning();
+  let dailyLearningActivated = false;
+  function activateDailyLearning() {
+    if (dailyLearningActivated) return;
+    dailyLearningActivated = true;
+    bindPreferenceControls();
+    window.addEventListener("swift-auth-updated",() => {
+      const userId = currentUser?.id || null;
+      if (!userId) clearDailyResetTimer();
+      if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
+        window.__swiftDailyLearningHydratedFor = userId;
+        initialiseDailyLearning();
+      }
+    });
+    window.addEventListener("swift-course-preferences-updated",() => {
+      if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
+    });
+    window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
+    window.addEventListener("focus",refreshDailyWindowIfNeeded);
+    window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
+    if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
+    const lessonsPage = byId("lessonsPage");
+    if (lessonsPage && typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); })
+        .observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
     }
-  });
-  window.addEventListener("swift-course-preferences-updated",() => {
-    if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
-  });
-  window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
-  window.addEventListener("focus",refreshDailyWindowIfNeeded);
-  window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
-  if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
-  const lessonsPage = byId("lessonsPage");
-  if (lessonsPage && typeof MutationObserver !== "undefined") {
-    new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); })
-      .observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
   }
-  if (location.hash === "#lessons") initialiseDailyLearning();
+
+  window.activateDailyLearning = activateDailyLearning;
+  window.initialiseDailyLearning = initialiseDailyLearning;
 })();
