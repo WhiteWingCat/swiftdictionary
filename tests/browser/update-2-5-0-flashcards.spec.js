@@ -223,6 +223,10 @@ test("English Flashcards include the curated multiword expression bank",async({p
 
 test("Malay Flashcard course and support-language content are loaded",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(async()=>{
+    await window.SwiftDictionaryContentLoader.ensure("en","flashcards","ms");
+    await window.SwiftDictionaryContentLoader.ensure("zh","flashcards","ms");
+  });
   const stats=await page.evaluate(()=>window.SwiftDictionaryFlashcards.contentStats);
   const reviewedExamples=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.flashcards.en.length);
   const reviewedDefinitions=await page.evaluate(()=>{
@@ -257,12 +261,17 @@ test("Malay Flashcard course and support-language content are loaded",async({pag
   expect(stats.malayChineseSentenceSupportedCount).toBe(42);
   expect(stats.customCardMalaySupportPolicy).toMatch(/user-supplied Malay translation/);
   await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("ms","flashcards","en"))).toBe(true);
   await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(n=>n.dataset.mode))).toEqual(["word","definition","mixed","sentence"]);
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#translationSelect option[value='ms']")).toBeDisabled();
 });
 test("Malay Lesson practice support covers all approved questions in both courses",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(async()=>{
+    await window.SwiftDictionaryContentLoader.ensure("en","lessons","ms");
+    await window.SwiftDictionaryContentLoader.ensure("zh","lessons","ms");
+  });
   const coverage=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.lessonCoverage);
   expect(coverage.en).toHaveLength(17);
   expect(coverage.zh).toHaveLength(17);
@@ -753,6 +762,7 @@ test("Weak Memory translation lookups are indexed once across repeated detail re
   });
   expect(seeded).toBe(80);
   await page.locator("#courseSelect").selectOption("zh");
+  await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("zh","flashcards","en"))).toBe(true);
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-modal")).toBeVisible();
   await expect(page.locator(".flash-review-item")).toHaveCount(40);
@@ -803,6 +813,8 @@ test("Weak Memory review indexes large Chinese and Malay card banks without bloc
   for(const language of ["zh","ms"]){
     await page.locator("#courseSelect").selectOption(language);
     await expect(page.locator("#courseSelect")).toHaveValue(language);
+    if(language==="zh")await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("zh","flashcards","en"))).toBe(true);
+    else await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("ms","flashcards","en"))).toBe(true);
     const seeded=await page.evaluate(async(language)=>{
       const source=language==="zh"
         ? [...(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]),...(window.SWIFT_CHINESE_FLASHCARDS?.vocabulary||[]),...(window.SWIFT_CHINESE_FLASHCARDS?.phrases||[])]
