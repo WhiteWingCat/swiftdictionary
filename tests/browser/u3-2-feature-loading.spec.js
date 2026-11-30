@@ -150,7 +150,7 @@ test("Hanzi Writer is requested only when a Chinese word detail opens", async ({
   await expect.poll(() => hanziRequests.length).toBe(1);
 });
 
-test("automatic What's New dialog does not lock body overflow or shift the page", async ({ page }) => {
+test("automatic What's New dialog preserves page geometry and does not lock body scrolling", async ({ page }) => {
   await page.addInitScript(() => {
     window.__swiftLayoutShifts = [];
     new PerformanceObserver(list => {
@@ -159,20 +159,41 @@ test("automatic What's New dialog does not lock body overflow or shift the page"
       }
     }).observe({type:"layout-shift",buffered:true});
   });
+  await page.route("**/data/release-notes.json*", async route => {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    await route.continue();
+  });
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
     body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
   }));
   await page.route("https://*.supabase.co/**", route => route.abort());
   await page.goto("/");
-  await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible();
-  await page.waitForTimeout(900);
-  const result = await page.evaluate(() => ({
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")))).toBe(true);
+  await expect(page.locator("#swiftReleaseBackdrop")).toHaveCount(0);
+  await page.evaluate(() => document.fonts?.ready);
+  const before = await page.evaluate(() => ({
     overflow:getComputedStyle(document.body).overflow,
-    cls:(window.__swiftLayoutShifts || []).reduce((sum,value)=>sum+value,0)
+    innerWidth:window.innerWidth,
+    clientWidth:document.documentElement.clientWidth,
+    scrollY:window.scrollY,
+    shiftCount:(window.__swiftLayoutShifts || []).length
   }));
-  expect(result.overflow).not.toBe("hidden");
-  expect(result.cls).toBeLessThan(0.1);
+  await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible({timeout:5000});
+  await page.waitForTimeout(900);
+  const after = await page.evaluate(start => ({
+    overflow:getComputedStyle(document.body).overflow,
+    innerWidth:window.innerWidth,
+    clientWidth:document.documentElement.clientWidth,
+    scrollY:window.scrollY,
+    cls:(window.__swiftLayoutShifts || []).slice(start).reduce((sum,value)=>sum+value,0)
+  }), before.shiftCount);
+  expect(after.overflow).not.toBe("hidden");
+  expect(after.innerWidth).toBe(before.innerWidth);
+  expect(after.clientWidth).toBe(before.clientWidth);
+  expect(after.scrollY).toBe(before.scrollY);
+  expect(after.cls).toBeLessThan(0.1);
 });
 
 test("direct Quiz hash navigation loads the Quiz feature on demand", async ({ page }) => {
