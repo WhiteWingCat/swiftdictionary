@@ -26,5 +26,8 @@ test("Malay Dictionary exposes grouped topic and word-class filters",()=>{
 
 test("Malay filter script is wired into the U3.0 staging page",()=>{
   const html=read("index.html");
-  assert.match(html,/malay-category-filters\.js/);
+  const loader=read("js/core/content-loader.js");
+  assert.doesNotMatch(html,/malay-category-filters\.js/);
+  assert.match(loader,/loadScript\("malay-category-filters\.js\?v=3\.0\.0"\)/);
+  assert.match(loader,/feature === "dictionary" && code === "ms"/);
 });
