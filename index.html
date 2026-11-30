@@ -3524,9 +3524,11 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
     window.addEventListener("swiftdictionary:content-package-ready", event => {
       const detail = event.detail || {};
       if (detail.feature === "dictionary") updateLegacyDictionaryHandles(detail.languageCode);
-      if (detail.feature === "lessons" && detail.languageCode === "en") {
-        lessonData = window.SWIFT_ENGLISH_LESSONS || {};
-        lessonZh = window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
+      if (detail.feature === "lessons") {
+        if (detail.languageCode === "en") {
+          lessonData = window.SWIFT_ENGLISH_LESSONS || {};
+          lessonZh = window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
+        }
         window.SwiftDictionaryLessons?.onContentPackagesReady?.();
       }
     });
