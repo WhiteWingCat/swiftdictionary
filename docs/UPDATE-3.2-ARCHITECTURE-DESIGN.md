@@ -157,7 +157,7 @@ Do not remove the existing script tags until their replacement loader path and f
 3. Initial transfer is ~1.81 MB across 57 requests, including 51 scripts. The largest eager packages include Malay support translations, English dictionary, Malay dictionary translations and Chinese Flashcards. Feature/course navigation causes no additional requests, confirming that these packages are currently eager.
 4. The browser's automatic `/favicon.ico` request receives the HTML fallback (~114.5 KiB, `text/html`). Add a real favicon asset and explicit link.
 5. Large public JS/content responses use `Cache-Control: public, max-age=0, must-revalidate`, ETags and Brotli. Warm reloads revalidate 52 resources (304) and transfer ~15.9 KB. Establish a versioned immutable policy for assets while keeping HTML revalidated and user data private.
-6. Constrained-mobile Playwright tests show 27–49 ms dictionary search by language? Search p50 is 59 ms Chinese, 49 ms Malay and 39 ms English; repeated feature/course switching did not produce sustained JS-heap growth. The JS heap was 31.2 MB after forced GC. These are synthetic Chromium measurements, not physical-device memory.
+6. Constrained-mobile Playwright search p50 is 59 ms Chinese, 49 ms Malay and 39 ms English; repeated feature/course switching did not produce sustained JS-heap growth. The JS heap was 31.2 MB after forced GC. These are synthetic Chromium measurements, not physical-device memory.
 
 ## 10. Phase 1 completion
 
