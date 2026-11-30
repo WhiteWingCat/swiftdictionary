@@ -195,7 +195,8 @@ async function capture(browser, profile) {
       let actionMs = null;
       let visibleMs = null;
       let settledMs = null;
-      let featureReadyMs = null;
+      const featureNames = Array.isArray(featureName) ? featureName : (featureName ? [featureName] : []);
+      const featureReadyMsByName = {};
       let featureLoaderAvailable = false;
       let error = null;
       try {
@@ -209,11 +210,13 @@ async function capture(browser, profile) {
         }
         if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
         visibleMs = Date.now() - startedAt;
-        if (featureName) {
+        if (featureNames.length) {
           featureLoaderAvailable = await page.evaluate(() => typeof window.SwiftDictionaryFeatureLoader?.isLoaded === "function");
           if (featureLoaderAvailable) {
-            await page.waitForFunction(name => window.SwiftDictionaryFeatureLoader?.isLoaded(name) === true, featureName, { timeout: 15000 });
-            featureReadyMs = Date.now() - startedAt;
+            for (const name of featureNames) {
+              await page.waitForFunction(feature => window.SwiftDictionaryFeatureLoader?.isLoaded(feature) === true, name, { timeout: 15000 });
+              featureReadyMsByName[name] = Date.now() - startedAt;
+            }
           }
         }
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -261,9 +264,10 @@ async function capture(browser, profile) {
         actionMs,
         visibleMs,
         settledMs,
-        featureName,
+        featureNames,
         featureLoaderAvailable,
-        featureReadyMs,
+        featureReadyMs: Object.values(featureReadyMsByName).length ? Math.max(...Object.values(featureReadyMsByName)) : null,
+        featureReadyMsByName,
         requestEvents: requests.length - requestCountBefore,
         responseEvents: responses.length - responseCountBefore,
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
@@ -286,7 +290,7 @@ async function capture(browser, profile) {
     const openPage = pageName => snapshot("open-" + pageName, async () => {
       await page.locator('[data-page="' + pageName + '"]').click({ timeout: 3000 });
     }, "#" + (pageName === "flashcards" ? "flashcardsPage" : pageName + "Page") + ":not([hidden])", {
-      lessons: "dailyLearning", quiz: "quiz", flashcards: "flashcards"
+      lessons: ["lessons", "dailyLearning"], quiz: ["quiz"], flashcards: ["flashcards"]
     }[pageName] || null);
 
     await openPage("lessons");
@@ -357,6 +361,26 @@ async function capture(browser, profile) {
     await page.locator("#courseSelect").selectOption("en", { timeout: 3000 });
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await measureSearch("en", "water");
+
+    await snapshot("open-chinese-stroke-order", async () => {
+      await page.locator("#courseSelect").selectOption("zh", { timeout: 3000 });
+      await page.locator("#search").fill("");
+      await page.waitForTimeout(80);
+      await page.locator("#search").fill("你", { timeout: 3000 });
+      await page.waitForFunction(() => [...document.querySelectorAll("#wordGrid .word-card .word-name")]
+        .some(node => String(node.textContent || "").trim().includes("你")), null, { timeout: 5000 });
+      await page.locator("#wordGrid .word-card").filter({ hasText:"你" }).first().click();
+    }, null, "strokeOrder");
+
+    // Profile is account-gated. Use only the disposable local mock account so
+    // the collections module can be measured without reading or writing user data.
+    await page.goto(target + (target.includes("?") ? "&" : "?") + "swiftMock=1", { waitUntil:"domcontentloaded", timeout:45000 });
+    await page.waitForFunction(() => Boolean(window.__swiftDictionaryMock?.activeUser?.()), null, { timeout:15000 });
+    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout:15000 });
+    await snapshot("open-profile-collections", async () => {
+      await page.locator("#accountButton").click({ timeout:5000 });
+      await page.locator("#menuProfile").click({ timeout:5000 });
+    }, "#profilePage:not([hidden])", "collections");
 
     return {
       profile: profile.name,
