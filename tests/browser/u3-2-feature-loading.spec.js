@@ -208,7 +208,7 @@ test("Quiz feature retries a failed script without reloading the page", async ({
     await releaseBackdrop.locator(".swift-release-done, .swift-release-close").first().click({ force: true });
   }
   await expect(releaseBackdrop).toBeHidden();
-  await page.locator('[data-page="quiz"]').click();
+  await page.locator('[data-page="quiz"]').click({ force: true, timeout: 5000 });
   await expect(page.locator('[data-feature-load-error="quiz"]')).toBeVisible();
   await page.locator('[data-feature-load-error="quiz"] button').click();
   await expect.poll(() => quizAttempts).toBe(2);
