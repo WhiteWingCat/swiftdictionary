@@ -345,4 +345,7 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [Update 3.2 Phase 0 static architecture audit](2026-11-30-u3-2-phase-0-static-audit.md) — records the current main baseline, static HTML/script/content asset inventory, eager three-language loading architecture, existing Pages build pruning and outstanding real-browser/cache-header measurements.
 
 
-- [2026-11-30 — U3.2 Phase 0 browser-measurement tooling investigation](2026-11-30-u3-2-browser-measurement-tooling.md) — records existing Playwright configuration and dependency gaps, limits of available live-site/Actions inspection, and the isolated read-only Lighthouse + response-header workflow prepared on `perf/u3.2-baseline-runner`; execution and measurements remain unverified.
+- [2026-11-30 — U3.2 Phase 0 browser-measurement tooling and verified baseline](2026-11-30-u3-2-browser-measurement-tooling.md) — records the isolated Lighthouse workflow, two successful Actions runs, six-run mobile/desktop cold-load medians, deployed response-header samples, and the explicit limits of synthetic lab measurement.
+
+
+- [2026-11-30 — U3.2 Phase 1 application-shell and module-boundary design](2026-11-30-u3-2-phase-1-architecture.md) — records the evidence-based shared-shell/feature map, classic-script compatibility constraints, lazy-loading lifecycle, retry/rollback contract, privacy boundaries and Phase 2/3 acceptance matrix.
