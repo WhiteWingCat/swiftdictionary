@@ -30,6 +30,8 @@ test("legacy content bootstrap runs after language data while feature runtimes s
  }
  assert.match(loader,/dailyLearning:[\s\S]{0,180}daily-learning\.js/);
  assert.match(loader,/flashcards:[\s\S]{0,180}flashcards\.js/);
+ assert.match(loader,/quiz:[\s\S]{0,220}quiz-typing-practice\.js[\s\S]{0,100}quiz\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["\']quiz-typing-practice\.js/);
  assert.match(loader,/requiresContentPackages:\s*true/);
  assert.doesNotMatch(html,/<script[^>]+src=["']daily-learning\.js/);
  assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/);
