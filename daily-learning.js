@@ -463,7 +463,8 @@
       metadata:currentPackage.metadata
     });
   };
-  window.addEventListener("swiftdictionary:content-packages-ready",refreshMalayDailyDiscoveryPackage,{once:true});
+  if (window.SWIFT_CONTENT_PACKAGES?.get?.("ms")) refreshMalayDailyDiscoveryPackage();
+  else window.addEventListener("swiftdictionary:content-packages-ready",refreshMalayDailyDiscoveryPackage,{once:true});
   const dayOrdinal = day => Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
   const addDays = day => new Date(Date.parse(day + "T00:00:00Z") + 86400000).toISOString().slice(0,10);
   function clearDailyResetTimer() {
@@ -1446,6 +1447,7 @@
     try {
       await loadDailyData();
     } catch (error) {
+      console.error("Daily Learning initialization failed:", error);
       const message = String(error.message || "");
       const needsServerUpdate = /PGRST202|PGRST204|PGRST205|42703|42P01|does not exist|schema cache/i.test(message);
       byId("dailyLearningStatus").textContent = needsServerUpdate
