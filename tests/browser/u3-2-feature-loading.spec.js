@@ -2,6 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 
 test("Dictionary shell and auth are available while content packages finish loading", async ({ page }) => {
+  await page.setViewportSize({width:1350,height:940});
   let bootstrapReached = false;
   await page.route("**/js/core/legacy-content-bootstrap.js*", async route => {
     bootstrapReached = true;
@@ -25,8 +26,38 @@ test("Dictionary shell and auth are available while content packages finish load
   await expect(page.locator("#dictionaryLoadingStatus")).toBeVisible();
   await expect(page.locator("#search")).toBeDisabled();
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")))).toBe(false);
+  const before = await page.evaluate(() => {
+    const grid = document.getElementById("wordGrid");
+    const rect = grid.getBoundingClientRect();
+    return {
+      gridHeight:rect.height,
+      gridVisibility:getComputedStyle(grid).visibility,
+      gridAriaHidden:grid.getAttribute("aria-hidden"),
+      topActionsX:document.querySelector(".top-actions").getBoundingClientRect().x,
+      clientWidth:document.documentElement.clientWidth,
+      innerHeight:window.innerHeight,
+      scrollHeight:document.documentElement.scrollHeight
+    };
+  });
+  expect(before.gridHeight).toBeGreaterThanOrEqual(360);
+  expect(before.gridVisibility).toBe("visible");
+  expect(before.gridAriaHidden).toBe("true");
+  expect(before.scrollHeight).toBeGreaterThan(before.innerHeight);
   await expect(page.locator("#dictionaryLoadingStatus")).toBeHidden({timeout:5000});
   await expect(page.locator("#search")).toBeEnabled();
+  const after = await page.evaluate(() => ({
+    gridVisibility:getComputedStyle(document.getElementById("wordGrid")).visibility,
+    gridAriaHidden:document.getElementById("wordGrid").getAttribute("aria-hidden"),
+    topActionsX:document.querySelector(".top-actions").getBoundingClientRect().x,
+    clientWidth:document.documentElement.clientWidth,
+    paginationTop:document.getElementById("dictionaryPagination").getBoundingClientRect().top,
+    innerHeight:window.innerHeight
+  }));
+  expect(after.gridVisibility).toBe("visible");
+  expect(after.gridAriaHidden).toBeNull();
+  expect(Math.abs(after.topActionsX-before.topActionsX)).toBeLessThan(1);
+  expect(after.clientWidth).toBe(before.clientWidth);
+  expect(after.paginationTop).toBeGreaterThan(after.innerHeight);
 });
 
 
@@ -170,6 +201,7 @@ test("Hanzi Writer is requested only when a Chinese word detail opens", async ({
 });
 
 test("automatic What's New dialog preserves page geometry and does not lock body scrolling", async ({ page }) => {
+  await page.setViewportSize({width:1350,height:940});
   await page.addInitScript(() => {
     window.__swiftLayoutShifts = [];
     new PerformanceObserver(list => {
@@ -224,6 +256,7 @@ test("automatic What's New dialog preserves page geometry and does not lock body
     cls:before.initialCls,
     sources:before.initialSources
   }));
+  expect(before.initialCls).toBeLessThan(0.1);
   await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible({timeout:5000});
   await page.waitForTimeout(900);
   const after = await page.evaluate(start => ({
