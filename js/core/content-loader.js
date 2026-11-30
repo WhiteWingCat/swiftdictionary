@@ -109,12 +109,12 @@
     ];
     if (feature === "quiz") return [
       "data/languages/malay-learning-support-quiz.js?v=3.2.0-p1",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
     ];
     if (feature === "flashcards") return [
       "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p1",
       "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
     ];
     return [];
   }
