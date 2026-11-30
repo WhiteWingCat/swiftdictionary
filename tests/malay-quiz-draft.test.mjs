@@ -5,6 +5,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const curriculum=JSON.parse(fs.readFileSync(path.join(root,"content/quiz/curriculum-map.ms.json"),"utf8"));
+const quiz=fs.readFileSync(path.join(root,"quiz.js"),"utf8");
 
 test("Malay Quiz draft banks cover both support languages and the 36-question fourth batch",()=>{
  for(const target of ["en","zh"]){
@@ -41,8 +42,8 @@ test("Malay Quiz draft banks cover both support languages and the 36-question fo
 
 test("Malay Quiz waits for the saved course preference before starting a session",()=>{
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
- const waitAt=html.indexOf("if(preferenceWriteQueue)await preferenceWriteQueue;");
- const rpcAt=html.indexOf('quizCall("start_my_quiz"',waitAt);
+ const waitAt=quiz.indexOf("if(preferenceWriteQueue)await preferenceWriteQueue;");
+ const rpcAt=quiz.indexOf('quizCall("start_my_quiz"',waitAt);
  assert.ok(waitAt>=0&&rpcAt>waitAt);
 });
 

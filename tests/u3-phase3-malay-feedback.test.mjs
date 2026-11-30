@@ -4,6 +4,7 @@ import fs from "node:fs";
 
 const daily=fs.readFileSync("daily-learning.js","utf8");
 const index=fs.readFileSync("index.html","utf8");
+const quiz=fs.readFileSync("quiz.js","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261127150000_swiftdictionary_update_3_0_malay_daily_discovery_catalogue_sync.sql","utf8");
 
 test("Daily Learning resolves multilingual object prompts, options and explanations to strings",()=>{
@@ -19,8 +20,8 @@ test("Malay target selection is no longer coupled to Dictionary translation cove
  assert.match(index,/const available=activeLearningCode!=="ms"/);
  assert.doesNotMatch(index,/translationLanguage=requestedLanguage==="ms" && !malayDictionaryTargetReady/);
  assert.doesNotMatch(index,/if\(translation==="ms" && !malayDictionaryTargetReady\)/);
- assert.match(index,/const quizMalaySupport=window\.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS\?\.quiz\|\|\{\}/);
- assert.match(index,/function quizMalayQuestion\(q,learningCode\)/);
+ assert.match(quiz,/const quizMalaySupport=window\.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS\?\.quiz\|\|\{\}/);
+ assert.match(quiz,/function quizMalayQuestion\(q,learningCode\)/);
  assert.doesNotMatch(index,/Malay support translations for English and Chinese Quiz questions are not available yet/);
 });
 

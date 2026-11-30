@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 import vm from "node:vm";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const quiz=read("quiz.js");
 test("Malay target option is available for English and Chinese courses, not as a self-translation",()=>{
  const html=read("index.html");
  assert.match(html,/const available=activeLearningCode!=="ms"/);
@@ -70,10 +71,10 @@ test("English and Chinese Lessons retain their learning-language text and show M
 test("Malay lesson practice and English/Chinese Quiz support packs are wired into the reader and answer review",()=>{
  const html=read("index.html");
  assert.match(html,/<script src="data\/languages\/malay-learning-support-translations\.js\?v=3\.1\.0-p3"><\/script>/);
- assert.match(html,/quizTranslationVisible\(code\)\{return code === "zh" \|\| code === "en" \|\| code === "ms";\}/);
- assert.match(html,/quizMalayQuestion\(q,learningCode\)/);
- assert.match(html,/quizMalayOption\(q,option,learningCode\)/);
- assert.match(html,/quizMalayOption\(q,o,data\.learning_language_code\)/);
+ assert.match(quiz,/quizTranslationVisible\(code\)\{return code === "zh" \|\| code === "en" \|\| code === "ms";\}/);
+ assert.match(quiz,/quizMalayQuestion\(q,learningCode\)/);
+ assert.match(quiz,/quizMalayOption\(q,option,learningCode\)/);
+ assert.match(quiz,/quizMalayOption\(q,o,data\.learning_language_code\)/);
  assert.match(html,/explanationSupport=effectiveTranslation==="ms"\?\(supportRow\?\.explanationLearning/);
  assert.match(html,/serverTranslation=requestedTranslation==="ms"\?"en":requestedTranslation/);
  const generator=read("scripts/content/generate-malay-learning-support.py");

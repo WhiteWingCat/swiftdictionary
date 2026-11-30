@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const index = readFileSync("index.html", "utf8");
+const quiz = readFileSync("quiz.js", "utf8");
 const gate = readFileSync("age-gate.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
 
@@ -66,8 +67,8 @@ test("Chinese IME composition keystrokes are not intercepted by typed-answer con
   const lessonHandlers = index.slice(lessonStart, lessonEnd);
   assert.ok(lessonHandlers.includes('input.addEventListener("input"'));
   assert.doesNotMatch(lessonHandlers, /addEventListener\("(?:keydown|keypress|keyup)"/);
-  assert.doesNotMatch(index, /quizEl\("quizTypedAnswer"\)\.addEventListener\("(?:keydown|keypress|keyup)"/);
-  assert.ok(index.includes('quizEl("quizQuestionArea").addEventListener("click"'));
+  assert.doesNotMatch(quiz, /quizEl\("quizTypedAnswer"\)\.addEventListener\("(?:keydown|keypress|keyup)"/);
+  assert.ok(quiz.includes('quizEl("quizQuestionArea").addEventListener("click"'));
 });
 
 test("age-gate and inline application scripts parse as valid JavaScript", () => {
