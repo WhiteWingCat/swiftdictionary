@@ -183,7 +183,11 @@
         const source = window.SWIFT_CHINESE_FLASHCARDS;
         content.flashcards = {
           source: { type:"curated-bank", source:"data/chinese-flashcards.js" },
-          cards: Array.isArray(source) ? source : Array.isArray(source?.cards) ? source.cards : []
+          cards: Array.isArray(source) ? source : Array.isArray(source?.cards) ? source.cards : [
+            ...(Array.isArray(source?.characters) ? source.characters : []),
+            ...(Array.isArray(source?.vocabulary) ? source.vocabulary : []),
+            ...(Array.isArray(source?.phrases) ? source.phrases : [])
+          ]
         };
       } else if (code === "ms") {
         content.flashcards = {
