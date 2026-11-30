@@ -230,6 +230,10 @@ The current preview reduced Lighthouse total byte weight by approximately 73.7% 
 
 The single-pair diagnostic indicates about 76.1% less cold transfer, 78.5% less decoded resource data and 60% lower post-GC JS heap in the preview. Warm transfer fell from 15,900 to 6,300 bytes. Mobile long-task duration fell from 1,058 ms (4 tasks) to 235 ms (3 tasks). These are diagnostic snapshots, not p50/p75 measurements. The mobile and desktop profiles use separate emulated network/CPU settings; TTFB is not treated as an app-code improvement because the requests reached different Cloudflare edges (production IAD, preview DFW).
 
+### Additional memory-retention signal
+
+The preview diagnostic's repeated feature/course-switch cycle showed post-GC heap rising from approximately 3.9 MB immediately after cold load to approximately 10.4 MB by the third cycle on both desktop and mobile profiles. This is a single synthetic session, not proof of a leak, but it is a concrete retention signal. The current content loader retains loaded asset URLs, package promises and loaded language packages in module-level `Set`/`Map` structures, and legacy data scripts attach language arrays to `window`. Phase 5 should determine which of these references remain necessary after a course switch and design safe eviction without breaking saved data, navigation or active feature state.
+
 ### Cache-header observations
 
 Production and preview HTML and sampled JS/CSS responses returned `Cache-Control: public, max-age=0, must-revalidate`. The sampled responses did not expose `Age` or `CF-Cache-Status`. This is evidence about observed responses only; it does not prove the absence of dashboard-level Cloudflare rules. Immutable versioned-asset caching remains an outstanding Phase 5 opportunity. No Cloudflare cache configuration was changed.
