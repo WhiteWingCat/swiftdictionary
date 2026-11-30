@@ -63,14 +63,17 @@ test("English and Chinese Lessons retain their learning-language text and show M
  assert.match(lessons,/lessonMsTextLookup\.get\(value\)/);
  assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
  assert.match(lessons,/lessonZh\[x\.id\]\?\.practices/);
- assert.match(lessons,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
+ assert.match(lessons,/lessonMsPractice\(\)\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
  assert.match(lessons,/q:practiceValue\(q\.q,translated\?\.q\)/);
  assert.match(lessons,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
  assert.match(lessons,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
 });
 test("Malay lesson practice and English/Chinese Quiz support packs are wired into the reader and answer review",()=>{
  const html=read("index.html");
- assert.match(html,/<script src="data\/languages\/malay-learning-support-translations\.js\?v=3\.1\.0-p3"><\/script>/);
+ const contentLoader=read("js/core/content-loader.js");
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/languages\/malay-learning-support/);
+ assert.match(contentLoader,/malay-learning-support-quiz\.js/);
+ assert.match(contentLoader,/malay-learning-support-overrides\.js/);
  assert.match(quiz,/quizTranslationVisible\(code\)\{return code === "zh" \|\| code === "en" \|\| code === "ms";\}/);
  assert.match(quiz,/quizMalayQuestion\(q,learningCode\)/);
  assert.match(quiz,/quizMalayOption\(q,option,learningCode\)/);
@@ -84,13 +87,13 @@ test("Malay lesson practice and English/Chinese Quiz support packs are wired int
 });
 test("Flashcards derive Malay support from authored dictionary translations and avoid blank translated cards",()=>{
  const html=read("index.html");
- const loader=read("js/core/feature-loader.js");
- const support=html.indexOf('<script src="data/languages/malay-flashcard-translations.js');
- const bootstrap=html.indexOf('<script src="js/core/legacy-content-bootstrap.js');
- assert.ok(support>=0&&bootstrap>support,"Malay Flashcard support translations must load before the public content package is published");
- assert.match(loader,/flashcards:[\s\S]{0,180}flashcards\.js/,"Flashcards runtime must be registered for on-demand loading");
- assert.match(loader,/flashcards:[\s\S]{0,220}requiresContentPackages:\s*true/,"Flashcards must wait for public language content packages");
- assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/,"Flashcards runtime must not be eagerly downloaded");
+ const loader=read("js/core/content-loader.js");
+ const featureLoader=read("js/core/feature-loader.js");
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/languages\/malay-flashcard-translations\.js/);
+ assert.match(loader,/malay-learning-support-flashcards\.js/);
+ assert.match(loader,/malay-flashcard-translations\.js/);
+ assert.match(featureLoader,/flashcards:[\s\S]{0,180}flashcards\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/);
  const js=read("flashcards.js");
  assert.match(js,/function addMalayFlashcardSupport\(items,language,\{allowDictionaryFallback=true\}=\{\}\)/);
  assert.match(js,/SWIFT_FLASHCARD_MALAY_SUPPORT/);
