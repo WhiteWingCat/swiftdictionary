@@ -473,7 +473,29 @@ test("direct Flashcards hash navigation loads the Flashcards feature on demand",
 });
 
  
-test("precomputed Dictionary index preserves English substring, Chinese pinyin and Malay morphology search", async ({ page }) => {
+test("precomputed Dictionary index preserves search semantics and logs constrained mobile latency", async ({ page }) => {
+  await page.setViewportSize({width:412,height:823});
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});
+  const measureSearch = async (course, queries) => {
+    const result = await page.evaluate(queries => {
+      const input = document.getElementById("search");
+      const run = query => {
+        input.value = query;
+        const start = performance.now();
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+        return performance.now() - start;
+      };
+      for (let warmup = 0; warmup < 5; warmup++) for (const query of queries) run(query);
+      const samples = [];
+      for (let iteration = 0; iteration < 12; iteration++) for (const query of queries) samples.push(run(query));
+      input.value = "";
+      input.dispatchEvent(new Event("input",{bubbles:true}));
+      samples.sort((a,b)=>a-b);
+      return {p50:+samples[Math.floor(samples.length*0.5)].toFixed(2),p75:+samples[Math.floor(samples.length*0.75)].toFixed(2),samples:samples.length};
+    },queries);
+    console.log("[Dictionary search render latency]",course,"412x823 / 4x CPU",JSON.stringify(result));
+  };
   await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
@@ -502,16 +524,20 @@ test("precomputed Dictionary index preserves English substring, Chinese pinyin a
 
   await page.locator("#search").fill("ater");
   await expect(page.locator("#wordGrid .word-card").filter({hasText:"water"}).first()).toBeVisible();
+  await measureSearch("en",["water","ater","house","tion","good","a","z","xyl"]);
 
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("zh")))).toBe(true);
   await page.locator("#search").fill("ni");
   await expect(page.locator("#wordGrid .word-card").filter({hasText:"你"}).first()).toBeVisible();
+  await measureSearch("zh",["shi","yi","人","zhong","de","xue"]);
 
   if (!await page.locator("#courseSelect").isVisible()) await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("ms");
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")))).toBe(true);
   await page.locator("#search").fill("berjalan");
   await expect(page.locator("#wordGrid .word-card").filter({hasText:"jalan"}).first()).toBeVisible();
+  await measureSearch("ms",["makan","kan","ber","per","meng","jalan","a","xyl"]);
+  await cdp.detach();
 });
