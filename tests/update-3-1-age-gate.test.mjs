@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const index = readFileSync("index.html", "utf8");
+const lessons = readFileSync("lessons.js", "utf8");
 const quiz = readFileSync("quiz.js", "utf8");
 const gate = readFileSync("age-gate.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261129102028_swiftdictionary_update_3_1_age_16_plus_attestation.sql", "utf8");
@@ -62,9 +63,9 @@ test("account-aware modules cannot see a signed-in user before age confirmation 
 });
 
 test("Chinese IME composition keystrokes are not intercepted by typed-answer controls", () => {
-  const lessonStart = index.indexOf('document.querySelectorAll(".lesson-typed-answer")');
-  const lessonEnd = index.indexOf('document.querySelectorAll(".check-lesson-typed-answer")', lessonStart);
-  const lessonHandlers = index.slice(lessonStart, lessonEnd);
+  const lessonStart = lessons.indexOf('document.querySelectorAll(".lesson-typed-answer")');
+  const lessonEnd = lessons.indexOf('document.querySelectorAll(".check-lesson-typed-answer")', lessonStart);
+  const lessonHandlers = lessons.slice(lessonStart, lessonEnd);
   assert.ok(lessonHandlers.includes('input.addEventListener("input"'));
   assert.doesNotMatch(lessonHandlers, /addEventListener\("(?:keydown|keypress|keyup)"/);
   assert.doesNotMatch(quiz, /quizEl\("quizTypedAnswer"\)\.addEventListener\("(?:keydown|keypress|keyup)"/);
