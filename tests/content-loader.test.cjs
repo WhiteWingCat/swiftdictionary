@@ -179,7 +179,11 @@ test("concurrent and repeated requests share loaded assets and package promises"
 
 test("Chinese Flashcards loads only the Chinese bank and selected Malay support slices", async () => {
   const h = createHarness();
-  h.window.SWIFT_CHINESE_FLASHCARDS = [{ id: "zh-card-1" }];
+  h.window.SWIFT_CHINESE_FLASHCARDS = {
+    characters: Array.from({ length:519 }, (_, index) => ({ id:"char-" + index })),
+    vocabulary: Array.from({ length:904 }, (_, index) => ({ id:"word-" + index })),
+    phrases: Array.from({ length:24 }, (_, index) => ({ id:"phrase-" + index }))
+  };
 
   const pending = h.window.SwiftDictionaryContentLoader.ensure("zh", "flashcards", "ms");
   await finishScripts(h, [
@@ -189,5 +193,5 @@ test("Chinese Flashcards loads only the Chinese bank and selected Malay support 
   ]);
   const result = await pending;
   assert.equal(result.languageCode, "zh");
-  assert.equal(h.packageCalls[0].content.flashcards.cards.length, 1);
+  assert.equal(h.packageCalls[0].content.flashcards.cards.length, 1447);
 });
