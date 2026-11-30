@@ -271,6 +271,19 @@
     .section-head h2 { font-size: 1.1rem; margin: 0; letter-spacing: -.02em; }
     .count { color: var(--muted); font-size: .88rem; }
     .word-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding-bottom: 18px; }
+    html { scrollbar-gutter: stable; }
+    .word-grid.dictionary-grid-pending {
+      min-height: max(360px, calc(100vh - 585px + 1px));
+      border-radius: 14px;
+      background: var(--panel);
+      opacity: .28;
+    }
+    .word-grid.dictionary-grid-pending > * { visibility: hidden; }
+    @media (max-width: 720px) {
+      .word-grid.dictionary-grid-pending {
+        min-height: max(40px, calc(100vh - 780px + 1px));
+      }
+    }
     .word-card { min-height: 58px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 7px; transition: border-color .16s, transform .16s, background .16s; }
     .word-card:hover { border-color: #59627a; background: var(--panel-hover); transform: translateY(-1px); }
     .word-card:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -776,7 +789,7 @@
       </div>
       <p id="dictionaryLoadingStatus" class="count dictionary-loading-status" role="status" aria-live="polite">Loading dictionary…</p>
       <div class="dictionary-loading-actions"><button id="dictionaryRetryButton" class="secondary-button" type="button" hidden>Retry</button></div>
-      <div id="wordGrid" class="word-grid" hidden></div>
+      <div id="wordGrid" class="word-grid dictionary-grid-pending" aria-hidden="true"></div>
       <nav id="dictionaryPagination" class="pagination" aria-label="Dictionary pages" hidden>
         <button id="previousPage" class="secondary-button" type="button" disabled>← Previous</button>
         <span id="pageStatus" class="count" aria-live="polite"></span>
@@ -1921,11 +1934,19 @@
       const isMalay = language.startsWith("ms");
 
       if (state === "ready") {
-        if (status) status.hidden = true;
+        if (status) {
+          status.hidden = false;
+          status.style.visibility = "hidden";
+          status.setAttribute("aria-hidden", "true");
+        }
         if (retry) retry.hidden = true;
         if (search) search.disabled = false;
         if (filters) filters.disabled = false;
-        if (grid) grid.hidden = false;
+        if (grid) {
+          grid.hidden = false;
+          grid.classList.remove("dictionary-grid-pending");
+          grid.removeAttribute("aria-hidden");
+        }
         if (pagination) pagination.hidden = false;
         if (page) page.setAttribute("aria-busy", "false");
         return;
@@ -1933,9 +1954,16 @@
 
       if (status) {
         status.hidden = false;
+        status.style.visibility = "visible";
+        status.removeAttribute("aria-hidden");
         status.textContent = state === "error"
           ? (isChinese ? "词典资料暂时无法加载，请重试。" : isMalay ? "Data kamus tidak dapat dimuatkan. Sila cuba lagi." : "Dictionary data could not be loaded. Please retry.")
           : (isChinese ? "正在加载词典…" : isMalay ? "Memuatkan kamus…" : "Loading dictionary…");
+      }
+      if (grid) {
+        grid.hidden = false;
+        grid.classList.add("dictionary-grid-pending");
+        grid.setAttribute("aria-hidden", "true");
       }
       if (retry) {
         retry.hidden = state !== "error";
