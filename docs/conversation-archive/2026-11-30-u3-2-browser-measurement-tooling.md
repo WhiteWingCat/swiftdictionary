@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-30  
 **Phase:** 0 — baseline and architecture audit  
-**Status:** Browser benchmark runner prepared on an isolated feature branch; execution and measurements are not yet verified.  
+**Status:** Browser benchmark runner executed successfully twice; six-run mobile and desktop cold-load baselines and response-header samples were inspected.  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`
 
@@ -65,3 +65,52 @@ The PR remains draft and unmerged. The available GitHub connector returned no wo
 Next investigation should use a GitHub Actions run-list/checks surface if one becomes available, or an alternative external public PageSpeed/Lighthouse measurement route. Keep production unchanged. If the repository requires an owner-side Actions enablement/approval, ask only after confirming that from actual GitHub evidence.
 
 The temporary draft PR #26 was subsequently **closed without merging** because no workflow run or check status could be verified and a PR-triggered Pages preview was unnecessary for this test. The benchmark branch remains isolated for further diagnosis; no production source or deployment was changed by merging.
+
+
+## Verified execution and artifact analysis — 2026-11-30
+
+The earlier status notes above describe the investigation before the Actions run-list endpoint was found. They are superseded by this verified follow-up.
+
+The repository's public Actions run collection was accessible through the GitHub connector when queried by branch. It showed two successful executions of the benchmark workflow:
+- [Push run 46343060573](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46343060573), commit `12d0c8c73939fd7944759ef34a2d78739c5528a3`, completed successfully.
+- [Pull-request run 46343283010](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46343283010), commit `5a7213ee54a0a96c84899984875e349ef6eb2986`, completed successfully. The temporary draft PR #26 was closed without merging after this validation.
+
+Each run completed all eight substantive workflow steps, including three mobile and three desktop Lighthouse passes, deployed response-header capture, median summary generation and artifact upload. The raw artifacts (about 1.7 MB each) were downloaded and inspected. This corrects the earlier connector limitation: the specialized commit-workflow helper only showed PR-triggered runs for a commit, while the generic Actions run collection exposed the push and PR executions when filtered by branch.
+
+### Measurement conditions
+
+- Lighthouse CLI 12.8.2 on GitHub-hosted Ubuntu; host browser HeadlessChrome 158.
+- Mobile emulation: 412×823, Moto G Power 2022 user agent, 4× CPU slowdown, simulated 150 ms RTT and approximately 1.47 Mbps download throughput.
+- Desktop emulation: 1350×940, 1× CPU slowdown, simulated 40 ms RTT and 10 Mbps throughput.
+- Six cold-navigation samples per profile across the two successful workflow runs. Lighthouse cleared browser cache/storage for each sample. No warm-cache run was collected.
+
+### Combined six-run results
+
+| Metric | Mobile median (range) | Desktop median (range) |
+|---|---:|---:|
+| Performance score | 56.5 (52–70) | 64 (61–67) |
+| FCP | 4,914 ms (2,831–5,543) | 1,454 ms (1,255–1,704) |
+| LCP | 5,651 ms (4,007–6,024) | 1,671 ms (1,605–1,801) |
+| Speed Index | 4,914 ms (3,101–5,543) | 1,454 ms (1,255–1,704) |
+| TBT | 470 ms (373–598) | 16 ms (10–29) |
+| TTI | 12,616 ms (12,049–12,870) | 1,714 ms (1,666–1,855) |
+| CLS | 0.03 (0–0.06) | 0.77 (0.77–0.77) |
+| Total byte weight | 1.81 MB (1.807–1.808 MB) | 1.81 MB (1.808–1.809 MB) |
+| Requests | 57 (57–57) | 57 (57–57) |
+
+The desktop CLS is consistently high and is the highest-priority layout-stability issue. The dominant Lighthouse layout-shift node is `body > main.wrap`; the exact initiating mutation is not yet proven. Mobile LCP is slow and variable; the hero banner is the LCP element. Mobile LCP breakdown in the first run attributes 62% to load delay and 23% to render delay.
+
+### Additional evidence
+
+- The landing page made 57 requests, including 51 scripts; the resource summary attributed about 1.56 MB to scripts.
+- The inline script in `index.html` is approximately 288.8 KB and contains about 132 top-level function declarations spanning multiple feature areas.
+- Lighthouse estimated render-blocking savings of 1,270 ms mobile / 850 ms desktop, about 114 KiB unused JavaScript and about 18 KiB unused CSS for the landing-page scenario. These are diagnostic estimates, not permission to delete useful source or future roadmap code.
+- The browser's automatic `/favicon.ico` request returned HTTP 200 `text/html` and approximately 117 KB, indicating the app's HTML fallback is being served for a missing icon path.
+- The HTML and seven sampled local JS/CSS assets returned `Cache-Control: public, max-age=0, must-revalidate`. Sampled JS/CSS had ETags. No `CF-Cache-Status`, `Age` or `Content-Encoding` header was present in the captured responses; no inference about full edge-cache behaviour is made.
+- Full response reports and per-run data are retained in the Actions artifacts for 30 days from run creation. The artifact IDs were 15342852311 (push run) and 15343395832 (PR run).
+
+### Phase 0 outcome and limitations
+
+The landing-page baseline and deployed header sample are now verified. These are synthetic lab measurements from GitHub-hosted runners, not the owner's actual device/network and not real-user CrUX data. No warm-cache navigation, authenticated feature navigation, course-switch latency, browser heap snapshot, storage growth or long-session memory test has been performed. Those remain explicit Phase 6 requirements.
+
+Phase 0 is complete for its static architecture audit and public landing-page baseline. Phase 1 design can proceed using the measured evidence. No app source, production main, Supabase, production data or deployment settings were changed. The benchmark branch remains isolated; PR #26 remains closed and unmerged.
