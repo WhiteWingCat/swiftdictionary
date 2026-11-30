@@ -1664,11 +1664,13 @@
       const activityType=String(row.activity_type||"");
       if (!activityMeta[activityType]) throw new Error("This daily activity type is not supported for review.");
       const previousCourse=course;
+      const previousSnapshotLanguage=snapshot.learningLanguage;
       const languageCode=window.SWIFT_LANGUAGE_REGISTRY?.get(row.language_code)?.status==="active"?row.language_code:null;
       if(!languageCode)throw new Error("This activity belongs to a language that is not currently active.");
       const translationCode=window.SWIFT_ACTIVE_TRANSLATION || translationLanguage || "en";
       await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"dailyLearning",translationCode);
       course=languageCode;
+      snapshot.learningLanguage=languageCode;
       try {
         const session={
           id:row.id||row.session_id||null,
@@ -1685,6 +1687,7 @@
         return true;
       } finally {
         course=previousCourse;
+        snapshot.learningLanguage=previousSnapshotLanguage;
       }
     },
     initialise: initialiseDailyLearning,
