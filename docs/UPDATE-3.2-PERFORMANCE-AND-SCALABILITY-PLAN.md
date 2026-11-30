@@ -357,7 +357,7 @@ Latest Node architecture/content and Quiz typing/security regression: [run 46423
 
 ### Latest 12-run preview comparison
 
-Run [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058) completed on the feature-splitting candidate. The repeated cold-run Lighthouse medians / p75 values were:
+The latest completed run at this checkpoint is [46420734887](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46420734887); the subsequent comparison for the newer candidate, [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058), was still running. The repeated cold-run Lighthouse medians / p75 values were:
 
 | Metric | Mobile p50 / p75 | Desktop p50 / p75 |
 |---|---:|---:|
