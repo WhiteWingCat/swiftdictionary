@@ -9,6 +9,7 @@
   const loadedAssets = new Set();
   const loadingAssets = new Map();
   const loadingPackages = new Map();
+  const loadedPackages = new Set();
 
   const versions = Object.freeze({
     en: "legacy-u2.9.1",
@@ -274,6 +275,7 @@
       } else if (feature === "dictionary" && code === "ms") {
         await loadScript("malay-category-filters.js?v=3.0.0");
       }
+      loadedPackages.add(key);
       return packageRecord;
     })().catch(error => {
       loadingPackages.delete(key);
@@ -287,7 +289,7 @@
   function isLoaded(languageCode, feature, translationLanguageCode) {
     const code = registry()?.normaliseCode(languageCode);
     const translationCode = registry()?.normaliseCode(translationLanguageCode || "en") || "en";
-    return loadingPackages.has([code,feature,translationCode].join(":"));
+    return loadedPackages.has([code,feature,translationCode].join(":"));
   }
 
   window.SwiftDictionaryContentLoader = Object.freeze({ ensure, isAssetLoaded, isLoaded });
