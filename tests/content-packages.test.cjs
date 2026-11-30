@@ -36,6 +36,36 @@ test("lesson and Daily Learning records retain source identity and difficulty me
  assert.equal(p.dailyLearning.topics[0].legacySource,daily);
 });
 
+test("incremental package merges reuse unchanged feature records to limit allocations",()=>{
+ packages.remove("en");
+ const first=packages.createPackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{
+   dictionary:{entries:[{word:"water",definition:"A clear liquid."}]},
+   lessons:{permanent:[{id:"en.lesson.1",title:"Basics"}]},
+   dailyLearning:{topics:[{id:"en.daily.1",title:"Daily"}]}
+  }
+ });
+ const second=packages.mergePackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{flashcards:{source:{type:"test"},cards:[{id:"card-1"}]}}
+ });
+ assert.strictEqual(second.dictionary,first.dictionary);
+ assert.strictEqual(second.lessons,first.lessons);
+ assert.strictEqual(second.dailyLearning,first.dailyLearning);
+ assert.notStrictEqual(second.flashcards,first.flashcards);
+ assert.equal(second.flashcards.cards.length,1);
+
+ const third=packages.mergePackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[{id:"en.lesson.2",title:"More"}]}}
+ });
+ assert.strictEqual(third.dictionary,second.dictionary);
+ assert.strictEqual(third.flashcards,second.flashcards);
+ assert.notStrictEqual(third.lessons,second.lessons);
+ assert.equal(third.lessons.permanent[0].id,"en.lesson.2");
+});
+
 test("legacy bootstrap assigns Chinese lesson difficulty when wrapping the language package",()=>{
  const chineseLessons={
   beginner:[{id:"zh-b-001",title:"Beginner lesson"}],
