@@ -341,3 +341,36 @@ A further course-switch review found an important case not guaranteed by the ini
 The isolated branch now refreshes Malay Discovery when either the Malay dictionary package or the Malay Daily Learning package becomes ready, provided both source datasets are present. The follow-up test asserts this late-loading event path. Latest code/test commit: `c425fa37f496318401db7c7fe07552d0e4b6a493`.
 
 GitHub Actions run [46416894577](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46416894577) is the new full regression gate for this exact commit; its Node and Chromium jobs were pending when this entry was written. Do not treat the previous browser job as final validation because it was cancelled when this additional dependency correction was committed.
+
+
+## 15. Feature-loading regression fixes and latest preview comparison (2026-11-30)
+
+The first full Chromium regression of the feature-split branch exposed several integration issues that the earlier static checks did not catch. These were addressed in the isolated feature branch:
+
+- Preserve Beginner / Intermediate / Advanced group identity when flattening English, Chinese and Malay permanent lesson records into the package schema. Without this, Lessons filtered every record out by difficulty.
+- Synchronise `SWIFT_ACTIVE_COURSE` and `SWIFT_ACTIVE_TRANSLATION` after account preference hydration, then resolve the account-selected dictionary package. If Dictionary is currently visible, use its normal sequenced loader so a stale first-course request cannot leave the page in a permanent loading state.
+- Daily Learning now ensures the package for the language returned by persisted account preferences before building its snapshot. Dashboard replay also loads the activity's original language package and resolves the content in that language.
+- Flashcard game start now awaits the active course and translation package before building the deck, preventing a rapid course switch from starting with stale or incomplete cards.
+- Browser tests that inspected eager globals were updated to wait for their feature/language package or inspect the package API. Malay lesson difficulty grouping has direct Node regression coverage.
+
+Latest Node architecture/content and Quiz typing/security regression: [run 46423930612](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423930612) — passed. The full Chromium browser regression in that same run was still executing at the time of this entry; do not mark the browser gate complete until it finishes successfully.
+
+### Latest 12-run preview comparison
+
+Run [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058) completed on the feature-splitting candidate. The repeated cold-run Lighthouse medians / p75 values were:
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 93 / 93 | 98 / 98 |
+| First Contentful Paint | 2,372 / 2,528 ms | 709 / 717 ms |
+| Largest Contentful Paint | 2,721 / 2,738 ms | 1,064 / 1,117 ms |
+| Speed Index | 2,372 / 2,528 ms | 709 / 717 ms |
+| Total Blocking Time | 14 / 22.5 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 3,941 / 4,074 ms | 1,064 / 1,117 ms |
+| Total byte weight | 476,428 / 476,577 bytes | 476,148 / 476,311 bytes |
+| Network requests | 24 / 24 | 24 / 24 |
+
+This remains approximately 74% lower in initial transferred byte weight and 58% fewer requests than the Phase 0 production baseline. The latest mobile LCP is around 2.72 s, and desktop LCP around 1.06 s. The candidate has zero CLS in these repeated Lighthouse runs. These are controlled lab results, not a guarantee of field performance.
+
+The full browser suite remains the release gate; no production code, main branch or Supabase data has been changed.
