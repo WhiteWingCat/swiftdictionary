@@ -29,7 +29,7 @@ test("selected-language content is loaded on demand instead of through eager dat
  ];
  let previous=-1;
  for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
- assert.doesNotMatch(html,/<script[^>]+src=["'][^"']*(?:^|\/)data\/[^"']+["']/i);
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/[^"']+["']/i);
  assert.doesNotMatch(html,/<script[^>]+src=["'](?:english-category-filters|malay-category-filters)\.js/i);
  assert.doesNotMatch(html,/legacy-content-bootstrap|SWIFT_LEGACY_CONTENT_DATA|content-packages-ready/);
  assert.match(contentLoader,/dictionary:\s*\{/);
