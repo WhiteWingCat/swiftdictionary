@@ -1,4 +1,4 @@
-name: SwiftDictionary U3.1 Quiz typing integration regression
+name: SwiftDictionary Architecture and Browser Regression
 
 on:
   push:
