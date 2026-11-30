@@ -1,5 +1,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
 global.window={};
 require("../js/core/language-registry.js");
 require("../js/core/content-packages.js");
