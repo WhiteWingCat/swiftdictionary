@@ -4447,9 +4447,6 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       render();
       if (typeof renderLessons === "function") renderLessons();
       document.body.classList.remove("swift-content-loading");
-      if (currentUser && (location.hash === "#lessons" || location.hash === "#preferences")) {
-        void window.initialiseDailyLearning?.();
-      }
       if (swiftAuthLoadingHidePending) swiftAuthLoadingController?.(false);
     });
 
