@@ -1197,6 +1197,7 @@ test("Daily Discovery shows one Free entry and three identical Premium entries g
 test("Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs", async ({ page }) => {
   await installDailyLearningMock(page,"daily-discovery-malay-user","free","ms","en");
   await page.goto("/");
+  await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe("ms");
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
   const pool=await page.evaluate(()=>window.SWIFT_CONTENT_PACKAGES.get("ms").dailyLearning.discovery.map(item=>({id:item.id,word:item.legacySource?.word||item.word})));
