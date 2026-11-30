@@ -79,6 +79,7 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   expect(featureRequestCount("lesson-typing-practice.js")).toBe(0);
   expect(featureRequestCount("permanent-lesson-confirmation.js")).toBe(0);
   expect(featureRequestCount("lessons.js")).toBe(0);
+  expect(featureRequestCount("lesson-topic-highlights.js")).toBe(0);
   expect(featureRequestCount("flashcards.js")).toBe(0);
   expect(featureRequestCount("favorite-collections.js")).toBe(0);
   expect(featureRequestCount("quiz.js")).toBe(0);
@@ -97,6 +98,7 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect.poll(() => featureRequestCount("lesson-typing-practice.js")).toBe(1);
   await expect.poll(() => featureRequestCount("permanent-lesson-confirmation.js")).toBe(1);
   await expect.poll(() => featureRequestCount("lessons.js")).toBe(1);
+  await expect.poll(() => featureRequestCount("lesson-topic-highlights.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons"))).toBe(true);
   await expect.poll(() => page.evaluate(() => Boolean(window.SwiftDictionaryLessons?.initialise))).toBe(true);
   await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
