@@ -25,7 +25,18 @@ async function capture(browser, profile) {
   const requests = [];
   const responses = [];
   page.on("request", request => requests.push({ url: request.url(), method: request.method(), at: Date.now() }));
-  page.on("response", response => responses.push({ url: response.url(), status: response.status() }));
+  page.on("response", response => {
+    const headers = response.headers();
+    responses.push({
+      url: response.url(),
+      status: response.status(),
+      cacheControl: headers["cache-control"] || null,
+      etag: headers.etag || null,
+      age: headers.age || null,
+      cfCacheStatus: headers["cf-cache-status"] || null,
+      contentEncoding: headers["content-encoding"] || null
+    });
+  });
 
   await page.addInitScript(() => {
     window.__swiftLongTasks = [];
@@ -262,8 +273,10 @@ async function capture(browser, profile) {
         warm,
         coldResponseCount: coldResponses.length,
         coldStatusCounts: coldResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {}),
+        coldResponseHeaders: coldResponses,
         warmRequestCount: warmRequests.length,
-        warmStatusCounts: warmResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {})
+        warmStatusCounts: warmResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {}),
+        warmResponseHeaders: warmResponses
       },
       steps
     };
