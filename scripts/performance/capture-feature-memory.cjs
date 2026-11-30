@@ -372,15 +372,17 @@ async function capture(browser, profile) {
       await page.locator("#wordGrid .word-card").filter({ hasText:"你" }).first().click();
     }, null, "strokeOrder");
 
-    // Profile is account-gated. Use only the disposable local mock account so
-    // the collections module can be measured without reading or writing user data.
-    await page.goto(target + (target.includes("?") ? "&" : "?") + "swiftMock=1", { waitUntil:"domcontentloaded", timeout:45000 });
-    await page.waitForFunction(() => Boolean(window.__swiftDictionaryMock?.activeUser?.()), null, { timeout:15000 });
-    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout:15000 });
-    await snapshot("open-profile-collections", async () => {
-      await page.locator("#accountButton").click({ timeout:5000 });
-      await page.locator("#menuProfile").click({ timeout:5000 });
-    }, "#profilePage:not([hidden])", "collections");
+    // Profile is account-gated. Measure it only on the isolated Pages preview,
+    // where the mock adapter is intentionally available. Production builds strip it.
+    if (target.includes("perf-u3-2-feature-splitting")) {
+      await page.goto(target + (target.includes("?") ? "&" : "?") + "swiftMock=1", { waitUntil:"domcontentloaded", timeout:45000 });
+      await page.waitForFunction(() => Boolean(window.__swiftDictionaryMock?.activeUser?.()), null, { timeout:15000 });
+      await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout:15000 });
+      await snapshot("open-profile-collections", async () => {
+        await page.locator("#accountButton").click({ timeout:5000 });
+        await page.locator("#menuProfile").click({ timeout:5000 });
+      }, "#profilePage:not([hidden])", "collections");
+    }
 
     return {
       profile: profile.name,
