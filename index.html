@@ -1616,7 +1616,7 @@
       document.getElementById("closeButton").focus();
       if (currentUser) {
         const collectionPage = currentPage === "profile" ? "profile" : "dictionary";
-        requestFeatureAction("collections",collectionPage,() => window.initialiseFavoriteCollections?.());
+        requestFeatureAction("collections",collectionPage);
       }
       if (currentUser) {
         const collectionPage = currentPage === "profile" ? "profile" : "dictionary";
@@ -2710,7 +2710,7 @@ async function completeLesson(x){
       });
       if ((page === "profile" || page === "preferences") && currentUser) loadProfileData();
       if (page === "profile" && currentUser) {
-        requestFeatureForPage("collections","profile",navigationVersion,() => window.initialiseFavoriteCollections?.());
+        requestFeatureForPage("collections","profile",navigationVersion);
       }
       if (page === "lessons" && currentUser) initialiseLessons();
       if (page === "lessons") {
