@@ -338,3 +338,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 
 - [2026-11-30 — Update 3.1 completion confirmation](2026-11-30-update-3-1-completion.md) — owner confirms U3.1.2 and Chinese Daily Application are working; records overall Update 3.1 complete and closes the release scope.
+
+
+## 2026-11-30
+
+- [Update 3.2 Phase 0 static architecture audit](2026-11-30-u3-2-phase-0-static-audit.md) — records the current main baseline, static HTML/script/content asset inventory, eager three-language loading architecture, existing Pages build pruning and outstanding real-browser/cache-header measurements.
