@@ -50,3 +50,16 @@ The workflow file was inspected after creation and its asset-path parsing was co
 - Benchmark branch: `perf/u3.2-baseline-runner`.
 - Latest benchmark workflow commit: `12d0c8c73939fd7944759ef34a2d78739c5528a3`.
 - No verified Lighthouse run, response-header capture, HAR, browser trace, heap snapshot or performance gain is claimed.
+
+
+## Follow-up — draft PR trigger attempt (2026-11-30)
+
+To verify the runner without merging it, the workflow was also configured for `pull_request` events targeting `main`, and a draft PR was opened:
+
+- [Draft PR #26 — U3.2 read-only performance baseline runner](https://github.com/WhiteWingCat/swiftdictionary/pull/26)
+- Head branch: `perf/u3.2-baseline-runner`
+- Latest workflow commit at PR creation: `5a7213ee54a0a96c84899984875e349ef6eb2986`
+
+The PR remains draft and unmerged. The available GitHub connector returned no workflow runs for the PR head commit and no combined commit statuses. This does **not** prove that Actions is disabled; it means the current integration cannot verify whether the run was queued, skipped, or unavailable. No logs or artifacts were available to inspect. Do not merge the PR or report a measured baseline based on this attempt.
+
+Next investigation should use a GitHub Actions run-list/checks surface if one becomes available, or an alternative external public PageSpeed/Lighthouse measurement route. Keep production unchanged. If the repository requires an owner-side Actions enablement/approval, ask only after confirming that from actual GitHub evidence.
