@@ -66,8 +66,8 @@ for (const languageCode of ["en", "zh", "ms"]) {
     const indexBuildMs = performance.now() - buildStart;
     const queries = queryCorpus[languageCode];
     for (const query of queries) {
-      const expected = baselineSearch(entries, adapter, query).map(entry => entry.word);
-      const actual = indexedSearch(index, adapter, query).map(entry => entry.word);
+      const expected = Array.from(baselineSearch(entries, adapter, query), entry => entry.word);
+      const actual = Array.from(indexedSearch(index, adapter, query), entry => entry.word);
       assert.deepEqual(actual, expected, `${languageCode} indexed result mismatch for query "${query}" at ${factor}× scale`);
     }
     for (let warmup = 0; warmup < 10; warmup++) for (const query of queries) {
