@@ -17,6 +17,7 @@ test("the landing page loads the feature loader but not inactive feature runtime
   assert.doesNotMatch(html, /<script[^>]+src=["']lesson-typing-practice\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']permanent-lesson-confirmation\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']lessons\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']lesson-topic-highlights\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']favorite-collections\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["\']quiz\.js(?:\?|["\'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["\']quiz-typing-practice\.js(?:\?|["\'])/i);
@@ -29,7 +30,7 @@ test("the landing page loads the feature loader but not inactive feature runtime
   const quiz = read("quiz.js");
   const loader = read("js/core/feature-loader.js");
   assert.match(loader, /quiz:[\s\S]{0,220}quiz-typing-practice\.js[\s\S]{0,100}quiz\.js/);
-  assert.match(loader, /lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js/);
+  assert.match(loader, /lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js[\s\S]{0,120}lesson-topic-highlights\.js/);
   assert.match(quiz, /async function initialiseQuizPage/);
   assert.match(html, /requestFeatureForPage\("collections"/);
   assert.match(html, /load\("strokeOrder"\)/);
