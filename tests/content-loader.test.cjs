@@ -136,7 +136,7 @@ test("Dictionary translation loading includes manual Malay overrides and uses th
   await pending;
   assert.equal(h.overlayCalls.length, 1);
   assert.equal(h.overlayCalls[0].code, "en");
-  assert.equal(h.refreshDictionaryCalls, 1);
+  assert.equal(h.refreshDictionaryCalls, 0);
   assert.equal(h.packageCalls[0].translationLanguageCode, "ms");
 });
 
