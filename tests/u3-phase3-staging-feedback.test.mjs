@@ -87,9 +87,9 @@ test("Flashcards derive Malay support from authored dictionary translations and 
  const support=html.indexOf('<script src="data/languages/malay-flashcard-translations.js');
  const bootstrap=html.indexOf('<script src="js/core/legacy-content-bootstrap.js');
  assert.ok(support>=0&&bootstrap>support,"Malay Flashcard support translations must load before the public content package is published");
- assert.match(loader,/flashcards:[\\s\\S]{0,180}flashcards\\.js/,"Flashcards runtime must be registered for on-demand loading");
- assert.match(loader,/flashcards:[\\s\\S]{0,220}requiresContentPackages:\\s*true/,"Flashcards must wait for public language content packages");
- assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\\.js/,"Flashcards runtime must not be eagerly downloaded");
+ assert.match(loader,/flashcards:[\s\S]{0,180}flashcards\.js/,"Flashcards runtime must be registered for on-demand loading");
+ assert.match(loader,/flashcards:[\s\S]{0,220}requiresContentPackages:\s*true/,"Flashcards must wait for public language content packages");
+ assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/,"Flashcards runtime must not be eagerly downloaded");
  const js=read("flashcards.js");
  assert.match(js,/function addMalayFlashcardSupport\(items,language,\{allowDictionaryFallback=true\}=\{\}\)/);
  assert.match(js,/SWIFT_FLASHCARD_MALAY_SUPPORT/);
