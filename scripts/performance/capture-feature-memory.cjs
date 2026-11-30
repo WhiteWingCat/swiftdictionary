@@ -305,7 +305,7 @@ async function capture(browser, profile) {
       target,
       capturedAt: new Date().toISOString(),
       browserVersion: browser.version(),
-      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; memory values use Chromium performance.memory with optional forced GC.",
+      note: "Unauthenticated local branch preview using the staging Supabase project. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; the local server reproduces Brotli, ETag and max-age=0 revalidation headers. Memory values use Chromium performance.memory with optional forced GC.",
       results
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2));
