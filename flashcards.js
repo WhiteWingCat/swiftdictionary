@@ -1190,17 +1190,7 @@
   attachForms();
   document.getElementById("flashDifficulty")?.addEventListener("change",e=>state.difficulty=e.target.value);
   window.__swiftFlashcardsAuthHydration=Promise.resolve();
-  window.addEventListener("swiftdictionary:content-packages-ready",()=>{
-    reviewWordIndexCache.clear();
-    reviewDetailCache.clear();
-    warmWeakMemoryReviewIndex(course);
-    reviewCustomCardsReference=null;
-    reviewCustomCardIndexCache.clear();
-    flashcardSupportLookupCache.clear();
-    malayGlossLookupCache=null;
-    flashcardCorrectionSetCache.clear();
-  });
-  window.addEventListener("swift-auth-updated",()=>{state.game=null;clearTimers();state.ready=false;state.loading=false;state.finishing=false;if(currentUser){window.__swiftFlashcardsAuthHydration=loadData();}else{state.data={collections:[],cards:[],mastery:[],history:[],review_items:[]};window.__swiftFlashcardsAuthHydration=Promise.resolve();}render();});
+  window.addEventListener("swift-auth-updated",()=>{state.game=null;clearTimers();state.ready=false;state.loading=false;state.finishing=false;if(currentUser&&location.hash==="#flashcards"){window.__swiftFlashcardsAuthHydration=loadData();}else{state.data={collections:[],cards:[],mastery:[],history:[],review_items:[]};window.__swiftFlashcardsAuthHydration=Promise.resolve();}render();});
   if(typeof supabaseClient!=="undefined"&&supabaseClient?.auth?.onAuthStateChange){
     supabaseClient.auth.onAuthStateChange((event,session)=>{
       if(event==="SIGNED_OUT"||!session?.user){
@@ -1210,22 +1200,18 @@
       }
     });
   }
-  const originalFlashShowPage=window.showPage;
-  document.querySelectorAll('[data-page="flashcards"]').forEach(button=>button.addEventListener("click",()=>{if(currentUser&&!state.ready)loadData();else render();}));
-  window.addEventListener("hashchange",()=>{if(location.hash==="#flashcards"&&currentUser)loadData();});
   window.addEventListener("swiftdictionary:course-changed",()=>{
-    // Prepare the newly selected course's lookup index during idle time so
-    // opening Weak Memory does not pay the first-build cost on the click path.
-    warmWeakMemoryReviewIndex(course);
     // Keep an active challenge bound to the language pair frozen at start.
     if(state.game)return;
-    // Keep the third mode slot course-exclusive: Mixed (English) or Translation (Chinese), never both.
     const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(state.mode)){
       if(state.mode==="mixed"&&supportedModes.includes("translation"))state.mode="translation";
       else if(state.mode==="translation"&&supportedModes.includes("mixed"))state.mode="mixed";
       else state.mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     }
+    // Do not warm indexes or fetch account data while the Games page is inactive.
+    if(location.hash!=="#flashcards")return;
+    warmWeakMemoryReviewIndex(course);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
@@ -1282,6 +1268,8 @@
     else render();
   };
   window.SwiftDictionaryFlashcards=timerApi;
-  render();
-  if(currentUser)loadData();
+  window.initialiseFlashcards=async()=>{
+    render();
+    if(currentUser&&!state.ready&&!state.loading)await loadData();
+  };
 })();
