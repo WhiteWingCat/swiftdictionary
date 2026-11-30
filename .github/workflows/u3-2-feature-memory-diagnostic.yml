@@ -1,0 +1,45 @@
+name: SwiftDictionary U3.2 Feature and Memory Diagnostic
+
+on:
+  push:
+    branches:
+      - perf/u3.2-baseline-runner
+    paths:
+      - .github/workflows/u3-2-feature-memory-diagnostic.yml
+      - scripts/performance/capture-feature-memory.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+
+      - name: Capture feature navigation and memory metrics
+        env:
+          SWIFT_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: feature-memory-diagnostic.json
+        run: node scripts/performance/capture-feature-memory.cjs
+
+      - name: Upload feature and memory diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-feature-memory-diagnostic
+          path: feature-memory-diagnostic.json
+          retention-days: 30
