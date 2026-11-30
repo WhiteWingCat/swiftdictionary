@@ -1,0 +1,97 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+
+const source = fs.readFileSync(path.join(__dirname, "../js/core/feature-loader.js"), "utf8");
+
+function createHarness() {
+  const appended = [];
+  const listeners = new Map();
+  const document = {
+    head: {
+      appendChild(script) { appended.push(script); }
+    },
+    createElement(tagName) {
+      return {
+        tagName,
+        dataset: {},
+        removed: false,
+        remove() { this.removed = true; }
+      };
+    }
+  };
+  const window = {
+    SWIFT_CONTENT_PACKAGES: null,
+    addEventListener(name, callback) {
+      const entries = listeners.get(name) || [];
+      entries.push(callback);
+      listeners.set(name, entries);
+    },
+    dispatchEvent(event) {
+      for (const callback of listeners.get(event.type) || []) callback(event);
+    }
+  };
+  vm.runInNewContext(source, { window, document, Promise, Map, Set, Error });
+  return { window, document, appended, dispatchContentReady() {
+    window.SWIFT_CONTENT_PACKAGES = { get: code => code === "en" ? {} : null };
+    window.dispatchEvent({ type: "swiftdictionary:content-packages-ready" });
+  }};
+}
+
+test("feature scripts are loaded once when concurrent route requests overlap", async () => {
+  const harness = createHarness();
+  harness.dispatchContentReady();
+  const first = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  const second = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  assert.equal(harness.appended.length, 1);
+  harness.appended[0].onload();
+  await Promise.all([first, second]);
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
+  await harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  assert.equal(harness.appended.length, 1);
+});
+
+test("a failed script can be retried without duplicating a successful feature load", async () => {
+  const harness = createHarness();
+  harness.dispatchContentReady();
+  const failed = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+  const firstScript = harness.appended[0];
+  firstScript.onerror();
+  await assert.rejects(failed, /could not be downloaded/i);
+  assert.equal(firstScript.removed, true);
+
+  const retry = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+  assert.equal(harness.appended.length, 2);
+  harness.appended[1].onload();
+  await retry;
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("dailyLearning"), true);
+});
+
+test("content-dependent features wait until legacy packages are ready", async () => {
+  const harness = createHarness();
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  await Promise.resolve();
+  assert.equal(harness.appended.length, 0);
+  harness.dispatchContentReady();
+  await Promise.resolve();
+  assert.equal(harness.appended.length, 1);
+  harness.appended[0].onload();
+  await pending;
+});
+
+test("independent account feature does not wait for public content packages", async () => {
+  const harness = createHarness();
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("collections");
+  assert.equal(harness.appended.length, 1);
+  harness.appended[0].onload();
+  await pending;
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("collections"), true);
+});
+
+test("unknown feature names fail without adding script tags", async () => {
+  const harness = createHarness();
+  await assert.rejects(harness.window.SwiftDictionaryFeatureLoader.load("not-a-feature"), /unknown/i);
+  assert.equal(harness.appended.length, 0);
+});
