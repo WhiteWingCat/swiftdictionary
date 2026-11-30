@@ -111,3 +111,5 @@ The browser automation feasibility investigation and isolated Lighthouse runner 
 ### Draft PR trigger verification follow-up (2026-11-30)
 
 A draft validation PR, [#26](https://github.com/WhiteWingCat/swiftdictionary/pull/26), was opened from `perf/u3.2-baseline-runner` with the workflow also listening for pull requests targeting `main`. It remains unmerged. The available connector returned no workflow runs and no combined status checks for its head commit; the workflow has therefore not been verified as executed. No performance figures or response-header evidence are available. See the conversation archive for details. Keep Phase 0 open and do not merge this draft PR until its execution and artifacts can be verified.
+
+The temporary draft PR #26 was closed without merging because no workflow run/status could be verified; the isolated benchmark branch remains available for diagnosis. No production preview or main-branch merge is being pursued from that PR.
