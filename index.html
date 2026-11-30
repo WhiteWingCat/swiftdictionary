@@ -1034,6 +1034,7 @@
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.0.0-ms1"></script>
+  <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
   <script src="js/core/feature-loader.js?v=3.2.0-p4"></script>
@@ -1064,6 +1065,14 @@
     window.SWIFT_ACTIVE_COURSE = course;
     window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
     let words = dictionaryEntriesFor(course);
+    let dictionarySearchIndex = null;
+    function ensureDictionarySearchIndex() {
+      const adapter = languageAdapter(course);
+      if (!adapter || !window.SWIFT_DICTIONARY_SEARCH_INDEX?.build) return null;
+      if (dictionarySearchIndex?.source === words && dictionarySearchIndex.languageCode === course) return dictionarySearchIndex;
+      dictionarySearchIndex = window.SWIFT_DICTIONARY_SEARCH_INDEX.build(course, words, adapter, chinesePinyinInitials);
+      return dictionarySearchIndex;
+    }
     function syncMalayTargetOptionAvailability() {
       // Malay is a valid support language for English and Chinese courses.
       // In the Malay course itself, English or Chinese is the support language.
@@ -1167,13 +1176,16 @@
       all.setAttribute("aria-pressed", "true");
       all.addEventListener("click", () => { activeLetter = ""; currentPage = 1; updateLetterButtons(); render(); });
       alphabet.appendChild(all);
+      const searchIndex = ensureDictionarySearchIndex();
       letters.forEach(letter => {
         const button = document.createElement("button");
         button.type = "button"; button.className = "letter"; button.textContent = letter;
         button.dataset.letter = letter;
-        button.disabled = !words.some(item => isChineseCourse()
-          ? chinesePinyinInitials(item).includes(letter)
-          : item.word.toUpperCase().startsWith(letter));
+        button.disabled = searchIndex
+          ? !searchIndex.availableLetters.has(letter)
+          : !words.some(item => isChineseCourse()
+            ? chinesePinyinInitials(item).includes(letter)
+            : item.word.toUpperCase().startsWith(letter));
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
           activeLetter = activeLetter === letter ? "" : letter;
@@ -1192,28 +1204,29 @@
     }
     function filteredWords() {
       const adapter = languageAdapter(course);
-      if (!adapter) return [];
-      const query = search.value.trim();
-      return words.filter(item => {
-        if (!adapter.matchesGridEntry(item)) return false;
-        const matchesQuery = adapter.matchesSearch(item,query);
+      const searchIndex = ensureDictionarySearchIndex();
+      if (!adapter || !searchIndex) return [];
+      const query = adapter.normaliseSearch(search.value.trim());
+      return searchIndex.rows.filter(row => {
+        const item = row.entry;
+        const matchesQuery = !query || row.searchFields.some(field => field.includes(query));
         const matchesLetter = !activeLetter || (adapter.gridMode === "single-han"
-          ? chinesePinyinInitials(item).includes(activeLetter)
-          : item.word.toUpperCase().startsWith(activeLetter));
-        const parts = String(item.part || "").toLowerCase().split(/\s*\/\s*/).map(part => part.trim());
+          ? row.letterInitials.includes(activeLetter)
+          : row.wordUpper.startsWith(activeLetter));
         const matchesCategory = adapter.gridMode === "single-han"
           ? activeChineseCategory === "all" || (Array.isArray(item.categories) && item.categories.includes(activeChineseCategory))
-          : activeCategory === "all" || (activeCategory === "other" ? parts.length > 1 || !["noun","verb","adjective","adverb"].includes(parts[0]) : parts.includes(activeCategory));
+          : activeCategory === "all" || (activeCategory === "other" ? row.parts.length > 1 || !["noun","verb","adjective","adverb"].includes(row.parts[0]) : row.parts.includes(activeCategory));
         const matchesSaved = !onlySaved || saved.has(savedKey(course,item.word));
         return matchesQuery && matchesLetter && matchesSaved && matchesCategory;
-      }).sort((a,b) => adapter.sort(a,b));
+      }).map(row => row.entry);
     }
     function render() {
       const list = filteredWords();
       pageSize = isChineseCourse() ? 144 : 100;
       grid.classList.toggle("character-grid", isChineseCourse());
       categoryRow.hidden = isChineseCourse();
-      const hasChineseCategories = words.some(item => Array.isArray(item.categories) && item.categories.length > 0);
+      const searchIndex = ensureDictionarySearchIndex();
+      const hasChineseCategories = searchIndex?.hasChineseCategories || false;
       chineseCategoryRow.hidden = !isChineseCourse() || !hasChineseCategories;
       chinesePinyinFilterLabel.hidden = !isChineseCourse();
       const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
