@@ -55,7 +55,7 @@ test("switching to Chinese keeps the existing character-only catalogue isolated"
   await expect(page.locator("#count")).toHaveText("1316 words");
 
   await page.locator("#courseSelect").selectOption("zh");
-  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
   const chineseCountText = await page.locator("#count").textContent();
   const chineseCount = Number((chineseCountText || "").match(/^\d+/)?.[0] || 0);
   expect(chineseCount).toBeGreaterThan(200);
