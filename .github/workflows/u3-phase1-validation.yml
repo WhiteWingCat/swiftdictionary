@@ -9,6 +9,7 @@ on:
       - feature/update-3.1-phase-5-content
       - fix/update-3.1.1-daily-application-reader
       - fix/update-3.1.2-cross-language-daily-session
+      - perf/u3.2-feature-splitting
     paths:
       - "index.html"
       - "age-gate.js"
@@ -77,6 +78,9 @@ jobs:
           node --check js/core/legacy-content-bootstrap.js
           node --check js/core/translation-registry.js
           node --check js/core/dictionary-translation-overlay.js
+          node --check js/core/feature-loader.js
+          node --check flashcards.js
+          node --check favorite-collections.js
           node --check scripts/content/export-malay-translation-input.cjs
           node --check scripts/content/validate-malay-dictionary-translations.cjs
           node --check scripts/content/validate-malay-learning-support.cjs
