@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts
           for profile in mobile desktop; do
-            for run in 1 2 3; do
+            for run in $(seq 1 12); do
               echo "Collecting ${profile} run ${run}"
               extra_args=()
               if [ "$run" = "1" ]; then extra_args+=(--save-assets); fi
@@ -118,31 +118,34 @@ jobs:
             ['Largest Contentful Paint (ms)', r => r.audits?.['largest-contentful-paint']?.numericValue],
             ['Speed Index (ms)', r => r.audits?.['speed-index']?.numericValue],
             ['Total Blocking Time (ms)', r => r.audits?.['total-blocking-time']?.numericValue],
+            ['Cumulative Layout Shift', r => r.audits?.['cumulative-layout-shift']?.numericValue],
             ['Time to Interactive (ms)', r => r.audits?.interactive?.numericValue],
             ['Total byte weight (bytes)', r => r.audits?.['total-byte-weight']?.numericValue],
             ['Network requests', r => r.audits?.['network-requests']?.details?.items?.length]
           ];
-          const median = values => {
+          const percentile = (values, p) => {
             const a = values.filter(Number.isFinite).sort((x, y) => x - y);
             if (!a.length) return null;
-            const m = Math.floor(a.length / 2);
-            return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+            return a[Math.max(0, Math.ceil(p * a.length) - 1)];
           };
           const summary = [];
           for (const profile of profiles) {
             const reports = [];
-            for (let i = 1; i <= 3; i++) {
+            for (let i = 1; i <= 12; i++) {
               const file = `artifacts/${profile}-${i}.json`;
               if (fs.existsSync(file)) {
                 try { reports.push(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {}
               }
             }
-            summary.push(`### ${profile} (median of ${reports.length} successful run(s))`);
-            summary.push('| Metric | Median |');
-            summary.push('|---|---:|');
+            summary.push(`### ${profile} (p50/p75 of ${reports.length} successful run(s))`);
+            summary.push('| Metric | p50 | p75 |');
+            summary.push('|---|---:|---:|');
             for (const [label, get] of metrics) {
-              const value = median(reports.map(get));
-              summary.push(`| ${label} | ${value == null ? 'n/a' : Math.round(value * 100) / 100} |`);
+              const values = reports.map(get);
+              const p50 = percentile(values, 0.50);
+              const p75 = percentile(values, 0.75);
+              const fmt = value => value == null ? 'n/a' : String(Math.round(value * 100) / 100);
+              summary.push(`| ${label} | ${fmt(p50)} | ${fmt(p75)} |`);
             }
             summary.push('');
           }
