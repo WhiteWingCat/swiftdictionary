@@ -11,11 +11,12 @@
       const values = typeof adapter.searchFields === "function" ? adapter.searchFields(entry) : [entry?.word];
       const searchFields = values.map(value => adapter.normaliseSearch(value)).filter(Boolean);
       const word = String(entry?.word || "");
+      const initials = getLetterInitials?.(entry);
       rows.push({
         entry,
         searchFields,
         wordUpper: word.toUpperCase(),
-        letterInitials: adapter.gridMode === "single-han" ? (Array.isArray(getLetterInitials?.(entry)) ? getLetterInitials(entry).join("") : String(getLetterInitials?.(entry) || "")) : "",
+        letterInitials: adapter.gridMode === "single-han" ? (Array.isArray(initials) ? initials.join("") : String(initials || "")) : "",
         parts: String(entry?.part || "").toLowerCase().split(/\s*\/\s*/).map(part => part.trim()),
         hasCategories: Array.isArray(entry?.categories) && entry.categories.length > 0
       });
