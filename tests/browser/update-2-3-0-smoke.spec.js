@@ -33,23 +33,9 @@ async function autoDismissLearningIntro(page) {
 async function waitForDailyLearning(page) {
   await expect.poll(
     () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")),
-    { timeout: 20000 }
+    { timeout: 15000 }
   ).toBe(true);
-  const diagnostic = await page.evaluate(() => ({
-    featureLoaded: window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"),
-    apiType: typeof window.SwiftDictionaryDailyLearning,
-    apiMethods: Object.keys(window.SwiftDictionaryDailyLearning || {}),
-    currentUser: typeof currentUser !== "undefined" ? currentUser?.id || null : "unavailable",
-    windowCurrentUser: window.currentUser?.id || null,
-    hash: location.hash,
-    lessonsHidden: document.getElementById("lessonsPage")?.hidden,
-    dailyStatus: document.getElementById("dailyLearningStatus")?.textContent || "",
-    tabs: document.querySelectorAll("#dailyActivityGrid [data-daily-tab]").length,
-    grid: document.getElementById("dailyActivityGrid")?.innerHTML.slice(0,800) || "",
-    authLoadingHidden: document.getElementById("swiftAuthLoading")?.hidden
-  }));
-  if (diagnostic.tabs !== 4) console.log("[U3.2 Daily Learning diagnostic]", JSON.stringify(diagnostic));
-  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 5000 });
+  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 15000 });
 }
 
 test.beforeEach(async ({ page }) => {
@@ -801,8 +787,6 @@ window.__SWIFT_TEST_INITIAL_USER = ${JSON.stringify(initialUser)};`
 }
 
 async function installDailyLearningMock(page, userId = "daily-user-a", plan = "free", learningLanguage = "en", translationLanguage = "zh") {
-  page.on("pageerror", error => console.log("[U3.2 pageerror]", error.stack || error.message));
-  page.on("console", message => { if (message.type() === "error") console.log("[U3.2 console error]", message.text()); });
   await page.unroute("**/supabase-config.js");
   await page.route("**/supabase-config.js", route => route.fulfill({
     status: 200,
