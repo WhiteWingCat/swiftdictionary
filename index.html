@@ -2747,7 +2747,6 @@ async function completeLesson(x){
           difficulty:dailyReviewButton.dataset.difficulty,language_code:dailyReviewButton.dataset.languageCode
         };
         requestFeatureAction("dailyLearning","profile",async() => {
-          window.activateDailyLearning?.();
           try{window.SwiftDictionaryDailyLearning?.reviewFromDashboard(reviewRow);}
           catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
         });
