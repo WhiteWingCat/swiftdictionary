@@ -6356,3 +6356,5 @@ The Phase 0 browser-automation feasibility investigation and Lighthouse runner a
 ### 2026-11-30 — U3.2 benchmark workflow trigger check
 
 Opened [draft PR #26](https://github.com/WhiteWingCat/swiftdictionary/pull/26) from `perf/u3.2-baseline-runner` to trigger the read-only Lighthouse workflow without merging it. The available connector returned no workflow runs and no combined status checks for the PR head commit. Execution remains unverified; no artifacts, measured performance values or deployed response headers were obtained. PR remains draft/unmerged; production main and Supabase remain unchanged. Phase 0 stays open. Details are in `docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md`.
+
+The temporary draft PR #26 was closed without merging after no workflow run/status could be verified. The benchmark branch remains isolated; no production preview, main merge, production Supabase or application change was made.
