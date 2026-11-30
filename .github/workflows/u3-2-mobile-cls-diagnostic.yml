@@ -6,6 +6,7 @@ on:
       - perf/u3.2-feature-splitting
     paths:
       - .github/workflows/u3-2-mobile-cls-diagnostic.yml
+      - release-notes.js
   workflow_dispatch:
 
 permissions:
