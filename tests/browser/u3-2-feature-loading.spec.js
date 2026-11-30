@@ -193,6 +193,7 @@ test("Hanzi Writer is requested only when a Chinese word detail opens", async ({
   expect(hanziRequests).toHaveLength(0);
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#search")).toBeEnabled({timeout:10000});
   await page.locator("#search").fill("你");
   const card = page.locator("#wordGrid .word-card").filter({hasText:"你"}).first();
   await expect(card).toBeVisible();
