@@ -1200,8 +1200,18 @@
       }
     });
   }
-  window.addEventListener("swiftdictionary:course-changed",()=>{
+  window.addEventListener("swiftdictionary:course-changed",async()=>{
     // Keep an active challenge bound to the language pair frozen at start.
+    if(state.game)return;
+    const languageCode=window.SWIFT_ACTIVE_COURSE || course || "en";
+    const translationCode=window.SWIFT_ACTIVE_TRANSLATION || "en";
+    try {
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"flashcards",translationCode);
+    } catch(error) {
+      const status=byId("flashcardsStatus");
+      if(status)status.textContent=error.message || "Games content could not be refreshed.";
+      return;
+    }
     if(state.game)return;
     const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(state.mode)){
