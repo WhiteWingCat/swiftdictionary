@@ -13,7 +13,7 @@ if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
-if grep -q '<script[^>]*favorite-collections\\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\\.js' "$ROOT/index.html"; then
+if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\.js' "$ROOT/index.html"; then
   echo "ERROR: Dashboard Collections is still eagerly downloaded" >&2
   exit 1
 fi
