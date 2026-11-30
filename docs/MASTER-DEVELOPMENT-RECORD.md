@@ -4,13 +4,13 @@
 >
 > **Repository:** https://github.com/WhiteWingCat/swiftdictionary
 
-**Last consolidated:** 2026-11-30 — Update 3.1 is owner-confirmed complete; Update 3.2 Phase 0 static audit and six-run mobile/desktop Lighthouse landing-page baseline are recorded below.
+**Last consolidated:** 2026-11-30 — Update 3.1 is owner-confirmed complete; Update 3.2 Phase 0 static audit and expanded twelve-run mobile/desktop Lighthouse plus Playwright cold/warm, navigation, search and memory baseline are recorded below.
 
 **Current production baseline:** `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`. Update 3.1.2 and production artifact hygiene PRs #24/#25 are merged. Active Cloudflare Pages production checks passed. README and What's New are current at version 3.1.2. No additional Live Supabase migration was required for U3.1.2 or production artifact cleanup.
 
-**Current work:** Update 3.2 — Performance and Scalability. Phase 0 is complete for the read-only source/architecture audit, six-run cold Lighthouse landing-page baseline and deployed response-header sample. Phase 1 shared-shell/feature-boundary/lifecycle/rollback design is complete. The detailed design is `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`. The benchmark runner remains on isolated branch `perf/u3.2-baseline-runner`; successful baseline Actions runs are #46343060573 and #46343283010. PR #26 was closed without merging. Phase 2 feature extraction is next. No app source, production main, Supabase project, production data or deployment configuration has been changed for U3.2.
+**Current work:** Update 3.2 — Performance and Scalability. Phase 0 is complete for the read-only source audit, twelve-run cold Lighthouse baseline, Playwright cold/warm load, feature/course/translation navigation, multilingual search latency, repeated JS-heap checks and deployed cache-header sampling. Phase 1 shared-shell/feature-boundary/lifecycle/rollback design is complete in `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`. Phase 0 evidence is archived in `docs/conversation-archive/2026-11-30-u3-2-phase-0-expanded-measurements.md`. The benchmark runner remains isolated on `perf/u3.2-baseline-runner`, latest commit `e3384112ed9d2ce4959e82081b5ebb59b6c9619a`; verified Lighthouse runs are #46347049056, #46349177383, #46349964508 and #46350404168, with Playwright runs #46350437708, #46350731340 and #46350911878. PR #26 was closed without merging. Phase 2 feature extraction is next. No app source, production main, Supabase project, production data or deployment configuration has been changed for U3.2.
 
-**Release boundary:** No U3.2 application change has been merged or deployed. Explicit owner approval remains required before modifying production `main` or production Supabase. Warm-cache/feature-navigation/heap-memory profiling remains for Phase 6. See `docs/UPDATE-3.2-PERFORMANCE-AND-SCALABILITY-PLAN.md` and the 2026-11-30 U3.2 archives.
+**Release boundary:** No U3.2 application change has been merged or deployed. Explicit owner approval remains required before modifying production `main` or production Supabase. The Phase 0 synthetic warm-cache, feature-navigation and JS-heap baseline is complete; Phase 6 still requires authenticated regression and full before/after verification. See `docs/UPDATE-3.2-PERFORMANCE-AND-SCALABILITY-PLAN.md`, `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md` and the 2026-11-30 U3.2 archives.
 
 
 ## 1. Project identity and goals
@@ -6386,3 +6386,25 @@ The temporary draft PR #26 was closed without merging after no workflow run/stat
 - Defined eager shell ownership, Dictionary/Lessons/Daily Learning/Quiz/Games/Dashboard boundaries, script dependency classification, sequential idempotent loading, retry semantics, stale-route guards, feature activation/deactivation, memory cleanup, public/private cache separation, rollback and Phase 2/3 regression acceptance.
 - Existing CI workflows already install Playwright/Chromium without a committed package manifest, so U3.2 browser tests can be added to the existing CI model. No new recurring service is required.
 - Phase 1 design is complete. Phase 2 feature extraction may begin on a focused application feature branch. No application code, production main, Supabase project, production data or deployment settings were changed by this architecture design.
+
+
+## Update 3.2 — Phase 0 expanded measured baseline (2026-11-30)
+
+Phase 0 is complete. The initial static source audit is now backed by twelve cold Lighthouse runs per profile and a Playwright diagnostic against the public production website. The detailed results, conditions, caveats and Actions links are recorded in:
+- docs/UPDATE-3.2-PERFORMANCE-AND-SCALABILITY-PLAN.md
+- docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md
+- docs/conversation-archive/2026-11-30-u3-2-phase-0-expanded-measurements.md
+
+Key measured baseline:
+- Lighthouse mobile Performance p50 53 / p75 60; LCP p50 5.13 s / p75 6.13 s; TBT p50 721 ms / p75 777 ms.
+- Lighthouse desktop Performance p50 64.5 / p75 65; desktop CLS 0.77 in all twelve runs.
+- Initial page transfer ~1.81 MB across 57 requests, including 51 script requests. The inline app script is ~288.8 KB raw.
+- Playwright cold transfer ~1.56 MB and warm reload ~15.9 KB, with 52 HTTP 304 and 4 HTTP 200 responses.
+- Feature navigation and course/translation changes make no additional requests, confirming eager loading of feature engines and all language data.
+- Constrained-mobile time-to-visible: Lessons 148 ms, Quiz 126 ms, Flashcards 123 ms. Dictionary search: Chinese p50 59 ms, Malay p50 49 ms, English p50 39 ms.
+- Post-GC Chromium JS heap remained stable at 31.2 MB on the mobile profile over three feature/course-switch cycles; this is JS heap only, not full process memory.
+- Large language/content assets return public max-age=0 must-revalidate, ETag and Brotli; a warm reload revalidates 52 resources. No Age/CF-Cache-Status was exposed.
+
+The highest priorities are to reduce eager language/feature payload and parser work, resolve desktop layout shift, improve mobile LCP, introduce a differentiated cache policy, and add a real favicon instead of the current HTML fallback. The exact desktop CLS trigger still requires targeted root-cause tracing.
+
+Phase 1 architecture design is complete. Phase 2 begins on an isolated feature branch from the current production baseline, starting with a reversible classic-script feature-loader slice. No application source, production main, Supabase project, production data, Cloudflare Pages configuration or deployment was changed during Phase 0. PR #26 remains closed and unmerged.
