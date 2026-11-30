@@ -28,8 +28,9 @@ async function capture(browser, profile) {
 
   const steps = [];
   try {
-    const response = await page.goto(target, { waitUntil: "load", timeout: 90000 });
-    await page.waitForTimeout(3500);
+    const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), { timeout: 30000 });
+    await page.waitForTimeout(1000);
 
     const snapshot = async (name, action, visibleSelector) => {
       const before = await page.evaluate(() => performance.now());
@@ -84,7 +85,7 @@ async function capture(browser, profile) {
     };
 
     await snapshot("open-lessons", async () => {
-      await page.locator('[data-page="lessons"]').click();
+      await page.locator('[data-page="lessons"]').click({ timeout: 3000 });
     }, "#lessonsPage:not([hidden])");
 
     await snapshot("open-quiz", async () => {
@@ -108,13 +109,13 @@ async function capture(browser, profile) {
 
     for (const course of ["zh", "ms", "en"]) {
       await snapshot("select-course-" + course, async () => {
-        await page.locator("#courseSelect").selectOption(course);
+        await page.locator("#courseSelect").selectOption(course, { timeout: 3000 });
       });
     }
 
     for (const language of ["zh", "ms", "en"]) {
       await snapshot("select-translation-" + language, async () => {
-        await page.locator("#translationSelect").selectOption(language);
+        await page.locator("#translationSelect").selectOption(language, { timeout: 3000 });
       });
     }
 
