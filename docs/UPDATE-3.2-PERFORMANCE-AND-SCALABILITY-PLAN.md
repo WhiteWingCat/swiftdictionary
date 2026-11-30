@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phases 0–3 are complete on isolated branch `perf/u3.2-feature-splitting`, including the full Node and Chromium regression gates. Phase 4 dictionary indexing/partitioning and runtime scalability work is next. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
+**Status:** Phases 0–3 are complete on isolated branch `perf/u3.2-feature-splitting`, including the full Node and Chromium regression gates. Phase 4 dictionary indexing/partitioning and runtime scalability work is in progress on the same isolated branch. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -399,3 +399,45 @@ Related compatibility work aligned the shared Malay support override asset URL t
 - The formerly failing Flashcards panel-style and Malay lazy-support paths both passed.
 
 The isolated implementation is now Phase 3-complete. This is not a release or production deployment: `main`, the live Cloudflare Pages site and production Supabase remain unchanged. Proceed to Phase 4 on the isolated performance branch.
+## 18. Phase 4 dictionary-search model selection (2026-11-30)
+
+A V8 microbenchmark used the current production dictionary records and actual language adapters to compare the existing filter-and-sort-per-query path with a precomputed, sorted search index and a trigram-posting alternative. The query corpus included English substring search, Chinese character and pinyin search, and Malay root/derived-form search. All candidate result lists matched the existing adapter search semantics exactly for the tested queries.
+
+### Current catalogue measurements
+
+| Course | Entries | Existing per-query filter + sort | Precomputed fields + sorted rows | Speedup | One-time index build | Normalized text payload estimate |
+|---|---:|---:|---:|---:|---:|---:|
+| English | 1,316 | 1.756 ms | 0.141 ms | 12.4× | 3 ms | 19.1 KB |
+| Chinese | 725 | 5.475 ms | 0.102 ms | 53.9× | 7 ms | 6.7 KB |
+| Malay | 650 | 3.797 ms | 0.081 ms | 46.7× | 4 ms | 12.5 KB |
+
+### Projected 20× catalogue simulation
+
+| Course | Simulated entries | Existing per-query filter + sort | Precomputed fields + sorted rows | Speedup | One-time index build |
+|---|---:|---:|---:|---:|---:|
+| English | 26,320 | 35.733 ms | 2.625 ms | 13.6× | 73 ms |
+| Chinese | 14,500 | 112.989 ms | 2.033 ms | 55.6× | 141 ms |
+| Malay | 13,000 | 74.717 ms | 1.533 ms | 48.7× | 97 ms |
+
+These are isolated V8 microbenchmark averages, not real-device or field measurements. The 20× fixtures replicate real records to scale iteration cost; they are not a claim about future dictionary content distribution. The precomputed approach adds only the normalized search strings shown above at current sizes and moves sorting/index construction to course-package activation rather than every keystroke.
+
+A trigram posting index was also measured and was faster still, but it requires additional Maps/Sets and posting storage whose actual heap overhead was not measured. The precomputed linear index is already below roughly 3 ms/query in the 20× simulation, so the extra trigram complexity is not justified now. Network sharding/prefix-range retrieval is also deferred: it risks changing the current substring-search contract and adds request/manifest complexity while current catalogues are small. Revisit partitioning when actual catalogue transfer, parse time, heap or interaction measurements show it is needed.
+
+### Phase 3 preview performance comparison
+
+The latest 12-run preview comparison [46429364511](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429364511) completed successfully on the Phase 3 candidate:
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 92.5 / 93.25 | 98 / 99 |
+| First Contentful Paint | 2,540 / 2,549 ms | 698 / 716 ms |
+| Largest Contentful Paint | 2,711 / 2,741 ms | 991 / 1,100 ms |
+| Total Blocking Time | 13 / 22 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 3,827 / 3,975 ms | 991 / 1,100 ms |
+| Total byte weight | 476,886 / 476,902 bytes | 476,642 / 476,845 bytes |
+| Network requests | 24 / 24 | 24 / 24 |
+
+Compared with the Phase 0 production baseline (about 1.81 MB and 57 requests), the preview transfers about 73.7% fewer bytes and makes about 57.9% fewer requests. Median LCP is about 47% lower on the mobile profile and 41% lower on desktop. These remain controlled lab results, not guarantees for every device/network.
+
+**Phase 4 implementation status:** the precomputed search-index module and integration have been added to `perf/u3.2-feature-splitting`; Node and browser validation for this new Phase 4 code is pending. Preserve the existing substring/pinyin/morphology semantics and do not mark Phase 4 complete until those gates pass.
