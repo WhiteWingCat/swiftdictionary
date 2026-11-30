@@ -792,6 +792,12 @@
       // language while the deck and Malay eligibility checks still use the old
       // in-memory preference values.
       if(typeof preferenceWriteQueue!=="undefined")await preferenceWriteQueue;
+      // A course switch may still be downloading its language-specific card
+      // bank or Malay support slices. Never build a deck from the previous
+      // course's globals while that request is in flight.
+      const activeLanguage=window.SWIFT_ACTIVE_COURSE || course || "en";
+      const activeTranslation=window.SWIFT_ACTIVE_TRANSLATION || translationLanguage || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(activeLanguage,"flashcards",activeTranslation);
       const deck=gameDeck();
       if(course!=="ms"&&translationLanguage==="ms"&&!deck.some(word=>translationFor(word)))throw new Error("Malay translations are not available for this Flashcard set yet.");
       if(deck.length<4)throw new Error("Add at least four dictionary words or cards before starting a four-choice game.");
