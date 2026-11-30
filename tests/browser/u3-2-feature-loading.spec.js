@@ -49,6 +49,8 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   expect(featureRequestCount("flashcards.js")).toBe(0);
   expect(featureRequestCount("favorite-collections.js")).toBe(0);
   expect(requests.some(path => path.includes("hanzi-writer"))).toBe(false);
+  expect(requests).toContain("/favicon.svg");
+  expect(requests).not.toContain("/favicon.ico");
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
