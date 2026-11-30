@@ -227,13 +227,17 @@
     if (loadingPackages.has(key)) return loadingPackages.get(key);
 
     const promise = (async () => {
+      // English and Malay Games derive their card pool from the selected
+      // dictionary. Ensure that package first even when Games is the entry route.
+      if (feature === "flashcards" && code !== "zh") {
+        await ensure(code, "dictionary", translationCode);
+      }
+
       if (feature === "lessons" && code === "en") {
         await loadSequential(assets.lessons.en.slice(0,1));
-        window.SwiftDictionaryShell?.syncLessonSources?.();
         await loadSequential([...assets.lessons.en.slice(1), ...typingAssets, ...translationAssets(code, feature, translationCode)]);
       } else {
         await loadSequential(assetsFor(code, feature, translationCode));
-        if (feature === "lessons") window.SwiftDictionaryShell?.syncLessonSources?.();
       }
 
       const packageRecord = mergePackage(code, feature, translationCode);
