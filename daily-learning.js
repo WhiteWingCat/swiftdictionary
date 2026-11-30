@@ -891,6 +891,12 @@
     if (!prefResult.data) throw new Error("Your learning preferences could not be found. Please sign out and sign in again.");
     const prefs = prefResult.data;
     const language = prefs.learning_language || "en";
+    // Account preferences can be refreshed independently of the visible
+    // selector (another tab/device or a newly hydrated session). Load the
+    // language-owned Daily Learning package before resolving its history.
+    const contentTranslation = prefs.translation_language || window.SWIFT_ACTIVE_TRANSLATION || "en";
+    await window.SwiftDictionaryContentLoader?.ensure?.(language,"dailyLearning",contentTranslation);
+    if (sequence !== loadSequence) return;
     preferences = Object.fromEntries(preferenceKeys.map(key => [key,prefs[key] !== false]));
     applyPreferenceInputs(true);
     const timezone = effectiveAllowanceTimezone(prefs);
@@ -1653,13 +1659,15 @@
   window.addEventListener("swift-auth-updated", installAllowanceNotifications);
 
   window.SwiftDictionaryDailyLearning = {
-    reviewFromDashboard(row) {
+    async reviewFromDashboard(row) {
       if (!currentUser || !row) throw new Error("Sign in to review your completed activity.");
       const activityType=String(row.activity_type||"");
       if (!activityMeta[activityType]) throw new Error("This daily activity type is not supported for review.");
       const previousCourse=course;
       const languageCode=window.SWIFT_LANGUAGE_REGISTRY?.get(row.language_code)?.status==="active"?row.language_code:null;
       if(!languageCode)throw new Error("This activity belongs to a language that is not currently active.");
+      const translationCode=window.SWIFT_ACTIVE_TRANSLATION || translationLanguage || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"dailyLearning",translationCode);
       course=languageCode;
       try {
         const session={
