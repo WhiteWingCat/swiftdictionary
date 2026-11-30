@@ -35,7 +35,8 @@ test("legacy content bootstrap runs after language data while feature runtimes s
  assert.doesNotMatch(html,/<script[^>]+src=["\']lesson-typing-practice\.js/);
  assert.doesNotMatch(html,/<script[^>]+src=["\']permanent-lesson-confirmation\.js/);
  assert.doesNotMatch(html,/<script[^>]+src=["\']lessons\.js/);
- assert.match(loader,/lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["\']lesson-topic-highlights\.js/);
+ assert.match(loader,/lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js[\s\S]{0,120}lesson-topic-highlights\.js/);
  assert.match(html,/requestFeatureForPage\("lessons"/);
  assert.match(loader,/requiresContentPackages:\s*true/);
  assert.doesNotMatch(html,/<script[^>]+src=["']daily-learning\.js/);
