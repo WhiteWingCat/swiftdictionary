@@ -184,7 +184,7 @@ async function capture(browser, profile) {
     const warmRequests = requests.slice(warmRequestStart);
     const warmResponses = responses.slice(warmResponseStart);
 
-    const snapshot = async (name, action, visibleSelector) => {
+    const snapshot = async (name, action, visibleSelector, featureName = null) => {
       const before = await page.evaluate(() => performance.now());
       const networkLoadStart = networkLoads.length;
       const cdpBefore = await getCdpMetrics();
@@ -194,6 +194,7 @@ async function capture(browser, profile) {
       let actionMs = null;
       let visibleMs = null;
       let settledMs = null;
+      let featureReadyMs = null;
       let error = null;
       try {
         await action();
@@ -206,6 +207,10 @@ async function capture(browser, profile) {
         }
         if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
         visibleMs = Date.now() - startedAt;
+        if (featureName) {
+          await page.waitForFunction(name => window.SwiftDictionaryFeatureLoader?.isLoaded(name) === true, featureName, { timeout: 15000 });
+          featureReadyMs = Date.now() - startedAt;
+        }
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         settledMs = Date.now() - startedAt;
       } catch (e) {
@@ -251,6 +256,8 @@ async function capture(browser, profile) {
         actionMs,
         visibleMs,
         settledMs,
+        featureName,
+        featureReadyMs,
         requestEvents: requests.length - requestCountBefore,
         responseEvents: responses.length - responseCountBefore,
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
@@ -272,7 +279,9 @@ async function capture(browser, profile) {
 
     const openPage = pageName => snapshot("open-" + pageName, async () => {
       await page.locator('[data-page="' + pageName + '"]').click({ timeout: 3000 });
-    }, "#" + (pageName === "flashcards" ? "flashcardsPage" : pageName + "Page") + ":not([hidden])");
+    }, "#" + (pageName === "flashcards" ? "flashcardsPage" : pageName + "Page") + ":not([hidden])", {
+      lessons: "dailyLearning", quiz: "quiz", flashcards: "flashcards"
+    }[pageName] || null);
 
     await openPage("lessons");
     await openPage("quiz");
