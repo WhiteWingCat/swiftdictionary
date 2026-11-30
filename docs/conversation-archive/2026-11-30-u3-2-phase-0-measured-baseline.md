@@ -106,3 +106,39 @@ Actions runs [46409704211](https://github.com/WhiteWingCat/swiftdictionary/actio
 4. Re-run targeted Lessons/Chinese/Malay and full browser/architecture regressions. Do not skip existing feature tests.
 5. Re-run the preview measurement and compare to the recorded baseline after functionality is restored.
 6. Keep Phase 4/5 work behind the functional regression gate. No production main, Supabase, migration or deployment changes without explicit approval.
+
+
+## Follow-up — Lessons translation registration root cause and fix (2026-11-30)
+
+The browser console diagnostics from the preview runtime run [46410309072](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46410309072) identified the exact rejection on both desktop and mobile:
+
+```
+TypeError: Invalid translation record: translation.languages: source and target languages must differ
+  at register (js/core/translation-registry.js)
+  at registerLegacyMap (js/core/translation-registry.js)
+  at createPackage (js/core/content-packages.js)
+  at mergePackage (js/core/content-loader.js)
+```
+
+The default English course support language is English. However, the English lesson legacy map contains English→Chinese translations, and `content-packages.js` was trying to register that map with target language English when the selected support language was English. This violated the translation contract and caused the Lessons feature loader to reject before loading its runtime scripts. The previous static harness did not reproduce it because it did not install the real translation registry/contracts and the test only covered English→Malay.
+
+A second related mapping issue was corrected at the same time: the content loader previously passed the English→Chinese map for every English lesson translation target, including Malay. The loader now selects:
+- English→Chinese: `SWIFT_ENGLISH_LESSON_TRANSLATIONS`.
+- English→Malay: `SWIFT_LESSON_TRANSLATIONS_MS.en`.
+- Chinese→Malay: `SWIFT_LESSON_TRANSLATIONS_MS.zh`.
+- Same-language or pairs whose translations are embedded directly in source lesson records: an empty legacy registry map.
+
+Fix and regression-test commits on `perf/u3.2-feature-splitting`:
+- `c274121459bde89acd2e1c197612e0206662bc9e` — prevent self-translation registration.
+- `d60313a653bbb840fa0b07100d451953a5883b9b` — choose the correct lesson translation map for the selected target.
+- `3ed9ad608bcf05a06209cbbd37808cfdddfd4cb5` — test same-language registration and later target change.
+- `133f9e98066e6b37dd084bef0d05ff03dd8c32b6` — test target-specific English/Chinese→Malay lesson maps and English→English empty map.
+- `dcfe8f8701386314bddce87e43ce7d006e13cd50` — update the typing static test to assert that typing translation data is lazy-loaded from the content loader rather than statically referenced by `index.html`.
+- `69f2a2944da55832b74d2c524b6b8f9414ba32eb` — update the build-revision marker and both preview diagnostic workflows to require the new marker, avoiding accidental measurement of a stale Pages preview.
+
+The fix is implemented but was not yet validated when this follow-up was written. Runs for the latest commit were queued/in progress:
+- [U3.2 preview Lighthouse comparison #46411142283](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46411142283)
+- [U3.2 runtime/layout-shift diagnostic #46411142259](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46411142259)
+- [Chromium and architecture regression #46411142165](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46411142165)
+
+The benchmark workflow now waits for the unique marker `u3.2-lesson-translation-target-fix-01`. Do not mark the blocker resolved until the latest CI is green and the preview diagnostics have completed against that marker.
