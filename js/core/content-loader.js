@@ -262,6 +262,13 @@
         await loadSequential(assetsFor(code, feature, translationCode));
       }
 
+      // The shared Malay override file is cached after its first feature load.
+      // Re-apply it whenever another feature's Malay support slice arrives so
+      // later-loaded Lessons / Quiz / Flashcards data receives its own fixes.
+      if (translationCode === "ms" && code !== "ms") {
+        window.applySwiftMalayLearningSupportOverrides?.();
+      }
+
       const packageRecord = mergePackage(code, feature, translationCode);
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
