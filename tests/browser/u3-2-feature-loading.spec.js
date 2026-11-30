@@ -77,6 +77,7 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   const featureRequestCount = name => requests.filter(path => path.endsWith("/" + name)).length;
   expect(featureRequestCount("daily-learning.js")).toBe(0);
   expect(featureRequestCount("lessons-ui.css")).toBe(0);
+  expect(featureRequestCount("premium-plan.css")).toBe(0);
   expect(featureRequestCount("lesson-typing-practice.js")).toBe(0);
   expect(featureRequestCount("permanent-lesson-confirmation.js")).toBe(0);
   expect(featureRequestCount("lessons.js")).toBe(0);
@@ -283,4 +284,14 @@ test("Quiz feature retries a failed script without reloading the page", async ({
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
   await expect(page.locator('[data-feature-load-error="quiz"]')).toHaveCount(0);
   await expect(page.locator("#quizSignedOut")).toBeVisible();
+});
+
+test("the standalone Premium information page loads its own stylesheet", async ({ page }) => {
+  const styles = [];
+  page.on("request", request => {
+    if (request.url().includes("/premium-plan.css")) styles.push(request.url());
+  });
+  await page.goto("/premium-plan.html");
+  await expect(page.locator(".premium-page")).toBeVisible();
+  expect(styles).toHaveLength(1);
 });

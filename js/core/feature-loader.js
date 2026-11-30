@@ -140,7 +140,7 @@
       const styleLoads = Promise.all((definition.styles || []).map(loadStyle));
       if (definition.requiresContentPackages) {
         await Promise.all([waitForContentPackages(), styleLoads]);
-      } else {
+      } else if ((definition.styles || []).length) {
         await styleLoads;
       }
       for (const src of definition.scripts) await loadScript(src);
