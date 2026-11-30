@@ -749,6 +749,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
 
 test("Weak Memory translation lookups are indexed once across repeated detail renders",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(()=>window.SwiftDictionaryContentLoader.ensure("zh","flashcards","en"));
   const seeded=await page.evaluate(async()=>{
     const words=(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]).slice(0,80);
     if(words.length<80)throw new Error("The Chinese Flashcard fixtures must contain at least 80 characters.");
