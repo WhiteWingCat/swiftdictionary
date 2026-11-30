@@ -128,3 +128,14 @@ Cache compatibility was aligned across the shared Malay support override package
 Final validation run [46429385990](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429385990) succeeded: Node architecture/content/Quiz/security suite **199 passed, 0 failed**; Chromium feature-loading/account-flow suite **115 passed, 0 failed**. The Malay Flashcards lazy-support and panel-style checks both passed.
 
 Phase 3 is complete on `perf/u3.2-feature-splitting`. No changes were made to `main`, production Cloudflare Pages or production Supabase. Next work is Phase 4 dictionary indexing/partitioning and runtime scalability.
+## Phase 4 dictionary search benchmark and initial implementation (2026-11-30)
+
+Using real English (1,316 entries), Chinese (725) and Malay (650) dictionary records with the actual language adapters, a V8 microbenchmark compared the current filter/normalize/sort-per-query algorithm against precomputed normalized fields and a one-time locale-sorted row index. Query result lists were identical for the tested English substring, Chinese character/pinyin and Malay morphology cases.
+
+At current catalogue sizes, average query time was approximately 1.756 ms → 0.141 ms English (12.4×), 5.475 ms → 0.102 ms Chinese (53.9×), and 3.797 ms → 0.081 ms Malay (46.7×). One-time index construction measured 3–7 ms, with normalized text payload estimates of 6.7–19.1 KB. At a 20× synthetic row-count simulation, precomputed query averages remained about 1.5–2.6 ms, versus 35.7–113 ms for the original path.
+
+A trigram index was faster but introduces additional posting Maps/Sets and unmeasured heap overhead; it is not justified at current/projected sizes. Network sharding is deferred because it adds request/manifest complexity and risks the existing substring-search contract. The chosen low-cost approach is an in-memory sorted index with pre-normalized English words, Chinese words/pinyin and Malay roots/derived forms; only revisit sharding when measured payload/parse/heap growth warrants it.
+
+Latest Phase 3 12-run preview Lighthouse comparison [46429364511](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429364511): mobile p50/p75 Performance 92.5/93.25, LCP 2,711/2,741 ms, TBT 13/22 ms, CLS 0, 476,886/476,902 bytes, 24 requests; desktop 98/99, LCP 991/1,100 ms, TBT 0, CLS 0, 476,642/476,845 bytes, 24 requests. Compared with Phase 0 production, payload is about 73.7% lower and requests 57.9% fewer; median LCP is about 47% lower on mobile and 41% lower on desktop.
+
+The first Phase 4 index module and Dictionary UI integration are now on the isolated performance branch. Node/browser validation is pending; no production files or services have been changed.
