@@ -12,6 +12,7 @@ test("application loads registry, contracts, translation registry and adapters b
   'js/core/content-contracts.js',
   'js/core/translation-registry.js',
   'js/languages/adapters.js',
+  'js/core/dictionary-search-index.js',
   'js/core/content-packages.js'
  ];
  let previous=-1;
