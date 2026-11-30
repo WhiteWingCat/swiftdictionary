@@ -88,3 +88,12 @@ The newer candidate comparison [run 46423632058](https://github.com/WhiteWingCat
 | Network requests | 24 / 24 | 24 / 24 |
 
 This latest completed run improves on the prior completed comparison: mobile p50 Performance 95 and LCP about 2.62 s; desktop p50 Performance 99 and LCP about 0.895 s. Relative to the Phase 0 baseline, LCP is down about 49% on mobile and 47% on desktop, with roughly 74% less transferred initial byte weight and 58% fewer requests. CLS remained zero on both profiles.
+
+
+## Malay feature-slice support and readiness correction
+
+The next Chromium run after the language preference and review fixes had 110 passing tests and five remaining failures, all in Malay support / Flashcards paths. Root cause:
+- `malay-learning-support-overrides.js` was loaded once and returned early when Quiz data was absent, so Lessons/Flashcards-first sessions did not receive their corrections.
+- `SwiftDictionaryContentLoader.isLoaded()` reported an in-flight request as loaded because it checked the promise map rather than successful package completion.
+
+The override script is now idempotent and re-applied after each Malay support feature slice is loaded. Package readiness uses a separate completed-package set and only becomes true after loading and package construction finish. New Node regression coverage checks this distinction. Full validation run [46425315318](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425315318) was queued at this checkpoint.
