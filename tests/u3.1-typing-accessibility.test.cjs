@@ -3,17 +3,18 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
+const lessons = fs.readFileSync("lessons.js", "utf8");
 const quiz = fs.readFileSync("quiz.js", "utf8");
 const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
 const releaseJs = fs.readFileSync("release-notes.js", "utf8");
 
 test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
-  assert.ok(html.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
-  assert.ok(html.includes(`class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">`));
-  assert.match(html, /<input class="lesson-typed-answer"[^>]*aria-label=/s);
-  assert.ok(html.includes(`aria-describedby="lessonTypedFeedback'+i+'"`));
-  assert.ok(html.includes(`id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"`));
-  assert.match(html, /check-lesson-typed-answer" type="button"/);
+  assert.ok(lessons.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
+  assert.ok(lessons.includes(`class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">`));
+  assert.match(lessons, /<input class="lesson-typed-answer"[^>]*aria-label=/s);
+  assert.ok(lessons.includes(`aria-describedby="lessonTypedFeedback'+i+'"`));
+  assert.ok(lessons.includes(`id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"`));
+  assert.match(lessons, /check-lesson-typed-answer" type="button"/);
 });
 
 test("Quiz typing input has a programmatic label and an announced save/status message", () => {
