@@ -24,6 +24,7 @@ on:
       - "data/**"
       - "content/**"
       - "scripts/content/**"
+      - "tests/browser/**"
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
       - ".github/workflows/u3-phase1-validation.yml"
