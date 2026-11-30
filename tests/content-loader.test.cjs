@@ -312,3 +312,18 @@ test("Malay Lessons preserve Beginner, Intermediate and Advanced groups in the l
  await pending;
  assert.equal(Array.from(h.packageCalls[0].content.lessons.permanent,item=>item.difficulty).join(","),"beginner,intermediate,advanced");
 });
+
+
+test("isLoaded stays false while a package is in flight and flips only after completion",async()=>{
+ const h=createHarness();
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("en","dictionary","en");
+ assert.equal(h.window.SwiftDictionaryContentLoader.isLoaded("en","dictionary","en"),false);
+ await finishScripts(h,[
+  "data/languages/english-dictionary.js?v=3.0.0",
+  "data/english-expansion.js?v=2.9.0-u1",
+  "data/english-baseline-categories.js?v=2.9.0-p3",
+  "english-category-filters.js?v=2.9.0-p3"
+ ]);
+ await pending;
+ assert.equal(h.window.SwiftDictionaryContentLoader.isLoaded("en","dictionary","en"),true);
+});
