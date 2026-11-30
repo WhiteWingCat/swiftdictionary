@@ -174,8 +174,13 @@ test("Lessons runtime dependencies wait for content packages, load in order and 
   assert.equal(harness.appended[2].src, "lessons.js?v=3.2.0-p1");
   harness.appended[2].onload();
 
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 4);
+  assert.equal(harness.appended[3].src, "lesson-topic-highlights.js?v=2.7.0-r7");
+  harness.appended[3].onload();
+
   await pending;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons"), true);
   await harness.window.SwiftDictionaryFeatureLoader.load("lessons");
-  assert.equal(harness.appended.length, 3);
+  assert.equal(harness.appended.length, 4);
 });
