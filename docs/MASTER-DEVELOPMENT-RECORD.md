@@ -6340,3 +6340,14 @@ Update 3.1 is closed. Future work proceeds under the next approved roadmap updat
 - Confirmed U3.1.2 production build hygiene: mock adapter is pruned from production output; source-only authoring/docs/tests/migrations are excluded. Do not repeat a blanket unused-script audit unless runtime architecture or a concrete issue changes.
 - Browser HAR, real compressed transfer, cold/warm load, time-to-usable Dictionary, feature navigation latency, JS long tasks and heap/memory remain unmeasured. Deployed response cache headers and actual browser cache/storage behaviour are also unverified. No browser measurements or performance gains are claimed.
 - Archive: `docs/conversation-archive/2026-11-30-u3-2-phase-0-static-audit.md`. Phase 0 static source audit is recorded; measured baseline and cache-header verification remain pending. Next: obtain repeatable desktop/mobile cold/warm browser captures and deployed cache-header evidence, then finalise Phase 1 module boundaries/rollback plan. No application code, production main, Supabase project or deployment was modified.
+
+
+## 2026-11-30 — Update 3.2 Phase 0 browser-measurement tooling
+
+The Phase 0 browser-automation feasibility investigation and Lighthouse runner are recorded in `docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md`.
+
+- Existing `playwright.config.js` provides a Chromium/`@playwright/test` configuration, but no root package manifest or lockfile was found at the checked paths. The browser-test directory could not be enumerated with the available connector, so its coverage and reproducible install state remain unverified.
+- A dedicated `perf/u3.2-baseline-runner` branch was created from the audited `main` baseline. It contains a read-only GitHub Actions Lighthouse workflow, latest commit `12d0c8c73939fd7944759ef34a2d78739c5528a3`. The workflow is scoped to that branch/manual dispatch and is designed to run three mobile and three desktop Lighthouse passes against the public production URL, report median lab metrics, capture repeated HTML/asset response headers and retain raw JSON artifacts for 30 days.
+- The available GitHub connector does not expose general Actions run listing/dispatch, and no status check is currently reported for the runner commit. Workflow execution and all performance/header measurements remain unverified.
+- The current runtime cannot directly access the production Pages hostname, so no browser trace, HAR, response header or heap result is claimed.
+- No production main, Supabase, application code, production data or deployment configuration was changed. Phase 0 remains open pending verified runner output and artifact inspection. Phase 1 design follows only after the baseline evidence is available.
