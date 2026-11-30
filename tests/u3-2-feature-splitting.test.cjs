@@ -78,7 +78,7 @@ test("lazy language packages follow hydrated preferences and historical review/g
   const daily = read("daily-learning.js");
   const games = read("flashcards.js");
   assert.match(html, /course = safeLearningLanguage;[\s\S]{0,500}window\.SWIFT_ACTIVE_COURSE = course;[\s\S]{0,120}window\.SWIFT_ACTIVE_TRANSLATION = translationLanguage;/);
-  assert.match(html, /await ensureDictionaryPackage\(course,translationLanguage\)/);
+  assert.match(html, /await loadDictionaryPackage\(course,translationLanguage\)/);
   assert.match(daily, /SwiftDictionaryContentLoader\?\.ensure\?\.\(language,"dailyLearning",contentTranslation\)/);
   assert.match(daily, /async reviewFromDashboard\(row\)/);
   assert.match(daily, /ensure\?\.\(languageCode,"dailyLearning",translationCode\)/);
