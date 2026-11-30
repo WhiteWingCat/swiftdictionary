@@ -111,7 +111,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
     "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
     "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
     "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
-    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
   ]);
 
   const result = await pending;
@@ -197,7 +197,7 @@ test("Chinese Flashcards loads only the Chinese bank and selected Malay support 
     "data/chinese-flashcards.js?v=2.8.0-draft3",
     "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p1",
     "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
-    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
   ]);
   const result = await pending;
   assert.equal(result.languageCode, "zh");
@@ -281,7 +281,7 @@ test("Chinese Lessons select the Malay translation map for the Chinese source",a
   "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
   "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
   "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
-  "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+  "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
  ]);
  await pending;
  assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
