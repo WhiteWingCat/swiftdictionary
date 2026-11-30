@@ -30,7 +30,7 @@ test("Malay Discovery catalogue sync preserves the 93 active scheduled entries",
  assert.match(migration,/rotation_order/);
  assert.match(migration,/set is_active=false,rotation_order=null/);
  assert.match(daily,/swiftdictionary:content-package-ready/);
- assert.match(daily,/detail\.languageCode==="ms"&&detail\.feature==="dictionary"/);
+ assert.match(daily,/detail\.languageCode==="ms"&&\(detail\.feature==="dictionary"\|\|detail\.feature==="dailyLearning"\)/);
  assert.match(daily,/refreshMalayDailyDiscoveryPackage\(\)/);
 });
 
