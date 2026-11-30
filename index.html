@@ -2031,10 +2031,15 @@
           // Finish the active learning subpage before removing the blocking
           // initialization screen. Other pages hydrate from the shared event.
           if (currentUser && location.hash === "#lessons") {
-            await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
-            if (currentUser?.id !== targetUserId) return;
-            await window.initialiseDailyLearning?.();
-            window.__swiftDailyLearningHydratedFor = currentUser.id;
+            try {
+              await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+              if (currentUser?.id !== targetUserId) return;
+              await window.initialiseDailyLearning?.();
+              window.__swiftDailyLearningHydratedFor = currentUser.id;
+            } catch (featureError) {
+              accountStatus.textContent = "You are signed in, but Daily Learning could not load. You can retry by opening Lessons again.";
+              console.warn("SwiftDictionary Daily Learning feature load failed:",featureError);
+            }
           }
           if (currentUser && location.hash === "#quiz" && typeof initialiseQuizPage === "function") {
             await initialiseQuizPage();
@@ -2678,6 +2683,7 @@ async function completeLesson(x){
         initialiseLessons();
         requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
           await window.initialiseDailyLearning?.();
+          window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
         });
       }
       if (page === "preferences" && currentUser) {
