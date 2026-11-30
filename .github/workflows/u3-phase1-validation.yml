@@ -80,6 +80,7 @@ jobs:
           node --check js/core/translation-registry.js
           node --check js/core/dictionary-translation-overlay.js
           node --check js/core/feature-loader.js
+          node --check js/core/ui-notifications.js
           node --check flashcards.js
           node --check favorite-collections.js
           node --check scripts/content/export-malay-translation-input.cjs
