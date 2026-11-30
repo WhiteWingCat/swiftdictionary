@@ -2551,6 +2551,11 @@
       if (storedCourse === "zh") {
         const chineseCatalog = await ensureDictionaryPackage("zh", "en");
         if (chineseCatalog.some(entry => entry.word === value)) return "zh";
+        const englishCatalog = await ensureDictionaryPackage("en", "en");
+        if (englishCatalog.some(entry => entry.word === value)) return "en";
+        await ensureDictionaryPackage("ms", "en");
+        if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+            && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
       }
       // Unknown legacy entries are not guessed or moved.
       return storedCourse;
