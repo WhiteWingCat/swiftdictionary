@@ -1,0 +1,22 @@
+# HTML and the root app route must always revalidate after a deployment.
+/ 
+  Cache-Control: no-cache, must-revalidate
+/*.html
+  Cache-Control: no-cache, must-revalidate
+
+# All JavaScript, CSS and public language/content data URLs carry explicit
+# ?v= version tokens. A changed asset must receive a new token before release.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# This file is generated per Cloudflare Pages environment and must never be
+# held in a browser cache, even though it is also a JavaScript asset.
+/supabase-config.js
+  ! Cache-Control
+  Cache-Control: no-store
