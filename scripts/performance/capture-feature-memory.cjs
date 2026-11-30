@@ -29,7 +29,7 @@ async function capture(browser, profile) {
   const steps = [];
   try {
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
-    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), { timeout: 30000 });
+    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
     await page.waitForTimeout(1000);
 
     const snapshot = async (name, action, visibleSelector) => {
