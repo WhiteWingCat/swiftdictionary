@@ -11,12 +11,13 @@ QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
 LESSONS_SCRIPT='lessons.js?v=3.2.0-p1'
 LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p3'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
+LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.0-p3"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
+if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
-if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lesson-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="permanent-lesson-confirmation\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lessons\.js' "$ROOT/index.html"; then
+if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lesson-typing-practice\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="permanent-lesson-confirmation\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lessons\.js' "$ROOT/index.html" || grep -q '<script[^>]*src="lesson-topic-highlights\.js' "$ROOT/index.html"; then
   echo "ERROR: Dashboard Collections is still eagerly downloaded" >&2
   exit 1
 fi
@@ -40,6 +41,7 @@ cp "$ROOT/quiz-typing-practice.js" "$TMP/quiz-typing-practice.js"
 cp "$ROOT/lessons.js" "$TMP/lessons.js"
 cp "$ROOT/lesson-typing-practice.js" "$TMP/lesson-typing-practice.js"
 cp "$ROOT/permanent-lesson-confirmation.js" "$TMP/permanent-lesson-confirmation.js"
+cp "$ROOT/lesson-topic-highlights.js" "$TMP/lesson-topic-highlights.js"
 mkdir -p "$TMP/js/core"
 cp "$ROOT/js/core/feature-loader.js" "$TMP/js/core/feature-loader.js"
 cp "$ROOT/js/core/ui-notifications.js" "$TMP/js/core/ui-notifications.js"
@@ -101,9 +103,11 @@ grep -Fq "$QUIZ_TYPING_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSONS_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSON_TYPING_SCRIPT" js/core/feature-loader.js
 grep -Fq "$LESSON_CONFIRMATION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" js/core/feature-loader.js
 test -f lessons.js
 test -f lesson-typing-practice.js
 test -f permanent-lesson-confirmation.js
+test -f lesson-topic-highlights.js
 test -f js/core/ui-notifications.js
 test -f favicon.svg
 if grep -q 'favorite-collections.js' supabase-config.js; then
@@ -144,6 +148,7 @@ grep -Fq "$LESSON_CONFIRMATION_SCRIPT" js/core/feature-loader.js
 test -f lessons.js
 test -f lesson-typing-practice.js
 test -f permanent-lesson-confirmation.js
+test -f lesson-topic-highlights.js
 test -f favicon.svg
 
 # Cross-environment mistakes and invalid keys must fail closed.
