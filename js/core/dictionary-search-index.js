@@ -11,7 +11,7 @@
       const values = typeof adapter.searchFields === "function" ? adapter.searchFields(entry) : [entry?.word];
       const searchFields = values.map(value => adapter.normaliseSearch(value)).filter(Boolean);
       const word = String(entry?.word || "");
-      const initials = getLetterInitials?.(entry);
+      const initials = adapter.gridMode === "single-han" ? getLetterInitials?.(entry) : "";
       rows.push({
         entry,
         searchFields,
