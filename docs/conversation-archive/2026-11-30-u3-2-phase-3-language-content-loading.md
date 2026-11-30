@@ -97,3 +97,22 @@ The next Chromium run after the language preference and review fixes had 110 pas
 - `SwiftDictionaryContentLoader.isLoaded()` reported an in-flight request as loaded because it checked the promise map rather than successful package completion.
 
 The override script is now idempotent and re-applied after each Malay support feature slice is loaded. Package readiness uses a separate completed-package set and only becomes true after loading and package construction finish. New Node regression coverage checks this distinction. Full validation run [46425315318](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425315318) was queued at this checkpoint.
+
+
+## Newer candidate Lighthouse sample
+
+The newer 12-run preview comparison [46425286659](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425286659) completed with these p50/p75 results:
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 92 / 92 | 97 / 98 |
+| First Contentful Paint | 2,593 / 2,646 ms | 737 / 760 ms |
+| Largest Contentful Paint | 2,796 / 2,814 ms | 1,090 / 1,198 ms |
+| Speed Index | 2,593 / 2,646 ms | 737 / 760 ms |
+| Total Blocking Time | 40 / 51 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 4,615 / 4,777 ms | 1,090 / 1,198 ms |
+| Total byte weight | 476,727 / 476,808 bytes | 476,748 / 476,958 bytes |
+| Network requests | 24 / 24 | 24 / 24 |
+
+This sample is slower than the preceding 12-run comparison [46423632058](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423632058) (mobile LCP 2.62 s / desktop 0.895 s). Both show the same approximately 476 KB initial transfer, 24 requests and zero CLS. The latest sample still improves LCP over the Phase 0 baseline by approximately 45% on mobile and 36% on desktop. Preserve this variance in the report and do not claim the faster sample as a guaranteed result.
