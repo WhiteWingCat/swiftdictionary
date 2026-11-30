@@ -106,7 +106,8 @@ test("English Lessons loads its Malay support slices after the base and typing a
     "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
     "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
     "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
-    "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1"
+    "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
+    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
   ]);
 
   const result = await pending;
@@ -248,6 +249,23 @@ test("English Lessons with English support skips Chinese self-target translation
  assert.deepEqual(h.packageCalls[0].content.lessons.translations,{});
 });
 
+test("Malay Daily Learning loads the Malay dictionary before constructing its catalogue",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_MALAY_DICTIONARY=[{word:"air",definition:"Water"}];
+ h.window.SWIFT_MALAY_DAILY_LEARNING={topics:[{id:"topic"}],applications:[],discovery:[{id:"air"}]};
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("ms","dailyLearning","en");
+ await finishScripts(h,[
+  "data/languages/malay-dictionary.js?v=3.0.0",
+  "malay-category-filters.js?v=3.0.0",
+  "data/malay-daily-learning.js?v=3.0.0-p1"
+ ]);
+ const result=await pending;
+ assert.equal(result.dailyLearning.topics.length,1);
+ assert.equal(h.packageCalls.length,2);
+ assert.equal(h.packageCalls[0].content.dictionary.entries.length,1);
+ assert.equal(h.packageCalls[1].content.dailyLearning.topics.length,1);
+});
+
 test("Chinese Lessons select the Malay translation map for the Chinese source",async()=>{
  const h=createHarness();
  h.window.SWIFT_CHINESE_LESSONS={beginner:[{id:"zh-b-1"}]};
@@ -258,7 +276,8 @@ test("Chinese Lessons select the Malay translation map for the Chinese source",a
   "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
   "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
   "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
-  "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1"
+  "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
+  "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
  ]);
  await pending;
  assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
