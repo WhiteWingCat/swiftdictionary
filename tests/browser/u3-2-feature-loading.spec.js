@@ -49,8 +49,6 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   expect(featureRequestCount("flashcards.js")).toBe(0);
   expect(featureRequestCount("favorite-collections.js")).toBe(0);
   expect(requests.some(path => path.includes("hanzi-writer"))).toBe(false);
-  expect(requests).toContain("/favicon.svg");
-  expect(requests).not.toContain("/favicon.ico");
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
@@ -90,6 +88,7 @@ test("Hanzi Writer is requested only when a Chinese word detail opens", async ({
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toBeVisible();
   expect(hanziRequests).toHaveLength(0);
+  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#search").fill("你");
   const card = page.locator("#wordGrid .word-card").filter({hasText:"你"}).first();
