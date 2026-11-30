@@ -96,7 +96,8 @@ async function finishScripts(harness, expectedSources) {
 test("English Lessons loads its Malay support slices after the base and typing assets", async () => {
   const h = createHarness();
   h.window.SWIFT_ENGLISH_LESSONS = { beginner: [{ id: "en-b-1" }] };
-  h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS = {};
+  h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS = { "en-b-1": { title:"Chinese source map" } };
+  h.window.SWIFT_LESSON_TRANSLATIONS_MS = { en: { "en-b-1": { title:"Malay lesson translation" } } };
 
   const pending = h.window.SwiftDictionaryContentLoader.ensure("en", "lessons", "ms");
   await finishScripts(h, [
@@ -113,6 +114,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
   assert.equal(result.languageCode, "en");
   assert.equal(h.packageCalls[0].translationLanguageCode, "ms");
   assert.equal(h.packageCalls[0].content.lessons.permanent.length, 1);
+  assert.equal(h.packageCalls[0].content.lessons.translations["en-b-1"].title,"Malay lesson translation");
   assert.equal(h.events.at(-1).detail.translationLanguageCode, "ms");
 });
 
@@ -228,4 +230,35 @@ test("Malay Games reuses the Malay dictionary assets instead of requesting them 
   assert.equal(result.languageCode, "ms");
   assert.equal(h.scripts.length, 2);
   assert.equal(h.packageCalls.length, 2);
+});
+
+test("English Lessons with English support skips Chinese self-target translations",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_ENGLISH_LESSONS={beginner:[{id:"en-b-1"}]};
+ h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS={"en-b-1":{title:"Chinese title"}};
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("en","lessons","en");
+ await finishScripts(h,[
+  "data/languages/english-lessons.js?v=3.0.0-ms1",
+  "data/english-lessons-expansion.js?v=3.0.0",
+  "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
+  "data/typing/lesson-typed-translations.js?v=3.1.0-p5"
+ ]);
+ await pending;
+ assert.deepEqual(h.packageCalls[0].content.lessons.translations,{});
+});
+
+test("Chinese Lessons select the Malay translation map for the Chinese source",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_CHINESE_LESSONS={beginner:[{id:"zh-b-1"}]};
+ h.window.SWIFT_LESSON_TRANSLATIONS_MS={zh:{"zh-b-1":{title:"Terjemahan bahasa Melayu"}}};
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("zh","lessons","ms");
+ await finishScripts(h,[
+  "data/chinese-lessons.js?v=3.0.0",
+  "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
+  "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
+  "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
+  "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1"
+ ]);
+ await pending;
+ assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
 });
