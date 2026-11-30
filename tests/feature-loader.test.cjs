@@ -5,15 +5,15 @@ const vm = require("node:vm");
 const path = require("node:path");
 
 const source = fs.readFileSync(path.join(__dirname, "../js/core/feature-loader.js"), "utf8");
+const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function createHarness() {
+function createHarness(options = {}) {
   const appended = [];
-  const listeners = new Map();
-  const timers = new Map();
-  let nextTimerId = 1;
+  const ensureCalls = [];
+  let ensureContent = options.ensureContent || (() => Promise.resolve({}));
   const document = {
     head: {
-      appendChild(script) { appended.push(script); }
+      appendChild(asset) { appended.push(asset); }
     },
     createElement(tagName) {
       return {
@@ -25,108 +25,133 @@ function createHarness() {
     }
   };
   const window = {
-    SWIFT_CONTENT_PACKAGES: null,
-    addEventListener(name, callback) {
-      const entries = listeners.get(name) || [];
-      entries.push(callback);
-      listeners.set(name, entries);
-    },
-    removeEventListener(name, callback) {
-      const entries = listeners.get(name) || [];
-      listeners.set(name, entries.filter(entry => entry !== callback));
-    },
-    setTimeout(callback, delay) {
-      const id = nextTimerId++;
-      timers.set(id, { callback, delay });
-      return id;
-    },
-    clearTimeout(id) {
-      timers.delete(id);
-    },
-    dispatchEvent(event) {
-      for (const callback of listeners.get(event.type) || []) callback(event);
+    SWIFT_ACTIVE_COURSE: options.course || "en",
+    SWIFT_ACTIVE_TRANSLATION: options.translation || "en",
+    SwiftDictionaryContentLoader: {
+      ensure(languageCode, feature, translationCode) {
+        ensureCalls.push({ languageCode, feature, translationCode });
+        return ensureContent(languageCode, feature, translationCode, ensureCalls.length);
+      }
     }
   };
   vm.runInNewContext(source, { window, document, Promise, Map, Set, Error });
-  return { window, document, appended, fireTimers() {
-    const pending = [...timers.values()];
-    timers.clear();
-    pending.forEach(timer => timer.callback());
-  }, dispatchContentReady() {
-    window.SWIFT_CONTENT_PACKAGES = { get: code => code === "en" ? {} : null };
-    window.dispatchEvent({ type: "swiftdictionary:content-packages-ready" });
-  }};
+  return { window, document, appended, ensureCalls };
+}
+
+async function finishScripts(harness, expectedSources) {
+  for (const expected of expectedSources) {
+    await tick();
+    const asset = harness.appended.find(item => !item.__finished && item.tagName === "script");
+    assert.ok(asset, "expected the next feature script to be appended");
+    assert.equal(asset.src, expected);
+    asset.__finished = true;
+    asset.onload();
+  }
+  await tick();
 }
 
 test("feature scripts are loaded once when concurrent route requests overlap", async () => {
   const harness = createHarness();
-  harness.dispatchContentReady();
   const first = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   const second = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
+  assert.equal(harness.ensureCalls.length, 1);
+  assert.deepEqual(harness.ensureCalls[0], { languageCode:"en", feature:"flashcards", translationCode:"en" });
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await Promise.all([first, second]);
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
   await harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  assert.equal(harness.ensureCalls.length, 2);
   assert.equal(harness.appended.length, 1);
 });
 
 test("a failed feature script can be retried after its stylesheet has loaded", async () => {
   const harness = createHarness();
-  harness.dispatchContentReady();
   const failed = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
   const style = harness.appended[0];
   assert.equal(style.tagName, "link");
   style.onload();
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
   const firstScript = harness.appended[1];
   firstScript.onerror();
   await assert.rejects(failed, /could not be downloaded/i);
   assert.equal(firstScript.removed, true);
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
   assert.equal(harness.appended.length, 3);
   harness.appended[2].onload();
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("dailyLearning"), true);
 });
 
-test("content-dependent features wait until legacy packages are ready", async () => {
-  const harness = createHarness();
-  const pending = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
-  await Promise.resolve();
-  assert.equal(harness.appended.length, 0);
-  harness.dispatchContentReady();
-  await new Promise(resolve => setImmediate(resolve));
+test("feature content is requested for the selected course and translation before scripts", async () => {
+  let release;
+  const harness = createHarness({
+    course:"zh",
+    translation:"ms",
+    ensureContent:() => new Promise(resolve => { release = resolve; })
+  });
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
+  await tick();
+  assert.deepEqual(harness.ensureCalls, [{ languageCode:"zh", feature:"lessons", translationCode:"ms" }]);
   assert.equal(harness.appended.length, 1);
+  assert.equal(harness.appended[0].tagName, "link");
   harness.appended[0].onload();
+  await tick();
+  assert.equal(harness.appended.length, 1);
+  release({});
+  await finishScripts(harness, [
+    "lesson-typing-practice.js?v=3.1.0-p3",
+    "permanent-lesson-confirmation.js?v=2.8.0-r1",
+    "lessons.js?v=3.2.0-p1",
+    "lesson-topic-highlights.js?v=2.7.0-r7"
+  ]);
   await pending;
 });
 
-test("content package wait times out and can be retried when packages arrive later", async () => {
-  const harness = createHarness();
-  const pending = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
-  await Promise.resolve();
+test("a failed content-package request can be retried without injecting feature scripts", async () => {
+  const harness = createHarness({
+    ensureContent:(_code,_feature,_translation,attempt) => attempt === 1
+      ? Promise.reject(new Error("content package failed"))
+      : Promise.resolve({})
+  });
+  await assert.rejects(harness.window.SwiftDictionaryFeatureLoader.load("flashcards"), /content package failed/);
   assert.equal(harness.appended.length, 0);
 
-  harness.fireTimers();
-  await assert.rejects(pending, /taking too long to load/i);
-
-  harness.dispatchContentReady();
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
 });
 
-test("independent account feature does not wait for public content packages", async () => {
+test("repeated feature navigation ensures newly selected course content without reloading scripts", async () => {
+  const harness = createHarness();
+  const first = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
+  await finishScripts(harness, [
+    "quiz-typing-practice.js?v=3.1.0-p6",
+    "quiz.js?v=3.2.0-p2"
+  ]);
+  await first;
+
+  harness.window.SWIFT_ACTIVE_COURSE = "ms";
+  harness.window.SWIFT_ACTIVE_TRANSLATION = "zh";
+  await harness.window.SwiftDictionaryFeatureLoader.load("quiz");
+  assert.deepEqual(harness.ensureCalls, [
+    { languageCode:"en", feature:"quiz", translationCode:"en" },
+    { languageCode:"ms", feature:"quiz", translationCode:"zh" }
+  ]);
+  assert.equal(harness.appended.length, 2);
+});
+
+test("independent account feature does not request public content", async () => {
   const harness = createHarness();
   const pending = harness.window.SwiftDictionaryFeatureLoader.load("collections");
+  assert.equal(harness.ensureCalls.length, 0);
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await pending;
@@ -139,80 +164,32 @@ test("unknown feature names fail without adding script tags", async () => {
   assert.equal(harness.appended.length, 0);
 });
 
-test("Quiz runtime dependencies load sequentially and are reused after activation", async () => {
-  const harness = createHarness();
-  const pending = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 1);
-  assert.equal(harness.appended[0].src, "quiz-typing-practice.js?v=3.1.0-p6");
-  harness.appended[0].onload();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 2);
-  assert.equal(harness.appended[1].src, "quiz.js?v=3.2.0-p2");
-  harness.appended[1].onload();
-  await pending;
-  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("quiz"), true);
-  await harness.window.SwiftDictionaryFeatureLoader.load("quiz");
-  assert.equal(harness.appended.length, 2);
-});
-
-test("Lessons runtime dependencies wait for content packages, load in order and are reused", async () => {
-  const harness = createHarness();
-  const pending = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 1);
-  assert.equal(harness.appended[0].tagName, "link");
-  assert.equal(harness.appended[0].href, "lessons-ui.css?v=3.1.0-p3");
-  harness.appended[0].onload();
-
-  harness.dispatchContentReady();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 2);
-  assert.equal(harness.appended[1].src, "lesson-typing-practice.js?v=3.1.0-p3");
-  harness.appended[1].onload();
-
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 3);
-  assert.equal(harness.appended[2].src, "permanent-lesson-confirmation.js?v=2.8.0-r1");
-  harness.appended[2].onload();
-
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 4);
-  assert.equal(harness.appended[3].src, "lessons.js?v=3.2.0-p1");
-  harness.appended[3].onload();
-
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 5);
-  assert.equal(harness.appended[4].src, "lesson-topic-highlights.js?v=2.7.0-r7");
-  harness.appended[4].onload();
-
-  await pending;
-  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons"), true);
-  await harness.window.SwiftDictionaryFeatureLoader.load("lessons");
-  assert.equal(harness.appended.length, 5);
-});
-
 test("Lessons and Daily Learning share one in-flight stylesheet request", async () => {
   const harness = createHarness();
   const lessons = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
   const daily = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
-  await new Promise(resolve => setImmediate(resolve));
+  await tick();
   const styles = harness.appended.filter(asset => asset.tagName === "link");
   assert.equal(styles.length, 1);
   assert.equal(styles[0].href, "lessons-ui.css?v=3.1.0-p3");
   styles[0].onload();
-  harness.dispatchContentReady();
-
-  const processed = new Set([styles[0]]);
-  for (let attempt = 0; attempt < 12; attempt++) {
-    await new Promise(resolve => setImmediate(resolve));
-    for (const asset of harness.appended) {
-      if (processed.has(asset)) continue;
-      processed.add(asset);
-      asset.onload();
-    }
-    if (harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons")
-      && harness.window.SwiftDictionaryFeatureLoader.isLoaded("dailyLearning")) break;
+  await finishScripts(harness, [
+    "lesson-typing-practice.js?v=3.1.0-p3",
+    "daily-learning.js?v=3.2.0-p1"
+  ]);
+  // Finish the remaining Lessons scripts in declared order.
+  const lessonsScripts = [
+    "permanent-lesson-confirmation.js?v=2.8.0-r1",
+    "lessons.js?v=3.2.0-p1",
+    "lesson-topic-highlights.js?v=2.7.0-r7"
+  ];
+  for (const src of lessonsScripts) {
+    await tick();
+    const script = harness.appended.find(item => item.tagName === "script" && !item.__finished);
+    assert.ok(script);
+    assert.equal(script.src, src);
+    script.__finished = true;
+    script.onload();
   }
   await Promise.all([lessons, daily]);
   assert.equal(harness.appended.filter(asset => asset.tagName === "link").length, 1);
