@@ -376,12 +376,20 @@ async function capture(browser, profile) {
     // where the mock adapter is intentionally available. Production builds strip it.
     if (target.includes("perf-u3-2-feature-splitting")) {
       await page.goto(target + (target.includes("?") ? "&" : "?") + "swiftMock=1", { waitUntil:"domcontentloaded", timeout:45000 });
-      await page.waitForFunction(() => Boolean(window.__swiftDictionaryMock?.activeUser?.()), null, { timeout:15000 });
-      await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout:15000 });
-      await snapshot("open-profile-collections", async () => {
-        await page.locator("#accountButton").click({ timeout:5000 });
-        await page.locator("#menuProfile").click({ timeout:5000 });
-      }, "#profilePage:not([hidden])", "collections");
+      const mockAccountReady = await page.waitForFunction(
+        () => Boolean(window.__swiftDictionaryMock?.activeUser?.()),
+        null,
+        { timeout:5000 }
+      ).then(() => true).catch(() => false);
+      if (mockAccountReady) {
+        await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout:15000 });
+        await snapshot("open-profile-collections", async () => {
+          await page.locator("#accountButton").click({ timeout:5000 });
+          await page.locator("#menuProfile").click({ timeout:5000 });
+        }, "#profilePage:not([hidden])", "collections");
+      } else {
+        steps.push({ name:"open-profile-collections", skipped:"Disposable mock account is unavailable on this Pages preview; local browser regression covers this route." });
+      }
     }
 
     return {
