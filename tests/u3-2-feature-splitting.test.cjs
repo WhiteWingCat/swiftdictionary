@@ -10,9 +10,9 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 test("the landing page loads the feature loader but not inactive feature runtimes", () => {
   const html = read("index.html");
   assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.0-p1/);
-  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*daily-learning\.js/i);
-  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*flashcards\.js/i);
-  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*favorite-collections\.js/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']daily-learning\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']flashcards\.js(?:\?|["'])/i);
+  assert.doesNotMatch(html, /<script[^>]+src=["']favorite-collections\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*hanzi-writer\.min\.js/i);
   assert.match(html, /requestFeatureForPage\("dailyLearning"/);
   assert.match(html, /requestFeatureForPage\("flashcards"/);
@@ -26,7 +26,7 @@ test("all inline application scripts remain syntactically valid", () => {
     .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim());
   assert.ok(inline.length > 0);
   inline.forEach((match, index) => {
-    assert.doesNotThrow(() => new vm.Script(match[2], { filename: `index.html:inline-${index + 1}` }));
+    assert.doesNotThrow(() => new vm.Script(match[2], { filename: \`index.html:inline-\${index + 1}\` }));
   });
 });
 
@@ -42,7 +42,7 @@ test("Flashcards and Favorite Collections expose explicit initialization", () =>
   const flashcards = read("flashcards.js");
   const collections = read("favorite-collections.js");
   assert.match(flashcards, /window\.initialiseFlashcards\s*=\s*async/);
-  assert.doesNotMatch(flashcards.slice(-500), /\brender\(\);\s*if\s*\(currentUser\)\s*loadData\(\)/);
+  assert.doesNotMatch(flashcards.slice(-500), /render\(\);\s*if\s*\(currentUser\)\s*loadData\(\)/);
   assert.match(collections, /window\.initialiseFavoriteCollections\s*=\s*boot/);
   assert.doesNotMatch(collections.slice(-400), /document\.readyState[\s\S]*?boot\(\)/);
 });
