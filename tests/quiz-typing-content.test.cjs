@@ -78,7 +78,7 @@ test("Intermediate Quiz typing content has 20 distinct questions per supported l
 });
 
 test("Intermediate Quiz answer keys remain server-side and are not copied into client assets", () => {
-  for (const file of ["index.html", "quiz-typing-practice.js", "data/typing/lesson-typed-practices.js"]) {
+  for (const file of ["index.html", "quiz.js", "quiz-typing-practice.js", "data/typing/lesson-typed-practices.js"]) {
     const content = fs.readFileSync(path.join(root, file), "utf8");
     assert.ok(!content.includes("u31-en-int-"), file + " must not contain Quiz answer seed IDs");
     assert.ok(!content.includes("u31-zh-int-"), file + " must not contain Quiz answer seed IDs");
@@ -98,9 +98,9 @@ test("Chinese Quiz feedback migration provides complete pinyin and sentence-typi
   assert.ok(migration.includes("We are going to the library to study tomorrow."));
 });
 test("Chinese sentence typing prompt uses full-sentence placeholder guidance", () => {
-  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes("isFullSentenceQuestion(q)"));
-  assert.ok(html.includes("Type the complete Chinese sentence"));
+  const quiz=fs.readFileSync(path.join(root,"quiz.js"),"utf8");
+  assert.ok(quiz.includes("isFullSentenceQuestion(q)"));
+  assert.ok(quiz.includes("Type the complete Chinese sentence"));
 });
 
 test("duplicate Quiz typing examples are replaced with distinct contexts", () => {
