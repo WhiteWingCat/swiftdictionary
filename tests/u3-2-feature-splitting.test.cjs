@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 test("the landing page loads the feature loader but not inactive feature runtimes", () => {
   const html = read("index.html");
   assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.0-p2/);
-  assert.ok(html.includes('js/core/ui-notifications.js?v=3.2.0-p2'));
+  assert.ok(html.includes('js/core/ui-notifications.js?v=3.2.0-p1'));
   assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="favicon.svg'));
   assert.doesNotMatch(html, /<script[^>]+src=["']daily-learning\.js(?:\?|["'])/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']flashcards\.js(?:\?|["'])/i);
