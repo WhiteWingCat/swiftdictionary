@@ -1,4 +1,4 @@
-name: SwiftDictionary U3.2 Feature-Splitting Preview Diagnostic
+name: SwiftDictionary U3.2 Runtime and Layout-Shift Diagnostics
 
 on:
   push:
@@ -7,13 +7,14 @@ on:
     paths:
       - .github/workflows/u3-2-feature-memory-diagnostic.yml
       - scripts/performance/capture-feature-memory.cjs
+      - scripts/performance/capture-layout-shifts.cjs
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: u3-2-feature-splitting-preview-diagnostic
+  group: u3-2-runtime-and-layout-shift-diagnostics
   cancel-in-progress: true
 
 jobs:
@@ -54,12 +55,21 @@ jobs:
       - name: Capture feature navigation and memory metrics
         env:
           SWIFT_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
-          OUTPUT_PATH: feature-memory-diagnostic.json
-        run: node scripts/performance/capture-feature-memory.cjs
+          OUTPUT_PATH: artifacts/preview-feature-memory-diagnostic.json
+        run: |
+          mkdir -p artifacts
+          node scripts/performance/capture-feature-memory.cjs
 
-      - name: Upload feature and memory diagnostic
+      - name: Capture desktop and mobile layout-shift sources
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          SWIFT_URL=https://swiftdictionary.pages.dev/ OUTPUT_PATH=artifacts/production-layout-shifts.json node scripts/performance/capture-layout-shifts.cjs
+          SWIFT_URL=https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/ OUTPUT_PATH=artifacts/preview-layout-shifts.json node scripts/performance/capture-layout-shifts.cjs
+
+      - name: Upload runtime and layout-shift diagnostics
         uses: actions/upload-artifact@v4
         with:
-          name: u3-2-feature-splitting-preview-diagnostic
-          path: feature-memory-diagnostic.json
+          name: u3-2-runtime-and-layout-shift-diagnostics
+          path: artifacts/
           retention-days: 30
