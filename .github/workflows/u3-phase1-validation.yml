@@ -32,6 +32,7 @@ on:
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
       - "tests/cloudflare-build-routing.sh"
+      - "tests/update-2-5-0/**"
       - ".github/workflows/u3-phase1-validation.yml"
   pull_request:
     branches:
@@ -54,6 +55,7 @@ on:
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
       - "tests/cloudflare-build-routing.sh"
+      - "tests/update-2-5-0/**"
       - ".github/workflows/u3-phase1-validation.yml"
   workflow_dispatch:
 
@@ -117,6 +119,8 @@ jobs:
           node --check data/malay-daily-learning.js
           node --check daily-learning.js
           node --check scripts/content/validation-core.mjs
+      - name: Validate Flashcards static and compatibility checks
+        run: node tests/update-2-5-0/check-flashcards-page.mjs
       - name: Validate Lesson typing interaction
         run: node --test tests/lesson-typing-practice.test.cjs
       - name: Validate secure Quiz typing integration
