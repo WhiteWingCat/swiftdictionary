@@ -96,9 +96,13 @@ async function capture(browser, profile) {
       const requestCountBefore = requests.length;
       const responseCountBefore = responses.length;
       const startedAt = Date.now();
+      let actionMs = null;
+      let visibleMs = null;
+      let settledMs = null;
       let error = null;
       try {
         await action();
+        actionMs = Date.now() - startedAt;
         // Each learning page has a one-time guide. Dismiss it in this disposable guest context
         // so subsequent feature navigation measures the page rather than a modal overlay.
         const guide = page.locator("#learningIntroBackdrop");
@@ -106,7 +110,9 @@ async function capture(browser, profile) {
           await page.locator("#learningIntroDismiss").click({ timeout: 3000 });
         }
         if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
-        await page.waitForTimeout(500);
+        visibleMs = Date.now() - startedAt;
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        settledMs = Date.now() - startedAt;
       } catch (e) {
         error = String(e);
       }
@@ -144,6 +150,9 @@ async function capture(browser, profile) {
       steps.push({
         name,
         elapsedMs,
+        actionMs,
+        visibleMs,
+        settledMs,
         requestEvents: requests.length - requestCountBefore,
         responseEvents: responses.length - responseCountBefore,
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
@@ -188,6 +197,43 @@ async function capture(browser, profile) {
       }
       await openPage("dictionary");
     }
+
+    const measureSearch = async (language, query) => {
+      const runs = [];
+      for (let run = 1; run <= 3; run++) {
+        await page.locator("#search").fill("");
+        await page.waitForTimeout(80);
+        const startedAt = Date.now();
+        let error = null;
+        try {
+          await page.locator("#search").fill(query, { timeout: 3000 });
+          await page.waitForFunction(needle => {
+            const words = [...document.querySelectorAll("#wordGrid .word-card .word-name")]
+              .map(node => String(node.textContent || "").trim().toLocaleLowerCase());
+            return words.some(word => word.includes(String(needle).toLocaleLowerCase()));
+          }, query, { timeout: 5000 });
+        } catch (e) {
+          error = String(e);
+        }
+        const elapsedMs = Date.now() - startedAt;
+        const resultCount = await page.locator("#wordGrid .word-card").count();
+        const matchedWords = await page.locator("#wordGrid .word-card .word-name").allTextContents();
+        runs.push({ run, elapsedMs, resultCount, matchedWords: matchedWords.slice(0, 8), error });
+      }
+      await page.locator("#search").fill("");
+      await page.waitForTimeout(80);
+      steps.push({ name: "dictionary-search-" + language, query, runs });
+    };
+
+    await page.locator("#courseSelect").selectOption("zh", { timeout: 3000 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await measureSearch("zh", "水");
+    await page.locator("#courseSelect").selectOption("ms", { timeout: 3000 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await measureSearch("ms", "air");
+    await page.locator("#courseSelect").selectOption("en", { timeout: 3000 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await measureSearch("en", "water");
 
     return {
       profile: profile.name,
