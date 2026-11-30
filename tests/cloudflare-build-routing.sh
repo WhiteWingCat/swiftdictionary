@@ -122,6 +122,10 @@ grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
+test -f quiz.js
+test -f quiz-typing-practice.js
+grep -Fq "$QUIZ_SCRIPT" js/core/feature-loader.js
+grep -Fq "$QUIZ_TYPING_SCRIPT" js/core/feature-loader.js
 test -f favicon.svg
 
 # Cross-environment mistakes and invalid keys must fail closed.
