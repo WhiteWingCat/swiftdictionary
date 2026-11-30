@@ -13,7 +13,7 @@ on:
     paths:
       - "index.html"
       - "age-gate.js"
-      - "tests/browser/u3-1-age-gate.spec.js"
+      - "tests/browser/**"
       - "build.sh"
       - "lessons-ui.css"
       - "daily-learning.js"
@@ -111,7 +111,7 @@ jobs:
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
 
   age-gate-browser:
-    name: Chromium 16+ age-gate accessibility and account-flow tests
+    name: Chromium feature-loading and account-flow browser regressions
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -126,7 +126,7 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install chromium
-      - name: Run 16+ age-gate browser tests
+      - name: Run all browser regression suites, including U3.2 lazy feature loading
         env:
           CI: "true"
-        run: npx playwright test tests/browser/u3-1-age-gate.spec.js --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test tests/browser --config=playwright.config.js --workers=1 --retries=0
