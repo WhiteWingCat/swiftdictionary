@@ -174,7 +174,23 @@ test("automatic What's New dialog preserves page geometry and does not lock body
     window.__swiftLayoutShifts = [];
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) {
-        if (!entry.hadRecentInput) window.__swiftLayoutShifts.push(entry.value);
+        if (entry.hadRecentInput) continue;
+        const rect = value => value ? {
+          x:value.x,y:value.y,width:value.width,height:value.height
+        } : null;
+        window.__swiftLayoutShifts.push({
+          value:entry.value,
+          sources:(entry.sources || []).map(source => ({
+            node:source.node ? {
+              tag:source.node.tagName,
+              id:source.node.id || "",
+              className:typeof source.node.className === "string" ? source.node.className.slice(0,120) : "",
+              text:(source.node.textContent || "").trim().slice(0,100)
+            } : null,
+            previousRect:rect(source.previousRect),
+            currentRect:rect(source.currentRect)
+          }))
+        });
       }
     }).observe({type:"layout-shift",buffered:true});
   });
@@ -192,12 +208,21 @@ test("automatic What's New dialog preserves page geometry and does not lock body
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")))).toBe(true);
   await expect(page.locator("#swiftReleaseBackdrop")).toHaveCount(0);
   await page.evaluate(() => document.fonts?.ready);
-  const before = await page.evaluate(() => ({
-    overflow:getComputedStyle(document.body).overflow,
-    innerWidth:window.innerWidth,
-    clientWidth:document.documentElement.clientWidth,
-    scrollY:window.scrollY,
-    shiftCount:(window.__swiftLayoutShifts || []).length
+  const before = await page.evaluate(() => {
+    const shifts=window.__swiftLayoutShifts || [];
+    return {
+      overflow:getComputedStyle(document.body).overflow,
+      innerWidth:window.innerWidth,
+      clientWidth:document.documentElement.clientWidth,
+      scrollY:window.scrollY,
+      shiftCount:shifts.length,
+      initialCls:shifts.reduce((sum,entry)=>sum+entry.value,0),
+      initialSources:shifts.flatMap(entry=>entry.sources || []).slice(0,12)
+    };
+  });
+  console.log("U3.2 initial layout-shift diagnostics", JSON.stringify({
+    cls:before.initialCls,
+    sources:before.initialSources
   }));
   await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible({timeout:5000});
   await page.waitForTimeout(900);
@@ -206,7 +231,7 @@ test("automatic What's New dialog preserves page geometry and does not lock body
     innerWidth:window.innerWidth,
     clientWidth:document.documentElement.clientWidth,
     scrollY:window.scrollY,
-    cls:(window.__swiftLayoutShifts || []).slice(start).reduce((sum,value)=>sum+value,0)
+    cls:(window.__swiftLayoutShifts || []).slice(start).reduce((sum,entry)=>sum+entry.value,0)
   }), before.shiftCount);
   expect(after.overflow).not.toBe("hidden");
   expect(after.innerWidth).toBe(before.innerWidth);
