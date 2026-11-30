@@ -3,7 +3,7 @@
 **Date:** 2026-11-30  
 **Status:** Phase 1 architecture design complete; implementation remains on an isolated application feature branch and has not started.  
 **Production baseline:** `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`  
-**Measurement source:** Verified Lighthouse runs #46343060573 and #46343283010.
+**Measurement source:** Twelve-run Lighthouse baseline plus Playwright cold/warm, feature-navigation, course-switch, memory, dictionary-search and cache-header diagnostics; see the expanded Phase 0 archive.
 
 ## 1. Design objective
 
@@ -15,13 +15,13 @@ This is an incremental refactor of the existing static Cloudflare Pages applicat
 
 The verified six-run cold-load baseline shows:
 
-- 57 network requests, including 51 script requests; scripts account for approximately 1.56 MB of the ~1.81 MB initial transfer.
+- Twelve cold Lighthouse runs per profile recorded 57 requests, including 51 script requests; scripts account for approximately 1.56 MB of the ~1.81 MB initial transfer. Mobile LCP p50/p75 is 5.13/6.13 seconds, and desktop CLS is 0.77 in all runs.
 - The page eagerly references all three languages' dictionaries, lesson catalogues, learning-support overlays, Chinese character/flashcard data, and feature runtimes.
 - `index.html` contains a ~288.8 KB inline application script with ~132 top-level function declarations.
 - That inline script's approximate logical segments are: dictionary/shared initialization 103.1 KB; Lessons 38.9 KB; navigation/Dashboard/shared 73.9 KB; Quiz 49.9 KB; learning introductions 23.0 KB.
 - Separate feature runtimes are already present: `daily-learning.js` (~197.5 KB raw), `flashcards.js` (~115.4 KB), and `favorite-collections.js` (~46.0 KB).
 - The inline application code uses top-level `const`/`let` lexical bindings and feature scripts such as Daily Learning/Flashcards refer to shared identifiers including `course`, `currentUser`, `supabaseClient`, and `showPage`. This is a material compatibility constraint for splitting.
-- The HTML currently loads Supabase JS, Hanzi Writer, account/auth helpers, language registries, all feature helpers, and the language/feature content scripts before the learner opens those pages.
+- The HTML currently loads Supabase JS, Hanzi Writer, account/auth helpers, language registries, all feature helpers, and the language/feature content scripts before the learner opens those pages. Playwright confirmed that opening Lessons, Quiz and Flashcards and switching course/translation generate no new requests; the feature and language payloads are already present.
 
 The sizes above are raw source sizes unless explicitly labelled as transfer measurements. Do not add raw sizes and describe them as network savings.
 
@@ -152,12 +152,13 @@ Do not remove the existing script tags until their replacement loader path and f
 
 ## 9. Known baseline issues to address alongside implementation
 
-1. Desktop CLS is 0.77 in all six baseline runs. Lighthouse identifies `body > main.wrap` as the main shifted element. A trace-backed root-cause investigation is required before changing layout code.
-2. Mobile LCP median is 5.65 s; the hero banner is the LCP element and the first trace breakdown attributes most of the delay to discovery/load delay and render delay.
-3. Initial transfer is ~1.81 MB with 51 script requests; non-active language/feature catalogues are eagerly fetched.
-4. The browser's automatic `/favicon.ico` request receives the HTML fallback (~117 KB, `text/html`). Add a real icon asset and explicit link.
-5. Sampled HTML/JS/CSS responses use `Cache-Control: public, max-age=0, must-revalidate`. Establish a versioned immutable policy for assets while keeping HTML revalidated and user data private.
+1. Desktop CLS is 0.77 in all twelve Lighthouse runs. Lighthouse identifies `body > main.wrap` as the dominant shifted element. The trace records a large main-content reflow, but the initiating DOM mutation still needs a targeted root-cause investigation before changing layout code.
+2. Mobile LCP p50/p75 is 5.13/6.13 seconds; the hero banner is the LCP element. Lighthouse estimates render-blocking savings of about 1.09 seconds mobile and 0.98 seconds desktop.
+3. Initial transfer is ~1.81 MB across 57 requests, including 51 scripts. The largest eager packages include Malay support translations, English dictionary, Malay dictionary translations and Chinese Flashcards. Feature/course navigation causes no additional requests, confirming that these packages are currently eager.
+4. The browser's automatic `/favicon.ico` request receives the HTML fallback (~114.5 KiB, `text/html`). Add a real favicon asset and explicit link.
+5. Large public JS/content responses use `Cache-Control: public, max-age=0, must-revalidate`, ETags and Brotli. Warm reloads revalidate 52 resources (304) and transfer ~15.9 KB. Establish a versioned immutable policy for assets while keeping HTML revalidated and user data private.
+6. Constrained-mobile Playwright tests show 27–49 ms dictionary search by language? Search p50 is 59 ms Chinese, 49 ms Malay and 39 ms English; repeated feature/course switching did not produce sustained JS-heap growth. The JS heap was 31.2 MB after forced GC. These are synthetic Chromium measurements, not physical-device memory.
 
 ## 10. Phase 1 completion
 
-The module map, loading lifecycle, retry/error contract, privacy boundary, rollback path and test acceptance scenarios are now defined. This completes Phase 1 design. Application changes begin in a separate feature branch under Phase 2; no production source or Supabase data has been changed by this design work.
+The module map, loading lifecycle, retry/error contract, privacy boundary, rollback path and test acceptance scenarios are now defined. This completes Phase 1 design. The expanded twelve-run and Playwright baseline is recorded in `docs/conversation-archive/2026-11-30-u3-2-phase-0-expanded-measurements.md`. Application changes begin in a separate feature branch under Phase 2; no production source or Supabase data has been changed by the design work.
