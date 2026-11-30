@@ -6,6 +6,7 @@ on:
       - perf/u3.2-feature-splitting
     paths:
       - .github/workflows/u3-2-production-runtime-diagnostic.yml
+      - scripts/performance/capture-feature-memory.cjs
   workflow_dispatch:
 
 permissions:
