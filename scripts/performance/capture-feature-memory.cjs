@@ -38,7 +38,7 @@ async function capture(browser, profile) {
       let error = null;
       try {
         await action();
-        if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 10000 });
+        if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
         await page.waitForTimeout(500);
       } catch (e) {
         error = String(e);
@@ -95,15 +95,16 @@ async function capture(browser, profile) {
       await page.locator('[data-page="flashcards"]').click();
     }, "#flashcardsPage:not([hidden])");
 
-    await snapshot("open-dashboard", async () => {
+    // Signed-out users are intentionally redirected away from account-only pages.
+    await snapshot("guest-dashboard-redirect", async () => {
       await page.locator("#accountButton").click();
       await page.locator("#menuProfile").click();
-    }, "#profilePage:not([hidden])");
+    });
 
-    await snapshot("open-preferences", async () => {
+    await snapshot("guest-preferences-redirect", async () => {
       await page.locator("#accountButton").click();
       await page.locator("#menuPreferences").click();
-    }, "#preferencesPage:not([hidden])");
+    });
 
     for (const course of ["zh", "ms", "en"]) {
       await snapshot("select-course-" + course, async () => {
