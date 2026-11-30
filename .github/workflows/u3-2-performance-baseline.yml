@@ -17,6 +17,7 @@ on:
       - _headers
       - _redirects
       - build.sh
+      - .github/workflows/u3-2-performance-baseline.yml
   workflow_dispatch:
 
 permissions:
