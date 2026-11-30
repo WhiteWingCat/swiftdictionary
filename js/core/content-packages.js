@@ -112,7 +112,7 @@
           const translations = content.lessons?.translations || {};
           return Object.freeze({
             permanent:adaptLegacyRecords(content.lessons?.permanent,code,contentVersion),
-            translations:window.SWIFT_TRANSLATION_REGISTRY
+            translations:window.SWIFT_TRANSLATION_REGISTRY && (input.translationLanguageCode || (code === "en" ? "zh" : "en")) !== code
               ? window.SWIFT_TRANSLATION_REGISTRY.registerLegacyMap({
                   translations,
                   sourceLanguageCode:code,
