@@ -72,6 +72,7 @@ test("rejects a duplicate typed-question ID across lesson units", () => {
 test("Lesson renderer wires the typed mode behind the language readiness gate", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
+  const contentLoader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const lessons = fs.readFileSync("lessons.js", "utf8");
   const css = fs.readFileSync("lessons-ui.css", "utf8");
   const build = fs.readFileSync("build.sh", "utf8");
@@ -81,7 +82,8 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
   assert.ok(lessons.includes('class="lesson-typed-answer"'));
   assert.ok(lessons.includes("check-lesson-typed-answer"));
   assert.ok(lessons.includes('lessonTypedText(q,"prompt").split("{{blank}}")'));
-  assert.ok(html.includes("lesson-typed-translations.js"));
+  assert.ok(contentLoader.includes("data/typing/lesson-typed-translations.js?v="));
+  assert.ok(!html.includes("data/typing/lesson-typed-translations.js"), "typing translations must remain lazy-loaded outside the initial shell");
   assert.ok(lessons.includes("function lessonTypedText(q,field)"));
   assert.ok(lessons.includes("lessonRenderText(hintText)"));
   assert.ok(lessons.includes('questionCount=practice.length+typedPractice.length'));
