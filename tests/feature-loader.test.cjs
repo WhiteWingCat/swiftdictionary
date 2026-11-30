@@ -65,6 +65,7 @@ test("a failed script can be retried without duplicating a successful feature lo
   assert.equal(firstScript.removed, true);
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 2);
   harness.appended[1].onload();
   await retry;
