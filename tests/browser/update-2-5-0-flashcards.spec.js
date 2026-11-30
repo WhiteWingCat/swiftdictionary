@@ -724,26 +724,10 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
-  console.log("[Flashcards style runtime diagnostic]",JSON.stringify(await page.evaluate(()=>{
-    const style=document.getElementById("flashcardsStyles");
-    const sheet=style?.sheet;
-    let ruleCount=null;
-    try{ruleCount=sheet?.cssRules?.length??null;}catch(error){ruleCount=String(error);}
-    return {
-      styleNodePresent:Boolean(style),
-      styleTextLength:style?.textContent?.length??0,
-      styleDisabled:sheet?.disabled??null,
-      styleRuleCount:ruleCount,
-      panel:(()=>{
-        const panel=document.querySelector("#flashcardsPage .flash-home > .flash-section");
-        if(!panel)return null;
-        const computed=getComputedStyle(panel);
-        const relevant=[...(sheet?.cssRules||[])].filter(rule=>rule.selectorText?.includes(".flash-home > .flash-section")).map(rule=>({selector:rule.selectorText,cssText:rule.style?.cssText||""}));
-        return {matches:panel.matches("#flashcardsPage .flash-home > .flash-section:not(.learning-auth-card)"),closestPage:panel.closest("#flashcardsPage")===document.getElementById("flashcardsPage"),classes:panel.className,radius:computed.borderRadius,background:computed.backgroundImage,shadow:computed.boxShadow,relevantRules:relevant};
-      })(),
-      pageId:document.getElementById("flashcardsPage")?.id||null
-    };
-  })));
+  await expect.poll(async()=>page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.length===3&&nodes.every(node=>{
+    const style=getComputedStyle(node);
+    return style.borderRadius==="21px"&&style.backgroundImage.includes("linear-gradient")&&style.boxShadow!=="none";
+  })),{timeout:5000}).toBe(true);
   const panelStyles=await page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.map(node=>{
     const style=getComputedStyle(node);
     return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
