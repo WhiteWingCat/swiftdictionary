@@ -322,7 +322,7 @@ Compared with the Phase 0 production baseline in Section 11, the latest preview 
 
 ### Runtime and layout diagnostics
 
-The matching preview runtime diagnostic is [46415113853](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113853), and the layout trace is [46415113913](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113913). The runtime diagnostic completed successfully:
+The matching preview runtime diagnostic is [46415113853](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113853); it contains both the production and preview layout-shift traces and completed successfully. The separate mobile CLS workflow [46415113913](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113913) failed before collecting traces because it waited for a different preview build-revision marker (`u3.2-feature-splitting-cls-reserve-01`) than the actual deployed marker (`u3.2-lesson-translation-target-fix-01`). It is not used as measurement evidence. The successful runtime diagnostic reports:
 - Desktop cold: ~374 KB transfer, ~1.65 MB decoded resource data, ~3.90 MB JS heap after explicit GC, 2 long tasks / 134 ms.
 - Mobile cold: ~374 KB transfer, ~1.65 MB decoded resource data, ~3.93 MB JS heap after explicit GC, 1 long task / 63 ms.
 - Warm repeat transfer was 6.3 KB on both profiles. Post-GC heap was ~4.01 MB desktop and ~4.05 MB mobile after the warm load.
