@@ -1,7 +1,7 @@
 # SwiftDictionary Update 3.2 — Application Shell and Module Boundary Design
 
 **Date:** 2026-11-30  
-**Status:** Phase 1 architecture design complete; implementation remains on an isolated application feature branch and has not started.  
+**Status:** Phase 1 architecture design and Phase 2 feature-level code splitting are complete on an isolated application feature branch. Phase 3 language/content lazy loading remains in progress/next.  
 **Production baseline:** `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`  
 **Measurement source:** Twelve-run Lighthouse baseline plus Playwright cold/warm, feature-navigation, course-switch, memory, dictionary-search and cache-header diagnostics; see the expanded Phase 0 archive.
 
@@ -152,13 +152,33 @@ Do not remove the existing script tags until their replacement loader path and f
 
 ## 9. Known baseline issues to address alongside implementation
 
-1. Desktop CLS is 0.77 in all twelve Lighthouse runs. Lighthouse identifies `body > main.wrap` as the dominant shifted element. The trace records a large main-content reflow, but the initiating DOM mutation still needs a targeted root-cause investigation before changing layout code.
-2. Mobile LCP p50/p75 is 5.13/6.13 seconds; the hero banner is the LCP element. Lighthouse estimates render-blocking savings of about 1.09 seconds mobile and 0.98 seconds desktop.
+1. The Phase 0 production baseline recorded desktop CLS 0.77 in all twelve Lighthouse runs. The Phase 2 preview now reserves Dictionary geometry; repeated preview Lighthouse reports CLS 0, and a separate same-script trace measured production desktop CLS 0.19091 versus preview 0.000349. The remaining tiny preview movement is in `.top-actions` width, not the main Dictionary content.
+2. The Phase 0 mobile LCP p50/p75 was 5.13/6.13 seconds; the hero banner was the LCP element. Phase 2 preview p50/p75 is 3.81/4.75 seconds. The hero remains the likely LCP target for later render-priority work; Phase 3 should first reduce eager language payload and JS work.
 3. Initial transfer is ~1.81 MB across 57 requests, including 51 scripts. The largest eager packages include Malay support translations, English dictionary, Malay dictionary translations and Chinese Flashcards. Feature/course navigation causes no additional requests, confirming that these packages are currently eager.
-4. The browser's automatic `/favicon.ico` request receives the HTML fallback (~114.5 KiB, `text/html`). Add a real favicon asset and explicit link.
+4. The initial automatic `/favicon.ico` request received the HTML fallback (~114.5 KiB, `text/html`). Phase 2 added a real favicon asset and explicit link; verify the deployed production response during release validation.
 5. Large public JS/content responses use `Cache-Control: public, max-age=0, must-revalidate`, ETags and Brotli. Warm reloads revalidate 52 resources (304) and transfer ~15.9 KB. Establish a versioned immutable policy for assets while keeping HTML revalidated and user data private.
 6. Constrained-mobile Playwright search p50 is 59 ms Chinese, 49 ms Malay and 39 ms English; repeated feature/course switching did not produce sustained JS-heap growth. The JS heap was 31.2 MB after forced GC. These are synthetic Chromium measurements, not physical-device memory.
 
 ## 10. Phase 1 completion
 
 The module map, loading lifecycle, retry/error contract, privacy boundary, rollback path and test acceptance scenarios are now defined. This completes Phase 1 design. The expanded twelve-run and Playwright baseline is recorded in `docs/conversation-archive/2026-11-30-u3-2-phase-0-expanded-measurements.md`. Application changes begin in a separate feature branch under Phase 2; no production source or Supabase data has been changed by the design work.
+
+
+## 11. Phase 2 implementation and validation
+
+Feature-level code splitting is implemented on `perf/u3.2-feature-splitting` (latest revision `9d32f7256c72bdb2c062c92cc47c023dec3ce0a2`). The branch remains isolated and has not been merged.
+
+The feature loader provides one shared in-flight Promise per feature, ordered script dependencies, stylesheet reuse, retryable script failures, inline load-error UI and route-generation guards. Lessons, Daily Learning, Quiz, Flashcards/Games and Favorite Collections are loaded on demand; Hanzi Writer is deferred until a stroke-order interaction. Quiz and Lessons runtime code has been extracted from the inline application script. A Dictionary geometry placeholder and explicit favicon link were also added.
+
+Validation:
+- Browser regressions: 115 passed, 26 skipped, 0 failed.
+- Architecture/content tests: 191 passed, 0 failed.
+- Lesson typing: 13 passed; Quiz typing: 19 passed.
+- Twelve-run Lighthouse preview comparison succeeded. Mobile p50/p75 Performance score 74/83, LCP 3.81/4.75 s, TBT 362/415.5 ms, CLS 0/0, 50 requests and about 1.55 MB. Desktop p50/p75 Performance score 93/94, LCP 1.47/1.57 s, TBT 11/11 ms, CLS 0/0, 50 requests and about 1.55 MB.
+- These are isolated Pages preview lab results, not production release measurements. The Phase 0 production baseline was 57 requests and about 1.81 MB. Separate workflow runs indicate a directional reduction of about 14% in initial byte weight and seven requests.
+- Runtime diagnostics found feature activation about 120–304 ms on first measured load and 18–81 ms on warm repeat navigation. Forced-GC JS heap stayed around 10.6–10.9 MB during the short feature-navigation sequence; no sustained growth was observed. This is synthetic Chromium JS heap, not full process memory.
+- Preview HTML/scripts still use `Cache-Control: public, max-age=0, must-revalidate`, Brotli and ETags; cache policy work remains for Phase 5.
+
+The content-loader and incremental package-merge foundations are implemented and unit-tested, but they are not yet wired into the live page startup. The page still eagerly loads all language data scripts and uses the legacy bootstrap. Phase 3 must integrate the loader, remove eager language data and legacy bootstrap only after all course/translation and feature regressions pass.
+
+No production source, production Supabase or production data was modified. No migration is expected for Phase 2.
