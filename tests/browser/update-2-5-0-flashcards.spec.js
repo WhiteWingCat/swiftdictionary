@@ -135,6 +135,8 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await expect(page.locator("#dashboardTabFavourites")).toBeVisible();
 
   const favoriteDisclosure = page.locator("#dashboardTabFavourites details").first();
@@ -166,6 +168,8 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   await page.evaluate(()=>{
     document.querySelector("#dashboardDailyHistory").innerHTML=
@@ -181,7 +185,8 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
       '<button type="button" data-dashboard-daily-activity-review="true" data-activity-type="daily_topic" data-content-id="topic-present-perfect-01" data-topic-id="verb-tenses" data-difficulty="intermediate" data-language-code="en">Review activity</button>';
   });
   await page.locator("[data-dashboard-daily-activity-review]").click();
-  await expect(page.locator("#dailyActivityReader")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#dailyActivityReader")).toBeVisible({ timeout: 20000 });
   await expect(page.locator("#dailyActivityReader")).toContainText("Past simple or present perfect?");
   await expect(page.locator("#profilePage")).toBeVisible();
   expect(new URL(page.url()).hash).toBe("#profile");
@@ -195,6 +200,8 @@ test("Chinese permanent lesson Daily History review uses the Chinese lesson cata
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   await page.evaluate(()=>{
     document.querySelector("#dashboardDailyHistory").innerHTML=
@@ -422,6 +429,8 @@ test("Mixed Recall starts as a mixed session and records mode-specific weak answ
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   const historyReview=page.locator("[data-dashboard-flashcard-review-game]");
   await expect(historyReview).toBeVisible();
@@ -524,6 +533,8 @@ test("Dashboard Flashcard statistics load and Weak Memory opens without leaving 
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="progress"]').click();
   await expect(page.locator("#profileContent #allowanceDetails")).toBeVisible();
   await page.locator('[data-dashboard-tab="analytics"]').click();
