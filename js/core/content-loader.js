@@ -141,6 +141,18 @@
     return Array.isArray(window.SWIFT_MALAY_DICTIONARY) ? window.SWIFT_MALAY_DICTIONARY : [];
   }
 
+  function lessonTranslations(code, translationCode) {
+    if (code === translationCode) return {};
+    if (code === "en" && translationCode === "zh") {
+      return window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
+    }
+    if ((code === "en" || code === "zh") && translationCode === "ms") {
+      return window.SWIFT_LESSON_TRANSLATIONS_MS?.[code] || {};
+    }
+    // Chinese and Malay lesson records carry their own embedded en/zh fields.
+    return {};
+  }
+
   function mergePackage(code, feature, translationCode) {
     const api = packages();
     if (!api?.mergePackage) throw new Error("The language content-package registry is unavailable.");
@@ -168,7 +180,7 @@
         : Object.values(source || {}).flatMap(items => Array.isArray(items) ? items : []);
       content.lessons = {
         permanent,
-        translations: code === "en" ? (window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {}) : {}
+        translations: lessonTranslations(code, translationCode)
       };
     } else if (feature === "dailyLearning" && code !== "en") {
       const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING : window.SWIFT_MALAY_DAILY_LEARNING;
