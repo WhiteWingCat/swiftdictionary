@@ -107,10 +107,11 @@ test("Lesson typing prompts use distinct contextual examples", () => {
 
 test("Chinese Lessons and Quiz descriptions recommend a Chinese keyboard", () => {
   const html=fs.readFileSync("index.html","utf8");
+  const quiz=fs.readFileSync("quiz.js","utf8");
   assert.ok(html.includes("通过讲解、例句和练习学习中文。建议使用中文键盘。"));
   assert.ok(html.includes("Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."));
-  assert.ok(html.includes("通过不同主题的问题练习中文。建议使用中文键盘。"));
-  assert.ok(html.includes("Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended."));
+  assert.ok(quiz.includes("通过不同主题的问题练习中文。建议使用中文键盘。"));
+  assert.ok(quiz.includes("Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended."));
 });
 
 
