@@ -177,7 +177,7 @@ test("Lessons and Daily Learning share one in-flight stylesheet request", async 
   const firstScripts = harness.appended.filter(asset => asset.tagName === "script");
   assert.equal(firstScripts.length, 2);
   const lessonTyping = firstScripts.find(asset => asset.src === "lesson-typing-practice.js?v=3.1.0-p3");
-  const dailyScript = firstScripts.find(asset => asset.src === "daily-learning.js?v=3.2.0-p1");
+  const dailyScript = firstScripts.find(asset => asset.src === "daily-learning.js?v=3.2.0-p2");
   assert.ok(lessonTyping);
   assert.ok(dailyScript);
   lessonTyping.__finished = true;
