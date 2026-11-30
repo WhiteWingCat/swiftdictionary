@@ -12,6 +12,19 @@ async function capture(browser, profile) {
     hasTouch: profile.isMobile
   });
   const page = await context.newPage();
+  const browserErrors = [];
+  page.on("console", message => {
+    if (message.type() === "error") browserErrors.push({
+      type:"console",
+      text:message.text(),
+      location:message.location()
+    });
+  });
+  page.on("pageerror", error => browserErrors.push({
+    type:"pageerror",
+    text:error.message,
+    stack:error.stack || null
+  }));
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Performance.enable");
@@ -191,6 +204,7 @@ async function capture(browser, profile) {
       const cdpBefore = await getCdpMetrics();
       const requestCountBefore = requests.length;
       const responseCountBefore = responses.length;
+      const browserErrorStart = browserErrors.length;
       const startedAt = Date.now();
       let actionMs = null;
       let visibleMs = null;
@@ -270,6 +284,7 @@ async function capture(browser, profile) {
         featureReadyMsByName,
         requestEvents: requests.length - requestCountBefore,
         responseEvents: responses.length - responseCountBefore,
+        browserErrors: browserErrors.slice(browserErrorStart),
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
         requestUrls: requests.slice(requestCountBefore).map(item => item.url),
         completedNetworkResponses: stepNetworkLoads.length,
@@ -414,7 +429,8 @@ async function capture(browser, profile) {
         warmStatusCounts: warmResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {}),
         warmResponseHeaders: warmResponses
       },
-      steps
+      steps,
+      browserErrors
     };
   } catch (error) {
     return { profile: profile.name, error: String(error), steps };
