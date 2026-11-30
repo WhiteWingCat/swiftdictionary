@@ -335,3 +335,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 
 - [2026-11-29 — U3.1 Live Quiz migration and release authorization](2026-11-29-u3-1-age-gate-and-production-account-deletion-rollout.md) — follow-up recording owner merge approval, all 23 remaining Live Quiz-typing migrations, 441 approved questions and 441 private answer keys, exact migration-version alignment, staging QA exemption cleanup, CI compatibility-test fixes, README/What's New updates and outstanding privacy/deletion/PostgREST caveats.
+
+
+- [2026-11-30 — Update 3.1 completion confirmation](2026-11-30-update-3-1-completion.md) — owner confirms U3.1.2 and Chinese Daily Application are working; records overall Update 3.1 complete and closes the release scope.
