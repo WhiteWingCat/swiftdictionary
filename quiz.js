@@ -3,8 +3,8 @@
 // Update 2.4.0 Quiz frontend. All question data and answer keys are served
     // by authenticated RPCs; the browser never queries the private Quiz tables.
     const quizDifficultyLabels = {beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
-    const quizMalaySupport=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.quiz||{};
-    function quizMalayQuestion(q,learningCode){return quizMalaySupport[learningCode||"en"]?.[q?.question_id]||null;}
+    const quizMalaySupport=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.quiz||{};
+    function quizMalayQuestion(q,learningCode){return quizMalaySupport()[learningCode||"en"]?.[q?.question_id]||null;}
     function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
     function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
     function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}
