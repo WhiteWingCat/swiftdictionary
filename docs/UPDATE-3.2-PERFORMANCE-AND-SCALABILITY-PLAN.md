@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phase 0 complete — static architecture audit, six-run mobile/desktop Lighthouse baseline, and deployed response-header sampling verified. Phase 1 architecture design is underway.  
+**Status:** Phase 0 complete — static architecture audit, six-run mobile/desktop Lighthouse baseline, and deployed response-header sampling verified. Phase 1 application-shell/module-boundary design is complete; Phase 2 feature extraction is next.  
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -158,3 +158,19 @@ The desktop CLS result is consistently severe and is a high-priority regression 
 **Initial evidence-based priorities:** (1) investigate and correct desktop layout shift; (2) reduce eager initial language/feature payload and parser-blocking script work; (3) improve mobile LCP and startup; (4) define immutable-versioned asset caching while keeping HTML revalidated and all account-specific responses private; (5) add a real favicon asset to eliminate the HTML fallback request. Numeric release targets should be set after Phase 1's feature-specific scenarios and the first optimization slice establish comparable measurements.
 
 No application source, production `main`, Supabase project, production data or deployment settings were modified by the baseline run.
+
+## 12. Phase 1 architecture design completed (2026-11-30)
+
+The detailed module map and loading contract are in `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`; the decision record is archived in `docs/conversation-archive/2026-11-30-u3-2-phase-1-architecture.md`.
+
+Phase 1 design confirms:
+- Keep a small eager shell for routing, shared course/translation preferences, Supabase auth/session ownership, the 16+ gate and shared UI services.
+- Establish lazy boundaries for Dictionary, Lessons, Daily Learning, Quiz, Games and Dashboard/Profile/Collections.
+- Start with classic-script-compatible loading because the current inline application script and feature scripts share top-level lexical bindings. Do not convert to ES modules or rewrite the app wholesale during the first extraction.
+- Use one idempotent in-flight load per feature, sequential dependencies, explicit loading/error/retry states, route-generation guards, one-time activation, and deterministic listener/observer/timer cleanup.
+- Keep private account data and Quiz answer evaluation server-side; public static packages contain only public learning content.
+- Keep code splitting separate from Phase 3 content/data loading. The first implementation must not claim language data is lazy-loaded until network evidence confirms it.
+- Preserve current route hashes, DOM IDs, dictionary-free/unlimited access, account isolation, all three current course languages and existing feature behaviour.
+- No database migration is expected for the feature-loading refactor.
+
+**Phase 1 status:** design and rollback/acceptance contracts complete. **Next:** Phase 2 implementation on a focused feature branch, with a reversible first slice and browser regression before proceeding to the next feature. No application source, production main, Supabase project or deployment settings were changed by the design work.
