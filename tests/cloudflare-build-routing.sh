@@ -3,16 +3,21 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# U2.9.1 regression: Collections must load explicitly after the main app.
-COLLECTION_TAG='<script src="favorite-collections.js?v=2.9.1"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || ! grep -Fq "$COLLECTION_TAG" "$ROOT/index.html"; then
-  echo "ERROR: Dashboard Collections is not explicitly included in index.html" >&2
+# U2.9.1/U3.2 regression: Collections remains a production runtime, but is
+# requested through the feature loader only after the signed-in Profile route.
+COLLECTION_SCRIPT='favorite-collections.js?v=3.2.0-p1'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.0-p1"></script>'
+if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html"; then
+  echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
+  exit 1
+fi
+if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html"; then
+  echo "ERROR: Dashboard Collections is still eagerly downloaded" >&2
   exit 1
 fi
 account_line="$(grep -nF '<script src="account-deletion.js' "$ROOT/index.html" | tail -n1 | cut -d: -f1)"
-collections_line="$(grep -nF "$COLLECTION_TAG" "$ROOT/index.html" | tail -n1 | cut -d: -f1)"
-if [[ -z "$account_line" || -z "$collections_line" || "$collections_line" -le "$account_line" ]]; then
-  echo "ERROR: Collections must load after the main app and account-deletion script" >&2
+if [[ -z "$account_line" ]]; then
+  echo "ERROR: account-deletion.js must remain in the shared application shell" >&2
   exit 1
 fi
 if grep -q 'loadFavoriteCollections\|swiftFavoriteCollectionsScript' "$ROOT/supabase-config.js"; then
@@ -25,6 +30,9 @@ trap 'rm -rf "$TMP"' EXIT
 cp "$ROOT/build.sh" "$TMP/build.sh"
 cp "$ROOT/index.html" "$TMP/index.html"
 cp "$ROOT/favorite-collections.js" "$TMP/favorite-collections.js"
+mkdir -p "$TMP/js/core"
+cp "$ROOT/js/core/feature-loader.js" "$TMP/js/core/feature-loader.js"
+cp "$ROOT/favicon.svg" "$TMP/favicon.svg"
 cp "$ROOT/mock-testing.js" "$TMP/mock-testing.js"
 cp "$ROOT/README.md" "$TMP/README.md"
 cp "$ROOT/playwright.config.js" "$TMP/playwright.config.js"
@@ -71,8 +79,11 @@ test -f mock-testing.js
 grep -q 'mock-testing.js' index.html
 test -d content && test -d tests && test -d scripts && test -d supabase && test -d docs && test -d .github
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
-grep -Fq "$COLLECTION_TAG" index.html
+grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
+test -f js/core/feature-loader.js
+test -f favicon.svg
 if grep -q 'favorite-collections.js' supabase-config.js; then
   echo "ERROR: generated preview config should not load Collections" >&2
   exit 1
@@ -97,7 +108,11 @@ done
 test -f ARPHICPL.TXT
 test -f THIRD_PARTY_NOTICES.md
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
-grep -Fq "$COLLECTION_TAG" index.html
+grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FEATURE_LOADER_TAG" index.html
+test -f favorite-collections.js
+test -f js/core/feature-loader.js
+test -f favicon.svg
 
 # Cross-environment mistakes and invalid keys must fail closed.
 if env CF_PAGES=1 CF_PAGES_BRANCH=main \
