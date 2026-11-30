@@ -96,13 +96,13 @@ async function capture(browser, profile) {
     };
   };
   try {
+    const coldNetworkStart = networkLoads.length;
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
     await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(500);
 
-    const collectLoad = async label => {
-      const networkStart = networkLoads.length;
+    const collectLoad = async (label, networkStart) => {
       const metrics = await page.evaluate(async label => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
@@ -164,7 +164,7 @@ async function capture(browser, profile) {
       };
     };
 
-    const cold = await collectLoad("cold");
+    const cold = await collectLoad("cold", coldNetworkStart);
     const coldResponses = responses.slice();
 
     // Dismiss the one-time What's New overlay in this isolated, unauthenticated browser context.
@@ -174,13 +174,14 @@ async function capture(browser, profile) {
       await page.waitForTimeout(250);
     } catch {}
 
+    const warmNetworkStart = networkLoads.length;
     const warmRequestStart = requests.length;
     const warmResponseStart = responses.length;
     await page.reload({ waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
     await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(500);
-    const warm = await collectLoad("warm");
+    const warm = await collectLoad("warm", warmNetworkStart);
     const warmRequests = requests.slice(warmRequestStart);
     const warmResponses = responses.slice(warmResponseStart);
 
@@ -195,6 +196,7 @@ async function capture(browser, profile) {
       let visibleMs = null;
       let settledMs = null;
       let featureReadyMs = null;
+      let featureLoaderAvailable = false;
       let error = null;
       try {
         await action();
@@ -208,8 +210,11 @@ async function capture(browser, profile) {
         if (visibleSelector) await page.waitForSelector(visibleSelector, { state: "visible", timeout: 3000 });
         visibleMs = Date.now() - startedAt;
         if (featureName) {
-          await page.waitForFunction(name => window.SwiftDictionaryFeatureLoader?.isLoaded(name) === true, featureName, { timeout: 15000 });
-          featureReadyMs = Date.now() - startedAt;
+          featureLoaderAvailable = await page.evaluate(() => typeof window.SwiftDictionaryFeatureLoader?.isLoaded === "function");
+          if (featureLoaderAvailable) {
+            await page.waitForFunction(name => window.SwiftDictionaryFeatureLoader?.isLoaded(name) === true, featureName, { timeout: 15000 });
+            featureReadyMs = Date.now() - startedAt;
+          }
         }
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         settledMs = Date.now() - startedAt;
@@ -257,6 +262,7 @@ async function capture(browser, profile) {
         visibleMs,
         settledMs,
         featureName,
+        featureLoaderAvailable,
         featureReadyMs,
         requestEvents: requests.length - requestCountBefore,
         responseEvents: responses.length - responseCountBefore,
