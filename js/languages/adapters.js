@@ -12,7 +12,8 @@
   const english = {
     locale:"en", script:"Latn", gridMode:"word", pronunciationLabel:"IPA", morphology:"english", flashcardModes:["word","definition","mixed","sentence"], flashcardCardSets:["all","common","nouns","verbs","adjectives","adverbs","phrases","terms"],
     normaliseSearch(value) { return normalise(value).toLocaleLowerCase("en").replace(/\s+/g," "); },
-    matchesSearch(entry, query) { return !query || this.normaliseSearch(entry?.word).includes(this.normaliseSearch(query)); },
+    searchFields(entry) { return [entry?.word]; },
+    matchesSearch(entry, query) { const q=this.normaliseSearch(query); return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q)); },
     matchesGridEntry(entry) { return Boolean(entry && typeof entry.word === "string" && entry.word.trim()); },
     sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"en"); },
     displayPronunciation(entry) { return entry?.phonetic || ""; },
@@ -21,10 +22,10 @@
   const chinese = {
     locale:"zh-CN", script:"Hans", gridMode:"single-han", pronunciationLabel:"Pinyin", morphology:"chinese", flashcardModes:["word","definition","translation","sentence"], flashcardCardSets:["all","characters","vocabulary","phrases"],
     normaliseSearch(value) { return normalise(value).normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase("zh-CN").replace(/[\s\p{P}\p{S}]+/gu,""); },
+    searchFields(entry) { return [entry?.word, entry?.phonetic]; },
     matchesSearch(entry, query) {
-      if (!query) return true;
-      const q=this.normaliseSearch(query), word=this.normaliseSearch(entry?.word), pinyin=this.normaliseSearch(entry?.phonetic);
-      return word.includes(q) || pinyin.includes(q);
+      const q=this.normaliseSearch(query);
+      return !q || this.searchFields(entry).some(value=>this.normaliseSearch(value).includes(q));
     },
     matchesGridEntry(entry) { return Boolean(entry && typeof entry.word === "string" && [...entry.word].length === 1 && /\p{Script=Han}/u.test(entry.word)); },
     sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"zh-CN"); },
@@ -40,10 +41,10 @@
       return [...new Set([...explicit, ...morphology].filter(value => typeof value === "string" && value.trim()))];
     },
     describeMorphology(entry) { return entry?.morphology || null; },
+    searchFields(entry) { return [entry?.word, ...this.getSearchForms(entry)]; },
     matchesSearch(entry, query) {
-      if (!query) return true;
       const q=this.normaliseSearch(query);
-      return [entry?.word, ...this.getSearchForms(entry)].some(value => this.normaliseSearch(value).includes(q));
+      return !q || this.searchFields(entry).some(value => this.normaliseSearch(value).includes(q));
     },
     matchesGridEntry(entry) { return Boolean(entry && typeof entry.word === "string" && entry.word.trim()); },
     sort(a,b) { return String(a?.word||"").localeCompare(String(b?.word||""),"ms-MY"); },
