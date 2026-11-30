@@ -21,7 +21,7 @@ test("Quiz typing input has a programmatic label and an announced save/status me
   assert.match(quiz, /id="quizTypedAnswer" class="quiz-typed-answer"/);
   assert.match(quiz, /aria-describedby="quizTypedNote"/);
   assert.match(quiz, /id="quizTypedNote" class="quiz-typed-note" role="status"/);
-  assert.match(quiz, /id="quizStatus" class="muted-note" role="status" aria-live="polite"/);
+  assert.match(html, /id="quizStatus" class="muted-note" role="status" aria-live="polite"/);
   assert.match(quiz, /quiz-typed-save" data-quiz-typed-save/);
   assert.match(quiz, /Answer has been saved\. You can type again to change the answer\./);
   assert.match(quiz, /答案已保存。你可以继续输入以更改答案。/);

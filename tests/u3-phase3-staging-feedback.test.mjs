@@ -75,8 +75,8 @@ test("Malay lesson practice and English/Chinese Quiz support packs are wired int
  assert.match(quiz,/quizMalayQuestion\(q,learningCode\)/);
  assert.match(quiz,/quizMalayOption\(q,option,learningCode\)/);
  assert.match(quiz,/quizMalayOption\(q,o,data\.learning_language_code\)/);
- assert.match(html,/explanationSupport=effectiveTranslation==="ms"\?\(supportRow\?\.explanationLearning/);
- assert.match(html,/serverTranslation=requestedTranslation==="ms"\?"en":requestedTranslation/);
+ assert.match(quiz,/explanationSupport=effectiveTranslation==="ms"\?\(supportRow\?\.explanationLearning/);
+ assert.match(quiz,/serverTranslation=requestedTranslation==="ms"\?"en":requestedTranslation/);
  const generator=read("scripts/content/generate-malay-learning-support.py");
  assert.match(generator,/"lessons":\{"en":\{\},"zh":\{\}\}/);
  assert.match(generator,/"quiz":\{"en":\{\},"zh":\{\}\}/);

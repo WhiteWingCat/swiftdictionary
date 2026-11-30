@@ -203,6 +203,11 @@ test("Quiz feature retries a failed script without reloading the page", async ({
     return quizAttempts === 1 ? route.abort() : route.continue();
   });
   await page.goto("/");
+  const releaseBackdrop = page.locator("#swiftReleaseBackdrop");
+  if (await releaseBackdrop.isVisible().catch(() => false)) {
+    await releaseBackdrop.locator(".swift-release-done, .swift-release-close").first().click({ force: true });
+  }
+  await expect(releaseBackdrop).toBeHidden();
   await page.locator('[data-page="quiz"]').click();
   await expect(page.locator('[data-feature-load-error="quiz"]')).toBeVisible();
   await page.locator('[data-feature-load-error="quiz"] button').click();
