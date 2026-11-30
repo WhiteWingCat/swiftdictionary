@@ -173,10 +173,17 @@ test("Lessons and Daily Learning share one in-flight stylesheet request", async 
   assert.equal(styles.length, 1);
   assert.equal(styles[0].href, "lessons-ui.css?v=3.1.0-p3");
   styles[0].onload();
-  await finishScripts(harness, [
-    "lesson-typing-practice.js?v=3.1.0-p3",
-    "daily-learning.js?v=3.2.0-p1"
-  ]);
+  await tick();
+  const firstScripts = harness.appended.filter(asset => asset.tagName === "script");
+  assert.equal(firstScripts.length, 2);
+  const lessonTyping = firstScripts.find(asset => asset.src === "lesson-typing-practice.js?v=3.1.0-p3");
+  const dailyScript = firstScripts.find(asset => asset.src === "daily-learning.js?v=3.2.0-p1");
+  assert.ok(lessonTyping);
+  assert.ok(dailyScript);
+  lessonTyping.__finished = true;
+  dailyScript.__finished = true;
+  lessonTyping.onload();
+  dailyScript.onload();
   // Finish the remaining Lessons scripts in declared order.
   const lessonsScripts = [
     "permanent-lesson-confirmation.js?v=2.8.0-r1",
