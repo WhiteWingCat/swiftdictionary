@@ -26,7 +26,7 @@
       ]),
       zh: Object.freeze([
         "data/languages/chinese-dictionary.js?v=3.0.0",
-        "data/chinese-characters.js?v=3.2.0-p1"
+        "data/chinese-characters.js?v=3.2.0-p2"
       ]),
       ms: Object.freeze([
         "data/languages/malay-dictionary.js?v=3.0.0"
