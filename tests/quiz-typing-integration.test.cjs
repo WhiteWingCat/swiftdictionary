@@ -36,21 +36,25 @@ test("Quiz typing input validation normalises NFC and whitespace without grading
 
 test("Quiz browser code sends typed answers only through the authenticated RPC and contains no keys", () => {
   const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes('src="quiz-typing-practice.js?v=3.1.0-p6"'));
-  assert.ok(html.includes('quizCall("save_my_quiz_typed_answer"'));
-  assert.ok(html.includes('data-quiz-typed-save'));
-  assert.ok(html.includes('quizCall("set_my_quiz_position"'));
-  assert.ok(html.includes('q.question_type==="fill_blank"'));
-  assert.ok(!html.includes("accepted_alternatives"));
-  const sessionRenderStart=html.indexOf("function quizRenderSession");
-  const reviewRenderStart=html.indexOf("function quizBuildResultMarkup");
+  const quiz = fs.readFileSync(path.join(root,"quiz.js"),"utf8");
+  const loader = fs.readFileSync(path.join(root,"js/core/feature-loader.js"),"utf8");
+  assert.ok(loader.includes('"quiz-typing-practice.js?v=3.1.0-p6"'));
+  assert.ok(loader.includes('"quiz.js?v=3.2.0-p2"'));
+  assert.doesNotMatch(html, /<script[^>]+src=["\']quiz-typing-practice\.js/);
+  assert.ok(quiz.includes('quizCall("save_my_quiz_typed_answer"'));
+  assert.ok(quiz.includes('data-quiz-typed-save'));
+  assert.ok(quiz.includes('quizCall("set_my_quiz_position"'));
+  assert.ok(quiz.includes('q.question_type==="fill_blank"'));
+  assert.ok(!quiz.includes("accepted_alternatives"));
+  const sessionRenderStart=quiz.indexOf("function quizRenderSession");
+  const reviewRenderStart=quiz.indexOf("function quizBuildResultMarkup");
   assert.ok(sessionRenderStart>=0 && reviewRenderStart>sessionRenderStart);
-  assert.ok(!html.slice(sessionRenderStart,reviewRenderStart).includes("typed_expected_answer"));
-  assert.ok(html.slice(reviewRenderStart).includes("typed_expected_answer"));
-  assert.ok(!html.includes("accepted_alternatives"));
-  assert.ok(!html.includes('quizTypedAnswer").addEventListener("keydown"'));
-  assert.ok(html.includes("isAnswered(x)"));
-  assert.ok(html.includes("Save your typed answer before submitting the Quiz."));
+  assert.ok(!quiz.slice(sessionRenderStart,reviewRenderStart).includes("typed_expected_answer"));
+  assert.ok(quiz.slice(reviewRenderStart).includes("typed_expected_answer"));
+  assert.ok(!quiz.includes("accepted_alternatives"));
+  assert.ok(!quiz.includes('quizTypedAnswer").addEventListener("keydown"'));
+  assert.ok(quiz.includes("isAnswered(x)"));
+  assert.ok(quiz.includes("Save your typed answer before submitting the Quiz."));
 });
 
 test("Quiz migration stores only typed correctness and private immutable key snapshots", () => {
@@ -139,7 +143,9 @@ test("English Beginner Quiz typed seed reaches 20 private keyed records without 
   assert.ok(migration.slice(keyEnd).includes("set status='approved'"));
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   const lessonData=fs.readFileSync(path.join(root,"data/typing/lesson-typed-practices.js"),"utf8");
+  const quiz = fs.readFileSync(path.join(root,"quiz.js"),"utf8");
   assert.ok(!html.includes("u31-en-beg-"));
+  assert.ok(!quiz.includes("u31-en-beg-"));
   assert.ok(!lessonData.includes("u31-en-beg-"));
 });
 
@@ -173,10 +179,11 @@ test("full-sentence question IDs use the sentence-level answer guidance", () => 
 
 test("Quiz review compares the learner's saved typed response with the expected answer", () => {
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes("typedAnswersForReview"));
-  assert.ok(html.includes("<strong>Your answer</strong>"));
-  assert.ok(html.includes("<strong>Expected answer</strong>"));
-  assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
+  const quiz = fs.readFileSync(path.join(root,"quiz.js"),"utf8");
+  assert.ok(quiz.includes("typedAnswersForReview"));
+  assert.ok(quiz.includes("<strong>Your answer</strong>"));
+  assert.ok(quiz.includes("<strong>Expected answer</strong>"));
+  assert.ok(quiz.includes("Answer has been saved. You can type again to change the answer."));
 });
 
 
@@ -203,17 +210,17 @@ test("Chinese Malay-support Quiz variants also require complete expressions",()=
 test("Quiz typed-answer save confirmation keeps the learner's editable draft",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
-  assert.ok(html.includes("quizPageState.typedAnswersForReview?.[q.question_id]||''"));
-  assert.ok(html.includes("typedAnswersForReview={...(quizPageState.typedAnswersForReview||{}),[q.question_id]:submittedAnswer}"));
+  assert.ok(quiz.includes("quizPageState.typedAnswersForReview?.[q.question_id]||''"));
+  assert.ok(quiz.includes("typedAnswersForReview={...(quizPageState.typedAnswersForReview||{}),[q.question_id]:submittedAnswer}"));
 });
 
 test("completed Quiz review compares the submitted response with the canonical expected answer",()=>{
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes("const submittedTypedAnswer=quizPageState.typedAnswersForReview?.[q.question_id]"));
+  assert.ok(quiz.includes("const submittedTypedAnswer=quizPageState.typedAnswersForReview?.[q.question_id]"));
   assert.ok(html.includes("<strong>Your answer</strong>"));
   assert.ok(html.includes("<strong>Expected answer</strong>"));
-  assert.ok(html.includes("q.typed_expected_answer"));
-  assert.ok(html.includes("Your submitted answer is not available in this browser session."));
+  assert.ok(quiz.includes("q.typed_expected_answer"));
+  assert.ok(quiz.includes("Your submitted answer is not available in this browser session."));
 });
 
 test("Chinese complete-expression Quiz corrections cover English and Malay support variants",()=>{
@@ -231,8 +238,11 @@ test("answer-revealing staging QA RPCs are no longer executable through the auth
   assert.ok(migration.includes("revoke execute on function public.check_my_quiz_typing_qa_answer(text,text) from authenticated"));
   assert.ok(migration.includes("revoke execute on function public.get_my_quiz_typing_qa_questions(text,text,text) from authenticated"));
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const quiz = fs.readFileSync(path.join(root,"quiz.js"),"utf8");
   assert.ok(!html.includes('quizCall("check_my_quiz_typing_qa_answer"'));
+  assert.ok(!quiz.includes('quizCall("check_my_quiz_typing_qa_answer"'));
   assert.ok(!html.includes('quizCall("get_my_quiz_typing_qa_questions"'));
+  assert.ok(!quiz.includes('quizCall("get_my_quiz_typing_qa_questions"'));
 });
 
 
