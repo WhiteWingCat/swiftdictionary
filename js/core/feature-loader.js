@@ -1,0 +1,97 @@
+/* SwiftDictionary U3.2 — idempotent on-demand feature script loader.
+ * Classic scripts are intentional during the first extraction so legacy
+ * top-level lexical bindings remain visible to feature runtimes.
+ */
+(() => {
+  "use strict";
+
+  const definitions = Object.freeze({
+    dailyLearning: Object.freeze({
+      scripts: Object.freeze(["daily-learning.js?v=3.2.0-p1"]),
+      requiresContentPackages: true
+    }),
+    flashcards: Object.freeze({
+      scripts: Object.freeze(["flashcards.js?v=3.2.0-p1"]),
+      requiresContentPackages: true
+    }),
+    collections: Object.freeze({
+      scripts: Object.freeze(["favorite-collections.js?v=3.2.0-p1"]),
+      requiresContentPackages: false
+    }),
+    strokeOrder: Object.freeze({
+      scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"]),
+      requiresContentPackages: false
+    })
+  });
+
+  const loadedScripts = new Set();
+  const loadingScripts = new Map();
+  const loadedFeatures = new Set();
+  const loadingFeatures = new Map();
+
+  let resolveContentPackages;
+  const contentPackagesReady = new Promise(resolve => {
+    resolveContentPackages = resolve;
+  });
+
+  if (window.SWIFT_CONTENT_PACKAGES?.get?.("en")) {
+    resolveContentPackages();
+  } else {
+    window.addEventListener("swiftdictionary:content-packages-ready", resolveContentPackages, { once: true });
+  }
+
+  function loadScript(src) {
+    if (loadedScripts.has(src)) return Promise.resolve();
+    if (loadingScripts.has(src)) return loadingScripts.get(src);
+
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.dataset.swiftFeatureScript = src;
+      script.onload = () => {
+        loadedScripts.add(src);
+        loadingScripts.delete(src);
+        resolve();
+      };
+      script.onerror = () => {
+        script.remove();
+        loadingScripts.delete(src);
+        reject(new Error("The feature script could not be downloaded."));
+      };
+      document.head.appendChild(script);
+    });
+
+    loadingScripts.set(src, promise);
+    return promise;
+  }
+
+  function load(featureName) {
+    const definition = definitions[featureName];
+    if (!definition) return Promise.reject(new Error("Unknown SwiftDictionary feature."));
+    if (loadedFeatures.has(featureName)) return Promise.resolve();
+    if (loadingFeatures.has(featureName)) return loadingFeatures.get(featureName);
+
+    const promise = (async () => {
+      if (definition.requiresContentPackages) await contentPackagesReady;
+      for (const src of definition.scripts) await loadScript(src);
+      loadedFeatures.add(featureName);
+    })();
+
+    const tracked = promise.catch(error => {
+      loadingFeatures.delete(featureName);
+      throw error;
+    }).finally(() => {
+      if (loadedFeatures.has(featureName)) loadingFeatures.delete(featureName);
+    });
+
+    loadingFeatures.set(featureName, tracked);
+    return tracked;
+  }
+
+  window.SwiftDictionaryFeatureLoader = Object.freeze({
+    load,
+    loadScript,
+    isLoaded: featureName => loadedFeatures.has(featureName)
+  });
+})();
