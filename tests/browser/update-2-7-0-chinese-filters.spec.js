@@ -44,7 +44,7 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
   await page.goto("/");
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
-  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
 
   const next = page.locator("#nextPage");
   const words = page.locator("#wordGrid .word-card .word-name");
