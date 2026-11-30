@@ -118,7 +118,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
   assert.equal(h.syncLessonSourcesCalls, 0);
   assert.equal(result.languageCode, "en");
   assert.equal(h.packageCalls[0].translationLanguageCode, "ms");
-  assert.deepEqual(h.packageCalls[0].content.lessons.permanent.map(item => item.difficulty), ["beginner","intermediate","advanced"]);
+  assert.equal(Array.from(h.packageCalls[0].content.lessons.permanent, item => item.difficulty).join(","), "beginner,intermediate,advanced");
   assert.equal(h.packageCalls[0].content.lessons.translations["en-b-1"].title,"Malay lesson translation");
   assert.equal(h.events.at(-1).detail.translationLanguageCode, "ms");
 });
@@ -285,5 +285,5 @@ test("Chinese Lessons select the Malay translation map for the Chinese source",a
  ]);
  await pending;
  assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
- assert.deepEqual(h.packageCalls[0].content.lessons.permanent.map(item=>item.difficulty),["beginner","intermediate","advanced"]);
+ assert.equal(Array.from(h.packageCalls[0].content.lessons.permanent, item=>item.difficulty).join(","),"beginner,intermediate,advanced");
 });
