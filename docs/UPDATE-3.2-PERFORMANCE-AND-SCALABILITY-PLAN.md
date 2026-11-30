@@ -332,3 +332,12 @@ The same-script layout trace reported desktop CLS 0.000378 on the preview versus
 Sampled preview HTML and JS/CSS responses still use `Cache-Control: public, max-age=0, must-revalidate`. No Cloudflare cache policy was changed. These results demonstrate that lazy loading has materially reduced initial payload, but they do not replace the pending full Chromium feature/account-flow regression.
 
 **Current release gate:** Node architecture/content and Quiz typing/security regression passed in run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572). Its Chromium feature-loading/account-flow job was still running at this checkpoint. Do not declare Phase 3 complete or present the preview until that browser job passes.
+
+
+## 14. Late Malay Daily Learning dependency correction (2026-11-30)
+
+A further course-switch review found an important case not guaranteed by the initial route tests: Daily Learning can be loaded while English is active, then the user can switch to Malay later. In that sequence the Malay dictionary arrives before the Malay Daily Learning catalogue, so listening only for the dictionary-ready event is too early to rebuild the dictionary-derived Discovery pool.
+
+The isolated branch now refreshes Malay Discovery when either the Malay dictionary package or the Malay Daily Learning package becomes ready, provided both source datasets are present. The follow-up test asserts this late-loading event path. Latest code/test commit: `c425fa37f496318401db7c7fe07552d0e4b6a493`.
+
+GitHub Actions run [46416894577](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46416894577) is the new full regression gate for this exact commit; its Node and Chromium jobs were pending when this entry was written. Do not treat the previous browser job as final validation because it was cancelled when this additional dependency correction was committed.
