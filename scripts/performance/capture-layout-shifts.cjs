@@ -28,6 +28,7 @@ async function capture(browser, profile) {
                 id: node?.id || null,
                 className: typeof node?.className === "string" ? node.className : null,
                 html: node?.outerHTML?.slice(0, 700) || null,
+                parentHtml: node?.parentElement?.outerHTML?.slice(0, 900) || null,
                 previousRect: source.previousRect,
                 currentRect: source.currentRect
               };
@@ -57,9 +58,14 @@ async function capture(browser, profile) {
         readyState: document.readyState,
         viewport: { width:innerWidth, height:innerHeight, devicePixelRatio },
         document: { width:document.documentElement.scrollWidth, height:document.documentElement.scrollHeight },
+        scrollY,
+        bodyOverflow: getComputedStyle(document.body).overflow,
         main: rect("body > main.wrap"),
         dictionaryPage: rect("#dictionaryPage"),
         wordGrid: rect("#wordGrid"),
+        pagination: rect(".pagination"),
+        previousPage: rect("#previousPage"),
+        footer: rect("footer"),
         hero: rect(".hero-banner"),
         layoutShifts: entries,
         cls: entries.filter(entry => !entry.hadRecentInput).reduce((sum,entry) => sum + entry.value,0),
