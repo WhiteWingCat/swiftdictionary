@@ -13,7 +13,9 @@ async function capture(browser, profile) {
   });
   const page = await context.newPage();
   const requests = [];
+  const responses = [];
   page.on("request", request => requests.push({ url: request.url(), method: request.method(), at: Date.now() }));
+  page.on("response", response => responses.push({ url: response.url(), status: response.status() }));
 
   await page.addInitScript(() => {
     window.__swiftLongTasks = [];
@@ -30,7 +32,48 @@ async function capture(browser, profile) {
   try {
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
-    await page.waitForTimeout(1000);
+    await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(500);
+
+    const collectLoad = async label => {
+      const metrics = await page.evaluate(label => {
+        const nav = performance.getEntriesByType("navigation")[0];
+        const resources = performance.getEntriesByType("resource");
+        const memoryBeforeGc = performance.memory?.usedJSHeapSize ?? null;
+        const forcedGcAvailable = typeof window.gc === "function";
+        if (forcedGcAvailable) window.gc();
+        const memoryAfterGc = performance.memory?.usedJSHeapSize ?? null;
+        const byType = {};
+        for (const entry of resources) {
+          byType[entry.initiatorType] = (byType[entry.initiatorType] || 0) + (entry.transferSize || 0);
+        }
+        return {
+          label,
+          navigationTimingMs: nav ? {
+            ttfb: Math.round((nav.responseStart - nav.requestStart) * 10) / 10,
+            domInteractive: Math.round(nav.domInteractive * 10) / 10,
+            domContentLoaded: Math.round(nav.domContentLoadedEventEnd * 10) / 10,
+            loadEventEnd: Math.round(nav.loadEventEnd * 10) / 10
+          } : null,
+          resourceCount: resources.length,
+          transferBytes: resources.reduce((sum, item) => sum + (item.transferSize || 0), 0),
+          encodedBodyBytes: resources.reduce((sum, item) => sum + (item.encodedBodySize || 0), 0),
+          decodedBodyBytes: resources.reduce((sum, item) => sum + (item.decodedBodySize || 0), 0),
+          transferBytesByInitiator: byType,
+          heapBeforeGcBytes: memoryBeforeGc,
+          heapAfterGcBytes: memoryAfterGc,
+          forcedGcAvailable,
+          domNodeCount: document.getElementsByTagName("*").length,
+          longTaskCount: (window.__swiftLongTasks || []).length,
+          longTaskDurationMs: (window.__swiftLongTasks || []).reduce((sum, task) => sum + task.duration, 0)
+        };
+      }, label);
+      return metrics;
+    };
+
+    const cold = await collectLoad("cold");
+    const coldResponses = responses.slice();
+
     // Dismiss the one-time What's New overlay in this isolated, unauthenticated browser context.
     try {
       await page.waitForSelector("#swiftReleaseBackdrop:not([hidden])", { state: "visible", timeout: 5000 });
@@ -38,9 +81,20 @@ async function capture(browser, profile) {
       await page.waitForTimeout(250);
     } catch {}
 
+    const warmRequestStart = requests.length;
+    const warmResponseStart = responses.length;
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
+    await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const warm = await collectLoad("warm");
+    const warmRequests = requests.slice(warmRequestStart);
+    const warmResponses = responses.slice(warmResponseStart);
+
     const snapshot = async (name, action, visibleSelector) => {
       const before = await page.evaluate(() => performance.now());
       const requestCountBefore = requests.length;
+      const responseCountBefore = responses.length;
       const startedAt = Date.now();
       let error = null;
       try {
@@ -57,12 +111,11 @@ async function capture(browser, profile) {
         error = String(e);
       }
       const elapsedMs = Date.now() - startedAt;
-      const metrics = await page.evaluate((mark) => {
-        const memory = performance.memory ? {
-          usedJSHeapSize: performance.memory.usedJSHeapSize,
-          totalJSHeapSize: performance.memory.totalJSHeapSize,
-          jsHeapSizeLimit: performance.memory.jsHeapSizeLimit
-        } : null;
+      const metrics = await page.evaluate(mark => {
+        const heapBeforeGcBytes = performance.memory?.usedJSHeapSize ?? null;
+        const forcedGcAvailable = typeof window.gc === "function";
+        if (forcedGcAvailable) window.gc();
+        const heapAfterGcBytes = performance.memory?.usedJSHeapSize ?? null;
         const resources = performance.getEntriesByType("resource")
           .filter(entry => entry.startTime >= mark)
           .map(entry => ({
@@ -77,7 +130,9 @@ async function capture(browser, profile) {
           currentUrl: location.href,
           visiblePageIds: ["dictionaryPage","lessonsPage","quizPage","flashcardsPage","profilePage","preferencesPage"]
             .filter(id => { const el = document.getElementById(id); return el && !el.hidden; }),
-          heap: memory,
+          heapBeforeGcBytes,
+          heapAfterGcBytes,
+          forcedGcAvailable,
           domNodeCount: document.getElementsByTagName("*").length,
           longTaskCount: (window.__swiftLongTasks || []).length,
           longTaskDurationMs: (window.__swiftLongTasks || []).reduce((sum, task) => sum + task.duration, 0),
@@ -90,34 +145,21 @@ async function capture(browser, profile) {
         name,
         elapsedMs,
         requestEvents: requests.length - requestCountBefore,
+        responseEvents: responses.length - responseCountBefore,
+        responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
         requestUrls: requests.slice(requestCountBefore).map(item => item.url),
         ...metrics,
         error
       });
     };
 
-    await snapshot("open-lessons", async () => {
-      await page.locator('[data-page="lessons"]').click({ timeout: 3000 });
-    }, "#lessonsPage:not([hidden])");
+    const openPage = pageName => snapshot("open-" + pageName, async () => {
+      await page.locator('[data-page="' + pageName + '"]').click({ timeout: 3000 });
+    }, "#" + (pageName === "flashcards" ? "flashcardsPage" : pageName + "Page") + ":not([hidden])");
 
-    await snapshot("open-quiz", async () => {
-      await page.locator('[data-page="quiz"]').click({ timeout: 3000 });
-    }, "#quizPage:not([hidden])");
-
-    await snapshot("open-flashcards", async () => {
-      await page.locator('[data-page="flashcards"]').click({ timeout: 3000 });
-    }, "#flashcardsPage:not([hidden])");
-
-    // Signed-out users are intentionally redirected away from account-only pages.
-    await snapshot("guest-dashboard-redirect", async () => {
-      await page.locator("#accountButton").click({ timeout: 3000 });
-      await page.locator("#menuProfile").click({ timeout: 3000 });
-    });
-
-    await snapshot("guest-preferences-redirect", async () => {
-      await page.locator("#accountButton").click({ timeout: 3000 });
-      await page.locator("#menuPreferences").click({ timeout: 3000 });
-    });
+    await openPage("lessons");
+    await openPage("quiz");
+    await openPage("flashcards");
 
     for (const course of ["zh", "ms", "en"]) {
       await snapshot("select-course-" + course, async () => {
@@ -131,16 +173,35 @@ async function capture(browser, profile) {
       });
     }
 
-    await snapshot("return-dictionary", async () => {
-      await page.locator('[data-page="dictionary"]').click({ timeout: 3000 });
-    }, "#dictionaryPage:not([hidden])");
+    await openPage("dictionary");
+
+    // Repeat the feature and course-switch cycle to reveal retained heap or DOM growth.
+    for (let cycle = 2; cycle <= 3; cycle++) {
+      await openPage("lessons");
+      await openPage("quiz");
+      await openPage("flashcards");
+      await openPage("dictionary");
+      for (const course of ["zh", "ms", "en"]) {
+        await snapshot("cycle-" + cycle + "-course-" + course, async () => {
+          await page.locator("#courseSelect").selectOption(course, { timeout: 3000 });
+        });
+      }
+      await openPage("dictionary");
+    }
 
     return {
       profile: profile.name,
       status: response?.status() || null,
       title: await page.title(),
       viewport: profile.viewport,
-      initialHeap: steps[0]?.heap || null,
+      coldWarm: {
+        cold,
+        warm,
+        coldResponseCount: coldResponses.length,
+        coldStatusCounts: coldResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {}),
+        warmRequestCount: warmRequests.length,
+        warmStatusCounts: warmResponses.reduce((acc, item) => { acc[item.status] = (acc[item.status] || 0) + 1; return acc; }, {})
+      },
       steps
     };
   } catch (error) {
@@ -151,7 +212,7 @@ async function capture(browser, profile) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--js-flags=--expose-gc"] });
   try {
     const results = [];
     results.push(await capture(browser, { name: "desktop", viewport: { width: 1350, height: 940 }, deviceScaleFactor: 1, isMobile: false }));
@@ -160,7 +221,7 @@ async function capture(browser, profile) {
       target,
       capturedAt: new Date().toISOString(),
       browserVersion: browser.version(),
-      note: "Unauthenticated synthetic navigation only. No account data is read or written. Heap values use Chromium performance.memory when exposed.",
+      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context; memory values use Chromium performance.memory with optional forced GC.",
       results
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2));
