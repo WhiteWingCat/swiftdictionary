@@ -21,8 +21,9 @@ test("Malay daily activity resolves structured multilingual prompts, options and
  assert.match(js,/function dailyQuestionExplanation\(question\)/);
 });
 test("Malay lesson history review resolves the Malay lesson catalogue",()=>{
+ const lessons=read("lessons.js");
  const html=read("index.html");
- assert.match(html,/targetCourse\s*===\s*["']ms["'][\s\S]{0,100}SWIFT_MALAY_LESSONS\?\.\[difficulty\]/);
+ assert.match(lessons,/targetCourse\s*===\s*["']ms["'][\s\S]{0,100}SWIFT_MALAY_LESSONS\?\.\[difficulty\]/);
  assert.match(html,/dashboardLanguageLabel\(code\)/);
 });
 test("Quiz unavailable copy is generic and capability-driven",()=>{
@@ -56,17 +57,16 @@ test("Malay Daily Topic and Application catalogue metadata mirrors all 120 live 
 });
 
 test("English and Chinese Lessons retain their learning-language text and show Malay support alongside it",()=>{
- const html=read("index.html");
- assert.match(html,/const lessonMsTextLookup=new Map\(\)/);
- assert.match(html,/function indexLessonSupportText\(source,support\)/);
- assert.match(html,/lessonMsTextLookup\.get\(value\)/);
- assert.match(html,/lessonMsTextLookup\.get\(value\.zh\)/);
- assert.match(html,/lessonZh\[x\.id\]\?\.practices/);
- assert.match(html,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
- assert.match(html,/q:practiceValue\(q\.q,translated\?\.q\)/);
-  assert.match(html,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
-  assert.match(html,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
- assert.match(html,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
+ const lessons=read("lessons.js");
+ assert.match(lessons,/const lessonMsTextLookup=new Map\(\)/);
+ assert.match(lessons,/function indexLessonSupportText\(source,support\)/);
+ assert.match(lessons,/lessonMsTextLookup\.get\(value\)/);
+ assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
+ assert.match(lessons,/lessonZh\[x\.id\]\?\.practices/);
+ assert.match(lessons,/lessonMsPractice\[isChineseCourse\(\)?"zh":"en"\]\?\.\[x\.id\]/);
+ assert.match(lessons,/q:practiceValue\(q\.q,translated\?\.q\)/);
+ assert.match(lessons,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
+ assert.match(lessons,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
 });
 test("Malay lesson practice and English/Chinese Quiz support packs are wired into the reader and answer review",()=>{
  const html=read("index.html");
