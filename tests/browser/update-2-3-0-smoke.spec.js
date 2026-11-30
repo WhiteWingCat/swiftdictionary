@@ -30,6 +30,14 @@ async function autoDismissLearningIntro(page) {
   });
 }
 
+async function waitForDailyLearning(page) {
+  await expect.poll(
+    () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")),
+    { timeout: 20000 }
+  ).toBe(true);
+  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 20000 });
+}
+
 test.beforeEach(async ({ page }) => {
   // Keep browser CI isolated from the hosted project. The signed-out UI only
   // needs the public app shell; account-dependent flows are covered separately.
@@ -57,6 +65,7 @@ test("signed-in lesson library renders and difficulty tabs switch independently"
   await page.locator("#translationSelect").selectOption("en");
   await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("#lessonCards .lesson-card").first()).toBeVisible();
   await expect(page.locator("#lessonDifficultySummary")).toContainText("lessons");
@@ -125,6 +134,7 @@ test("English permanent lesson expansion adds three aligned lessons across all d
   await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await expect.poll(() => page.evaluate(() => window.__swiftEnglishLessonExpansionLoaded === true)).toBe(true);
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
 
   await page.locator('[data-difficulty="beginner"]').click();
@@ -161,6 +171,7 @@ test("lesson highlights stay inside explanations, examples and sentence breakdow
   await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await page.addScriptTag({path:"lesson-topic-highlights.js"});
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
 
   const articleLesson=page.locator("#lessonCards .lesson-card").filter({hasText:"Choose a, an or the"});
   await expect(articleLesson).toBeVisible();
@@ -239,6 +250,7 @@ test("Chinese Lessons keep English support and place pinyin directly below Chine
   await page.locator("#translationSelect").selectOption("en");
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock.tables.user_preferences[0].translation_language)).toBe("en");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("#lessonLibrary")).toBeVisible();
   await expect(page.locator("#lessonsChineseUnavailable")).toBeHidden();
@@ -372,6 +384,7 @@ test("Chinese course completion stores progress separately from English", async 
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock?.user?.id)).toBe(userId);
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator("#lessonCards .lesson-card").first().click();
   const lessonStartPrompt=page.locator(".lesson-start-confirm-backdrop");
   await expect(lessonStartPrompt).toBeVisible();
@@ -430,6 +443,7 @@ test("exhausted lesson allowance blocks new lessons but preserves completed less
     }];
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonAllowanceCount")).toHaveText("0 / 5");
   const completed = page.locator("#lessonCards .lesson-card").nth(0);
   const notStarted = page.locator("#lessonCards .lesson-card").nth(1);
@@ -451,6 +465,7 @@ test("Free lesson allowance is charged on first confirmed start and blocks the n
     window.__swiftDailyMock.allowanceUsage.find(row => row.activity_type === "lesson").used_count = 4;
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   const firstLesson=page.locator("#lessonCards .lesson-card").first();
   await expect(firstLesson).toBeVisible();
   await firstLesson.click();
@@ -479,6 +494,7 @@ test("Premium lesson allowance blocks new lessons after fifteen first starts but
     }];
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonAllowanceCount")).toHaveText("0 / 15");
   await expect(page.locator("#lessonCards .lesson-card").nth(0)).toBeEnabled();
   await expect(page.locator("#lessonCards .lesson-card").nth(1)).toBeDisabled();
@@ -488,6 +504,7 @@ test("signed-out Lessons shows a sign-in panel and hides progress-bearing conten
   await page.goto("/");
   await expect(page.locator('[data-page="daily-learning"]')).toHaveCount(0);
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("#lessonsSignedOut")).toBeVisible();
   await expect(page.locator("#lessonsSignIn")).toBeVisible();
@@ -510,6 +527,7 @@ test("signed-in Daily Topic completes through the server RPC without answer-leve
   await installDailyLearningMock(page);
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#dailyLearningPage")).toBeVisible();
   const start = page.locator('#dailyActivityGrid [data-start-daily="daily_topic"]');
   await expect(start).toBeEnabled();
@@ -593,6 +611,7 @@ test("Daily Application renders nested localized question and option objects as 
     }
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_application"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_application"]').click();
   const questions=page.locator("#dailyActivityReader #dailyQuestions");
@@ -607,6 +626,7 @@ test("signed-in Daily Application submits only aggregate first-try results", asy
   await installDailyLearningMock(page, "daily-user-b");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_application"]').click();
   const start = page.locator('#dailyActivityGrid [data-start-daily="daily_application"]');
   await expect(start).toBeEnabled();
@@ -1015,6 +1035,7 @@ test("Daily activity translation refreshes in place while preserving English lea
   await installDailyLearningMock(page, "daily-translation-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#dailyLearningHeading")).toHaveText("每日学习");
   await expect(page.locator('[data-daily-pref-label="daily_topic"]')).toHaveText("每日主题");
   await expect(page.locator("#dailyLearningStatus")).toContainText("每日活动于午夜重置");
@@ -1048,6 +1069,7 @@ test("Daily Revision presents real examples separately from its practice questio
   await installDailyLearningMock(page,"daily-revision-example-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_revision"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_revision"]').click();
   await expect(page.locator("#dailyActivityReader")).toBeVisible();
@@ -1081,6 +1103,7 @@ test("completed Discovery content remains reviewable across UTC rollover within 
     state.allowanceUsage.find(row => row.activity_type === "daily_discovery").used_count = 1;
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_discovery"]').click();
   await expect(page.locator('#dailyActivityGrid [data-activity-card="daily_discovery"]')).toHaveCount(1);
   const discoveryCards = page.locator('#dailyActivityGrid [data-activity-card="daily_discovery"]');
@@ -1105,6 +1128,7 @@ test("Daily activity tabs show one Free card or three Premium cards with row act
   for (const page of [freePage,premiumPage]) {
     await page.goto("/");
     await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
     await expect(page.locator("#dailyActivityGrid [role='tab']")).toHaveCount(4);
     const tabStrip=page.locator(".daily-activity-tabs");
     const tabLayout=await tabStrip.evaluate(el=>({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,overflowX:getComputedStyle(el).overflowX}));
@@ -1144,6 +1168,7 @@ test("Daily Discovery shows one Free entry and three identical Premium entries g
   for (const page of [freePage,premiumPageA,premiumPageB]) {
     await page.goto("/");
     await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
     await page.locator('[data-daily-tab="daily_discovery"]').click();
     await expect(page.locator('#dailyActivityGrid [data-discovery-card]')).toHaveCount(page === freePage ? 1 : 3);
   }
@@ -1170,6 +1195,7 @@ test("Malay Daily Discovery uses only the 93 approved dictionary-derived catalog
   const dictionaryWords=await page.evaluate(()=>window.SWIFT_MALAY_DICTIONARY.map(item=>item.word));
   expect(pool.every(item=>dictionaryWords.includes(item.word))).toBeTruthy();
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_discovery"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_discovery"]').click();
   await expect(page.locator("#dailyActivityReader")).toBeVisible();
@@ -1185,6 +1211,7 @@ test("Daily Discovery uses dictionary layout and the approved global catalogue m
   await installDailyLearningMock(page, "daily-discovery-layout-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_discovery"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_discovery"]').click();
   const reader = page.locator("#dailyActivityReader");
@@ -1217,6 +1244,7 @@ test("Permanent lessons open on their own page and refresh language without losi
   await installDailyLearningMock(page, "permanent-lesson-page-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator("#lessonCards .lesson-card").first().click();
   const lessonStartPrompt=page.locator(".lesson-start-confirm-backdrop");
   await expect(lessonStartPrompt).toBeVisible();
@@ -1246,6 +1274,7 @@ test("Daily Revision is adaptive, abandonment is free, and Daily Discovery is un
     ];
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_revision"]').click();
 
   await page.locator('#dailyActivityGrid [data-start-daily="daily_revision"]').click();
@@ -1279,6 +1308,7 @@ test("unfinished daily activities expire at the user's local midnight", async ({
   await installDailyLearningMock(page, "daily-expiry-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.evaluate(() => {
     const state = window.__swiftDailyMock;
     state.sessions.push({
@@ -1400,6 +1430,7 @@ test("Dashboard remains readable on the legacy 2.2 database while Daily Learning
   await expect(page.locator("#practiceInsightsDetails")).toContainText("Daily activity practice data will appear after the matching server update");
 
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#dailyLearningStatus")).toContainText("matching server database update has not been applied yet");
   await expect(page.locator("#dailyActivityGrid")).toContainText("waiting for a server update");
 });
@@ -1499,6 +1530,7 @@ test("English Daily Discovery remains populated after switching courses", async 
   await page.locator("#courseSelect").selectOption("en");
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock.tables.user_preferences[0].learning_language)).toBe("en");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await page.locator('#dailyActivityGrid [data-daily-tab="daily_discovery"]').click();
   const cards=page.locator('#dailyActivityGrid [data-activity-card="daily_discovery"]');
@@ -1533,6 +1565,7 @@ test("completed Chinese Daily Learning activities remain reviewable when the pag
     state.tables.daily_activity_sessions=state.sessions;
   });
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.evaluate(()=>window.initialiseDailyLearning());
 
   const cases=[
@@ -1577,6 +1610,7 @@ test("prior-day Daily Learning completions stay out of today's activity slots", 
   await page.locator("#courseSelect").selectOption("zh");
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock.tables.user_preferences[0].learning_language)).toBe("zh");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_topic"]').click();
   const cards=page.locator('#dailyActivityGrid [data-activity-card="daily_topic"]');
   await expect(cards).toHaveCount(1);
@@ -1589,6 +1623,7 @@ test("Daily Learning resets completed content and allowance automatically at loc
   await installDailyLearningMock(page,"daily-midnight-reset-user");
   await page.goto("/");
   await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const startButton=page.locator('#dailyActivityGrid [data-activity-card="daily_topic"] [data-start-daily="daily_topic"]').first();
   await expect(startButton).toBeVisible();
