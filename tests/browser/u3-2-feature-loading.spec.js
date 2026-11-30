@@ -148,3 +148,66 @@ test("automatic What's New dialog does not lock body overflow or shift the page"
   expect(result.overflow).not.toBe("hidden");
   expect(result.cls).toBeLessThan(0.1);
 });
+
+test("direct Quiz hash navigation loads the Quiz feature on demand", async ({ page }) => {
+  const quizRequests = [];
+  page.on("request", request => {
+    if (request.url().includes("/quiz.js") || request.url().includes("/quiz-typing-practice.js")) quizRequests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/#quiz");
+  await expect(page.locator("#quizPage")).toBeVisible();
+  await expect(page.locator("#quizSignedOut")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
+  expect(quizRequests.filter(url => url.includes("/quiz-typing-practice.js"))).toHaveLength(1);
+  expect(quizRequests.filter(url => url.includes("/quiz.js"))).toHaveLength(1);
+});
+
+test("Quiz feature retries a failed script without reloading the page", async ({ page }) => {
+  let quizAttempts = 0;
+  await page.addInitScript(() => {
+    const release = () => {
+      const backdrop = document.getElementById("swiftReleaseBackdrop");
+      if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(release);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); release(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.route("**/quiz.js*", route => {
+    quizAttempts += 1;
+    return quizAttempts === 1 ? route.abort() : route.continue();
+  });
+  await page.goto("/");
+  await page.locator('[data-page="quiz"]').click();
+  await expect(page.locator('[data-feature-load-error="quiz"]')).toBeVisible();
+  await page.locator('[data-feature-load-error="quiz"] button').click();
+  await expect.poll(() => quizAttempts).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
+  await expect(page.locator('[data-feature-load-error="quiz"]')).toHaveCount(0);
+  await expect(page.locator("#quizSignedOut")).toBeVisible();
+});
