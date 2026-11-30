@@ -3,6 +3,8 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 global.window={};
 require("../js/core/language-registry.js");
+require("../js/core/content-contracts.js");
+require("../js/core/translation-registry.js");
 require("../js/core/content-packages.js");
 const packages=window.SWIFT_CONTENT_PACKAGES;
 
@@ -63,4 +65,20 @@ test("incremental package merges reuse unchanged feature records to limit alloca
  assert.strictEqual(third.flashcards,second.flashcards);
  assert.notStrictEqual(third.lessons,second.lessons);
  assert.equal(third.lessons.permanent[0].id,"en.lesson.2");
+});
+
+test("same-language lesson targets skip self-translation registration",()=>{
+ const translations={"en.lesson.one":{title:"Translated title"}};
+ const same=packages.createPackage({
+  languageCode:"en",translationLanguageCode:"en",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[],translations}}
+ });
+ assert.equal(same.lessons.translations.length,0);
+ assert.strictEqual(same.lessons.legacyTranslations,translations);
+ const changed=packages.mergePackage({
+  languageCode:"en",translationLanguageCode:"zh",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[],translations}}
+ });
+ assert.equal(changed.lessons.translations.length,1);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("en.lesson.one","en","zh").content.title,"Translated title");
 });
