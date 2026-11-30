@@ -37,10 +37,10 @@ test("Malay permanent lesson runtime accepts the full lesson lifecycle", () => {
 });
 
 test("Malay lesson package bootstrap includes all authored lesson difficulty groups", () => {
-  const bootstrap = read("js/core/legacy-content-bootstrap.js");
+  const loader = read("js/core/content-loader.js");
   const lessons = read("data/malay-lessons.js");
-  assert.match(bootstrap, /source\.ms\s*=\s*\{/);
-  assert.match(bootstrap, /lessons:\s*collectLessons\(window\.SWIFT_MALAY_LESSONS\)/);
+  assert.match(loader, /data\/malay-lessons\.js/);
+  assert.match(loader, /content\.lessons\s*=\s*\{/);
   for (const difficulty of ["beginner", "intermediate", "advanced"]) {
     assert.match(lessons, new RegExp(difficulty + ":"));
   }
