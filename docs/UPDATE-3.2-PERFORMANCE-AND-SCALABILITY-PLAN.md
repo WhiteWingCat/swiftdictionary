@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Owner-approved direction and scope; implementation has not started.  
+**Status:** Phase 0 static source audit recorded; measured browser baseline and deployed cache-header verification remain pending.  
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -79,6 +79,17 @@ The MDR standing development rules are updated to require:
 - Legal/privacy and licensing checks remain part of planning for any changed data processing or content distribution.
 - PWA and native application distribution remain candidates for a later update, not U3.2.
 
-## 8. Current status
+## 8. Phase 0 static audit checkpoint (2026-11-30)
 
-Planning only. No application code, database, production branch or deployment was changed by this plan.
+The read-only source audit is archived in `docs/conversation-archive/2026-11-30-u3-2-phase-0-static-audit.md`.
+
+- Current `main`: `fc542722c57678d5df5bde26c96713a4fdce29e1`; PR #24 and #25 are both merged.
+- `index.html` is 437,642 bytes / 4,370 lines. Its legacy classic-script references eagerly include 28 local content-data files (6,909,624 raw bytes) and 22 runtime JS files (530,154 raw bytes including the 59,993-byte mock adapter), plus two CSS files (34,929 raw bytes). Production `build.sh` strips the mock adapter, leaving an estimated 7,414,714 raw bytes across referenced local JS/CSS assets. These are Git source sizes, not compressed transfer or runtime measurements; the HTML itself is additional.
+- The largest eager data sources are Malay dictionary translations (1,355,473 bytes), Malay learning-support translations (988,873), Chinese Flashcards (965,676), English dictionary (765,645), Malay dictionary (491,266), English expansion (488,826), Malay support overrides (405,471) and Chinese character data (371,566).
+- The current content-package registry adapts already-loaded globals; the legacy bootstrap creates packages for all three languages. The manifests are descriptive and are not currently used as dynamic network loaders.
+- Production build pruning from PR #25 is confirmed in source. Do not repeat a blanket dead-code audit; focus on eager runtime payload and data lifecycle.
+- Real browser HAR/Performance trace, compressed transfer, startup/navigation timings, JS long tasks, heap, browser storage and deployed cache headers remain unmeasured/unverified in this environment.
+
+## 9. Current status and next gate
+
+Phase 0 static architecture audit: recorded. Phase 0 measured baseline: pending owner-side or supported real-browser capture. No application code, database, production branch or deployment was changed. Complete the repeatable desktop/mobile cold/warm browser baseline and deployed cache-header verification before finalising Phase 1 module boundaries and implementation acceptance thresholds.
