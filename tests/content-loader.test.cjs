@@ -287,3 +287,28 @@ test("Chinese Lessons select the Malay translation map for the Chinese source",a
  assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
  assert.equal(Array.from(h.packageCalls[0].content.lessons.permanent, item=>item.difficulty).join(","),"beginner,intermediate,advanced");
 });
+
+
+test("Malay Lessons preserve Beginner, Intermediate and Advanced groups in the lazy package",async()=>{
+ const h=createHarness();
+ h.window.SWIFT_MALAY_LESSONS={
+  beginner:[{id:"ms-b-1"}],
+  intermediate:[{id:"ms-i-1"}],
+  advanced:[{id:"ms-a-1"}]
+ };
+ const pending=h.window.SwiftDictionaryContentLoader.ensure("ms","lessons","en");
+ await finishScripts(h,[
+  "data/malay-lessons.js?v=3.0.0-p2",
+  "data/malay-lessons-expansion-02.js?v=3.0.0-p2",
+  "data/malay-lessons-expansion-03.js?v=3.0.0-p3",
+  "data/malay-lessons-expansion-04.js?v=3.0.0-p4",
+  "data/malay-lessons-expansion-05.js?v=3.0.0-p5",
+  "data/malay-lessons-expansion-06.js?v=3.0.0-p6",
+  "data/malay-lessons-expansion-07.js?v=3.0.0-p7",
+  "data/malay-lessons-expansion-08.js?v=3.0.0-p8",
+  "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
+  "data/typing/lesson-typed-translations.js?v=3.1.0-p5"
+ ]);
+ await pending;
+ assert.equal(Array.from(h.packageCalls[0].content.lessons.permanent,item=>item.difficulty).join(","),"beginner,intermediate,advanced");
+});
