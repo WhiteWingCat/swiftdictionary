@@ -72,20 +72,24 @@ test("feature scripts are loaded once when concurrent route requests overlap", a
   assert.equal(harness.appended.length, 1);
 });
 
-test("a failed script can be retried without duplicating a successful feature load", async () => {
+test("a failed feature script can be retried after its stylesheet has loaded", async () => {
   const harness = createHarness();
   harness.dispatchContentReady();
   const failed = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
   await new Promise(resolve => setImmediate(resolve));
-  const firstScript = harness.appended[0];
+  const style = harness.appended[0];
+  assert.equal(style.tagName, "link");
+  style.onload();
+  await new Promise(resolve => setImmediate(resolve));
+  const firstScript = harness.appended[1];
   firstScript.onerror();
   await assert.rejects(failed, /could not be downloaded/i);
   assert.equal(firstScript.removed, true);
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 2);
-  harness.appended[1].onload();
+  assert.equal(harness.appended.length, 3);
+  harness.appended[2].onload();
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("dailyLearning"), true);
 });
@@ -155,32 +159,61 @@ test("Quiz runtime dependencies load sequentially and are reused after activatio
 test("Lessons runtime dependencies wait for content packages, load in order and are reused", async () => {
   const harness = createHarness();
   const pending = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
-  await Promise.resolve();
-  assert.equal(harness.appended.length, 0);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 1);
+  assert.equal(harness.appended[0].tagName, "link");
+  assert.equal(harness.appended[0].href, "lessons-ui.css?v=3.1.0-p3");
+  harness.appended[0].onload();
 
   harness.dispatchContentReady();
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(harness.appended.length, 1);
-  assert.equal(harness.appended[0].src, "lesson-typing-practice.js?v=3.1.0-p3");
-  harness.appended[0].onload();
-
-  await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 2);
-  assert.equal(harness.appended[1].src, "permanent-lesson-confirmation.js?v=2.8.0-r1");
+  assert.equal(harness.appended[1].src, "lesson-typing-practice.js?v=3.1.0-p3");
   harness.appended[1].onload();
 
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 3);
-  assert.equal(harness.appended[2].src, "lessons.js?v=3.2.0-p1");
+  assert.equal(harness.appended[2].src, "permanent-lesson-confirmation.js?v=2.8.0-r1");
   harness.appended[2].onload();
 
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 4);
-  assert.equal(harness.appended[3].src, "lesson-topic-highlights.js?v=2.7.0-r7");
+  assert.equal(harness.appended[3].src, "lessons.js?v=3.2.0-p1");
   harness.appended[3].onload();
+
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 5);
+  assert.equal(harness.appended[4].src, "lesson-topic-highlights.js?v=2.7.0-r7");
+  harness.appended[4].onload();
 
   await pending;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons"), true);
   await harness.window.SwiftDictionaryFeatureLoader.load("lessons");
-  assert.equal(harness.appended.length, 4);
+  assert.equal(harness.appended.length, 5);
+});
+
+test("Lessons and Daily Learning share one in-flight stylesheet request", async () => {
+  const harness = createHarness();
+  const lessons = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
+  const daily = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+  await new Promise(resolve => setImmediate(resolve));
+  const styles = harness.appended.filter(asset => asset.tagName === "link");
+  assert.equal(styles.length, 1);
+  assert.equal(styles[0].href, "lessons-ui.css?v=3.1.0-p3");
+  styles[0].onload();
+  harness.dispatchContentReady();
+
+  const processed = new Set([styles[0]]);
+  for (let attempt = 0; attempt < 12; attempt++) {
+    await new Promise(resolve => setImmediate(resolve));
+    for (const asset of harness.appended) {
+      if (processed.has(asset)) continue;
+      processed.add(asset);
+      asset.onload();
+    }
+    if (harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons")
+      && harness.window.SwiftDictionaryFeatureLoader.isLoaded("dailyLearning")) break;
+  }
+  await Promise.all([lessons, daily]);
+  assert.equal(harness.appended.filter(asset => asset.tagName === "link").length, 1);
 });

@@ -1,4 +1,4 @@
-/* SwiftDictionary U3.2 — idempotent on-demand feature script loader.
+/* SwiftDictionary U3.2 — idempotent on-demand feature asset loader.
  * Classic scripts are intentional during the first extraction so legacy
  * top-level lexical bindings remain visible to feature runtimes.
  */
@@ -7,10 +7,12 @@
 
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
+      styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
       scripts: Object.freeze(["daily-learning.js?v=3.2.0-p1"]),
       requiresContentPackages: true
     }),
     lessons: Object.freeze({
+      styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p3",
         "permanent-lesson-confirmation.js?v=2.8.0-r1",
@@ -37,6 +39,8 @@
     })
   });
 
+  const loadedStyles = new Set();
+  const loadingStyles = new Map();
   const loadedScripts = new Set();
   const loadingScripts = new Map();
   const loadedFeatures = new Set();
@@ -74,6 +78,32 @@
     return contentPackagesReadyPromise;
   }
 
+  function loadStyle(href) {
+    if (loadedStyles.has(href)) return Promise.resolve();
+    if (loadingStyles.has(href)) return loadingStyles.get(href);
+
+    const promise = new Promise((resolve, reject) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.dataset.swiftFeatureStyle = href;
+      link.onload = () => {
+        loadedStyles.add(href);
+        loadingStyles.delete(href);
+        resolve();
+      };
+      link.onerror = () => {
+        link.remove();
+        loadingStyles.delete(href);
+        reject(new Error("The feature stylesheet could not be downloaded."));
+      };
+      document.head.appendChild(link);
+    });
+
+    loadingStyles.set(href, promise);
+    return promise;
+  }
+
   function loadScript(src) {
     if (loadedScripts.has(src)) return Promise.resolve();
     if (loadingScripts.has(src)) return loadingScripts.get(src);
@@ -107,7 +137,12 @@
     if (loadingFeatures.has(featureName)) return loadingFeatures.get(featureName);
 
     const promise = (async () => {
-      if (definition.requiresContentPackages) await waitForContentPackages();
+      const styleLoads = Promise.all((definition.styles || []).map(loadStyle));
+      if (definition.requiresContentPackages) {
+        await Promise.all([waitForContentPackages(), styleLoads]);
+      } else {
+        await styleLoads;
+      }
       for (const src of definition.scripts) await loadScript(src);
       loadedFeatures.add(featureName);
     })();
