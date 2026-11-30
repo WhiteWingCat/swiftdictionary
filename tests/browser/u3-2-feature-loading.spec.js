@@ -61,7 +61,7 @@ test("Dictionary shell and auth are available while content packages finish load
 });
 
 
-test.only("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
+test("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
   const requests = [];
   page.on("request", request => {
     try {
