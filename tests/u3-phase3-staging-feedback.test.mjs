@@ -63,7 +63,7 @@ test("English and Chinese Lessons retain their learning-language text and show M
  assert.match(lessons,/lessonMsTextLookup\.get\(value\)/);
  assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
  assert.match(lessons,/lessonZh\[x\.id\]\?\.practices/);
- assert.match(lessons,/lessonMsPractice\\[isChineseCourse\\(\\)\\?"zh":"en"\\]\\?\\.\\[x\\.id\\]/);
+ assert.match(lessons,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
  assert.match(lessons,/q:practiceValue\(q\.q,translated\?\.q\)/);
  assert.match(lessons,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
  assert.match(lessons,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
