@@ -93,5 +93,7 @@ test("Malay feature support overrides do not depend on the Quiz package being lo
   assert.match(loader, /const loadedPackages = new Set\(\)/);
   assert.match(loader, /return loadedPackages\.has\(\[code,feature,translationCode\]\.join\(":"\)\)/);
   assert.match(overrides, /const en = pack\.quiz\?\.en \|\| \{\}/);
+  assert.match(overrides, /window\.applySwiftMalayLearningSupportOverrides = function\(\)/);
+  assert.match(loader, /applySwiftMalayLearningSupportOverrides\?\.\(\)/);
   assert.doesNotMatch(overrides, /if\s*\(!en\)\s*return/);
 });
