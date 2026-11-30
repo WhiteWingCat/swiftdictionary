@@ -734,9 +734,14 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
       styleTextLength:style?.textContent?.length??0,
       styleDisabled:sheet?.disabled??null,
       styleRuleCount:ruleCount,
-      headNodes:[...document.head.children].map(node=>({tag:node.tagName,id:node.id||null,href:node.href||null,textLength:node.textContent?.length||0})),
-      pageId:document.getElementById("flashcardsPage")?.id||null,
-      firstPanel:document.querySelector("#flashcardsPage .flash-home > .flash-section")?.outerHTML?.slice(0,160)||null
+      panel:(()=>{
+        const panel=document.querySelector("#flashcardsPage .flash-home > .flash-section");
+        if(!panel)return null;
+        const computed=getComputedStyle(panel);
+        const relevant=[...(sheet?.cssRules||[])].filter(rule=>rule.selectorText?.includes(".flash-home > .flash-section")).map(rule=>({selector:rule.selectorText,cssText:rule.style?.cssText||""}));
+        return {matches:panel.matches("#flashcardsPage .flash-home > .flash-section:not(.learning-auth-card)"),closestPage:panel.closest("#flashcardsPage")===document.getElementById("flashcardsPage"),classes:panel.className,radius:computed.borderRadius,background:computed.backgroundImage,shadow:computed.boxShadow,relevantRules:relevant};
+      })(),
+      pageId:document.getElementById("flashcardsPage")?.id||null
     };
   })));
   const panelStyles=await page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.map(node=>{
