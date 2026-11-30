@@ -93,3 +93,16 @@ The read-only source audit is archived in `docs/conversation-archive/2026-11-30-
 ## 9. Current status and next gate
 
 Phase 0 static architecture audit: recorded. Phase 0 measured baseline: pending owner-side or supported real-browser capture. No application code, database, production branch or deployment was changed. Complete the repeatable desktop/mobile cold/warm browser baseline and deployed cache-header verification before finalising Phase 1 module boundaries and implementation acceptance thresholds.
+
+
+## 10. Phase 0 browser-measurement tooling checkpoint (2026-11-30)
+
+The browser automation feasibility investigation and isolated Lighthouse runner are documented in `docs/conversation-archive/2026-11-30-u3-2-browser-measurement-tooling.md`.
+
+- Existing `playwright.config.js` configures Chromium and `@playwright/test`, but no root package manifest or lockfile was found at the checked paths. The existing browser-test directory could not be enumerated with the available GitHub connector, so test coverage and installability are not yet established.
+- No general Actions workflow/run-list or dispatch capability is exposed through the available connector. No status check is currently reported for the new runner commit; its execution is unverified.
+- A read-only Lighthouse workflow was prepared on `perf/u3.2-baseline-runner` (latest commit `12d0c8c73939fd7944759ef34a2d78739c5528a3`). It is scoped to that branch/manual dispatch, targets the public production URL without modifying it, collects three mobile and three desktop runs, produces median lab metrics and captures repeated HTML/asset response headers. Raw reports are retained as a workflow artifact for 30 days.
+- The current environment cannot itself open the Pages hostname or execute browser/network requests, so no live headers or measured performance values are claimed.
+- This runner covers the initial public landing page only. It does not yet measure authenticated feature navigation, course switching, browser heap snapshots or long-session memory.
+
+**Next gate:** verify a successful GitHub Actions run and inspect its raw artifact before calling the baseline measured. If workflow execution cannot be verified, change the collection route rather than claiming success. Keep Phase 0 open until delivery-header and desktop/mobile baseline evidence is recorded; then complete Phase 1 boundaries and rollback planning. No application code, production main, Supabase or production deployment has been changed.
