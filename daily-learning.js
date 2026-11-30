@@ -1297,11 +1297,16 @@
     }
   }
 
-  window.addEventListener("swiftdictionary:course-changed", () => {
-    loadDailyData().catch(error => {
+  window.addEventListener("swiftdictionary:course-changed", async () => {
+    try {
+      const languageCode=window.SWIFT_ACTIVE_COURSE || snapshot.learningLanguage || "en";
+      const translationCode=window.SWIFT_ACTIVE_TRANSLATION || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"dailyLearning",translationCode);
+      await loadDailyData();
+    } catch(error) {
       const status=byId("dailyLearningStatus");
       if(status)status.textContent=error.message || "Daily Learning could not be refreshed.";
-    });
+    }
   });
 
   window.refreshDailyLearningTranslation = function() {
