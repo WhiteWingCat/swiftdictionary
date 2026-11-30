@@ -64,7 +64,7 @@ test("Advanced Quiz typing content reaches 20 distinct questions per supported l
 });
 
 test("Advanced Quiz answer seeds are absent from browser-loaded files", () => {
-  for (const file of ["index.html", "quiz-typing-practice.js", "data/typing/lesson-typed-practices.js"]) {
+  for (const file of ["index.html", "quiz.js", "quiz-typing-practice.js", "data/typing/lesson-typed-practices.js"]) {
     const source = fs.readFileSync(path.join(root, file), "utf8");
     assert.ok(!source.includes("u31-en-adv-"));
     assert.ok(!source.includes("u31-zh-adv-"));
