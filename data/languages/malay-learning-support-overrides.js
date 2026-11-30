@@ -4,8 +4,10 @@
 (() => {
   const pack = window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS;
   if (!pack) return;
-  const en = pack.quiz?.en;
-  if (!en) return;
+  // Feature-scoped loading may provide Lessons or Flashcards support
+  // without loading the Quiz support slice. Keep quiz corrections optional
+  // so the shared lesson/flashcard corrections still initialise.
+  const en = pack.quiz?.en || {};
   const rows = {
 
     "quiz-intermediate-007":{promptLearning:"Penurunan jualan yang mendadak itu boleh ___ masalah serius kepada perniagaan tersebut.",explanationLearning:"“Pose a problem” bermaksud menimbulkan atau menyebabkan sesuatu masalah.",options:{a:{learning:"menimbulkan"},b:{learning:"melakukan"},c:{learning:"mengambil"},d:{learning:"membuat"}}},
