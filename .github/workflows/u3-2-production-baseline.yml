@@ -43,9 +43,9 @@ jobs:
           set -euo pipefail
           bash build.sh
           # Match production Pages runtime pruning without using production credentials.
-          sed -i '/<script src="mock-testing\\.js/d' index.html
+          sed -i '/<script src="mock-testing\.js/d' index.html
           rm -f mock-testing.js typing-qa-mode.js
-          if grep -q 'mock-testing\\.js' index.html; then
+          if grep -q 'mock-testing\.js' index.html; then
             echo "Mock testing adapter remains in the performance artifact." >&2
             exit 1
           fi
@@ -109,7 +109,7 @@ jobs:
             }
             try {
               const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-              let relative = pathname.replace(/^\\/+/, "");
+              let relative = pathname.replace(/^\/+/, "");
               if (!relative || relative.endsWith("/")) relative += "index.html";
               const file = path.resolve(root, relative);
               const rel = path.relative(root, file);
@@ -126,7 +126,7 @@ jobs:
                 res.writeHead(304).end();
                 return;
               }
-              const useBrotli = Boolean(item.compressed) && /\\bbr\\b/.test(req.headers["accept-encoding"] || "");
+              const useBrotli = Boolean(item.compressed) && /\bbr\b/.test(req.headers["accept-encoding"] || "");
               const payload = useBrotli ? item.compressed : item.body;
               if (useBrotli) res.setHeader("Content-Encoding", "br");
               res.setHeader("Content-Length", payload.length);
@@ -136,7 +136,7 @@ jobs:
               res.writeHead(500, { "Cache-Control":"no-store" }).end("Static server error");
             }
           }).listen(4173, "127.0.0.1", () => {
-            process.stdout.write("Production-pruned feature artifact server listening on 127.0.0.1:4173\\n");
+            process.stdout.write("Production-pruned feature artifact server listening on 127.0.0.1:4173\n");
           });
           NODE
           node /tmp/swift-perf-static-server.cjs > /tmp/swift-perf-static-server.log 2>&1 &
@@ -252,8 +252,8 @@ jobs:
             }
             summary.push("");
           }
-          const output = summary.join("\\n");
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\\n");
+          const output = summary.join("\n");
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
           console.log(output);
           NODE
 
