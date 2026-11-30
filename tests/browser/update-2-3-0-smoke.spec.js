@@ -31,10 +31,18 @@ async function autoDismissLearningIntro(page) {
 }
 
 async function waitForDailyLearning(page) {
+  // The Lessons route now loads the permanent Lessons engine and Daily Learning
+  // independently. Wait for both modules and their first rendered UI before
+  // legacy cross-version assertions inspect the shared page.
+  await expect.poll(
+    () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons")),
+    { timeout: 15000 }
+  ).toBe(true);
   await expect.poll(
     () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")),
     { timeout: 15000 }
   ).toBe(true);
+  await expect(page.locator("#lessonCards .lesson-card").first()).toBeVisible({ timeout: 15000 });
   await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 15000 });
 }
 
@@ -151,17 +159,14 @@ test("English permanent lesson expansion adds three aligned lessons across all d
 
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonCards")).toContainText("准确转述陈述、问题与请求");
-  const translatedPractice = await page.evaluate(() => {
-    const lesson = eval("lessonData").advanced.find(item => item.id === "a-reported-speech");
-    return eval("lessonPractice")(lesson);
-  });
-  expect(translatedPractice[0].q).toContain("选择正确的转述句");
-  expect(translatedPractice[0].options).toHaveLength(3);
-  expect(translatedPractice[0].answer).toBeGreaterThanOrEqual(0);
+  // Verify translated practice through the public rendered UI rather than
+  // reaching into the lazy feature's private closure functions.
   await page.locator("#lessonCards .lesson-card").filter({hasText:"准确转述陈述、问题与请求"}).click();
   await page.locator('.lesson-start-confirm-dialog [data-confirm="yes"]').click();
   await expect(page.locator("#lessonDetailPage")).toBeVisible();
   await expect(page.locator("#lessonDetailPage")).toContainText("时态后移");
+  await expect(page.locator("#lessonReaderContent .lesson-practice-box .lesson-question-title").first()).toContainText("选择正确的转述句");
+  await expect(page.locator("#lessonReaderContent .lesson-practice-box .lesson-answer-options label")).toHaveCount(3);
 });
 
 test("lesson highlights stay inside explanations, examples and sentence breakdowns", async ({ page }) => {
