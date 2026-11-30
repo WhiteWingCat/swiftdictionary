@@ -1,0 +1,45 @@
+name: SwiftDictionary U3.2 Layout Shift Diagnosis
+
+on:
+  push:
+    branches:
+      - perf/u3.2-baseline-runner
+    paths:
+      - .github/workflows/u3-2-layout-shift-diagnostic.yml
+      - scripts/performance/capture-layout-shifts.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+
+      - name: Capture layout-shift sources on production landing page
+        env:
+          SWIFT_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: layout-shift-diagnostic.json
+        run: node scripts/performance/capture-layout-shifts.cjs
+
+      - name: Upload layout-shift diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-layout-shift-diagnostic
+          path: layout-shift-diagnostic.json
+          retention-days: 30
