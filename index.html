@@ -2916,9 +2916,13 @@
         // localStorage course before the account's saved preference arrived.
         // Resolve the hydrated course package before rendering account data.
         try {
-          await ensureDictionaryPackage(course,translationLanguage);
+          if (!document.getElementById("dictionaryPage")?.hidden) {
+            await loadDictionaryPackage(course,translationLanguage);
+          } else {
+            await ensureDictionaryPackage(course,translationLanguage);
+            words = dictionaryEntriesFor(course);
+          }
           if (!stillSameAccount()) return;
-          words = dictionaryEntriesFor(course);
         } catch (error) {
           console.warn("The account-selected dictionary could not be preloaded; it can be retried from Dictionary.",error);
         }
