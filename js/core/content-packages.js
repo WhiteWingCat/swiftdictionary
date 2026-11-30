@@ -111,6 +111,41 @@
     packages.set(code, packageRecord);
     return packageRecord;
   }
+  function mergePackage(input) {
+    if (!input || typeof input !== "object") throw new TypeError("A language content package is required.");
+    const code = registry()?.normaliseCode(input.languageCode);
+    const previous = packages.get(code);
+    if (!previous) return createPackage(input);
+    const incoming = input.content || {};
+    const previousDictionary = (previous.dictionary?.entries || []).map(entry => entry.legacySource || entry);
+    const previousLessons = (previous.lessons?.permanent || []).map(item => item.legacySource || item);
+    const content = {
+      dictionary: Object.prototype.hasOwnProperty.call(incoming, "dictionary")
+        ? incoming.dictionary
+        : { entries: previousDictionary },
+      lessons: {
+        permanent: incoming.lessons?.permanent ?? previousLessons,
+        translations: incoming.lessons?.translations ?? previous.lessons?.legacyTranslations ?? {}
+      },
+      dailyLearning: { ...(previous.dailyLearning || {}), ...(incoming.dailyLearning || {}) },
+      quiz: { ...(previous.quiz || {}), ...(incoming.quiz || {}) },
+      flashcards: {
+        ...(previous.flashcards || {}),
+        ...(incoming.flashcards || {}),
+        cards: incoming.flashcards?.cards ?? previous.flashcards?.cards ?? []
+      }
+    };
+    return createPackage({
+      ...input,
+      languageCode: code,
+      contentVersion: input.contentVersion || previous.contentVersion,
+      status: input.status || previous.status,
+      content
+    });
+  }
+  function remove(code) {
+    return packages.delete(registry()?.normaliseCode(code));
+  }
   function get(code) { return packages.get(registry()?.normaliseCode(code)) || null; }
   function list() { return [...packages.values()]; }
   function requireFeature(code, feature) {
@@ -119,6 +154,6 @@
     if (!content) throw new Error("No content package has been loaded for " + code + ".");
     return { language, content };
   }
-  const api = Object.freeze({ createPackage, get, list, requireFeature });
+  const api = Object.freeze({ createPackage, mergePackage, remove, get, list, requireFeature });
   window.SWIFT_CONTENT_PACKAGES = api;
 })();
