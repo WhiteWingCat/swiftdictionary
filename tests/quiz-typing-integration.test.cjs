@@ -208,17 +208,17 @@ test("Chinese Malay-support Quiz variants also require complete expressions",()=
 
 
 test("Quiz typed-answer save confirmation keeps the learner's editable draft",()=>{
-  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.ok(html.includes("Answer has been saved. You can type again to change the answer."));
+  const quiz=fs.readFileSync(path.join(root,"quiz.js"),"utf8");
+  assert.ok(quiz.includes("Answer has been saved. You can type again to change the answer."));
   assert.ok(quiz.includes("quizPageState.typedAnswersForReview?.[q.question_id]||''"));
   assert.ok(quiz.includes("typedAnswersForReview={...(quizPageState.typedAnswersForReview||{}),[q.question_id]:submittedAnswer}"));
 });
 
 test("completed Quiz review compares the submitted response with the canonical expected answer",()=>{
-  const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  const quiz=fs.readFileSync(path.join(root,"quiz.js"),"utf8");
   assert.ok(quiz.includes("const submittedTypedAnswer=quizPageState.typedAnswersForReview?.[q.question_id]"));
-  assert.ok(html.includes("<strong>Your answer</strong>"));
-  assert.ok(html.includes("<strong>Expected answer</strong>"));
+  assert.ok(quiz.includes("<strong>Your answer</strong>"));
+  assert.ok(quiz.includes("<strong>Expected answer</strong>"));
   assert.ok(quiz.includes("q.typed_expected_answer"));
   assert.ok(quiz.includes("Your submitted answer is not available in this browser session."));
 });
