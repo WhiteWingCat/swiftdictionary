@@ -4,6 +4,7 @@ import vm from "node:vm";
 const html=fs.readFileSync("index.html","utf8");
 const flashcards=fs.readFileSync("flashcards.js","utf8");
 const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+const contentLoader=fs.readFileSync("js/core/content-loader.js","utf8");
 const englishDictionary=fs.readFileSync("data/languages/english-dictionary.js","utf8");
 const englishLessons=fs.readFileSync("data/languages/english-lessons.js","utf8");
 if(!flashcards.includes("function blankAllOccurrences(")||!flashcards.includes("blankAllOccurrences(sentence,target.word,chinese)"))throw new Error("Sentence Recall must blank every occurrence of the target.");
@@ -30,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.0-p2')||!featureLoader.includes('requiresContentPackages: true'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.2.0-p2')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
 if(/Flashcards are being prepared|Flashcards will become available/.test(html))throw new Error("Outdated Coming Soon copy remains.");
@@ -71,7 +72,7 @@ if(!mock.includes('name==="start_my_flashcard_game"')||!mock.includes('name==="c
 if(!flashcards.includes('learningLanguage:data.learning_language_code||course')||!flashcards.includes('translation_language_code'))throw new Error("Flashcard sessions do not preserve their language pair.");
 if(!flashcards.includes('if(language==="ms")')||!flashcards.includes("window.SWIFT_MALAY_DICTIONARY"))throw new Error("Malay dictionary-derived Flashcard content is missing.");
 if(!flashcards.includes('if(learning==="ms")')||!flashcards.includes("definitionMs"))throw new Error("Flashcard support-language routing is missing Malay.");
-if(!html.includes('data/languages/malay-flashcard-translations.js?v=3.0.0-ms3'))throw new Error("Malay Flashcard translation pack is not loaded before the runtime.");
+if(!contentLoader.includes('data/languages/malay-flashcard-translations.js?v=3.0.0-ms3'))throw new Error("Malay Flashcard translation pack is not registered with the lazy content loader.");
 if(!flashcards.includes("SWIFT_FLASHCARD_MALAY_SUPPORT")||!flashcards.includes("addMalayFlashcardSupport"))throw new Error("Explicit Malay Flashcard support glosses are not applied.");
 if(!flashcards.includes('all=all.filter(word=>Boolean(translationFor(word)))'))throw new Error("Flashcard deck must exclude entries without Malay support text.");
 if(!flashcards.includes("Malay support translations are available for"))throw new Error("Flashcard home page must show Malay support coverage.");
@@ -82,7 +83,7 @@ if(!malayRuntime.includes("flashcard_sessions_learning_language_code_check")||!m
 if(!malayRuntime.includes("v_learning not in ('en','zh','ms')")||!malayRuntime.includes("v_translation not in ('en','zh','ms')"))throw new Error("Malay Flashcard server-side session language validation is missing.");
 if(!malayRuntime.includes("values(v_user,p_mode,p_difficulty,p_duration_seconds,v_learning,v_translation)"))throw new Error("Malay Flashcard sessions do not snapshot the authenticated language pair.");
 if(!html.includes('flashcard:"Flashcards"')||!html.includes('rpc("get_my_flashcard_allowance")')||!html.includes('rpc("get_my_quiz_availability")'))throw new Error("Profile progress/allowance integration is missing.");
-if(!html.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!html.includes('flashcards.js?v=3.0.0-ms31'))throw new Error("U2.8.0 Chinese Flashcard content/runtime assets are not loaded.");
+if(!contentLoader.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!featureLoader.includes('flashcards.js?v=3.2.0-p2'))throw new Error("Chinese Flashcard content or the lazy Flashcards runtime is not registered.");
 if(!flashcards.includes("reviewListLimit:40")||!flashcards.includes("visibleItems=items.slice(0,Math.max(40,state.reviewListLimit||40))")||!flashcards.includes('data-action="review-load-more"')||!flashcards.includes('state.reviewListLimit=Math.max(40,state.reviewListLimit||40)+40'))throw new Error("Weak Memory must render in bounded batches and preserve responsiveness for large review histories.");
 if(!flashcards.includes("function reviewItemsForMode(mode)")||!flashcards.includes("reviewItemsByModeCache.get(mode)||[]"))throw new Error("Weak Memory must reuse mode-indexed review items instead of rescanning the full history on every interaction.");
 if(!flashcards.includes("allowDictionaryFallback:false")||!flashcards.includes("reviewItemsForMode(state.reviewMode).find"))throw new Error("Weak Memory detail rendering must avoid synchronous Malay gloss fallback scans and reuse the cached mode list.");
