@@ -473,7 +473,7 @@
   // bootstrap event.
   window.addEventListener("swiftdictionary:content-package-ready",event=>{
     const detail=event.detail||{};
-    if(detail.languageCode==="ms"&&detail.feature==="dictionary"&&window.SWIFT_MALAY_DAILY_LEARNING){
+    if(detail.languageCode==="ms"&&(detail.feature==="dictionary"||detail.feature==="dailyLearning")&&window.SWIFT_MALAY_DAILY_LEARNING){
       refreshMalayDailyDiscoveryPackage();
     }
   });
