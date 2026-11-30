@@ -31,9 +31,9 @@ async function autoDismissLearningIntro(page) {
 }
 
 async function waitForDailyLearning(page) {
-  // The Lessons route now loads the permanent Lessons engine and Daily Learning
-  // independently. Wait for both modules and their first rendered UI before
-  // legacy cross-version assertions inspect the shared page.
+  // The Lessons route loads the permanent Lessons engine and Daily Learning
+  // independently. Wait for both modules; signed-in sessions also wait for
+  // the lesson catalogue to attach, while signed-out pages intentionally hide it.
   await expect.poll(
     () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons")),
     { timeout: 15000 }
@@ -42,7 +42,10 @@ async function waitForDailyLearning(page) {
     () => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")),
     { timeout: 15000 }
   ).toBe(true);
-  await expect(page.locator("#lessonCards .lesson-card").first()).toBeVisible({ timeout: 15000 });
+  const signedIn = await page.evaluate(() => typeof currentUser !== "undefined" && Boolean(currentUser));
+  if (signedIn) {
+    await expect(page.locator("#lessonCards .lesson-card").first()).toBeAttached({ timeout: 15000 });
+  }
   await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4, { timeout: 15000 });
 }
 
@@ -71,7 +74,6 @@ test("signed-in lesson library renders and difficulty tabs switch independently"
   await installDailyLearningMock(page, "lesson-library-user");
   await page.goto("/");
   await page.locator("#translationSelect").selectOption("en");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
@@ -139,7 +141,6 @@ test("English permanent lesson expansion adds three aligned lessons across all d
   await installDailyLearningMock(page,"u2-9-0-expanded-lesson-user");
   await page.goto("/");
   await page.locator("#translationSelect").selectOption("en");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await expect.poll(() => page.evaluate(() => window.__swiftEnglishLessonExpansionLoaded === true)).toBe(true);
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
@@ -166,15 +167,14 @@ test("English permanent lesson expansion adds three aligned lessons across all d
   await expect(page.locator("#lessonDetailPage")).toBeVisible();
   await expect(page.locator("#lessonDetailPage")).toContainText("时态后移");
   await expect(page.locator("#lessonReaderContent .lesson-practice-box .lesson-question-title").first()).toContainText("选择正确的转述句");
-  await expect(page.locator("#lessonReaderContent .lesson-practice-box .lesson-answer-options label")).toHaveCount(3);
+  const firstPracticeQuestion = page.locator("#lessonReaderContent .lesson-practice-box .lesson-question").first();
+  await expect(firstPracticeQuestion.locator(".lesson-answer-options label")).toHaveCount(3);
 });
 
 test("lesson highlights stay inside explanations, examples and sentence breakdowns", async ({ page }) => {
   await installDailyLearningMock(page,"scoped-topic-highlight-user");
   await page.goto("/");
   await page.locator("#translationSelect").selectOption("en");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
-  await page.addScriptTag({path:"lesson-topic-highlights.js"});
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
 
@@ -248,7 +248,6 @@ test("Chinese Lessons keep English support and place pinyin directly below Chine
   await installDailyLearningMock(page,"chinese-lesson-user");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock?.user?.id)).toBe("chinese-lesson-user");
   await page.locator("#courseSelect").selectOption("zh");
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock.tables.user_preferences[0].learning_language)).toBe("zh");
@@ -437,7 +436,6 @@ test("Chinese course completion stores progress separately from English", async 
 test("exhausted lesson allowance blocks new lessons but preserves completed lesson review", async ({ page }) => {
   await installDailyLearningMock(page,"lesson-limit-user","free");
   await page.goto("/");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock?.user?.id)).toBe("lesson-limit-user");
   await page.evaluate(() => {
     const state = window.__swiftDailyMock;
@@ -464,7 +462,6 @@ test("exhausted lesson allowance blocks new lessons but preserves completed less
 test("Free lesson allowance is charged on first confirmed start and blocks the next selection", async ({ page }) => {
   await installDailyLearningMock(page, "lesson-start-limit-user", "free");
   await page.goto("/");
-  await page.addScriptTag({path:"permanent-lesson-confirmation.js"});
   await expect.poll(() => page.evaluate(() => window.__swiftDailyMock?.user?.id)).toBe("lesson-start-limit-user");
   await page.evaluate(() => {
     window.__swiftDailyMock.allowanceUsage.find(row => row.activity_type === "lesson").used_count = 4;

@@ -3345,8 +3345,12 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       const quizWasActive=!quizEl("quizPage").hidden||location.hash==="#quiz";
       const requestedCourse=event.detail?.learningLanguage||quizEl("courseSelect").value||course;
       const quizCourseSwitchRequest=++quizCourseSwitchRequestId;
-      if(window.SwiftDictionaryLessons)window.SwiftDictionaryLessons.resetForCourseChange();
-      else ls.topic="all";
+      if(window.SwiftDictionaryLessons){
+        window.SwiftDictionaryLessons.resetForCourseChange();
+        // A course switch while the Lessons library is open must rebuild its
+        // cards from the newly selected course's catalogue.
+        window.SwiftDictionaryLessons.refreshTranslation();
+      } else ls.topic="all";
       if(lessonDetailWasOpen)showPage("lessons");
       applyLearningCourseAvailability();
       // A course switch changes the Quiz catalogue, not just its labels.

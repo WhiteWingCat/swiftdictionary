@@ -12,8 +12,8 @@
     source.en.lessons = collectLessons(lessonData);
     if (typeof lessonZh !== "undefined") source.en.lessonTranslations = lessonZh;
   }
-  if (source.zh && typeof chineseLessonData !== "undefined") {
-    source.zh.lessons = collectLessons(chineseLessonData);
+  if (source.zh && window.SWIFT_CHINESE_LESSONS) {
+    source.zh.lessons = collectLessons(window.SWIFT_CHINESE_LESSONS);
   }
   if (window.SWIFT_MALAY_DICTIONARY && window.SWIFT_MALAY_LESSONS) {
     source.ms = {
