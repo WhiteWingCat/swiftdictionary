@@ -55,3 +55,17 @@ The full Chromium feature/account-flow browser regression in run [46415279572](h
 A further course-switch review found that Daily Learning may be loaded while English is active, with Malay Daily Learning data arriving only after the user switches to Malay. The Malay dictionary-ready event can therefore fire before the Malay Daily Learning catalogue exists. The feature runtime now refreshes the dictionary-derived Malay Discovery pool on both the Malay dictionary-ready and Malay dailyLearning-ready package events, once both datasets are present.
 
 Latest code/test commit: `c425fa37f496318401db7c7fe07552d0e4b6a493`. New full regression run: [46416894577](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46416894577), pending at the time of this update. The previous browser run was cancelled by this follow-up change and is not considered final validation.
+
+
+## Feature-loading regression fixes and performance comparison
+
+The full Chromium suite exposed integration cases beyond the isolated lazy-loading test. The feature branch now:
+- Preserves difficulty metadata when flattening grouped English, Chinese and Malay lesson data.
+- Synchronises active language globals after account preference hydration and reloads the selected dictionary through the normal sequenced path.
+- Ensures Daily Learning content using the language in persisted preferences, and loads the original language package for Dashboard activity replay.
+- Awaits the active course/translation Flashcards package before creating a game deck.
+- Updates browser fixtures to wait for on-demand language/feature packages instead of assuming all content globals are eager.
+
+Node architecture/content and Quiz typing/security tests passed in [run 46423930612](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46423930612). The full Chromium suite for that run was still executing when this archive entry was written.
+
+The latest completed 12-run preview comparison at this checkpoint is [run 46420734887](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46420734887). It reported mobile p50/p75 Performance 93/93, LCP 2,721/2,738 ms, TBT 14/22.5 ms, CLS 0/0, 476,428/476,577 bytes and 24/24 requests. Desktop p50/p75 Performance 98/98, LCP 1,064/1,117 ms, TBT 0/0 ms, CLS 0/0, 476,148/476,311 bytes and 24/24 requests. Initial byte weight remains approximately 74% below Phase 0 production and request count approximately 58% lower. A newer candidate comparison was still running. No production, main-branch or Supabase changes were made.
