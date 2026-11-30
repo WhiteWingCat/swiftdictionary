@@ -48,7 +48,7 @@ test("precomputed Dictionary search preserves English, Chinese pinyin and Malay 
     for (const query of queries[code]) {
       const expected = entries.filter(entry => adapter.matchesGridEntry(entry) && adapter.matchesSearch(entry, query)).sort((a, b) => adapter.sort(a, b)).map(entry => entry.word);
       const normalized = adapter.normaliseSearch(query);
-      const actual = index.rows.filter(row => !normalized || row.searchFields.some(field => field.includes(normalized))).map(row => row.entry.word);
+      const actual = Array.from(index.rows.filter(row => !normalized || row.searchFields.some(field => field.includes(normalized))), row => row.entry.word);
       assert.deepEqual(actual, expected, code + " search results must match the original adapter semantics for " + query);
     }
   }
@@ -66,7 +66,7 @@ test("precomputed Dictionary rows are sorted once and retain original entry refe
   const adapter = window.SWIFT_LANGUAGE_ADAPTERS.get("en");
   const entries = [{ word: "zebra" }, { word: "apple" }, { word: "water" }];
   const index = window.SWIFT_DICTIONARY_SEARCH_INDEX.build("en", entries, adapter);
-  assert.deepEqual(index.rows.map(row => row.entry.word), ["apple", "water", "zebra"]);
+  assert.deepEqual(Array.from(index.rows, row => row.entry.word), ["apple", "water", "zebra"]);
   assert.ok(index.rows.every(row => entries.includes(row.entry)));
   assert.deepEqual(Array.from(index.availableLetters).sort(), ["A", "W", "Z"]);
 });
