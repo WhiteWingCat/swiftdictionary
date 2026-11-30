@@ -109,7 +109,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
   ]);
 
   const result = await pending;
-  assert.equal(h.syncLessonSourcesCalls, 1);
+  assert.equal(h.syncLessonSourcesCalls, 0);
   assert.equal(result.languageCode, "en");
   assert.equal(h.packageCalls[0].translationLanguageCode, "ms");
   assert.equal(h.packageCalls[0].content.lessons.permanent.length, 1);
@@ -194,4 +194,38 @@ test("Chinese Flashcards loads only the Chinese bank and selected Malay support 
   const result = await pending;
   assert.equal(result.languageCode, "zh");
   assert.equal(h.packageCalls[0].content.flashcards.cards.length, 1447);
+});
+
+
+test("English Games ensures the active dictionary package before the feature is opened", async () => {
+  const h = createHarness();
+  h.window.SWIFT_ENGLISH_BASE_DICTIONARY = [{ word: "water", definition: "A clear liquid." }];
+  h.window.SWIFT_ENGLISH_EXPANSION = [];
+
+  const pending = h.window.SwiftDictionaryContentLoader.ensure("en", "flashcards", "en");
+  await finishScripts(h, [
+    "data/languages/english-dictionary.js?v=3.0.0",
+    "data/english-expansion.js?v=2.9.0-u1",
+    "data/english-baseline-categories.js?v=2.9.0-p3",
+    "english-category-filters.js?v=2.9.0-p3"
+  ]);
+  const result = await pending;
+  assert.equal(result.languageCode, "en");
+  assert.equal(h.packageCalls.length, 1);
+  assert.equal(h.packageCalls[0].content.dictionary.entries.length, 1);
+});
+
+test("Malay Games reuses the Malay dictionary assets instead of requesting them twice", async () => {
+  const h = createHarness();
+  h.window.SWIFT_MALAY_DICTIONARY = [{ word: "air" }];
+
+  const pending = h.window.SwiftDictionaryContentLoader.ensure("ms", "flashcards", "en");
+  await finishScripts(h, [
+    "data/languages/malay-dictionary.js?v=3.0.0",
+    "malay-category-filters.js?v=3.0.0"
+  ]);
+  const result = await pending;
+  assert.equal(result.languageCode, "ms");
+  assert.equal(h.scripts.length, 2);
+  assert.equal(h.packageCalls.length, 2);
 });
