@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phase 0 and Phase 1 are complete. Phase 2 feature-level code splitting is implemented and validated on isolated branch `perf/u3.2-feature-splitting` (115 browser tests and 191 architecture/content tests passed; repeated mobile/desktop Lighthouse preview runs succeeded). Phase 3 language/content lazy loading is next.
+**Status:** Phase 0 and Phase 1 are complete. Phase 2 feature-level code splitting is implemented on isolated branch `perf/u3.2-feature-splitting`. Phase 3 language/content lazy loading is in progress but not yet regression-clean: the current branch head has a Lessons feature-load failure under Chromium CI. No U3.2 application changes have been merged or deployed.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -182,3 +182,71 @@ The content-loader and incremental content-package foundations are present and u
 **Next: Phase 3 language/content lazy loading.** Wire the existing content loader into initial Dictionary startup and route-specific feature activation, then remove the eager language-data script tags and legacy bootstrap only after all English, Chinese and Malay course/translation combinations, saved-word attribution, Daily Learning, Lessons, Quiz, Games and retry/failure paths pass the browser suite. Keep Dictionary search free and unlimited.
 
 No production main, Supabase, account data, or deployment settings were changed. No database migration is expected for this feature-only phase.
+
+
+## 11. Verified production baseline and current preview comparison (2026-11-30)
+
+This checkpoint supersedes the earlier statement that real browser measurements were unavailable. The Actions run-list route was found and the actual Lighthouse/runtime artifacts were downloaded and inspected.
+
+### Measurement sources and conditions
+
+- Production Lighthouse baseline: Actions run [46383371733](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46383371733), production source at `main` commit `fc542722c57678d5df5bde26c96713a4fdce29e1`.
+- Latest feature-splitting preview Lighthouse comparison: Actions run [46401853218](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46401853218), preview source at `perf/u3.2-feature-splitting` commit `04bf8bb921343fdc5429d249c677023dda5d772e`.
+- Both used Lighthouse CLI 12.8.2 / HeadlessChrome 158.0.0.0, 12 cold runs per profile, 412×823 Moto G Power 2022 emulation (4× CPU, simulated 150 ms RTT and ~1.47 Mbps download) and 1350×940 desktop emulation (1× CPU, simulated 40 ms RTT and 10 Mbps download). Browser cache/storage was reset for each Lighthouse cold run. These are synthetic lab results, not field-user data.
+- Production runtime diagnostic: Actions run [46388533142](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46388533142), production URL.
+- Preview runtime and layout-shift diagnostic: Actions run [46400901157](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46400901157), preview URL. Runtime diagnostics used the same script SHA `1f986e252beb257b041130db8f4f2c4c720a0b43` and Chromium 141.0.7390.37, with identical cold/warm browser profiles: desktop 1350×940, 40 ms latency, 1.28 MB/s download, 1× CPU; mobile 412×823, 150 ms latency, 204.8 KB/s download, 4× CPU. One cold/warm pair per profile; do not interpret these as multi-run percentiles.
+
+### Lighthouse before/after (median and p75)
+
+| Metric | Production mobile p50 / p75 | Preview mobile p50 / p75 | Production desktop p50 / p75 | Preview desktop p50 / p75 |
+|---|---:|---:|---:|---:|
+| Performance score | 56 / 62.25 | 92 / 93 | 65 / 65 | 98 / 98 |
+| FCP | 4,145 / 4,246 ms | 2,546 / 2,589 ms | 1,377 / 1,438 ms | 680 / 698 ms |
+| LCP | 5,123 / 5,219 ms | 2,726 / 2,770 ms | 1,685 / 1,714 ms | 1,064 / 1,175 ms |
+| Speed Index | 4,145 / 4,284 ms | 2,546 / 2,589 ms | 1,377 / 1,438 ms | 680 / 698 ms |
+| TBT | 647 / 707 ms | 75 / 84 ms | 27 / 30 ms | 0 / 0 ms |
+| TTI | 12,674 / 12,745 ms | 4,998 / 5,033 ms | 1,764 / 1,793 ms | 1,064 / 1,175 ms |
+| Total byte weight | 1.81 / 1.81 MB | 0.476 / 0.476 MB | 1.81 / 1.81 MB | 0.476 / 0.476 MB |
+| Requests | 57 / 57 | 24 / 24 | 57 / 57 | 24 / 24 |
+
+The current preview reduced Lighthouse total byte weight by approximately 73.7% and requests by 57.9% in both profiles. Mobile median LCP improved by approximately 46.8% and TBT by 88.5%; desktop median LCP improved by approximately 36.8%, with measured TBT at zero. The Performance score increased from 56 to 92 mobile and 65 to 98 desktop. These are lab comparisons across different run windows and Cloudflare edge locations, so treat them as strong directional evidence, not a guarantee of identical field-user gains.
+
+### Cold/warm runtime and memory diagnostic
+
+| Profile / metric | Production cold | Preview cold |
+|---|---:|---:|
+| Desktop transfer bytes | 1,561,059 | 373,627 |
+| Desktop decoded resource bytes | 7,684,660 | 1,650,831 |
+| Desktop JS heap after explicit GC | 9,662,108 | 3,870,712 |
+| Desktop DOM nodes | 2,266 | 2,009 |
+| Desktop DOM interactive | 1,690 ms | 306 ms |
+| Desktop load event end | 1,701 ms | 748 ms |
+| Mobile transfer bytes | 1,561,074 | 373,522 |
+| Mobile decoded resource bytes | 7,684,660 | 1,650,831 |
+| Mobile JS heap after explicit GC | 9,726,548 | 3,905,536 |
+| Mobile DOM nodes | 2,260 | 2,009 |
+| Mobile DOM interactive | 9,755 ms | 1,233 ms |
+| Mobile load event end | 9,796 ms | 3,332 ms |
+
+The single-pair diagnostic indicates about 76.1% less cold transfer, 78.5% less decoded resource data and 60% lower post-GC JS heap in the preview. Warm transfer fell from 15,900 to 6,300 bytes. Mobile long-task duration fell from 1,058 ms (4 tasks) to 235 ms (3 tasks). These are diagnostic snapshots, not p50/p75 measurements. The mobile and desktop profiles use separate emulated network/CPU settings; TTFB is not treated as an app-code improvement because the requests reached different Cloudflare edges (production IAD, preview DFW).
+
+### Cache-header observations
+
+Production and preview HTML and sampled JS/CSS responses returned `Cache-Control: public, max-age=0, must-revalidate`. The sampled responses did not expose `Age` or `CF-Cache-Status`. This is evidence about observed responses only; it does not prove the absence of dashboard-level Cloudflare rules. Immutable versioned-asset caching remains an outstanding Phase 5 opportunity. No Cloudflare cache configuration was changed.
+
+### Layout stability
+
+The diagnostic measured desktop CLS of approximately 0.19091 on production and 0.000378 on the preview. Mobile CLS was reported as zero in both samples; the production mobile layout-shift entries were marked as having recent input, so this is not evidence of a mobile improvement. The preview also changed document/body overflow geometry; preserve layout and accessibility regression checks when finalizing the shell.
+
+### Current regression gate and recovery point
+
+The preview is not ready for owner handoff. The current branch head `04bf8bb921343fdc5429d249c677023dda5d772e` produced a failed full Chromium regression run [46401853288](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46401853288): 74 passed, 41 failed, 26 skipped. Several failures show the generic feature-load retry state on Lessons/Daily Learning and downstream empty lesson/Chinese catalogues. The new preview diagnostic also timed out while opening Lessons after its content assets returned HTTP 200. The precise JavaScript rejection still needs to be captured; it must not be dismissed as flaky or bypassed.
+
+The failing architecture job also contained an obsolete syntax check for the retired `js/core/legacy-content-bootstrap.js`; this check was removed on the feature branch. A targeted browser-test diagnostic was added to capture console/page errors during Lessons loading. The corresponding Actions runs were queued/in progress when this checkpoint was written. Their result must be inspected before changing the loader.
+
+- Source implementation remains isolated on `perf/u3.2-feature-splitting`; no production main/Supabase/deployment changes were made.
+- Phase 0 baseline evidence is complete.
+- Phase 1 design is complete.
+- Phase 2 feature splitting is implemented, but the current combined branch must pass the full regression gate.
+- Phase 3 content lazy loading is underway; Lessons package/feature initialization is the current blocker.
+- Phase 4 dictionary indexing, Phase 5 cache/memory refinements, and Phase 6 full before/after regression remain outstanding.
