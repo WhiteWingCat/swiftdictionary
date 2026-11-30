@@ -3,9 +3,9 @@ const { test, expect } = require("@playwright/test");
 
 test("Dictionary shell and auth are available while content packages finish loading", async ({ page }) => {
   await page.setViewportSize({width:1350,height:940});
-  let bootstrapReached = false;
-  await page.route("**/js/core/legacy-content-bootstrap.js*", async route => {
-    bootstrapReached = true;
+  let dictionaryAssetReached = false;
+  await page.route("**/data/languages/english-dictionary.js*", async route => {
+    dictionaryAssetReached = true;
     await new Promise(resolve => setTimeout(resolve, 2000));
     await route.continue();
   });
@@ -20,7 +20,7 @@ test("Dictionary shell and auth are available while content packages finish load
   await page.route("https://*.supabase.co/**", route => route.abort());
 
   await page.goto("/", { waitUntil:"commit" });
-  await expect.poll(() => bootstrapReached, { timeout:10000 }).toBe(true);
+  await expect.poll(() => dictionaryAssetReached, { timeout:10000 }).toBe(true);
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:5000});
   await expect(page.locator(".hero-banner")).toBeVisible();
   await expect(page.locator("#dictionaryLoadingStatus")).toBeVisible();
