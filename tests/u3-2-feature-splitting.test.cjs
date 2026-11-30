@@ -26,7 +26,7 @@ test("all inline application scripts remain syntactically valid", () => {
     .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim());
   assert.ok(inline.length > 0);
   inline.forEach((match, index) => {
-    assert.doesNotThrow(() => new vm.Script(match[2], { filename: \`index.html:inline-\${index + 1}\` }));
+    assert.doesNotThrow(() => new vm.Script(match[2], { filename: "index.html:inline-" + (index + 1) }));
   });
 });
 
