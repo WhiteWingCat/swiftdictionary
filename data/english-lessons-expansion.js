@@ -4,7 +4,9 @@
 (() => {
   "use strict";
   if (window.__swiftEnglishLessonExpansionLoaded) return;
-  if (typeof lessonData === "undefined" || typeof lessonZh === "undefined") return;
+  const lessonData = window.SWIFT_ENGLISH_LESSONS;
+  const lessonZh = window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || (window.SWIFT_ENGLISH_LESSON_TRANSLATIONS = {});
+  if (!lessonData || !lessonZh) return;
   window.__swiftEnglishLessonExpansionLoaded = true;
 
   const additions = {
