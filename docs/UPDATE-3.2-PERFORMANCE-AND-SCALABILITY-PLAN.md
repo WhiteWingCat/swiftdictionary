@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phase 0 and Phase 1 are complete. Phase 2 feature-level code splitting is implemented on isolated branch `perf/u3.2-feature-splitting`. Phase 3 language/content lazy loading is in progress but not yet regression-clean: the current branch head has a Lessons feature-load failure under Chromium CI. No U3.2 application changes have been merged or deployed.
+**Status:** Phases 0–3 are complete on isolated branch `perf/u3.2-feature-splitting`, including the full Node and Chromium regression gates. Phase 4 dictionary indexing/partitioning and runtime scalability work is next. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -382,4 +382,20 @@ The next full browser run reduced the remaining failures to five, all within Mal
 1. The shared Malay support override file returned early unless Quiz support had loaded. Under feature-scoped loading, Lessons or Flashcards may be the first feature requested. The override is now safe without Quiz data, exposed as an idempotent re-apply function, and called after each feature's Malay support assets load.
 2. The content loader's `isLoaded()` check was returning true as soon as a package request entered the in-flight map. It now tracks successfully completed packages separately and only reports true after assets, package merge and any dictionary-specific filter setup have completed.
 
-A Node regression test now verifies the in-flight/completed distinction. The latest full architecture/content and Chromium browser run for these corrections is [46425315318](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425315318); it was queued when this entry was written. Do not declare Phase 3 browser validation complete until this run passes.
+A Node regression test now verifies the in-flight/completed distinction. The initial browser run [46425315318](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46425315318) exposed a stale Flashcards content-statistics snapshot; this was subsequently fixed and covered by the final regression described in Section 17.
+
+## 17. Final Phase 3 lazy-loading regression and compatibility fixes (2026-11-30)
+
+The final Phase 3 regression pass exposed two integration problems that were corrected before closing the phase:
+
+1. **Flashcards support data loaded after its runtime:** Malay dictionary and support-language data are loaded lazily after the Flashcards runtime in some navigation sequences. Flashcards had captured empty support lookups and zero-valued audit counts at script initialization. It now invalidates the Malay glossary and support lookup caches when the corresponding `swiftdictionary:content-package-ready` event arrives. The QA-facing `contentStats` object is computed lazily and invalidated on subsequent package readiness, so it reflects the loaded package rather than the initial shell state.
+2. **Repeated style injection:** Flashcards searched for its stylesheet node inside the page root even though the node is appended to `document.head`. The guard now uses `document.getElementById("flashcardsStyles")`, preventing duplicate style elements during repeated render/course changes. The browser regression records the computed panel styles to make future failures diagnosable.
+
+Related compatibility work aligned the shared Malay support override asset URL to `3.0.0-ms5` across dictionary/lesson/quiz/Flashcards package definitions; aligned the Cloudflare build-time cache-busting rewrites with the current `feature-loader`, Daily Learning and Flashcards asset versions; and updated the Flashcards static compatibility script to inspect the lazy content loader rather than expecting eager script tags in `index.html`. The static Flashcards compatibility check is now part of the CI gate.
+
+**Final validation:** [GitHub Actions run 46429385990](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429385990) completed successfully:
+- Node architecture/content/Quiz/security regression: **199 passed, 0 failed**; Flashcards static compatibility check and Cloudflare build-routing checks passed.
+- Chromium feature-loading and account-flow regression: **115 passed, 0 failed**.
+- The formerly failing Flashcards panel-style and Malay lazy-support paths both passed.
+
+The isolated implementation is now Phase 3-complete. This is not a release or production deployment: `main`, the live Cloudflare Pages site and production Supabase remain unchanged. Proceed to Phase 4 on the isolated performance branch.
