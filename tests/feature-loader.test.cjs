@@ -9,6 +9,8 @@ const source = fs.readFileSync(path.join(__dirname, "../js/core/feature-loader.j
 function createHarness() {
   const appended = [];
   const listeners = new Map();
+  const timers = new Map();
+  let nextTimerId = 1;
   const document = {
     head: {
       appendChild(script) { appended.push(script); }
@@ -29,12 +31,28 @@ function createHarness() {
       entries.push(callback);
       listeners.set(name, entries);
     },
+    removeEventListener(name, callback) {
+      const entries = listeners.get(name) || [];
+      listeners.set(name, entries.filter(entry => entry !== callback));
+    },
+    setTimeout(callback, delay) {
+      const id = nextTimerId++;
+      timers.set(id, { callback, delay });
+      return id;
+    },
+    clearTimeout(id) {
+      timers.delete(id);
+    },
     dispatchEvent(event) {
       for (const callback of listeners.get(event.type) || []) callback(event);
     }
   };
   vm.runInNewContext(source, { window, document, Promise, Map, Set, Error });
-  return { window, document, appended, dispatchContentReady() {
+  return { window, document, appended, fireTimers() {
+    const pending = [...timers.values()];
+    timers.clear();
+    pending.forEach(timer => timer.callback());
+  }, dispatchContentReady() {
     window.SWIFT_CONTENT_PACKAGES = { get: code => code === "en" ? {} : null };
     window.dispatchEvent({ type: "swiftdictionary:content-packages-ready" });
   }};
@@ -82,6 +100,24 @@ test("content-dependent features wait until legacy packages are ready", async ()
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await pending;
+});
+
+test("content package wait times out and can be retried when packages arrive later", async () => {
+  const harness = createHarness();
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  await Promise.resolve();
+  assert.equal(harness.appended.length, 0);
+
+  harness.fireTimers();
+  await assert.rejects(pending, /taking too long to load/i);
+
+  harness.dispatchContentReady();
+  const retry = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 1);
+  harness.appended[0].onload();
+  await retry;
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
 });
 
 test("independent account feature does not wait for public content packages", async () => {

@@ -1,28 +1,32 @@
 const { test, expect } = require("@playwright/test");
 
 
-test("the Dictionary shell remains visible while legacy content packages are still loading", async ({ page }) => {
+test("Dictionary shell and auth are available while content packages finish loading", async ({ page }) => {
   let bootstrapReached = false;
   await page.route("**/js/core/legacy-content-bootstrap.js*", async route => {
     bootstrapReached = true;
     await new Promise(resolve => setTimeout(resolve, 2000));
     await route.continue();
   });
-  await page.route("**/supabase-config.js", route => route.fulfill({
+  await page.route("**/supabase-config.js*", route => route.fulfill({
     status:200,contentType:"application/javascript",
-    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
   }));
   await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
     status:200,contentType:"application/javascript",
-    body:"window.supabase = { createClient: function(){ return {}; } };"
+    body:"window.supabase = { createClient: function(){ return { auth: { getSession: async function(){ return { data: { session: null }, error: null }; }, onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; }, signOut: async function(){ return { error: null }; } } }; } };"
   }));
   await page.route("https://*.supabase.co/**", route => route.abort());
 
   await page.goto("/", { waitUntil:"commit" });
   await expect.poll(() => bootstrapReached, { timeout:10000 }).toBe(true);
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:5000});
   await expect(page.locator(".hero-banner")).toBeVisible();
+  await expect(page.locator("#dictionaryLoadingStatus")).toBeVisible();
+  await expect(page.locator("#search")).toBeDisabled();
   await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")))).toBe(false);
-  await expect(page.locator("body")).not.toHaveClass(/swift-content-loading/);
+  await expect(page.locator("#dictionaryLoadingStatus")).toBeHidden({timeout:5000});
+  await expect(page.locator("#search")).toBeEnabled();
 });
 
 

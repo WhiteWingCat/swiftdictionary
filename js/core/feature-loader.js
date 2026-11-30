@@ -33,15 +33,36 @@
   const loadedFeatures = new Set();
   const loadingFeatures = new Map();
 
-  let resolveContentPackages;
-  const contentPackagesReady = new Promise(resolve => {
-    resolveContentPackages = resolve;
-  });
+  let contentPackagesReadyPromise = null;
 
-  if (window.SWIFT_CONTENT_PACKAGES?.get?.("en")) {
-    resolveContentPackages();
-  } else {
-    window.addEventListener("swiftdictionary:content-packages-ready", resolveContentPackages, { once: true });
+  function waitForContentPackages() {
+    if (window.SWIFT_CONTENT_PACKAGES?.get?.("en")) return Promise.resolve();
+    if (contentPackagesReadyPromise) return contentPackagesReadyPromise;
+
+    contentPackagesReadyPromise = new Promise((resolve, reject) => {
+      let timeoutId = null;
+      const onReady = () => {
+        if (!window.SWIFT_CONTENT_PACKAGES?.get?.("en")) return;
+        cleanup();
+        resolve();
+      };
+      const cleanup = () => {
+        if (timeoutId !== null) window.clearTimeout(timeoutId);
+        window.removeEventListener("swiftdictionary:content-packages-ready", onReady);
+      };
+
+      timeoutId = window.setTimeout(() => {
+        cleanup();
+        reject(new Error("Learning content packages are taking too long to load."));
+      }, 15000);
+      window.addEventListener("swiftdictionary:content-packages-ready", onReady);
+      onReady();
+    }).catch(error => {
+      contentPackagesReadyPromise = null;
+      throw error;
+    });
+
+    return contentPackagesReadyPromise;
   }
 
   function loadScript(src) {
@@ -77,7 +98,7 @@
     if (loadingFeatures.has(featureName)) return loadingFeatures.get(featureName);
 
     const promise = (async () => {
-      if (definition.requiresContentPackages) await contentPackagesReady;
+      if (definition.requiresContentPackages) await waitForContentPackages();
       for (const src of definition.scripts) await loadScript(src);
       loadedFeatures.add(featureName);
     })();

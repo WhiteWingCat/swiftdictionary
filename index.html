@@ -676,6 +676,8 @@
     .quiz-review-explanation strong{color:#d9e5f7}.quiz-review-explanation p{margin:5px 0 0;color:#c8d5e8}
     @media(max-width:620px){.quiz-review-summary{align-items:flex-start;flex-direction:column;padding:58px 22px 22px}.quiz-review-score{display:flex;align-items:baseline;justify-items:start;width:calc(100% - 104px);margin-right:104px;justify-content:space-between}.quiz-review-close-top{top:14px;right:14px}.quiz-review-option{align-items:flex-start}.quiz-review-option-status{max-width:82px}}
 
+  .dictionary-loading-status { padding: 18px 12px; text-align: center; }
+  .dictionary-loading-actions { display: flex; justify-content: center; margin: 0 0 16px; }
 
 </style>
 <link rel="stylesheet" href="lessons-ui.css?v=2.8.0-ui11">
@@ -726,7 +728,7 @@
   </header>
 
   <main class="wrap">
-    <div id="dictionaryPage">
+    <div id="dictionaryPage" aria-busy="true">
     <section class="hero-banner" aria-label="Nature landscape banner">
       <div class="hero-banner-content"><div class="eyebrow">English &amp; 简体中文 · Made clear</div><h1>SwiftDictionary</h1><p>Explore vocabulary, pinyin, meanings, examples, and character structure in one clean learning space.</p></div>
     </section>
@@ -734,9 +736,9 @@
       <div class="search-row">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words">
+          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words" disabled>
         </label>
-        <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel">☷ Filters</button>
+        <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel" disabled>☷ Filters</button>
       </div>
       <section id="dictionaryFiltersPanel" class="dictionary-filter-panel" hidden aria-labelledby="dictionaryFiltersTitle">
           <div class="dictionary-filter-heading"><h2 id="dictionaryFiltersTitle">Dictionary filters</h2></div>
@@ -775,11 +777,13 @@
         <h2 id="explore-title">Explore words</h2>
         <div class="count" id="count" aria-live="polite"></div>
       </div>
-      <div id="wordGrid" class="word-grid"></div>
-      <nav class="pagination" aria-label="Dictionary pages">
+      <p id="dictionaryLoadingStatus" class="count dictionary-loading-status" role="status" aria-live="polite">Loading dictionary…</p>
+      <div class="dictionary-loading-actions"><button id="dictionaryRetryButton" class="secondary-button" type="button" hidden>Retry</button></div>
+      <div id="wordGrid" class="word-grid" hidden></div>
+      <nav id="dictionaryPagination" class="pagination" aria-label="Dictionary pages" hidden>
         <button id="previousPage" class="secondary-button" type="button" disabled>← Previous</button>
         <span id="pageStatus" class="count" aria-live="polite"></span>
-        <button id="nextPage" class="primary-button" type="button">Next →</button>
+        <button id="nextPage" class="primary-button" type="button" disabled>Next →</button>
       </nav>
     </section>
     </div>
@@ -1921,8 +1925,49 @@
       return true;
     }
     let swiftContentPackagesReady = false;
-    let swiftAuthLoadingHidePending = false;
-    let swiftAuthLoadingController = null;
+    let dictionaryBootstrapTimeout = null;
+
+    function setDictionaryBootstrapState(state) {
+      const status = document.getElementById("dictionaryLoadingStatus");
+      const retry = document.getElementById("dictionaryRetryButton");
+      const search = document.getElementById("search");
+      const filters = document.getElementById("openDictionaryFilters");
+      const grid = document.getElementById("wordGrid");
+      const pagination = document.getElementById("dictionaryPagination");
+      const page = document.getElementById("dictionaryPage");
+      const language = String(translationLanguage || "en").toLowerCase();
+      const isChinese = language.startsWith("zh");
+      const isMalay = language.startsWith("ms");
+
+      if (state === "ready") {
+        if (status) status.hidden = true;
+        if (retry) retry.hidden = true;
+        if (search) search.disabled = false;
+        if (filters) filters.disabled = false;
+        if (grid) grid.hidden = false;
+        if (pagination) pagination.hidden = false;
+        if (page) page.setAttribute("aria-busy", "false");
+        return;
+      }
+
+      if (status) {
+        status.hidden = false;
+        status.textContent = state === "error"
+          ? (isChinese ? "词典资料暂时无法加载，请重试。" : isMalay ? "Data kamus tidak dapat dimuatkan. Sila cuba lagi." : "Dictionary data could not be loaded. Please retry.")
+          : (isChinese ? "正在加载词典…" : isMalay ? "Memuatkan kamus…" : "Loading dictionary…");
+      }
+      if (retry) {
+        retry.hidden = state !== "error";
+        retry.textContent = isChinese ? "重试" : isMalay ? "Cuba lagi" : "Retry";
+      }
+      if (page) page.setAttribute("aria-busy", state === "error" ? "false" : "true");
+    }
+
+    setDictionaryBootstrapState("loading");
+    dictionaryBootstrapTimeout = window.setTimeout(() => {
+      if (!swiftContentPackagesReady) setDictionaryBootstrapState("error");
+    }, 20000);
+    document.getElementById("dictionaryRetryButton")?.addEventListener("click", () => window.location.reload());
 
     async function initAccount() {
       const btn = document.getElementById("accountButton");
@@ -1956,19 +2001,9 @@
       function setAuthLoading(visible, message) {
         if (!authLoading) return;
         if (message && authLoadingMessage) authLoadingMessage.textContent = message;
-        if (visible) {
-          swiftAuthLoadingHidePending = false;
-          authLoading.hidden = false;
-        } else if (!swiftContentPackagesReady) {
-          swiftAuthLoadingHidePending = true;
-        } else {
-          swiftAuthLoadingHidePending = false;
-          authLoading.hidden = true;
-        }
-        document.body.setAttribute("aria-busy",
-          visible || (!swiftContentPackagesReady && swiftAuthLoadingHidePending) ? "true" : "false");
+        authLoading.hidden = !visible;
+        document.body.setAttribute("aria-busy", visible ? "true" : "false");
       }
-      swiftAuthLoadingController = setAuthLoading;
       let accountRefreshQueue = Promise.resolve();
       let pendingAccountRefreshes = 0;
       let accountHydrated = false;
@@ -3947,11 +3982,20 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
     showHashPage();
     // Keep the profile route inaccessible to signed-out visitors.
     window.addEventListener("swiftdictionary:content-packages-ready", () => {
-      swiftContentPackagesReady = true;
-      words = dictionaryEntriesFor(course);
-      render();
-      if (typeof renderLessons === "function") renderLessons();
-      if (swiftAuthLoadingHidePending) swiftAuthLoadingController?.(false);
+      try {
+        words = dictionaryEntriesFor(course);
+        render();
+        if (typeof renderLessons === "function") renderLessons();
+        swiftContentPackagesReady = true;
+        if (dictionaryBootstrapTimeout !== null) {
+          window.clearTimeout(dictionaryBootstrapTimeout);
+          dictionaryBootstrapTimeout = null;
+        }
+        setDictionaryBootstrapState("ready");
+      } catch (error) {
+        console.error("[SwiftDictionary] Dictionary content could not be prepared:", error);
+        setDictionaryBootstrapState("error");
+      }
     });
 
     window.SWIFT_LEGACY_CONTENT_DATA = {
