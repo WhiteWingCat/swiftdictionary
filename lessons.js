@@ -609,6 +609,10 @@ function openDashboardLessonReview(lessonId,difficulty,languageCode){
   }
 
   function onContentPackagesReady() {
+    // The Chinese catalogue may be loaded after the Lessons runtime when a
+    // learner switches courses. Rebuild the support-text index on every
+    // language package event so Malay overlays cover the newly loaded source.
+    rebuildLessonMsTextLookup();
     if (!el("lessonsPage")?.hidden) renderLessons();
   }
 
