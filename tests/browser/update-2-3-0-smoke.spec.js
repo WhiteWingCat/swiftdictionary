@@ -584,6 +584,8 @@ test("signed-in Daily Topic completes through the server RPC without answer-leve
 test("Daily Application renders nested localized question and option objects as text, not object coercions", async ({ page }) => {
   await installDailyLearningMock(page,"daily-object-question-user","free","en","ms");
   await page.goto("/");
+  await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   await page.evaluate(() => {
     const packageContent=window.SWIFT_CONTENT_PACKAGES?.get("en")?.dailyLearning;
     const applications=packageContent?.applications || window.SWIFT_DAILY_LEARNING_CONTENT?.en?.applications || [];
@@ -610,8 +612,6 @@ test("Daily Application renders nested localized question and option objects as 
       }
     }
   });
-  await page.locator('[data-page="lessons"]').click();
-  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_application"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_application"]').click();
   const questions=page.locator("#dailyActivityReader #dailyQuestions");
@@ -1188,14 +1188,14 @@ test("Daily Discovery shows one Free entry and three identical Premium entries g
 test("Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs", async ({ page }) => {
   await installDailyLearningMock(page,"daily-discovery-malay-user","free","ms","en");
   await page.goto("/");
+  await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
   const pool=await page.evaluate(()=>window.SWIFT_DAILY_LEARNING_CONTENT.ms.discovery.map(item=>({id:item.id,word:item.word})));
   expect(pool).toHaveLength(93);
   expect(new Set(pool.map(item=>item.id)).size).toBe(93);
   expect(pool.every(item=>item.id.startsWith("ms-discovery-dict-"))).toBeTruthy();
   const dictionaryWords=await page.evaluate(()=>window.SWIFT_MALAY_DICTIONARY.map(item=>item.word));
   expect(pool.every(item=>dictionaryWords.includes(item.word))).toBeTruthy();
-  await page.locator('[data-page="lessons"]').click();
-  await waitForDailyLearning(page);
   await page.locator('[data-daily-tab="daily_discovery"]').click();
   await page.locator('#dailyActivityGrid [data-start-daily="daily_discovery"]').click();
   await expect(page.locator("#dailyActivityReader")).toBeVisible();
@@ -1430,7 +1430,7 @@ test("Dashboard remains readable on the legacy 2.2 database while Daily Learning
   await expect(page.locator("#practiceInsightsDetails")).toContainText("Daily activity practice data will appear after the matching server update");
 
   await page.locator('[data-page="lessons"]').click();
-  await waitForDailyLearning(page);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")), { timeout: 15000 }).toBe(true);
   await expect(page.locator("#dailyLearningStatus")).toContainText("matching server database update has not been applied yet");
   await expect(page.locator("#dailyActivityGrid")).toContainText("waiting for a server update");
 });
