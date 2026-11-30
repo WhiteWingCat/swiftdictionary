@@ -100,7 +100,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
 
   const pending = h.window.SwiftDictionaryContentLoader.ensure("en", "lessons", "ms");
   await finishScripts(h, [
-    "data/languages/english-lessons.js?v=3.0.0",
+    "data/languages/english-lessons.js?v=3.0.0-ms1",
     "data/english-lessons-expansion.js?v=3.0.0",
     "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
     "data/typing/lesson-typed-translations.js?v=3.1.0-p5",
