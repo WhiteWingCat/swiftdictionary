@@ -388,12 +388,20 @@
   const isMalayLearningCourse = () => snapshot.learningLanguage === "ms";
   const dailyContentFor = language => {
     const packageContent=window.SWIFT_CONTENT_PACKAGES?.get(language)?.dailyLearning;
-    if(packageContent){
+    const hasPackageContent=packageContent && ["topics","applications","discovery"].some(key =>
+      Array.isArray(packageContent[key]) && packageContent[key].length>0);
+    if(hasPackageContent){
       const unwrap=items=>(items||[]).map(item=>item.legacySource||item);
       return {topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
     }
+    // The package bootstrap runs before this on-demand runtime is requested.
+    // English and Chinese Daily Learning catalogues are owned by this module,
+    // so an empty bootstrap placeholder must not mask the real feature data.
+    const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
+    if(featureContent)return featureContent;
     if (language === "zh") return chineseDailyLearning;
     if (language === "en") return { topics:dailyTopics, applications:dailyApplications, discovery:dailyDiscoveryVocabulary };
+    if (language === "ms") return window.SWIFT_MALAY_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
     throw new Error("Daily Learning content is not available for language: " + language);
   };
   const MALAY_DAILY_DISCOVERY_APPROVED_WORDS = ["ada", "air", "ajar", "anak", "baik", "baca", "bahasa", "bantu", "besar", "boleh", "buku", "datang", "dengan", "kawan", "makan", "minum", "pergi", "rumah", "sekolah", "saya", "tidur", "tolong", "terima-kasih", "untuk", "pejabat", "pekerja", "majikan", "pekerjaan", "wang", "murah", "mahal", "bayaran", "jual", "kedai", "pasar", "pasar-raya", "resit", "bil", "bank", "akaun", "tunai", "pelanggan", "perkhidmatan", "hospital", "klinik", "ubat", "doktor", "jururawat", "polis", "balai-polis", "bomba", "pejabat-pos", "perpustakaan", "universiti", "kolej", "peperiksaan", "soalan", "jawapan", "latihan", "komputer", "telefon", "internet", "surat", "e-mel", "mesyuarat", "cuti", "ribut", "banjir", "kemalangan", "kecemasan", "selamat", "bahaya", "peluang", "tujuan", "sebab", "akibat", "berjaya", "gagal", "kereta", "motosikal", "basikal", "teksi", "tren", "stesen", "lapangan-terbang", "pesawat", "tiket", "perjalanan", "peta", "hotel", "jiran", "kampung", "taman"];
