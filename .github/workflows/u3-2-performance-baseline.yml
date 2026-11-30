@@ -1,0 +1,179 @@
+name: U3.2 Feature-Splitting Preview Comparison
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - index.html
+      - '*.js'
+      - '*.css'
+      - js/**
+      - data/**
+      - styles/**
+      - _headers
+      - _redirects
+      - build.sh
+      - .github/workflows/u3-2-performance-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-feature-splitting-comparison
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Repeated Lighthouse preview comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Record runner and Lighthouse versions
+        run: |
+          node --version
+          npx --yes lighthouse@12.8.2 --version
+          google-chrome --version || chromium --version || true
+
+      - name: Wait for the Cloudflare Pages preview
+        env:
+          TARGET_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$TARGET_URL" -o /dev/null; then
+              echo "Preview is reachable."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Preview did not become reachable within five minutes." >&2
+          exit 1
+
+      - name: Collect repeated mobile and desktop runs
+        env:
+          TARGET_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          for profile in mobile desktop; do
+            for run in $(seq 1 12); do
+              echo "Collecting ${profile} run ${run}"
+              extra_args=()
+              if [ "$run" = "1" ]; then extra_args+=(--save-assets); fi
+              if [ "$profile" = "desktop" ]; then
+                npx --yes lighthouse@12.8.2 "$TARGET_URL" \
+                  --preset=desktop \
+                  --output=json \
+                  --output-path="./artifacts/${profile}-${run}.json" \
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                  "${extra_args[@]}"
+              else
+                npx --yes lighthouse@12.8.2 "$TARGET_URL" \
+                  --output=json \
+                  --output-path="./artifacts/${profile}-${run}.json" \
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                  "${extra_args[@]}"
+              fi
+            done
+          done
+
+      - name: Capture deployed cache and delivery headers
+        if: always()
+        env:
+          TARGET_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          curl -sS -L -D artifacts/html-first.headers -o artifacts/live-index.html "$TARGET_URL"
+          curl -sS -L -D artifacts/html-second.headers -o /dev/null "$TARGET_URL"
+          python3 <<'PY'
+          import re
+          html = open("artifacts/live-index.html", encoding="utf-8", errors="replace").read()
+          found = []
+          for value in re.findall(r"""(?:src|href)=[\"']([^\"']+)[\"']""", html, re.I):
+              if value.startswith(("http://", "https://", "//", "data:", "#")):
+                  continue
+              if value.split("?", 1)[0].lower().endswith((".js", ".css")) and value not in found:
+                  found.append(value)
+          open("artifacts/header-assets.txt", "w").write(chr(10).join(found[:8]))
+          PY
+          index=0
+          while IFS= read -r asset; do
+            [ -n "$asset" ] || continue
+            index=$((index + 1))
+            case "$asset" in
+              /*) asset_url="${TARGET_URL%/}$asset" ;;
+              *) asset_url="${TARGET_URL%/}/$asset" ;;
+            esac
+            curl -sS -L -D "artifacts/asset-${index}-first.headers" -o /dev/null "$asset_url"
+            curl -sS -L -D "artifacts/asset-${index}-second.headers" -o /dev/null "$asset_url"
+          done < artifacts/header-assets.txt
+
+      - name: Summarise p50 and p75 lab metrics
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = ['mobile', 'desktop'];
+          const metrics = [
+            ['Performance score', r => r.categories?.performance?.score == null ? null : r.categories.performance.score * 100],
+            ['First Contentful Paint (ms)', r => r.audits?.['first-contentful-paint']?.numericValue],
+            ['Largest Contentful Paint (ms)', r => r.audits?.['largest-contentful-paint']?.numericValue],
+            ['Speed Index (ms)', r => r.audits?.['speed-index']?.numericValue],
+            ['Total Blocking Time (ms)', r => r.audits?.['total-blocking-time']?.numericValue],
+            ['Time to Interactive (ms)', r => r.audits?.interactive?.numericValue],
+            ['Total byte weight (bytes)', r => r.audits?.['total-byte-weight']?.numericValue],
+            ['Network requests', r => r.audits?.['network-requests']?.details?.items?.length]
+          ];
+          const percentile = (values, p) => {
+            const a = values.filter(Number.isFinite).sort((x, y) => x - y);
+            if (!a.length) return null;
+            return a[Math.max(0, Math.ceil(p * a.length) - 1)];
+          };
+          const summary = ['## U3.2 feature-splitting preview — Lighthouse comparison'];
+          for (const profile of profiles) {
+            const reports = [];
+            for (let i = 1; i <= 12; i++) {
+              const file = `artifacts/${profile}-${i}.json`;
+              if (fs.existsSync(file)) {
+                try { reports.push(JSON.parse(fs.readFileSync(file, 'utf8'))); } catch {}
+              }
+            }
+            summary.push(`### ${profile} (p50/p75 of ${reports.length} successful run(s))`);
+            summary.push('| Metric | p50 | p75 |');
+            summary.push('|---|---:|---:|');
+            for (const [label, get] of metrics) {
+              const values = reports.map(get);
+              const p50 = percentile(values, 0.50);
+              const p75 = percentile(values, 0.75);
+              const fmt = value => value == null ? 'n/a' : String(Math.round(value * 100) / 100);
+              summary.push(`| ${label} | ${fmt(p50)} | ${fmt(p75)} |`);
+            }
+            summary.push('');
+          }
+          const text = summary.join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text + '\n');
+          console.log(text);
+          NODE
+
+      - name: Upload raw Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-feature-splitting-lighthouse
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
