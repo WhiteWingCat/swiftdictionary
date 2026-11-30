@@ -32,6 +32,7 @@ cp "$ROOT/index.html" "$TMP/index.html"
 cp "$ROOT/favorite-collections.js" "$TMP/favorite-collections.js"
 mkdir -p "$TMP/js/core"
 cp "$ROOT/js/core/feature-loader.js" "$TMP/js/core/feature-loader.js"
+cp "$ROOT/js/core/ui-notifications.js" "$TMP/js/core/ui-notifications.js"
 cp "$ROOT/favicon.svg" "$TMP/favicon.svg"
 cp "$ROOT/mock-testing.js" "$TMP/mock-testing.js"
 cp "$ROOT/README.md" "$TMP/README.md"
@@ -83,6 +84,7 @@ grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
+test -f js/core/ui-notifications.js
 test -f favicon.svg
 if grep -q 'favorite-collections.js' supabase-config.js; then
   echo "ERROR: generated preview config should not load Collections" >&2
