@@ -33,6 +33,7 @@ on:
       - "tests/*.test.mjs"
       - "tests/cloudflare-build-routing.sh"
       - "tests/update-2-5-0/**"
+      - "tests/performance/**"
       - ".github/workflows/u3-phase1-validation.yml"
   pull_request:
     branches:
@@ -121,6 +122,8 @@ jobs:
           node --check scripts/content/validation-core.mjs
       - name: Validate Flashcards static and compatibility checks
         run: node tests/update-2-5-0/check-flashcards-page.mjs
+      - name: Report Dictionary search microbenchmark (informational)
+        run: node tests/performance/benchmark-dictionary-search.mjs
       - name: Validate Lesson typing interaction
         run: node --test tests/lesson-typing-practice.test.cjs
       - name: Validate secure Quiz typing integration
