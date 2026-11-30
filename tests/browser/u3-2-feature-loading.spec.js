@@ -203,17 +203,25 @@ test("Quiz feature retries a failed script without reloading the page", async ({
     return quizAttempts === 1 ? route.abort() : route.continue();
   });
   test.setTimeout(20000);
+  console.log("retry-debug: before page.goto");
   await page.goto("/");
+  console.log("retry-debug: after page.goto");
+  console.log("retry-debug: showPage type", await page.evaluate(() => typeof showPage));
   await page.evaluate(() => {
     const backdrop = document.getElementById("swiftReleaseBackdrop");
     if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
     if (typeof showPage !== "function") throw new Error("The shared page router is unavailable.");
     showPage("quiz");
   });
+  console.log("retry-debug: showPage returned");
   await expect.poll(() => quizAttempts, { timeout: 5000 }).toBe(1);
+  console.log("retry-debug: first script request observed");
   await expect(page.locator('[data-feature-load-error="quiz"]')).toBeVisible();
+  console.log("retry-debug: error UI visible");
   await page.locator('[data-feature-load-error="quiz"] button').click();
+  console.log("retry-debug: retry clicked");
   await expect.poll(() => quizAttempts).toBe(2);
+  console.log("retry-debug: second script request observed");
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
   await expect(page.locator('[data-feature-load-error="quiz"]')).toHaveCount(0);
   await expect(page.locator("#quizSignedOut")).toBeVisible();
