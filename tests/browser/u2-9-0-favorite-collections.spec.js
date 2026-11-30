@@ -472,10 +472,7 @@ test("Dashboard exposes Malay favourites and Malay translation preference option
 test("Dictionary detail panel shows Add to collection only for a saved word", async ({ page }) => {
   await page.route("https://*.supabase.co/**", route => route.abort());
   await page.goto("/");
-  await page.evaluate(async () => {
-    await window.SwiftDictionaryFeatureLoader.load("collections");
-    window.initialiseFavoriteCollections?.();
-  });
+  await page.evaluate(() => window.SwiftDictionaryFeatureLoader.load("collections"));
   await expect.poll(() => page.evaluate(() => window.SWIFT_FAVORITE_COLLECTIONS_READY === true), { timeout: 10000 }).toBe(true);
   const panelPlacement = await page.evaluate(() => {
     const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => node.textContent.trim().toLowerCase() === "favorite words");
