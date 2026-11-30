@@ -151,3 +151,31 @@ test("Quiz runtime dependencies load sequentially and are reused after activatio
   await harness.window.SwiftDictionaryFeatureLoader.load("quiz");
   assert.equal(harness.appended.length, 2);
 });
+
+test("Lessons runtime dependencies wait for content packages, load in order and are reused", async () => {
+  const harness = createHarness();
+  const pending = harness.window.SwiftDictionaryFeatureLoader.load("lessons");
+  await Promise.resolve();
+  assert.equal(harness.appended.length, 0);
+
+  harness.dispatchContentReady();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 1);
+  assert.equal(harness.appended[0].src, "lesson-typing-practice.js?v=3.1.0-p3");
+  harness.appended[0].onload();
+
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 2);
+  assert.equal(harness.appended[1].src, "permanent-lesson-confirmation.js?v=2.8.0-r1");
+  harness.appended[1].onload();
+
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(harness.appended.length, 3);
+  assert.equal(harness.appended[2].src, "lessons.js?v=3.2.0-p1");
+  harness.appended[2].onload();
+
+  await pending;
+  assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("lessons"), true);
+  await harness.window.SwiftDictionaryFeatureLoader.load("lessons");
+  assert.equal(harness.appended.length, 3);
+});
