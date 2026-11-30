@@ -219,10 +219,8 @@
       if (code === "en") base.push(...typingAssets);
       else if (code === "zh" || code === "ms") base.push(...typingAssets);
     }
-    if (feature === "dictionary") {
-      if (code === "en") base.push("english-category-filters.js?v=2.9.0-p3");
-      if (code === "ms") base.push("malay-category-filters.js?v=3.0.0");
-    }
+    // Category-filter scripts depend on the shell's legacy dictionary handles.
+    // They are loaded after the package-ready event has populated those handles.
     base.push(...translationAssets(code, feature, translationCode));
     return base;
   }
@@ -241,7 +239,10 @@
     const promise = (async () => {
       // English and Malay Games derive their card pool from the selected
       // dictionary. Ensure that package first even when Games is the entry route.
-      if (feature === "flashcards" && code !== "zh") {
+      if ((feature === "flashcards" && code !== "zh") ||
+          (feature === "dailyLearning" && code === "ms")) {
+        // Malay Daily Discovery and English/Malay Games derive their pools from
+        // the dictionary. Load it before those feature packages are built.
         await ensure(code, "dictionary", translationCode);
       }
 
@@ -256,6 +257,15 @@
       window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
         detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
       }));
+
+      // These legacy filters close over the shell's englishWords, course,
+      // filteredWords and render bindings. Loading them before the package
+      // event made them initialise against an empty dictionary.
+      if (feature === "dictionary" && code === "en") {
+        await loadScript("english-category-filters.js?v=2.9.0-p3");
+      } else if (feature === "dictionary" && code === "ms") {
+        await loadScript("malay-category-filters.js?v=3.0.0");
+      }
       return packageRecord;
     })().catch(error => {
       loadingPackages.delete(key);
