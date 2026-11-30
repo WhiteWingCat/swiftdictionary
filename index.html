@@ -2421,7 +2421,7 @@
         };
         requestFeatureAction("dailyLearning","profile",async() => {
           await window.SwiftDictionaryDailyLearning?.activate?.();
-          try{window.SwiftDictionaryDailyLearning?.reviewFromDashboard(reviewRow);}
+          try{await window.SwiftDictionaryDailyLearning?.reviewFromDashboard(reviewRow);}
           catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
         });
         return;
@@ -2896,6 +2896,10 @@
           const courseChanged = course !== safeLearningLanguage;
           course = safeLearningLanguage;
           translationLanguage = safeTranslationLanguage;
+          // Keep the lazy feature/content loaders aligned with the account's
+          // hydrated preferences, not only the initial localStorage defaults.
+          window.SWIFT_ACTIVE_COURSE = course;
+          window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
           try { localStorage.setItem(preferenceStorageKey, JSON.stringify({learning_language:course,translation_language:translationLanguage})); } catch {}
           words = dictionaryEntriesFor(course);
           document.getElementById("categoryRow").hidden = isChineseCourse();
