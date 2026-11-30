@@ -2912,6 +2912,12 @@
           search.placeholder = isChineseCourse() ? "搜索汉字或拼音（可不标声调）…" : "Search a word...";
           if (courseChanged) { activeLetter=""; activeCategory="all"; activeChineseCategory="all"; onlySaved=false; savedFilter.setAttribute("aria-pressed","false"); savedFilter.textContent="☆ Saved words"; currentPage=1; makeAlphabet(); updateLetterButtons(); render(); }
         }
+        // The first public Dictionary request may have started with the
+        // localStorage course before the account's saved preference arrived.
+        // Resolve the hydrated course package before rendering account data.
+        await ensureDictionaryPackage(course,translationLanguage);
+        if (!stillSameAccount()) return;
+        words = dictionaryEntriesFor(course);
         selectedAvatar = profileQ.data?.avatar_icon || selectedAvatar || "🐦";
         updateAvatarDisplay();
         const correctlyClassifiedSavedWords = await normaliseSavedWordCourses(savedWordsQ.data || []);
