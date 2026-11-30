@@ -729,7 +729,8 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
     return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
   }));
   expect(panelStyles).toHaveLength(3);
-  expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")).toBe(true);
+  console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
+  expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
   const recentGames=page.locator("#flashcardsPage .flash-home > .flash-section").last();
   await expect(recentGames).toContainText("Recent games");
   await expect(recentGames.locator(".flash-card-row")).toHaveCount(1);
