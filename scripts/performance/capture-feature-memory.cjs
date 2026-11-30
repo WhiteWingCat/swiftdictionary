@@ -14,6 +14,7 @@ async function capture(browser, profile) {
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
+  await cdp.send("Performance.enable");
   await cdp.send("Network.emulateNetworkConditions", {
     offline: false,
     latency: profile.latencyMs,
@@ -24,6 +25,32 @@ async function capture(browser, profile) {
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpuSlowdownMultiplier });
   const requests = [];
   const responses = [];
+  const networkLoads = [];
+  const pendingNetworkResponses = new Map();
+  cdp.on("Network.responseReceived", event => {
+    const headers = event.response.headers || {};
+    pendingNetworkResponses.set(event.requestId, {
+      url: event.response.url,
+      status: event.response.status,
+      mimeType: event.response.mimeType,
+      cacheControl: headers["cache-control"] || headers["Cache-Control"] || null,
+      contentEncoding: headers["content-encoding"] || headers["Content-Encoding"] || null,
+      contentLength: headers["content-length"] || headers["Content-Length"] || null,
+      etag: headers.etag || headers.ETag || null,
+      age: headers.age || headers.Age || null,
+      cfCacheStatus: headers["cf-cache-status"] || headers["CF-Cache-Status"] || null
+    });
+  });
+  cdp.on("Network.loadingFinished", event => {
+    const response = pendingNetworkResponses.get(event.requestId);
+    if (response) networkLoads.push({ ...response, encodedDataLength: event.encodedDataLength });
+    pendingNetworkResponses.delete(event.requestId);
+  });
+  cdp.on("Network.loadingFailed", event => {
+    const response = pendingNetworkResponses.get(event.requestId);
+    if (response) networkLoads.push({ ...response, failed: event.errorText });
+    pendingNetworkResponses.delete(event.requestId);
+  });
   page.on("request", request => requests.push({ url: request.url(), method: request.method(), at: Date.now() }));
   page.on("response", response => {
     const headers = response.headers();
@@ -50,6 +77,24 @@ async function capture(browser, profile) {
   });
 
   const steps = [];
+  const getCdpMetrics = async () => {
+    const result = await cdp.send("Performance.getMetrics");
+    return Object.fromEntries(result.metrics.map(metric => [metric.name, metric.value]));
+  };
+  const collectRuntimeMetrics = async () => {
+    const before = await getCdpMetrics();
+    await cdp.send("HeapProfiler.collectGarbage").catch(() => {});
+    const after = await getCdpMetrics();
+    return {
+      jsHeapUsedBeforeGcBytes: Number.isFinite(before.JSHeapUsedSize) ? Math.round(before.JSHeapUsedSize) : null,
+      jsHeapUsedAfterGcBytes: Number.isFinite(after.JSHeapUsedSize) ? Math.round(after.JSHeapUsedSize) : null,
+      jsHeapTotalAfterGcBytes: Number.isFinite(after.JSHeapTotalSize) ? Math.round(after.JSHeapTotalSize) : null,
+      cdpDomNodes: Number.isFinite(after.Nodes) ? after.Nodes : null,
+      cdpDocuments: Number.isFinite(after.Documents) ? after.Documents : null,
+      scriptDurationDeltaMs: Number.isFinite(before.ScriptDuration) && Number.isFinite(after.ScriptDuration) ? Math.round((after.ScriptDuration-before.ScriptDuration)*1000*10)/10 : null,
+      taskDurationDeltaMs: Number.isFinite(before.TaskDuration) && Number.isFinite(after.TaskDuration) ? Math.round((after.TaskDuration-before.TaskDuration)*1000*10)/10 : null
+    };
+  };
   try {
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
@@ -57,6 +102,7 @@ async function capture(browser, profile) {
     await page.waitForTimeout(500);
 
     const collectLoad = async label => {
+      const networkStart = networkLoads.length;
       const metrics = await page.evaluate(async label => {
         const nav = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
@@ -107,7 +153,15 @@ async function capture(browser, profile) {
           }
         };
       }, label);
-      return metrics;
+      const runtime = await collectRuntimeMetrics();
+      const loads = networkLoads.slice(networkStart);
+      return {
+        ...metrics,
+        ...runtime,
+        completedNetworkResponses: loads.length,
+        networkTransferBytes: loads.reduce((sum, item) => sum + (item.encodedDataLength || 0), 0),
+        networkLoads: loads
+      };
     };
 
     const cold = await collectLoad("cold");
@@ -132,6 +186,8 @@ async function capture(browser, profile) {
 
     const snapshot = async (name, action, visibleSelector) => {
       const before = await page.evaluate(() => performance.now());
+      const networkLoadStart = networkLoads.length;
+      const cdpBefore = await getCdpMetrics();
       const requestCountBefore = requests.length;
       const responseCountBefore = responses.length;
       const startedAt = Date.now();
@@ -156,6 +212,9 @@ async function capture(browser, profile) {
         error = String(e);
       }
       const elapsedMs = Date.now() - startedAt;
+      await cdp.send("HeapProfiler.collectGarbage").catch(() => {});
+      const cdpAfter = await getCdpMetrics();
+      const stepNetworkLoads = networkLoads.slice(networkLoadStart);
       const metrics = await page.evaluate(mark => {
         const heapBeforeGcBytes = performance.memory?.usedJSHeapSize ?? null;
         const forcedGcAvailable = typeof window.gc === "function";
@@ -196,6 +255,16 @@ async function capture(browser, profile) {
         responseEvents: responses.length - responseCountBefore,
         responseStatuses: responses.slice(responseCountBefore).map(item => item.status),
         requestUrls: requests.slice(requestCountBefore).map(item => item.url),
+        completedNetworkResponses: stepNetworkLoads.length,
+        networkTransferBytes: stepNetworkLoads.reduce((sum, item) => sum + (item.encodedDataLength || 0), 0),
+        networkLoads: stepNetworkLoads,
+        jsHeapUsedBeforeGcBytes: Number.isFinite(cdpBefore.JSHeapUsedSize) ? Math.round(cdpBefore.JSHeapUsedSize) : null,
+        jsHeapUsedAfterGcBytes: Number.isFinite(cdpAfter.JSHeapUsedSize) ? Math.round(cdpAfter.JSHeapUsedSize) : null,
+        jsHeapTotalAfterGcBytes: Number.isFinite(cdpAfter.JSHeapTotalSize) ? Math.round(cdpAfter.JSHeapTotalSize) : null,
+        cdpDomNodes: Number.isFinite(cdpAfter.Nodes) ? cdpAfter.Nodes : null,
+        cdpDocuments: Number.isFinite(cdpAfter.Documents) ? cdpAfter.Documents : null,
+        scriptDurationDeltaMs: Number.isFinite(cdpBefore.ScriptDuration) && Number.isFinite(cdpAfter.ScriptDuration) ? Math.round((cdpAfter.ScriptDuration-cdpBefore.ScriptDuration)*1000*10)/10 : null,
+        taskDurationDeltaMs: Number.isFinite(cdpBefore.TaskDuration) && Number.isFinite(cdpAfter.TaskDuration) ? Math.round((cdpAfter.TaskDuration-cdpBefore.TaskDuration)*1000*10)/10 : null,
         ...metrics,
         error
       });
@@ -323,7 +392,7 @@ async function capture(browser, profile) {
       target,
       capturedAt: new Date().toISOString(),
       browserVersion: browser.version(),
-      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; memory values use Chromium performance.memory with optional forced GC.",
+      note: "Unauthenticated synthetic navigation only. No account data is read or written. Cold/warm loads share one disposable browser context. Network and CPU throttling are emulated with Chromium CDP; transfer bytes use CDP Network.loadingFinished encodedDataLength, and heap metrics use CDP Performance metrics with explicit garbage collection.",
       results
     };
     fs.writeFileSync(output, JSON.stringify(report, null, 2));
