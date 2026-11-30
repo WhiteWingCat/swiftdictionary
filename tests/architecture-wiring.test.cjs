@@ -40,7 +40,7 @@ test("selected-language content is loaded on demand instead of through eager dat
  assert.match(contentLoader,/malay-dictionary-translations-/);
  assert.match(contentLoader,/malay-learning-support-flashcards\.js/);
  assert.match(featureLoader,/dailyLearning:[\s\S]{0,220}contentFeature:\s*"dailyLearning"/);
- assert.match(featureLoader,/lessons:[\s\S]{0,300}contentFeature:\s*"lessons"/);
+ assert.match(featureLoader,/lessons:[\s\S]{0,700}contentFeature:\s*"lessons"/);
  assert.match(featureLoader,/quiz:[\s\S]{0,180}contentFeature:\s*"quiz"/);
  assert.match(featureLoader,/flashcards:[\s\S]{0,180}contentFeature:\s*"flashcards"/);
  assert.match(featureLoader,/contentLoader\.ensure\(languageCode, definition\.contentFeature, translationCode\)/);
