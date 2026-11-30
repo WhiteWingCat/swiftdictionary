@@ -7,6 +7,16 @@ on:
   push:
     branches:
       - perf/u3.2-baseline-runner
+    paths:
+      - index.html
+      - '*.js'
+      - '*.css'
+      - js/**
+      - data/**
+      - styles/**
+      - _headers
+      - _redirects
+      - build.sh
   workflow_dispatch:
 
 permissions:
