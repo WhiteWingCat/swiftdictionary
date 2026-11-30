@@ -8,7 +8,7 @@
 
 **Current production baseline:** `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`. Update 3.1.2 and production artifact hygiene PRs #24/#25 are merged. Active Cloudflare Pages production checks passed. README and What's New are current at version 3.1.2. No additional Live Supabase migration was required for U3.1.2 or production artifact cleanup.
 
-**Current work:** Update 3.2 — Performance and Scalability. Phase 0 is complete for the read-only source/architecture audit, six-run cold Lighthouse landing-page baseline and deployed response-header sample. The benchmark runner lives on isolated branch `perf/u3.2-baseline-runner`; successful Actions runs are #46343060573 and #46343283010. PR #26 was closed without merging. Phase 1 module-boundary/lifecycle design is next. No app source, production main, Supabase project, production data or deployment configuration has been changed for U3.2.
+**Current work:** Update 3.2 — Performance and Scalability. Phase 0 is complete for the read-only source/architecture audit, six-run cold Lighthouse landing-page baseline and deployed response-header sample. Phase 1 shared-shell/feature-boundary/lifecycle/rollback design is complete. The detailed design is `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`. The benchmark runner remains on isolated branch `perf/u3.2-baseline-runner`; successful baseline Actions runs are #46343060573 and #46343283010. PR #26 was closed without merging. Phase 2 feature extraction is next. No app source, production main, Supabase project, production data or deployment configuration has been changed for U3.2.
 
 **Release boundary:** No U3.2 application change has been merged or deployed. Explicit owner approval remains required before modifying production `main` or production Supabase. Warm-cache/feature-navigation/heap-memory profiling remains for Phase 6. See `docs/UPDATE-3.2-PERFORMANCE-AND-SCALABILITY-PLAN.md` and the 2026-11-30 U3.2 archives.
 
@@ -6375,3 +6375,14 @@ The temporary draft PR #26 was closed without merging after no workflow run/stat
 - No production app source, main branch, Supabase project, production data or deployment settings were changed. The benchmark branch is isolated and the draft PR remains closed/unmerged.
 
 **Recovery point:** production `main` remains `fc542722c57678d5df5bde26c96713a4fdce29e1`; documentation updates are on `docs/master-development-record`; benchmark branch is `perf/u3.2-baseline-runner`; Phase 0 is complete and Phase 1 design is the next task.
+
+
+## 2026-11-30 — Update 3.2 Phase 1 architecture design completed
+
+- Completed the shared-shell and module-boundary map using the verified Phase 0 measurements and current source dependencies. Detailed design: `docs/UPDATE-3.2-ARCHITECTURE-DESIGN.md`; archive: `docs/conversation-archive/2026-11-30-u3-2-phase-1-architecture.md`.
+- The current inline application script is ~288.8 KB and contains about 132 top-level function declarations. Approximate segments: Dictionary/shared 103.1 KB; Lessons 38.9 KB; navigation/Dashboard/shared 73.9 KB; Quiz 49.9 KB; learning introductions 23.0 KB.
+- Existing standalone runtimes: Daily Learning 197,499 bytes, Flashcards 115,384 bytes and Favorite Collections 45,969 bytes. They are not safe to defer by moving script tags alone: each currently initializes listeners/observers or renders/hydrates at evaluation time and requires explicit activation/cleanup contracts.
+- The current app relies on classic-script global lexical bindings such as `course`, `currentUser`, `supabaseClient` and `showPage`. The first extraction must preserve classic-script compatibility; a wholesale ES-module conversion is not safe until a shared runtime API replaces these implicit dependencies.
+- Defined eager shell ownership, Dictionary/Lessons/Daily Learning/Quiz/Games/Dashboard boundaries, script dependency classification, sequential idempotent loading, retry semantics, stale-route guards, feature activation/deactivation, memory cleanup, public/private cache separation, rollback and Phase 2/3 regression acceptance.
+- Existing CI workflows already install Playwright/Chromium without a committed package manifest, so U3.2 browser tests can be added to the existing CI model. No new recurring service is required.
+- Phase 1 design is complete. Phase 2 feature extraction may begin on a focused application feature branch. No application code, production main, Supabase project, production data or deployment settings were changed by this architecture design.
