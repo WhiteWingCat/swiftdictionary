@@ -15,7 +15,7 @@
         entry,
         searchFields,
         wordUpper: word.toUpperCase(),
-        letterInitials: adapter.gridMode === "single-han" ? String(getLetterInitials?.(entry) || "") : "",
+        letterInitials: adapter.gridMode === "single-han" ? (Array.isArray(getLetterInitials?.(entry)) ? getLetterInitials(entry).join("") : String(getLetterInitials?.(entry) || "")) : "",
         parts: String(entry?.part || "").toLowerCase().split(/\s*\/\s*/).map(part => part.trim()),
         hasCategories: Array.isArray(entry?.categories) && entry.categories.length > 0
       });
