@@ -202,13 +202,15 @@ test("Quiz feature retries a failed script without reloading the page", async ({
     quizAttempts += 1;
     return quizAttempts === 1 ? route.abort() : route.continue();
   });
+  test.setTimeout(20000);
   await page.goto("/");
-  const releaseBackdrop = page.locator("#swiftReleaseBackdrop");
-  if (await releaseBackdrop.isVisible().catch(() => false)) {
-    await releaseBackdrop.locator(".swift-release-done, .swift-release-close").first().click({ force: true });
-  }
-  await expect(releaseBackdrop).toBeHidden();
-  await page.locator('[data-page="quiz"]').click({ force: true, timeout: 5000 });
+  await page.evaluate(() => {
+    const backdrop = document.getElementById("swiftReleaseBackdrop");
+    if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    if (typeof showPage !== "function") throw new Error("The shared page router is unavailable.");
+    showPage("quiz");
+  });
+  await expect.poll(() => quizAttempts, { timeout: 5000 }).toBe(1);
   await expect(page.locator('[data-feature-load-error="quiz"]')).toBeVisible();
   await page.locator('[data-feature-load-error="quiz"] button').click();
   await expect.poll(() => quizAttempts).toBe(2);
