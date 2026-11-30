@@ -31,6 +31,12 @@ async function capture(browser, profile) {
     const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForFunction(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("en")), null, { timeout: 30000 });
     await page.waitForTimeout(1000);
+    // Dismiss the one-time What's New overlay in this isolated, unauthenticated browser context.
+    try {
+      await page.waitForSelector("#swiftReleaseBackdrop:not([hidden])", { state: "visible", timeout: 5000 });
+      await page.locator(".swift-release-done").click({ timeout: 3000 });
+      await page.waitForTimeout(250);
+    } catch {}
 
     const snapshot = async (name, action, visibleSelector) => {
       const before = await page.evaluate(() => performance.now());
@@ -89,22 +95,22 @@ async function capture(browser, profile) {
     }, "#lessonsPage:not([hidden])");
 
     await snapshot("open-quiz", async () => {
-      await page.locator('[data-page="quiz"]').click();
+      await page.locator('[data-page="quiz"]').click({ timeout: 3000 });
     }, "#quizPage:not([hidden])");
 
     await snapshot("open-flashcards", async () => {
-      await page.locator('[data-page="flashcards"]').click();
+      await page.locator('[data-page="flashcards"]').click({ timeout: 3000 });
     }, "#flashcardsPage:not([hidden])");
 
     // Signed-out users are intentionally redirected away from account-only pages.
     await snapshot("guest-dashboard-redirect", async () => {
-      await page.locator("#accountButton").click();
-      await page.locator("#menuProfile").click();
+      await page.locator("#accountButton").click({ timeout: 3000 });
+      await page.locator("#menuProfile").click({ timeout: 3000 });
     });
 
     await snapshot("guest-preferences-redirect", async () => {
-      await page.locator("#accountButton").click();
-      await page.locator("#menuPreferences").click();
+      await page.locator("#accountButton").click({ timeout: 3000 });
+      await page.locator("#menuPreferences").click({ timeout: 3000 });
     });
 
     for (const course of ["zh", "ms", "en"]) {
@@ -120,7 +126,7 @@ async function capture(browser, profile) {
     }
 
     await snapshot("return-dictionary", async () => {
-      await page.locator('[data-page="dictionary"]').click();
+      await page.locator('[data-page="dictionary"]').click({ timeout: 3000 });
     }, "#dictionaryPage:not([hidden])");
 
     return {
