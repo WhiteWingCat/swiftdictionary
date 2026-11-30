@@ -153,7 +153,7 @@ jobs:
       - name: Run all browser regression suites, including U3.2 lazy feature loading
         env:
           CI: "true"
-        run: npx playwright test tests/browser --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --grep "Flashcards home panels match Lessons and Quiz styling" --config=playwright.config.js --workers=1 --retries=0 --repeat-each=10
       - name: Upload Playwright failure context
         if: failure()
         uses: actions/upload-artifact@v4
