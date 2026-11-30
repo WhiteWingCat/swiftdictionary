@@ -45,17 +45,21 @@ jobs:
           for profile in mobile desktop; do
             for run in 1 2 3; do
               echo "Collecting ${profile} run ${run}"
+              extra_args=()
+              if [ "$run" = "1" ]; then extra_args+=(--save-assets); fi
               if [ "$profile" = "desktop" ]; then
                 npx --yes lighthouse@12.8.2 "$TARGET_URL" \
                   --preset=desktop \
                   --output=json \
                   --output-path="./artifacts/${profile}-${run}.json" \
-                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                  "${extra_args[@]}"
               else
                 npx --yes lighthouse@12.8.2 "$TARGET_URL" \
                   --output=json \
                   --output-path="./artifacts/${profile}-${run}.json" \
-                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+                  --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                  "${extra_args[@]}"
               fi
             done
           done
