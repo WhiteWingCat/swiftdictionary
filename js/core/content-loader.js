@@ -1,0 +1,256 @@
+/* SwiftDictionary U3.2 — language- and feature-scoped content loader.
+ * Only the active course package and requested feature catalogues are fetched.
+ */
+(() => {
+  "use strict";
+
+  const registry = () => window.SWIFT_LANGUAGE_REGISTRY;
+  const packages = () => window.SWIFT_CONTENT_PACKAGES;
+  const loadedAssets = new Set();
+  const loadingAssets = new Map();
+  const loadingPackages = new Map();
+
+  const versions = Object.freeze({
+    en: "legacy-u2.9.1",
+    zh: "legacy-u2.9.1",
+    ms: "u3-ms-dict-0.8.0"
+  });
+
+  const assets = Object.freeze({
+    dictionary: Object.freeze({
+      en: Object.freeze([
+        "data/languages/english-dictionary.js?v=3.0.0",
+        "data/english-expansion.js?v=2.9.0-u1",
+        "data/english-baseline-categories.js?v=2.9.0-p3"
+      ]),
+      zh: Object.freeze([
+        "data/languages/chinese-dictionary.js?v=3.0.0",
+        "data/chinese-characters.js?v=3.2.0-p1"
+      ]),
+      ms: Object.freeze([
+        "data/languages/malay-dictionary.js?v=3.0.0"
+      ])
+    }),
+    lessons: Object.freeze({
+      en: Object.freeze([
+        "data/languages/english-lessons.js?v=3.0.0-ms1",
+        "data/english-lessons-expansion.js?v=3.0.0"
+      ]),
+      zh: Object.freeze([
+        "data/chinese-lessons.js?v=3.0.0"
+      ]),
+      ms: Object.freeze([
+        "data/malay-lessons.js?v=3.0.0-p2",
+        "data/malay-lessons-expansion-02.js?v=3.0.0-p2",
+        "data/malay-lessons-expansion-03.js?v=3.0.0-p3",
+        "data/malay-lessons-expansion-04.js?v=3.0.0-p4",
+        "data/malay-lessons-expansion-05.js?v=3.0.0-p5",
+        "data/malay-lessons-expansion-06.js?v=3.0.0-p6",
+        "data/malay-lessons-expansion-07.js?v=3.0.0-p7",
+        "data/malay-lessons-expansion-08.js?v=3.0.0-p8"
+      ])
+    }),
+    dailyLearning: Object.freeze({
+      en: Object.freeze([]),
+      zh: Object.freeze(["data/chinese-daily-learning.js?v=3.2.0-p1"]),
+      ms: Object.freeze(["data/malay-daily-learning.js?v=3.0.0-p1"])
+    }),
+    flashcards: Object.freeze({
+      en: Object.freeze([]),
+      zh: Object.freeze(["data/chinese-flashcards.js?v=2.8.0-draft3"]),
+      ms: Object.freeze(["data/languages/malay-dictionary.js?v=3.0.0"])
+    })
+  });
+
+  const typingAssets = Object.freeze([
+    "data/typing/lesson-typed-practices.js?v=3.1.0-p6",
+    "data/typing/lesson-typed-translations.js?v=3.1.0-p5"
+  ]);
+
+  function loadScript(src) {
+    if (loadedAssets.has(src)) return Promise.resolve();
+    if (loadingAssets.has(src)) return loadingAssets.get(src);
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.dataset.swiftContentAsset = "true";
+      script.onload = () => {
+        loadedAssets.add(src);
+        loadingAssets.delete(src);
+        resolve();
+      };
+      script.onerror = () => {
+        loadingAssets.delete(src);
+        script.remove();
+        reject(new Error("Could not load content asset: " + src.split("?")[0]));
+      };
+      document.head.appendChild(script);
+    });
+    loadingAssets.set(src, promise);
+    return promise;
+  }
+
+  async function loadSequential(sources) {
+    for (const src of sources || []) await loadScript(src);
+  }
+
+  function translationAssets(code, feature, translationCode) {
+    if (translationCode !== "ms" || code === "ms") return [];
+    if (feature === "dictionary") return [
+      "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1"
+    ];
+    if (feature === "lessons") return [
+      "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
+      "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1"
+    ];
+    if (feature === "quiz") return [
+      "data/languages/malay-learning-support-quiz.js?v=3.2.0-p1",
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
+    ];
+    if (feature === "flashcards") return [
+      "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p1",
+      "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3"
+    ];
+    return [];
+  }
+
+  function dictionaryEntries(code) {
+    if (code === "en") {
+      return [
+        ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
+        ...(window.SWIFT_ENGLISH_EXPANSION || [])
+      ];
+    }
+    if (code === "zh") {
+      const source = [
+        ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
+        ...(window.SWIFT_CHINESE_WORDS || [])
+      ];
+      const unique = [...new Map(source.filter(item => item?.word).map(item => [String(item.word), item])).values()];
+      const metadata = window.SWIFT_CHINESE_METADATA || {};
+      for (const item of unique) {
+        const record = metadata[item.word];
+        if (!record) continue;
+        if (Array.isArray(record.categories)) item.categories = record.categories;
+        if (record.phonetic) item.phonetic = record.phonetic;
+      }
+      return unique;
+    }
+    return Array.isArray(window.SWIFT_MALAY_DICTIONARY) ? window.SWIFT_MALAY_DICTIONARY : [];
+  }
+
+  function mergePackage(code, feature) {
+    const api = packages();
+    if (!api?.mergePackage) throw new Error("The language content-package registry is unavailable.");
+    const contentVersion = code === "ms"
+      ? feature === "lessons" ? "u3-ms-lessons-0.5.0"
+        : feature === "dailyLearning" ? "u3-ms-daily-0.4.0"
+        : versions.ms
+      : versions[code] || "legacy-u2.9.1";
+    const content = {};
+
+    if (feature === "dictionary") {
+      const entries = dictionaryEntries(code);
+      if (code !== "ms" && window.SWIFT_ACTIVE_TRANSLATION === "ms") {
+        window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE ||= {};
+        window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE[code] =
+          window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(entries, code) || { complete:false };
+      }
+      content.dictionary = { entries };
+    } else if (feature === "lessons") {
+      const source = code === "en" ? window.SWIFT_ENGLISH_LESSONS
+        : code === "zh" ? window.SWIFT_CHINESE_LESSONS
+        : window.SWIFT_MALAY_LESSONS;
+      const permanent = code === "ms"
+        ? ["beginner","intermediate","advanced"].flatMap(level => source?.[level] || [])
+        : Object.values(source || {}).flatMap(items => Array.isArray(items) ? items : []);
+      content.lessons = {
+        permanent,
+        translations: code === "en" ? (window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {}) : {}
+      };
+    } else if (feature === "dailyLearning" && code !== "en") {
+      const source = code === "zh" ? window.SWIFT_CHINESE_DAILY_LEARNING : window.SWIFT_MALAY_DAILY_LEARNING;
+      content.dailyLearning = {
+        topics: source?.topics || [],
+        applications: source?.applications || [],
+        discovery: source?.discovery || [],
+        revision: source?.revision || "adaptive"
+      };
+    } else if (feature === "flashcards") {
+      if (code === "zh") {
+        const source = window.SWIFT_CHINESE_FLASHCARDS;
+        content.flashcards = {
+          source: { type:"curated-bank", source:"data/chinese-flashcards.js" },
+          cards: Array.isArray(source) ? source : Array.isArray(source?.cards) ? source.cards : []
+        };
+      } else if (code === "ms") {
+        content.flashcards = {
+          source: { type:"dictionary-derived", source:"data/languages/malay-dictionary.js" },
+          cards: []
+        };
+      }
+    }
+
+    if (!Object.keys(content).length) return api.get(code);
+    return api.mergePackage({ languageCode:code, contentVersion, content });
+  }
+
+  function assetsFor(code, feature, translationCode) {
+    const base = [...(assets[feature]?.[code] || [])];
+    if (feature === "lessons") {
+      if (code === "en") base.push(...typingAssets);
+      else if (code === "zh" || code === "ms") base.push(...typingAssets);
+    }
+    if (feature === "dictionary") {
+      if (code === "en") base.push("english-category-filters.js?v=2.9.0-p3");
+      if (code === "ms") base.push("malay-category-filters.js?v=3.0.0");
+    }
+    base.push(...translationAssets(code, feature, translationCode));
+    return base;
+  }
+
+  async function ensure(languageCode, feature, translationLanguageCode) {
+    const code = registry()?.normaliseCode(languageCode);
+    const translationCode = registry()?.normaliseCode(translationLanguageCode || "en") || "en";
+    if (!code || !registry()?.get(code)) throw new RangeError("Unsupported content language: " + languageCode);
+    if (!["dictionary","lessons","dailyLearning","quiz","flashcards"].includes(feature)) {
+      throw new RangeError("Unsupported content feature: " + feature);
+    }
+    registry().assertSupported(code, feature);
+    const key = [code, feature, translationCode].join(":");
+    if (loadingPackages.has(key)) return loadingPackages.get(key);
+
+    const promise = (async () => {
+      if (feature === "lessons" && code === "en") {
+        await loadSequential(assets.lessons.en.slice(0,1));
+        window.SwiftDictionaryShell?.syncLessonSources?.();
+        await loadSequential([...assets.lessons.en.slice(1), ...typingAssets]);
+      } else {
+        await loadSequential(assetsFor(code, feature, translationCode));
+        if (feature === "lessons") window.SwiftDictionaryShell?.syncLessonSources?.();
+      }
+
+      const packageRecord = mergePackage(code, feature);
+      if (feature === "dictionary") window.SwiftDictionaryShell?.refreshDictionaryData?.();
+      window.dispatchEvent(new CustomEvent("swiftdictionary:content-package-ready", {
+        detail:{ languageCode:code, feature, translationLanguageCode:translationCode }
+      }));
+      return packageRecord;
+    })().catch(error => {
+      loadingPackages.delete(key);
+      throw error;
+    });
+    loadingPackages.set(key, promise);
+    return promise;
+  }
+
+  function isAssetLoaded(src) { return loadedAssets.has(src); }
+  function isLoaded(languageCode, feature, translationLanguageCode) {
+    const code = registry()?.normaliseCode(languageCode);
+    const translationCode = registry()?.normaliseCode(translationLanguageCode || "en") || "en";
+    return loadingPackages.has([code,feature,translationCode].join(":"));
+  }
+
+  window.SwiftDictionaryContentLoader = Object.freeze({ ensure, isAssetLoaded, isLoaded });
+})();
