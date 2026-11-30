@@ -320,3 +320,110 @@ test("the standalone Premium information page loads its own stylesheet", async (
   await expect(page.locator(".premium-page")).toBeVisible();
   expect(styles).toHaveLength(1);
 });
+
+test("a stale feature request cannot initialise after navigation moves elsewhere", async ({ page }) => {
+  let releaseQuiz;
+  let markQuizRequestStarted;
+  const quizRequestStarted = new Promise(resolve => { markQuizRequestStarted = resolve; });
+  const quizRequestGate = new Promise(resolve => { releaseQuiz = resolve; });
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/quiz.js")) markQuizRequestStarted();
+  });
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.route("**/quiz.js*", async route => {
+    await quizRequestGate;
+    await route.continue();
+  });
+
+  test.setTimeout(20000);
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await page.evaluate(() => showPage("quiz"));
+  await quizRequestStarted;
+  await page.evaluate(() => showPage("dictionary"));
+  releaseQuiz();
+
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await expect(page.locator("#quizPage")).toBeHidden();
+  await expect(page.locator("#quizSignedOut")).toBeHidden();
+});
+
+test("direct Lessons hash navigation loads Lessons and Daily Learning on demand", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith("/lessons.js") || path.endsWith("/daily-learning.js")) requests.push(path);
+  });
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+
+  await page.goto("/#lessons");
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
+  expect(requests.filter(path => path.endsWith("/lessons.js"))).toHaveLength(1);
+  expect(requests.filter(path => path.endsWith("/daily-learning.js"))).toHaveLength(1);
+});
+
+test("direct Games hash navigation loads Flashcards on demand", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/flashcards.js")) requests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+
+  await page.goto("/#flashcards");
+  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
+  await expect(page.locator("#flashcardsSignedOut")).toBeVisible();
+  expect(requests).toHaveLength(1);
+});
