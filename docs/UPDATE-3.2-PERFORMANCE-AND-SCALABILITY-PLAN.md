@@ -262,3 +262,38 @@ The failing architecture job also contained an obsolete syntax check for the ret
 - Phase 2 feature splitting is implemented, but the current combined branch must pass the full regression gate.
 - Phase 3 content lazy loading is underway; Lessons package/feature initialization is the current blocker.
 - Phase 4 dictionary indexing, Phase 5 cache/memory refinements, and Phase 6 full before/after regression remain outstanding.
+
+
+## 12. Phase 3 implementation recovery and regression checkpoint (2026-11-30)
+
+The approach was simplified after the owner explicitly approved reducing Phase 0 to a lightweight audit and proceeding with implementation. No further benchmark infrastructure is being built. Existing baseline measurements remain available for later comparison.
+
+### Implemented on the isolated feature branch
+
+Current implementation branch: `perf/u3.2-feature-splitting`, latest checkpoint commit at the time of this entry: `cfacf50889f72410ec1c91c65ca58e352922208a`.
+
+- Initial Dictionary data is loaded through the language content loader rather than eager data-script tags.
+- Lessons, Daily Learning, Quiz, Games, Collections and Hanzi Writer feature runtimes are loaded on demand.
+- Language-scoped content assets and translation support packs are requested only for the selected course/translation pair.
+- English and Malay dictionary category-filter scripts are now loaded after their dictionary package has populated the shell's legacy handles. This avoids initialising category filters against empty dictionaries.
+- Malay Daily Learning explicitly loads the Malay dictionary first because its Discovery catalogue is dictionary-derived.
+- Malay Lesson, Quiz and Games support overrides are requested with the relevant feature assets.
+- The Lessons Malay support-text lookup is rebuilt when any language's Lessons package becomes ready, including when Chinese content is loaded after the Lessons runtime.
+- The old eager content bootstrap was removed from the candidate path. Incremental package merging is used instead of reconstructing a full legacy package.
+- The failed browser run had exposed a real translation-registry issue: English→Chinese legacy lesson translations were being registered as English→English when English was the selected support language. The loader now skips same-language registration and selects the correct map for the requested target.
+
+### Current validation
+
+- GitHub Actions run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572) passed the Node architecture/content and Quiz typing/security regression job.
+- The Chromium feature-loading and account-flow browser regression job in that same run was still in progress when this checkpoint was written. The implementation is not yet declared regression-clean.
+- The latest feature-splitting preview Lighthouse comparison and mobile layout-shift diagnostics are running separately. They are supplementary evidence, not a prerequisite for continuing implementation.
+- The preview branch remains isolated. No production `main`, live Supabase data/schema, or deployment settings have been modified.
+
+### Next work
+
+1. Inspect the final Chromium regression result and its failure details if it does not pass.
+2. Fix any actual loading/navigation regressions without weakening feature coverage or hiding failures behind updated static assertions.
+3. Verify English, Chinese and Malay course switches, translation targets, Lessons/Daily Learning, Quiz, Games, saved words and Dashboard review paths.
+4. Proceed to dictionary indexing and runtime memory/cache refinements only after the content-loading regression gate passes.
+
+Do not create or present a staging preview until the implementation works and the full regression suite passes. Do not merge to `main` or change production Supabase without the owner's explicit approval.
