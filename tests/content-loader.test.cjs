@@ -95,7 +95,11 @@ async function finishScripts(harness, expectedSources) {
 
 test("English Lessons loads its Malay support slices after the base and typing assets", async () => {
   const h = createHarness();
-  h.window.SWIFT_ENGLISH_LESSONS = { beginner: [{ id: "en-b-1" }] };
+  h.window.SWIFT_ENGLISH_LESSONS = {
+    beginner: [{ id: "en-b-1" }],
+    intermediate: [{ id: "en-i-1" }],
+    advanced: [{ id: "en-a-1" }]
+  };
   h.window.SWIFT_ENGLISH_LESSON_TRANSLATIONS = { "en-b-1": { title:"Chinese source map" } };
   h.window.SWIFT_LESSON_TRANSLATIONS_MS = { en: { "en-b-1": { title:"Malay lesson translation" } } };
 
@@ -114,7 +118,7 @@ test("English Lessons loads its Malay support slices after the base and typing a
   assert.equal(h.syncLessonSourcesCalls, 0);
   assert.equal(result.languageCode, "en");
   assert.equal(h.packageCalls[0].translationLanguageCode, "ms");
-  assert.equal(h.packageCalls[0].content.lessons.permanent.length, 1);
+  assert.deepEqual(h.packageCalls[0].content.lessons.permanent.map(item => item.difficulty), ["beginner","intermediate","advanced"]);
   assert.equal(h.packageCalls[0].content.lessons.translations["en-b-1"].title,"Malay lesson translation");
   assert.equal(h.events.at(-1).detail.translationLanguageCode, "ms");
 });
@@ -268,7 +272,7 @@ test("Malay Daily Learning loads the Malay dictionary before constructing its ca
 
 test("Chinese Lessons select the Malay translation map for the Chinese source",async()=>{
  const h=createHarness();
- h.window.SWIFT_CHINESE_LESSONS={beginner:[{id:"zh-b-1"}]};
+ h.window.SWIFT_CHINESE_LESSONS={beginner:[{id:"zh-b-1"}],intermediate:[{id:"zh-i-1"}],advanced:[{id:"zh-a-1"}]};
  h.window.SWIFT_LESSON_TRANSLATIONS_MS={zh:{"zh-b-1":{title:"Terjemahan bahasa Melayu"}}};
  const pending=h.window.SwiftDictionaryContentLoader.ensure("zh","lessons","ms");
  await finishScripts(h,[
@@ -281,4 +285,5 @@ test("Chinese Lessons select the Malay translation map for the Chinese source",a
  ]);
  await pending;
  assert.equal(h.packageCalls[0].content.lessons.translations["zh-b-1"].title,"Terjemahan bahasa Melayu");
+ assert.deepEqual(h.packageCalls[0].content.lessons.permanent.map(item=>item.difficulty),["beginner","intermediate","advanced"]);
 });
