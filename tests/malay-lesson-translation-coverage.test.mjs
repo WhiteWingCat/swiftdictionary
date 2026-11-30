@@ -30,7 +30,7 @@ test("Every English and Simplified Chinese permanent lesson has a Malay title, s
 
 test("Lesson renderer selects Malay translations for English and Chinese learning courses",()=>{
  const lessons=fs.readFileSync("lessons.js","utf8");
- assert.match(lessons,/const lessonMs=window\.SWIFT_LESSON_TRANSLATIONS_MS/);
+ assert.match(lessons,/const lessonMs=\(\)=>window\.SWIFT_LESSON_TRANSLATIONS_MS/);
  assert.match(lessons,/if\(isChineseCourse\(\)&&ms&&ms\[key\]!==undefined\)return ms\[key\]/);
  assert.match(lessons,/function lessonTopicText\(x\)/);
  assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
