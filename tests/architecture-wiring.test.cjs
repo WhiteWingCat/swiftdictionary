@@ -18,16 +18,21 @@ test("application loads registry, contracts, translation registry and adapters b
  for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
 });
 
-test("legacy content bootstrap runs after language content sources and daily learning",()=>{
+test("legacy content bootstrap runs after language data while feature runtimes stay lazy",()=>{
  const html=read("index.html");
- const sources=["data/languages/english-dictionary.js","data/languages/chinese-dictionary.js","data/languages/english-lessons.js","data/languages/malay-lesson-translations.js","daily-learning.js","data/chinese-flashcards.js","data/languages/malay-flashcard-translations.js","flashcards.js","js/core/legacy-content-bootstrap.js"];
+ const loader=read("js/core/feature-loader.js");
+ const sources=["data/languages/english-dictionary.js","data/languages/chinese-dictionary.js","data/languages/english-lessons.js","data/languages/malay-lesson-translations.js","data/chinese-flashcards.js","data/languages/malay-flashcard-translations.js","js/core/legacy-content-bootstrap.js"];
  let previous=-1;
  for(const source of sources){
-  // Match the actual script element, not an earlier metadata reference in inline code.
   const position=html.indexOf('<script src="'+source);
   assert.ok(position>previous,source+" must load after its dependencies");
   previous=position;
  }
+ assert.match(loader,/dailyLearning:[\\s\\S]{0,180}daily-learning\\.js/);
+ assert.match(loader,/flashcards:[\\s\\S]{0,180}flashcards\\.js/);
+ assert.match(loader,/requiresContentPackages:\\s*true/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']daily-learning\\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\\.js/);
  assert.ok(html.includes("SWIFT_LEGACY_CONTENT_DATA"));
 });
 
