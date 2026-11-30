@@ -130,9 +130,9 @@ test("Dictionary translation loading includes manual Malay overrides and uses th
     "data/languages/english-dictionary.js?v=3.0.0",
     "data/english-expansion.js?v=2.9.0-u1",
     "data/english-baseline-categories.js?v=2.9.0-p3",
-    "english-category-filters.js?v=2.9.0-p3",
     "data/languages/malay-dictionary-translations-en.js?v=3.2.0-p1",
-    "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+    "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2",
+    "english-category-filters.js?v=2.9.0-p3"
   ]);
 
   await pending;
@@ -191,7 +191,8 @@ test("Chinese Flashcards loads only the Chinese bank and selected Malay support 
   await finishScripts(h, [
     "data/chinese-flashcards.js?v=2.8.0-draft3",
     "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p1",
-    "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3"
+    "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
+    "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"
   ]);
   const result = await pending;
   assert.equal(result.languageCode, "zh");
