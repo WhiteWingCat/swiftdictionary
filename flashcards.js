@@ -1207,6 +1207,8 @@
     const translationCode=window.SWIFT_ACTIVE_TRANSLATION || "en";
     try {
       await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"flashcards",translationCode);
+      flashcardSupportLookupCache.clear();
+      flashcardCorrectionSetCache.clear();
     } catch(error) {
       const status=byId("flashcardsStatus");
       if(status)status.textContent=error.message || "Games content could not be refreshed.";
@@ -1272,6 +1274,8 @@
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
   timerApi.refreshTranslation=()=>{
     if(state.game)return; // Keep the language snapshot stable during an active challenge.
+    flashcardSupportLookupCache.clear();
+    flashcardCorrectionSetCache.clear();
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle"))openSetupPrompt(state.mode);
