@@ -75,7 +75,7 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
   const lessons = fs.readFileSync("lessons.js", "utf8");
   const css = fs.readFileSync("lessons-ui.css", "utf8");
   const build = fs.readFileSync("build.sh", "utf8");
-  assert.ok(loader.indexOf('"lesson-typing-practice.js') < loader.indexOf('"lessons.js"'), "typing matcher must load before the lazy Lessons runtime");
+  assert.ok(loader.indexOf("lesson-typing-practice.js?v=") < loader.indexOf("lessons.js?v="), "typing matcher must load before the lazy Lessons runtime");
   assert.ok(lessons.includes("function lessonTypedPractice(x)"));
   assert.ok(lessons.includes("typing.readiness(allLessonsForTypedReadiness(),course)"));
   assert.ok(lessons.includes('class="lesson-typed-answer"'));
@@ -96,8 +96,8 @@ test("permanent Lesson typing reveals the answer after three failed checks", () 
   const lessons=fs.readFileSync("lessons.js","utf8");
   assert.ok(lessons.includes("typedFailedAttempts"));
   assert.ok(lessons.includes("ls.typedFailedAttempts[i]>=3"));
-  assert.ok(html.includes("Correct answer: "));
-  assert.ok(html.includes("正确答案是："));
+  assert.ok(lessons.includes("Correct answer: "));
+  assert.ok(lessons.includes("正确答案是："));
 });
 test("Lesson typing prompts use distinct contextual examples", () => {
   const content=fs.readFileSync("data/typing/lesson-typed-practices.js","utf8");
