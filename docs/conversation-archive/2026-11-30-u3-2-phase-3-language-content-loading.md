@@ -139,3 +139,13 @@ A trigram index was faster but introduces additional posting Maps/Sets and unmea
 Latest Phase 3 12-run preview Lighthouse comparison [46429364511](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46429364511): mobile p50/p75 Performance 92.5/93.25, LCP 2,711/2,741 ms, TBT 13/22 ms, CLS 0, 476,886/476,902 bytes, 24 requests; desktop 98/99, LCP 991/1,100 ms, TBT 0, CLS 0, 476,642/476,845 bytes, 24 requests. Compared with Phase 0 production, payload is about 73.7% lower and requests 57.9% fewer; median LCP is about 47% lower on mobile and 41% lower on desktop.
 
 The first Phase 4 index module and Dictionary UI integration are now on the isolated performance branch. Node/browser validation is pending; no production files or services have been changed.
+
+## Phase 4 dictionary-index validation
+
+The first precomputed dictionary search index and compatibility fallback passed the full validation gate on the isolated branch.
+
+- Full Actions run [46438255766](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46438255766): Node architecture/content/security/Quiz **201 passed, 0 failed**; Chromium feature-loading/account-flow **116 passed, 0 failed**.
+- Focused lazy feature-loading browser scenario repeated ten times: **10 passed** in browser job [141915263954](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46438052270).
+- Search semantics remain covered for English substring, Chinese character/pinyin and Malay root/derived-form queries. The index uses precomputed normalized fields and sorted rows; the measured 20× catalogue simulation remained below roughly 3 ms/query. Trigram postings and network sharding remain deferred because their additional memory/request complexity is not justified by current measured catalogue sizes.
+
+Phase 4 is complete on the isolated performance branch. Next is Phase 5 cache-policy differentiation and long-session runtime-memory profiling. No production code, Pages configuration or Supabase state was changed.
