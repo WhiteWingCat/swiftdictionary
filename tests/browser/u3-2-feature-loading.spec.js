@@ -471,3 +471,47 @@ test("direct Flashcards hash navigation loads the Flashcards feature on demand",
   await expect(page.locator("#flashcardsApp .learning-auth-card")).toContainText("Sign in to use Flashcards");
   expect(requests).toHaveLength(1);
 });
+
+ 
+test("precomputed Dictionary index preserves English substring, Chinese pinyin and Malay morphology search", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_DICTIONARY_SEARCH_INDEX))).toBe(true);
+  await expect(page.locator("#search")).toBeEnabled({timeout:10000});
+
+  await page.locator("#search").fill("ater");
+  await expect(page.locator("#wordGrid .word-card").filter({hasText:"water"}).first()).toBeVisible();
+
+  await page.locator("#openDictionaryFilters").click();
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("zh")))).toBe(true);
+  await page.locator("#search").fill("ni");
+  await expect(page.locator("#wordGrid .word-card").filter({hasText:"你"}).first()).toBeVisible();
+
+  if (!await page.locator("#courseSelect").isVisible()) await page.locator("#openDictionaryFilters").click();
+  await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(() => page.evaluate(() => Boolean(window.SWIFT_CONTENT_PACKAGES?.get("ms")))).toBe(true);
+  await page.locator("#search").fill("berjalan");
+  await expect(page.locator("#wordGrid .word-card").filter({hasText:"jalan"}).first()).toBeVisible();
+});
