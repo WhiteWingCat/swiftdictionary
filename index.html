@@ -2005,7 +2005,7 @@
       const activePage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || "dictionary";
       if (activePage === "dictionary") {
         await loadDictionaryPackage(course, translationLanguage);
-      } else if (activePage === "lessons") {
+      } else if (activePage === "lessons" || activePage === "lessonDetail") {
         await Promise.all([
           window.SwiftDictionaryFeatureLoader.load("lessons"),
           window.SwiftDictionaryFeatureLoader.load("dailyLearning")
@@ -2016,9 +2016,10 @@
         await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
       } else if (activePage === "quiz") {
         await window.SwiftDictionaryFeatureLoader.load("quiz");
-        window.quizApplyPageTranslation?.();
+        if (typeof quizApplyPageTranslation === "function") quizApplyPageTranslation();
       } else if (activePage === "flashcards") {
         await window.SwiftDictionaryFeatureLoader.load("flashcards");
+        await window.initialiseFlashcards?.();
         window.SwiftDictionaryFlashcards?.refreshTranslation?.();
       }
     }
@@ -3436,6 +3437,11 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       const quizWasActive=!quizEl("quizPage").hidden||location.hash==="#quiz";
       const requestedCourse=event.detail?.learningLanguage||quizEl("courseSelect").value||course;
       const quizCourseSwitchRequest=++quizCourseSwitchRequestId;
+      const activePage=Object.entries(pageIds).find(([,id])=>!document.getElementById(id)?.hidden)?.[0]||"dictionary";
+      if(activePage!=="dictionary"){
+        try{await refreshActiveRouteContent();}
+        catch(error){console.warn("Could not load the selected course content:",error);}
+      }
       if(window.SwiftDictionaryLessons){
         window.SwiftDictionaryLessons.resetForCourseChange();
         // A course switch while the Lessons library is open must rebuild its
