@@ -1035,50 +1035,16 @@
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
   <script src="js/languages/adapters.js?v=3.0.0-ms1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
+  <script src="js/core/content-loader.js?v=3.2.0-p1"></script>
   <script src="js/core/feature-loader.js?v=3.2.0-p3"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
-  <script src="data/chinese-characters.js"></script>
-  <script src="data/chinese-daily-learning.js"></script>
-  <script src="data/chinese-lessons.js"></script>
-  <script src="data/english-expansion.js?v=2.9.0-u1"></script>
-  <script src="data/english-baseline-categories.js?v=2.9.0-p3"></script>
-  <script src="data/languages/english-dictionary.js?v=3.0.0"></script>
-  <script src="data/languages/chinese-dictionary.js?v=3.0.0"></script>
-  <script src="data/languages/malay-dictionary-translations.js?v=3.0.1"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
-  <script src="data/languages/english-lessons.js?v=3.0.0-ms1"></script>
-  <script src="data/languages/malay-lesson-translations.js?v=3.0.0-ms1"></script>
-  <script src="data/languages/malay-learning-support-translations.js?v=3.1.0-p3"></script>
-<script src="data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"></script>
   <script>
-    // Starter vocabulary. Add more entries by following this same object structure.
-    const englishWords = window.SWIFT_ENGLISH_BASE_DICTIONARY;
-
-    // Append the separately maintained U2.9.0 English expansion before dictionary state is initialised.
-    englishWords.push(...(window.SWIFT_ENGLISH_EXPANSION || []));
-    // Merge the base and supplemental character catalogues by character so the one-character grid never renders duplicates.
-    const chineseWordSource = [
-      ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
-      ...(window.SWIFT_CHINESE_WORDS || [])
-    ];
-    const chineseWords = [...new Map(
-      chineseWordSource.filter(item => item && item.word).map(item => [String(item.word), item])
-    ).values()];
-    const englishMalayDictionaryCoverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(englishWords,"en") || {complete:false};
-    const chineseMalayDictionaryCoverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(chineseWords,"zh") || {complete:false};
-    const malayDictionaryTargetReady = !!(englishMalayDictionaryCoverage.complete && chineseMalayDictionaryCoverage.complete);
-    window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE = Object.freeze({en:englishMalayDictionaryCoverage,zh:chineseMalayDictionaryCoverage,complete:malayDictionaryTargetReady});
-
-    // Apply learner categories and verified additional readings to the original Chinese entries.
-    // Grid cards remain character-only; this metadata is used for filtering and pinyin search.
-    const chineseMetadata = window.SWIFT_CHINESE_METADATA || {};
-    chineseWords.forEach(item => {
-      const metadata = chineseMetadata[item.word];
-      if (!metadata) return;
-      if (Array.isArray(metadata.categories)) item.categories = metadata.categories;
-      if (metadata.phonetic) item.phonetic = metadata.phonetic;
-    });
+    // Dictionary and lesson catalogues are populated only when their language
+    // package is requested. Keep stable lexical handles for legacy feature code.
+    let englishWords = [];
+    let chineseWords = [];
     const preferenceStorageKey = "swiftdictionary-course-preferences";
     let storedCoursePreferences = {};
     try { storedCoursePreferences = JSON.parse(localStorage.getItem(preferenceStorageKey) || "{}"); } catch {}
@@ -1095,6 +1061,8 @@
     };
     let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
     let translationLanguage = activeLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
+    window.SWIFT_ACTIVE_COURSE = course;
+    window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
     let words = dictionaryEntriesFor(course);
     function syncMalayTargetOptionAvailability() {
       // Malay is a valid support language for English and Chinese courses.
@@ -2193,8 +2161,8 @@
     document.getElementById("accountDialog").addEventListener("click",e=>{if(e.target.id==="accountDialog")e.currentTarget.classList.remove("open")});
 
     // Shared lesson data handles and state stay lightweight in the shell.
-    const lessonData=window.SWIFT_ENGLISH_LESSONS;
-    const lessonZh=window.SWIFT_ENGLISH_LESSON_TRANSLATIONS;
+    let lessonData=window.SWIFT_ENGLISH_LESSONS || {};
+    let lessonZh=window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
     const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],typedFailedAttempts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
     const el=id=>document.getElementById(id);
 
@@ -3493,28 +3461,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
 
   </script>
 
-  <script src="data/english-lessons-expansion.js?v=3.0.0"></script>
-  <script src="data/languages/malay-dictionary.js?v=3.0.0"></script>
-  <script src="data/malay-lessons.js?v=3.0.0-p2"></script>
-  <script src="data/malay-lessons-expansion-02.js?v=3.0.0-p2"></script>
-  <script src="data/malay-lessons-expansion-03.js?v=3.0.0-p3"></script>
-  <script src="data/malay-lessons-expansion-04.js?v=3.0.0-p4"></script>
-  <script src="data/malay-lessons-expansion-05.js?v=3.0.0-p5"></script>
-  <script src="data/malay-lessons-expansion-06.js?v=3.0.0-p6"></script>
-  <script src="data/malay-lessons-expansion-07.js?v=3.0.0-p7"></script>
-  <script src="data/malay-lessons-expansion-08.js?v=3.0.0-p8"></script>
-  <script src="data/typing/lesson-typed-practices.js?v=3.1.0-p6"></script>
-  <script src="data/typing/lesson-typed-translations.js?v=3.1.0-p5"></script>
-  <script src="data/malay-daily-learning.js?v=3.0.0-p1"></script>
-
-  <script src="data/chinese-flashcards.js?v=2.8.0-draft3"></script>
-  <script src="data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"></script>
-  <script src="data/languages/malay-flashcard-translations.js?v=3.0.0-ms3"></script>
-
-  <script src="js/core/legacy-content-bootstrap.js?v=3.0.0-ms3"></script>
   <script src="account-deletion.js?v=2.6.0-r4"></script>
-  <script src="english-category-filters.js?v=2.9.0-p3"></script>
-  <script src="malay-category-filters.js?v=3.0.0"></script>
   <script src="premium-plan.js?v=2.9.0-p3"></script>
 
   <script src="release-notes.js?v=3.1.0-r2"></script>
