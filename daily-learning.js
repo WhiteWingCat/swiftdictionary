@@ -467,6 +467,16 @@
   };
   if (window.SWIFT_CONTENT_PACKAGES?.get?.("ms")) refreshMalayDailyDiscoveryPackage();
   else window.addEventListener("swiftdictionary:content-packages-ready",refreshMalayDailyDiscoveryPackage,{once:true});
+  // The Daily Learning runtime may be loaded while English is active, long
+  // before the Malay dictionary is requested. Rebuild Discovery when that
+  // dictionary package arrives instead of waiting for the retired all-package
+  // bootstrap event.
+  window.addEventListener("swiftdictionary:content-package-ready",event=>{
+    const detail=event.detail||{};
+    if(detail.languageCode==="ms"&&detail.feature==="dictionary"&&window.SWIFT_MALAY_DAILY_LEARNING){
+      refreshMalayDailyDiscoveryPackage();
+    }
+  });
   const dayOrdinal = day => Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
   const addDays = day => new Date(Date.parse(day + "T00:00:00Z") + 86400000).toISOString().slice(0,10);
   function clearDailyResetTimer() {
