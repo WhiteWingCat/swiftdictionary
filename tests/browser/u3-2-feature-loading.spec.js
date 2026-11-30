@@ -1,0 +1,97 @@
+const { test, expect } = require("@playwright/test");
+
+test("inactive feature runtimes stay off the cold Dictionary path and load once on demand", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => {
+    try {
+      const url = new URL(request.url());
+      if (url.origin === "http://127.0.0.1:4173") requests.push(url.pathname);
+    } catch (_) {}
+  });
+
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.HanziWriter = {};"
+  }));
+
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await expect(page.locator(".word-card").first()).toBeVisible();
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock?.activeUser?.() || null)).toBeTruthy();
+
+  const featureRequestCount = name => requests.filter(path => path.endsWith("/" + name)).length;
+  expect(featureRequestCount("daily-learning.js")).toBe(0);
+  expect(featureRequestCount("flashcards.js")).toBe(0);
+  expect(featureRequestCount("favorite-collections.js")).toBe(0);
+  expect(requests.some(path => path.includes("hanzi-writer"))).toBe(false);
+
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect.poll(() => featureRequestCount("daily-learning.js")).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
+
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect.poll(() => featureRequestCount("flashcards.js")).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
+
+  await page.locator('[data-page="profile"]').click();
+  await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => featureRequestCount("favorite-collections.js")).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections"))).toBe(true);
+
+  await page.locator('[data-page="dictionary"]').click();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect.poll(() => featureRequestCount("flashcards.js")).toBe(1);
+  expect(featureRequestCount("daily-learning.js")).toBe(1);
+  expect(featureRequestCount("favorite-collections.js")).toBe(1);
+});
+
+test("Hanzi Writer is requested only when a Chinese word detail opens", async ({ page }) => {
+  const hanziRequests = [];
+  page.on("request", request => {
+    if (request.url().includes("hanzi-writer@3.7.3")) hanziRequests.push(request.url());
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+  await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.HanziWriter = {};"
+  }));
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  expect(hanziRequests).toHaveLength(0);
+  await page.locator("#courseSelect").selectOption("zh");
+  await page.locator("#search").fill("你");
+  const card = page.locator("#wordGrid .word-card").filter({hasText:"你"}).first();
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect.poll(() => hanziRequests.length).toBe(1);
+});
