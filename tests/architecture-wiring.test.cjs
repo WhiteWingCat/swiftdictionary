@@ -18,32 +18,40 @@ test("application loads registry, contracts, translation registry and adapters b
  for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
 });
 
-test("legacy content bootstrap runs after language data while feature runtimes stay lazy",()=>{
+test("selected-language content is loaded on demand instead of through eager data script tags",()=>{
  const html=read("index.html");
- const loader=read("js/core/feature-loader.js");
- const sources=["data/languages/english-dictionary.js","data/languages/chinese-dictionary.js","data/languages/english-lessons.js","data/languages/malay-lesson-translations.js","data/chinese-flashcards.js","data/languages/malay-flashcard-translations.js","js/core/legacy-content-bootstrap.js"];
+ const featureLoader=read("js/core/feature-loader.js");
+ const contentLoader=read("js/core/content-loader.js");
+ const ordered=[
+  'js/core/content-packages.js',
+  'js/core/content-loader.js',
+  'js/core/feature-loader.js'
+ ];
  let previous=-1;
- for(const source of sources){
-  const position=html.indexOf('<script src="'+source);
-  assert.ok(position>previous,source+" must load after its dependencies");
-  previous=position;
- }
- assert.match(loader,/dailyLearning:[\s\S]{0,180}daily-learning\.js/);
- assert.match(loader,/flashcards:[\s\S]{0,180}flashcards\.js/);
- assert.match(loader,/quiz:[\s\S]{0,220}quiz-typing-practice\.js[\s\S]{0,100}quiz\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["\']quiz-typing-practice\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["\']lesson-typing-practice\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["\']permanent-lesson-confirmation\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["\']lessons\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["\']lesson-topic-highlights\.js/);
- assert.match(loader,/lessons:[\s\S]{0,220}lesson-typing-practice\.js[\s\S]{0,120}permanent-lesson-confirmation\.js[\s\S]{0,120}lessons\.js[\s\S]{0,120}lesson-topic-highlights\.js/);
+ for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
+ assert.doesNotMatch(html,/<script[^>]+src=["'][^"']*(?:^|\/)data\/[^"']+["']/i);
+ assert.doesNotMatch(html,/<script[^>]+src=["'](?:english-category-filters|malay-category-filters)\.js/i);
+ assert.doesNotMatch(html,/legacy-content-bootstrap|SWIFT_LEGACY_CONTENT_DATA|content-packages-ready/);
+ assert.match(contentLoader,/dictionary:\s*\{/);
+ assert.match(contentLoader,/lessons:\s*\{/);
+ assert.match(contentLoader,/dailyLearning:\s*\{/);
+ assert.match(contentLoader,/quiz:\s*\{/);
+ assert.match(contentLoader,/flashcards:\s*\{/);
+ assert.match(contentLoader,/malay-dictionary-translations-en\.js/);
+ assert.match(contentLoader,/malay-dictionary-translations-zh\.js/);
+ assert.match(featureLoader,/dailyLearning:[\s\S]{0,220}contentFeature:\s*"dailyLearning"/);
+ assert.match(featureLoader,/lessons:[\s\S]{0,300}contentFeature:\s*"lessons"/);
+ assert.match(featureLoader,/quiz:[\s\S]{0,180}contentFeature:\s*"quiz"/);
+ assert.match(featureLoader,/flashcards:[\s\S]{0,180}contentFeature:\s*"flashcards"/);
+ assert.match(featureLoader,/contentLoader\.ensure\(languageCode, definition\.contentFeature, translationCode\)/);
+ assert.match(featureLoader,/requestKey = \[featureName, languageCode, translationCode\]/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']quiz-typing-practice\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lesson-typing-practice\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']permanent-lesson-confirmation\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lessons\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lesson-topic-highlights\.js/);
  assert.match(html,/requestFeatureForPage\("lessons"/);
- assert.match(loader,/requiresContentPackages:\s*true/);
- assert.doesNotMatch(html,/<script[^>]+src=["']daily-learning\.js/);
- assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/);
- assert.ok(html.includes("SWIFT_LEGACY_CONTENT_DATA"));
 });
-
 test("English, Chinese and Phase 3 Malay manifests expose only implemented capabilities",()=>{
  const en=JSON.parse(read("content/languages/en/manifest.json"));
  const zh=JSON.parse(read("content/languages/zh/manifest.json"));
