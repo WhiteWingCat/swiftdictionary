@@ -34,3 +34,17 @@ The candidate is **not yet declared regression-clean** until the Chromium suite 
 ## Safety and release state
 
 All changes remain on `perf/u3.2-feature-splitting`. Production `main`, live Supabase data/schema, and deployment settings have not been modified. No staging preview is to be presented until implementation and full regression checks pass. No production merge or live Supabase change is authorized by this work session.
+
+
+## Additional performance evidence
+
+A 12-run Lighthouse preview comparison completed successfully in run [46415113735](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415113735), using the same implementation code as the current branch (later commit `cfacf508...` changed tests only). The preview HTML confirmed build revision `u3.2-lesson-translation-target-fix-01`.
+
+- Mobile p50/p75: Performance 96.5/97; LCP 2,630/2,643 ms; TBT 0/8 ms; byte weight 476,406/476,467 bytes; 24 requests.
+- Desktop p50/p75: Performance 99/99; LCP 927/948 ms; TBT 0/0 ms; byte weight 476,467/476,551 bytes; 24 requests.
+- Relative to the Phase 0 production baseline: approximately 73.7% less initial byte weight and 57.9% fewer requests. Mobile median LCP improved from about 5.12 s to 2.63 s; desktop from about 1.69 s to 0.93 s.
+- The matching runtime diagnostic completed: cold transfer ~374 KB and post-GC JS heap ~3.9 MB on both profiles; warm repeat transfer 6.3 KB.
+- Same-script layout trace: desktop CLS 0.000378 on preview versus 0.190911 on production; mobile CLS 0 on both.
+- No Cloudflare cache headers or policy were changed; sampled assets still use `max-age=0, must-revalidate`.
+
+The full Chromium feature/account-flow browser regression in run [46415279572](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46415279572) was still in progress when this note was added. The Node architecture/content and Quiz typing/security job had passed. These strong Lighthouse results do not make the branch releasable until Chromium regression passes.
