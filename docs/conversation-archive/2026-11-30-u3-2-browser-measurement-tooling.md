@@ -114,3 +114,19 @@ The desktop CLS is consistently high and is the highest-priority layout-stabilit
 The landing-page baseline and deployed header sample are now verified. These are synthetic lab measurements from GitHub-hosted runners, not the owner's actual device/network and not real-user CrUX data. No warm-cache navigation, authenticated feature navigation, course-switch latency, browser heap snapshot, storage growth or long-session memory test has been performed. Those remain explicit Phase 6 requirements.
 
 Phase 0 is complete for its static architecture audit and public landing-page baseline. Phase 1 design can proceed using the measured evidence. No app source, production main, Supabase, production data or deployment settings were changed. The benchmark branch remains isolated; PR #26 remains closed and unmerged.
+
+
+## Superseding follow-up — expanded Phase 0 measurements (2026-11-30)
+
+The six-run Lighthouse summary above was a valid initial baseline but has since been superseded by twelve cold runs per profile and a separate Playwright diagnostic. The full current evidence and exact p50/p75 values are in [the expanded Phase 0 measurement archive](2026-11-30-u3-2-phase-0-expanded-measurements.md).
+
+Verified Lighthouse runs: 46347049056, 46349177383, 46349964508 and 46350404168. Each collected three mobile and three desktop runs against the same deployed HTML SHA. Verified Playwright runs: 46350437708, 46350731340 and 46350911878. These added cold/warm navigation, constrained CPU/network emulation, feature navigation, course/translation switching, repeated memory checks, multilingual dictionary-search latency and response-header capture for the largest content assets.
+
+Key corrections to the earlier limitations:
+- Warm-cache navigation and browser JS-heap profiling were measured in a disposable unauthenticated browser context.
+- Lessons, Quiz, Flashcards and course/translation switches generated no extra requests, confirming all feature and language payloads are eager.
+- Large language/content assets return Cache-Control public, max-age=0, must-revalidate, ETags and Brotli encoding. A warm reload revalidates 52 resources (304) and transfers about 15.9 KB.
+- The constrained-mobile JS heap after forced GC was 31.2 MB and remained stable over three feature/course-switch cycles. This is JS heap only, not whole-process memory.
+- Dictionary search latency was measured in English, Simplified Chinese and Malay. These tests were unauthenticated and did not access account data.
+
+The latest isolated tooling branch commit is e3384112ed9d2ce4959e82081b5ebb59b6c9619a. The benchmark remains unmerged. Production main, Supabase, account data and Pages configuration remain untouched. Phase 0 is complete and Phase 1 design is complete; Phase 2 feature extraction is next.
