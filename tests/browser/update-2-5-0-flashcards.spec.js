@@ -722,7 +722,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
     await window.SwiftDictionaryFlashcards.refreshDashboardData();
   },{now});
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
   await expect.poll(async()=>page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.length===3&&nodes.every(node=>{
     const style=getComputedStyle(node);
