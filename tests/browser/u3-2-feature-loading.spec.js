@@ -48,6 +48,15 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   expect(featureRequestCount("daily-learning.js")).toBe(0);
   expect(featureRequestCount("flashcards.js")).toBe(0);
   expect(featureRequestCount("favorite-collections.js")).toBe(0);
+  expect(featureRequestCount("quiz.js")).toBe(0);
+  expect(featureRequestCount("quiz-typing-practice.js")).toBe(0);
+
+  await page.locator('[data-page="quiz"]').click();
+  await expect(page.locator("#quizPage")).toBeVisible();
+  await expect.poll(() => featureRequestCount("quiz-typing-practice.js")).toBe(1);
+  await expect.poll(() => featureRequestCount("quiz.js")).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
+  await page.locator('[data-page="dictionary"]').click();
   expect(requests.some(path => path.includes("hanzi-writer"))).toBe(false);
 
   await page.locator('[data-page="lessons"]').click();
@@ -71,6 +80,10 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect.poll(() => featureRequestCount("flashcards.js")).toBe(1);
   expect(featureRequestCount("daily-learning.js")).toBe(1);
   expect(featureRequestCount("favorite-collections.js")).toBe(1);
+  await page.locator('[data-page="quiz"]').click();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("quiz"))).toBe(true);
+  expect(featureRequestCount("quiz.js")).toBe(1);
+  expect(featureRequestCount("quiz-typing-practice.js")).toBe(1);
 });
 
 test("Hanzi Writer is requested only when a Chinese word detail opens", async ({ page }) => {
