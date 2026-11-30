@@ -441,3 +441,18 @@ The latest 12-run preview comparison [46429364511](https://github.com/WhiteWingC
 Compared with the Phase 0 production baseline (about 1.81 MB and 57 requests), the preview transfers about 73.7% fewer bytes and makes about 57.9% fewer requests. Median LCP is about 47% lower on the mobile profile and 41% lower on desktop. These remain controlled lab results, not guarantees for every device/network.
 
 **Phase 4 implementation status:** the precomputed search-index module and integration have been added to `perf/u3.2-feature-splitting`; Node and browser validation for this new Phase 4 code is pending. Preserve the existing substring/pinyin/morphology semantics and do not mark Phase 4 complete until those gates pass.
+
+## 19. Phase 4 dictionary-index validation (2026-11-30)
+
+The precomputed dictionary search index and its compatibility fallback have now passed the complete architecture/content and browser regression gates on the isolated performance branch.
+
+- Full validation: [GitHub Actions run 46438255766](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46438255766), source/workflow checkpoint `8f4611aa85089e4af67c22538c64233ccc79562b`.
+- Node architecture/content/security/Quiz suite: **201 passed, 0 failed**.
+- Chromium feature-loading/account-flow suite: **116 passed, 0 failed**.
+- The focused lazy feature-loading/account-flow scenario was also repeated ten times in browser run [46438052270](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46438052270): **10 passed**.
+- The index retains the tested English substring, Chinese character/pinyin and Malay root/derived-form result semantics. The Node benchmark remains informational and records parity as an assertion; it is not a field-performance guarantee.
+- The compatibility path remains available if an adapter/index cannot be built. The dictionary remains unrestricted and does not require remote search requests or a new paid service.
+
+**Phase 4 decision:** use the precomputed in-memory sorted index at current and projected catalogue sizes. Do not add trigram posting maps or network sharding now: the measured 20× simulation remained below roughly 3 ms/query for the selected approach, while the alternatives add memory/request complexity without a demonstrated current need. Phase 4 is complete on the isolated branch.
+
+**Next:** Phase 5 — differentiate cache policy by asset/data class and profile long-session memory, duplicate structures, listeners and course/feature switching. No cache headers, Cloudflare Pages settings, production files or production services have been changed as part of this validation.
