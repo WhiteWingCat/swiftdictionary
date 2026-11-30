@@ -9,11 +9,11 @@ COLLECTION_SCRIPT='favorite-collections.js?v=3.2.0-p1'
 QUIZ_SCRIPT='quiz.js?v=3.2.0-p2'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.0-p2"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html"; then
+if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
-if grep -q '<script[^>]*favorite-collections\.js' "$ROOT/index.html"; then
+if grep -q '<script[^>]*favorite-collections\\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz-typing-practice\\.js' "$ROOT/index.html" || grep -q '<script[^>]*quiz\\.js' "$ROOT/index.html"; then
   echo "ERROR: Dashboard Collections is still eagerly downloaded" >&2
   exit 1
 fi
