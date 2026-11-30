@@ -141,7 +141,7 @@
     if (!opened) returnFocus = document.activeElement;
     opened = true;
     document.getElementById("swiftReleaseBackdrop").hidden = false;
-    document.querySelector(".swift-release-close")?.focus();
+    document.querySelector(".swift-release-close")?.focus({ preventScroll: true });
   }
   function closeNotes() {
     const node = document.getElementById("swiftReleaseBackdrop");
