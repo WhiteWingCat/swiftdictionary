@@ -45,6 +45,7 @@ test("feature scripts are loaded once when concurrent route requests overlap", a
   harness.dispatchContentReady();
   const first = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   const second = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await Promise.all([first, second]);
@@ -57,6 +58,7 @@ test("a failed script can be retried without duplicating a successful feature lo
   const harness = createHarness();
   harness.dispatchContentReady();
   const failed = harness.window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+  await new Promise(resolve => setImmediate(resolve));
   const firstScript = harness.appended[0];
   firstScript.onerror();
   await assert.rejects(failed, /could not be downloaded/i);
@@ -75,7 +77,7 @@ test("content-dependent features wait until legacy packages are ready", async ()
   await Promise.resolve();
   assert.equal(harness.appended.length, 0);
   harness.dispatchContentReady();
-  await Promise.resolve();
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(harness.appended.length, 1);
   harness.appended[0].onload();
   await pending;
