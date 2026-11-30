@@ -724,14 +724,16 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
-  await expect.poll(async()=>page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.length===3&&nodes.every(node=>{
-    const style=getComputedStyle(node);
-    return style.borderRadius==="21px"&&style.backgroundImage.includes("linear-gradient")&&style.boxShadow!=="none";
-  })),{timeout:5000}).toBe(true);
-  const panelStyles=await page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.map(node=>{
-    const style=getComputedStyle(node);
-    return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
-  }));
+  const panelStylesHandle=await page.waitForFunction(()=>{
+    const nodes=[...document.querySelectorAll("#flashcardsPage .flash-home > .flash-section")];
+    if(nodes.length!==3)return false;
+    const styles=nodes.map(node=>{
+      const style=getComputedStyle(node);
+      return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
+    });
+    return styles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")?styles:false;
+  },null,{timeout:5000});
+  const panelStyles=await panelStylesHandle.jsonValue();
   expect(panelStyles).toHaveLength(3);
   console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
   expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
