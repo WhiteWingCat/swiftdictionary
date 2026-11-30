@@ -1236,12 +1236,13 @@
     else if(overlayRoot.querySelector("#flashSetupTitle")){render();openSetupPrompt(state.mode);}
     else render();
   });
-  const malayAuditEnglishCards=words("en");
-  const malayAuditChineseCards=words("zh");
   const auditCoverage=(items,kind)=>items.filter(card=>(kind==="dictionary"?card.cardKind!=="phrases":card.cardKind==="phrases")&&Boolean(card.definitionMs)).length;
-  const timerApi={
-    config:timing,
-    contentStats:{
+  let contentStatsCache=null;
+  function flashcardContentStats(){
+    if(contentStatsCache)return contentStatsCache;
+    const malayAuditEnglishCards=words("en");
+    const malayAuditChineseCards=words("zh");
+    contentStatsCache={
       englishCuratedPhraseCount:curatedEnglishPhrases.length,
       malayDictionaryEntryCount:(window.SWIFT_MALAY_DICTIONARY||[]).length,
       malaySupportEnglishCount:Object.keys(window.SWIFT_FLASHCARD_MALAY_SUPPORT?.en||{}).length,
@@ -1268,7 +1269,12 @@
       get customCardMalaySupportedCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom"&&card.translation_language_code==="ms"&&String(card.translation_text||"").trim()).length;},
       get customCardMalayUnsupportedCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom"&&(card.translation_language_code!=="ms"||!String(card.translation_text||"").trim())).length;},
       customCardMalaySupportPolicy:"Custom cards require a user-supplied Malay translation; cards without one are excluded from Malay-support games."
-    },
+    };
+    return contentStatsCache;
+  }
+  const timerApi={
+    config:timing,
+    get contentStats(){return flashcardContentStats();},
     reductionStep:REDUCTION_STEP,
     next(memory,answer,difficulty,mode="word"){
       const t=timingFor(mode,difficulty);
@@ -1278,10 +1284,20 @@
   timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();openReviewPrompt();};
   timerApi.reviewGame=async(sessionId)=>{if(!currentUser)return;if(!state.ready)await loadData();await openGameReview(sessionId);};
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
+  window.addEventListener("swiftdictionary:content-package-ready",event=>{
+    const detail=event.detail||{};
+    if(detail.languageCode==="ms"&&detail.feature==="dictionary")malayGlossLookupCache=null;
+    if(detail.feature==="flashcards"&&detail.translationLanguageCode==="ms"){
+      flashcardSupportLookupCache.clear();
+      flashcardCorrectionSetCache.clear();
+    }
+    contentStatsCache=null;
+  });
   timerApi.refreshTranslation=()=>{
     if(state.game)return; // Keep the language snapshot stable during an active challenge.
     flashcardSupportLookupCache.clear();
     flashcardCorrectionSetCache.clear();
+    contentStatsCache=null;
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle"))openSetupPrompt(state.mode);
