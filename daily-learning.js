@@ -1455,7 +1455,6 @@
     try {
       await loadDailyData();
     } catch (error) {
-      console.error("Daily Learning initialization failed:", error);
       const message = String(error.message || "");
       const needsServerUpdate = /PGRST202|PGRST204|PGRST205|42703|42P01|does not exist|schema cache/i.test(message);
       byId("dailyLearningStatus").textContent = needsServerUpdate
