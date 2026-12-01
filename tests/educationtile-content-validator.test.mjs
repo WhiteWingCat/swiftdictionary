@@ -128,3 +128,20 @@ test("does not treat an answer as leaked inside a longer word", () => {
   question.accepted_answers = ["go"];
   assert.deepEqual(run(pack), { ok: true });
 });
+
+test("rejects an imbalanced difficulty distribution", () => {
+  const pack = makePack();
+  const removed = pack.questions.find(q => q.question_type === "Q" && q.difficulty === "beginner");
+  pack.questions = pack.questions.filter(q => q !== removed);
+  const replacement = structuredClone(removed);
+  replacement.question_id = "test-Q-advanced-extra";
+  replacement.difficulty = "advanced";
+  replacement.prompt_learning = "An additional advanced prompt";
+  replacement.prompt_translation = "An additional advanced support prompt";
+  replacement.explanation_learning = "Advanced explanation";
+  replacement.explanation_translation = "Advanced support explanation";
+  pack.questions.push(replacement);
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /Q has fewer than 10 beginner questions/);
+});
