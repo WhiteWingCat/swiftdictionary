@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Product direction and first-pass interaction/layout plan finalized by owner. Planning only; implementation, staging preview, database changes, merge and production deployment are not authorized by this record.
+**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging and has passed structural, transactional RPC, allowance, language-pair and concurrency checks. Production remains untouched. Phase 3 frontend runtime and Phase 4 reviewed content remain outstanding; no staging preview, merge or deployment has been authorized.
 
 ## 1. Release placement and identity
 
@@ -470,10 +470,10 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Production remains at 122 migrations, latest 20261129112340, unchanged.
 
 ### Remaining Phase 2 work
-- Add and commit the exact staging SQL migration sources and focused SQL assertions to the feature branch; keep staging-only differences clearly separated from any future Production migration.
-- Validate all RPCs using an authenticated staging test account and approved fixtures, including replay, stale token, ownership isolation, simultaneous completion, allowance exhaustion, abandonment and technical-stop paths.
-- Confirm the shared allowance notification payload and current-day legacy Flashcards usage are reflected correctly through the client-facing allowance API.
-- Finish a Production-versus-staging function/privilege diff before preparing any Production migration. Production migration remains a later separately approved gate.
+- Captured a consolidated staging schema snapshot and committed structural plus transactional RPC integration tests to the feature branch. The snapshot is a catalog reconstruction, not the original twelve individual migration scripts; the Supabase migration ledger records version/name metadata rather than the original SQL text. The snapshot is explicitly staging-only.
+- Completed database RPC integration tests using synthetic authenticated identities and temporary fixtures inside rolled-back transactions. Covered Q/T/L/B and R, duplicate replay, stale tokens, question no-repeat, exposure tracking, replacement timing, ownership isolation, win/loss settlement, abandonment, technical-stop, allowance exhaustion and history. Parallel same-token submissions and parallel starts were also tested; fixtures and synthetic accounts were cleaned up.
+- Confirmed the legacy Flashcards allowance API and Games overview report the same shared Games usage; EducationTile quota errors expose the expected games/daily_limit/used detail payload.
+- Completed the targeted Production-versus-staging function, trigger, privilege, plan-limit and constraint diff. Production's allowance helper and daily-limit trigger differ from staging; a future Production migration must merge the Games bucket logic while preserving Production's lesson-only testing exemption. No Production migration has been applied.
 - Phase 3 frontend and Phase 4 reviewed multilingual content are not complete; no staging preview is authorized or claimed.
 
 **Phase 2 checkpoint archive:** docs/conversation-archive/2026-12-01-u3-3-phase-2-backend-foundation.md.
@@ -485,3 +485,37 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Changed the 80/20 source preference to a per-question weighted preference so the target is measured over many serves, not forced exactly inside every short game.
 - Added the read-only staging assertion script at supabase/tests/educationtile_backend_foundation.sql; it passed.
 - Staging migration ledger is now 117 entries, with 12 successful U3.3 Phase 2 migrations. Production remains at 122 and untouched.
+
+
+## 18. Phase 2 completion checkpoint — 2026-12-01
+
+**Status: COMPLETE — staging backend foundation and database-level verification.** This does not mean the EducationTile feature is ready for users: the real approved question bank is still empty, the frontend is not implemented, and no preview has been created.
+
+### Staging implementation
+- Twelve successful U3.3 migrations are recorded on staging, bringing its ledger to 117 entries. Production remains at 122 entries, latest 20261129112340.
+- Six private EducationTile tables, 22 related/helper RPC and trigger functions, 19 indexes, 46 table constraints and four EducationTile/shared-game triggers are captured in `supabase/staging-only/20261201_u33_educationtile_phase2_schema_snapshot.sql`.
+- The snapshot is a consolidated export of the live staging catalog, not a reconstruction of the exact original twelve migration scripts. It is an audit/recovery reference and is explicitly not a Production migration.
+- Structural/security assertions pass: RLS enabled; no direct anon/authenticated table access; public wrappers are invoker functions with authenticated-only execute; private implementation functions use fixed empty search paths; foreign-key indexes are present.
+- Shared Games allowance limits remain Free 3/day and Premium 10/day. Flashcards and EducationTile retain their source activity log labels but settle into the shared Games bucket.
+
+### Test evidence
+- `supabase/tests/educationtile_backend_foundation.sql` — PASS.
+- `supabase/tests/educationtile_rpc_integration_transactional.sql` — PASS. Temporary auth identities and 120 temporary questions were transactionally rolled back.
+- `supabase/tests/educationtile_shared_active_game_guard.sql` — PASS.
+- `supabase/tests/educationtile_language_pair_readiness.sql` — PASS for all six directional pairs: en/zh, zh/en, ms/en, en/ms, zh/ms and ms/zh.
+- `supabase/tests/educationtile_games_allowance_compatibility.sql` — PASS for legacy Flashcards allowance, Games overview and quota error detail.
+- Verified Q/T/L/B answers, R resolution, duplicate idempotency, stale-token rejection, five-second replacement guard, no-repeat identity, exposure tracking, uncharged abandonment, technical-stop, 10-round win, five-mistake loss, exactly-once terminal settlement, completed-only history and cross-account review isolation.
+- True concurrent database requests were also exercised: two same-token answer submissions produced one attempt/one successful round; two concurrent start requests left exactly one active session and abandoned the prior sessions. The synthetic user and question fixtures were then removed.
+- A cleanup check confirmed no concurrent-test user, questions or sessions remained.
+
+### Production reconciliation
+- Production's `private.current_learning_allowance_usage` does not yet map Flashcards to Games; staging maps the legacy `flashcard` lookup to `games`.
+- Production's `public.enforce_learning_daily_limit` still charges directly by source activity type. Staging maps both Flashcards and EducationTile to Games.
+- The staging trigger contains a broader QA exemption for lessons and quizzes; Production has only the lesson exemption. Do not copy the staging trigger definition into Production. A future Production migration must preserve Production's lesson-only exemption while adding the shared Games bucket logic.
+- The legacy Flashcards allowance implementation and public wrapper are unchanged between environments. The helper mapping is what makes the existing Flashcards allowance response compatible with the shared Games bucket.
+- Production's activity/plan/ledger constraints and plan-limit rows do not yet include Games/EducationTile. No Production change was made.
+
+### Remaining release work
+- Phase 3 frontend/runtime implementation and real client/API/browser testing.
+- Phase 4 reviewed multilingual question-bank production and release. Real approved content must satisfy at least 30 unique questions per Q/T/L/B type for each selected course/translation pair, with content for the selected difficulty.
+- No staging preview, Production migration, main merge or deployment has occurred. Each remains a separate approval gate.
