@@ -9,7 +9,7 @@
 
 The user asked whether switching among Dictionary, Lessons, Quiz, Flashcards and Dashboard unloads the previous page. After the explanation that the application hides page DOM and retains loaded scripts, the user approved proceeding with page lifecycle improvements. The user also requested a full-screen loading treatment that blurs the current screen and indicates content loading before interaction, with future application packaging in mind.
 
-The user approved development on an isolated feature branch. This is not approval to merge or deploy to production.
+The user approved development on an isolated feature branch. On 2026-12-01, the user explicitly authorized merging the completed and validated work to `main`. This does not authorize a production Supabase migration or allow claiming Cloudflare Pages deployment before it is verified.
 
 ## Source audit findings
 
@@ -33,7 +33,7 @@ The user approved development on an isolated feature branch. This is not approva
 - Favorite Collections suspends its Dashboard observer and realtime channel outside Profile and reconnects/refreshes on Profile activation.
 - Flashcards hides its page-owned overlay when inactive and restores it on return. Its active challenge and server-authoritative countdown remain unchanged.
 - Feature asset query versions were bumped for the changed scripts and feature loader to avoid stale immutable-cache copies.
-- Added browser tests for loading interaction blocking and Flashcards overlay lifecycle.
+- Added browser tests for loading interaction blocking, blurred overlay accessibility, Flashcards overlay lifecycle and Lessons DOM release/rebuild.\n- Follow-up lifecycle audit found that Daily Learning's reader was being hidden and its in-memory answer state retained but not restored on return. Updated activation/deactivation so the reader DOM and answers are suspended while away and restored only when returning to Lessons for the same signed-in account; authentication changes continue to clear account-specific state.\n- Bumped the Daily Learning and feature-loader cache versions after the final source changes.
 
 ## Test history and corrections
 
