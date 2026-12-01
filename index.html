@@ -2541,7 +2541,7 @@
         return;
       }
       const educationTileReview=event.target.closest("[data-dashboard-educationtile-review]");
-      if(educationTileReview){const sessionId=educationTileReview.dataset.dashboardEducationtileReview;requestFeatureAction("flashcards","profile",async()=>{await window.SwiftDictionaryGames?.reviewEducationTile?.(sessionId);});return;}
+      if(educationTileReview){const sessionId=educationTileReview.dataset.dashboardEducationtileReview;requestFeatureAction("flashcards","profile",async()=>{await window.SwiftDictionaryGames?.reviewEducationTile?.(sessionId,true);});return;}
       const gameReview=event.target.closest("[data-dashboard-flashcard-review-game]");
       if(gameReview) {
         const sessionId=gameReview.dataset.dashboardFlashcardReviewGame;
@@ -2965,7 +2965,7 @@
       host.innerHTML=renderGroup("lessons","Lessons","▤","No completed lessons yet today.")+renderGroup("dailyLearning","Daily Learning","◷","No completed Daily Learning activities yet today.")+renderGroup("quiz","Quiz","✎","No completed Quizzes yet today.")+renderGroup("flashcards","Flashcards","▣","No completed Flashcard games yet today.")+renderGroup("educationtile","EducationTile","▦","No completed EducationTile games yet today.")+'<p class="muted-note dashboard-history-timezone">Today is calculated using '+escapeHTML(timezone)+'. Older records are retained.</p>';
     }
     function modeLabelForDashboard(mode) {
-      return ({word:"Word Recall",definition:"Definition Recall",translation:"Translation Recall",mixed:"Mixed Recall",sentence:"Sentence Recall"})[mode]||"Flashcard game";
+      return ({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless",word:"Word Recall",definition:"Definition Recall",translation:"Translation Recall",mixed:"Mixed Recall",sentence:"Sentence Recall"})[mode]||"Flashcard game";
     }
 
     async function loadProfileData() {
