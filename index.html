@@ -87,6 +87,11 @@
     .swift-auth-spinner { width:38px; height:38px; border:3px solid #52617a; border-top-color:#b7caff; border-radius:50%; animation:swiftAuthSpin .8s linear infinite; }
     .swift-auth-loading h2 { margin:0; font-size:1.15rem; }
     .swift-auth-loading p { margin:0; color:#b9c6da; font-size:.92rem; }
+    .swift-page-loading[hidden] { display:none !important; }
+    .swift-page-loading { position:fixed; inset:0; z-index:29000; display:grid; place-items:center; padding:24px; background:rgba(8,12,20,.58); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); }
+    .swift-page-loading .swift-auth-loading-card { width:min(390px,100%); padding:26px 22px; }
+    .swift-page-loading h2 { color:#f3f6ff; }
+    .swift-page-loading p { color:#bdc9dd; }
     @keyframes swiftAuthSpin { to { transform:rotate(360deg); } }
     @media(prefers-reduced-motion:reduce){.swift-auth-spinner{animation:none;border-top-color:#b7caff;}}
 
@@ -702,6 +707,13 @@
       <span class="swift-auth-spinner" aria-hidden="true"></span>
       <h2 id="swiftAuthLoadingTitle">Preparing SwiftDictionary</h2>
       <p id="swiftAuthLoadingMessage">Checking your sign-in and loading your account…</p>
+    </section>
+  </div>
+  <div id="swiftPageLoading" class="swift-page-loading" hidden aria-hidden="true">
+    <section class="swift-auth-loading-card" role="status" aria-live="polite" aria-atomic="true">
+      <span class="swift-auth-spinner" aria-hidden="true"></span>
+      <h2 id="swiftPageLoadingTitle">Loading content…</h2>
+      <p id="swiftPageLoadingMessage">Please wait while this section is prepared.</p>
     </section>
   </div>
   <header>
@@ -2293,6 +2305,79 @@
     const pageIds = { dictionary:"dictionaryPage", lessons:"lessonsPage", lessonDetail:"lessonDetailPage", quiz:"quizPage", flashcards:"flashcardsPage", profile:"profilePage", preferences:"preferencesPage" };
     let profilePreferences = null;
     let pageNavigationVersion = 0;
+    let pageLoadingState = null;
+    function pageLoadingCopy(page) {
+      const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
+      const pageNames = {
+        en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Flashcards", profile:"Dashboard", preferences:"Preferences" },
+        zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"闪卡", profile:"个人中心", preferences:"偏好设置" },
+        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Kad imbas", profile:"Papan pemuka", preferences:"Tetapan" }
+      };
+      const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : "content");
+      return language === "zh"
+        ? { title:"正在加载" + name + "…", message:"请稍候，正在准备所需内容。" }
+        : language === "ms"
+          ? { title:"Memuatkan " + name + "…", message:"Sila tunggu sementara kandungan disediakan." }
+          : { title:"Loading " + name + "…", message:"Please wait while the required content is prepared." };
+    }
+    function hidePageLoading(token = pageLoadingState) {
+      if (!token || pageLoadingState !== token) return;
+      if (token.timer) window.clearTimeout(token.timer);
+      const overlay = document.getElementById("swiftPageLoading");
+      const main = document.querySelector("main");
+      const header = document.querySelector("body > header");
+      if (overlay) { overlay.hidden = true; overlay.setAttribute("aria-hidden","true"); }
+      if (main) { main.inert = token.previousMainInert; main.setAttribute("aria-busy","false"); }
+      if (header) header.inert = token.previousHeaderInert;
+      pageLoadingState = null;
+    }
+    function cancelPageLoading() {
+      if (pageLoadingState) hidePageLoading(pageLoadingState);
+    }
+    function schedulePageLoading(page, version, pending) {
+      if (!pending.length) return;
+      cancelPageLoading();
+      const main = document.querySelector("main");
+      const header = document.querySelector("body > header");
+      const token = {
+        page, version, timer: null, previousMainInert: !!main?.inert,
+        previousHeaderInert: !!header?.inert
+      };
+      pageLoadingState = token;
+      token.timer = window.setTimeout(() => {
+        if (pageLoadingState !== token || version !== pageNavigationVersion) return;
+        const pageElement = document.getElementById(pageIds[page]);
+        if (pageElement?.hidden) return;
+        const copy = pageLoadingCopy(page);
+        const overlay = document.getElementById("swiftPageLoading");
+        if (!overlay) return;
+        document.getElementById("swiftPageLoadingTitle").textContent = copy.title;
+        document.getElementById("swiftPageLoadingMessage").textContent = copy.message;
+        overlay.hidden = false;
+        overlay.setAttribute("aria-hidden","false");
+        if (main) { main.inert = true; main.setAttribute("aria-busy","true"); }
+        if (header) header.inert = true;
+        token.visible = true;
+      }, 120);
+      Promise.allSettled(pending).then(() => {
+        if (pageLoadingState === token) hidePageLoading(token);
+      });
+    }
+    function runWithPageLoading(page, version, task) {
+      schedulePageLoading(page, version, [Promise.resolve(task)]);
+      return task;
+    }
+    function deactivatePage(page, nextPage) {
+      if (!page || page === nextPage) return;
+      const featurePage = page === "lessonDetail" ? "lessons" : page;
+      if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
+      if (featurePage === "lessons") {
+        window.SwiftDictionaryLessons?.deactivate?.({ nextPage });
+        window.SwiftDictionaryDailyLearning?.deactivate?.({ nextPage });
+      }
+      if (featurePage === "flashcards") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
+      if (featurePage === "profile") window.SwiftDictionaryFavoriteCollections?.deactivate?.({ nextPage });
+    }
     function featureLoadCopy() {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
       const copy = {
@@ -2337,7 +2422,7 @@
           console.error("SwiftDictionary feature load failed:",feature,error);
         }
       };
-      void run();
+      return run();
     }
     function requestFeatureAction(feature, page, action) {
       const version = pageNavigationVersion;
@@ -2353,7 +2438,7 @@
           console.error("SwiftDictionary feature action failed:",feature,error);
         }
       };
-      void run();
+      return runWithPageLoading(page, version, run());
     }
     window.initialiseDailyLearning = async (...args) => {
       await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
@@ -2368,41 +2453,44 @@
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
       if (page === "lessonDetail" && !currentUser) page = "lessons";
       if (!pageIds[page]) page = "dictionary";
+      cancelPageLoading();
+      const previousPage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || null;
+      deactivatePage(previousPage, page);
       const navigationVersion = ++pageNavigationVersion;
-      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
+      const pendingPageLoads = [];
       if (updateHash && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
       Object.entries(pageIds).forEach(([key,id]) => document.getElementById(id).hidden = key !== page);
       pageButtons.forEach(button => {
         if (button.dataset.page === (page === "lessonDetail" ? "lessons" : page)) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
       });
-      if ((page === "profile" || page === "preferences") && currentUser) loadProfileData();
+      if ((page === "profile" || page === "preferences") && currentUser) pendingPageLoads.push(Promise.resolve(loadProfileData()));
       if (page === "profile" && currentUser) {
-        requestFeatureForPage("collections","profile",navigationVersion,async() => {
+        pendingPageLoads.push(requestFeatureForPage("collections","profile",navigationVersion,async() => {
           await window.initialiseFavoriteCollections?.();
-        });
+        }));
       }
       if (page === "lessons") {
-        requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
+        pendingPageLoads.push(requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
           await window.SwiftDictionaryLessons?.initialise?.();
-        });
-        requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
+        }));
+        pendingPageLoads.push(requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
           await window.SwiftDictionaryDailyLearning?.initialise?.();
           window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
-        });
+        }));
       }
       if (page === "preferences") {
         requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
           await window.SwiftDictionaryDailyLearning?.initialise?.();
-        });
+        }));
       }
       if (page === "flashcards") {
-        requestFeatureForPage("flashcards","flashcards",navigationVersion,async() => {
+        pendingPageLoads.push(requestFeatureForPage("flashcards","flashcards",navigationVersion,async() => {
           await window.initialiseFlashcards?.();
-        });
+        }));
       }
       if (page === "quiz") {
-        requestFeatureForPage("quiz","quiz",navigationVersion,async() => {
+        pendingPageLoads.push(requestFeatureForPage("quiz","quiz",navigationVersion,async() => {
           if(options.skipQuizInitialise)return;
           // Ordinary navigation opens the Quiz overview, never a stale results subview.
           quizPageState.result=null;
@@ -2410,9 +2498,10 @@
           quizPageState.sessionView=false;
           if(typeof quizShowHome==="function")quizShowHome();
           if(typeof initialiseQuizPage==="function")await initialiseQuizPage();
-        });
+        }));
       }
-      if (page === "dictionary") void loadDictionaryPackage(course, translationLanguage);
+      if (page === "dictionary") pendingPageLoads.push(loadDictionaryPackage(course, translationLanguage));
+      schedulePageLoading(page, navigationVersion, pendingPageLoads);
       window.scrollTo({top:0,behavior:"instant"});
     }
     pageButtons.forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
