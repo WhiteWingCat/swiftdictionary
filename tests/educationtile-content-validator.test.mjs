@@ -158,7 +158,7 @@ test("rejects answer-language metadata that differs from the learning course", (
 test("rejects duplicate accepted answers after Unicode normalization", () => {
   const pack = makePack();
   const question = pack.questions.find(q => q.question_type === "B");
-  question.accepted_answers = ["café", "cafe\\u0301"];
+  question.accepted_answers = ["café", "cafe\u0301"];
   const result = run(pack);
   assert.equal(result.ok, false);
   assert.match(result.output, /accepted_answers must be unique after normalization/);
