@@ -59,7 +59,7 @@ The transactional suite covered:
 - Ten-correct-answer win and five-mistake loss.
 - Exactly-once terminal settlement into the shared Games allowance.
 - Completed-only Recent Games, review ownership and cross-account isolation.
-- Allowance exhaustion and the `activity_type=daily_limit/used` error detail contract (actual fields: `activity_type=games`, `daily_limit`, `used`).
+- Allowance exhaustion and the quota error detail contract (`activity_type=games`, `daily_limit`, `used`).
 - All six en/zh/ms language pairs can start when each pair has the required approved test inventory.
 
 Synthetic users and content were rolled back or explicitly deleted. A cleanup check confirmed the concurrent-test user, questions and sessions were absent. **No real approved EducationTile content was seeded; the staging question bank remains empty.**
