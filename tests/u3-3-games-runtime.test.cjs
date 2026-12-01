@@ -5,6 +5,7 @@ const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
+const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
   assert.match(html, /data-page="flashcards"[^>]*>[\s\S]*?<span>Games<\/span>/);
@@ -56,4 +57,11 @@ test("inline application scripts remain syntactically valid", () => {
   scripts.forEach((source, index) => {
     assert.doesNotThrow(() => new vm.Script(source, { filename: "index-inline-" + index + ".js" }));
   });
+});
+
+test("Delete Learning History includes EducationTile sessions and exposure", () => {
+  assert.match(historyMigration, /delete from private\.educationtile_question_exposure where user_id=v_user/i);
+  assert.match(historyMigration, /delete from private\.educationtile_sessions where user_id=v_user/i);
+  assert.match(historyMigration, /Recent authentication required to delete learning history/);
+  assert.match(html, /Games history \(Flashcards and EducationTile\)/);
 });
