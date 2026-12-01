@@ -6549,7 +6549,11 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 
 ### Verification and limitations
 - Latest CI run passed node syntax validation for games.js, static Games integration contract assertions and syntax parsing for inline scripts in index.html.
-- The signed-out Games hub smoke test now verifies a real browser navigation path. It does not prove authenticated JWT/API execution, active-session recovery, EducationTile answer/replacement/result flows or real question gameplay.
+- The signed-out Games hub smoke test now verifies a real browser navigation path and return from Flashcards with overlay cleanup. The updated U3.2 page lifecycle browser regression passes. The full existing Flashcards regression is being rerun after adapting its helper to the new Games-first navigation; earlier failures were stale selectors/route expectations, not backend or content failures.
+- Added and manually executed a transactional staging test for Delete Learning History: synthetic EducationTile session and question exposure were removed while the auth session and shared question-bank row remained; the transaction was rolled back and follow-up counts confirmed zero test rows.
+- Added staging migration 20261201080854_u33_phase3_educationtile_history_deletion. It extends the existing private deletion implementation to delete EducationTile per-user exposure and sessions; session foreign keys cascade to attempts, tiles and question-use rows. The recent-authentication guard remains intact. The UI deletion copy and Games help content were updated in English, Simplified Chinese and Malay.
+- Staging migration ledger now has 118 entries (latest 20261201080854). Production remains at 122 entries (latest 20261129112340); no Production change was made.
+- This still does not prove authenticated browser JWT/API gameplay, real question presentation, answer/replacement/result flows or the complete EducationTile play loop.
 - Phase 2 staging database and its 12 U3.3 migrations are unchanged by Phase 3. No Phase 3 database migration was applied.
 - Production Supabase, main, Cloudflare Pages and deployment remain untouched.
 - No staging preview was produced or offered.
@@ -6563,6 +6567,6 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Confirm Recent Games review actions for both game types.
 - Continue to Phase 4 content authoring and review only after frontend runtime validation. Maintain the per-course/type 30-question minimum and 80% original / 20% reused source target.
 
-**Latest frontend branch head:** 71bf5bbce526ea3e04ca600de758c55222a8c72e. Latest browser/static CI passed.
+**Latest frontend branch head:** 267fbba6ec22543f317fc736526da77bfbc67e71. CI run 46605332814 has passed the Games hub and U3.2 lifecycle browser tests; the full Flashcards browser regression remains in progress.
 
 **Authorization boundary:** The owner authorized Phase 3 implementation. This does not authorize a staging preview, Production changes, main merge or deployment. Keep working on u3.3-phase-3-frontend; obtain separate approval before any later release gate.
