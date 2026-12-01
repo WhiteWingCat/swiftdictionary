@@ -2377,7 +2377,8 @@
       if (!page || page === nextPage) return;
       const featurePage = page === "lessonDetail" ? "lessons" : page;
       if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
-      if (featurePage === "lessons" || featurePage === "lessonDetail" || featurePage === "preferences") {
+      if (featurePage === "lessons") window.SwiftDictionaryLessons?.deactivate?.({ nextPage });
+      if (featurePage === "lessons" || featurePage === "preferences") {
         window.SwiftDictionaryDailyLearning?.deactivate?.({ nextPage });
       }
       if (featurePage === "flashcards" || featurePage === "profile") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
