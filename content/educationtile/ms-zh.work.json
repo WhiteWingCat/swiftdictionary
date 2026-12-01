@@ -2802,10 +2802,10 @@
       "difficulty": "beginner",
       "topic": "Kosa kata harian",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: pa＿u (alat untuk membersihkan lantai).",
-      "prompt_translation": "补全单词：pa＿u（用于清洁地板的工具）。",
-      "explanation_learning": "Huruf yang hilang ialah “s”, membentuk “pasu” would be a flowerpot; the intended tool is “paku” not correct. Withdraw and replace with “sa＿u” = “sapu” as in “penyapu” is not standard standalone. Use “kain” instead.",
-      "explanation_translation": "原题提示与目标词不符，应撤回并更换。",
+      "prompt_learning": "Lengkapkan perkataan: ka＿n (kain yang digunakan untuk mengelap permukaan).",
+      "prompt_translation": "补全单词：ka＿n（用于擦拭表面的布）。",
+      "explanation_learning": "Huruf yang hilang ialah “i”, membentuk “kain”.",
+      "explanation_translation": "缺少的字母是“i”，组成“kain”（布）。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2815,7 +2815,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "sapu"
+        "kain"
       ]
     },
     {
@@ -2848,10 +2848,10 @@
       "difficulty": "intermediate",
       "topic": "Perbendaharaan kata",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: per＿imbangan (keadaan yang seimbang).",
-      "prompt_translation": "补全单词：per＿imbangan（平衡的状态）。",
-      "explanation_learning": "Huruf yang hilang ialah “t”, membentuk “pertimbangan” would mean consideration; the intended word “perimbangan” is not the standard form. Replace with “kese＿mbangan” and missing “i”.",
-      "explanation_translation": "原题目标词不标准；改为“kese＿mbangan”，补入“i”组成“keseimbangan”。",
+      "prompt_learning": "Lengkapkan perkataan: kese＿mbangan (keadaan yang seimbang).",
+      "prompt_translation": "补全单词：kese＿mbangan（平衡的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “i”, membentuk “keseimbangan”.",
+      "explanation_translation": "缺少的字母是“i”，组成“keseimbangan”（平衡）。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2894,8 +2894,8 @@
       "difficulty": "advanced",
       "topic": "Perbendaharaan kata",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: ketidakse＿imbangan (keadaan yang tidak seimbang).",
-      "prompt_translation": "补全单词：ketidakse＿imbangan（不平衡的状态）。",
+      "prompt_learning": "Lengkapkan perkataan: ketidakse＿mbangan (keadaan yang tidak seimbang).",
+      "prompt_translation": "补全单词：ketidakse＿mbangan（不平衡的状态）。",
       "explanation_learning": "Huruf yang hilang ialah “i”, membentuk “ketidakseimbangan”.",
       "explanation_translation": "缺少的字母是“i”，组成“ketidakseimbangan”（不平衡）。",
       "source_kind": "educationtile_original",
