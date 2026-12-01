@@ -6719,3 +6719,19 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - No linguistic/pedagogical approval, staging import, staging preview, Production write, `main` merge or deployment has occurred.
 
 **Recovery point:** `u3.3-phase-4-content-pipeline`; validator hardening commits `ad78b9e66a49689a0ee9c8b21034c496102e54d0`, `67aa2eae757c2d440f91586b54a5277a89ff6413`, `affd9cd4ebee59847d9d113a24fee6bef9c827e1` and README update `9dbb1aed1743c3de4365102cdd641ae85f15d955`.
+
+
+## 25. U3.3 Phase 4 — six directional draft packs authored — 2026-12-01
+
+**Status: CONTENT AUTHORING COMPLETE; HUMAN REVIEW GATE OPEN.** All six EducationTile directional draft packs now meet the full structural inventory target. Phase 4 must not be marked fully closed or released until the human review gate below is completed.
+
+- Completed the missing English→Malay, Chinese→Malay and Malay→Chinese draft packs. The six pairs now contain 720 draft questions total.
+- Every pair has 120 questions: 30 Q, 30 T, 30 L and 30 B. Every type has 10 Beginner, 10 Intermediate and 10 Advanced questions.
+- Each pack has exactly 96 EducationTile-original items and 24 source-attributed reuse items (80/20). The three newly authored directions each use 12 lesson-derived and 12 Quiz-derived items.
+- Replaced overlapping Quiz source references in the three new packs with unused source identities. The cross-pack audit now reports **zero reused source identities shared between directional packs**.
+- CI run [46644841084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46644841084) passed the validator, all six pack validations, inventory reporting and cross-pack audit. The inventory reports 6/6 complete structural packs, 720 total draft questions, and no shared reused source identities.
+- The three new pack files are `content/educationtile/en-ms.draft.json`, `zh-ms.draft.json` and `ms-zh.draft.json` on feature branch `u3.3-phase-4-content-pipeline`. The authoring README records the complete inventory.
+- **Outstanding blocker:** structural validation is not linguistic or pedagogical approval. All 720 rows remain `review.status: pending`. Human review of learning/support-language naturalness, answer keys, Q distractors, L/B ambiguity and teaching value is still required, followed by explicit content/release approval. Do not change review states or mark the packs approved on the strength of generated content or CI alone.
+- No Supabase writes, migrations, staging imports/previews, Production changes, `main` changes, merges or deployments occurred. No user approval for those actions is implied.
+
+**Recovery point:** feature branch `u3.3-phase-4-content-pipeline`, latest content/README commit `41371b834eef5238118647fb27f39f28968c356e`. Continue with the human language/answer/distractor/teaching-value review before any release gate.
