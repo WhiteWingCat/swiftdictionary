@@ -2858,7 +2858,7 @@
       }).join("");
       const note=document.getElementById("allowanceDetails");
       if(note)note.textContent=Array.isArray(usageRows)
-        ?(plan==="premium"?"Premium":"Free")+" plan · Resets at midnight ("+String(timezone||"UTC")+"). Lesson, Daily activity and Flashcard tasks count on completion; Quiz allowance is used when a test starts."
+        ?(plan==="premium"?"Premium":"Free")+" plan · Resets at midnight ("+String(timezone||"UTC")+"). Lesson, Daily activity and Games tasks count on completion; Quiz allowance is used when a test starts."
         :"Allowance progress could not be loaded from the server. Counts are not estimated from learning history.";
     }
 
