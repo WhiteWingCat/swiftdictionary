@@ -18,6 +18,8 @@
   let currentCollection = null;
   let realtimeChannel = null;
   let booted = false;
+  let collectionsPageActive = false;
+  let dashboardObserver = null;
   let refreshSequence = 0;
   const expandedCollectionIds = new Set();
   const collectionLoadSequence = new Map();
@@ -767,9 +769,9 @@
     const detail = event.detail || {};
     if (detail.word && isActiveLanguage(detail.course)) openWordCollectionsDialog(detail.word, detail.course, detail.trigger || null);
   });
-  window.addEventListener("swift-favorite-words-updated", () => refresh());
+  window.addEventListener("swift-favorite-words-updated", () => { if (collectionsPageActive) refresh(); });
   window.addEventListener("swift-favorite-word-toggled", event => {
-    if (event.detail?.saved === false) refresh();
+    if (collectionsPageActive && event.detail?.saved === false) refresh();
   });
   function bindSync() {
     const c = getClient(), user = getUser();
@@ -809,9 +811,11 @@
       expandedCollectionIds.clear();
       collectionLoadSequence.clear();
       if (overlay && !overlay.hidden) closeDialog();
-      if (panel) refresh();
-      bindSync();
-    } else if (panel) refresh();
+      if (collectionsPageActive) {
+        if (panel) refresh();
+        bindSync();
+      }
+    } else if (collectionsPageActive && panel) refresh();
   }
 
   function bindFolderDragListeners() {
@@ -851,14 +855,24 @@
     document.addEventListener("pointercancel", finish);
   }
 
+  function activateFavoriteCollections() {
+    if (!booted) { boot(); return; }
+    collectionsPageActive = true;
+    dashboardObserver?.observe(document.body, { childList:true, subtree:true });
+    bindSync();
+    if (panel) refresh();
+    else mount();
+  }
+
   function boot() {
-    if (booted) return;
+    if (booted) { activateFavoriteCollections(); return; }
     booted = true;
+    collectionsPageActive = true;
     bindFolderDragListeners();
     client = getClient();
     activeUser = getUser() || null;
     mount();
-    const observer = new MutationObserver(() => {
+    dashboardObserver = new MutationObserver(() => {
       // Dashboard panels can be rendered after the initial profile mount.
       // Re-scan disclosures on DOM insertions so dynamically-created Favorite
       // details receive the same animation and inert-state handling.
@@ -866,10 +880,10 @@
       if (!panel) mount();
       else if (!panel.isConnected) { panel = null; mount(); }
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    dashboardObserver.observe(document.body, { childList:true, subtree:true });
     window.addEventListener("swift-auth-updated", syncAuth);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-    window.addEventListener("focus", () => refresh());
+    document.addEventListener("visibilitychange", () => { if (collectionsPageActive && !document.hidden) refresh(); });
+    window.addEventListener("focus", () => { if (collectionsPageActive) refresh(); });
     const c = getClient();
     if (c?.auth?.onAuthStateChange) {
       c.auth.onAuthStateChange((_event, session) => {
@@ -880,14 +894,20 @@
           if (overlay && !overlay.hidden) closeDialog();
         }
         activeUser = nextUser;
-        if (panel) refresh();
-        bindSync();
+        if (collectionsPageActive && panel) refresh();
+        if (collectionsPageActive) bindSync();
       });
     }
     bindSync();
   }
 
   window.deactivateFavoriteCollections = () => {
+    collectionsPageActive = false;
+    dashboardObserver?.disconnect();
+    if (realtimeChannel) {
+      try { (getClient() || client)?.removeChannel(realtimeChannel); } catch {}
+      realtimeChannel = null;
+    }
     if (activePointerDrag?.card) activePointerDrag.card.classList.remove("is-dragging");
     activePointerDrag = null;
     panel?.querySelectorAll(".fc-folder-card").forEach(node => node.classList.remove("is-drop-before","is-drop-after"));
@@ -895,4 +915,5 @@
     panel?.querySelectorAll("[data-fc-menu-toggle]").forEach(node => node.setAttribute("aria-expanded","false"));
   };
   window.initialiseFavoriteCollections = boot;
+  window.activateFavoriteCollections = activateFavoriteCollections;
 })();
