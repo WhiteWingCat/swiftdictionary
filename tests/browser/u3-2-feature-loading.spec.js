@@ -154,6 +154,9 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
     summary: document.getElementById("lessonDifficultySummary")?.textContent || ""
   }));
   console.log("U3.2 Lessons lazy-load state:", JSON.stringify(lessonRuntimeState));
+  expect(lessonRuntimeState.sourceLessons).toBeGreaterThan(0);
+  expect(lessonRuntimeState.packageLessons).toBeGreaterThan(0);
+  expect(lessonRuntimeState.packageBeginnerLessons).toBeGreaterThan(0);
   await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
   await expect.poll(() => featureRequestCount("daily-learning.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
