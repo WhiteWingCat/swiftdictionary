@@ -4,7 +4,7 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKey:null,focusQuestionOnRender:false,focusTarget:null};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null};
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -53,7 +53,7 @@ async function showFlashcards(){
   try{
    await call("abandon_my_educationtile_game",{p_session_id:active.session_id});
    if(activeUserId()!==accountId)return;
-   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKey=null;
+   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();
   }catch(e){
    if(activeUserId()!==accountId)return;
    state.notice=e.message||"The EducationTile game could not be switched safely.";
@@ -111,8 +111,8 @@ function enterActiveSession(active){
 }
 async function resumePendingReplacement(session,tile,accountId){
  const key=session.session_id+":"+tile.position;
- if(state.pendingReplacementKey===key)return;
- state.pendingReplacementKey=key;
+ if(state.pendingReplacementKeys.has(key))return;
+ state.pendingReplacementKeys.add(key);
  const answeredAt=Date.parse(tile.answered_at||"");
  const elapsed=Number.isFinite(answeredAt)?Math.max(0,Date.now()-answeredAt):0;
  try{
@@ -120,10 +120,10 @@ async function resumePendingReplacement(session,tile,accountId){
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
-  Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden){if(state.question)state.focusQuestionOnRender=true;else state.focusTarget={type:"tile",position:tile.position};renderGame();}else if(state.view==="hub"&&!page.hidden)renderHub();
+  Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKeys.delete(key);if(state.view==="educationtile"&&!page.hidden){if(state.question)state.focusQuestionOnRender=true;else state.focusTarget={type:"tile",position:tile.position};renderGame();}else if(state.view==="hub"&&!page.hidden)renderHub();
  }catch(e){
   if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}
- }finally{if(state.pendingReplacementKey===key){state.pendingReplacementKey=null;if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
+ }finally{if(state.pendingReplacementKeys.has(key)){state.pendingReplacementKeys.delete(key);if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
 }
 function renderHub(){
  if(state.view!=="hub")return;hub.hidden=false;app.hidden=true;back.hidden=true;
@@ -171,7 +171,7 @@ function renderGame(){
  const tiles=s.tiles||[];hub.classList.toggle("has-question",!!state.question);
  hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
- '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.pendingReplacementKey?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
+ '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
  (state.question?questionMarkup(state.question):'')+
  '</div></div></section>';
  hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;renderHub();});
