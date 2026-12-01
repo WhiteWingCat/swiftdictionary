@@ -113,8 +113,9 @@ test("Malay Lessons can be wrapped in the shared content-package contract",()=>{
   assert.equal(pkg.dailyLearning.applications.length,daily.applications.length);
   assert.equal(pkg.dailyLearning.discovery.length,93);
   assert.equal(pkg.flashcards.source.type,"dictionary-derived");
-  const bootstrap=fs.readFileSync("js/core/legacy-content-bootstrap.js","utf8");
-  assert.match(bootstrap,/flashcards:\{source:data\.flashcards\?\.source/);
+  const loader=fs.readFileSync("js/core/content-loader.js","utf8");
+  assert.match(loader,/source:\s*\{ type:"dictionary-derived"/);
+  assert.match(loader,/content\.flashcards\s*=\s*\{/);
   assert.equal(pkg.dictionary.translations.length,1344);
   assert.ok(pkg.dictionary.translations.every(x=>x.status==="machine_assisted_draft"));
 });
@@ -185,6 +186,8 @@ test("All English and Chinese permanent Lesson practice questions have curated M
 });
 
 test("Malay support overrides are loaded after the generated translation inventory",()=>{
-  const html=read("index.html");
-  assert.ok(html.indexOf("malay-learning-support-translations.js")<html.indexOf("malay-learning-support-overrides.js"));
+  const loader=read("js/core/content-loader.js");
+  assert.match(loader,/feature === "lessons"[\s\S]*?malay-learning-support-lessons\.js/);
+  assert.match(loader,/feature === "quiz"[\s\S]*?malay-learning-support-overrides\.js/);
+  assert.match(loader,/feature === "lessons"[\s\S]*?malay-learning-support-overrides\.js/);
 });

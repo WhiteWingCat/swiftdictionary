@@ -1,0 +1,254 @@
+name: U3.2 Production-Parity Performance Comparison
+
+on:
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - .github/workflows/u3-2-production-baseline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-production-parity-lighthouse
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    name: Live production vs production-pruned feature artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Record runner and Lighthouse versions
+        run: |
+          node --version
+          npx --yes lighthouse@12.8.2 --version
+          google-chrome --version || chromium --version || true
+
+      - name: Build a production-pruned feature artifact using staging config
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: perf/u3.2-feature-splitting
+        run: |
+          set -euo pipefail
+          bash build.sh
+          # Match production Pages runtime pruning without using production credentials.
+          sed -i '/<script src="mock-testing\.js/d' index.html
+          rm -f mock-testing.js typing-qa-mode.js
+          if grep -q 'mock-testing\.js' index.html; then
+            echo "Mock testing adapter remains in the performance artifact." >&2
+            exit 1
+          fi
+          grep -Fq 'https://ivatvkfrtifgfheeaelj.supabase.co' supabase-config.js
+          if grep -Fq 'https://pzymiesazmpyvnfvsbsc.supabase.co' supabase-config.js; then
+            echo "Production Supabase configuration must not be used for this preview build." >&2
+            exit 1
+          fi
+          echo "Feature artifact is pinned to the approved staging Supabase project."
+
+      - name: Start Brotli static server with Pages-like cache headers
+        run: |
+          set -euo pipefail
+          cat > /tmp/swift-perf-static-server.cjs <<'NODE'
+          const http = require("node:http");
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+          const zlib = require("node:zlib");
+          const root = path.resolve(process.cwd());
+          const cache = new Map();
+          const mime = {
+            ".html":"text/html; charset=utf-8",
+            ".js":"application/javascript; charset=utf-8",
+            ".css":"text/css; charset=utf-8",
+            ".json":"application/json; charset=utf-8",
+            ".svg":"image/svg+xml",
+            ".xml":"application/xml; charset=utf-8",
+            ".txt":"text/plain; charset=utf-8",
+            ".png":"image/png",
+            ".jpg":"image/jpeg",
+            ".jpeg":"image/jpeg",
+            ".webp":"image/webp",
+            ".ico":"image/x-icon",
+            ".woff2":"font/woff2"
+          };
+          const compressible = new Set([".html",".js",".css",".json",".svg",".xml",".txt"]);
+          function asset(file) {
+            if (cache.has(file)) return cache.get(file);
+            const body = fs.readFileSync(file);
+            const etag = 'W/"' + crypto.createHash("sha1").update(body).digest("hex") + '"';
+            const item = { body, etag, compressed: null };
+            if (compressible.has(path.extname(file).toLowerCase())) {
+              item.compressed = zlib.brotliCompressSync(body, {
+                params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
+              });
+            }
+            cache.set(file, item);
+            return item;
+          }
+          http.createServer((req, res) => {
+            if (req.method !== "GET" && req.method !== "HEAD") {
+              res.writeHead(405).end();
+              return;
+            }
+            try {
+              const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
+              let relative = pathname.replace(/^\/+/, "");
+              if (!relative || relative.endsWith("/")) relative += "index.html";
+              const file = path.resolve(root, relative);
+              const rel = path.relative(root, file);
+              if (rel.startsWith("..") || path.isAbsolute(rel) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+                res.writeHead(404, { "Cache-Control":"no-store" }).end("Not found");
+                return;
+              }
+              const item = asset(file);
+              res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+              res.setHeader("ETag", item.etag);
+              res.setHeader("Vary", "Accept-Encoding");
+              res.setHeader("Content-Type", mime[path.extname(file).toLowerCase()] || "application/octet-stream");
+              if (req.headers["if-none-match"] === item.etag || req.headers["if-none-match"] === "*") {
+                res.writeHead(304).end();
+                return;
+              }
+              const useBrotli = Boolean(item.compressed) && /\bbr\b/.test(req.headers["accept-encoding"] || "");
+              const payload = useBrotli ? item.compressed : item.body;
+              if (useBrotli) res.setHeader("Content-Encoding", "br");
+              res.setHeader("Content-Length", payload.length);
+              res.writeHead(200);
+              res.end(req.method === "HEAD" ? undefined : payload);
+            } catch (error) {
+              res.writeHead(500, { "Cache-Control":"no-store" }).end("Static server error");
+            }
+          }).listen(4173, "127.0.0.1", () => {
+            process.stdout.write("Production-pruned feature artifact server listening on 127.0.0.1:4173\n");
+          });
+          NODE
+          node /tmp/swift-perf-static-server.cjs > /tmp/swift-perf-static-server.log 2>&1 &
+          echo $! > /tmp/swift-perf-static-server.pid
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ -o /dev/null
+          curl -fsS https://swiftdictionary.pages.dev/ -o /dev/null
+
+      - name: Collect 12 mobile and 12 desktop Lighthouse runs for each target
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          for target in production artifact; do
+            if [ "$target" = "production" ]; then
+              target_url="https://swiftdictionary.pages.dev/"
+            else
+              target_url="http://127.0.0.1:4173/"
+            fi
+            for profile in mobile desktop; do
+              for run in $(seq 1 12); do
+                echo "Collecting ${target} ${profile} run ${run}"
+                extra_args=()
+                if [ "$run" = "1" ]; then extra_args+=(--save-assets); fi
+                if [ "$profile" = "desktop" ]; then
+                  npx --yes lighthouse@12.8.2 "$target_url" \
+                    --preset=desktop \
+                    --output=json \
+                    --output-path="./artifacts/${target}-${profile}-${run}.json" \
+                    --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                    "${extra_args[@]}"
+                else
+                  npx --yes lighthouse@12.8.2 "$target_url" \
+                    --output=json \
+                    --output-path="./artifacts/${target}-${profile}-${run}.json" \
+                    --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                    "${extra_args[@]}"
+                fi
+              done
+            done
+          done
+
+      - name: Summarise p50 and p75 production-parity comparison
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const targets = ["production", "artifact"];
+          const profiles = ["mobile", "desktop"];
+          const metrics = [
+            ["Performance score", r => r.categories?.performance?.score == null ? null : r.categories.performance.score * 100, "score"],
+            ["First Contentful Paint (ms)", r => r.audits?.["first-contentful-paint"]?.numericValue, "time"],
+            ["Largest Contentful Paint (ms)", r => r.audits?.["largest-contentful-paint"]?.numericValue, "time"],
+            ["Speed Index (ms)", r => r.audits?.["speed-index"]?.numericValue, "time"],
+            ["Total Blocking Time (ms)", r => r.audits?.["total-blocking-time"]?.numericValue, "time"],
+            ["Cumulative Layout Shift", r => r.audits?.["cumulative-layout-shift"]?.numericValue, "ratio"],
+            ["Time to Interactive (ms)", r => r.audits?.interactive?.numericValue, "time"],
+            ["Total byte weight (bytes)", r => r.audits?.["total-byte-weight"]?.numericValue, "bytes"],
+            ["Network requests", r => r.audits?.["network-requests"]?.details?.items?.length, "count"]
+          ];
+          const percentile = (values, p) => {
+            const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+            return sorted.length ? sorted[Math.max(0, Math.ceil(p * sorted.length) - 1)] : null;
+          };
+          const round = value => value == null ? null : Math.round(value * 100) / 100;
+          const fmt = value => value == null ? "n/a" : String(round(value));
+          const delta = (before, after, kind) => {
+            if (before == null || after == null) return "n/a";
+            const difference = after - before;
+            if (kind === "score") return (difference > 0 ? "+" : "") + fmt(difference) + " pts";
+            const percent = before === 0 ? null : difference / before * 100;
+            return (difference > 0 ? "+" : "") + fmt(difference) + (percent == null ? "" : " (" + (percent > 0 ? "+" : "") + fmt(percent) + "%)");
+          };
+          const summary = [
+            "## U3.2 production-parity Lighthouse comparison",
+            "The feature artifact was built from this branch with the checked-in staging publishable key; the mock adapter was removed to match production Pages runtime pruning. It was served locally with Brotli compression and Pages-like Cache-Control/ETag headers. The live production site was read-only. All runs are anonymous synthetic lab measurements; no account data was read or written.",
+            "Environment: Node 22, Lighthouse 12.8.2, GitHub-hosted Ubuntu runner, Chrome version recorded above. 12 runs per target/profile; p50/p75 use the nearest-rank method."
+          ];
+          for (const profile of profiles) {
+            const reports = {};
+            for (const target of targets) {
+              reports[target] = [];
+              for (let i = 1; i <= 12; i++) {
+                const file = "artifacts/" + target + "-" + profile + "-" + i + ".json";
+                if (fs.existsSync(file)) {
+                  try { reports[target].push(JSON.parse(fs.readFileSync(file, "utf8"))); } catch {}
+                }
+              }
+            }
+            summary.push("### " + profile + " — p50 and p75");
+            summary.push("Successful runs: production " + reports.production.length + "/12; feature artifact " + reports.artifact.length + "/12.");
+            summary.push("| Metric | Production p50 | Artifact p50 | Δ p50 | Production p75 | Artifact p75 | Δ p75 |");
+            summary.push("|---|---:|---:|---:|---:|---:|---:|");
+            for (const [label, get, kind] of metrics) {
+              const prod = reports.production.map(get);
+              const artifact = reports.artifact.map(get);
+              const p50Prod = percentile(prod, 0.50);
+              const p50Artifact = percentile(artifact, 0.50);
+              const p75Prod = percentile(prod, 0.75);
+              const p75Artifact = percentile(artifact, 0.75);
+              summary.push("| " + label + " | " + fmt(p50Prod) + " | " + fmt(p50Artifact) + " | " + delta(p50Prod,p50Artifact,kind) + " | " + fmt(p75Prod) + " | " + fmt(p75Artifact) + " | " + delta(p75Prod,p75Artifact,kind) + " |");
+            }
+            summary.push("");
+          }
+          const output = summary.join("\n");
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
+          console.log(output);
+          NODE
+
+      - name: Upload raw Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-production-parity-comparison
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30

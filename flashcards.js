@@ -265,7 +265,7 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if($("#flashcardsStyles"))return;
+    if(document.getElementById("flashcardsStyles"))return;
     const node=document.createElement("style");node.id="flashcardsStyles";
     node.textContent=`
       #flashcardsPage .flash-home{display:grid;gap:20px}
@@ -792,6 +792,12 @@
       // language while the deck and Malay eligibility checks still use the old
       // in-memory preference values.
       if(typeof preferenceWriteQueue!=="undefined")await preferenceWriteQueue;
+      // A course switch may still be downloading its language-specific card
+      // bank or Malay support slices. Never build a deck from the previous
+      // course's globals while that request is in flight.
+      const activeLanguage=window.SWIFT_ACTIVE_COURSE || course || "en";
+      const activeTranslation=window.SWIFT_ACTIVE_TRANSLATION || translationLanguage || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(activeLanguage,"flashcards",activeTranslation);
       const deck=gameDeck();
       if(course!=="ms"&&translationLanguage==="ms"&&!deck.some(word=>translationFor(word)))throw new Error("Malay translations are not available for this Flashcard set yet.");
       if(deck.length<4)throw new Error("Add at least four dictionary words or cards before starting a four-choice game.");
@@ -1190,17 +1196,7 @@
   attachForms();
   document.getElementById("flashDifficulty")?.addEventListener("change",e=>state.difficulty=e.target.value);
   window.__swiftFlashcardsAuthHydration=Promise.resolve();
-  window.addEventListener("swiftdictionary:content-packages-ready",()=>{
-    reviewWordIndexCache.clear();
-    reviewDetailCache.clear();
-    warmWeakMemoryReviewIndex(course);
-    reviewCustomCardsReference=null;
-    reviewCustomCardIndexCache.clear();
-    flashcardSupportLookupCache.clear();
-    malayGlossLookupCache=null;
-    flashcardCorrectionSetCache.clear();
-  });
-  window.addEventListener("swift-auth-updated",()=>{state.game=null;clearTimers();state.ready=false;state.loading=false;state.finishing=false;if(currentUser){window.__swiftFlashcardsAuthHydration=loadData();}else{state.data={collections:[],cards:[],mastery:[],history:[],review_items:[]};window.__swiftFlashcardsAuthHydration=Promise.resolve();}render();});
+  window.addEventListener("swift-auth-updated",()=>{state.game=null;clearTimers();state.ready=false;state.loading=false;state.finishing=false;if(currentUser&&location.hash==="#flashcards"){window.__swiftFlashcardsAuthHydration=loadData();}else{state.data={collections:[],cards:[],mastery:[],history:[],review_items:[]};window.__swiftFlashcardsAuthHydration=Promise.resolve();}render();});
   if(typeof supabaseClient!=="undefined"&&supabaseClient?.auth?.onAuthStateChange){
     supabaseClient.auth.onAuthStateChange((event,session)=>{
       if(event==="SIGNED_OUT"||!session?.user){
@@ -1210,34 +1206,43 @@
       }
     });
   }
-  const originalFlashShowPage=window.showPage;
-  document.querySelectorAll('[data-page="flashcards"]').forEach(button=>button.addEventListener("click",()=>{if(currentUser&&!state.ready)loadData();else render();}));
-  window.addEventListener("hashchange",()=>{if(location.hash==="#flashcards"&&currentUser)loadData();});
-  window.addEventListener("swiftdictionary:course-changed",()=>{
-    // Prepare the newly selected course's lookup index during idle time so
-    // opening Weak Memory does not pay the first-build cost on the click path.
-    warmWeakMemoryReviewIndex(course);
+  window.addEventListener("swiftdictionary:course-changed",async()=>{
     // Keep an active challenge bound to the language pair frozen at start.
     if(state.game)return;
-    // Keep the third mode slot course-exclusive: Mixed (English) or Translation (Chinese), never both.
+    const languageCode=window.SWIFT_ACTIVE_COURSE || course || "en";
+    const translationCode=window.SWIFT_ACTIVE_TRANSLATION || "en";
+    try {
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"flashcards",translationCode);
+      flashcardSupportLookupCache.clear();
+      flashcardCorrectionSetCache.clear();
+    } catch(error) {
+      const status=byId("flashcardsStatus");
+      if(status)status.textContent=error.message || "Games content could not be refreshed.";
+      return;
+    }
+    if(state.game)return;
     const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(state.mode)){
       if(state.mode==="mixed"&&supportedModes.includes("translation"))state.mode="translation";
       else if(state.mode==="translation"&&supportedModes.includes("mixed"))state.mode="mixed";
       else state.mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     }
+    // Do not warm indexes or fetch account data while the Games page is inactive.
+    if(location.hash!=="#flashcards")return;
+    warmWeakMemoryReviewIndex(course);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle")){render();openSetupPrompt(state.mode);}
     else render();
   });
-  const malayAuditEnglishCards=words("en");
-  const malayAuditChineseCards=words("zh");
   const auditCoverage=(items,kind)=>items.filter(card=>(kind==="dictionary"?card.cardKind!=="phrases":card.cardKind==="phrases")&&Boolean(card.definitionMs)).length;
-  const timerApi={
-    config:timing,
-    contentStats:{
+  let contentStatsCache=null;
+  function flashcardContentStats(){
+    if(contentStatsCache)return contentStatsCache;
+    const malayAuditEnglishCards=words("en");
+    const malayAuditChineseCards=words("zh");
+    contentStatsCache={
       englishCuratedPhraseCount:curatedEnglishPhrases.length,
       malayDictionaryEntryCount:(window.SWIFT_MALAY_DICTIONARY||[]).length,
       malaySupportEnglishCount:Object.keys(window.SWIFT_FLASHCARD_MALAY_SUPPORT?.en||{}).length,
@@ -1264,7 +1269,12 @@
       get customCardMalaySupportedCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom"&&card.translation_language_code==="ms"&&String(card.translation_text||"").trim()).length;},
       get customCardMalayUnsupportedCount(){return (state.data.cards||[]).filter(card=>card.card_type==="custom"&&(card.translation_language_code!=="ms"||!String(card.translation_text||"").trim())).length;},
       customCardMalaySupportPolicy:"Custom cards require a user-supplied Malay translation; cards without one are excluded from Malay-support games."
-    },
+    };
+    return contentStatsCache;
+  }
+  const timerApi={
+    config:timing,
+    get contentStats(){return flashcardContentStats();},
     reductionStep:REDUCTION_STEP,
     next(memory,answer,difficulty,mode="word"){
       const t=timingFor(mode,difficulty);
@@ -1274,14 +1284,28 @@
   timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();openReviewPrompt();};
   timerApi.reviewGame=async(sessionId)=>{if(!currentUser)return;if(!state.ready)await loadData();await openGameReview(sessionId);};
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
+  window.addEventListener("swiftdictionary:content-package-ready",event=>{
+    const detail=event.detail||{};
+    if(detail.languageCode==="ms"&&detail.feature==="dictionary")malayGlossLookupCache=null;
+    if(detail.feature==="flashcards"&&detail.translationLanguageCode==="ms"){
+      flashcardSupportLookupCache.clear();
+      flashcardCorrectionSetCache.clear();
+    }
+    contentStatsCache=null;
+  });
   timerApi.refreshTranslation=()=>{
     if(state.game)return; // Keep the language snapshot stable during an active challenge.
+    flashcardSupportLookupCache.clear();
+    flashcardCorrectionSetCache.clear();
+    contentStatsCache=null;
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle"))openSetupPrompt(state.mode);
     else render();
   };
   window.SwiftDictionaryFlashcards=timerApi;
-  render();
-  if(currentUser)loadData();
+  window.initialiseFlashcards=async()=>{
+    render();
+    if(currentUser&&!state.ready&&!state.loading)await loadData();
+  };
 })();

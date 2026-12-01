@@ -89,27 +89,88 @@
       ...item, schemaVersion:1, languageCode:code, contentVersion:String(contentVersion), legacySource:item.legacySource || item
     }));
   }
-  function createPackage(input) {
+  function createPackage(input, previous = null) {
     if (!input || typeof input !== "object") throw new TypeError("A language content package is required.");
     const code = registry()?.normaliseCode(input.languageCode);
     const language = registry()?.get(code);
     if (!language) throw new RangeError("Unknown language package: " + input.languageCode);
-    if (!input.contentVersion) throw new TypeError("Content package version is required.");
     const content = input.content || {};
-    const dictionaryEntries = (Array.isArray(content.dictionary?.entries) ? content.dictionary.entries : []).map(entry => adaptLegacyDictionaryEntry(entry,code,input.contentVersion)).filter(Boolean);
-    const dictionaryTranslations = registerDictionaryTranslations(dictionaryEntries, code);
+    const contentVersion = input.contentVersion || previous?.contentVersion;
+    if (!contentVersion) throw new TypeError("Content package version is required.");
+    const has = key => Object.prototype.hasOwnProperty.call(content, key);
+
+    const dictionary = has("dictionary") || !previous
+      ? (() => {
+          const entries = (Array.isArray(content.dictionary?.entries) ? content.dictionary.entries : [])
+            .map(entry => adaptLegacyDictionaryEntry(entry,code,contentVersion)).filter(Boolean);
+          return Object.freeze({ entries, translations:registerDictionaryTranslations(entries,code) });
+        })()
+      : previous.dictionary;
+
+    const lessons = has("lessons") || !previous
+      ? (() => {
+          const translations = content.lessons?.translations || {};
+          return Object.freeze({
+            permanent:adaptLegacyRecords(content.lessons?.permanent,code,contentVersion),
+            translations:window.SWIFT_TRANSLATION_REGISTRY && (input.translationLanguageCode || (code === "en" ? "zh" : "en")) !== code
+              ? window.SWIFT_TRANSLATION_REGISTRY.registerLegacyMap({
+                  translations,
+                  sourceLanguageCode:code,
+                  targetLanguageCode:input.translationLanguageCode || (code === "en" ? "zh" : "en"),
+                  contentVersion
+                })
+              : [],
+            legacyTranslations:translations
+          });
+        })()
+      : previous.lessons;
+
+    const dailyLearning = has("dailyLearning") || !previous
+      ? Object.freeze({
+          topics:adaptLegacyRecords(content.dailyLearning?.topics,code,contentVersion),
+          applications:adaptLegacyRecords(content.dailyLearning?.applications,code,contentVersion),
+          discovery:adaptLegacyRecords(content.dailyLearning?.discovery,code,contentVersion),
+          revision:content.dailyLearning?.revision || "adaptive"
+        })
+      : previous.dailyLearning;
+
+    const quiz = has("quiz") || !previous
+      ? Object.freeze({ source:content.quiz?.source || null, questionBank:content.quiz?.questionBank || null })
+      : previous.quiz;
+
+    const flashcards = has("flashcards") || !previous
+      ? Object.freeze({
+          source:content.flashcards?.source || null,
+          cards:Array.isArray(content.flashcards?.cards) ? content.flashcards.cards : []
+        })
+      : previous.flashcards;
+
+    const metadata = input.metadata
+      ? Object.freeze({ ...(previous?.metadata || {}), adapter:language.adapter, locale:language.locale, capabilities:language.capabilities, ...input.metadata })
+      : previous?.metadata || Object.freeze({ adapter:language.adapter, locale:language.locale, capabilities:language.capabilities });
+
     const packageRecord = Object.freeze({
-      schemaVersion: 1, languageCode: code, contentVersion: String(input.contentVersion),
-      status: input.status || language.status,
-      dictionary: Object.freeze({ entries: dictionaryEntries, translations: dictionaryTranslations }),
-      lessons: Object.freeze({ permanent: adaptLegacyRecords(content.lessons?.permanent,code,input.contentVersion), translations: window.SWIFT_TRANSLATION_REGISTRY ? window.SWIFT_TRANSLATION_REGISTRY.registerLegacyMap({ translations:content.lessons?.translations || {}, sourceLanguageCode:code, targetLanguageCode:input.translationLanguageCode || (code === "en" ? "zh" : "en"), contentVersion:input.contentVersion }) : [], legacyTranslations:content.lessons?.translations || {} }),
-      dailyLearning: Object.freeze({ topics: adaptLegacyRecords(content.dailyLearning?.topics,code,input.contentVersion), applications: adaptLegacyRecords(content.dailyLearning?.applications,code,input.contentVersion), discovery: adaptLegacyRecords(content.dailyLearning?.discovery,code,input.contentVersion), revision: content.dailyLearning?.revision || "adaptive" }),
-      quiz: Object.freeze({ source: content.quiz?.source || null, questionBank: content.quiz?.questionBank || null }),
-      flashcards: Object.freeze({ source: content.flashcards?.source || null, cards: Array.isArray(content.flashcards?.cards) ? content.flashcards.cards : [] }),
-      metadata: Object.freeze({ adapter: language.adapter, locale: language.locale, capabilities: language.capabilities, ...(input.metadata || {}) })
+      schemaVersion:1,
+      languageCode:code,
+      contentVersion:String(contentVersion),
+      status:input.status || previous?.status || language.status,
+      dictionary,
+      lessons,
+      dailyLearning,
+      quiz,
+      flashcards,
+      metadata
     });
-    packages.set(code, packageRecord);
+    packages.set(code,packageRecord);
     return packageRecord;
+  }
+  function mergePackage(input) {
+    if (!input || typeof input !== "object") throw new TypeError("A language content package is required.");
+    const code = registry()?.normaliseCode(input.languageCode);
+    return createPackage({ ...input, languageCode:code }, packages.get(code) || null);
+  }
+  function remove(code) {
+    return packages.delete(registry()?.normaliseCode(code));
   }
   function get(code) { return packages.get(registry()?.normaliseCode(code)) || null; }
   function list() { return [...packages.values()]; }
@@ -119,6 +180,6 @@
     if (!content) throw new Error("No content package has been loaded for " + code + ".");
     return { language, content };
   }
-  const api = Object.freeze({ createPackage, get, list, requireFeature });
+  const api = Object.freeze({ createPackage, mergePackage, remove, get, list, requireFeature });
   window.SWIFT_CONTENT_PACKAGES = api;
 })();

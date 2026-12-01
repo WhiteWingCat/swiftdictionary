@@ -71,19 +71,23 @@ test("rejects a duplicate typed-question ID across lesson units", () => {
 
 test("Lesson renderer wires the typed mode behind the language readiness gate", () => {
   const html = fs.readFileSync("index.html", "utf8");
+  const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
+  const contentLoader = fs.readFileSync("js/core/content-loader.js", "utf8");
+  const lessons = fs.readFileSync("lessons.js", "utf8");
   const css = fs.readFileSync("lessons-ui.css", "utf8");
   const build = fs.readFileSync("build.sh", "utf8");
-  assert.ok(html.indexOf('src="lesson-typing-practice.js') < html.indexOf("const lessonData="), "typing matcher must load before the inline app runtime");
-  assert.ok(html.includes("function lessonTypedPractice(x)"));
-  assert.ok(html.includes("typing.readiness(allLessonsForTypedReadiness(),course)"));
-  assert.ok(html.includes('class="lesson-typed-answer"'));
-  assert.ok(html.includes("check-lesson-typed-answer"));
-  assert.ok(html.includes('lessonTypedText(q,"prompt").split("{{blank}}")'));
-  assert.ok(html.includes("lesson-typed-translations.js"));
-  assert.ok(html.includes("function lessonTypedText(q,field)"));
-  assert.ok(html.includes("lessonRenderText(hintText)"));
-  assert.ok(html.includes('questionCount=practice.length+typedPractice.length'));
-  assert.ok(html.includes('p_question_count:questionCount'));
+  assert.ok(loader.indexOf("lesson-typing-practice.js?v=") < loader.indexOf("lessons.js?v="), "typing matcher must load before the lazy Lessons runtime");
+  assert.ok(lessons.includes("function lessonTypedPractice(x)"));
+  assert.ok(lessons.includes("typing.readiness(allLessonsForTypedReadiness(),course)"));
+  assert.ok(lessons.includes('class="lesson-typed-answer"'));
+  assert.ok(lessons.includes("check-lesson-typed-answer"));
+  assert.ok(lessons.includes('lessonTypedText(q,"prompt").split("{{blank}}")'));
+  assert.ok(contentLoader.includes("data/typing/lesson-typed-translations.js?v="));
+  assert.ok(!html.includes("data/typing/lesson-typed-translations.js"), "typing translations must remain lazy-loaded outside the initial shell");
+  assert.ok(lessons.includes("function lessonTypedText(q,field)"));
+  assert.ok(lessons.includes("lessonRenderText(hintText)"));
+  assert.ok(lessons.includes('questionCount=practice.length+typedPractice.length'));
+  assert.ok(lessons.includes('p_question_count:questionCount'));
   assert.ok(css.includes(".lesson-typed-answer:focus-visible"));
   assert.ok(css.includes(".lesson-typed-hint"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
@@ -91,11 +95,11 @@ test("Lesson renderer wires the typed mode behind the language readiness gate", 
 });
 
 test("permanent Lesson typing reveals the answer after three failed checks", () => {
-  const html=fs.readFileSync("index.html","utf8");
-  assert.ok(html.includes("typedFailedAttempts"));
-  assert.ok(html.includes("ls.typedFailedAttempts[i]>=3"));
-  assert.ok(html.includes("Correct answer: "));
-  assert.ok(html.includes("正确答案是："));
+  const lessons=fs.readFileSync("lessons.js","utf8");
+  assert.ok(lessons.includes("typedFailedAttempts"));
+  assert.ok(lessons.includes("ls.typedFailedAttempts[i]>=3"));
+  assert.ok(lessons.includes("Correct answer: "));
+  assert.ok(lessons.includes("正确答案是："));
 });
 test("Lesson typing prompts use distinct contextual examples", () => {
   const content=fs.readFileSync("data/typing/lesson-typed-practices.js","utf8");
@@ -106,11 +110,12 @@ test("Lesson typing prompts use distinct contextual examples", () => {
 
 
 test("Chinese Lessons and Quiz descriptions recommend a Chinese keyboard", () => {
-  const html=fs.readFileSync("index.html","utf8");
-  assert.ok(html.includes("通过讲解、例句和练习学习中文。建议使用中文键盘。"));
-  assert.ok(html.includes("Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."));
-  assert.ok(html.includes("通过不同主题的问题练习中文。建议使用中文键盘。"));
-  assert.ok(html.includes("Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended."));
+  const lessons=fs.readFileSync("lessons.js","utf8");
+  const quiz=fs.readFileSync("quiz.js","utf8");
+  assert.ok(lessons.includes("通过讲解、例句和练习学习中文。建议使用中文键盘。"));
+  assert.ok(lessons.includes("Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended."));
+  assert.ok(quiz.includes("通过不同主题的问题练习中文。建议使用中文键盘。"));
+  assert.ok(quiz.includes("Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended."));
 });
 
 

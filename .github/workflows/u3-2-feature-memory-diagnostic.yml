@@ -1,0 +1,105 @@
+name: SwiftDictionary U3.2 Runtime and Layout-Shift Diagnostics
+
+on:
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - index.html
+      - _headers
+      - build.sh
+      - daily-learning.js
+      - lessons.js
+      - quiz.js
+      - flashcards.js
+      - js/**
+      - data/**
+      - .github/workflows/u3-2-feature-memory-diagnostic.yml
+      - scripts/performance/capture-feature-memory.cjs
+      - scripts/performance/capture-layout-shifts.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-runtime-and-layout-shift-diagnostics
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+
+      - name: Wait for the Pages preview
+        env:
+          SWIFT_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$SWIFT_URL" -o /tmp/swift-preview-index.html && \
+              grep -Fq 'name="swift-build-revision" content="u3.2-phase5-cache-mem-validation-03"' /tmp/swift-preview-index.html; then
+              echo "The expected feature-splitting preview revision is deployed."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "The expected preview revision was not deployed within five minutes." >&2
+          exit 1
+
+      - name: Capture Cloudflare Pages cache-header samples
+        env:
+          SWIFT_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          for path in \
+            / \
+            /index.html \
+            /age-gate.js?v=3.1.0-age3 \
+            /js/core/feature-loader.js?v=3.2.0-p4 \
+            /lessons-ui.css?v=3.1.0-p3 \
+            /data/languages/english-dictionary.js?v=3.0.0 \
+            /data/languages/malay-dictionary.js?v=3.0.0 \
+            /banner.svg?v=3.2.0-p2 \
+            /favicon.svg?v=3.2.0-p1 \
+            /supabase-config.js; do
+            printf '\\n--- %s ---\\n' "$path"
+            curl -fsSI "$SWIFT_URL$path" | grep -iE '^(HTTP/|cache-control:|etag:|content-encoding:)' || true
+          done | tee artifacts/cache-header-samples.txt
+
+      - name: Capture feature navigation and memory metrics
+        env:
+          SWIFT_URL: https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/
+          OUTPUT_PATH: artifacts/preview-feature-memory-diagnostic.json
+        run: |
+          mkdir -p artifacts
+          node scripts/performance/capture-feature-memory.cjs
+
+      - name: Capture desktop and mobile layout-shift sources
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          SWIFT_URL=https://swiftdictionary.pages.dev/ OUTPUT_PATH=artifacts/production-layout-shifts.json node scripts/performance/capture-layout-shifts.cjs
+          SWIFT_URL=https://perf-u3-2-feature-splitting.swiftdictionary.pages.dev/ OUTPUT_PATH=artifacts/preview-layout-shifts.json node scripts/performance/capture-layout-shifts.cjs
+
+      - name: Upload runtime and layout-shift diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-runtime-and-layout-shift-diagnostics
+          path: artifacts/
+          retention-days: 30

@@ -1,31 +1,22 @@
 {
-  "currentVersion": "3.1.2",
-  "title": "SwiftDictionary Update 3.1.2",
-  "releasedAt": "2026-11-29",
-  "intro": "Update 3.1.2 fixes Daily Learning session recovery after switching between learning courses.",
+  "currentVersion": "3.2.0",
+  "title": "SwiftDictionary Update 3.2.0",
+  "releasedAt": "2026-12-01",
+  "intro": "Update 3.2.0 makes SwiftDictionary's Dictionary-first experience lighter and loads learning features and language content only when needed.",
   "sections": {
     "added": [
-      "One-blank typing practice is available in English, Simplified Chinese and Malaysian Standard Malay Lessons and Quiz.",
-      "Typing questions include complete words, multi-word phrases and full-sentence practice, including Chinese expressions.",
-      "Quiz review compares your submitted typed answer with the expected answer and explains the result.",
-      "A first-sign-in age confirmation asks account holders to confirm they are 16 or older. The choice is saved to the account; no date of birth or identity document is collected.",
-      "Lesson typing practice includes contextual hints, immediate feedback and retry support."
+      "Learning features now load when you open them, reducing the work required when you first visit Dictionary.",
+      "Language and learning-content packages load on demand for the selected course and active feature.",
+      "Dictionary search uses an indexed search path while remaining free and unlimited."
     ],
     "changed": [
-      "Quiz typed answers can be saved and edited before final submission. After saving, the page confirms that the answer is saved and can be changed by typing again.",
-      "English typing examples use Isabella instead of the repeated name Maya.",
-      "Account hydration waits until the 16+ confirmation is complete. People who indicate they are under 16 are signed out.",
-      "Quiz answer keys remain private on the server; only the correctness outcome is stored for the typed response.",
-      "Daily Application now recovers active-course content after a content-package refresh, including a same-topic fallback when the saved content ID is no longer in the catalogue.",
-      "When an unfinished Daily Learning session belongs to a different learning language, the app safely abandons that answer-free session and starts a session for the selected course."
+      "Public versioned assets and language content use long-lived immutable caching; HTML revalidates for updates.",
+      "Generated Supabase configuration is served with no-store caching and remains environment-specific.",
+      "Feature and language switching reuses already-loaded assets during the current browser session."
     ],
     "fixed": [
-      "Corrected Chinese typing prompts that previously accepted only a partial character where a complete expression was required, including 十二个月 and 星期二.",
-      "Improved accessible labels and grouping for Lesson typing questions, with live feedback and keyboard-focus support.",
-      "Improved context and replaced duplicate prompts so typed Quiz questions are distinct from existing multiple-choice lesson practice.",
-      "Fixed a null-content error that could occur when starting or resuming a Daily Application.",
-      "Failed Daily Application startup now restores page scrolling and clears stale reader state. Missing question sets are validated before the reader opens.",
-      "Fixed Chinese Daily Application startup failing when the server resumed an unfinished session from another learning language."
+      "Prevents inactive feature engines and unrelated language datasets from being downloaded as part of the initial Dictionary experience.",
+      "Improves initial page stability by separating feature-specific runtime loading from the shared application shell."
     ],
     "removed": []
   }

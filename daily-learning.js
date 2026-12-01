@@ -388,12 +388,20 @@
   const isMalayLearningCourse = () => snapshot.learningLanguage === "ms";
   const dailyContentFor = language => {
     const packageContent=window.SWIFT_CONTENT_PACKAGES?.get(language)?.dailyLearning;
-    if(packageContent){
+    const hasPackageContent=packageContent && ["topics","applications","discovery"].some(key =>
+      Array.isArray(packageContent[key]) && packageContent[key].length>0);
+    if(hasPackageContent){
       const unwrap=items=>(items||[]).map(item=>item.legacySource||item);
       return {topics:unwrap(packageContent.topics),applications:unwrap(packageContent.applications),discovery:unwrap(packageContent.discovery),revision:packageContent.revision};
     }
+    // The package bootstrap runs before this on-demand runtime is requested.
+    // English and Chinese Daily Learning catalogues are owned by this module,
+    // so an empty bootstrap placeholder must not mask the real feature data.
+    const featureContent=window.SWIFT_DAILY_LEARNING_CONTENT?.[language];
+    if(featureContent)return featureContent;
     if (language === "zh") return chineseDailyLearning;
     if (language === "en") return { topics:dailyTopics, applications:dailyApplications, discovery:dailyDiscoveryVocabulary };
+    if (language === "ms") return window.SWIFT_MALAY_DAILY_LEARNING || {topics:[],applications:[],discovery:[]};
     throw new Error("Daily Learning content is not available for language: " + language);
   };
   const MALAY_DAILY_DISCOVERY_APPROVED_WORDS = ["ada", "air", "ajar", "anak", "baik", "baca", "bahasa", "bantu", "besar", "boleh", "buku", "datang", "dengan", "kawan", "makan", "minum", "pergi", "rumah", "sekolah", "saya", "tidur", "tolong", "terima-kasih", "untuk", "pejabat", "pekerja", "majikan", "pekerjaan", "wang", "murah", "mahal", "bayaran", "jual", "kedai", "pasar", "pasar-raya", "resit", "bil", "bank", "akaun", "tunai", "pelanggan", "perkhidmatan", "hospital", "klinik", "ubat", "doktor", "jururawat", "polis", "balai-polis", "bomba", "pejabat-pos", "perpustakaan", "universiti", "kolej", "peperiksaan", "soalan", "jawapan", "latihan", "komputer", "telefon", "internet", "surat", "e-mel", "mesyuarat", "cuti", "ribut", "banjir", "kemalangan", "kecemasan", "selamat", "bahaya", "peluang", "tujuan", "sebab", "akibat", "berjaya", "gagal", "kereta", "motosikal", "basikal", "teksi", "tren", "stesen", "lapangan-terbang", "pesawat", "tiket", "perjalanan", "peta", "hotel", "jiran", "kampung", "taman"];
@@ -443,27 +451,36 @@
     if(!malayContent)return;
     const discovery=buildMalayDailyDiscoveryPool();
     malayContent.discovery=discovery;
-    if(window.SWIFT_DAILY_LEARNING_CONTENT?.ms){
+    if(window.SWIFT_DAILY_LEARNING_CONTENT){
+      // The Daily Learning runtime may have started before Malay assets were
+      // requested. Replace the entire placeholder reference, not only Discovery,
+      // so Topics and Applications become available after the late package load.
+      window.SWIFT_DAILY_LEARNING_CONTENT.ms=malayContent;
       window.SWIFT_DAILY_LEARNING_CONTENT.ms.discovery=discovery;
     }
     const currentPackage=window.SWIFT_CONTENT_PACKAGES?.get("ms");
-    const legacySource=window.SWIFT_LEGACY_CONTENT_DATA?.ms;
-    if(!currentPackage||!legacySource)return;
-    legacySource.dailyLearning=malayContent;
-    window.SWIFT_CONTENT_PACKAGES.createPackage({
+    if(!currentPackage)return;
+    // The language package is assembled incrementally by the on-demand loader.
+    // Replace only Daily Learning so dictionary, Lessons and other features
+    // retain their existing package records without a legacy bootstrap object.
+    window.SWIFT_CONTENT_PACKAGES.mergePackage({
       languageCode:"ms",
       contentVersion:currentPackage.contentVersion,
-      content:{
-        dictionary:{entries:legacySource.dictionary||[]},
-        lessons:{permanent:legacySource.lessons||[],translations:legacySource.lessonTranslations||{}},
-        dailyLearning:malayContent,
-        quiz:{source:legacySource.quizSource||null},
-        flashcards:{source:legacySource.flashcards?.source||legacySource.flashcardSource||null,cards:legacySource.flashcards?.cards||[]}
-      },
-      metadata:currentPackage.metadata
+      content:{dailyLearning:malayContent}
     });
   };
-  window.addEventListener("swiftdictionary:content-packages-ready",refreshMalayDailyDiscoveryPackage,{once:true});
+  if (window.SWIFT_CONTENT_PACKAGES?.get?.("ms")) refreshMalayDailyDiscoveryPackage();
+  else window.addEventListener("swiftdictionary:content-packages-ready",refreshMalayDailyDiscoveryPackage,{once:true});
+  // The Daily Learning runtime may be loaded while English is active, long
+  // before the Malay dictionary is requested. Rebuild Discovery when that
+  // dictionary package arrives instead of waiting for the retired all-package
+  // bootstrap event.
+  window.addEventListener("swiftdictionary:content-package-ready",event=>{
+    const detail=event.detail||{};
+    if(detail.languageCode==="ms"&&(detail.feature==="dictionary"||detail.feature==="dailyLearning")&&window.SWIFT_MALAY_DAILY_LEARNING){
+      refreshMalayDailyDiscoveryPackage();
+    }
+  });
   const dayOrdinal = day => Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
   const addDays = day => new Date(Date.parse(day + "T00:00:00Z") + 86400000).toISOString().slice(0,10);
   function clearDailyResetTimer() {
@@ -878,6 +895,12 @@
     if (!prefResult.data) throw new Error("Your learning preferences could not be found. Please sign out and sign in again.");
     const prefs = prefResult.data;
     const language = prefs.learning_language || "en";
+    // Account preferences can be refreshed independently of the visible
+    // selector (another tab/device or a newly hydrated session). Load the
+    // language-owned Daily Learning package before resolving its history.
+    const contentTranslation = prefs.translation_language || window.SWIFT_ACTIVE_TRANSLATION || "en";
+    await window.SwiftDictionaryContentLoader?.ensure?.(language,"dailyLearning",contentTranslation);
+    if (sequence !== loadSequence) return;
     preferences = Object.fromEntries(preferenceKeys.map(key => [key,prefs[key] !== false]));
     applyPreferenceInputs(true);
     const timezone = effectiveAllowanceTimezone(prefs);
@@ -1288,11 +1311,16 @@
     }
   }
 
-  window.addEventListener("swiftdictionary:course-changed", () => {
-    loadDailyData().catch(error => {
+  window.addEventListener("swiftdictionary:course-changed", async () => {
+    try {
+      const languageCode=window.SWIFT_ACTIVE_COURSE || snapshot.learningLanguage || "en";
+      const translationCode=window.SWIFT_ACTIVE_TRANSLATION || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"dailyLearning",translationCode);
+      await loadDailyData();
+    } catch(error) {
       const status=byId("dailyLearningStatus");
       if(status)status.textContent=error.message || "Daily Learning could not be refreshed.";
-    });
+    }
   });
 
   window.refreshDailyLearningTranslation = function() {
@@ -1441,6 +1469,7 @@
   }
 
   async function initialiseDailyLearning() {
+    activateDailyLearning();
     if (!byId("dailyLearningPage")) return;
     try {
       await loadDailyData();
@@ -1496,42 +1525,7 @@
   }
 
 
-  // A shared, accessible five-second toast for daily allowance exhaustion.
-  let allowanceToastTimer = null;
   const allowanceToastShown = new Set();
-
-  function showSwiftDictionaryToast(message, kind = "info", duration = 5000) {
-    if (!document.body) return;
-    let toast = document.getElementById("swiftDictionaryToast");
-    if (!toast) {
-      if (!document.getElementById("swiftDictionaryToastStyles")) {
-        const style = document.createElement("style");
-        style.id = "swiftDictionaryToastStyles";
-        style.textContent = `
-          #swiftDictionaryToast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:20000;max-width:min(560px,calc(100vw - 32px));padding:13px 18px;border:1px solid #52627b;border-radius:13px;background:#202a3a;color:#f5f7fb;box-shadow:0 12px 32px #0006;font-size:.94rem;line-height:1.45;text-align:center;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-          #swiftDictionaryToast[data-kind="success"]{border-color:#47785f;background:#1d342a}
-          #swiftDictionaryToast[data-kind="warning"]{border-color:#8a7443;background:#3a3020}
-          #swiftDictionaryToast.is-visible{opacity:1;transform:translate(-50%,0)}
-          @media(prefers-reduced-motion:reduce){#swiftDictionaryToast{transition:none}}
-        `;
-        document.head.appendChild(style);
-      }
-      toast = document.createElement("div");
-      toast.id = "swiftDictionaryToast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      toast.setAttribute("aria-atomic", "true");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.dataset.kind = kind;
-    toast.classList.add("is-visible");
-    if (allowanceToastTimer) window.clearTimeout(allowanceToastTimer);
-    allowanceToastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, duration);
-  }
-  window.showSwiftDictionaryToast = showSwiftDictionaryToast;
 
   function allowanceDayKey(timezone) {
     try {
@@ -1612,7 +1606,7 @@
       const message = chinese
         ? "今日" + labels[activityType] + "额度已用完，将在你的额度时区午夜重置。"
         : "You have used all of today's " + labels[activityType] + " allowance. It resets at midnight in your allowance timezone.";
-      showSwiftDictionaryToast(message, "warning", 5000);
+      window.showSwiftDictionaryToast?.(message, "warning", 5000);
     })().catch(error => {
       console.warn("Could not check the remaining learning allowance for its notification.", error);
     });
@@ -1669,14 +1663,18 @@
   window.addEventListener("swift-auth-updated", installAllowanceNotifications);
 
   window.SwiftDictionaryDailyLearning = {
-    reviewFromDashboard(row) {
+    async reviewFromDashboard(row) {
       if (!currentUser || !row) throw new Error("Sign in to review your completed activity.");
       const activityType=String(row.activity_type||"");
       if (!activityMeta[activityType]) throw new Error("This daily activity type is not supported for review.");
       const previousCourse=course;
+      const previousSnapshotLanguage=snapshot.learningLanguage;
       const languageCode=window.SWIFT_LANGUAGE_REGISTRY?.get(row.language_code)?.status==="active"?row.language_code:null;
       if(!languageCode)throw new Error("This activity belongs to a language that is not currently active.");
+      const translationCode=window.SWIFT_ACTIVE_TRANSLATION || translationLanguage || "en";
+      await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"dailyLearning",translationCode);
       course=languageCode;
+      snapshot.learningLanguage=languageCode;
       try {
         const session={
           id:row.id||row.session_id||null,
@@ -1693,31 +1691,38 @@
         return true;
       } finally {
         course=previousCourse;
+        snapshot.learningLanguage=previousSnapshotLanguage;
       }
-    }
+    },
+    initialise: initialiseDailyLearning,
+    activate: activateDailyLearning
   };
 
-  window.initialiseDailyLearning = initialiseDailyLearning;
-  bindPreferenceControls();
-  window.addEventListener("swift-auth-updated",() => {
-    const userId = currentUser?.id || null;
-    if (!userId) clearDailyResetTimer();
-    if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
-      window.__swiftDailyLearningHydratedFor = userId;
-      initialiseDailyLearning();
+  let dailyLearningActivated = false;
+  function activateDailyLearning() {
+    if (dailyLearningActivated) return;
+    dailyLearningActivated = true;
+    bindPreferenceControls();
+    window.addEventListener("swift-auth-updated",() => {
+      const userId = currentUser?.id || null;
+      if (!userId) clearDailyResetTimer();
+      if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
+        window.__swiftDailyLearningHydratedFor = userId;
+        initialiseDailyLearning();
+      }
+    });
+    window.addEventListener("swift-course-preferences-updated",() => {
+      if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
+    });
+    window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
+    window.addEventListener("focus",refreshDailyWindowIfNeeded);
+    window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
+    if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
+    const lessonsPage = byId("lessonsPage");
+    if (lessonsPage && typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); })
+        .observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
     }
-  });
-  window.addEventListener("swift-course-preferences-updated",() => {
-    if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
-  });
-  window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
-  window.addEventListener("focus",refreshDailyWindowIfNeeded);
-  window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
-  if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
-  const lessonsPage = byId("lessonsPage");
-  if (lessonsPage && typeof MutationObserver !== "undefined") {
-    new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); })
-      .observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
   }
-  if (location.hash === "#lessons") initialiseDailyLearning();
+
 })();

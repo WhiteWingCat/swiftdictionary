@@ -1,0 +1,78 @@
+name: SwiftDictionary U3.2 Targeted Browser Regression
+
+on:
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - "index.html"
+      - "js/**"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "tests/browser/u3-2-feature-loading.spec.js"
+      - ".github/workflows/u3-2-targeted-browser-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-targeted-browser-regression
+  cancel-in-progress: true
+
+jobs:
+  targeted-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run U3.2 lazy feature loading browser test
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-2-feature-loading.spec.js --config=playwright.config.js --workers=1 --retries=0 --repeat-each=3
+      - name: Run signed-in Malay Daily Learning compatibility regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run late Malay Daily Learning UI course-switch regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Learning late course switch restores Topics, Applications and Discovery" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run localized Daily Application rendering regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Application renders nested localized question and option objects as text, not object coercions" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run aggregate-only Daily Application submission regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "signed-in Daily Application submits only aggregate first-try results" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run Chinese Lessons content and translation regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese Lessons keep English support and place pinyin directly below Chinese text" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run cross-course Chinese lesson progress regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese course completion stores progress separately from English" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run English permanent lesson expansion regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "English permanent lesson expansion adds three aligned lessons across all difficulties" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run Free and Premium Daily Learning card allowance regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily activity tabs show one Free card or three Premium cards with row actions" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run globally consistent Daily Discovery allowance regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Discovery shows one Free entry and three identical Premium entries globally" --config=playwright.config.js --workers=1 --retries=0

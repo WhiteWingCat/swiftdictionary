@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111318">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
+  <meta name="swift-build-revision" content="u3.2-phase5-cache-mem-validation-03">
   <title>SwiftDictionary — Everyday English</title>
   <style>
     :root {
@@ -21,7 +22,7 @@
       --shadow: 0 18px 55px rgba(0,0,0,.32);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
     body.quiz-focused .hero-banner,body.quiz-focused #quizPage > .learning-banner,body.quiz-focused #profilePage > .dashboard-hero-banner{display:none}
     body {
       margin: 0;
@@ -34,7 +35,7 @@
     button { cursor: pointer; }
     .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
     header { border-bottom: 1px solid var(--border); background: rgba(17,19,24,.94); }
-    .hero-banner { position: relative; overflow: hidden; margin: 18px auto 0; border: 1px solid var(--border); border-radius: 18px; min-height: 220px; background: #183b43 url("banner.svg") center 55% / cover no-repeat; box-shadow: var(--shadow); }
+    .hero-banner { position: relative; overflow: hidden; margin: 18px auto 0; border: 1px solid var(--border); border-radius: 18px; min-height: 220px; background: #183b43 url("banner.svg?v=3.2.0-p2") center 55% / cover no-repeat; box-shadow: var(--shadow); }
     .hero-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,19,24,.76), rgba(7,19,24,.22) 75%); }
     .hero-banner-content { position: relative; z-index: 1; padding: 36px clamp(22px, 5vw, 58px); color: #fff; max-width: 850px; }
     .hero-banner h1 { margin: 7px 0 8px; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
@@ -270,6 +271,19 @@
     .section-head h2 { font-size: 1.1rem; margin: 0; letter-spacing: -.02em; }
     .count { color: var(--muted); font-size: .88rem; }
     .word-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding-bottom: 18px; }
+    html { scrollbar-gutter: stable; }
+    .word-grid.dictionary-grid-pending {
+      min-height: max(360px, calc(100vh - 585px + 1px));
+      border-radius: 14px;
+      background: var(--panel);
+      opacity: .28;
+    }
+    .word-grid.dictionary-grid-pending > * { visibility: hidden; }
+    @media (max-width: 720px) {
+      .word-grid.dictionary-grid-pending {
+        min-height: max(40px, calc(100vh - 780px + 1px));
+      }
+    }
     .word-card { min-height: 58px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 7px; transition: border-color .16s, transform .16s, background .16s; }
     .word-card:hover { border-color: #59627a; background: var(--panel-hover); transform: translateY(-1px); }
     .word-card:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -675,12 +689,12 @@
     .quiz-review-explanation strong{color:#d9e5f7}.quiz-review-explanation p{margin:5px 0 0;color:#c8d5e8}
     @media(max-width:620px){.quiz-review-summary{align-items:flex-start;flex-direction:column;padding:58px 22px 22px}.quiz-review-score{display:flex;align-items:baseline;justify-items:start;width:calc(100% - 104px);margin-right:104px;justify-content:space-between}.quiz-review-close-top{top:14px;right:14px}.quiz-review-option{align-items:flex-start}.quiz-review-option-status{max-width:82px}}
 
+  .dictionary-loading-status { padding: 18px 12px; text-align: center; }
+  .dictionary-loading-actions { display: flex; justify-content: center; margin: 0 0 16px; }
 
 </style>
-<link rel="stylesheet" href="lessons-ui.css?v=2.8.0-ui11">
-<link rel="stylesheet" href="premium-plan.css?v=2.9.0-p3">
-  <script src="lesson-typing-practice.js?v=3.1.0-p3"></script>
-  <script src="quiz-typing-practice.js?v=3.1.0-p6"></script>
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
 </head>
 <body>
   <div id="swiftAuthLoading" class="swift-auth-loading" role="status" aria-live="polite" aria-label="Preparing your SwiftDictionary account">
@@ -724,7 +738,7 @@
   </header>
 
   <main class="wrap">
-    <div id="dictionaryPage">
+    <div id="dictionaryPage" aria-busy="true">
     <section class="hero-banner" aria-label="Nature landscape banner">
       <div class="hero-banner-content"><div class="eyebrow">English &amp; 简体中文 · Made clear</div><h1>SwiftDictionary</h1><p>Explore vocabulary, pinyin, meanings, examples, and character structure in one clean learning space.</p></div>
     </section>
@@ -732,9 +746,9 @@
       <div class="search-row">
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words">
+          <input id="search" type="search" placeholder="Search a word..." autocomplete="off" aria-label="Search words" disabled>
         </label>
-        <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel">☷ Filters</button>
+        <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel" disabled>☷ Filters</button>
       </div>
       <section id="dictionaryFiltersPanel" class="dictionary-filter-panel" hidden aria-labelledby="dictionaryFiltersTitle">
           <div class="dictionary-filter-heading"><h2 id="dictionaryFiltersTitle">Dictionary filters</h2></div>
@@ -773,11 +787,13 @@
         <h2 id="explore-title">Explore words</h2>
         <div class="count" id="count" aria-live="polite"></div>
       </div>
-      <div id="wordGrid" class="word-grid"></div>
-      <nav class="pagination" aria-label="Dictionary pages">
+      <p id="dictionaryLoadingStatus" class="count dictionary-loading-status" role="status" aria-live="polite">Loading dictionary…</p>
+      <div class="dictionary-loading-actions"><button id="dictionaryRetryButton" class="secondary-button" type="button" hidden>Retry</button></div>
+      <div id="wordGrid" class="word-grid dictionary-grid-pending" aria-hidden="true"></div>
+      <nav id="dictionaryPagination" class="pagination" aria-label="Dictionary pages" hidden>
         <button id="previousPage" class="secondary-button" type="button" disabled>← Previous</button>
         <span id="pageStatus" class="count" aria-live="polite"></span>
-        <button id="nextPage" class="primary-button" type="button">Next →</button>
+        <button id="nextPage" class="primary-button" type="button" disabled>Next →</button>
       </nav>
     </section>
     </div>
@@ -1011,56 +1027,25 @@
       <div class="learning-intro-actions"><button type="button" class="secondary-button" id="learningIntroClose">Close</button><button type="button" class="primary-button" id="learningIntroDismiss">Dismiss</button></div>
     </section>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+
   <script src="supabase-config.js"></script>
   <script src="age-gate.js?v=3.1.0-age3"></script>
   <script src="js/core/language-registry.js?v=3.0.0-ms1"></script>
   <script src="js/core/content-contracts.js?v=3.0.0"></script>
   <script src="js/core/translation-registry.js?v=3.0.0"></script>
-  <script src="js/languages/adapters.js?v=3.0.0-ms1"></script>
+  <script src="js/languages/adapters.js?v=3.0.0-ms2"></script>
+  <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
+  <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
+  <script src="js/core/feature-loader.js?v=3.2.0-p4"></script>
+  <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
-  <script src="data/chinese-characters.js"></script>
-  <script src="data/chinese-daily-learning.js"></script>
-  <script src="data/chinese-lessons.js"></script>
-  <script src="data/english-expansion.js?v=2.9.0-u1"></script>
-  <script src="data/english-baseline-categories.js?v=2.9.0-p3"></script>
-  <script src="data/languages/english-dictionary.js?v=3.0.0"></script>
-  <script src="data/languages/chinese-dictionary.js?v=3.0.0"></script>
-  <script src="data/languages/malay-dictionary-translations.js?v=3.0.1"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
-  <script src="data/languages/english-lessons.js?v=3.0.0-ms1"></script>
-  <script src="data/languages/malay-lesson-translations.js?v=3.0.0-ms1"></script>
-  <script src="data/languages/malay-learning-support-translations.js?v=3.1.0-p3"></script>
-<script src="data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"></script>
   <script>
-    // Starter vocabulary. Add more entries by following this same object structure.
-    const englishWords = window.SWIFT_ENGLISH_BASE_DICTIONARY;
-
-    // Append the separately maintained U2.9.0 English expansion before dictionary state is initialised.
-    englishWords.push(...(window.SWIFT_ENGLISH_EXPANSION || []));
-    // Merge the base and supplemental character catalogues by character so the one-character grid never renders duplicates.
-    const chineseWordSource = [
-      ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
-      ...(window.SWIFT_CHINESE_WORDS || [])
-    ];
-    const chineseWords = [...new Map(
-      chineseWordSource.filter(item => item && item.word).map(item => [String(item.word), item])
-    ).values()];
-    const englishMalayDictionaryCoverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(englishWords,"en") || {complete:false};
-    const chineseMalayDictionaryCoverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY?.apply(chineseWords,"zh") || {complete:false};
-    const malayDictionaryTargetReady = !!(englishMalayDictionaryCoverage.complete && chineseMalayDictionaryCoverage.complete);
-    window.SWIFT_DICTIONARY_MALAY_TARGET_COVERAGE = Object.freeze({en:englishMalayDictionaryCoverage,zh:chineseMalayDictionaryCoverage,complete:malayDictionaryTargetReady});
-
-    // Apply learner categories and verified additional readings to the original Chinese entries.
-    // Grid cards remain character-only; this metadata is used for filtering and pinyin search.
-    const chineseMetadata = window.SWIFT_CHINESE_METADATA || {};
-    chineseWords.forEach(item => {
-      const metadata = chineseMetadata[item.word];
-      if (!metadata) return;
-      if (Array.isArray(metadata.categories)) item.categories = metadata.categories;
-      if (metadata.phonetic) item.phonetic = metadata.phonetic;
-    });
+    // Dictionary and lesson catalogues are populated only when their language
+    // package is requested. Keep stable lexical handles for legacy feature code.
+    let englishWords = [];
+    let chineseWords = [];
     const preferenceStorageKey = "swiftdictionary-course-preferences";
     let storedCoursePreferences = {};
     try { storedCoursePreferences = JSON.parse(localStorage.getItem(preferenceStorageKey) || "{}"); } catch {}
@@ -1077,7 +1062,23 @@
     };
     let course = activeLanguage(storedCoursePreferences.learning_language) ? storedCoursePreferences.learning_language : "en";
     let translationLanguage = activeLanguage(storedCoursePreferences.translation_language) ? storedCoursePreferences.translation_language : "en";
+    window.SWIFT_ACTIVE_COURSE = course;
+    window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
     let words = dictionaryEntriesFor(course);
+    let dictionarySearchIndex = null;
+    function ensureDictionarySearchIndex() {
+      const adapter = languageAdapter(course);
+      if (!adapter || !window.SWIFT_DICTIONARY_SEARCH_INDEX?.build) return null;
+      if (dictionarySearchIndex?.source === words && dictionarySearchIndex.languageCode === course) return dictionarySearchIndex;
+      try {
+        dictionarySearchIndex = window.SWIFT_DICTIONARY_SEARCH_INDEX.build(course, words, adapter, chinesePinyinInitials);
+        return dictionarySearchIndex;
+      } catch (error) {
+        console.error("Dictionary search index could not be built; using the compatibility search path.", error);
+        dictionarySearchIndex = null;
+        return null;
+      }
+    }
     function syncMalayTargetOptionAvailability() {
       // Malay is a valid support language for English and Chinese courses.
       // In the Malay course itself, English or Chinese is the support language.
@@ -1181,13 +1182,16 @@
       all.setAttribute("aria-pressed", "true");
       all.addEventListener("click", () => { activeLetter = ""; currentPage = 1; updateLetterButtons(); render(); });
       alphabet.appendChild(all);
+      const searchIndex = ensureDictionarySearchIndex();
       letters.forEach(letter => {
         const button = document.createElement("button");
         button.type = "button"; button.className = "letter"; button.textContent = letter;
         button.dataset.letter = letter;
-        button.disabled = !words.some(item => isChineseCourse()
-          ? chinesePinyinInitials(item).includes(letter)
-          : item.word.toUpperCase().startsWith(letter));
+        button.disabled = searchIndex
+          ? !searchIndex.availableLetters.has(letter)
+          : !words.some(item => isChineseCourse()
+            ? chinesePinyinInitials(item).includes(letter)
+            : item.word.toUpperCase().startsWith(letter));
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
           activeLetter = activeLetter === letter ? "" : letter;
@@ -1206,28 +1210,45 @@
     }
     function filteredWords() {
       const adapter = languageAdapter(course);
+      const searchIndex = ensureDictionarySearchIndex();
       if (!adapter) return [];
-      const query = search.value.trim();
-      return words.filter(item => {
-        if (!adapter.matchesGridEntry(item)) return false;
-        const matchesQuery = adapter.matchesSearch(item,query);
+      if (!searchIndex) {
+        const query = search.value.trim();
+        return words.filter(item => {
+          if (!adapter.matchesGridEntry(item)) return false;
+          const matchesQuery = adapter.matchesSearch(item,query);
+          const matchesLetter = !activeLetter || (adapter.gridMode === "single-han"
+            ? chinesePinyinInitials(item).includes(activeLetter)
+            : item.word.toUpperCase().startsWith(activeLetter));
+          const parts = String(item.part || "").toLowerCase().split(/\s*\/\s*/).map(part => part.trim());
+          const matchesCategory = adapter.gridMode === "single-han"
+            ? activeChineseCategory === "all" || (Array.isArray(item.categories) && item.categories.includes(activeChineseCategory))
+            : activeCategory === "all" || (activeCategory === "other" ? parts.length > 1 || !["noun","verb","adjective","adverb"].includes(parts[0]) : parts.includes(activeCategory));
+          const matchesSaved = !onlySaved || saved.has(savedKey(course,item.word));
+          return matchesQuery && matchesLetter && matchesSaved && matchesCategory;
+        }).sort((a,b) => adapter.sort(a,b));
+      }
+      const query = adapter.normaliseSearch(search.value.trim());
+      return searchIndex.rows.filter(row => {
+        const item = row.entry;
+        const matchesQuery = !query || row.searchFields.some(field => field.includes(query));
         const matchesLetter = !activeLetter || (adapter.gridMode === "single-han"
-          ? chinesePinyinInitials(item).includes(activeLetter)
-          : item.word.toUpperCase().startsWith(activeLetter));
-        const parts = String(item.part || "").toLowerCase().split(/\s*\/\s*/).map(part => part.trim());
+          ? row.letterInitials.includes(activeLetter)
+          : row.wordUpper.startsWith(activeLetter));
         const matchesCategory = adapter.gridMode === "single-han"
           ? activeChineseCategory === "all" || (Array.isArray(item.categories) && item.categories.includes(activeChineseCategory))
-          : activeCategory === "all" || (activeCategory === "other" ? parts.length > 1 || !["noun","verb","adjective","adverb"].includes(parts[0]) : parts.includes(activeCategory));
+          : activeCategory === "all" || (activeCategory === "other" ? row.parts.length > 1 || !["noun","verb","adjective","adverb"].includes(row.parts[0]) : row.parts.includes(activeCategory));
         const matchesSaved = !onlySaved || saved.has(savedKey(course,item.word));
         return matchesQuery && matchesLetter && matchesSaved && matchesCategory;
-      }).sort((a,b) => adapter.sort(a,b));
+      }).map(row => row.entry);
     }
     function render() {
       const list = filteredWords();
       pageSize = isChineseCourse() ? 144 : 100;
       grid.classList.toggle("character-grid", isChineseCourse());
       categoryRow.hidden = isChineseCourse();
-      const hasChineseCategories = words.some(item => Array.isArray(item.categories) && item.categories.length > 0);
+      const searchIndex = ensureDictionarySearchIndex();
+      const hasChineseCategories = searchIndex ? searchIndex.hasChineseCategories : words.some(item => Array.isArray(item.categories) && item.categories.length > 0);
       chineseCategoryRow.hidden = !isChineseCourse() || !hasChineseCategories;
       chinesePinyinFilterLabel.hidden = !isChineseCourse();
       const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
@@ -1442,6 +1463,12 @@
       if (!canvas) return;
       strokeWriter=null; strokeData=null; strokeCharacter=character; strokeIndex=0; strokePlaying=false; strokePaused=false;
       canvas.innerHTML=""; setStrokeStatus("Loading stroke-order data…"); updateStrokeControls(0);
+      if (!window.HanziWriter) {
+        try { await window.SwiftDictionaryFeatureLoader.load("strokeOrder"); }
+        catch (_) {
+          setStrokeStatus("Stroke animation is unavailable because the Hanzi Writer library did not load. The written structure lesson is still available."); return;
+        }
+      }
       if (!window.HanziWriter || typeof HanziWriter.loadCharacterData!=="function") {
         setStrokeStatus("Stroke animation is unavailable because the Hanzi Writer library did not load. The written structure lesson is still available."); return;
       }
@@ -1604,6 +1631,10 @@
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
       document.getElementById("closeButton").focus();
+      if (currentUser) {
+        const collectionPage = currentPage === "profile" ? "profile" : "dictionary";
+        requestFeatureAction("collections",collectionPage,() => window.initialiseFavoriteCollections?.());
+      }
     }
     function closeModal() {
       backdrop.classList.remove("open");
@@ -1650,6 +1681,8 @@
     updateGlobalCourseControlLabels();
 
     function rememberCoursePreferences() {
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       coursePreferenceSelectionVersion++;
       updateGlobalCourseControlLabels();
       const value = { learning_language: course, translation_language: translationLanguage };
@@ -1684,12 +1717,14 @@
     document.getElementById("courseSelect").addEventListener("change", e => {
       document.getElementById("preferenceLearning").value=e.target.value;
       course=e.target.value;
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();
       updateGlobalCourseControlLabels();
       rememberCoursePreferences();
       categoryRow.hidden=isChineseCourse();
       grid.classList.toggle("character-grid",isChineseCourse());
-      words=dictionaryEntriesFor(course);
+      words=document.getElementById("dictionaryPage")?.hidden ? dictionaryEntriesFor(course) : [];
       activeLetter="";activeCategory="all";activeChineseCategory="all";onlySaved=false;
       savedFilter.setAttribute("aria-pressed","false");
       savedFilter.textContent="☆ Saved words";
@@ -1698,7 +1733,13 @@
       currentPage=1;makeAlphabet();updateLetterButtons();
       categoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
       chineseCategoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-      render();
+      if (!document.getElementById("dictionaryPage")?.hidden) {
+        setDictionaryBootstrapState("loading");
+        render();
+        void loadDictionaryPackage(course, translationLanguage);
+      } else {
+        render();
+      }
       window.dispatchEvent(new CustomEvent("swiftdictionary:course-changed",{detail:{learningLanguage:course}}));
       // Do not race a user-initiated language change with the cloud preference
       // read. The old implementation started this read immediately, so it
@@ -1724,6 +1765,8 @@
       const selector=document.getElementById("translationSelect");
       const requestedLanguage=nextLanguage || selector.value || "en";
       translationLanguage=requestedLanguage==="ms" && course==="ms" ? "en" : requestedLanguage;
+      window.SWIFT_ACTIVE_COURSE = course;
+      window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();
       selector.value=translationLanguage;
       document.getElementById("preferenceTranslation").value=translationLanguage;
@@ -1742,23 +1785,7 @@
           :translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice.";
       }
       if(activeWord&&backdrop.classList.contains("open"))openWord(activeWord);
-      if(lessonsPage&&!lessonsPage.hidden&&!ls.active)renderLessons();
-      if(ls.active){
-        const activeLessonId=ls.active.id;
-        const activeLesson=(lessons()||[]).find(item=>item.id===activeLessonId);
-        if(activeLesson){
-          const reader=document.getElementById("lessonReader");
-          const wasOpen=reader&&!reader.hidden;
-          renderLesson(activeLesson,true);
-          if(isChineseCourse()&&translationLanguage==="zh"){
-            reader?.querySelectorAll("#lessonReaderContent .lesson-english-line,#lessonReaderContent .lesson-selected-translation").forEach(node=>node.remove());
-          }
-          if(reader&&wasOpen)reader.hidden=false;
-        }else{
-          ls.active=null;
-          document.getElementById("lessonReader").hidden=true;
-        }
-      }
+      window.SwiftDictionaryLessons?.refreshTranslation?.();
       if(typeof window.refreshDailyLearningTranslation==="function")window.refreshDailyLearningTranslation();
       if(typeof quizRenderAvailability==="function"&&quizPageState.availability&&location.hash==="#quiz"){
         quizRenderAvailability(quizPageState.availability);
@@ -1784,6 +1811,7 @@
           :"Translation updated. This lesson has been refreshed.";
       }
       if(typeof window.SwiftDictionaryFlashcards?.refreshTranslation==="function")window.SwiftDictionaryFlashcards.refreshTranslation();
+      void refreshActiveRouteContent().catch(error => console.warn("Could not refresh active language content:", error));
     }
     document.getElementById("translationSelect").addEventListener("change", e => {
       refreshTranslationViews(e.target.value);
@@ -1906,6 +1934,140 @@
       accountStatus.textContent = `Signed in as ${syncUser.email}. Saved words for ${syncCourse === "zh" ? "Chinese" : "English"} are synced.`;
       return true;
     }
+    let swiftContentPackagesReady = false;
+    let dictionaryBootstrapTimeout = null;
+
+    function setDictionaryBootstrapState(state) {
+      const status = document.getElementById("dictionaryLoadingStatus");
+      const retry = document.getElementById("dictionaryRetryButton");
+      const search = document.getElementById("search");
+      const filters = document.getElementById("openDictionaryFilters");
+      const grid = document.getElementById("wordGrid");
+      const pagination = document.getElementById("dictionaryPagination");
+      const page = document.getElementById("dictionaryPage");
+      const language = String(translationLanguage || "en").toLowerCase();
+      const isChinese = language.startsWith("zh");
+      const isMalay = language.startsWith("ms");
+
+      if (state === "ready") {
+        if (status) {
+          status.hidden = false;
+          status.style.visibility = "hidden";
+          status.setAttribute("aria-hidden", "true");
+        }
+        if (retry) retry.hidden = true;
+        if (search) search.disabled = false;
+        if (filters) filters.disabled = false;
+        if (grid) {
+          grid.hidden = false;
+          grid.classList.remove("dictionary-grid-pending");
+          grid.removeAttribute("aria-hidden");
+        }
+        if (pagination) pagination.hidden = false;
+        if (page) page.setAttribute("aria-busy", "false");
+        return;
+      }
+
+      if (status) {
+        status.hidden = false;
+        status.style.visibility = "visible";
+        status.removeAttribute("aria-hidden");
+        status.textContent = state === "error"
+          ? (isChinese ? "词典资料暂时无法加载，请重试。" : isMalay ? "Data kamus tidak dapat dimuatkan. Sila cuba lagi." : "Dictionary data could not be loaded. Please retry.")
+          : (isChinese ? "正在加载词典…" : isMalay ? "Memuatkan kamus…" : "Loading dictionary…");
+      }
+      if (grid) {
+        grid.hidden = false;
+        grid.classList.add("dictionary-grid-pending");
+        grid.setAttribute("aria-hidden", "true");
+      }
+      if (retry) {
+        retry.hidden = state !== "error";
+        retry.textContent = isChinese ? "重试" : isMalay ? "Cuba lagi" : "Retry";
+      }
+      if (page) page.setAttribute("aria-busy", state === "error" ? "false" : "true");
+    }
+
+    let dictionaryLoadSequence = 0;
+    function updateLegacyDictionaryHandles(code) {
+      if (code === "en") {
+        englishWords = [
+          ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
+          ...(window.SWIFT_ENGLISH_EXPANSION || [])
+        ];
+      } else if (code === "zh") {
+        const source = [
+          ...(window.SWIFT_CHINESE_BASE_DICTIONARY || []),
+          ...(window.SWIFT_CHINESE_WORDS || [])
+        ];
+        chineseWords = [...new Map(source.filter(item => item?.word).map(item => [String(item.word), item])).values()];
+      }
+    }
+    async function ensureDictionaryPackage(languageCode, translationCode) {
+      const code = window.SWIFT_LANGUAGE_REGISTRY?.normaliseCode(languageCode) || "en";
+      const targetTranslation = window.SWIFT_LANGUAGE_REGISTRY?.normaliseCode(translationCode || "en") || "en";
+      const loader = window.SwiftDictionaryContentLoader;
+      if (!loader?.ensure) throw new Error("The dictionary content loader is unavailable.");
+      await loader.ensure(code, "dictionary", targetTranslation);
+      updateLegacyDictionaryHandles(code);
+      return dictionaryEntriesFor(code);
+    }
+    async function loadDictionaryPackage(languageCode=course, translationCode=translationLanguage) {
+      const request = ++dictionaryLoadSequence;
+      setDictionaryBootstrapState("loading");
+      try {
+        await ensureDictionaryPackage(languageCode, translationCode);
+        if (request !== dictionaryLoadSequence || languageCode !== course || translationCode !== translationLanguage) return false;
+        if (document.getElementById("dictionaryPage")?.hidden) return false;
+        words = dictionaryEntriesFor(course);
+        makeAlphabet();
+        updateLetterButtons();
+        render();
+        swiftContentPackagesReady = true;
+        if (dictionaryBootstrapTimeout !== null) {
+          window.clearTimeout(dictionaryBootstrapTimeout);
+          dictionaryBootstrapTimeout = null;
+        }
+        setDictionaryBootstrapState("ready");
+        return true;
+      } catch (error) {
+        console.error("[SwiftDictionary] Dictionary content could not be prepared:", error);
+        if (request === dictionaryLoadSequence) setDictionaryBootstrapState("error");
+        return false;
+      }
+    }
+    async function refreshActiveRouteContent() {
+      const activePage = Object.entries(pageIds).find(([,id]) => !document.getElementById(id)?.hidden)?.[0] || "dictionary";
+      if (activePage === "dictionary") {
+        await loadDictionaryPackage(course, translationLanguage);
+      } else if (activePage === "lessons" || activePage === "lessonDetail") {
+        await Promise.all([
+          window.SwiftDictionaryFeatureLoader.load("lessons"),
+          window.SwiftDictionaryFeatureLoader.load("dailyLearning")
+        ]);
+        window.SwiftDictionaryLessons?.refreshTranslation?.();
+        window.refreshDailyLearningTranslation?.();
+      } else if (activePage === "preferences") {
+        await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+      } else if (activePage === "quiz") {
+        await window.SwiftDictionaryFeatureLoader.load("quiz");
+        if (typeof quizApplyPageTranslation === "function") quizApplyPageTranslation();
+      } else if (activePage === "flashcards") {
+        await window.SwiftDictionaryFeatureLoader.load("flashcards");
+        await window.initialiseFlashcards?.();
+        window.SwiftDictionaryFlashcards?.refreshTranslation?.();
+      }
+    }
+    setDictionaryBootstrapState("loading");
+    dictionaryBootstrapTimeout = window.setTimeout(() => {
+      if (!swiftContentPackagesReady && !document.getElementById("dictionaryPage")?.hidden) {
+        setDictionaryBootstrapState("error");
+      }
+    }, 20000);
+    document.getElementById("dictionaryRetryButton")?.addEventListener("click", () => {
+      void loadDictionaryPackage(course, translationLanguage);
+    });
+
     async function initAccount() {
       const btn = document.getElementById("accountButton");
       const google = document.getElementById("googleSignIn");
@@ -1999,7 +2161,7 @@
           document.getElementById("profileContent").hidden = true;
           document.getElementById("profileSignedOut").hidden = false;
         }
-        if (typeof initialiseLessons === "function" && currentUser) await initialiseLessons();
+        if (currentUser && !document.getElementById("lessonsPage")?.hidden && window.SwiftDictionaryLessons) await window.SwiftDictionaryLessons.initialise();
         if (typeof applyLearningCourseAvailability === "function") applyLearningCourseAvailability();
       }
 
@@ -2022,13 +2184,18 @@
           accountHydrated = true;
           // Finish the active learning subpage before removing the blocking
           // initialization screen. Other pages hydrate from the shared event.
-          if (currentUser && location.hash === "#lessons" && typeof window.initialiseDailyLearning === "function") {
-            await window.initialiseDailyLearning();
-            window.__swiftDailyLearningHydratedFor = currentUser.id;
+          if (currentUser && location.hash === "#lessons") {
+            try {
+              await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+              if (currentUser?.id !== targetUserId) return;
+              await window.initialiseDailyLearning?.();
+              window.__swiftDailyLearningHydratedFor = currentUser.id;
+            } catch (featureError) {
+              accountStatus.textContent = "You are signed in, but Daily Learning could not load. You can retry by opening Lessons again.";
+              console.warn("SwiftDictionary Daily Learning feature load failed:",featureError);
+            }
           }
-          if (currentUser && location.hash === "#quiz" && typeof initialiseQuizPage === "function") {
-            await initialiseQuizPage();
-          }
+
           window.dispatchEvent(new Event("swift-auth-updated"));
           if (currentUser && window.__swiftFlashcardsAuthHydration) {
             await window.__swiftFlashcardsAuthHydration;
@@ -2115,481 +2282,94 @@
     document.getElementById("accountClose").addEventListener("click",()=>document.getElementById("accountDialog").classList.remove("open"));
     document.getElementById("accountDialog").addEventListener("click",e=>{if(e.target.id==="accountDialog")e.currentTarget.classList.remove("open")});
 
-    // Update 2.2.0 Lessons Foundation
-    const lessonData=window.SWIFT_ENGLISH_LESSONS;
-    const lessonZh=window.SWIFT_ENGLISH_LESSON_TRANSLATIONS;
-    const lessonMs=window.SWIFT_LESSON_TRANSLATIONS_MS||{en:{},zh:{}};
-    const lessonMsPractice=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.lessons||{};
-    const lessonMsRecord=x=>lessonMs[isChineseCourse()?"zh":"en"]?.[x.id]||null;
-    const lessonMsTextLookup=new Map();
-    function indexLessonSupportText(source,support){
-      if(source===null||source===undefined||support===null||support===undefined)return;
-      if(Array.isArray(source)){
-        if(Array.isArray(support))source.forEach((value,index)=>indexLessonSupportText(value,support[index]));
-        return;
-      }
-      if(typeof source==="string"&&typeof support==="string"){
-        if(source.trim()&&support.trim())lessonMsTextLookup.set(source,support);
-        return;
-      }
-      if(source&&typeof source==="object"&&typeof support==="string"){
-        for(const key of ["zh","en","ms","text","value"])if(typeof source[key]==="string"&&source[key].trim())lessonMsTextLookup.set(source[key],support);
-        return;
-      }
-      if(source&&typeof source==="object"&&support&&typeof support==="object"){
-        for(const key of Object.keys(support))if(key in source)indexLessonSupportText(source[key],support[key]);
-      }
-    }
-    for(const [code,catalogue] of [["en",lessonData],["zh",window.SWIFT_CHINESE_LESSONS||{}]]){
-      const translations=lessonMs[code]||{};
-      for(const items of Object.values(catalogue||{}))for(const lesson of Array.isArray(items)?items:[]){
-        const translated=translations[lesson.id];
-        if(translated)for(const key of Object.keys(translated))indexLessonSupportText(lesson[key],translated[key]);
-      }
-    }
-
-    const lessonTopicIds={
-      "Sentence basics":"sentence-basics",
-      "Verb tenses":"verb-tenses",
-      "Nouns and articles":"nouns-and-articles",
-      "Everyday vocabulary":"everyday-vocabulary",
-      "Nouns and quantity":"nouns-and-quantity",
-      "Phrasal verbs":"phrasal-verbs",
-      "Collocations":"collocations",
-      "Word formation":"word-formation",
-      "Conditional sentences":"conditional-sentences",
-      "Advanced grammar":"advanced-grammar",
-      "Idioms and fixed expressions":"idioms-fixed-expressions",
-      "Academic and professional English":"academic-professional-english",
-      "Precise vocabulary":"precise-vocabulary"
-    };
-function lessonTopicIdFor(x){return x.topic_id||lessonTopicIds[x.topic]||null;}
-function lessonField(x,key){
-  const ms=translationLanguage==="ms"?lessonMsRecord(x):null;
-  if(isChineseCourse()&&ms&&ms[key]!==undefined)return ms[key];
-  if(isChineseCourse())return x[key];
-  const z=translationLanguage==="zh"?lessonZh[x.id]:null;
-  return z&&z[key]!==undefined?z[key]:x[key];
-}
-function lessonPractice(x){
-  const src=x.practices||[x.practice];
-  // English lessons have a legacy Simplified Chinese practice pack. Keep its
-  // prompt/options aligned by source index while applying the shuffled order.
-  // Malay target practice is selected only when an explicit per-question
-  // translation pack exists; otherwise retain the source-language prompt.
-  const support=translationLanguage==="zh"&&!isChineseCourse()&&!isMalayCourse()
-    ?lessonZh[x.id]?.practices
-    :translationLanguage==="ms"&&!isMalayCourse()
-      ?lessonMsPractice[isChineseCourse()?"zh":"en"]?.[x.id]
-      :null;
-  const orders=ls.practiceOptionOrders?.[x.id];
-  const practiceValue=(source,translated)=>{
-    if(translationLanguage==="ms"&&isChineseCourse()&&source&&typeof source==="object"&&typeof source.zh==="string"&&typeof translated==="string"){
-      return {...source,translations:{...(source.translations||{}),ms:translated}};
-    }
-    return translated??source;
-  };
-  return src.map((q,i)=>{
-    const translated=support?.[i];
-    const order=orders?.[i]||q.options.map((_,j)=>j);
-    return {
-      q:practiceValue(q.q,translated?.q),
-      options:order.map(j=>practiceValue(q.options[j],translated?.options?.[j])),
-      answer:order.indexOf(q.answer)
-    };
-  });
-}
-function allLessonsForTypedReadiness(){
-  const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-  if(Array.isArray(contentPackage?.lessons?.permanent))return contentPackage.lessons.permanent.map(item=>item.legacySource||item);
-  const catalogue=isChineseCourse()?chineseLessonData:lessonData;
-  return Object.values(catalogue||{}).flat();
-}
-function lessonTypedPractice(x){
-  const typing=window.SwiftLessonTyping;
-  if(!typing)return [];
-  const readiness=typing.readiness(allLessonsForTypedReadiness(),course);
-  return readiness.ready?typing.approvedForLesson(x,course):[];
-}
-function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
-function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
-    function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
+    // Shared lesson data handles and state stay lightweight in the shell.
+    let lessonData=window.SWIFT_ENGLISH_LESSONS || {};
+    let lessonZh=window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
     const ls={difficulty:"beginner",topic:"all",progress:[],active:null,busy:false,completing:false,practiceOptionOrders:{},lastPracticeOptionOrders:{},practiceFirstTry:[],practiceAttemptCounts:[],practiceLastChecked:[],typedDrafts:[],typedFailedAttempts:[],practiceIncorrectAttemptCount:0,practiceRetryCount:0,allowanceKnown:false,allowanceUnlimited:false,allowanceRemaining:null,allowanceLimit:null};
     const el=id=>document.getElementById(id);
-    const chineseLessonData=window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
-    const lessons=()=>{
-      const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-      if(contentPackage?.lessons?.permanent){
-        return contentPackage.lessons.permanent
-          .filter(item=>item.difficulty===ls.difficulty)
-          .map(item=>item.legacySource||item);
-      }
-      if(isChineseCourse())return chineseLessonData[ls.difficulty]||[];
-      if(isEnglishCourse())return lessonData[ls.difficulty]||[];
-      throw new Error("Lessons are not available for language: "+course);
-    };
-const progressFor=id=>ls.progress.find(p=>p.learning_language===course&&p.lesson_id===id&&p.difficulty===ls.difficulty);
-function lessonRenderText(value){
-      if(Array.isArray(value))return value.map(lessonRenderText).join("");
-      if(isMalayCourse()&&value&&typeof value==="object"&&typeof value.ms==="string"){
-        const support=translationLanguage==="zh"?value.zh:translationLanguage==="en"?value.en:"";
-        return '<span class="lesson-bilingual-block"><span class="lesson-primary-line">'+escapeHTML(value.ms)+'</span>'+(support?'<span class="lesson-selected-translation">'+escapeHTML(support)+'</span>':"")+'</span>';
-      }
-      if(isChineseCourse()&&value&&typeof value==="object"&&typeof value.zh==="string"){
-        const support=translationLanguage==="ms"?(lessonMsTextLookup.get(value.zh)||value.translations?.ms||"")
-          :translationLanguage==="en"?(value.en||"")
-          :value.translations?.[translationLanguage]||"";
-        const selected=support?(translationLanguage==="en"?'<span class="lesson-english-line">'+escapeHTML(support)+'</span>':'<span class="lesson-selected-translation">'+escapeHTML(support)+'</span>'):"";
-        return '<span class="lesson-bilingual-block"><span class="lesson-chinese-line">'+escapeHTML(value.zh)+'</span><span class="lesson-pinyin-line">'+escapeHTML(value.pinyin||"")+'</span>'+selected+'</span>';
-      }
-      if(typeof value==="string"&&translationLanguage==="ms"&&(isEnglishCourse()||isChineseCourse())){
-        const support=lessonMsTextLookup.get(value)||"";
-        if(support)return '<span class="lesson-bilingual-block"><span class="lesson-primary-line">'+escapeHTML(value)+'</span><span class="lesson-selected-translation">'+escapeHTML(support)+'</span></span>';
-      }
-      return escapeHTML(value??"");
-    }
-function lessonTopicText(x){
-  if(isChineseCourse()){
-    const topic=x.topicDisplay||x.topic;
-    const ms=translationLanguage==="ms"?lessonMsRecord(x)?.topic:"";
-    return lessonRenderText(ms?{...topic,translations:{...(topic?.translations||{}),ms}}:topic);
-  }
-  if(isMalayCourse())return lessonRenderText(x.topic);
-  return lessonRenderText(lessonField(x,"topic"));
-}
-async function loadLessonProgress(){
-      if(!currentUser||!supabaseClient){ls.progress=[];return;}
-      const {data,error}=await supabaseClient.from("lesson_progress")
-        .select("learning_language,difficulty,lesson_id,status,started_at,completed_at,updated_at")
-        .eq("user_id",currentUser.id).eq("learning_language",course);
-      if(error)throw error;
-      ls.progress=data||[];
-    }
-function lessonTopicKey(x){
-      return (isChineseCourse() || isMalayCourse()) ? (x.topic_id || "") : lessonField(x,"topic");
-    }
-    function renderLessons(){
-      const lessonsIntro=document.querySelector("#lessonsPage .learning-banner .page-intro");
-      if(lessonsIntro){if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.";else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice."; }
-      const topic=el("lessonTopicFilter");
-      const currentLessons=lessons();
-      const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
-      topic.innerHTML='<option value="all">All topics</option>'+topics.map(value=>{
-        const item=currentLessons.find(x=>lessonTopicKey(x)===value);
-        const label=isChineseCourse()?(translationLanguage==="ms"?(lessonMsRecord(item)?.topic||item?.topicDisplay?.en||value):(item?.topicDisplay?.en||item?.topicDisplay?.zh||value)):isMalayCourse()?(item?.topic?.ms||value):value;
-        return '<option value="'+escapeHTML(value)+'">'+escapeHTML(label)+'</option>';
-      }).join("");
-      if(ls.topic!=="all"&&!topics.includes(ls.topic))ls.topic="all";
-      topic.value=ls.topic;
-      const done=currentLessons.filter(x=>progressFor(x.id)?.status==="completed").length;
-      el("lessonDifficultySummary").textContent=currentLessons.length+" lessons · "+done+" completed. Each difficulty keeps its own progress.";
-      el("lessonProgressSummary").textContent=currentUser?done+" of "+currentLessons.length+" completed":"Sign in to save progress";
-      el("lessonCards").innerHTML="";
-      currentLessons.filter(x=>ls.topic==="all"||lessonTopicKey(x)===ls.topic).forEach(x=>{
-        const p=progressFor(x.id);
-        const status=p?.status==="completed"?"Completed":p?"In progress":"Not started";
-        const cls=p?.status==="completed"?"completed":p?"in-progress":"not-started";
-        const blocked=!p&&ls.allowanceKnown&&!ls.allowanceUnlimited&&ls.allowanceRemaining<=0;
-        const topicMarkup=lessonTopicText(x);
-        const titleMarkup=lessonRenderText(lessonField(x,"title"));
-        const summaryMarkup=lessonRenderText(lessonField(x,"summary"));
-        const b=document.createElement("button");
-        b.className="lesson-card";
-        b.dataset.lessonId=x.id;
-        b.disabled=blocked;
-        b.innerHTML='<span class="lesson-card-main"><span class="lesson-chip">'+topicMarkup+'</span><h3>'+titleMarkup+'</h3><p>'+summaryMarkup+'</p></span><span class="lesson-status '+cls+'">'+(blocked?"Daily limit reached":status)+'</span>';
-        if(blocked)b.title="Your daily lesson-completion allowance has been used. Completed lessons remain available to review.";
-        b.onclick=()=>openLesson(x.id);
-        el("lessonCards").appendChild(b);
-      });
-    }
-    function lessonExpandableGroup(items,renderItem,zh,tag="div"){
-      const values=Array.isArray(items)?items:[];
-      const hasMore=values.length>3;
-      const moreLabel=zh?"展开其余 "+(values.length-3)+" 项":"Show all "+values.length+" items";
-      const lessLabel=zh?"收起列表":"Show fewer";
-      return '<div class="lesson-expandable-group"><'+tag+' class="lesson-expandable-items">'+values.map((item,index)=>renderItem(item,index>=3)).join("")+'</'+tag+'>'+(hasMore?'<button type="button" class="secondary-button lesson-list-toggle" data-lesson-list-toggle aria-expanded="false" data-more-label="'+escapeHTML(moreLabel)+'" data-less-label="'+escapeHTML(lessLabel)+'">'+escapeHTML(moreLabel)+'</button>':"")+'</div>';
-    }
-    function renderLesson(x,preservePractice=false){
-      ls.active=x;
-      const qs=lessonPractice(x);
-      const typedQs=lessonTypedPractice(x);
-      const practiceTotal=qs.length+typedQs.length;
-      const selectedAnswers=preservePractice?qs.map((q,i)=>document.querySelector('input[name="lessonAnswer'+i+'"]:checked')?.value??null):[];
-      const selectedTypedAnswers=preservePractice?typedQs.map((q,i)=>document.getElementById("lessonTypedAnswer"+i)?.value??ls.typedDrafts?.[i]??""):[];
-      if(!preservePractice||!Array.isArray(ls.typedDrafts)||ls.typedDrafts.length!==typedQs.length)ls.typedDrafts=typedQs.map((q,i)=>selectedTypedAnswers[i]??"");
-      if(!preservePractice||!Array.isArray(ls.practicePassed)||ls.practicePassed.length!==practiceTotal)ls.practicePassed=Array.from({length:practiceTotal},()=>false);
-      if(!preservePractice||!Array.isArray(ls.practiceFirstTry)||ls.practiceFirstTry.length!==practiceTotal)ls.practiceFirstTry=Array.from({length:practiceTotal},()=>null);
-      if(!preservePractice||!Array.isArray(ls.practiceAttemptCounts)||ls.practiceAttemptCounts.length!==practiceTotal){ls.practiceAttemptCounts=Array.from({length:practiceTotal},()=>0);ls.practiceLastChecked=Array.from({length:practiceTotal},()=>null);ls.typedFailedAttempts=Array.from({length:typedQs.length},()=>0);ls.practiceIncorrectAttemptCount=0;ls.practiceRetryCount=0;}
-      const zh=translationLanguage==="zh";
-      const examples=lessonExpandableGroup(lessonField(x,"examples"),(s,extra)=>'<div class="lesson-example lesson-expandable-item"'+(extra?' data-expandable-extra hidden':'')+'>'+lessonRenderText(s)+'</div>',zh);
-      const explanationValue=lessonField(x,"explanation");
-      const explanationHtml=Array.isArray(explanationValue)
-        ?explanationValue.map(s=>'<p class="lesson-explanation-paragraph">'+lessonRenderText(s)+'</p>').join("")
-        :'<p>'+lessonRenderText(explanationValue)+'</p>';
-      const breakdown=lessonField(x,"breakdown");
-      const breakdownHtml=breakdown
-        ?'<h3>'+(zh?"句子结构":"Sentence breakdown")+'</h3>'+lessonRenderText(breakdown.title)+'<p>'+lessonRenderText(breakdown.intro)+'</p>'
-          +(breakdown.sentence?'<div class="lesson-breakdown-sentence">'+breakdown.sentence.map(p=>'<span class="lesson-breakdown-token"><mark class="lesson-focus-'+p.role+'">'+lessonRenderText(p.text)+'</mark></span>').join("")+'</div>':"")
-          +'<div class="lesson-breakdown">'+(breakdown.parts||[]).map(p=>'<span><strong>'+lessonRenderText(p.text)+'</strong><small>'+lessonRenderText(p.label)+'</small></span>').join("")+'</div>'
-        :"";
-      const done=progressFor(x.id)?.status==="completed";
-      const topicHtml=lessonTopicText(x);
-      const keyPoints=lessonExpandableGroup(lessonField(x,"points"),(p,extra)=>'<li class="lesson-key-point lesson-expandable-item"'+(extra?' data-expandable-extra hidden':'')+'><span class="lesson-key-point-label">'+(zh?"重点":"KEY IDEA")+'</span><div class="lesson-key-point-copy">'+lessonRenderText(p)+'</div></li>',zh,"ul");
-      const contentBox='<div class="lesson-content-box"><h3>'+(zh?"本课目标":"What you will learn")+'</h3>'+keyPoints+'<h3>'+(zh?"讲解":"Explanation")+'</h3>'+explanationHtml+breakdownHtml+'<h3>'+(zh?"语境例句":"Examples in context")+'</h3>'+examples+'<h3>'+(zh?"常见错误":"Common mistakes")+'</h3><ul>'+lessonField(x,"mistakes").map(m=>'<li>'+lessonRenderText(m)+'</li>').join("")+'</ul></div>';
-      const typedPracticeHtml=typedQs.map((q,i)=>{
-        const stateIndex=qs.length+i;
-        const promptParts=lessonTypedText(q,"prompt").split("{{blank}}");
-        const promptHtml=lessonRenderText(promptParts[0])+'<span class="lesson-typed-blank"><input class="lesson-typed-answer" id="lessonTypedAnswer'+i+'" type="text" maxlength="256" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="'+escapeHTML(lessonTypingCopy("Missing word for typing question "+(i+1),"第 "+(i+1)+" 题缺失词语答案","第 "+(i+1)+" 题缺失词语答案"))+'" aria-describedby="lessonTypedFeedback'+i+'" value="'+escapeHTML(ls.typedDrafts[i]||"")+'" /></span>'+lessonRenderText(promptParts[1]);
-        const hintText=lessonTypedText(q,"hint");const hint=hintText?'<p class="lesson-typed-hint" id="lessonTypedHint'+i+'"'+(ls.practiceFirstTry[stateIndex]===false?'':' hidden')+'><strong>'+lessonTypingCopy("Hint: ","提示：","提示：")+'</strong>'+lessonRenderText(hintText)+'</p>':"";
-        return '<article class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'"><p class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">'+(i+qs.length+1)+'. '+promptHtml+'</p><button class="secondary-button check-lesson-typed-answer" type="button" data-question="'+i+'">'+lessonTypingCopy("Check answer","检查答案","Semak jawapan")+'</button>'+hint+'<p class="lesson-question-feedback" id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"></p></article>';
-      }).join("");
-      const practiceBox='<div class="lesson-practice-box"><h3>'+(zh?"练习":"Practice")+'</h3><p class="lesson-practice-intro">'+(zh?"完成所有题目并答对，才能结束本课。":"Answer each question correctly. You can retry a question at any time.")+'</p><div class="lesson-practice-progress"><span>'+(zh?"练习进度":"Practice progress")+'</span><strong id="lessonPracticeProgress">0 / '+practiceTotal+' correct</strong></div>'+qs.map((q,i)=>{const compactAnswers=q.options.every(o=>String(o&&typeof o==="object"?(o.zh||o.en||""):o).length<=24);return '<div class="lesson-question" role="group" aria-labelledby="lessonQuestionTitle'+i+'"><h4 class="lesson-question-title" id="lessonQuestionTitle'+i+'">'+(i+1)+'. '+lessonRenderText(q.q)+'</h4><div class="lesson-answer-options'+(compactAnswers?' compact':'')+'">'+q.options.map((o,j)=>'<label><input type="radio" name="lessonAnswer'+i+'" value="'+j+'"> '+lessonRenderText(o)+'</label>').join("")+'</div><button class="secondary-button check-lesson-answer" type="button" data-question="'+i+'">'+(zh?"检查答案":"Check answer")+'</button><p class="lesson-question-feedback" id="lessonAnswerFeedback'+i+'" role="status"></p></div>';}).join("")+typedPracticeHtml+'</div>';
-      const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
-       el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2>'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
-      document.querySelectorAll("#lessonReaderContent [data-lesson-list-toggle]").forEach(button=>button.addEventListener("click",()=>{
-        const expanded=button.getAttribute("aria-expanded")==="true";
-        button.closest(".lesson-expandable-group").querySelectorAll("[data-expandable-extra]").forEach(item=>{item.hidden=expanded;});
-        button.setAttribute("aria-expanded",String(!expanded));
-        button.textContent=expanded?button.dataset.moreLabel:button.dataset.lessLabel;
-      }));
-      if(done)el("lessonBackBottom").onclick=closeLesson;
-      document.querySelectorAll(".check-lesson-answer").forEach(button=>button.onclick=()=>{
-        const i=Number(button.dataset.question),q=qs[i],v=document.querySelector('input[name="lessonAnswer'+i+'"]:checked'),feedback=el("lessonAnswerFeedback"+i);
-        if(!v){feedback.textContent=zh?"请先选择一个答案。":"Choose an answer first.";return;}
-        const correct=Number(v.value)===q.answer;
-        const submittedValue=String(v.value);
-        if(ls.practiceFirstTry[i]===null){
-          ls.practiceFirstTry[i]=correct;ls.practiceAttemptCounts[i]=1;ls.practiceLastChecked[i]=submittedValue;
-          if(!correct)ls.practiceIncorrectAttemptCount++;
-        }else if(ls.practiceLastChecked[i]!==submittedValue){
-          ls.practiceRetryCount++;ls.practiceAttemptCounts[i]=(ls.practiceAttemptCounts[i]||0)+1;ls.practiceLastChecked[i]=submittedValue;
-          if(!correct)ls.practiceIncorrectAttemptCount++;
-        }
-        ls.practicePassed[i]=correct;
-        feedback.textContent=correct?(zh?"正确，做得好！":"Correct — well done."):(zh?"还不正确。请重新查看讲解后再试一次。":"Not quite. Review the explanation and try again.");
-        feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
-        const passed=ls.practicePassed.filter(Boolean).length;
-        el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonFinishNote").textContent=done?(zh?"本课已完成，你可以随时重新学习。":"This lesson is already completed. You can revisit it at any time."):passed===practiceTotal?(zh?"全部答对！正在保存课程进度……":"All answers correct. Saving your lesson progress…"):(zh?"请正确完成所有练习题。":"Answer every practice question correctly to complete the lesson.");
-        el("lessonCompletionState").classList.toggle("is-ready",passed===practiceTotal||done);
-        el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done?"✓":passed===practiceTotal?"✓":"○";
-        if(passed===practiceTotal&&!ls.completing){if(done)void saveCompletedLessonPractice(x);else void completeLesson(x);}
-      });
-      document.querySelectorAll(".lesson-typed-answer").forEach(input=>{
-        const i=Number(input.id.replace("lessonTypedAnswer",""));
-        const stateIndex=qs.length+i;
-        input.addEventListener("input",()=>{
-          ls.typedDrafts[i]=input.value;
-          const feedback=el("lessonTypedFeedback"+i);
-          const checked=ls.practiceLastChecked[stateIndex];
-          const current=window.SwiftLessonTyping.normalizeAnswer(input.value,course);
-          if(ls.practicePassed[stateIndex]&&(!current.valid||current.value!==checked)){
-            ls.practicePassed[stateIndex]=false;
-            input.setAttribute("aria-invalid","true");
-            if(feedback)feedback.textContent="";
-            const passed=ls.practicePassed.filter(Boolean).length;
-            el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-            el("lessonCompletionState").classList.remove("is-ready");
-            el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent="○";
-            el("lessonFinishNote").textContent=lessonTypingCopy("Answer changed. Check it again to update your progress.","答案已更改，请重新检查。","Jawapan telah diubah. Semak semula untuk mengemas kini kemajuan anda.");
-          }else if(feedback&&current.valid&&current.value!==checked){
-            feedback.textContent="";
-            input.removeAttribute("aria-invalid");
-          }
-        });
-      });
-      document.querySelectorAll(".check-lesson-typed-answer").forEach(button=>button.onclick=()=>{
-        const i=Number(button.dataset.question),stateIndex=qs.length+i,q=typedQs[i];
-        const input=document.getElementById("lessonTypedAnswer"+i),feedback=el("lessonTypedFeedback"+i);
-        const result=window.SwiftLessonTyping.evaluate(input?.value??"",q.answer,q.acceptedAnswers,course);
-        if(!result.valid){
-          feedback.textContent=result.reason==="too-long"?lessonTypingCopy("Keep your answer within 128 Unicode characters.","答案不能超过 128 个字符。","Jawapan tidak boleh melebihi 128 aksara Unicode."):lessonTypingCopy("Enter an answer first.","请输入答案。","Masukkan jawapan dahulu.");
-          feedback.style.color="#f0a0a0";
-          return;
-        }
-        const correct=result.correct,submittedValue=result.normalized;
-        ls.typedDrafts[i]=input.value;
-        if(!correct)ls.typedFailedAttempts[i]=(ls.typedFailedAttempts[i]||0)+1;
-        if(ls.practiceFirstTry[stateIndex]===null){
-          ls.practiceFirstTry[stateIndex]=correct;ls.practiceAttemptCounts[stateIndex]=1;ls.practiceLastChecked[stateIndex]=submittedValue;
-          if(!correct)ls.practiceIncorrectAttemptCount++;
-        }else if(ls.practiceLastChecked[stateIndex]!==submittedValue){
-          ls.practiceRetryCount++;ls.practiceAttemptCounts[stateIndex]=(ls.practiceAttemptCounts[stateIndex]||0)+1;ls.practiceLastChecked[stateIndex]=submittedValue;
-          if(!correct)ls.practiceIncorrectAttemptCount++;
-        }
-        ls.practicePassed[stateIndex]=correct;
-        input.setAttribute("aria-invalid",correct?"false":"true");
-        feedback.textContent=correct?lessonTypingCopy("Correct — well done.","正确，做得好！","Betul — bagus!"):(ls.typedFailedAttempts[i]>=3?lessonTypingCopy("Not quite. Correct answer: ","还不正确。正确答案是：","Belum tepat. Jawapan yang betul: ")+q.answer:lessonTypingCopy("Not quite. Try again.","还不正确。请再试一次。","Belum tepat. Cuba lagi."));
-        feedback.style.color=correct?"#9bd7b3":"#f0a0a0";
-        const hint=el("lessonTypedHint"+i);
-        if(!correct&&hint)hint.hidden=false;
-        const passed=ls.practicePassed.filter(Boolean).length;
-        el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonFinishNote").textContent=done?lessonTypingCopy("This lesson is already completed. You can revisit it at any time.","本课已完成，你可以随时重新学习。","Pelajaran ini telah selesai. Anda boleh mengulang kajinya pada bila-bila masa."):passed===practiceTotal?lessonTypingCopy("All answers correct. Saving your lesson progress…","全部答对！正在保存课程进度……","Semua jawapan betul! Kemajuan pelajaran sedang disimpan…"):lessonTypingCopy("Answer every practice question correctly to complete the lesson.","请正确完成所有练习题。","Jawab semua soalan latihan dengan betul untuk melengkapkan pelajaran.");
-        el("lessonCompletionState").classList.toggle("is-ready",passed===practiceTotal||done);
-        el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done?"✓":passed===practiceTotal?"✓":"○";
-        if(passed===practiceTotal&&!ls.completing){if(done)void saveCompletedLessonPractice(x);else void completeLesson(x);}
-      });
-      document.querySelectorAll('.lesson-question input[type="radio"]').forEach(input=>input.addEventListener("change",()=>{
-        const i=Number(input.name.replace("lessonAnswer",""));
-        ls.practicePassed[i]=false;
-        el("lessonAnswerFeedback"+i).textContent="";
-        el("lessonPracticeProgress").textContent=ls.practicePassed.filter(Boolean).length+" / "+practiceTotal+" correct";
-        el("lessonCompletionState").classList.remove("is-ready");
-        el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent="○";
-        el("lessonFinishNote").textContent=zh?"答案已更改，请重新检查。":"Answer changed. Check it again to update your progress.";
-      }));
-      if(preservePractice){
-        selectedAnswers.forEach((value,i)=>{if(value!==null){const radio=document.querySelector('input[name="lessonAnswer'+i+'"][value="'+value+'"]');if(radio)radio.checked=true;}});
-        selectedTypedAnswers.forEach((value,i)=>{const input=document.getElementById("lessonTypedAnswer"+i);if(input)input.value=value;});
-        const passed=ls.practicePassed.filter(Boolean).length;
-        el("lessonPracticeProgress").textContent=passed+" / "+practiceTotal+" correct";
-        el("lessonCompletionState").classList.toggle("is-ready",done||passed===practiceTotal);
-        el("lessonCompletionState").querySelector(".lesson-completion-icon").textContent=done||passed===practiceTotal?"✓":"○";
-      }
-    }
-async function openLesson(id){
-      const zh=isEnglishCourse()&&translationLanguage==="zh";
-      if(ls.busy)return;
-      if(!currentUser||!supabaseClient){
-        showPage("lessons");
-        el("lessonStatus").textContent=zh?"请登录后开始课程。":"Sign in to start a lesson. The library can be browsed without signing in.";
-        el("accountDialog").classList.add("open");
-        return;
-      }
-      ls.busy=true;
-      try{
-        let p=progressFor(id);
-        if(!p){
-          const allowance=await loadLessonAllowance();
-          if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0)){
-            el("lessonStatus").textContent=allowance.known
-              ?(zh?"今日课程完成额度已用完。你仍可复习已完成的课程。":"Your daily lesson-completion allowance has been used. You can still review completed lessons; new lessons unlock after the daily reset.")
-              :(zh?"无法确认课程额度，请刷新页面后再试。":"Your lesson allowance could not be verified. Refresh the page before starting a new lesson.");
-            renderLessons();
-            return;
-          }
-          const {data,error}=await supabaseClient.from("lesson_progress").insert({
-            user_id:currentUser.id,learning_language:course,difficulty:ls.difficulty,lesson_id:id,status:"in_progress"
-          }).select("learning_language,difficulty,lesson_id,status,started_at,completed_at,updated_at").single();
-          if(error){
-            if(error.code==="23505"){
-              const again=await supabaseClient.from("lesson_progress")
-                .select("learning_language,difficulty,lesson_id,status,started_at,completed_at,updated_at")
-                .eq("user_id",currentUser.id).eq("learning_language",course)
-                .eq("difficulty",ls.difficulty).eq("lesson_id",id).single();
-              if(again.error)throw error;
-              p=again.data;
-            }else throw error;
-          }else p=data;
-          ls.progress=ls.progress.filter(a=>!(a.learning_language===course&&a.lesson_id===id&&a.difficulty===ls.difficulty)).concat(p);
-        }
-        const lesson=lessons().find(x=>x.id===id);
-        if(!lesson)throw new Error("This lesson is not available in the selected course.");
-        shuffleLessonOptionOrders(lesson);
-        showPage("lessonDetail");
-        el("lessonReader").classList.remove("lesson-enter");
-        void el("lessonReader").offsetWidth;
-        el("lessonReader").classList.add("lesson-enter");
-        el("lessonReader").hidden=false;
-        el("lessonBack").textContent=zh?"← 返回课程列表":"← Back to lessons";
-        renderLesson(lesson);
-        el("lessonStatus").textContent=p.status==="completed"?(zh?"已完成课程已重新打开，可免费复习。":"Completed lesson reopened — free revisit."):(zh?"课程已打开，继续学习无需额外额度。":"Lesson opened. Resuming is free.");
-        await loadLessonAllowance();
-        renderLessons();
-        window.scrollTo({top:0,behavior:"instant"});
-      }catch(e){
-        const m=(e.message||"").toLowerCase();
-        el("lessonStatus").textContent=m.includes("quota")||m.includes("limit")||m.includes("allowance")?(zh?"无法打开课程。已保存的进度仍可使用，请稍后再试。":"Could not open lesson. Your saved progress remains available; please try again."):(e.message||"Could not open lesson.");
-      }finally{ls.busy=false;}
-    }
-async function saveCompletedLessonPractice(x){
-      if(ls.completing)return;
-      const zh=isEnglishCourse()&&translationLanguage==="zh";
-      ls.completing=true;
-      document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
-      try{
-        const topicId=lessonTopicIdFor(x),practice=lessonPractice(x),typedPractice=lessonTypedPractice(x),questionCount=practice.length+typedPractice.length,firstTryCorrect=ls.practiceFirstTry.filter(value=>value===true).length;
-        if(!topicId||!questionCount)throw new Error("This lesson is missing its stable topic or practice metadata.");
-        const {data,error}=await supabaseClient.rpc("record_completed_lesson_practice_result_for_language",{
-          p_learning_language:course,p_difficulty:ls.difficulty,p_lesson_id:x.id,p_topic_id:topicId,
-          p_correct_count:firstTryCorrect,p_question_count:questionCount
-        });
-        if(error)throw error;
-        let attemptWarning="";
-        const attemptResult=await supabaseClient.rpc("record_my_lesson_practice_attempt",{
-          p_learning_language:course,p_difficulty:ls.difficulty,p_lesson_id:x.id,p_topic_id:topicId,
-          p_first_try_correct_count:firstTryCorrect,p_question_count:questionCount,
-          p_incorrect_attempt_count:ls.practiceIncorrectAttemptCount||0,p_retry_count:ls.practiceRetryCount||0
-        });
-        if(attemptResult.error)attemptWarning=attemptResult.error.message||"Attempt statistics could not be saved.";
-        el("lessonStatus").textContent=(data===true
-          ?(zh?"复习练习记录已保存，不会消耗课程额度。":"Practice summary saved for adaptive revision. No lesson allowance was used.")
-          :(zh?"本课程的练习记录已存在，不会消耗课程额度。":"This lesson's practice summary was already recorded. No lesson allowance was used."))+(attemptWarning?(zh?" 但尝试次数统计无法保存：":" Attempt statistics could not be saved: ")+attemptWarning:"");
-      }catch(e){
-        el("lessonStatus").textContent=(zh?"无法保存练习记录：":"Could not save the practice summary: ")+(e.message||"Please try again.");
-      }finally{
-        document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=false);
-        ls.completing=false;
-      }
-    }
-async function completeLesson(x){
-      if(ls.completing)return;
-      const zh=isEnglishCourse()&&translationLanguage==="zh";
-      const p=progressFor(x.id);
-      if(!p||p.status==="completed"){el("lessonStatus").textContent=zh?"课程已完成，复习无需额度。":"Already completed. Revisiting is free.";return;}
-      ls.completing=true;
-      document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=true);
-      const note=el("lessonFinishNote");
-      if(note)note.textContent=zh?"正在保存课程完成状态……":"Saving lesson completion…";
-      try{
-        const topicId=lessonTopicIdFor(x),practice=lessonPractice(x),typedPractice=lessonTypedPractice(x),questionCount=practice.length+typedPractice.length,firstTryCorrect=ls.practiceFirstTry.filter(value=>value===true).length;
-        if(!topicId||!questionCount)throw new Error("This lesson is missing its stable topic or practice metadata.");
-        const {data,error}=await supabaseClient.rpc("complete_permanent_lesson_for_language",{
-          p_learning_language:course,p_difficulty:ls.difficulty,p_lesson_id:x.id,p_topic_id:topicId,
-          p_correct_count:firstTryCorrect,p_question_count:questionCount
-        });
-        if(error)throw error;
-        const saved=Array.isArray(data)?data[0]:data;
-        if(!saved)throw new Error("The completion service returned no saved progress.");
-        Object.assign(p,saved);
-        el("lessonStatus").textContent=zh?"课程已完成，可免费复习。":"Lesson completed. You may revisit it for free.";
-        const attemptResult=await supabaseClient.rpc("record_my_lesson_practice_attempt",{
-          p_learning_language:course,p_difficulty:ls.difficulty,p_lesson_id:x.id,p_topic_id:topicId,
-          p_first_try_correct_count:firstTryCorrect,p_question_count:questionCount,
-          p_incorrect_attempt_count:ls.practiceIncorrectAttemptCount||0,p_retry_count:ls.practiceRetryCount||0
-        });
-        if(attemptResult.error)el("lessonStatus").textContent+=(zh?" 尝试次数统计无法保存：":" Attempt statistics could not be saved: ")+(attemptResult.error.message||"Please refresh and retry.");
-        await loadLessonAllowance();
-        renderLessons();
-        renderLesson(x);
-      }catch(e){
-        const message=(e.message||"").toLowerCase();
-        const quotaReached=message.includes("daily learning completion limit reached")||message.includes("daily learning limit reached");
-        el("lessonStatus").textContent=quotaReached
-          ?(zh?"今日课程完成额度已用完。课程仍处于进行中，请在本地日期重置后完成。":"Today's lesson-completion allowance has been used. Your lesson remains in progress; resume it after your local-day reset.")
-          :(zh?"无法保存课程完成状态：":"Could not save lesson completion: ")+(e.message||"Please try again.");
-        if(note)note.textContent=quotaReached
-          ?(zh?"答案已全部正确，但今日完成额度已用完。你的进度不会丢失。":"Your answers are correct, but today's completion allowance is used. Your progress has not been lost.")
-          :(zh?"答案已全部正确，但保存失败。请重新检查任意答案以重试。":"All answers are correct, but saving failed. Check any answer again to retry saving.");
-        document.querySelectorAll(".lesson-question input,.check-lesson-answer,.lesson-typed-answer,.check-lesson-typed-answer").forEach(control=>control.disabled=false);
-      }finally{ls.completing=false;}
-    }
-    function closeLesson(){el("lessonReader").hidden=true;ls.active=null;ls.typedDrafts=[];ls.practiceLastChecked=[];renderLessons();showPage("lessons");}
-    el("lessonBack").onclick=closeLesson;el("lessonTopicFilter").onchange=e=>{ls.topic=e.target.value;renderLessons();};
-    document.querySelectorAll("[data-difficulty]").forEach(b=>b.onclick=async()=>{ls.difficulty=b.dataset.difficulty;ls.topic="all";document.querySelectorAll("[data-difficulty]").forEach(x=>x.classList.toggle("active",x===b));el("lessonReader").hidden=true;el("lessonLibrary").hidden=false;try{await loadLessonProgress();renderLessons();}catch(e){el("lessonStatus").textContent=e.message;}});
-    async function initialiseLessons(){try{await loadLessonProgress();await loadLessonAllowance();renderLessons();}catch(e){el("lessonCards").textContent=e.message;}}
 
     // Update 2.1.0: shared page navigation and signed-in Profile foundation.
     const pageButtons = [...document.querySelectorAll("[data-page]")];
     const pageIds = { dictionary:"dictionaryPage", lessons:"lessonsPage", lessonDetail:"lessonDetailPage", quiz:"quizPage", flashcards:"flashcardsPage", profile:"profilePage", preferences:"preferencesPage" };
     let profilePreferences = null;
+    let pageNavigationVersion = 0;
+    function featureLoadCopy() {
+      const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
+      const copy = {
+        en: { message:"This section could not be loaded. Check your connection and retry.", retry:"Retry" },
+        zh: { message:"此部分暂时无法加载。请检查网络连接后重试。", retry:"重试" },
+        ms: { message:"Bahagian ini tidak dapat dimuatkan. Sila semak sambungan internet dan cuba lagi.", retry:"Cuba lagi" }
+      };
+      return copy[language];
+    }
+    function clearFeatureLoadError(page, feature) {
+      document.getElementById(pageIds[page])?.querySelector(`[data-feature-load-error="${feature}"]`)?.remove();
+    }
+    function showFeatureLoadError(page, feature, retry) {
+      const root = document.getElementById(pageIds[page]);
+      if (!root) return;
+      clearFeatureLoadError(page,feature);
+      const copy = featureLoadCopy();
+      const message = document.createElement("div");
+      message.className = "muted-note";
+      message.dataset.featureLoadError = feature;
+      message.setAttribute("role","alert");
+      const text = document.createElement("p");
+      text.textContent = copy.message;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "category-button";
+      button.textContent = copy.retry;
+      button.addEventListener("click", retry);
+      message.append(text,button);
+      root.appendChild(message);
+    }
+    function requestFeatureForPage(feature, page, version, activate) {
+      const run = async () => {
+        try {
+          await window.SwiftDictionaryFeatureLoader.load(feature);
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          clearFeatureLoadError(page,feature);
+          if (activate) await activate();
+        } catch (error) {
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          showFeatureLoadError(page,feature,() => { clearFeatureLoadError(page,feature); void run(); });
+          console.error("SwiftDictionary feature load failed:",feature,error);
+        }
+      };
+      void run();
+    }
+    function requestFeatureAction(feature, page, action) {
+      const version = pageNavigationVersion;
+      const run = async () => {
+        try {
+          await window.SwiftDictionaryFeatureLoader.load(feature);
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          clearFeatureLoadError(page,feature);
+          await action();
+        } catch (error) {
+          if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          showFeatureLoadError(page,feature,() => { clearFeatureLoadError(page,feature); void run(); });
+          console.error("SwiftDictionary feature action failed:",feature,error);
+        }
+      };
+      void run();
+    }
+    window.initialiseDailyLearning = async (...args) => {
+      await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+      return window.SwiftDictionaryDailyLearning?.initialise?.(...args);
+    };
+    window.activateDailyLearning = async (...args) => {
+      await window.SwiftDictionaryFeatureLoader.load("dailyLearning");
+      return window.SwiftDictionaryDailyLearning?.activate?.(...args);
+    };
+
     function showPage(page, updateHash = true, options = {}) {
       if ((page === "profile" || page === "preferences") && !currentUser) page = "dictionary";
       if (page === "lessonDetail" && !currentUser) page = "lessons";
-      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
       if (!pageIds[page]) page = "dictionary";
+      const navigationVersion = ++pageNavigationVersion;
+      if (page !== "lessonDetail" && ls.active) { ls.typedDrafts=[]; ls.practiceLastChecked=[]; }
       if (updateHash && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
       Object.entries(pageIds).forEach(([key,id]) => document.getElementById(id).hidden = key !== page);
       pageButtons.forEach(button => {
@@ -2597,25 +2377,50 @@ async function completeLesson(x){
         else button.removeAttribute("aria-current");
       });
       if ((page === "profile" || page === "preferences") && currentUser) loadProfileData();
-      if (page === "lessons" && currentUser) { initialiseLessons(); if (typeof initialiseDailyLearning === "function") initialiseDailyLearning(); }
-      if (page === "preferences" && currentUser && typeof initialiseDailyLearning === "function") initialiseDailyLearning();
-      if (page === "quiz" && !options.skipQuizInitialise) {
-        // Ordinary navigation (including Dashboard's Quiz shortcut) opens the
-        // Quiz overview, never a stale completed-review/results subview.
-        quizPageState.result = null;
-        quizPageState.returnPage = "quiz";
-        quizPageState.sessionView = false;
-        if (typeof quizShowHome === "function") quizShowHome();
-        if (typeof initialiseQuizPage === "function") initialiseQuizPage();
+      if (page === "profile" && currentUser) {
+        requestFeatureForPage("collections","profile",navigationVersion,async() => {
+          await window.initialiseFavoriteCollections?.();
+        });
       }
+      if (page === "lessons") {
+        requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
+          await window.SwiftDictionaryLessons?.initialise?.();
+        });
+        requestFeatureForPage("dailyLearning","lessons",navigationVersion,async() => {
+          await window.SwiftDictionaryDailyLearning?.initialise?.();
+          window.__swiftDailyLearningHydratedFor = currentUser?.id || null;
+        });
+      }
+      if (page === "preferences") {
+        requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
+          await window.SwiftDictionaryDailyLearning?.initialise?.();
+        });
+      }
+      if (page === "flashcards") {
+        requestFeatureForPage("flashcards","flashcards",navigationVersion,async() => {
+          await window.initialiseFlashcards?.();
+        });
+      }
+      if (page === "quiz") {
+        requestFeatureForPage("quiz","quiz",navigationVersion,async() => {
+          if(options.skipQuizInitialise)return;
+          // Ordinary navigation opens the Quiz overview, never a stale results subview.
+          quizPageState.result=null;
+          quizPageState.returnPage="quiz";
+          quizPageState.sessionView=false;
+          if(typeof quizShowHome==="function")quizShowHome();
+          if(typeof initialiseQuizPage==="function")await initialiseQuizPage();
+        });
+      }
+      if (page === "dictionary") void loadDictionaryPackage(course, translationLanguage);
       window.scrollTo({top:0,behavior:"instant"});
     }
     pageButtons.forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
     function showHashPage() {
       let requested = (location.hash || "#dictionary").slice(1).toLowerCase();
       if (requested === "daily-learning") requested = "lessons";
-      if (requested === "lessondetail") requested = ls.active ? "lessonDetail" : "lessons";
-      if (requested === "lessons" && ls.active) { ls.active=null; el("lessonReader").hidden=true; renderLessons(); }
+      if (requested === "lessondetail") requested = window.SwiftDictionaryLessons?.hasActiveLesson?.() ? "lessonDetail" : "lessons";
+      if (requested === "lessons" && ls.active) window.SwiftDictionaryLessons?.resetToLibrary?.();
       showPage(pageIds[requested] ? requested : "dictionary", false);
       if ((requested === "profile" || requested === "preferences") && !currentUser) history.replaceState(null, "", "#dictionary");
     }
@@ -2625,25 +2430,35 @@ async function completeLesson(x){
       const tabButton=event.target.closest("[data-dashboard-tab]");
       if(tabButton){setDashboardTab(tabButton.dataset.dashboardTab);return;}
       if(event.target.closest("[data-dashboard-flashcard-review]")) {
-        if(window.SwiftDictionaryFlashcards?.openReviewFromDashboard)window.SwiftDictionaryFlashcards.openReviewFromDashboard();
+        requestFeatureAction("flashcards","profile",async() => {
+          await window.SwiftDictionaryFlashcards?.openReviewFromDashboard?.();
+        });
         return;
       }
       const gameReview=event.target.closest("[data-dashboard-flashcard-review-game]");
-      if(gameReview&&window.SwiftDictionaryFlashcards?.reviewGame) {
-        window.SwiftDictionaryFlashcards.reviewGame(gameReview.dataset.dashboardFlashcardReviewGame);
+      if(gameReview) {
+        const sessionId=gameReview.dataset.dashboardFlashcardReviewGame;
+        requestFeatureAction("flashcards","profile",async() => {
+          await window.SwiftDictionaryFlashcards?.reviewGame?.(sessionId);
+        });
         return;
       }
       const quizReviewButton=event.target.closest("[data-dashboard-daily-quiz-review]");
-      if(quizReviewButton){quizReview(quizReviewButton.dataset.dashboardDailyQuizReview||quizReviewButton.dataset.dashboardQuizReview,"dashboard");return;}
+      if(quizReviewButton){requestFeatureAction("quiz","profile",async()=>{await quizReview(quizReviewButton.dataset.dashboardDailyQuizReview||quizReviewButton.dataset.dashboardQuizReview,"dashboard");});return;}
       const lessonReviewButton=event.target.closest("[data-dashboard-daily-lesson-review]");
-      if(lessonReviewButton){openDashboardLessonReview(lessonReviewButton.dataset.dashboardDailyLessonReview,lessonReviewButton.dataset.difficulty,lessonReviewButton.dataset.languageCode);return;}
+      if(lessonReviewButton){requestFeatureAction("lessons","profile",async()=>{await window.SwiftDictionaryLessons?.openDashboardReview?.(lessonReviewButton.dataset.dashboardDailyLessonReview,lessonReviewButton.dataset.difficulty,lessonReviewButton.dataset.languageCode);});return;}
       const dailyReviewButton=event.target.closest("[data-dashboard-daily-activity-review]");
       if(dailyReviewButton){
-        try{window.SwiftDictionaryDailyLearning?.reviewFromDashboard({
+        const reviewRow={
           id:dailyReviewButton.dataset.sessionId,activity_type:dailyReviewButton.dataset.activityType,
           content_id:dailyReviewButton.dataset.contentId,topic_id:dailyReviewButton.dataset.topicId,
           difficulty:dailyReviewButton.dataset.difficulty,language_code:dailyReviewButton.dataset.languageCode
-        });}catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
+        };
+        requestFeatureAction("dailyLearning","profile",async() => {
+          await window.SwiftDictionaryDailyLearning?.activate?.();
+          try{await window.SwiftDictionaryDailyLearning?.reviewFromDashboard(reviewRow);}
+          catch(error){openDashboardReview("Activity review",'<p class="muted-note">'+escapeHTML(error.message||"This activity could not be reviewed.")+'</p>');}
+        });
         return;
       }
     });
@@ -2697,7 +2512,7 @@ async function completeLesson(x){
         status.textContent = "Learning history deleted. Your current daily allowance usage is unchanged.";
         await loadProfileData();
         if (typeof initialiseDailyLearning === "function") await initialiseDailyLearning();
-        if (typeof initialiseLessons === "function") await initialiseLessons();
+        await window.SwiftDictionaryLessons?.initialise?.();
       } catch (error) {
         const message = String(error?.message || error);
         status.textContent = /Recent authentication required|auth_time/i.test(message)
@@ -2726,58 +2541,7 @@ async function completeLesson(x){
     }
     function datePartsInZone(date,timezone){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:timezone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
      function zonedMidnightUtc(day,timezone){const [y,m,d]=day.split("-").map(Number),target=Date.UTC(y,m-1,d,0,0,0),formatter=new Intl.DateTimeFormat("en-CA",{timeZone:timezone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});let guess=target;for(let i=0;i<4;i++){const p=Object.fromEntries(formatter.formatToParts(new Date(guess)).map(part=>[part.type,part.value])),represented=Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second)),delta=target-represented;guess+=delta;if(!delta)break;}return new Date(guess).toISOString();}
-      async function loadLessonAllowance(){
-        const card=el("lessonAllowance"),note=el("lessonAllowanceNote"),count=el("lessonAllowanceCount");
-        card.classList.remove("warning","exhausted");
-        const state={known:false,unlimited:false,remaining:null,limit:null,timezone:"UTC"};
-        ls.allowanceKnown=false;ls.allowanceUnlimited=false;ls.allowanceRemaining=null;ls.allowanceLimit=null;
-        if(!currentUser||!supabaseClient){note.textContent="Sign in to view your daily lesson completions.";count.textContent="—";return state;}
-        note.textContent="Checking your daily allowance…";count.textContent="…";
-        try{
-          const exemption=await supabaseClient.rpc("is_personal_learning_test_access");
-          if(exemption.error)throw exemption.error;
-          if(exemption.data===true){
-            Object.assign(state,{known:true,unlimited:true,remaining:Infinity});
-            count.textContent="Unlimited";
-            note.textContent="Personal testing access · Daily lesson limits are disabled for this account only. Activity is still recorded.";
-            Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:true,allowanceRemaining:Infinity,allowanceLimit:null});
-            return state;
-          }
-          const p=await supabaseClient.from("user_preferences").select("timezone,allowance_timezone,allowance_timezone_until").eq("user_id",currentUser.id).maybeSingle();
-          if(p.error)throw p.error;
-          const tz=effectiveAllowanceTimezone(p.data||{timezone:browserTimezone()});
-          const e=await supabaseClient.from("user_entitlements").select("plan_code,status,valid_from,valid_until").eq("user_id",currentUser.id).maybeSingle();
-          if(e.error)throw e.error;
-          const now=Date.now(),active=e.data?.status==="active"
-            &&(!e.data.valid_from||Date.parse(e.data.valid_from)<=now)
-            &&(!e.data.valid_until||Date.parse(e.data.valid_until)>now);
-          const plan=active?e.data.plan_code:"free";
-          const [limitResult,usageResult]=await Promise.all([
-            supabaseClient.from("learning_plan_limits").select("daily_limit,is_enabled").eq("plan_code",plan).eq("activity_type","lesson").maybeSingle(),
-            supabaseClient.rpc("get_my_learning_allowance_usage")
-          ]);
-          if(limitResult.error)throw limitResult.error;
-          if(usageResult.error)throw usageResult.error;
-          if(!limitResult.data?.is_enabled)throw new Error("Lesson completions are unavailable for this plan.");
-          const usedRow=(usageResult.data||[]).find(row=>row.activity_type==="lesson");
-          if(!usedRow||!Number.isInteger(Number(usedRow.used_count))||Number(usedRow.used_count)<0)throw new Error("The server did not return a valid lesson allowance count.");
-          const max=Number(limitResult.data.daily_limit),used=Number(usedRow.used_count),remaining=Math.max(0,max-used);
-          Object.assign(state,{known:true,remaining,limit:max,timezone:tz});
-          Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:false,allowanceRemaining:remaining,allowanceLimit:max});
-          count.textContent=remaining+" / "+max;
-          note.textContent=remaining===0?"Daily completion limit reached. Resets at midnight ("+tz+"). Completed lessons remain free to review."
-            :remaining===1?"Only one lesson completion remains today. Resets at midnight ("+tz+")."
-            :"Lesson completions remaining today · Resets at midnight ("+tz+").";
-          if(p.data?.allowance_timezone&&Date.parse(p.data.allowance_timezone_until||"")>Date.now())note.textContent+=" Your preferred timezone ("+p.data.timezone+") takes effect after this allowance day ends.";
-          if(!remaining)card.classList.add("exhausted");else if(remaining===1)card.classList.add("warning");
-          return state;
-        }catch(error){
-          note.textContent="Allowance unavailable. Please refresh or try again.";
-          count.textContent="—";card.classList.add("warning");
-          return state;
-        }
-      }
-     async function ensureProfileRows() {
+      async function ensureProfileRows() {
       if (!supabaseClient || !currentUser) return;
       const userId = currentUser.id;
       const displayName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || null;
@@ -2798,7 +2562,7 @@ async function completeLesson(x){
       ]);
     }
 
-    function inferSavedWordCourse(word,storedCourse) {
+    async function inferSavedWordCourse(word,storedCourse) {
       const value = String(word || "");
       // The Chinese dictionary is character-based. Han-script entries that
       // were historically defaulted to English are safe to classify as Chinese.
@@ -2809,12 +2573,25 @@ async function completeLesson(x){
           || (point >= 0xF900 && point <= 0xFAFF);
       });
       if (hasHan) return "zh";
-      // Preserve the stored course when the same headword exists in more than one language.
+      // Keep the previous legacy-course correction, but fetch only the
+      // candidate catalogues required to classify an ambiguous saved word.
       if (storedCourse === "ms") return "ms";
-      if (englishWords.some(entry => entry.word === value)) return "en";
-      if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
-          && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
-      if (chineseWords.some(entry => entry.word === value)) return "zh";
+      if (storedCourse === "en") {
+        const englishCatalog = await ensureDictionaryPackage("en", "en");
+        if (englishCatalog.some(entry => entry.word === value)) return "en";
+        await ensureDictionaryPackage("ms", "en");
+        if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+            && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
+      }
+      if (storedCourse === "zh") {
+        const chineseCatalog = await ensureDictionaryPackage("zh", "en");
+        if (chineseCatalog.some(entry => entry.word === value)) return "zh";
+        const englishCatalog = await ensureDictionaryPackage("en", "en");
+        if (englishCatalog.some(entry => entry.word === value)) return "en";
+        await ensureDictionaryPackage("ms", "en");
+        if (Array.isArray(window.SWIFT_MALAY_DICTIONARY)
+            && window.SWIFT_MALAY_DICTIONARY.some(entry => entry.word === value)) return "ms";
+      }
       // Unknown legacy entries are not guessed or moved.
       return storedCourse;
     }
@@ -2824,7 +2601,7 @@ async function completeLesson(x){
       const corrected = [];
       for (const row of sourceRows) {
         if (!row || typeof row.word !== "string" || !activeLanguage(row.course)) continue;
-        const targetCourse = inferSavedWordCourse(row.word,row.course);
+        const targetCourse = await inferSavedWordCourse(row.word,row.course);
         if (targetCourse === row.course) {
           corrected.push(row);
           continue;
@@ -2882,8 +2659,8 @@ async function completeLesson(x){
           button.setAttribute("aria-label","Open saved word " + word);
           button.innerHTML = '<span class="word-name">' + escapeHTML(word) + '</span><span class="saved-mark" aria-hidden="true">★</span>';
           button.addEventListener("click",() => {
-            if (item) openFavoriteWord(item,code,button);
-            else accountStatus.textContent = "This saved entry is not in the current dictionary catalogue, so expanded details are unavailable.";
+            openFavoriteWord({word},code,button)
+              .catch(error => { accountStatus.textContent = error.message || "This saved entry is not available."; });
           });
           host.appendChild(button);
         });
@@ -2897,6 +2674,10 @@ async function completeLesson(x){
     }
 
     async function openFavoriteWord(item,targetCourse,trigger=null) {
+      // Load only the language catalogue required by this saved-word detail.
+      await ensureDictionaryPackage(targetCourse, translationLanguage);
+      item = dictionaryEntriesFor(targetCourse).find(entry => entry.word === item?.word) || item;
+      if (!item?.word) throw new Error("This saved entry is not in the current dictionary catalogue.");
       // Keep the Dashboard visible; the shared detail drawer is outside the page panels.
       dashboardFavoriteModal = true;
       if (course !== targetCourse) {
@@ -2925,12 +2706,10 @@ async function completeLesson(x){
       const detail = event.detail || {};
       const targetCourse = activeLanguage(detail.course) ? detail.course : null;
       if(!targetCourse){accountStatus.textContent="This saved word belongs to a language that is not currently active.";return;}
-      const catalog = dictionaryEntriesFor(targetCourse);
-      const item = catalog.find(entry => entry.word === detail.word);
       const liveTrigger = detail.trigger?.isConnected ? detail.trigger
         : [...document.querySelectorAll("[data-fc-open-word]")].find(node => node.dataset.fcWord === detail.word && node.dataset.fcCourse === targetCourse);
-      if (item) openFavoriteWord(item,targetCourse,liveTrigger || null);
-      else accountStatus.textContent = "This saved entry is not in the current dictionary catalogue, so expanded details are unavailable.";
+      openFavoriteWord({word:detail.word},targetCourse,liveTrigger || null)
+        .catch(error => { accountStatus.textContent = error.message || "This saved entry is not available."; });
     });
 
     function renderDashboardAllowanceBars(plan,limits,usageRows,timezone,personalLessonExemption) {
@@ -3014,41 +2793,6 @@ async function completeLesson(x){
     document.addEventListener("keydown",event=>{
       if(event.key==="Escape"&&!document.getElementById("dashboardReviewOverlay").hidden)closeDashboardReview();
     });
-    function openDashboardLessonReview(lessonId,difficulty,languageCode){
-      const targetCourse=activeLanguage(languageCode)?languageCode:null;
-      if(!targetCourse){openDashboardReview("Lesson review",'<p class="muted-note">This lesson belongs to a language that is not currently active.</p>');return;}
-      const lessonCatalogue=targetCourse==="zh"
-        ? (chineseLessonData[difficulty]||[])
-        : targetCourse==="ms"
-          ? (window.SWIFT_MALAY_LESSONS?.[difficulty]||[])
-          : (lessonData[difficulty]||[]);
-      const lesson=lessonCatalogue.find(item=>item.id===lessonId);
-      if(!lesson){openDashboardReview("Lesson review",'<p class="muted-note">The original lesson content is not available in this version.</p>');return;}
-      const previousCourse=course,previousTranslation=translationLanguage;
-      course=targetCourse;
-      try{
-        const zh=translationLanguage==="zh";
-        const field=key=>lessonField(lesson,key);
-        const examples=(field("examples")||[]).map(value=>'<div class="lesson-example">'+lessonRenderText(value)+'</div>').join("");
-        const explanation=field("explanation");
-        const explanationHtml=Array.isArray(explanation)?explanation.map(value=>'<p class="lesson-explanation-paragraph">'+lessonRenderText(value)+'</p>').join(""):'<p>'+lessonRenderText(explanation||"")+'</p>';
-        const breakdown=field("breakdown");
-        const breakdownHtml=breakdown?'<h3>'+(zh?"句子结构":"Sentence breakdown")+'</h3>'+lessonRenderText(breakdown.title)+'<p>'+lessonRenderText(breakdown.intro)+'</p>'+(breakdown.sentence?'<div class="lesson-breakdown-sentence">'+breakdown.sentence.map(part=>'<span class="lesson-breakdown-token"><mark class="lesson-focus-'+escapeHTML(part.role)+'">'+lessonRenderText(part.text)+'</mark></span>').join("")+'</div>':"")+'<div class="lesson-breakdown">'+(breakdown.parts||[]).map(part=>'<span><strong>'+lessonRenderText(part.text)+'</strong><small>'+lessonRenderText(part.label)+'</small></span>').join("")+'</div>':"";
-        const points=(field("points")||[]).map(value=>'<li>'+lessonRenderText(value)+'</li>').join("");
-        const mistakes=(field("mistakes")||[]).map(value=>'<li>'+lessonRenderText(value)+'</li>').join("");
-        const practice=lessonPractice(lesson);
-        const typedPractice=lessonTypedPractice(lesson);
-        const practiceHtml=practice.map((question,index)=>'<article class="lesson-question"><h4 class="lesson-question-title">'+(index+1)+'. '+lessonRenderText(question.q)+'</h4><ol class="lesson-review-options">'+question.options.map((option,optionIndex)=>'<li class="'+(optionIndex===question.answer?'is-correct':'')+'">'+lessonRenderText(option)+(optionIndex===question.answer?'<small>'+(zh?'正确答案':'Correct answer')+'</small>':'')+'</li>').join("")+'</ol></article>').join("")+typedPractice.map((question,index)=>{
-          const parts=question.prompt.split("{{blank}}");
-          const prompt=lessonRenderText(parts[0])+'<strong class="lesson-typed-review-answer">'+lessonRenderText(question.answer)+'</strong>'+lessonRenderText(parts[1]);
-          return '<article class="lesson-question lesson-typed-question"><h4 class="lesson-question-title">'+(practice.length+index+1)+'. '+prompt+'</h4><p class="muted-note">'+lessonTypingCopy('Expected answer','参考答案','Jawapan yang dijangka')+': '+lessonRenderText(question.answer)+'</p></article>';
-        }).join("");
-        const topic=targetCourse==="zh"?lessonRenderText(lesson.topicDisplay):escapeHTML(field("topic")||"");
-        const html='<article class="dashboard-lesson-review"><span class="lesson-review-complete">'+(zh?"已完成 · 只读复习":"Completed · Read-only review")+'</span><p class="eyebrow">'+escapeHTML(difficulty.toUpperCase())+' · '+topic+'</p><h2>'+lessonRenderText(field("title"))+'</h2><p class="page-intro">'+lessonRenderText(field("summary"))+'</p><div class="lesson-content-box"><h3>'+(zh?"本课目标":"What you will learn")+'</h3><ul>'+points+'</ul><h3>'+(zh?"讲解":"Explanation")+'</h3>'+explanationHtml+breakdownHtml+'<h3>'+(zh?"语境例句":"Examples in context")+'</h3>'+examples+'<h3>'+(zh?"常见错误":"Common mistakes")+'</h3><ul>'+mistakes+'</ul><h3>'+(zh?"练习题":"Practice questions")+'</h3><p class="muted-note">'+(zh?"只读复习：显示正确答案，不会重新提交练习或更改进度。":"Read-only review: correct answers are shown. No practice is resubmitted and progress is unchanged.")+'</p>'+practiceHtml+'</div></article>';
-        openDashboardReview(zh?"课程复习":"Lesson review",html);
-      }finally{course=previousCourse;translationLanguage=previousTranslation;}
-    }
-
     function dashboardDailyContentTitle(row) {
       const language=row.language_code||row.learning_language||"en",rawId=String(row.content_id||""),contentId=rawId.startsWith("revision:")?rawId.split(":")[2]:(rawId.split(":")[0]||rawId);
       const catalog=window.SWIFT_DAILY_LEARNING_CONTENT?.[language] || (language==="ms" ? window.SWIFT_MALAY_DAILY_LEARNING : language==="zh" ? window.SWIFT_CHINESE_DAILY_LEARNING : null) || {};
@@ -3192,12 +2936,30 @@ async function completeLesson(x){
           const courseChanged = course !== safeLearningLanguage;
           course = safeLearningLanguage;
           translationLanguage = safeTranslationLanguage;
+          // Keep the lazy feature/content loaders aligned with the account's
+          // hydrated preferences, not only the initial localStorage defaults.
+          window.SWIFT_ACTIVE_COURSE = course;
+          window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
           try { localStorage.setItem(preferenceStorageKey, JSON.stringify({learning_language:course,translation_language:translationLanguage})); } catch {}
           words = dictionaryEntriesFor(course);
           document.getElementById("categoryRow").hidden = isChineseCourse();
           grid.classList.toggle("character-grid", isChineseCourse());
           search.placeholder = isChineseCourse() ? "搜索汉字或拼音（可不标声调）…" : "Search a word...";
           if (courseChanged) { activeLetter=""; activeCategory="all"; activeChineseCategory="all"; onlySaved=false; savedFilter.setAttribute("aria-pressed","false"); savedFilter.textContent="☆ Saved words"; currentPage=1; makeAlphabet(); updateLetterButtons(); render(); }
+        }
+        // The first public Dictionary request may have started with the
+        // localStorage course before the account's saved preference arrived.
+        // Resolve the hydrated course package before rendering account data.
+        try {
+          if (!document.getElementById("dictionaryPage")?.hidden) {
+            await loadDictionaryPackage(course,translationLanguage);
+          } else {
+            await ensureDictionaryPackage(course,translationLanguage);
+            words = dictionaryEntriesFor(course);
+          }
+          if (!stillSameAccount()) return;
+        } catch (error) {
+          console.warn("The account-selected dictionary could not be preloaded; it can be retried from Dictionary.",error);
         }
         selectedAvatar = profileQ.data?.avatar_icon || selectedAvatar || "🐦";
         updateAvatarDisplay();
@@ -3421,7 +3183,7 @@ async function completeLesson(x){
         wrongAnswerList.innerHTML = uniqueWrongQuizAnswers.length
           ? uniqueWrongQuizAnswers.map(item=>{
               const sourceLesson = (lessonData[item.source_difficulty] || []).find(lesson=>lesson.id===item.source_lesson_id);
-              const lessonTitle = sourceLesson ? lessonField(sourceLesson,"title") : "Related lesson";
+              const lessonTitle = sourceLesson ? (translationLanguage === "zh" ? (lessonZh?.[sourceLesson.id]?.title ?? sourceLesson.title) : sourceLesson.title) : "Related lesson";
               const lessonAction = sourceLesson
                 ? '<button type="button" class="secondary-button" data-practice-lesson="'+escapeHTML(item.source_lesson_id)+'" data-practice-difficulty="'+escapeHTML(item.source_difficulty)+'">Review lesson: '+escapeHTML(lessonTitle)+'</button>'
                 : '<span class="muted-note">Related lesson unavailable</span>';
@@ -3444,10 +3206,7 @@ async function completeLesson(x){
       if(!button)return;
       const lessonId=button.dataset.practiceLesson;
       const difficulty=button.dataset.practiceDifficulty;
-      const sourceLesson=(lessonData[difficulty]||[]).find(lesson=>lesson.id===lessonId);
-      if(!sourceLesson)return;
-      ls.difficulty=difficulty;ls.topic="all";
-      openLesson(lessonId);
+      requestFeatureAction("lessons","profile",async()=>{await window.SwiftDictionaryLessons?.openPracticeLesson?.(lessonId,difficulty);});
     });
     document.getElementById("savePreferences").addEventListener("click", async () => {
       if (!supabaseClient || !currentUser) return;
@@ -3493,513 +3252,12 @@ async function completeLesson(x){
     });
 
 
-    // Update 2.4.0 Quiz frontend. All question data and answer keys are served
-    // by authenticated RPCs; the browser never queries the private Quiz tables.
     let quizPageState = { loaded:false, loading:false, userId:null, availability:null, session:null, sessionView:false, result:null, history:[], historyPage:0, saving:false, selectedReviewId:null, returnPage:"quiz", typedAnswersForReview:{} };
     let quizHomeRequestId=0;
     let quizCourseSwitchRequestId=0;
     const quizEl = id => document.getElementById(id);
-    const quizDifficultyLabels = {beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
-    const quizMalaySupport=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.quiz||{};
-    function quizMalayQuestion(q,learningCode){return quizMalaySupport[learningCode||"en"]?.[q?.question_id]||null;}
-    function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
-    function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
-    function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}
-    function quizEffectiveTranslationCode(snapshot){
-      const learningCode=snapshot?.learning_language_code||"en";
-      const savedTranslation=snapshot?.translation_language_code||"en";
-      if(translationLanguage===learningCode)return learningCode;
-      if(translationLanguage==="ms"){
-        const questions=Array.isArray(snapshot?.questions)?snapshot.questions:[];
-        if(questions.length&&questions.every(q=>quizMalayQuestion(q,learningCode)))return "ms";
-      }
-      if(translationLanguage===savedTranslation)return translationLanguage;
-      return savedTranslation;
-    }
-    function quizUpdateTranslationNotice(snapshot){
-      const notice=quizEl("quizTranslationNotice");
-      if(!notice)return;
-      if(!snapshot){notice.hidden=true;return;}
-      const learningCode=snapshot.learning_language_code||"en";
-      const savedTranslation=snapshot.translation_language_code||"en";
-      if(translationLanguage==="ms"&&quizEffectiveTranslationCode(snapshot)==="ms"){
-        notice.textContent="Paparan sokongan Bahasa Melayu tersedia untuk soalan, pilihan jawapan dan penerangan dalam sesi ini.";
-      }else if(translationLanguage===learningCode){
-        notice.textContent=quizT("This Quiz is showing its learning-language text, which is already included in this session.","本次测验正在显示学习语言内容，该内容已包含在当前测验中。");
-      }else if(translationLanguage===savedTranslation){
-        notice.textContent=quizT("This Quiz is using your selected translation, which is included in this session.","本次测验正在使用你选择的翻译语言，该内容已包含在当前测验中。");
-      }else{
-        notice.textContent=quizT("Your requested translation ("+(translationLanguage==="zh"?"Simplified Chinese":translationLanguage==="ms"?"Malay":"English")+") is not included in this Quiz snapshot. This session keeps its original translation; your new preference will apply to the next Quiz. Your current answers and progress are unchanged.","你选择的翻译语言（"+(translationLanguage==="zh"?"简体中文":translationLanguage==="ms"?"马来语":"英语")+"）不包含在本次测验快照中。本次测验会保留原有语言设置；新偏好将在下一次测验生效。当前答案和进度不会改变。");
-      }
-      notice.hidden=false;
-    }
-
     function quizT(en,zh){return translationLanguage==="zh"?zh:en;}
-    function quizTypingT(en,zh,ms){return translationLanguage==="zh"?zh:(translationLanguage==="ms"||course==="ms"?ms:en);}
-    function quizApplyPageTranslation(){
-      const page=quizEl("quizPage");if(!page)return;
-      const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
-      set(".learning-banner .eyebrow","Knowledge check","知识测验");
-      set(".quiz-home-kicker","YOUR NEXT CHALLENGE","开始下一场挑战");
-      set(".quiz-home-hero h2","Choose your challenge","选择你的挑战");
-      set(".quiz-home-hero > div > p:nth-of-type(2)","Build confidence through a focused set of mixed-topic questions. Take your time, move between questions and review every answer when you finish.","通过多主题问题巩固知识。你可以按自己的节奏作答、切换题目，并在完成后查看所有答案。");
-      const benefitLabels=page.querySelectorAll(".quiz-home-benefits span");
-      if(benefitLabels.length===3){benefitLabels[0].textContent=quizT("Untimed sessions","不限时测验");benefitLabels[1].textContent=quizT("Save and resume","保存并继续");benefitLabels[2].textContent=quizT("Full answer review","完整答案复习");}
-      const heroStat=page.querySelector(".quiz-home-hero-stat span");if(heroStat)heroStat.textContent=quizT("questions per session","每场题目数");
-      const sessionLabel=page.querySelector(".quiz-session-label");if(sessionLabel)sessionLabel.textContent=quizT("IN PROGRESS","进行中");
-      set("#quizHeading","Quiz","测验");
-      set(".learning-banner .page-intro",course==="zh"?"Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended. There is no timer.":"Test your understanding with mixed-topic questions. There is no timer and no pass or fail.",course==="zh"?"通过不同主题的问题练习中文。建议使用中文键盘。测验没有计时。":"通过不同主题的问题检验你的理解。测验没有计时，也没有通过或不通过的判定。");
-      set("#quizRefresh","Refresh","刷新");
-      set("#quizChineseUnavailable h2","Quiz is unavailable for this learning language","当前学习语言暂不提供测验");
-      set("#quizChineseUnavailable p","Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.","当前版本尚未提供所选学习语言的测验内容。翻译语言偏好会独立保留。");
-      set("#quizSignedOut h2","Sign in to take a Quiz","登录后开始测验");
-      set("#quizSignedOut p","Your sessions and progress are saved to your account so you can continue later.","测验记录和进度会保存到你的账户，方便稍后继续。");
-      set("#quizSignIn","Sign in","登录");
-      const help=page.querySelector('[data-learning-help="quiz"]');
-      if(help){help.setAttribute("aria-label",quizT("Quiz introduction and FAQs","测验介绍与常见问题"));help.title=quizT("Introduction and FAQs","介绍与常见问题");}
-      set("#quizActiveCard h2","Continue your Quiz","继续测验");
-      set("#quizResume","Resume Quiz","继续测验");
-      set(".quiz-difficulty-heading h2","Choose a difficulty","选择难度");
-      set(".quiz-difficulty-heading > div > p","Each session contains a fixed set of mixed-topic questions.","每次测验包含固定数量的多主题问题。");
-      set(".quiz-allowance-card > div > strong","Daily Quiz allowance","每日测验额度");
-      set("#quizBackHome","← Quiz overview","← 测验总览");
-      set("#quizPrevious","Previous","上一题");
-      set("#quizPrevious","Previous","上一题");
-      set("#quizNext","Next","下一题");
-      set(".quiz-submit-row > p","Your answers are saved as you go. You can change them until you submit.","你的答案会自动保存。提交前可以随时修改。");
-      set("#quizAbandon","Abandon Quiz","放弃测验");
-      set("#quizResultsHome","← Back to Quiz","← 返回测验");
-      const headings=page.querySelectorAll("#quizHome .profile-card h2");
-      if(headings.length>=3)headings[2].textContent=quizT("Quiz history","测验记录");
-      const historyIntro=page.querySelector("#quizHistory")?.closest(".profile-card")?.querySelector(".quiz-section-heading p");
-      if(historyIntro)historyIntro.textContent=quizT("Your completed sessions and scores.","查看已完成的测验和成绩。");
-      const allowance=page.querySelector("#quizAllowanceNote");
-      if(allowance&&!quizPageState.availability)allowance.textContent=quizT("Allowance resets at midnight in your configured timezone.","每日额度会在你设置的时区午夜重置。");
-    }
-    function quizStatus(message, isError=false){const el=quizEl("quizStatus");if(el){el.textContent=message||"";el.classList.toggle("quiz-error",!!isError);}}
-    function quizCall(name,args){if(!supabaseClient||!currentUser)throw new Error("Please sign in to use Quiz.");return supabaseClient.rpc(name,args||{});}
-    function quizAnimateScreen(element){
-      if(!element)return;
-      element.classList.remove("quiz-screen-enter");void element.offsetWidth;
-      element.classList.add("quiz-screen-enter");
-      element.addEventListener("animationend",()=>element.classList.remove("quiz-screen-enter"),{once:true});
-    }
-    function quizShowHome(){
-      quizPageState.sessionView=false;document.body.classList.remove("quiz-focused");
-      const home=quizEl("quizHome"),animate=home.hidden;
-      home.hidden=false;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;
-      quizEl("quizSignedOut").hidden=true;
-      if(animate)quizAnimateScreen(home);
-    }
-    function quizRenderAvailability(data){
-      data=data&&typeof data==="object"?{...data,learning_language_code:data.learning_language_code||course}:data;
-      quizPageState.availability=data;
-      const a=data.allowance||{};
-      if(Number(a.daily_limit)>=2147483647){quizEl("quizAllowanceText").textContent="Unlimited · Staging QA";quizEl("quizAllowanceNote").textContent="Account-specific staging test access. Production limits are unchanged.";}else{quizEl("quizAllowanceText").textContent=quizT((a.remaining_count??0)+" of "+(a.daily_limit??0)+" remaining",(a.remaining_count??0)+" / "+(a.daily_limit??0)+" 今日剩余");quizEl("quizAllowanceNote").textContent=quizT("Plan: "+(data.plan_code||"free")+" · Resets at midnight ("+(data.timezone||"your timezone")+")","方案："+((data.plan_code||"free")==="premium"?"高级方案":"免费方案")+" · 每日额度于 "+(data.timezone||"你的时区")+" 午夜重置");}
-      const active=!!data.active_session_id;
-      quizEl("quizActiveCard").hidden=!active;
-      if(active)quizEl("quizActiveDescription").textContent=quizT("You have an unfinished Quiz. Your saved answers are waiting.","你有一份尚未完成的测验，已保存的答案可继续作答。");
-      const list=data.difficulties||[];
-      const chineseCourse=data.learning_language_code==="zh";
-      const malayCourse=data.learning_language_code==="ms";
-      quizEl("quizDifficultyGrid").innerHTML=list.map(item=>{
-        const label=quizDifficultyLabels[item.difficulty]||item.difficulty;
-        const count=item.difficulty==="beginner"?10:item.difficulty==="intermediate"?15:20;
-        const description=chineseCourse
-          ?(item.difficulty==="beginner"?quizT("Build a foundation in Chinese characters, Pinyin, pronunciation and everyday expressions.","建立汉字、拼音、发音和日常表达的基础。"):item.difficulty==="intermediate"?quizT("Apply Chinese grammar, sentence patterns and common vocabulary in context.","在语境中运用中文语法、句型和常用词汇。"):quizT("Strengthen nuanced vocabulary, complex grammar and natural Chinese expression.","加强对细微词义、复杂语法和自然中文表达的掌握。"))
-          :malayCourse
-            ?(item.difficulty==="beginner"?quizT("Build confidence with everyday Malay vocabulary, greetings and simple sentences.","通过日常马来语词汇、问候语和简单句建立基础。"):item.difficulty==="intermediate"?quizT("Apply Malay affixes, sentence patterns and connected ideas in context.","在语境中运用马来语词缀、句型和衔接表达。"):quizT("Strengthen formal Malay, cohesive writing and evidence-based reasoning.","加强正式马来语、篇章衔接和基于证据的论证。"))
-            :(item.difficulty==="beginner"?quizT("Build confidence with essential vocabulary and the foundations of everyday English.","通过基础词汇和日常英语基础建立信心。"):item.difficulty==="intermediate"?quizT("Apply your knowledge across varied situations, sentence patterns and common expressions.","在不同情境、句型和常见表达中运用所学知识。"):quizT("Stretch your command of English with nuanced vocabulary, complex grammar and demanding contexts.","通过细致词义、复杂语法和高阶语境挑战英语能力。"));
-        const translatedLabel=quizT(label,({beginner:"初级",intermediate:"中级",advanced:"高级"})[item.difficulty]||label);
-        return '<article class="quiz-difficulty-option" data-difficulty="'+quizEscape(item.difficulty)+'" aria-disabled="'+(!item.available)+'"><h3>'+quizEscape(translatedLabel)+'</h3><strong class="quiz-difficulty-count">'+count+quizEscape(quizT(" questions"," 道题"))+'</strong><p>'+quizEscape(description)+'</p><button type="button" class="primary-button" data-quiz-start="'+quizEscape(item.difficulty)+'" '+(!item.available?'disabled':'')+'>'+quizEscape(quizT("Start ","开始")+translatedLabel)+'</button></article>';
-      }).join("");
-      quizEl("quizDifficultyGrid").querySelectorAll("[data-quiz-start]").forEach(button=>{
-        button.addEventListener("click",()=>{if(!button.disabled)quizStart(button.dataset.quizStart);});
-      });
-      quizApplyPageTranslation();
-    }
-    function quizRenderHistory(rows){
-      quizPageState.history=Array.isArray(rows)?rows:[];
-      quizPageState.historyPage=Math.min(quizPageState.historyPage||0,Math.max(0,Math.ceil(quizPageState.history.length/10)-1));
-      const host=quizEl("quizHistory");
-      if(!quizPageState.history.length){host.innerHTML='<p class="muted-note">'+quizEscape(quizT("No completed Quizzes yet. Your results will appear here.","目前还没有已完成的测验。完成测验后，成绩会显示在这里。"))+'</p>';return;}
-      const page=quizPageState.historyPage||0,visible=quizPageState.history.slice(page*10,page*10+10);
-      host.innerHTML=visible.map(row=>{
-        const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":"en-US"):quizT("Completed","已完成");
-        const difficultyLabel=quizT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty);
-        return '<div class="quiz-history-row"><div><strong>'+quizEscape(difficultyLabel)+' · '+quizEscape(row.question_count)+quizEscape(quizT(" questions"," 道题"))+'</strong><small>'+quizEscape(date)+'</small></div><div style="display:flex;align-items:center;gap:12px"><span class="quiz-history-score">'+quizEscape(row.percentage)+'%</span><button type="button" class="secondary-button" data-quiz-review="'+quizEscape(row.session_id)+'">'+quizEscape(quizT("Review","查看"))+'</button></div></div>';
-      }).join("")+(quizPageState.history.length>10?'<div class="quiz-history-pagination">'+(page>0?'<button type="button" class="secondary-button" data-quiz-history-prev>'+quizEscape(quizT("Previous page","上一页"))+'</button>':'')+((page+1)*10<quizPageState.history.length?'<button type="button" class="secondary-button" data-quiz-history-next>'+quizEscape(quizT("Next page","下一页"))+'</button>':'')+'</div>':'');
-      host.querySelector("[data-quiz-history-next]")?.addEventListener("click",()=>{quizPageState.historyPage++;quizRenderHistory(quizPageState.history);});
-      host.querySelector("[data-quiz-history-prev]")?.addEventListener("click",()=>{quizPageState.historyPage=Math.max(0,quizPageState.historyPage-1);quizRenderHistory(quizPageState.history);});
-    }
-    async function quizLoadHome(){
-      if(!currentUser){quizEl("quizSignedOut").hidden=false;quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;quizStatus(quizT("Sign in to access your account's Quiz sessions.","登录后即可查看账户中的测验记录。"));return;}
-      const requestId=++quizHomeRequestId;
-      const requestedCourse=course;
-      quizApplyPageTranslation();
-      quizStatus(quizT("Loading Quiz availability…","正在加载测验可用情况…"));
-      const requestedUserId=currentUser.id;
-      const [availability,history,active]=await Promise.all([
-        quizCall("get_my_quiz_availability"),
-        quizCall("get_my_quiz_history",{p_limit:100}),
-        quizCall("get_my_active_quiz")
-      ]);
-      if(currentUser?.id!==requestedUserId){quizStatus(quizT("Your account changed while the Quiz was loading. Please try again.","账户在测验加载期间发生变化，请重试。"),true);return;}
-      // Ignore responses started for a previous course or superseded by a
-      // newer refresh (for example, rapid en → zh → ms selector changes).
-      if(requestId!==quizHomeRequestId||course!==requestedCourse)return;
-      if(availability.error)throw availability.error;if(history.error)throw history.error;if(active.error)throw active.error;
-      quizRenderAvailability(availability.data||{});
-      quizRenderHistory(history.data||[]);
-      // An overview request may have started before the learner opened a
-      // session or answer review. Never let that stale response replace the
-      // newer in-progress view with the overview.
-      if(quizPageState.result){
-        quizRenderResult(quizPageState.result);
-        quizStatus("");
-        return;
-      }
-      if(quizPageState.sessionView&&quizPageState.session?.session_id){
-        if(active.data?.session_id===quizPageState.session.session_id)quizPageState.session=active.data;
-        quizRenderSession();
-        quizStatus("");
-        return;
-      }
-      quizPageState.session=active.data||null;
-      quizPageState.sessionView=false;
-      quizShowHome();
-      quizStatus("");
-    }
-    function quizCurrentQuestion(){const s=quizPageState.session;return s&&Array.isArray(s.questions)?s.questions[(s.current_position||1)-1]:null;}
-    function quizRenderSession(transitionDirection=null){
-      const s=quizPageState.session;if(!s||!s.questions){quizStatus("The saved Quiz session could not be displayed.",true);return;}
-      quizPageState.sessionView=true;document.body.classList.add("quiz-focused");
-      const sessionWasHidden=quizEl("quizSession").hidden;
-      quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=false;quizEl("quizResults").hidden=true;quizEl("quizSignedOut").hidden=true;
-      if(sessionWasHidden)quizAnimateScreen(quizEl("quizSession"));
-      const pos=Math.min(Math.max(1,Number(s.current_position)||1),s.question_count);
-      const q=s.questions[pos-1];if(!q){quizStatus("Question data is missing from this session.",true);return;}
-      const answered=s.questions.filter(x=>window.SwiftQuizTyping?.isAnswered(x)||x.selected_option_id).length;
-      quizEl("quizSessionDifficulty").textContent=quizT(quizDifficultyLabels[s.difficulty]||s.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[s.difficulty]||s.difficulty);
-      quizEl("quizQuestionCounter").textContent=quizT("Question "+pos+" of "+s.question_count,"第 "+pos+" 题，共 "+s.question_count+" 题");
-      quizEl("quizAnsweredCounter").textContent=quizT(answered+" answered","已作答 "+answered+" 题");
-      quizEl("quizProgressFill").style.width=(answered/s.question_count*100)+"%";
-      const effectiveTranslation=quizEffectiveTranslationCode(s);
-      const showTranslation=effectiveTranslation!==(s.learning_language_code||"en")&&quizTranslationVisible(effectiveTranslation);
-      quizUpdateTranslationNotice(s);
-      const area=quizEl("quizQuestionArea");
-      area.dataset.questionType=q.question_type||"";
-      const chineseTranslationQuestion=q.question_type==="chinese_translation";
-      const typedQuestion=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
-      const topicLabel=q.topic_id?formatTopicName(q.topic_id):quizT("Mixed-topic question","多主题题目");
-      const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,s.learning_language_code):null;
-      const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
-      const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
-      const options=(q.options||[]).map((option,index)=>{
-        const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text;
-        const secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,option,s.learning_language_code):(s.learning_language_code==="zh"?"":(chineseTranslationQuestion?(effectiveTranslation==="en"?option.learning_text:""):(showTranslation?option.translation_text:"")));
-        return '<button type="button" class="quiz-option" data-quiz-option="'+quizEscape(option.id)+'" aria-pressed="'+(q.selected_option_id===option.id)+'"><span class="quiz-option-letter">'+String.fromCharCode(65+index)+'</span><span class="quiz-option-copy"><span>'+quizEscape(primaryText)+'</span>'+(secondaryText?'<small>'+quizEscape(secondaryText)+'</small>':'')+'</span></button>';
-      }).join("");
-      const promptMarkup=typedQuestion?quizEscape(q.prompt_learning).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot" aria-label="missing word">________</span>'):quizEscape(q.prompt_learning);
-      const supportMarkup=typedQuestion?quizEscape(promptSupport).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot" aria-hidden="true">________</span>'):quizEscape(promptSupport);
-      const typedAnswered=window.SwiftQuizTyping?.isAnswered(q)===true;
-      const typedNote=typedAnswered
-        ?quizTypingT("A response is saved, but its text is not restored. Re-enter an answer only if you want to replace it.","已保存作答，但不会恢复原文。如需修改，请重新输入。","Jawapan telah disimpan, tetapi teksnya tidak dipulihkan. Masukkan semula hanya jika mahu menggantikannya.")
-        :quizTypingT("Your response is saved only after you select Save answer. Correctness stays hidden until final submission.","只有选择保存答案后才会保存作答。正确与否会在最终提交前隐藏。","Jawapan hanya disimpan selepas anda memilih Simpan jawapan. Ketepatan dirahsiakan sehingga penghantaran akhir.");
-      const typedPlaceholder=window.SwiftQuizTyping?.isFullSentenceQuestion(q)===true?(s.learning_language_code==="zh"?quizTypingT("Type the complete Chinese sentence","输入完整的中文句子","Taip keseluruhan ayat bahasa Cina"):s.learning_language_code==="ms"?quizTypingT("Type the complete Malay sentence","输入完整的马来语句子","Taip keseluruhan ayat bahasa Melayu"):quizTypingT("Type the complete English sentence","输入完整的英文句子","Taip keseluruhan ayat bahasa Inggeris")):quizTypingT("Type one word or short phrase","输入一个词或短语","Taip satu perkataan atau frasa ringkas");
-      const typedMarkup=typedQuestion
-        ?'<div class="quiz-typed-answer-wrap"><label for="quizTypedAnswer">'+quizTypingT("Your answer","你的答案","Jawapan anda")+'</label><input id="quizTypedAnswer" class="quiz-typed-answer" type="text" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="quizTypedNote" placeholder="'+typedPlaceholder+'" value="'+quizEscape(quizPageState.typedAnswersForReview?.[q.question_id]||'')+'"><p id="quizTypedNote" class="quiz-typed-note" role="status">'+quizEscape(typedNote)+'</p><button type="button" class="quiz-typed-save" data-quiz-typed-save>'+quizTypingT("Save answer","保存答案","Simpan jawapan")+'</button></div>'
-        :'<div class="quiz-options" role="group" aria-label="'+quizEscape(quizT("Answer options","答案选项"))+'">'+options+'</div>';
-      area.innerHTML='<article class="quiz-question-card"><div class="quiz-question-card-head"><span class="quiz-question-index">'+quizT("QUESTION "+pos,"第 "+pos+" 题")+'</span><span class="quiz-question-topic">'+quizEscape(topicLabel)+'</span></div><h2 class="quiz-question-prompt">'+promptMarkup+'</h2>'+(s.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+supportMarkup+'</p>':'')+typedMarkup+'</article>';
-      area.setAttribute("aria-label",typedQuestion?quizT("Question and typed answer","题目与输入答案"):quizT("Question and answer options","题目与答案选项"));
-      area.classList.remove("quiz-transition-next","quiz-transition-previous");
-      if(transitionDirection==="next"||transitionDirection==="previous"){
-        void area.offsetWidth;
-        area.classList.add("quiz-transition-"+transitionDirection);
-        area.addEventListener("animationend",()=>area.classList.remove("quiz-transition-next","quiz-transition-previous"),{once:true});
-      }
-      quizEl("quizPrevious").textContent=quizT("Previous","上一题");
-      quizEl("quizPrevious").disabled=pos<=1||quizPageState.saving;
-      quizEl("quizNext").hidden=pos>=s.question_count;
-      quizEl("quizNext").textContent=quizT("Next","下一题");
-      quizEl("quizNext").disabled=quizPageState.saving;
-      quizEl("quizSubmit").disabled=answered!==s.question_count||quizPageState.saving;
-      quizEl("quizSubmit").textContent=answered===s.question_count?quizT("Submit Quiz","提交测验"):quizT("Answer all questions to submit","请回答所有问题后再提交");
-      quizStatus("");
-    }
-    function quizRefreshVisibleTranslation(){
-      // Session snapshots are immutable. Refresh immediately when the chosen
-      // language is present; otherwise keep the session intact and explain why.
-      quizApplyPageTranslation();
-      // The rendered screen is authoritative: keep an open session open, but
-      // never turn an overview's saved in-progress session into the active view.
-      const sessionIsVisible=!!quizPageState.session&&!quizEl("quizSession").hidden;
-      if(sessionIsVisible){quizPageState.sessionView=true;quizRenderSession();}
-      else if(quizPageState.session){quizPageState.sessionView=false;}
-      if(quizPageState.result) quizRenderResult(quizPageState.result);
-      const snapshot=quizPageState.session||quizPageState.result;
-      if(snapshot) quizUpdateTranslationNotice(snapshot);
-    }
-    async function quizSaveCurrent(position,selected){
-      const s=quizPageState.session,q=quizCurrentQuestion();if(!s||!q)return;
-      quizPageState.saving=true;quizEl("quizSubmit").disabled=true;
-      quizEl("quizPrevious").disabled=true;quizEl("quizNext").disabled=true;
-      try{
-        const typed=window.SwiftQuizTyping?.isTypedQuestion(q)===true;
-        const {data,error}=typed
-          ?await quizCall("set_my_quiz_position",{p_session_id:s.session_id,p_question_id:q.question_id,p_current_position:position})
-          :await quizCall("save_my_quiz_answer",{p_session_id:s.session_id,p_question_id:q.question_id,p_selected_option_id:selected===undefined?q.selected_option_id:selected,p_current_position:position});
-        if(error)throw error;quizPageState.session=data;return data;
-      }catch(error){quizStatus("Your answer could not be saved: "+error.message,true);throw error;}
-      finally{
-        quizPageState.saving=false;
-        const current=quizPageState.session;
-        const currentPosition=Number(current?.current_position)||1;
-        quizEl("quizPrevious").disabled=!current||currentPosition<=1;
-        quizEl("quizNext").disabled=!current||currentPosition>=Number(current.question_count||0);
-      }
-    }
-    async function quizChooseOption(optionId){
-      const s=quizPageState.session,q=quizCurrentQuestion();if(!s||!q||quizPageState.saving)return;
-      q.selected_option_id=optionId;quizRenderSession();
-      try{await quizSaveCurrent(s.current_position,optionId);quizRenderSession();}
-      catch(error){await quizReloadActive();quizStatus("Your answer was not saved. Please check your connection and try again. "+(error.message||""),true);}
-    }
-    async function quizSaveTypedAnswer(){
-      const s=quizPageState.session,q=quizCurrentQuestion(),input=quizEl("quizTypedAnswer");
-      if(!s||!q||!input||quizPageState.saving||!window.SwiftQuizTyping?.isTypedQuestion(q))return;
-      const validation=window.SwiftQuizTyping.validateDraft(input.value);
-      if(!validation.valid){
-        quizStatus(validation.reason==="too-long"?"Keep your answer within 128 Unicode characters.":"Enter an answer before saving.",true);
-        input.focus();return;
-      }
-      quizPageState.saving=true;quizEl("quizSubmit").disabled=true;
-      const pos=Number(s.current_position)||1,submittedAnswer=input.value;
-      let saved=false;
-      try{
-        const {data,error}=await quizCall("save_my_quiz_typed_answer",{
-          p_session_id:s.session_id,p_question_id:q.question_id,p_answer:input.value,p_current_position:pos
-        });
-        if(error)throw error;
-        quizPageState.session=data;quizPageState.typedAnswersForReview={...(quizPageState.typedAnswersForReview||{}),[q.question_id]:submittedAnswer};saved=true;
-      }catch(error){
-        quizStatus("Your answer could not be saved. Please try again.",true);
-      }finally{
-        quizPageState.saving=false;
-        quizRenderSession();
-        if(saved)quizStatus(quizTypingT("Answer has been saved. You can type again to change the answer.","答案已保存。你可以继续输入以更改答案。","Jawapan telah disimpan. Anda boleh menaip semula untuk mengubah jawapan."));
-      }
-    }
-    async function quizReloadActive(){
-      try{const {data,error}=await quizCall("get_my_active_quiz");if(error)throw error;quizPageState.session=data||null;if(data)quizRenderSession();else await quizLoadHome();}
-      catch(error){quizStatus("Could not restore the saved Quiz: "+error.message,true);}
-    }
-    async function quizMove(position){
-      const s=quizPageState.session,q=quizCurrentQuestion();if(!s||!q||quizPageState.saving)return;
-      const next=Math.max(1,Math.min(s.question_count,position));if(next===s.current_position)return;
-      if(window.SwiftQuizTyping?.isTypedQuestion(q)){
-        const draft=quizEl("quizTypedAnswer")?.value||"";
-        if(draft.trim()){quizStatus("Save your typed answer before moving to another question.",true);quizEl("quizTypedAnswer")?.focus();return;}
-      }
-      const direction=next>s.current_position?"next":"previous";
-      try{await quizSaveCurrent(next);quizPageState.session.current_position=next;quizRenderSession(direction);}
-      catch{}
-    }
-    async function quizStart(difficulty){
-      const courseSelector=document.getElementById("courseSelect");
-      const translationSelector=document.getElementById("translationSelect");
-      const requestedCourse=courseSelector.value||course||"en";
-      const requestedTranslation=translationSelector.value||translationLanguage||"en";
-      const requestedUserId=currentUser?.id||null;
-      const warning=requestedTranslation==="zh"?"开始这场测验会立即使用一次每日测验额度。即使之后放弃测验，此额度也不会退还。要继续吗？":"Starting this Quiz will use one daily Quiz allowance immediately. The allowance will not be refunded if you later abandon the session. Continue?";
-      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizT("The confirmation dialog could not be loaded. Please refresh before starting the Quiz.","确认对话框无法加载，请刷新页面后再开始测验。"),true);return;}
-      const confirmed=await window.showLearningAllowanceConfirmation(warning,{confirmLabel:requestedTranslation==="zh"?"开始测验":"Start Quiz",cancelLabel:requestedTranslation==="zh"?"取消":"Cancel"});
-      if(!confirmed)return;
-      if(currentUser?.id!==requestedUserId){quizStatus(quizT("Your account changed while the Quiz was waiting for confirmation. Please try again.","等待确认期间账户发生变化，请重试。"),true);return;}
-      quizPageState.userId=requestedUserId||quizPageState.userId;courseSelector.disabled=true;translationSelector.disabled=true;
-      try{
-        quizStatus(quizT("Preparing your Quiz…","正在准备测验…"));
-        // Course preference writes are queued when the global selector changes.
-        // Wait for the saved course before the server validates Malay Quiz access.
-        if(preferenceWriteQueue)await preferenceWriteQueue;
-        // Malay support is rendered from the local translation pack and does not
-        // change the server's English/Chinese question-bank composition.
-        const serverTranslation=requestedTranslation==="ms"?"en":requestedTranslation;
-        const {data,error}=await quizCall("start_my_quiz",{p_difficulty:difficulty,p_learning_language:requestedCourse,p_translation_language:serverTranslation});if(error)throw error;
-        if(currentUser?.id!==requestedUserId){quizStatus(quizT("Your account changed while the Quiz was loading. Please try again.","账户在测验加载期间发生变化，请重试。"),true);return;}
-        const session=data&&data.session?data.session:data;if(!session||!session.questions)throw new Error("The server did not return a Quiz session.");
-        course=requestedCourse;translationLanguage=requestedTranslation;courseSelector.value=requestedCourse;translationSelector.value=requestedTranslation;
-        document.getElementById("preferenceLearning").value=requestedCourse;document.getElementById("preferenceTranslation").value=requestedTranslation;
-        quizApplyPageTranslation();quizPageState.session=session;quizRenderSession();await quizLoadHistoryAndAvailability();
-      }catch(error){if(currentUser?.id===requestedUserId){await quizLoadHome().catch(()=>{});const message=/Daily Quiz (?:allowance exhausted|start limit reached)/i.test(error.message||"")?quizT("Your daily Quiz allowance is exhausted.","今日测验额度已用完。"):(error.message||"Could not start this Quiz.");quizStatus(message,true);}}
-      finally{courseSelector.disabled=false;translationSelector.disabled=false;}
-    }
-    async function quizSubmit(){
-      const s=quizPageState.session;if(!s||quizPageState.saving)return;
-      const currentQuestion=quizCurrentQuestion();
-      if(window.SwiftQuizTyping?.isTypedQuestion(currentQuestion)&&quizEl("quizTypedAnswer")?.value.trim()){
-        quizStatus("Save your typed answer before submitting the Quiz.",true);quizEl("quizTypedAnswer")?.focus();return;
-      }
-      const missing=s.questions.filter(q=>!(window.SwiftQuizTyping?.isAnswered(q)||q.selected_option_id)).length;
-      if(missing){quizStatus("Please answer all "+missing+" remaining question"+(missing===1?"":"s")+" before submitting.",true);return;}
-      const sessionId=s.session_id,userId=currentUser?.id||null,translationCode=quizEffectiveTranslationCode(s),useChinese=translationCode==="zh";
-      const submitWarning=useChinese
-        ?"确定提交并结束本次测验吗？提交后你可以查看答案，但不能再更改作答。"
-        :"Submit this Quiz and finish your attempt? You can review your answers afterwards, but you cannot change them.";
-      if(typeof window.showLearningAllowanceConfirmation!=="function"){
-        quizStatus(useChinese?"确认对话框无法加载，请刷新页面后再提交。":"The confirmation dialog could not be loaded. Please refresh before submitting.",true);
-        return;
-      }
-      const confirmed=await window.showLearningAllowanceConfirmation(submitWarning,{
-        confirmLabel:useChinese?"提交测验":"Submit Quiz",
-        cancelLabel:useChinese?"继续作答":"Keep answering"
-      });
-      if(!confirmed)return;
-      if(currentUser?.id!==userId||quizPageState.session?.session_id!==sessionId){
-        quizStatus(useChinese?"测验或账户已发生变化，请检查当前测验后再提交。":"The Quiz or account changed while awaiting confirmation. Please check the current session before submitting.",true);
-        return;
-      }
-      try{
-        quizStatus("Submitting your Quiz…");quizPageState.saving=true;
-        const {data,error}=await quizCall("submit_my_quiz",{p_session_id:sessionId});if(error)throw error;
-        quizPageState.saving=false;quizPageState.result=data;quizRenderResult(data);
-        await quizLoadHistoryAndAvailability();
-      }catch(error){quizPageState.saving=false;quizStatus(error.message||"Could not submit the Quiz.",true);}
-    }
-    async function quizLoadHistoryAndAvailability(){
-      try{
-        const [a,h]=await Promise.all([quizCall("get_my_quiz_availability"),quizCall("get_my_quiz_history",{p_limit:20})]);
-        if(!a.error)quizRenderAvailability(a.data||{});if(!h.error)quizRenderHistory(h.data||[]);
-      }catch(error){console.warn("Quiz overview refresh failed:",error.message);}
-    }
-    function quizBuildResultMarkup(data){
-      const score=Number(data.correct_count)||0,total=Number(data.question_count)||0,pct=Number(data.percentage)||0,effectiveTranslation=quizEffectiveTranslationCode(data),showTranslation=effectiveTranslation!==(data.learning_language_code||"en")&&quizTranslationVisible(effectiveTranslation),questions=data.questions||[];
-      const questionCards=questions.map((q,index)=>{
-        const typed=q.question_type==="fill_blank",chineseTranslationQuestion=q.question_type==="chinese_translation";
-        const chosen=q.options?.find(o=>o.id===q.selected_option_id);
-        const isCorrect=typed?q.is_correct===true:!!chosen&&chosen.id===q.correct_option_id;
-        const supportRow=effectiveTranslation==="ms"?quizMalayQuestion(q,data.learning_language_code):null;
-        const promptSupport=effectiveTranslation==="ms"?(supportRow?.promptLearning||""):q.prompt_translation;
-        const explanationSupport=effectiveTranslation==="ms"?(supportRow?.explanationLearning||""):q.explanation_translation;
-        const showPromptSupport=showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion);
-        const opts=(q.options||[]).map((o,i)=>{
-          const correct=o.id===q.correct_option_id,selected=o.id===q.selected_option_id,primaryText=chineseTranslationQuestion?o.translation_text:o.learning_text,secondaryText=effectiveTranslation==="ms"?quizMalayOption(q,o,data.learning_language_code):(chineseTranslationQuestion?(effectiveTranslation==="en"?" · "+o.learning_text:""):(showTranslation?" · "+o.translation_text:""));
-          return '<div class="quiz-review-option '+(correct?'correct':selected?'chosen-wrong':'')+'"><span class="quiz-review-option-letter">'+String.fromCharCode(65+i)+'</span><div class="quiz-review-option-copy"><strong>'+quizEscape(primaryText)+'</strong>'+(data.learning_language_code==="zh"&&o.pinyin?'<small class="quiz-option-pinyin">'+quizEscape(o.pinyin)+'</small>':'')+(secondaryText?'<small>'+quizEscape(secondaryText)+'</small>':'')+'</div><span class="quiz-review-option-status">'+(correct?'✓ Correct':selected?'Your answer':'')+'</span></div>';
-        }).join("");
-        const promptHtml=typed?quizEscape(q.prompt_learning).replace(/\{\{blank\}\}/g,'<span class="quiz-blank-slot">________</span>'):quizEscape(q.prompt_learning);
-        const submittedTypedAnswer=quizPageState.typedAnswersForReview?.[q.question_id];
-        const answerBlock=typed
-          ?'<div class="quiz-review-typed-answer"><strong>Your answer</strong><p>'+quizEscape(submittedTypedAnswer??"Your submitted answer is not available in this browser session.")+'</p></div><div class="quiz-review-typed-answer"><strong>Expected answer</strong><p>'+quizEscape(q.typed_expected_answer||"")+'</p></div>'
-          :'<div class="quiz-review-options">'+opts+'</div>';
-        return '<article class="quiz-review-question"><header class="quiz-review-question-head"><span>QUESTION '+(index+1)+'</span><span class="quiz-review-result-pill '+(isCorrect?'is-correct':'is-incorrect')+'">'+(isCorrect?'Correct':'Review needed')+'</span></header><h3>'+promptHtml+'</h3>'+(data.learning_language_code==="zh"&&q.prompt_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.prompt_pinyin)+'</p>':'')+(showPromptSupport?'<p class="quiz-question-translation">'+quizEscape(promptSupport)+'</p>':'')+answerBlock+'<div class="quiz-review-explanation"><strong>Why this is correct</strong><p>'+quizEscape(q.explanation_learning)+'</p>'+(data.learning_language_code==="zh"&&q.explanation_pinyin?'<p class="quiz-question-pinyin">'+quizEscape(q.explanation_pinyin)+'</p>':'')+(showTranslation?'<p>'+quizEscape(explanationSupport)+'</p>':'')+'</div></article>';
-      }).join("");
-      return '<div class="quiz-review-summary"><div class="quiz-review-heading"><span class="eyebrow">QUIZ COMPLETED</span><h2>Answer review</h2><p>Your answers and the correct explanations are shown below.</p></div><div class="quiz-review-score"><strong>'+pct+'%</strong><span>'+score+' / '+total+' correct</span></div><button type="button" class="secondary-button quiz-review-close-top" data-quiz-review-close aria-label="Close Quiz review" title="Close">×</button></div><div class="quiz-review-list">'+questionCards+'</div>';
-    }
-    function quizRenderResult(data){
-      const resultsWereHidden=quizEl("quizResults").hidden;
-      quizPageState.result=data;quizPageState.sessionView=false;document.body.classList.add("quiz-focused");quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=false;
-      if(resultsWereHidden)quizAnimateScreen(quizEl("quizResults"));
-      quizUpdateTranslationNotice(data);
-      quizEl("quizResultsContent").innerHTML=quizBuildResultMarkup(data);
-      quizEl("quizResultsHome").textContent=quizPageState.returnPage==="profile"?"← Back to Dashboard":"← Back to Quiz";
-      quizEl("quizResults").hidden=false;quizStatus("");
-    }
-    async function quizReview(sessionId,returnPage="quiz"){
-      quizPageState.returnPage=returnPage;
-      try{
-        quizStatus(quizT("Loading answer review…","正在加载答案复习…"));
-        const {data,error}=await quizCall("get_my_quiz_review",{p_session_id:sessionId});if(error)throw error;
-        if(returnPage==="dashboard"){
-          document.body.classList.add("quiz-focused");
-          openDashboardReview(quizT("Quiz review","测验复习"),quizBuildResultMarkup(data));
-          quizStatus("");
-          return;
-        }
-        quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;quizEl("quizSignedOut").hidden=true;
-        quizRenderResult(data);
-      }catch(error){
-        if(returnPage==="dashboard")openDashboardReview(quizT("Quiz review","测验复习"),'<p class="muted-note">'+quizEscape(error.message||"Could not load this Quiz review.")+'</p>');
-        else quizStatus("Could not load this Quiz review: "+error.message,true);
-      }
-    }
-    async function quizAbandon(){
-      const s=quizPageState.session;if(!s)return;
-      if(!confirm("Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today."))return;
-      try{quizStatus("Saving your decision…");const {error}=await quizCall("abandon_my_quiz",{p_session_id:s.session_id});if(error)throw error;quizPageState.session=null;quizPageState.sessionView=false;await quizLoadHome();}
-      catch(error){quizStatus("Could not abandon this Quiz: "+error.message,true);}
-    }
-    async function quizSyncCoursePreferences(){
-      if(!currentUser||!supabaseClient)return;
-      const selectionVersionAtStart=coursePreferenceSelectionVersion;
-      const writesSettled=await Promise.race([
-        preferenceWriteQueue.then(()=>true),
-        new Promise(resolve=>setTimeout(()=>resolve(false),1500))
-      ]);
-      if(!writesSettled||selectionVersionAtStart!==coursePreferenceSelectionVersion)return;
-      const {data,error}=await supabaseClient.from("user_preferences")
-        .select("learning_language,translation_language").eq("user_id",currentUser.id).maybeSingle();
-      if(error)throw error;
-      if(!data||selectionVersionAtStart!==coursePreferenceSelectionVersion)return;
-      const nextCourse=activeLanguage(data.learning_language)?data.learning_language:course;
-      const nextTranslation=activeLanguage(data.translation_language)?data.translation_language:translationLanguage;
-      const courseChanged=course!==nextCourse;
-      course=nextCourse;translationLanguage=nextTranslation;
-      try{localStorage.setItem(preferenceStorageKey,JSON.stringify({learning_language:course,translation_language:translationLanguage}));}catch{}
-      quizEl("courseSelect").value=course;
-      quizEl("translationSelect").value=translationLanguage;
-      quizEl("preferenceLearning").value=course;
-      quizEl("preferenceTranslation").value=translationLanguage;
-      words=isChineseCourse()?chineseWords:englishWords;
-      categoryRow.hidden=isChineseCourse();
-      grid.classList.toggle("character-grid",isChineseCourse());
-      search.placeholder=isChineseCourse()?"搜索汉字或拼音（可不标声调）…":"Search a word...";
-      if(courseChanged){
-        activeLetter="";activeCategory="all";activeChineseCategory="all";onlySaved=false;currentPage=1;
-        savedFilter.setAttribute("aria-pressed","false");savedFilter.textContent="☆ Saved words";
-        search.value="";makeAlphabet();updateLetterButtons();render();
-      }
-    }
-    async function initialiseQuizPage(){
-      if(currentUser)quizPageState.userId=currentUser.id;
-      quizApplyPageTranslation();
-      if(quizPageState.loading)return;quizPageState.loading=true;
-      try{
-        if(!currentUser){quizEl("quizSignedOut").hidden=false;quizEl("quizHome").hidden=true;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;quizStatus("Sign in to access Quiz.");return;}
-        await quizSyncCoursePreferences();
-        applyLearningCourseAvailability();
-        await quizLoadHome();quizPageState.loaded=true;
-      }catch(error){quizStatus("Quiz is not ready on this environment yet. "+(error.message||""),true);}
-      finally{quizPageState.loading=false;}
-    }
-    quizEl("quizRefresh").addEventListener("click",()=>{quizPageState.loaded=false;initialiseQuizPage();});
-    quizEl("quizSignIn").addEventListener("click",()=>{quizEl("menuSignIn").click();});
     quizEl("lessonsSignIn").addEventListener("click",()=>{quizEl("menuSignIn").click();});
-
-    quizEl("quizHistory").addEventListener("click",event=>{const button=event.target.closest("[data-quiz-review]");if(button)quizReview(button.dataset.quizReview);});
-    quizEl("quizResume").addEventListener("click",async()=>{try{const {data,error}=await quizCall("get_my_active_quiz");if(error)throw error;if(!data)throw new Error("No unfinished Quiz was found.");quizPageState.session=data;quizRenderSession();}catch(error){quizStatus(error.message,true);}});
-    quizEl("quizQuestionArea").addEventListener("click",event=>{
-      const typedSave=event.target.closest("[data-quiz-typed-save]");
-      if(typedSave){quizSaveTypedAnswer();return;}
-      const button=event.target.closest("[data-quiz-option]");if(button)quizChooseOption(button.dataset.quizOption);
-    });
-    quizEl("quizPrevious").addEventListener("click",()=>quizMove((quizPageState.session?.current_position||1)-1));
-    quizEl("quizNext").addEventListener("click",()=>quizMove((quizPageState.session?.current_position||1)+1));
-    quizEl("quizSubmit").addEventListener("click",quizSubmit);
-    quizEl("quizAbandon").addEventListener("click",quizAbandon);
-    quizEl("quizBackHome").addEventListener("click",async()=>{quizPageState.sessionView=false;await quizLoadHome();});
-    quizEl("quizResultsContent").addEventListener("click",async event=>{if(event.target.closest("[data-quiz-review-close]")){const returnPage=quizPageState.returnPage||"quiz";quizPageState.result=null;quizPageState.returnPage="quiz";if(returnPage!=="quiz"){showPage(returnPage);return;}await quizLoadHome();}});
-    quizEl("quizResultsHome").addEventListener("click",async()=>{const returnPage=quizPageState.returnPage||"quiz";quizPageState.result=null;quizPageState.returnPage="quiz";if(returnPage!=="quiz"){showPage(returnPage);return;}await quizLoadHome();});
-    window.addEventListener("swift-auth-updated",()=>{
-      const nextUserId=currentUser?.id||null;
-      // Supabase emits INITIAL_SESSION after page load. Do not reset a Quiz
-      // session that the learner has already resumed when that same account's
-      // delayed auth notification arrives. Reset only when identity changes.
-      if(quizPageState.userId===nextUserId)return;
-      document.body.classList.remove("quiz-focused");
-      quizPageState={loaded:false,loading:false,userId:nextUserId,availability:null,session:null,sessionView:false,result:null,history:[],historyPage:0,saving:false,selectedReviewId:null,returnPage:"quiz",typedAnswersForReview:{}};
-      if(location.hash==="#quiz")initialiseQuizPage();
-    });
-
 
     // Update 2.4.0: persistent introductions, contextual FAQs and explicit
     // Chinese-course availability. Dismissals are scoped to the signed-in
@@ -4176,7 +3434,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       quizEl("quizSession").hidden=!showQuizSession||!quizSupported;
       quizEl("quizResults").hidden=!showQuizResults||!quizSupported;
       quizEl("quizSignedOut").hidden=!!currentUser||!quizSupported;
-      quizUpdateTranslationNotice(quizPageState.session||quizPageState.result);
+      if(typeof quizUpdateTranslationNotice==="function")quizUpdateTranslationNotice(quizPageState.session||quizPageState.result);
       const flashcardsSupported=!!window.SWIFT_LANGUAGE_REGISTRY?.supports(course,"flashcards");
       const flashUnavailable=quizEl("flashcardsChineseUnavailable");
       flashUnavailable.hidden=flashcardsSupported;
@@ -4229,8 +3487,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
     }
     document.getElementById("translationSelect").addEventListener("change",()=>{
       applyLearningCourseAvailability();
-      if(!quizEl("lessonDetailPage").hidden&&ls.active)renderLesson(ls.active,true);
-      else renderLessons();
+      window.SwiftDictionaryLessons?.refreshTranslation?.();
       if(typeof initialiseDailyLearning==="function"&&currentUser)initialiseDailyLearning();
     });
     window.addEventListener("swiftdictionary:course-changed",async(event)=>{
@@ -4238,13 +3495,27 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
       const quizWasActive=!quizEl("quizPage").hidden||location.hash==="#quiz";
       const requestedCourse=event.detail?.learningLanguage||quizEl("courseSelect").value||course;
       const quizCourseSwitchRequest=++quizCourseSwitchRequestId;
-      ls.topic="all";
-      if(lessonDetailWasOpen){ls.active=null;ls.typedDrafts=[];ls.practiceLastChecked=[];el("lessonReader").hidden=true;showPage("lessons");}
+      const activePage=Object.entries(pageIds).find(([,id])=>!document.getElementById(id)?.hidden)?.[0]||"dictionary";
+      if(activePage!=="dictionary"){
+        try{await refreshActiveRouteContent();}
+        catch(error){console.warn("Could not load the selected course content:",error);}
+      }
+      if(window.SwiftDictionaryLessons){
+        window.SwiftDictionaryLessons.resetForCourseChange();
+        // A course switch while the Lessons library is open must rebuild its
+        // cards from the newly selected course's catalogue.
+        window.SwiftDictionaryLessons.refreshTranslation();
+      } else ls.topic="all";
+      if(lessonDetailWasOpen)showPage("lessons");
       applyLearningCourseAvailability();
       // A course switch changes the Quiz catalogue, not just its labels.
       // Drop any session/result snapshot tied to the previous course so it
       // cannot keep rendering after the global selector has changed.
       if(quizWasActive){
+        try { await window.SwiftDictionaryFeatureLoader.load("quiz"); }
+        catch (_) { return; } // The route loader owns the inline retry message.
+        if(quizCourseSwitchRequest!==quizCourseSwitchRequestId||
+          (quizEl("quizPage").hidden&&location.hash!=="#quiz"))return;
         quizHomeRequestId++;
         quizPageState.session=null;
         quizPageState.sessionView=false;
@@ -4298,35 +3569,27 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
         }
         return;
       }
-      try{await initialiseLessons();}catch(error){el("lessonStatus").textContent=error.message||"Could not refresh lesson progress.";}
+      if(!lessonDetailWasOpen && !quizEl("lessonsPage").hidden && window.SwiftDictionaryLessons){
+        try{await window.SwiftDictionaryLessons.initialise();}
+        catch(error){el("lessonStatus").textContent=error.message||"Could not refresh lesson progress.";}
+      }
     });
 
     // Resolve the requested route immediately; account initialisation must not
     // redirect signed-out visitors away from public pages such as Quiz.
     showHashPage();
     // Keep the profile route inaccessible to signed-out visitors.
-    window.addEventListener("swiftdictionary:content-packages-ready", () => {
-      words = dictionaryEntriesFor(course);
-      render();
-      if (typeof renderLessons === "function") renderLessons();
-      if (typeof initialiseDailyLearning === "function" && currentUser) initialiseDailyLearning();
-    });
-
-    window.SWIFT_LEGACY_CONTENT_DATA = {
-      en: {
-        dictionary: englishWords,
-        lessons: Object.values(lessonData).flat(),
-        lessonTranslations: lessonZh,
-        quizSource: { learningLanguage:"en", translationLanguage:"zh", sourceFiles:["content/quiz/questions.en-zh.draft.json","content/quiz/curriculum-map.en.json"] },
-        flashcardSource: { type:"dictionary-derived", curatedExpressions:true }
-      },
-      zh: {
-        dictionary: chineseWords,
-        lessons: Object.values(chineseLessonData).flat(),
-        quizSource: { learningLanguage:"zh", translationLanguage:"en", sourceFiles:["content/quiz/questions.zh-en.draft.json","content/quiz/curriculum-map.zh.json"] },
-        flashcardSource: { type:"curated-bank", source:"data/chinese-flashcards.js" }
+    window.addEventListener("swiftdictionary:content-package-ready", event => {
+      const detail = event.detail || {};
+      if (detail.feature === "dictionary") updateLegacyDictionaryHandles(detail.languageCode);
+      if (detail.feature === "lessons") {
+        if (detail.languageCode === "en") {
+          lessonData = window.SWIFT_ENGLISH_LESSONS || {};
+          lessonZh = window.SWIFT_ENGLISH_LESSON_TRANSLATIONS || {};
+        }
+        window.SwiftDictionaryLessons?.onContentPackagesReady?.();
       }
-    };
+    });
 
     initAccount().then(() => showHashPage()).catch(error => {
       document.getElementById("accountStatus").textContent = `Account initialization failed: ${error.message}`;
@@ -4338,32 +3601,10 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
 
   </script>
 
-  <script src="data/english-lessons-expansion.js?v=3.0.0"></script>
-  <script src="data/languages/malay-dictionary.js?v=3.0.0"></script>
-  <script src="data/malay-lessons.js?v=3.0.0-p2"></script>
-  <script src="data/malay-lessons-expansion-02.js?v=3.0.0-p2"></script>
-  <script src="data/malay-lessons-expansion-03.js?v=3.0.0-p3"></script>
-  <script src="data/malay-lessons-expansion-04.js?v=3.0.0-p4"></script>
-  <script src="data/malay-lessons-expansion-05.js?v=3.0.0-p5"></script>
-  <script src="data/malay-lessons-expansion-06.js?v=3.0.0-p6"></script>
-  <script src="data/malay-lessons-expansion-07.js?v=3.0.0-p7"></script>
-  <script src="data/malay-lessons-expansion-08.js?v=3.0.0-p8"></script>
-  <script src="data/typing/lesson-typed-practices.js?v=3.1.0-p6"></script>
-  <script src="data/typing/lesson-typed-translations.js?v=3.1.0-p5"></script>
-  <script src="data/malay-daily-learning.js?v=3.0.0-p1"></script>
-  <script src="daily-learning.js?v=3.0.0-ms3"></script>
-  <script src="permanent-lesson-confirmation.js?v=2.8.0-r1"></script>
-  <script src="data/chinese-flashcards.js?v=2.8.0-draft3"></script>
-  <script src="data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"></script>
-  <script src="data/languages/malay-flashcard-translations.js?v=3.0.0-ms3"></script>
-  <script src="flashcards.js?v=3.0.0-ms31"></script>
-  <script src="js/core/legacy-content-bootstrap.js?v=3.0.0-ms3"></script>
   <script src="account-deletion.js?v=2.6.0-r4"></script>
-  <script src="english-category-filters.js?v=2.9.0-p3"></script>
-  <script src="malay-category-filters.js?v=3.0.0"></script>
   <script src="premium-plan.js?v=2.9.0-p3"></script>
-  <script src="favorite-collections.js?v=2.9.1"></script>
-  <script src="release-notes.js?v=3.1.0-r2"></script>
+
+  <script src="release-notes.js?v=3.2.0-r1"></script>
 <div id="preferenceRefreshToast" class="preference-refresh-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

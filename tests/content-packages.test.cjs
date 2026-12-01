@@ -1,7 +1,10 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
+const fs=require("node:fs");
 global.window={};
 require("../js/core/language-registry.js");
+require("../js/core/content-contracts.js");
+require("../js/core/translation-registry.js");
 require("../js/core/content-packages.js");
 const packages=window.SWIFT_CONTENT_PACKAGES;
 
@@ -32,4 +35,50 @@ test("lesson and Daily Learning records retain source identity and difficulty me
  assert.equal(p.lessons.permanent[0].difficulty,"beginner");
  assert.equal(p.lessons.permanent[0].legacySource,lesson);
  assert.equal(p.dailyLearning.topics[0].legacySource,daily);
+});
+
+test("incremental package merges reuse unchanged feature records to limit allocations",()=>{
+ packages.remove("en");
+ const first=packages.createPackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{
+   dictionary:{entries:[{word:"water",definition:"A clear liquid."}]},
+   lessons:{permanent:[{id:"en.lesson.1",title:"Basics"}]},
+   dailyLearning:{topics:[{id:"en.daily.1",title:"Daily"}]}
+  }
+ });
+ const second=packages.mergePackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{flashcards:{source:{type:"test"},cards:[{id:"card-1"}]}}
+ });
+ assert.strictEqual(second.dictionary,first.dictionary);
+ assert.strictEqual(second.lessons,first.lessons);
+ assert.strictEqual(second.dailyLearning,first.dailyLearning);
+ assert.notStrictEqual(second.flashcards,first.flashcards);
+ assert.equal(second.flashcards.cards.length,1);
+
+ const third=packages.mergePackage({
+  languageCode:"en",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[{id:"en.lesson.2",title:"More"}]}}
+ });
+ assert.strictEqual(third.dictionary,second.dictionary);
+ assert.strictEqual(third.flashcards,second.flashcards);
+ assert.notStrictEqual(third.lessons,second.lessons);
+ assert.equal(third.lessons.permanent[0].id,"en.lesson.2");
+});
+
+test("same-language lesson targets skip self-translation registration",()=>{
+ const translations={"en.lesson.one":{title:"Translated title"}};
+ const same=packages.createPackage({
+  languageCode:"en",translationLanguageCode:"en",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[],translations}}
+ });
+ assert.equal(same.lessons.translations.length,0);
+ assert.strictEqual(same.lessons.legacyTranslations,translations);
+ const changed=packages.mergePackage({
+  languageCode:"en",translationLanguageCode:"zh",contentVersion:"u3.2-test",
+  content:{lessons:{permanent:[],translations}}
+ });
+ assert.equal(changed.lessons.translations.length,1);
+ assert.equal(window.SWIFT_TRANSLATION_REGISTRY.get("en.lesson.one","en","zh").content.title,"Translated title");
 });

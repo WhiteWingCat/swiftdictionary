@@ -1,0 +1,55 @@
+name: SwiftDictionary U3.2 Production Runtime Diagnostic
+
+on:
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - .github/workflows/u3-2-production-runtime-diagnostic.yml
+      - scripts/performance/capture-feature-memory.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-production-runtime-diagnostic
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    name: Read-only production runtime diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+
+      - name: Confirm production is reachable
+        run: curl -fsS https://swiftdictionary.pages.dev/ -o /dev/null
+
+      - name: Capture production runtime and memory metrics
+        env:
+          SWIFT_URL: https://swiftdictionary.pages.dev/
+          OUTPUT_PATH: production-runtime-diagnostic.json
+        run: node scripts/performance/capture-feature-memory.cjs
+
+      - name: Upload production diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-production-runtime-diagnostic
+          path: production-runtime-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 30

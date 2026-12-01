@@ -55,6 +55,7 @@ test("switching to Chinese keeps the existing character-only catalogue isolated"
   await expect(page.locator("#count")).toHaveText("1316 words");
 
   await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
   const chineseCountText = await page.locator("#count").textContent();
   const chineseCount = Number((chineseCountText || "").match(/^\d+/)?.[0] || 0);
   expect(chineseCount).toBeGreaterThan(200);
@@ -68,6 +69,8 @@ test("switching to Chinese keeps the existing character-only catalogue isolated"
 
 test("English permanent lesson expansion adds three translated, practice-ready lessons", async ({ page }) => {
   await page.goto("/");
+  await page.locator('[data-page="lessons"]').click();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons"))).toBe(true);
   const catalogue = await page.evaluate(() => {
     const data = eval("lessonData");
     const zh = eval("lessonZh");

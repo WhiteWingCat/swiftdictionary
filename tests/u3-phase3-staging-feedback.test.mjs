@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 import vm from "node:vm";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const quiz=read("quiz.js");
 test("Malay target option is available for English and Chinese courses, not as a self-translation",()=>{
  const html=read("index.html");
  assert.match(html,/const available=activeLearningCode!=="ms"/);
@@ -20,8 +21,9 @@ test("Malay daily activity resolves structured multilingual prompts, options and
  assert.match(js,/function dailyQuestionExplanation\(question\)/);
 });
 test("Malay lesson history review resolves the Malay lesson catalogue",()=>{
+ const lessons=read("lessons.js");
  const html=read("index.html");
- assert.match(html,/targetCourse\s*===\s*["']ms["'][\s\S]{0,100}SWIFT_MALAY_LESSONS\?\.\[difficulty\]/);
+ assert.match(lessons,/targetCourse\s*===\s*["']ms["'][\s\S]{0,100}SWIFT_MALAY_LESSONS\?\.\[difficulty\]/);
  assert.match(html,/dashboardLanguageLabel\(code\)/);
 });
 test("Quiz unavailable copy is generic and capability-driven",()=>{
@@ -55,27 +57,29 @@ test("Malay Daily Topic and Application catalogue metadata mirrors all 120 live 
 });
 
 test("English and Chinese Lessons retain their learning-language text and show Malay support alongside it",()=>{
- const html=read("index.html");
- assert.match(html,/const lessonMsTextLookup=new Map\(\)/);
- assert.match(html,/function indexLessonSupportText\(source,support\)/);
- assert.match(html,/lessonMsTextLookup\.get\(value\)/);
- assert.match(html,/lessonMsTextLookup\.get\(value\.zh\)/);
- assert.match(html,/lessonZh\[x\.id\]\?\.practices/);
- assert.match(html,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
- assert.match(html,/q:practiceValue\(q\.q,translated\?\.q\)/);
-  assert.match(html,/lessonMsPractice\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
-  assert.match(html,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
- assert.match(html,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
+ const lessons=read("lessons.js");
+ assert.match(lessons,/const lessonMsTextLookup=new Map\(\)/);
+ assert.match(lessons,/function indexLessonSupportText\(source,support\)/);
+ assert.match(lessons,/lessonMsTextLookup\.get\(value\)/);
+ assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
+ assert.match(lessons,/lessonZh\[x\.id\]\?\.practices/);
+ assert.match(lessons,/lessonMsPractice\(\)\[isChineseCourse\(\)\?"zh":"en"\]\?\.\[x\.id\]/);
+ assert.match(lessons,/q:practiceValue\(q\.q,translated\?\.q\)/);
+ assert.match(lessons,/translations:\{\.\.\.\(source\.translations\|\|\{\}\),ms:translated\}/);
+ assert.match(lessons,/options:order\.map\(j=>practiceValue\(q\.options\[j\],translated\?\.options\?\.\[j\]\)\)/);
 });
 test("Malay lesson practice and English/Chinese Quiz support packs are wired into the reader and answer review",()=>{
  const html=read("index.html");
- assert.match(html,/<script src="data\/languages\/malay-learning-support-translations\.js\?v=3\.1\.0-p3"><\/script>/);
- assert.match(html,/quizTranslationVisible\(code\)\{return code === "zh" \|\| code === "en" \|\| code === "ms";\}/);
- assert.match(html,/quizMalayQuestion\(q,learningCode\)/);
- assert.match(html,/quizMalayOption\(q,option,learningCode\)/);
- assert.match(html,/quizMalayOption\(q,o,data\.learning_language_code\)/);
- assert.match(html,/explanationSupport=effectiveTranslation==="ms"\?\(supportRow\?\.explanationLearning/);
- assert.match(html,/serverTranslation=requestedTranslation==="ms"\?"en":requestedTranslation/);
+ const contentLoader=read("js/core/content-loader.js");
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/languages\/malay-learning-support/);
+ assert.match(contentLoader,/malay-learning-support-quiz\.js/);
+ assert.match(contentLoader,/malay-learning-support-overrides\.js/);
+ assert.match(quiz,/quizTranslationVisible\(code\)\{return code === "zh" \|\| code === "en" \|\| code === "ms";\}/);
+ assert.match(quiz,/quizMalayQuestion\(q,learningCode\)/);
+ assert.match(quiz,/quizMalayOption\(q,option,learningCode\)/);
+ assert.match(quiz,/quizMalayOption\(q,o,data\.learning_language_code\)/);
+ assert.match(quiz,/explanationSupport=effectiveTranslation==="ms"\?\(supportRow\?\.explanationLearning/);
+ assert.match(quiz,/serverTranslation=requestedTranslation==="ms"\?"en":requestedTranslation/);
  const generator=read("scripts/content/generate-malay-learning-support.py");
  assert.match(generator,/"lessons":\{"en":\{\},"zh":\{\}\}/);
  assert.match(generator,/"quiz":\{"en":\{\},"zh":\{\}\}/);
@@ -83,9 +87,13 @@ test("Malay lesson practice and English/Chinese Quiz support packs are wired int
 });
 test("Flashcards derive Malay support from authored dictionary translations and avoid blank translated cards",()=>{
  const html=read("index.html");
- const support=html.indexOf('<script src="data/languages/malay-flashcard-translations.js');
- const flash=html.indexOf('<script src="flashcards.js');
- assert.ok(support>=0&&flash>support,"Malay Flashcard support translations must load before Flashcards");
+ const loader=read("js/core/content-loader.js");
+ const featureLoader=read("js/core/feature-loader.js");
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/languages\/malay-flashcard-translations\.js/);
+ assert.match(loader,/malay-learning-support-flashcards\.js/);
+ assert.match(loader,/malay-flashcard-translations\.js/);
+ assert.match(featureLoader,/flashcards:[\s\S]{0,180}flashcards\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']flashcards\.js/);
  const js=read("flashcards.js");
  assert.match(js,/function addMalayFlashcardSupport\(items,language,\{allowDictionaryFallback=true\}=\{\}\)/);
  assert.match(js,/SWIFT_FLASHCARD_MALAY_SUPPORT/);

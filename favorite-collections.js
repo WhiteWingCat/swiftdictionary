@@ -17,6 +17,7 @@
   let overlay = null;
   let currentCollection = null;
   let realtimeChannel = null;
+  let booted = false;
   let refreshSequence = 0;
   const expandedCollectionIds = new Set();
   const collectionLoadSequence = new Map();
@@ -851,6 +852,8 @@
   }
 
   function boot() {
+    if (booted) return;
+    booted = true;
     bindFolderDragListeners();
     client = getClient();
     activeUser = getUser() || null;
@@ -884,6 +887,5 @@
     bindSync();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
-  else boot();
+  window.initialiseFavoriteCollections = boot;
 })();

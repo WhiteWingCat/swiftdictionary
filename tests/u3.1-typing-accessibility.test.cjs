@@ -3,29 +3,31 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
+const lessons = fs.readFileSync("lessons.js", "utf8");
+const quiz = fs.readFileSync("quiz.js", "utf8");
 const lessonCss = fs.readFileSync("lessons-ui.css", "utf8");
 const releaseJs = fs.readFileSync("release-notes.js", "utf8");
 
 test("Lesson typing inputs have accessible names, labelled question groups and live feedback", () => {
-  assert.ok(html.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
-  assert.ok(html.includes(`class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">`));
-  assert.match(html, /<input class="lesson-typed-answer"[^>]*aria-label=/s);
-  assert.ok(html.includes(`aria-describedby="lessonTypedFeedback'+i+'"`));
-  assert.ok(html.includes(`id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"`));
-  assert.match(html, /check-lesson-typed-answer" type="button"/);
+  assert.ok(lessons.includes(`class="lesson-question lesson-typed-question" data-typed-question="'+i+'" role="group" aria-labelledby="lessonTypedQuestionTitle'+i+'">`));
+  assert.ok(lessons.includes(`class="lesson-question-title" id="lessonTypedQuestionTitle'+i+'">`));
+  assert.match(lessons, /<input class="lesson-typed-answer"[^>]*aria-label=/s);
+  assert.ok(lessons.includes(`aria-describedby="lessonTypedFeedback'+i+'"`));
+  assert.ok(lessons.includes(`id="lessonTypedFeedback'+i+'" role="status" aria-live="polite"`));
+  assert.match(lessons, /check-lesson-typed-answer" type="button"/);
 });
 
 test("Quiz typing input has a programmatic label and an announced save/status message", () => {
-  assert.match(html, /<label for="quizTypedAnswer">/);
-  assert.match(html, /id="quizTypedAnswer" class="quiz-typed-answer"/);
-  assert.match(html, /aria-describedby="quizTypedNote"/);
-  assert.match(html, /id="quizTypedNote" class="quiz-typed-note" role="status"/);
+  assert.match(quiz, /<label for="quizTypedAnswer">/);
+  assert.match(quiz, /id="quizTypedAnswer" class="quiz-typed-answer"/);
+  assert.match(quiz, /aria-describedby="quizTypedNote"/);
+  assert.match(quiz, /id="quizTypedNote" class="quiz-typed-note" role="status"/);
   assert.match(html, /id="quizStatus" class="muted-note" role="status" aria-live="polite"/);
-  assert.match(html, /quiz-typed-save" data-quiz-typed-save/);
-  assert.match(html, /Answer has been saved\. You can type again to change the answer\./);
-  assert.match(html, /答案已保存。你可以继续输入以更改答案。/);
-  assert.match(html, /Jawapan telah disimpan\. Anda boleh menaip semula untuk mengubah jawapan\./);
-  assert.match(html, /quizStatus\(quizTypingT\("Answer has been saved/);
+  assert.match(quiz, /quiz-typed-save" data-quiz-typed-save/);
+  assert.match(quiz, /Answer has been saved\. You can type again to change the answer\./);
+  assert.match(quiz, /答案已保存。你可以继续输入以更改答案。/);
+  assert.match(quiz, /Jawapan telah disimpan\. Anda boleh menaip semula untuk mengubah jawapan\./);
+  assert.match(quiz, /quizStatus\(quizTypingT\("Answer has been saved/);
 });
 
 test("Typing controls retain visible keyboard focus and reduced-motion support", () => {
@@ -37,7 +39,7 @@ test("Typing controls retain visible keyboard focus and reduced-motion support",
 });
 
 test("Typed-answer controls do not use implicit form submission", () => {
-  const quizRender = html.slice(html.indexOf("function quizRenderSession"), html.indexOf("function quizRefreshVisibleTranslation"));
+  const quizRender = quiz.slice(quiz.indexOf("function quizRenderSession"), quiz.indexOf("function quizRefreshVisibleTranslation"));
   assert.ok(quizRender.includes('type="text"'));
   assert.ok(quizRender.includes('type="button"'));
   assert.ok(!quizRender.includes("<form"));

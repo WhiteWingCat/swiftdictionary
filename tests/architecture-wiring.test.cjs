@@ -12,25 +12,47 @@ test("application loads registry, contracts, translation registry and adapters b
   'js/core/content-contracts.js',
   'js/core/translation-registry.js',
   'js/languages/adapters.js',
+  'js/core/dictionary-search-index.js',
   'js/core/content-packages.js'
  ];
  let previous=-1;
  for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
 });
 
-test("legacy content bootstrap runs after language content sources and daily learning",()=>{
+test("selected-language content is loaded on demand instead of through eager data script tags",()=>{
  const html=read("index.html");
- const sources=["data/languages/english-dictionary.js","data/languages/chinese-dictionary.js","data/languages/english-lessons.js","data/languages/malay-lesson-translations.js","daily-learning.js","data/chinese-flashcards.js","data/languages/malay-flashcard-translations.js","flashcards.js","js/core/legacy-content-bootstrap.js"];
+ const featureLoader=read("js/core/feature-loader.js");
+ const contentLoader=read("js/core/content-loader.js");
+ const ordered=[
+  'js/core/content-packages.js',
+  'js/core/content-loader.js',
+  'js/core/feature-loader.js'
+ ];
  let previous=-1;
- for(const source of sources){
-  // Match the actual script element, not an earlier metadata reference in inline code.
-  const position=html.indexOf('<script src="'+source);
-  assert.ok(position>previous,source+" must load after its dependencies");
-  previous=position;
- }
- assert.ok(html.includes("SWIFT_LEGACY_CONTENT_DATA"));
+ for(const script of ordered){const position=html.indexOf(script);assert.ok(position>previous,script+" must load in dependency order");previous=position;}
+ assert.doesNotMatch(html,/<script[^>]+src=["']data\/[^"']+["']/i);
+ assert.doesNotMatch(html,/<script[^>]+src=["'](?:english-category-filters|malay-category-filters)\.js/i);
+ assert.doesNotMatch(html,/legacy-content-bootstrap|SWIFT_LEGACY_CONTENT_DATA|content-packages-ready/);
+ assert.match(contentLoader,/dictionary:\s*Object\.freeze\(\{/);
+ assert.match(contentLoader,/lessons:\s*Object\.freeze\(\{/);
+ assert.match(contentLoader,/dailyLearning:\s*Object\.freeze\(\{/);
+ assert.match(contentLoader,/function assetsFor\(/);
+ assert.match(contentLoader,/feature === "flashcards"/);
+ assert.match(contentLoader,/malay-dictionary-translations-/);
+ assert.match(contentLoader,/malay-learning-support-flashcards\.js/);
+ assert.match(featureLoader,/dailyLearning:[\s\S]{0,220}contentFeature:\s*"dailyLearning"/);
+ assert.match(featureLoader,/lessons:[\s\S]{0,700}contentFeature:\s*"lessons"/);
+ assert.match(featureLoader,/quiz:[\s\S]{0,180}contentFeature:\s*"quiz"/);
+ assert.match(featureLoader,/flashcards:[\s\S]{0,180}contentFeature:\s*"flashcards"/);
+ assert.match(featureLoader,/contentLoader\.ensure\(languageCode, definition\.contentFeature, translationCode\)/);
+ assert.match(featureLoader,/requestKey = \[featureName, languageCode, translationCode\]/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']quiz-typing-practice\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lesson-typing-practice\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']permanent-lesson-confirmation\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lessons\.js/);
+ assert.doesNotMatch(html,/<script[^>]+src=["']lesson-topic-highlights\.js/);
+ assert.match(html,/requestFeatureForPage\("lessons"/);
 });
-
 test("English, Chinese and Phase 3 Malay manifests expose only implemented capabilities",()=>{
  const en=JSON.parse(read("content/languages/en/manifest.json"));
  const zh=JSON.parse(read("content/languages/zh/manifest.json"));

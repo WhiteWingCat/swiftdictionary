@@ -1,4 +1,4 @@
-name: SwiftDictionary U3.1 Quiz typing integration regression
+name: SwiftDictionary Architecture and Browser Regression
 
 on:
   push:
@@ -9,22 +9,31 @@ on:
       - feature/update-3.1-phase-5-content
       - fix/update-3.1.1-daily-application-reader
       - fix/update-3.1.2-cross-language-daily-session
+      - perf/u3.2-feature-splitting
     paths:
       - "index.html"
       - "age-gate.js"
-      - "tests/browser/u3-1-age-gate.spec.js"
+      - "tests/browser/**"
       - "build.sh"
       - "lessons-ui.css"
       - "daily-learning.js"
+      - "lessons.js"
+      - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
       - "lesson-typing-practice.js"
       - "quiz-typing-practice.js"
+      - "quiz.js"
       - "supabase/migrations/**"
       - "js/**"
       - "data/**"
       - "content/**"
       - "scripts/content/**"
+      - "tests/browser/**"
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
+      - "tests/cloudflare-build-routing.sh"
+      - "tests/update-2-5-0/**"
+      - "tests/performance/**"
       - ".github/workflows/u3-phase1-validation.yml"
   pull_request:
     branches:
@@ -32,15 +41,23 @@ on:
     paths:
       - "index.html"
       - "daily-learning.js"
+      - "lessons.js"
+      - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
       - "build.sh"
       - "lessons-ui.css"
       - "lesson-typing-practice.js"
+      - "quiz-typing-practice.js"
+      - "quiz.js"
       - "js/**"
       - "data/**"
       - "content/**"
       - "scripts/content/**"
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
+      - "tests/cloudflare-build-routing.sh"
+      - "tests/update-2-5-0/**"
+      - "tests/performance/**"
       - ".github/workflows/u3-phase1-validation.yml"
   workflow_dispatch:
 
@@ -68,15 +85,22 @@ jobs:
           node --check age-gate.js
           node --check release-notes.js
           node --check lesson-typing-practice.js
+          node --check lessons.js
+          node --check permanent-lesson-confirmation.js
+          node --check lesson-topic-highlights.js
           node --check quiz-typing-practice.js
           node --check data/typing/lesson-typed-practices.js
           node --check data/typing/lesson-typed-translations.js
           node --check js/core/language-registry.js
           node --check js/core/content-contracts.js
           node --check js/core/content-packages.js
-          node --check js/core/legacy-content-bootstrap.js
           node --check js/core/translation-registry.js
           node --check js/core/dictionary-translation-overlay.js
+          node --check js/core/feature-loader.js
+          node --check quiz.js
+          node --check js/core/ui-notifications.js
+          node --check flashcards.js
+          node --check favorite-collections.js
           node --check scripts/content/export-malay-translation-input.cjs
           node --check scripts/content/validate-malay-dictionary-translations.cjs
           node --check scripts/content/validate-malay-learning-support.cjs
@@ -84,7 +108,7 @@ jobs:
           node scripts/content/validate-malay-dictionary-translations.cjs
           node scripts/content/export-malay-learning-support-input.cjs
           node scripts/content/validate-malay-learning-support.cjs
-          bash tests/cloudflare-build-routing.sh
+          bash -x tests/cloudflare-build-routing.sh
           node --check js/languages/adapters.js
           node --check data/languages/malay-dictionary.js
           node --check data/languages/malay-learning-support-translations.js
@@ -97,6 +121,10 @@ jobs:
           node --check data/malay-daily-learning.js
           node --check daily-learning.js
           node --check scripts/content/validation-core.mjs
+      - name: Validate Flashcards static and compatibility checks
+        run: node tests/update-2-5-0/check-flashcards-page.mjs
+      - name: Report Dictionary search microbenchmark (informational)
+        run: node tests/performance/benchmark-dictionary-search.mjs
       - name: Validate Lesson typing interaction
         run: node --test tests/lesson-typing-practice.test.cjs
       - name: Validate secure Quiz typing integration
@@ -107,9 +135,9 @@ jobs:
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
 
   age-gate-browser:
-    name: Chromium 16+ age-gate accessibility and account-flow tests
+    name: Full Chromium browser and Flashcards regression
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -122,7 +150,19 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install chromium
-      - name: Run 16+ age-gate browser tests
+      - name: Run the complete Chromium browser regression suite
         env:
           CI: "true"
-        run: npx playwright test tests/browser/u3-1-age-gate.spec.js --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test --config=playwright.config.js --workers=1 --retries=0
+      - name: Repeat the Flashcards home styling regression ten times
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --grep "Flashcards home panels match Lessons and Quiz styling" --config=playwright.config.js --workers=1 --retries=0 --repeat-each=10
+      - name: Upload Playwright failure context
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-2-playwright-failure-context
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 7

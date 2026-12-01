@@ -1,0 +1,22 @@
+# HTML routes must revalidate after each Pages deployment.
+/
+  Cache-Control: no-cache, must-revalidate
+/*.html
+  Cache-Control: no-cache, must-revalidate
+
+# Versioned JavaScript, CSS and public content scripts may be cached immutably.
+# The single splat in each pattern includes nested paths (for example /js/core
+# and /data/languages). Avoid overlapping patterns so Cache-Control is not
+# emitted more than once on the same response.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+# Supabase client configuration is generated per Pages environment and is
+# intentionally unversioned. Never cache it in a browser.
+/supabase-config.js
+  ! Cache-Control
+  Cache-Control: no-store

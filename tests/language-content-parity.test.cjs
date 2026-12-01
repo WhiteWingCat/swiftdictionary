@@ -37,6 +37,29 @@ test("English and Chinese lesson catalogues preserve audited lesson totals",()=>
  assert.equal(new Set(chinese.map(x=>x.id)).size,17);
 });
 
+test("generated Malay Dictionary and learning-support slices preserve the canonical source payloads",()=>{
+ const loadIsolated=files=>{
+  const isolated={window:{}};
+  vm.createContext(isolated);
+  for(const file of files)vm.runInContext(read(file),isolated,{filename:file});
+  return isolated.window;
+ };
+ const dictionarySource=loadIsolated(["data/languages/malay-dictionary-translations.js"]).SWIFT_DICTIONARY_MS_TRANSLATIONS;
+ const dictionarySlices=loadIsolated([
+  "data/languages/malay-dictionary-translations-en.js",
+  "data/languages/malay-dictionary-translations-zh.js"
+ ]).SWIFT_DICTIONARY_MS_TRANSLATIONS;
+ assert.deepEqual(JSON.parse(JSON.stringify(dictionarySlices)),JSON.parse(JSON.stringify(dictionarySource)));
+
+ const supportSource=loadIsolated(["data/languages/malay-learning-support-translations.js"]).SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS;
+ const supportSlices=loadIsolated([
+  "data/languages/malay-learning-support-lessons.js",
+  "data/languages/malay-learning-support-quiz.js",
+  "data/languages/malay-learning-support-flashcards.js"
+ ]).SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS;
+ assert.deepEqual(JSON.parse(JSON.stringify(supportSlices)),JSON.parse(JSON.stringify(supportSource)));
+});
+
 test("Chinese Daily Learning and Flashcard source counts remain unchanged and draft status is preserved",()=>{
  vm.runInContext(read("data/chinese-daily-learning.js"),context);
  const daily=context.window.SWIFT_CHINESE_DAILY_LEARNING;

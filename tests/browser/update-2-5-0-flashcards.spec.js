@@ -18,22 +18,7 @@ async function openMockFlashcards(page) {
 });
   await page.route("**/supabase-config.js", route => route.fulfill({
     status: 200, contentType: "application/javascript",
-    body: `
-      window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };
-      const loadFavoriteCollections = () => {
-        if (document.getElementById("swiftFavoriteCollectionsScript")) return;
-        const script = document.createElement("script");
-        script.id = "swiftFavoriteCollectionsScript";
-        script.src = "favorite-collections.js?v=2.9.0-p4-r4";
-        script.defer = true;
-        document.head.appendChild(script);
-      };
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadFavoriteCollections, { once: true });
-      } else {
-        loadFavoriteCollections();
-      }
-    `
+    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
   }));
   await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
     status: 200, contentType: "application/javascript",
@@ -150,6 +135,8 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await expect(page.locator("#dashboardTabFavourites")).toBeVisible();
 
   const favoriteDisclosure = page.locator("#dashboardTabFavourites details").first();
@@ -181,6 +168,8 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   await page.evaluate(()=>{
     document.querySelector("#dashboardDailyHistory").innerHTML=
@@ -196,7 +185,8 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
       '<button type="button" data-dashboard-daily-activity-review="true" data-activity-type="daily_topic" data-content-id="topic-present-perfect-01" data-topic-id="verb-tenses" data-difficulty="intermediate" data-language-code="en">Review activity</button>';
   });
   await page.locator("[data-dashboard-daily-activity-review]").click();
-  await expect(page.locator("#dailyActivityReader")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#dailyActivityReader")).toBeVisible({ timeout: 20000 });
   await expect(page.locator("#dailyActivityReader")).toContainText("Past simple or present perfect?");
   await expect(page.locator("#profilePage")).toBeVisible();
   expect(new URL(page.url()).hash).toBe("#profile");
@@ -210,6 +200,8 @@ test("Chinese permanent lesson Daily History review uses the Chinese lesson cata
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   await page.evaluate(()=>{
     document.querySelector("#dashboardDailyHistory").innerHTML=
@@ -231,6 +223,11 @@ test("English Flashcards include the curated multiword expression bank",async({p
 
 test("Malay Flashcard course and support-language content are loaded",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(async()=>{
+    await window.SwiftDictionaryContentLoader.ensure("en","flashcards","ms");
+    await window.SwiftDictionaryContentLoader.ensure("zh","flashcards","ms");
+    await window.SwiftDictionaryContentLoader.ensure("ms","flashcards","en");
+  });
   const stats=await page.evaluate(()=>window.SwiftDictionaryFlashcards.contentStats);
   const reviewedExamples=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.flashcards.en.length);
   const reviewedDefinitions=await page.evaluate(()=>{
@@ -265,12 +262,17 @@ test("Malay Flashcard course and support-language content are loaded",async({pag
   expect(stats.malayChineseSentenceSupportedCount).toBe(42);
   expect(stats.customCardMalaySupportPolicy).toMatch(/user-supplied Malay translation/);
   await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("ms","flashcards","en"))).toBe(true);
   await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(n=>n.dataset.mode))).toEqual(["word","definition","mixed","sentence"]);
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#translationSelect option[value='ms']")).toBeDisabled();
 });
 test("Malay Lesson practice support covers all approved questions in both courses",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(async()=>{
+    await window.SwiftDictionaryContentLoader.ensure("en","lessons","ms");
+    await window.SwiftDictionaryContentLoader.ensure("zh","lessons","ms");
+  });
   const coverage=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.lessonCoverage);
   expect(coverage.en).toHaveLength(17);
   expect(coverage.zh).toHaveLength(17);
@@ -437,6 +439,8 @@ test("Mixed Recall starts as a mixed session and records mode-specific weak answ
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="history"]').click();
   const historyReview=page.locator("[data-dashboard-flashcard-review-game]");
   await expect(historyReview).toBeVisible();
@@ -539,6 +543,8 @@ test("Dashboard Flashcard statistics load and Weak Memory opens without leaving 
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
+  await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
   await page.locator('[data-dashboard-tab="progress"]').click();
   await expect(page.locator("#profileContent #allowanceDetails")).toBeVisible();
   await page.locator('[data-dashboard-tab="analytics"]').click();
@@ -716,14 +722,21 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
     await window.SwiftDictionaryFlashcards.refreshDashboardData();
   },{now});
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
-  const panelStyles=await page.locator("#flashcardsPage .flash-home > .flash-section").evaluateAll(nodes=>nodes.map(node=>{
-    const style=getComputedStyle(node);
-    return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
-  }));
+  const panelStylesHandle=await page.waitForFunction(()=>{
+    const nodes=[...document.querySelectorAll("#flashcardsPage .flash-home > .flash-section")];
+    if(nodes.length!==3)return false;
+    const styles=nodes.map(node=>{
+      const style=getComputedStyle(node);
+      return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
+    });
+    return styles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")?styles:false;
+  },null,{timeout:5000});
+  const panelStyles=await panelStylesHandle.jsonValue();
   expect(panelStyles).toHaveLength(3);
-  expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")).toBe(true);
+  console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
+  expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
   const recentGames=page.locator("#flashcardsPage .flash-home > .flash-section").last();
   await expect(recentGames).toContainText("Recent games");
   await expect(recentGames.locator(".flash-card-row")).toHaveCount(1);
@@ -744,6 +757,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
 
 test("Weak Memory translation lookups are indexed once across repeated detail renders",async({page})=>{
   await openMockFlashcards(page);
+  await page.evaluate(()=>window.SwiftDictionaryContentLoader.ensure("zh","flashcards","en"));
   const seeded=await page.evaluate(async()=>{
     const words=(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]).slice(0,80);
     if(words.length<80)throw new Error("The Chinese Flashcard fixtures must contain at least 80 characters.");
@@ -757,6 +771,7 @@ test("Weak Memory translation lookups are indexed once across repeated detail re
   });
   expect(seeded).toBe(80);
   await page.locator("#courseSelect").selectOption("zh");
+  await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("zh","flashcards","en"))).toBe(true);
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-modal")).toBeVisible();
   await expect(page.locator(".flash-review-item")).toHaveCount(40);
@@ -807,6 +822,8 @@ test("Weak Memory review indexes large Chinese and Malay card banks without bloc
   for(const language of ["zh","ms"]){
     await page.locator("#courseSelect").selectOption(language);
     await expect(page.locator("#courseSelect")).toHaveValue(language);
+    if(language==="zh")await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("zh","flashcards","en"))).toBe(true);
+    else await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("ms","flashcards","en"))).toBe(true);
     const seeded=await page.evaluate(async(language)=>{
       const source=language==="zh"
         ? [...(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]),...(window.SWIFT_CHINESE_FLASHCARDS?.vocabulary||[]),...(window.SWIFT_CHINESE_FLASHCARDS?.phrases||[])]
