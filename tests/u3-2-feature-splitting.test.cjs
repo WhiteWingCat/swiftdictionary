@@ -66,6 +66,8 @@ test("Daily Learning exports activation without attaching page listeners on down
   const deactivate = source.slice(source.indexOf("function deactivateDailyLearning"));
   assert.doesNotMatch(deactivate, /readerState = null|readerStateUserId = null/);
   assert.match(read("index.html"), /restoreReader: page === "lessons" \|\| page === "lessonDetail"/);
+});
+
 test("Flashcards and Favorite Collections expose explicit initialization", () => {
   const flashcards = read("flashcards.js");
   const collections = read("favorite-collections.js");
