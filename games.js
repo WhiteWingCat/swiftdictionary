@@ -72,7 +72,7 @@ async function resumePendingReplacement(session,tile,accountId){
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
-  Object.assign(tile,replacement);renderGame();
+  Object.assign(tile,replacement);if(state.view==="educationtile")renderGame();else if(state.view==="hub")renderHub();
  }catch(e){
   if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";renderGame();}
  }finally{if(state.pendingReplacementKey===key)state.pendingReplacementKey=null;}
@@ -174,15 +174,15 @@ async function submitAnswer(){
   state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));if(tile)tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";
   state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};renderGame();
-  await delay(650);state.question=null;state.feedback=null;renderGame();
-  if(result.status==="won"||result.status==="lost"){await terminal(result.status);return;}
+  await delay(650);state.question=null;state.feedback=null;if(state.view==="educationtile"&&!page.hidden)renderGame();
+  if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
   if(result.is_correct){
    const key=sessionId+":"+state.activePosition;state.pendingReplacementKey=key;
    await delay(5100);
    if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
    const replacement=await call("replace_my_educationtile_tile",{p_session_id:sessionId,p_position:state.activePosition});
    if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
-   Object.assign(tile,replacement);state.pendingReplacementKey=null;renderGame();
+   Object.assign(tile,replacement);state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
   }
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";renderGame();}}
  finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.session)renderGame();}}
