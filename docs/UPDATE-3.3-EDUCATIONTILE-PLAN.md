@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 3 is committed on `u3.3-phase-3-frontend` at `502138ddaa49cab18e5835584cdac817297b9f80`. The latest full CI run (46628187789) passed 19 static/runtime contract tests, seven Games browser scenarios, 15 U3.2 lifecycle browser scenarios and 41 Flashcards browser regression scenarios. Phase 3 is complete as an implementation and automated-regression phase. Authenticated staging JWT/API gameplay and manual assistive-technology verification remain explicit Phase 5 release-validation items: no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. The approved question bank remains empty, so EducationTile stays gated. Production, `main`, Cloudflare Pages and deployment remain untouched.
+**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 content-pipeline tooling and source-inventory assessment have started on `u3.3-phase-4-content-pipeline` (current work branch; no content is approved or imported). The approved EducationTile question bank remains empty, so EducationTile stays gated. Phase 5 authenticated staging JWT/API gameplay and manual assistive-technology verification remain release-validation items: no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production, `main`, Cloudflare Pages and deployment remain untouched.
 
 ## 1. Release placement and identity
 
@@ -672,3 +672,56 @@ The seven Games browser scenarios include lazy loading and signed-out gating, re
 Phase 3 frontend implementation and automated regression are closed. Phase 4 is the separate reviewed-content phase: create and approve the per-course Q/T/L/B pools, meeting the owner-approved minimum of 30 per type per course and the overall 80% original / 20% reused target. Phase 5 must complete real staging-authenticated API/gameplay validation, manual accessibility acceptance and full cross-feature release regression before any release approval is requested.
 
 **Recovery point:** `u3.3-phase-3-frontend` at `502138ddaa49cab18e5835584cdac817297b9f80`. No PR merge, Production migration, main update or deployment is authorized by this Phase 3 closeout.
+
+
+## 22. Phase 4 — content pipeline foundation and source inventory (2026-12-01)
+
+**Status: IN PROGRESS.** This checkpoint records tooling and a read-only source inventory. It is not content approval, a database import or a release.
+
+### Phase 4 scope reminder
+
+- Six directional learning/support-language pairs: English→Chinese, English→Malay, Chinese→English, Chinese→Malay, Malay→English and Malay→Chinese.
+- Each pair must have at least 30 unique approved questions in each of Q/T/L/B: 120 per pair, 720 total minimum.
+- Each pair targets 96 EducationTile-original items and 24 reviewed reuse items (80/20). Reused items retain their source question/lesson identity and revision. Original means genuinely authored for EducationTile, not lightly reworded from Lessons/Quiz.
+- Every question is tagged with language pair, answer language, type, difficulty, provenance, revision, topic, review status and type-specific answer metadata.
+- R remains a server-side resolver, not a fifth bank.
+
+### Source inventory audit
+
+Read-only Production query of `private.quiz_question_bank` approved rows returned:
+
+| Learning → support | Knowledge (Q candidates) | Fill blank (B candidates) | Other Quiz types |
+|---|---:|---:|---|
+| English → Chinese | 114 | 63 | 70 Chinese-translation; 15 word-definition |
+| English → Malay | 0 | 63 | None |
+| Chinese → English | 128 | 63 | 17 Chinese-translation |
+| Chinese → Malay | 0 | 63 | None |
+| Malay → English | 120 | 63 | None |
+| Malay → Chinese | 120 | 63 | None |
+
+These are raw approved Quiz counts, not EducationTile-ready reuse counts. Every candidate still requires question-level prompt/answer/difficulty/language review. Existing Quiz items do not provide direct T or L question banks; T/L must be newly authored. For the two pairs without approved knowledge rows, Q reuse can only be considered from same-learning-language Quiz sources with a separately authored support-language rendering, and only after the source item itself is validated. Do not assume the raw counts satisfy the 20% reuse allocation.
+
+A read-only check of the staging EducationTile bank returned **0 total / 0 approved / 0 draft rows**. Production has no EducationTile question-bank table; the Phase 2 EducationTile schema exists only in staging. No SQL write, migration, import or seed was performed.
+
+### Tooling added on the Phase 4 feature branch
+
+Branch: `u3.3-phase-4-content-pipeline`, created from Phase 3 recovery commit `502138ddaa49cab18e5835584cdac817297b9f80`.
+
+- `content/educationtile/README.md`: draft-only authoring rules, six-pair inventory, Q/T/L/B type contracts, source-mix requirements, quality safeguards and review workflow.
+- `content/educationtile/content-pack.schema.json`: JSON Schema for the versioned draft pack envelope and question records.
+- `scripts/educationtile/validate-content.mjs`: structural validator for IDs, language pairs, types, difficulty, provenance, source identity, review state, answer shape, duplicate prompts, 30-per-type minimum and 80/20 source mix.
+- `scripts/educationtile/report-inventory.mjs`: consolidated per-pack counts and source-mix report.
+- `tests/educationtile-content-validator.test.mjs`: Node built-in tests for valid 120-item inventory, missing type minimum, broken source mix, malformed Q options and false approval state.
+- `.github/workflows/educationtile-content-validation.yml`: focused GitHub Actions validation workflow.
+
+The validator tests/workflow have been authored but have not yet completed a GitHub Actions run at this checkpoint. No draft question pack has yet been committed. No content is approved, no bank readiness gate is satisfied, and no staging/Production content import is authorized.
+
+### Next Phase 4 work
+
+1. Run and correct the content-validator CI.
+2. Author independent original Q/T/L/B inventories for English, Chinese and Malaysian Standard Malay, with support-language renderings for both directional pairs.
+3. Select and map the 20% reuse items from approved Quiz/Lessons with exact provenance; inspect all items rather than treating aggregate counts as approval.
+4. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
+5. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
+
+**Recovery point:** `u3.3-phase-4-content-pipeline` (latest authored commit will be verified before the next continuation). Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
