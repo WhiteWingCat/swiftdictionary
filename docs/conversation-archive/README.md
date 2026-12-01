@@ -388,3 +388,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-01 — U3.3 staging-preview readiness preflight
 
 - [Staging-preview readiness preflight](2026-12-01-u3-3-staging-preview-readiness-preflight.md) — Phase 3/4 status reconciliation, six-pack independent audit, staging schema/provenance gap, security advisor observations and exact next steps. No database writes or preview were made.
+
+
+## 2026-12-01 — U3.3 Phase 4 staging preview ready
+
+- [Phase 4 staging preview ready](2026-12-01-u3-3-phase4-staging-preview-ready.md) — 720 pending-review questions loaded into isolated staging, preview RPC/UI enabled, Cloudflare Pages branch preview deployed, staging-only seed and static answer-key protections, remaining owner/Phase 5 validation steps.
