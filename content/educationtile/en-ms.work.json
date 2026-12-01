@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.3",
+  "content_version": "u33-et-en-ms-work-0.4",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -995,6 +995,336 @@
       "accepted_answers": [
         "sceptical",
         "skeptical"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: My sister ___ a blue bicycle.",
+      "prompt_translation": "Pilih perkataan yang betul: My sister ___ a blue bicycle.",
+      "explanation_learning": "Use “has” with the third-person singular subject “my sister”.",
+      "explanation_translation": "Gunakan “has” dengan subjek orang ketiga tunggal “my sister”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "have",
+          "translation_text": "mempunyai"
+        },
+        {
+          "id": "b",
+          "learning_text": "has",
+          "translation_text": "mempunyai"
+        },
+        {
+          "id": "c",
+          "learning_text": "having",
+          "translation_text": "mempunyai"
+        },
+        {
+          "id": "d",
+          "learning_text": "had have",
+          "translation_text": "mempunyai"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: The package ___ yesterday.",
+      "prompt_translation": "Pilih bentuk yang betul: The package ___ yesterday.",
+      "explanation_learning": "The passive voice in the past simple is “was delivered”.",
+      "explanation_translation": "Bentuk pasif past simple ialah “was delivered”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "delivers",
+          "translation_text": "menghantar"
+        },
+        {
+          "id": "b",
+          "learning_text": "was delivered",
+          "translation_text": "telah dihantar"
+        },
+        {
+          "id": "c",
+          "learning_text": "has deliver",
+          "translation_text": "telah menghantar"
+        },
+        {
+          "id": "d",
+          "learning_text": "is delivering",
+          "translation_text": "sedang menghantar"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which noun means a careful examination of something to understand its nature or meaning?",
+      "prompt_translation": "Kata nama manakah bermaksud pemeriksaan teliti terhadap sesuatu untuk memahami sifat atau maknanya?",
+      "explanation_learning": "“Scrutiny” means close and critical examination.",
+      "explanation_translation": "“Scrutiny” bermaksud pemeriksaan yang teliti dan kritis.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "scrutiny",
+          "translation_text": "penelitian"
+        },
+        {
+          "id": "b",
+          "learning_text": "concession",
+          "translation_text": "konsesi"
+        },
+        {
+          "id": "c",
+          "learning_text": "detour",
+          "translation_text": "lencongan"
+        },
+        {
+          "id": "d",
+          "learning_text": "recovery",
+          "translation_text": "pemulihan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “They are playing outside” is in the present continuous tense.",
+      "prompt_translation": "Ayat “They are playing outside” menggunakan present continuous tense.",
+      "explanation_learning": "The form “are” + verb-ing expresses an action in progress.",
+      "explanation_translation": "Bentuk “are” + kata kerja berakhiran -ing menyatakan tindakan yang sedang berlaku.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "“Despite” is normally followed by a noun phrase or an -ing form, not a finite clause introduced directly by a subject and verb.",
+      "prompt_translation": "“Despite” biasanya diikuti frasa nama atau bentuk -ing, bukannya klausa lengkap yang terus dimulakan dengan subjek dan kata kerja.",
+      "explanation_learning": "Compare “despite the rain” and “despite feeling tired”; use “although” before a finite clause.",
+      "explanation_translation": "Bandingkan “despite the rain” dan “despite feeling tired”; gunakan “although” sebelum klausa lengkap.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In the sentence “Had I known, I would have acted differently”, “Had I known” is an inverted conditional construction.",
+      "prompt_translation": "Dalam ayat “Had I known, I would have acted differently”, “Had I known” ialah struktur conditional songsang.",
+      "explanation_learning": "The auxiliary “had” is placed before the subject, omitting “if”.",
+      "explanation_translation": "Kata bantu “had” diletakkan sebelum subjek dan perkataan “if” digugurkan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ta＿le (a piece of furniture).",
+      "prompt_translation": "Lengkapkan perkataan: ta＿le (sejenis perabot).",
+      "explanation_learning": "The missing letter is “b”, forming “table”.",
+      "explanation_translation": "Huruf yang hilang ialah “b”, lalu membentuk “table” (meja).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "table"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ex＿ensive (costing a lot of money).",
+      "prompt_translation": "Lengkapkan perkataan: ex＿ensive (berharga mahal).",
+      "explanation_learning": "The missing letter is “p”, forming “expensive”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “expensive” (mahal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "expensive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: con＿radictory (containing statements that oppose each other).",
+      "prompt_translation": "Lengkapkan perkataan: con＿radictory (mengandungi pernyataan yang saling bertentangan).",
+      "explanation_learning": "The missing letter is “t”, forming “contradictory”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “contradictory” (bercanggah).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "contradictory"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "A person who teaches students is a {{blank}}.",
+      "prompt_translation": "Orang yang mengajar murid ialah seorang {{blank}}.",
+      "explanation_learning": "“Teacher” is the noun for a person who teaches.",
+      "explanation_translation": "“Teacher” ialah kata nama bagi orang yang mengajar (guru).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "teacher"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "You should avoid {{blank}} too much sugar if you want to reduce your intake.",
+      "prompt_translation": "Anda patut mengelakkan {{blank}} terlalu banyak gula jika mahu mengurangkan pengambilannya.",
+      "explanation_learning": "After “avoid”, use a gerund such as “consuming”.",
+      "explanation_translation": "Selepas “avoid”, gunakan gerund seperti “consuming”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consuming"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The witness gave a remarkably {{blank}} description, allowing investigators to reconstruct the sequence of events.",
+      "prompt_translation": "Saksi itu memberikan keterangan yang sangat {{blank}}, membolehkan penyiasat menyusun semula urutan kejadian.",
+      "explanation_learning": "“Coherent” means logical, consistent and easy to understand.",
+      "explanation_translation": "“Coherent” bermaksud logik, konsisten dan mudah difahami.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "coherent"
       ]
     }
   ]
