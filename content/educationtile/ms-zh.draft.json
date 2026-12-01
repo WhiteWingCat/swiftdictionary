@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-ms-zh-0.1",
+  "content_version": "u33-et-ms-zh-0.2",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). All questions remain pending review; this file is private draft authoring content and is not approved or importable.",
+  "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). Quiz reuse source identities are unique across directional packs. All questions remain pending review; not approved or importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -2915,13 +2915,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Anda tiba di kelas pada pukul 8.00 pagi. Apakah sapaan yang paling sesuai?",
-      "prompt_translation": "早上八点到达教室时，哪一种问候语最合适？",
-      "explanation_learning": "“Selamat pagi” digunakan pada waktu pagi.",
+      "prompt_learning": "Pilih balasan sopan yang sesuai untuk “Terima kasih”.",
+      "prompt_translation": "选择适合回应“Terima kasih”的礼貌说法。",
+      "explanation_learning": "“Sama-sama” ialah balasan lazim untuk ucapan terima kasih.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b001",
+      "source_question_id": "quiz-ms-en-b013",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2931,13 +2931,13 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Selamat pagi",
-          "translation_text": "早上好"
+          "learning_text": "Sama-sama",
+          "translation_text": "不客气"
         },
         {
           "id": "b",
-          "learning_text": "Selamat malam",
-          "translation_text": "晚上好"
+          "learning_text": "Maafkan saya",
+          "translation_text": "对不起"
         },
         {
           "id": "c",
@@ -2946,26 +2946,26 @@
         },
         {
           "id": "d",
-          "learning_text": "Sama-sama",
-          "translation_text": "不客气"
+          "learning_text": "Apa khabar?",
+          "translation_text": "你好吗？"
         }
       ],
       "correct_option_id": "a",
-      "explanation_translation": "“Selamat pagi”用于早上。"
+      "explanation_translation": "“Sama-sama”是回应感谢的常见说法。"
     },
     {
       "question_id": "et-ms-zh-quiz-b-001",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Pada pukul 1.00, kita menyapa rakan dengan ucapan “Selamat {{blank}}”.",
-      "prompt_translation": "下午一点钟，我们用“Selamat {{blank}}”向朋友问候。",
-      "explanation_learning": "Selamat tengah hari digunakan pada waktu tengah hari.",
-      "explanation_translation": "“Selamat tengah hari”用于中午时段。",
+      "prompt_learning": "中午一点钟，我们用“Selamat {{blank}}”向朋友问候。",
+      "prompt_translation": "Selamat tengah hari digunakan pada waktu tengah hari.",
+      "explanation_learning": "tengah hari",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-beg-001",
+      "source_question_id": "u31-ms-beg-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2973,7 +2973,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "tengah hari"
+        null
       ]
     },
     {
@@ -2981,13 +2981,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Seseorang mengucapkan “Terima kasih” selepas anda membantunya. Apakah jawapan yang sesuai?",
-      "prompt_translation": "有人在你帮助他之后说“Terima kasih”。你应该怎样回答？",
-      "explanation_learning": "“Sama-sama” ialah jawapan lazim kepada ucapan terima kasih.",
+      "prompt_learning": "Ayat manakah yang betul untuk menyatakan tempat tinggal anda?",
+      "prompt_translation": "哪句话正确地说明了你的居住地点？",
+      "explanation_learning": "“Saya tinggal di…” digunakan untuk menyatakan tempat tinggal.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b002",
+      "source_question_id": "quiz-ms-en-b014",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2997,41 +2997,41 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Sama-sama",
-          "translation_text": "不客气"
+          "learning_text": "Saya tinggal di Ipoh.",
+          "translation_text": "我住在怡保。"
         },
         {
           "id": "b",
-          "learning_text": "Apa khabar?",
-          "translation_text": "你好吗？"
+          "learning_text": "Saya berasal pada Ipoh.",
+          "translation_text": "我来自怡保。"
         },
         {
           "id": "c",
-          "learning_text": "Selamat pagi",
-          "translation_text": "早上好"
+          "learning_text": "Nama saya di Ipoh.",
+          "translation_text": "我的名字在怡保。"
         },
         {
           "id": "d",
-          "learning_text": "Maafkan saya",
-          "translation_text": "请原谅我"
+          "learning_text": "Saya umur Ipoh.",
+          "translation_text": "我的年龄是怡保。"
         }
       ],
       "correct_option_id": "a",
-      "explanation_translation": "“Sama-sama”是回应感谢的常见说法。"
+      "explanation_translation": "“Saya tinggal di…”用于说明居住地点。"
     },
     {
       "question_id": "et-ms-zh-quiz-b-002",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah perkataan yang melengkapkan permintaan sopan “Boleh saya {{blank}}?” apabila berada di hadapan pintu bilik?",
-      "prompt_translation": "站在房间门口时，礼貌请求“Boleh saya {{blank}}?”中应填入哪个词？",
-      "explanation_learning": "Masuk bermaksud bergerak ke bahagian dalam sesuatu tempat.",
-      "explanation_translation": "“Masuk”表示进入某个地方。",
+      "prompt_learning": "站在房间门口时，礼貌请求“Boleh saya {{blank}}?”中应填入哪个词？",
+      "prompt_translation": "Masuk bermaksud bergerak ke bahagian dalam sesuatu tempat.",
+      "explanation_learning": "masuk",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-beg-002",
+      "source_question_id": "u31-ms-beg-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3039,7 +3039,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "masuk"
+        null
       ]
     },
     {
@@ -3047,13 +3047,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
-      "prompt_translation": "选择由词根“tulis”正确加上 meN- 前缀形成的动词。",
-      "explanation_learning": "Kata dasar tulis menerima awalan meN- menjadi menulis.",
+      "prompt_learning": "Perkataan manakah yang menggunakan awalan meN- dengan betul bagi kata dasar “baca”?",
+      "prompt_translation": "选择由词根“baca”正确加上 meN- 前缀形成的词语。",
+      "explanation_learning": "Kata dasar “baca” berubah menjadi “membaca” apabila menerima awalan meN-.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b006",
+      "source_question_id": "quiz-ms-en-b025",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3063,41 +3063,41 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "menulis",
-          "translation_text": "写"
+          "learning_text": "membaca",
+          "translation_text": "阅读"
         },
         {
           "id": "b",
-          "learning_text": "metulis",
-          "translation_text": "错误形式"
+          "learning_text": "membacaan",
+          "translation_text": "阅读的名词形式"
         },
         {
           "id": "c",
-          "learning_text": "memtulis",
-          "translation_text": "错误的前缀形式"
+          "learning_text": "dibaca",
+          "translation_text": "被阅读"
         },
         {
           "id": "d",
-          "learning_text": "mengtulis",
-          "translation_text": "错误的辅音变化形式"
+          "learning_text": "bacaan",
+          "translation_text": "阅读活动"
         }
       ],
       "correct_option_id": "a",
-      "explanation_translation": "词根“tulis”加上 meN- 前缀后形成“menulis”。"
+      "explanation_translation": "词根“baca”加上 meN- 前缀后形成“membaca”。"
     },
     {
       "question_id": "et-ms-zh-quiz-b-003",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Kata kerja “tulis” menjadi “{{blank}}” apabila menerima awalan meN- dengan bentuk yang betul.",
-      "prompt_translation": "词根“tulis”加上正确的 meN- 前缀后变成“{{blank}}”。",
-      "explanation_learning": "Awalan meN- pada kata dasar tulis menghasilkan bentuk menulis.",
-      "explanation_translation": "词根“tulis”加上 meN- 前缀后形成“menulis”。",
+      "prompt_learning": "词根“tulis”加上正确的 meN- 前缀后变成“{{blank}}”。",
+      "prompt_translation": "Awalan meN- pada kata dasar tulis menghasilkan bentuk menulis.",
+      "explanation_learning": "menulis",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-int-001",
+      "source_question_id": "u31-ms-int-003",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3105,7 +3105,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "menulis"
+        null
       ]
     },
     {
@@ -3113,13 +3113,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
-      "prompt_translation": "选择合适的量词短语：“seekor ___”。",
-      "explanation_learning": "Penjodoh bilangan ekor digunakan untuk haiwan seperti kucing.",
+      "prompt_learning": "Penjodoh bilangan manakah digunakan untuk mengira kucing?",
+      "prompt_translation": "哪个量词用于计算猫？",
+      "explanation_learning": "“Ekor” digunakan sebagai penjodoh bilangan untuk haiwan seperti kucing.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b007",
+      "source_question_id": "quiz-ms-en-b026",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3129,23 +3129,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "kucing",
-          "translation_text": "猫"
+          "learning_text": "ekor",
+          "translation_text": "只"
         },
         {
           "id": "b",
-          "learning_text": "pensel",
-          "translation_text": "铅笔"
+          "learning_text": "batang",
+          "translation_text": "根"
         },
         {
           "id": "c",
-          "learning_text": "buku",
-          "translation_text": "书"
+          "learning_text": "helai",
+          "translation_text": "张"
         },
         {
           "id": "d",
-          "learning_text": "meja",
-          "translation_text": "桌子"
+          "learning_text": "biji",
+          "translation_text": "粒"
         }
       ],
       "correct_option_id": "a",
@@ -3156,14 +3156,14 @@
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Bentuk terbitan yang betul daripada kata dasar “sapu” ialah “{{blank}}”.",
-      "prompt_translation": "词根“sapu”正确的派生形式是“{{blank}}”。",
-      "explanation_learning": "Kata dasar sapu berubah menjadi menyapu apabila menerima awalan meN-.",
-      "explanation_translation": "词根“sapu”加上 meN- 前缀后变成“menyapu”。",
+      "prompt_learning": "词根“sapu”正确的派生形式是“{{blank}}”。",
+      "prompt_translation": "Kata dasar sapu berubah menjadi menyapu apabila menerima awalan meN-.",
+      "explanation_learning": "menyapu",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-int-002",
+      "source_question_id": "u31-ms-int-004",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3171,7 +3171,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "menyapu"
+        null
       ]
     },
     {
@@ -3179,13 +3179,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Apakah tindakan paling wajar apabila dua sumber memberikan angka yang berbeza tentang perkara yang sama?",
-      "prompt_translation": "当两个来源对同一事项提供不同数字时，最恰当的做法是什么？",
-      "explanation_learning": "Perbezaan perlu disiasat dengan menyemak kaedah, tarikh dan sumber asal.",
+      "prompt_learning": "Pembuka kata manakah paling sesuai untuk surat rasmi kepada organisasi?",
+      "prompt_translation": "给组织写正式信件时，哪一种开头最合适？",
+      "explanation_learning": "“Tuan/Puan” ialah panggilan hormat yang lazim dalam surat rasmi.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b005",
+      "source_question_id": "quiz-ms-en-b037",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3195,41 +3195,41 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Semak kaedah, tarikh dan sumber data asal.",
-          "translation_text": "检查方法、日期和原始数据来源。"
+          "learning_text": "Tuan/Puan,",
+          "translation_text": "尊敬的先生/女士："
         },
         {
           "id": "b",
-          "learning_text": "Pilih angka yang paling besar.",
-          "translation_text": "选择最大的数字。"
+          "learning_text": "Hai semua!",
+          "translation_text": "大家好！"
         },
         {
           "id": "c",
-          "learning_text": "Abaikan kedua-dua sumber.",
-          "translation_text": "忽略两个来源。"
+          "learning_text": "Oi,",
+          "translation_text": "喂！"
         },
         {
           "id": "d",
-          "learning_text": "Gabungkan angka tanpa menyemak.",
-          "translation_text": "不经核查就合并数字。"
+          "learning_text": "Apa cerita?",
+          "translation_text": "最近怎么样？"
         }
       ],
       "correct_option_id": "a",
-      "explanation_translation": "应通过检查方法、日期和原始数据来源来调查差异。"
+      "explanation_translation": "“Tuan/Puan”是正式信函中常用的称呼。"
     },
     {
       "question_id": "et-ms-zh-quiz-b-005",
       "revision": 1,
       "question_type": "B",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Dalam penulisan rasmi, kata ganti nama diri hendaklah digunakan secara {{blank}}.",
-      "prompt_translation": "在正式写作中，人称代词应当使用得{{blank}}。",
-      "explanation_learning": "Konsisten bermaksud digunakan secara tetap dan tidak berubah-ubah tanpa sebab.",
-      "explanation_translation": "“Konsisten”表示持续一致、不无故改变。",
+      "prompt_learning": "在正式写作中，人称代词应当使用得{{blank}}。",
+      "prompt_translation": "Penggunaan kata ganti nama yang konsisten mengekalkan laras bahasa yang sesuai.",
+      "explanation_learning": "konsisten",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-adv-001",
+      "source_question_id": "u31-ms-adv-003",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3237,7 +3237,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "konsisten"
+        null
       ]
     },
     {
@@ -3245,13 +3245,13 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Anda menulis e-mel rasmi kepada pihak pentadbiran. Pilih pembuka permintaan yang paling sesuai.",
-      "prompt_translation": "你正在给行政部门写正式电子邮件。选择最合适的请求开头。",
-      "explanation_learning": "Ungkapan “Saya ingin memohon…” sesuai untuk permintaan rasmi yang sopan.",
+      "prompt_learning": "Penanda wacana manakah paling sesuai untuk menunjukkan pertentangan dengan isi sebelumnya?",
+      "prompt_translation": "哪个语篇标记最适合表示与前文相反的意思？",
+      "explanation_learning": "“Walau bagaimanapun” menandakan pertentangan atau pengecualian terhadap isi sebelumnya.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-ms-en-b010",
+      "source_question_id": "quiz-ms-en-b038",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3261,41 +3261,41 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Saya ingin memohon maklumat lanjut berkenaan perkara tersebut.",
-          "translation_text": "我想进一步请求有关该事项的信息。"
+          "learning_text": "Walau bagaimanapun",
+          "translation_text": "然而"
         },
         {
           "id": "b",
-          "learning_text": "Oi, bagi tahu saya pasal benda itu.",
-          "translation_text": "喂，告诉我那件事。"
+          "learning_text": "Selain itu",
+          "translation_text": "此外"
         },
         {
           "id": "c",
-          "learning_text": "Kau kena jawab sekarang.",
-          "translation_text": "你现在必须回答。"
+          "learning_text": "Seterusnya",
+          "translation_text": "接下来"
         },
         {
           "id": "d",
-          "learning_text": "Aku nak tahu benda tu.",
-          "translation_text": "我想知道那东西。"
+          "learning_text": "Kesimpulannya",
+          "translation_text": "总之"
         }
       ],
       "correct_option_id": "a",
-      "explanation_translation": "“Saya ingin memohon…”适合用于礼貌的正式请求。"
+      "explanation_translation": "“Walau bagaimanapun”用于引出与前文形成转折的内容。"
     },
     {
       "question_id": "et-ms-zh-quiz-b-006",
       "revision": 1,
       "question_type": "B",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Pemilihan laras bahasa perlu disesuaikan dengan {{blank}} komunikasi.",
-      "prompt_translation": "选择语言语体时，应考虑沟通的{{blank}}。",
-      "explanation_learning": "Konteks komunikasi membantu menentukan laras bahasa yang sesuai.",
-      "explanation_translation": "“Konteks”指有助于确定合适语体的沟通情境。",
+      "prompt_learning": "选择语言语体时，应考虑沟通的{{blank}}。",
+      "prompt_translation": "Laras bahasa bergantung pada tujuan, khalayak dan konteks komunikasi.",
+      "explanation_learning": "konteks",
+      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-adv-002",
+      "source_question_id": "u31-ms-adv-004",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3303,7 +3303,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "konteks"
+        null
       ]
     }
   ]
