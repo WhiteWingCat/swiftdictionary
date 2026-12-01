@@ -1,0 +1,34 @@
+name: EducationTile Content Validation
+
+on:
+  push:
+    branches:
+      - u3.3-phase-4-content-pipeline
+    paths:
+      - "content/educationtile/**"
+      - "scripts/educationtile/**"
+      - "tests/educationtile-content-validator.test.mjs"
+      - ".github/workflows/educationtile-content-validation.yml"
+  pull_request:
+    paths:
+      - "content/educationtile/**"
+      - "scripts/educationtile/**"
+      - "tests/educationtile-content-validator.test.mjs"
+      - ".github/workflows/educationtile-content-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test content validator
+        run: node --test tests/educationtile-content-validator.test.mjs
+      - name: Report draft inventory
+        run: node scripts/educationtile/report-inventory.mjs
