@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "work_in_progress",
+  "content_version": "u33-et-en-ms-work-0.1",
+  "learning_language_code": "en",
+  "translation_language_code": "ms",
+  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "questions": [
+    {
+      "question_id": "et-en-ms-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: I ___ breakfast at seven every morning.",
+      "prompt_translation": "Pilih perkataan yang betul: I ___ breakfast at seven every morning.",
+      "explanation_learning": "The natural collocation is “have breakfast.”",
+      "explanation_translation": "Padanan kata yang lazim ialah “have breakfast” (bersarapan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "b",
+          "learning_text": "have",
+          "translation_text": "bersarapan"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "d",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the sentence with the correct subject–verb agreement.",
+      "prompt_translation": "Pilih ayat yang mempunyai kesesuaian subjek dan kata kerja yang betul.",
+      "explanation_learning": "A singular subject such as “each” takes a singular verb.",
+      "explanation_translation": "Subjek tunggal seperti “each” menggunakan kata kerja tunggal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Each of the players are ready.",
+          "translation_text": "Setiap pemain sudah bersedia."
+        },
+        {
+          "id": "b",
+          "learning_text": "Each of the players is ready.",
+          "translation_text": "Setiap pemain sudah bersedia."
+        },
+        {
+          "id": "c",
+          "learning_text": "Each players is ready.",
+          "translation_text": "Setiap pemain sudah bersedia."
+        },
+        {
+          "id": "d",
+          "learning_text": "Each of players are ready.",
+          "translation_text": "Setiap pemain sudah bersedia."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word most precisely means “to make something less severe”?",
+      "prompt_translation": "Perkataan manakah yang paling tepat bermaksud “menjadikan sesuatu kurang serius atau teruk”?",
+      "explanation_learning": "“Mitigate” means to reduce the severity or harmfulness of something.",
+      "explanation_translation": "“Mitigate” bermaksud mengurangkan tahap keseriusan atau kemudaratan sesuatu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "intensify",
+          "translation_text": "meningkatkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "mitigate",
+          "translation_text": "mengurangkan kesan"
+        },
+        {
+          "id": "c",
+          "learning_text": "prolong",
+          "translation_text": "memanjangkan"
+        },
+        {
+          "id": "d",
+          "learning_text": "speculate",
+          "translation_text": "membuat spekulasi"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Children” is the plural form of “child”.",
+      "prompt_translation": "“Children” ialah bentuk jamak bagi “child”.",
+      "explanation_learning": "The irregular plural of “child” is “children”.",
+      "explanation_translation": "Bentuk jamak tidak sekata bagi “child” ialah “children”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In standard English, “I have lived here for five years” can describe an action or state that began in the past and continues now.",
+      "prompt_translation": "Dalam bahasa Inggeris standard, “I have lived here for five years” boleh menerangkan keadaan yang bermula pada masa lalu dan masih berterusan.",
+      "explanation_learning": "The present perfect connects a past starting point with the present.",
+      "explanation_translation": "Present perfect menghubungkan titik permulaan pada masa lalu dengan keadaan sekarang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “Neither of the answers are correct” is always the only acceptable form in formal standard English.",
+      "prompt_translation": "Ayat “Neither of the answers are correct” sentiasa satu-satunya bentuk yang boleh diterima dalam bahasa Inggeris standard formal.",
+      "explanation_learning": "“Neither” is traditionally treated as singular in formal usage, so “is” is preferred; plural agreement occurs in some informal usage.",
+      "explanation_translation": "“Neither” secara tradisional dianggap tunggal dalam penggunaan formal, maka “is” lebih digalakkan; persetujuan jamak wujud dalam sesetengah penggunaan tidak formal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: app＿e (a fruit).",
+      "prompt_translation": "Lengkapkan perkataan: app＿e (sejenis buah).",
+      "explanation_learning": "The missing letter is “l”, forming “apple”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “apple” (epal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "apple"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: re＿iable (meaning able to be trusted).",
+      "prompt_translation": "Lengkapkan perkataan: re＿iable (bermaksud boleh dipercayai).",
+      "explanation_learning": "The missing letter is “l”, forming “reliable”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “reliable” (boleh dipercayai).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: un＿quivocal (meaning clear and leaving no doubt).",
+      "prompt_translation": "Lengkapkan perkataan: un＿quivocal (bermaksud jelas dan tidak menimbulkan keraguan).",
+      "explanation_learning": "The missing letter is “e”, forming “unequivocal”.",
+      "explanation_translation": "Huruf yang hilang ialah “e”, lalu membentuk “unequivocal” (jelas tanpa keraguan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "unequivocal"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Please {{blank}} the door before you leave.",
+      "prompt_translation": "Sila {{blank}} pintu sebelum anda keluar.",
+      "explanation_learning": "“Close the door” is the natural phrase in this context.",
+      "explanation_translation": "“Close the door” ialah frasa yang sesuai dalam konteks ini.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "close"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "If I {{blank}} more time, I would join the course.",
+      "prompt_translation": "Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.",
+      "explanation_learning": "The second conditional uses “if” + past simple (“had”) for an unreal or hypothetical situation.",
+      "explanation_translation": "Second conditional menggunakan “if” + past simple (“had”) untuk situasi andaian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The report was praised for its {{blank}} analysis, which considered every relevant factor.",
+      "prompt_translation": "Laporan itu dipuji kerana analisisnya yang {{blank}}, yang mempertimbangkan setiap faktor berkaitan.",
+      "explanation_learning": "“Comprehensive” means complete and covering all or nearly all relevant aspects.",
+      "explanation_translation": "“Comprehensive” bermaksud menyeluruh dan merangkumi hampir semua aspek yang berkaitan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "comprehensive"
+      ]
+    }
+  ]
+}
