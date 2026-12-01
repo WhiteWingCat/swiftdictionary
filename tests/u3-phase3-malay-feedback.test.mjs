@@ -32,6 +32,7 @@ test("Malay Discovery catalogue sync preserves the 93 active scheduled entries",
  assert.match(daily,/swiftdictionary:content-package-ready/);
  assert.match(daily,/detail\.languageCode==="ms"&&\(detail\.feature==="dictionary"\|\|detail\.feature==="dailyLearning"\)/);
  assert.match(daily,/refreshMalayDailyDiscoveryPackage\(\)/);
+ assert.match(daily,/window\.SWIFT_DAILY_LEARNING_CONTENT\.ms=malayContent/);
 });
 
 test("Chinese Weak Memory lookup indexes each source bank with a valid card kind",()=>{
