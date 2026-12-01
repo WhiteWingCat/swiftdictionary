@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.9",
+  "content_version": "u33-et-ms-zh-work-1.0",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Ninth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Tenth batch: 24 lesson-derived reuse candidates (six per Q/T/L/B). All remain pending human review; working inventory only.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -2908,6 +2908,666 @@
       },
       "accepted_answers": [
         "ketidakseimbangan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah sapaan yang sesuai pada pukul 8.00 pagi?",
+      "prompt_translation": "早上八点适合使用哪一种问候语？",
+      "explanation_learning": "“Selamat pagi” digunakan pada waktu pagi.",
+      "explanation_translation": "“Selamat pagi”用于早上。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-greetings",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Selamat pagi",
+          "translation_text": "早上好"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selamat malam",
+          "translation_text": "晚上好"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat tinggal",
+          "translation_text": "再见"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sama-sama",
+          "translation_text": "不客气"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menyatakan tempat tinggal seseorang sekarang.",
+      "prompt_translation": "选择表示某人目前居住地点的句子。",
+      "explanation_learning": "“Saya tinggal di Ipoh” states a current place of residence.",
+      "explanation_translation": "“Saya tinggal di Ipoh”表示目前居住在怡保。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-personal-information",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya tinggal di Ipoh.",
+          "translation_text": "我住在怡保。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya berasal dari Ipoh.",
+          "translation_text": "我来自怡保。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya pergi ke Ipoh.",
+          "translation_text": "我去怡保。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya suka Ipoh.",
+          "translation_text": "我喜欢怡保。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
+      "prompt_translation": "在句子“Murid itu membaca buku”中，哪一个短语是主语？",
+      "explanation_learning": "“Murid itu” is the subject performing the action.",
+      "explanation_translation": "“Murid itu”是执行动作的主语。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-basic-sentence-order",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Murid itu",
+          "translation_text": "那名学生"
+        },
+        {
+          "id": "b",
+          "learning_text": "membaca",
+          "translation_text": "阅读"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "书"
+        },
+        {
+          "id": "d",
+          "learning_text": "membaca buku",
+          "translation_text": "读书"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
+      "prompt_translation": "选择由词根“tulis”正确加上 meN- 前缀形成的动词。",
+      "explanation_learning": "The correct derived form is “menulis”.",
+      "explanation_translation": "正确的派生形式是“menulis”（写）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-imbuhan-meN",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "menulis",
+          "translation_text": "写"
+        },
+        {
+          "id": "b",
+          "learning_text": "metulis",
+          "translation_text": "错误形式"
+        },
+        {
+          "id": "c",
+          "learning_text": "memtulis",
+          "translation_text": "错误形式"
+        },
+        {
+          "id": "d",
+          "learning_text": "mengtulis",
+          "translation_text": "错误形式"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
+      "prompt_translation": "选择合适的量词：“seekor ___”。",
+      "explanation_learning": "“Ekor” is the classifier used for animals such as cats.",
+      "explanation_translation": "“Ekor”是用于猫等动物的量词。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-penjodoh-bilangan",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "kucing",
+          "translation_text": "猫"
+        },
+        {
+          "id": "b",
+          "learning_text": "pensel",
+          "translation_text": "铅笔"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "书"
+        },
+        {
+          "id": "d",
+          "learning_text": "meja",
+          "translation_text": "桌子"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penanda wacana yang menunjukkan pertentangan: “Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
+      "prompt_translation": "选择表示转折的语篇标记：“Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
+      "explanation_learning": "“Walau bagaimanapun” signals contrast with the previous statement.",
+      "explanation_translation": "“Walau bagaimanapun”表示与前一句形成转折。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-wacana-penanda",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walau bagaimanapun",
+          "translation_text": "然而"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selain itu",
+          "translation_text": "此外"
+        },
+        {
+          "id": "c",
+          "learning_text": "Seterusnya",
+          "translation_text": "接下来"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebagai contoh",
+          "translation_text": "例如"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Selamat pagi” ialah sapaan yang digunakan pada waktu pagi.",
+      "prompt_translation": "“Selamat pagi”是早上使用的问候语。",
+      "explanation_learning": "The phrase is the standard morning greeting.",
+      "explanation_translation": "这是标准的早晨问候语。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-greetings",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Frasa “Saya tinggal di…” digunakan untuk menyatakan tempat seseorang menetap.",
+      "prompt_translation": "短语“Saya tinggal di…”用于说明某人的居住地点。",
+      "explanation_learning": "“Tinggal di” states where someone lives.",
+      "explanation_translation": "“Tinggal di”用于说明某人的居住地点。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-personal-information",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penggandaan penuh seperti “buku-buku” boleh menunjukkan bilangan jamak.",
+      "prompt_translation": "像“buku-buku”这样的完全重叠形式可以表示复数。",
+      "explanation_learning": "Full reduplication can indicate more than one item.",
+      "explanation_translation": "完全重叠形式可以表示多个事物。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-kata-ganda",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penjodoh bilangan “ekor” digunakan untuk haiwan.",
+      "prompt_translation": "量词“ekor”用于动物。",
+      "explanation_learning": "“Seekor kucing” is a standard example.",
+      "explanation_translation": "“Seekor kucing”是标准例子。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-penjodoh-bilangan",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bahasa Melayu baku sesuai digunakan dalam laporan rasmi dan urusan pentadbiran.",
+      "prompt_translation": "标准马来语适合用于正式报告和行政事务。",
+      "explanation_learning": "Formal standard Malay is appropriate in official writing and administration.",
+      "explanation_translation": "正式标准马来语适用于官方写作和行政事务。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-ragam-bahasa",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-reuse-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penyuntingan laporan hanya perlu memeriksa ejaan dan tidak perlu menilai kejelasan ayat.",
+      "prompt_translation": "报告编辑只需检查拼写，无需评估句子的清晰度。",
+      "explanation_learning": "Editing should also assess grammar, clarity, consistency and factual accuracy.",
+      "explanation_translation": "编辑还应检查语法、清晰度、一致性和事实准确性。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-penyuntingan",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan sapaan: Selamat pa＿i.",
+      "prompt_translation": "补全问候语：Selamat pa＿i。",
+      "explanation_learning": "The missing letter is “g”, forming “pagi”.",
+      "explanation_translation": "缺少的字母是“g”，组成“pagi”（早上）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-greetings",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pagi"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: mu＿id (orang yang belajar di sekolah).",
+      "prompt_translation": "补全单词：mu＿id（在学校学习的人）。",
+      "explanation_learning": "The missing letter is “r”, forming “murid”.",
+      "explanation_translation": "缺少的字母是“r”，组成“murid”（学生）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-basic-sentence-order",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "murid"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan kata kerja: tulis → me＿ulis.",
+      "prompt_translation": "补全动词：tulis → me＿ulis。",
+      "explanation_learning": "The missing letter is “n”, forming “menulis”.",
+      "explanation_translation": "缺少的字母是“n”，组成“menulis”（写）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-imbuhan-meN",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menulis"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan bentuk gandaan: buku-＿uku.",
+      "prompt_translation": "补全重叠形式：buku-＿uku。",
+      "explanation_learning": "The missing letter is “b”, forming “buku-buku”.",
+      "explanation_translation": "缺少的字母是“b”，组成“buku-buku”（书籍）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-kata-ganda",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "buku"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan penanda wacana: Walau bagaiman＿pun.",
+      "prompt_translation": "补全语篇标记：Walau bagaiman＿pun。",
+      "explanation_learning": "The missing letter is “a”, forming “bagaimanapun”.",
+      "explanation_translation": "缺少的字母是“a”，组成“bagaimanapun”。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-wacana-penanda",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "a"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: kred＿biliti (tahap kebolehpercayaan sesuatu sumber).",
+      "prompt_translation": "补全单词：kred＿biliti（某个来源的可信程度）。",
+      "explanation_learning": "The missing letter is “i”, forming “kredibiliti”.",
+      "explanation_translation": "缺少的字母是“i”，组成“kredibiliti”（可信度）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-source-credibility",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "i"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sapaan pada waktu tengah hari ialah “Selamat {{blank}}”.",
+      "prompt_translation": "中午时的问候语是“Selamat {{blank}}”。",
+      "explanation_learning": "“Tengah hari” is used for the midday greeting.",
+      "explanation_translation": "“Tengah hari”用于中午问候。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-greetings",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tengah hari"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Untuk menyatakan tempat tinggal, kita boleh berkata “Saya {{blank}} di Ipoh”.",
+      "prompt_translation": "要说明居住地点，可以说“Saya {{blank}} di Ipoh”。",
+      "explanation_learning": "“Tinggal” completes the phrase “Saya tinggal di Ipoh”.",
+      "explanation_translation": "“Tinggal”补全短语“Saya tinggal di Ipoh”（我住在怡保）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-b-personal-information",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tinggal"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata dasar “tulis” menerima awalan meN- menjadi {{blank}}.",
+      "prompt_translation": "词根“tulis”加上 meN- 前缀后变成{{blank}}。",
+      "explanation_learning": "The correct form is “menulis”.",
+      "explanation_translation": "正确形式是“menulis”（写）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-imbuhan-meN",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menulis"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita menggunakan penjodoh bilangan “seekor” untuk {{blank}}.",
+      "prompt_translation": "我们使用量词“seekor”来{{blank}}。",
+      "explanation_learning": "“Haiwan” identifies the category counted by “seekor”.",
+      "explanation_translation": "“Haiwan”指出“seekor”所计量的类别（动物）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-i-penjodoh-bilangan",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "haiwan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penanda wacana yang sesuai untuk menunjukkan pertentangan ialah “Walau {{blank}}”.",
+      "prompt_translation": "表示转折的合适语篇标记是“Walau {{blank}}”。",
+      "explanation_learning": "“Bagaimanapun” completes the expression “Walau bagaimanapun”.",
+      "explanation_translation": "“Bagaimanapun”补全表达“Walau bagaimanapun”（然而）。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-wacana-penanda",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bagaimanapun"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-reuse-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apabila maklumat bercanggah, semak sumber data {{blank}} sebelum membuat kesimpulan.",
+      "prompt_translation": "当信息相互矛盾时，在下结论前应检查{{blank}}数据来源。",
+      "explanation_learning": "“Asal” means original and points to the primary data source.",
+      "explanation_translation": "“Asal”表示原始的，指向初始数据来源。",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "ms-a-source-credibility",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "asal"
       ]
     }
   ]
