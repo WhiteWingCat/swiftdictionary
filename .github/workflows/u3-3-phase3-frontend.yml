@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: u3-3-phase3-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   frontend-static-validation:
