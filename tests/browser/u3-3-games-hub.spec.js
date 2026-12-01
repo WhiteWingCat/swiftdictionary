@@ -146,6 +146,12 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
+  await page.locator("[data-exit]").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Resume EducationTile");
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
+  await expect(page.locator('[data-option="a"]')).toBeFocused();
   await page.locator('[data-option="a"]').click();
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
