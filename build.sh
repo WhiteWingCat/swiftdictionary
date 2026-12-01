@@ -100,7 +100,7 @@ try {
 EOF
 
 # Internal operations (including staging-only SQL seeds) are never public Pages assets.
-rm -rf ops
+rm -rf ops content/educationtile
 
 # Production Pages output contains only runtime assets and public legal notices.
 # Keep development, authoring, test, migration and internal documentation sources
