@@ -1,6 +1,6 @@
 # Update 3.2.1 — Page Lifecycle and Loading Experience
 
-**Status:** Implementation complete; targeted and full browser/architecture regression validation passed. Legacy workflow failures triaged; production merge approved.  
+**Status:** Merged to production `main`; post-merge Cloudflare Pages deployment verification is pending. Targeted and full browser/architecture regression validation passed. Legacy workflow failures triaged.  
 **Application branch:** `perf/u3.2.1-page-lifecycle-loading`  
 **Production base:** `main` at `75197ee8d07057e46db1a7d5d80843cedde6fb02`  
 **Owner approval:** Owner approved proceeding with page lifecycle improvements and a full-screen content-loading experience. The user has explicitly authorized merging the completed and validated work to `main`. Production deployment must still be independently verified after merge; no Supabase production operation is authorized or required.
@@ -90,7 +90,7 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
 - Full Node regression runs exposed stale asset-version/3.2.0 release-note assertions and a malformed Daily Learning lifecycle test block. The assertions were aligned with current assets/release notes and the lifecycle test was repaired.
 - Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is in progress; recheck its conclusion before treating validation as complete.
-- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Current application branch commit: `3316d69caca53e95ce8b0792ae879de8c685d6ef`. The user explicitly authorized merge after completion; targeted/full browser validation is now passing.
+- PR #28 was squash-merged to `main`: [merge commit `aa17d09c8fcf0fdac492246420460b5a8120efda`](https://github.com/WhiteWingCat/swiftdictionary/commit/aa17d09c8fcf0fdac492246420460b5a8120efda). README and What's New were then updated for 3.2.1; latest `main` is `ec494254927e9e38b67e8981d8717364b6ec2e13`. The final merge-triggered Pages workflow is pending; independently verify its result before claiming production deployment.
 - No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.
 - After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
