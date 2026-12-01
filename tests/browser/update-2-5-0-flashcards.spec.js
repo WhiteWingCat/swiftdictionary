@@ -35,7 +35,7 @@ async function openMockFlashcards(page) {
   await expect(page.locator("#gamesHub")).toBeVisible();
   const intro=page.locator("#learningIntroBackdrop");
   await expect(intro).toBeVisible();
-  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Flashcards|欢迎使用闪卡)$/);
+  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
   await page.locator("#learningIntroDismiss").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".flash-banner")).toBeVisible();
