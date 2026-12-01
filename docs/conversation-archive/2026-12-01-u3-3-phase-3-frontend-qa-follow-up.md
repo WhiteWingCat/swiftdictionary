@@ -17,7 +17,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 - Updated Dashboard allowance helper text to describe Games rather than Flashcards as the shared daily quota.
 - Extended the test-only mock adapter to model completed wins/losses in Recent Games and one Games allowance use per terminal EducationTile session. No real database or allowance data was changed.
 - Switching from an active EducationTile session into Flashcards now calls the uncharged abandonment RPC and clears pending replacement state; returning to Games no longer offers the abandoned session for resumption.
-- Switching from an active Flashcards game into EducationTile now calls the Flashcards client abandonment API, stops local timers, clears the client game and refreshes Flashcards data before the EducationTile start RPC. The backend reciprocal guard remains the fallback.
+- Switching from an active Flashcards game into EducationTile now calls the Flashcards client abandonment API, stops local timers, clears the client game and stale notices, and refreshes Flashcards data before the EducationTile start RPC. An account-change guard prevents a delayed request from starting a game for a newly signed-in account; the backend reciprocal guard remains the fallback.
 
 ## Expanded tests authored
 
@@ -25,7 +25,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 - Browser tests assert no question panel before selection and that the board retains its dimensions after the mobile question panel opens.
 - The simulated five-mistake loss flow now checks the Game Over/result summary, keyboard focus and activation, completed Recent Games entry and shared allowance settlement.
 - A simulated ten-round victory flow checks the victory summary, completed Recent Games entry and shared allowance settlement.
-- The workflow concurrency policy was changed to `cancel-in-progress: false` so later pushes do not cancel the longer browser regression run.
+- The workflow concurrency policy was changed to `cancel-in-progress: false` so later pushes do not cancel the longer browser regression run. Syntax checks now cover games.js, flashcards.js and mock-testing.js.
 
 ## CI verification status
 
@@ -51,7 +51,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 
 ## Recovery point
 
-Latest frontend branch commit recorded at this checkpoint: `59e8a1cae4c418d03e57b1b8717e9f9776c7b2e2`.
+Latest frontend branch commit recorded at this checkpoint: `acefc4b1a1c57e9f91591c7f02a672b83c8bf7fc`.
 
 Continue on `u3.3-phase-3-frontend`. Staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` remains untouched.
 
