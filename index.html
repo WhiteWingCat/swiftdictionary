@@ -2476,11 +2476,14 @@
         if (button.dataset.page === (page === "lessonDetail" ? "lessons" : page)) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
       });
-      if ((page === "profile" || page === "preferences") && currentUser) pendingPageLoads.push(Promise.resolve(loadProfileData()));
+      const profileLoadPromise = (page === "profile" || page === "preferences") && currentUser
+        ? Promise.resolve(loadProfileData())
+        : null;
+      if (profileLoadPromise) pendingPageLoads.push(profileLoadPromise);
       if (page === "profile" && currentUser) {
-        pendingPageLoads.push(requestFeatureForPage("collections","profile",navigationVersion,async() => {
+        pendingPageLoads.push(profileLoadPromise.then(() => requestFeatureForPage("collections","profile",navigationVersion,async() => {
           await window.activateFavoriteCollections?.();
-        }));
+        })));
       }
       if (page === "lessons") {
         pendingPageLoads.push(requestFeatureForPage("lessons","lessons",navigationVersion,async() => {
