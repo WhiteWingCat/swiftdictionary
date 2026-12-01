@@ -209,3 +209,66 @@ No application code, Supabase project, production data, Cloudflare Pages configu
 
 
 **Question-bank update:** The owner subsequently approved the per-course Q/T/L/B minimum and 80/20 original/reused target in Section 14. These supersede any earlier assumptions about relying primarily on existing Lessons/Quiz content.
+
+
+## 15. Phase 0 — codebase, content and database assessment (2026-12-01)
+
+**Status:** Complete — read-only assessment. No repository application files, database objects/data, staging configuration, production configuration or deployments were changed.
+
+### Repository and release baseline
+
+- Repository: `WhiteWingCat/swiftdictionary`; default branch is `main`.
+- Current `main` HEAD at audit time: `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation documentation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to the Cloudflare Pages project `swiftdictionary`.
+- Cloudflare Pages is the active deployment path. `build.sh` pins `main` to Production Supabase (`pzymiesazmpyvnfvsbsc`) and non-main branches to the staging project (`ivatvkfrtifgfheeaelj`); do not change this routing.
+- Production Supabase is active in `ap-northeast-1`; the existing staging project is active in `ap-southeast-1`. Phase 0 used read-only inspection only.
+- The current application is a single-page shell. U3.2.0/U3.2.1 already provide on-demand feature loading, content-package loading, route loading coordination and page activation/deactivation hooks. The feature loader currently registers Flashcards as its own lazy feature (`flashcards.js`); EducationTile has no existing implementation or registered module.
+- The U3.2.1 lifecycle design deliberately retains stable page roots and shared loaded scripts/caches. It releases safe transient DOM and deactivates page-owned observers/realtime work while preserving active learning/game state. EducationTile should use these existing route/lifecycle contracts rather than introduce a second navigation or loading system.
+- Add EducationTile as a separate on-demand feature module. Do not add its game code, styles or language question banks to the initial Dictionary shell. Keep the Games landing page and Flashcards activity separate from the EducationTile runtime where practical.
+
+### Existing game and allowance architecture
+
+- Flashcards uses account-owned tables in the non-exposed `private` schema: `flashcard_sessions`, `flashcard_session_items`, `flashcard_mastery`, `flashcard_review_items`, and custom-card/collection tables. Relevant tables have RLS enabled.
+- Flashcards start/completion/abandonment are mediated by narrow RPCs. Private implementation functions derive the account from `auth.uid()`; the browser does not supply a user ID. Completion validates the submitted snapshots and recomputes correctness for snapshot-backed results. Completion is idempotent: an already-completed session returns its stored summary. Abandonment marks the active session abandoned and does not write a completed activity event.
+- Starting a Flashcards game checks the current allowance but does not charge it. A completed game writes one `learning_activity_log` completion event; abandonment does not. Starting another game abandons an earlier in-progress Flashcards session for that account. This is a useful lifecycle pattern, but EducationTile's terminal win/loss and no-charge abandonment semantics need their own explicit server-side state machine and idempotent settlement.
+- Current configured limits are unchanged: `flashcard` is 3/day Free and 10/day Premium; Lessons are 5/15 and Daily Learning categories are 1/3. The UI should relabel the shared activity as Games without changing these numbers.
+- The database currently has a Flashcards-specific allowance key (`activity_type='flashcard'`) and a corresponding plan-limit row. A genuinely shared Games allowance needs a compatibility design so Flashcards and EducationTile draw from one quota, existing current-day Flashcards usage is not reset, and historical Flashcards/Daily History records remain distinguishable. Do not simply rename the key or reset the ledger. Design and test the migration/backward-compatibility mapping before any schema change.
+- Keep Flashcards session/history data intact. EducationTile has materially different board state, tile outcomes, question snapshots and result metrics; do not force it into `flashcard_sessions` merely because both are games. Prefer a dedicated EducationTile session/history model and a narrow server-authoritative RPC surface, while sharing the allowance policy.
+
+### Existing Quiz/content inventory — reuse candidates only
+
+The production private Quiz bank contains approved items that may be candidates for EducationTile reuse after question-level review. Current raw approved counts are:
+
+| Learning course | Multiple-choice candidates (`knowledge`) | Sentence-blank candidates (`fill_blank`) |
+|---|---:|---:|
+| English | 114 | 189 |
+| Simplified Chinese | 128 | 126 |
+| Malaysian Standard Malay | 240 | 126 |
+
+- These raw counts meet the numeric 30-item minimum for Q and B in each course, but they are not yet certified as EducationTile-ready. Verify exact prompt shape, language pair, difficulty, ambiguity, answer integrity and content eligibility before reuse.
+- No existing approved Quiz type directly supplies the EducationTile T (True/False) or L (Missing Letter) banks. These require original EducationTile content and validation.
+- Existing `word_definition` and Chinese-translation question types are not counted toward Q/T/L/B readiness unless a later explicit content mapping and review demonstrates that an item fits the relevant type.
+- The approved Quiz bank also includes existing `fill_blank` material from U3.1. Reuse must retain source question IDs/revisions and must not copy or lightly paraphrase an existing prompt into the “original” 80% allocation.
+- Production's Quiz schema is already language-aware for English (`en`), Simplified Chinese (`zh`) and Malay (`ms`). It stores Quiz content in `private` tables and keeps typed answer keys in private tables. This is a strong security precedent, but EducationTile should have a type model suited to Q/T/L/B, provenance, original/reused classification, review status, and per-question accepted answer variants.
+
+### Database and environment observations
+
+- Production and staging are both active. The production database has 30 tables across the inspected `public`/`private` schemas; the relevant private Quiz and Flashcards tables have RLS enabled.
+- Production migration history currently reports 122 entries; staging reports 105. Their migration histories are not identical (including environment-specific entries and different applied migration versions). Treat this as a pre-migration reconciliation requirement; never assume staging is a byte-for-byte migration mirror of Production.
+- No EducationTile-specific tables, functions or migrations exist in Production at the time of this audit.
+- No SQL writes, migrations, branch creation, staging resets, project changes or production operations were performed.
+
+### Recommended architecture direction for Phase 1
+
+1. Keep the board/game UI in a separately lazy-loaded EducationTile module registered with the existing feature loader and route lifecycle coordinator.
+2. Use a dedicated private EducationTile question bank with stable IDs/revisions, course/type/difficulty, source provenance, original-vs-reused flag, review/approval state, language/translation payloads, and deterministic answer metadata. Keep answer keys inaccessible to browser table reads.
+3. Use dedicated private session and question-snapshot records. The server should own selected questions, R resolution, question uniqueness, tile outcomes, round count, red-tile count, terminal outcome and result persistence. Browser animation callbacks must not be authoritative.
+4. Expose narrow authenticated RPC wrappers backed by private implementations. Derive ownership from `auth.uid()`; use fixed search paths, RLS/least privilege, server-side answer evaluation and idempotent terminal settlement. Do not return answer keys in active question payloads.
+5. Design one Games allowance bucket shared by Flashcards and EducationTile. Preserve the existing 3/10 Free/Premium quotas, existing current-day usage, historical Flashcards records, and the rule that starting/abandoning a game costs nothing while a terminal win/loss costs one use.
+6. Integrate completed EducationTile sessions with Games → Recent Games and Dashboard → Daily History without changing the meaning or deleting historical Flashcards records.
+7. Reconcile Production/staging migration ledgers and schema before drafting any migration. Stage and production operations remain separate approval gates.
+
+### Phase 0 completion boundary
+
+- Phase 0 is complete. Phase 1 architecture and implementation planning can proceed from the findings above.
+- No implementation branch was created and no application code, production or staging database, Cloudflare configuration, main branch or deployment was changed.
+- Phase 1 implementation, staging writes/previews, Supabase migrations, production changes and merge/deployment remain separate authorization gates.
