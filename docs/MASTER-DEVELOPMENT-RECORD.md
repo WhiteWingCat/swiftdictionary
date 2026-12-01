@@ -6705,3 +6705,17 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 **Remaining Phase 4 work:** author English→Malay, Chinese→Malay and Malay→Chinese packs; complete language, answer, distractor and pedagogical review across all six pairs; run cross-pack duplicate/exposure analysis; then request separate staging-import approval only after the complete reviewed inventory passes.
 
 **Recovery point:** continue from `u3.3-phase-4-content-pipeline` at `2568cae93fa07895fc7307cacacadfdb3d74bd60`. Do not merge to `main` or deploy as part of Phase 4 authoring.
+
+
+## 24. U3.3 Phase 4 — validator hardening continuation — 2026-12-01
+
+**Status: IN PROGRESS.** This checkpoint records authoring-quality safeguards only; it does not close the remaining content work.
+
+- Strengthened `scripts/educationtile/validate-content.mjs` to require every question's `answer_language_code` to match its pack's `learning_language_code`. This prevents support-language variants from accidentally changing the language being tested.
+- Added Unicode-normalized uniqueness validation for L/B `accepted_answers`, preventing duplicate canonical/variant answers that differ only by composed versus decomposed Unicode representation.
+- Added focused regression tests for both rules and documented the checks in `content/educationtile/README.md`.
+- The validator and tests are committed on `u3.3-phase-4-content-pipeline`; a fresh CI result for these latest commits has not yet been confirmed. Do not describe this checkpoint as CI-verified.
+- Remaining content packs are still English→Malay, Chinese→Malay and Malay→Chinese. No additional pack is counted complete by this checkpoint.
+- No linguistic/pedagogical approval, staging import, staging preview, Production write, `main` merge or deployment has occurred.
+
+**Recovery point:** `u3.3-phase-4-content-pipeline`; validator hardening commits `ad78b9e66a49689a0ee9c8b21034c496102e54d0`, `67aa2eae757c2d440f91586b54a5277a89ff6413`, `affd9cd4ebee59847d9d113a24fee6bef9c827e1` and README update `9dbb1aed1743c3de4365102cdd641ae85f15d955`.
