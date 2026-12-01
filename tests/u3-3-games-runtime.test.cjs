@@ -112,6 +112,7 @@ test("Games enables a clearly labelled pending-review staging preview without ap
   assert.match(games, /pending human review and are not approved for production/);
   assert.match(games, /preview_only/);
   assert.match(games, /Play Preview/);
+  assert.match(games, /Preview question ID:/);
   assert.match(games, /EducationTile is being prepared for this language pair/);
   assert.match(games, /Coming soon/);
   assert.match(readinessOverviewMigration, /v_available/);
