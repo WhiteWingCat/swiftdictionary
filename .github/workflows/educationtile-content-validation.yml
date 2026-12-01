@@ -32,3 +32,5 @@ jobs:
         run: node --test tests/educationtile-content-validator.test.mjs
       - name: Report draft inventory
         run: node scripts/educationtile/report-inventory.mjs
+      - name: Audit cross-pack coverage and reuse
+        run: node scripts/educationtile/audit-cross-pack.mjs
