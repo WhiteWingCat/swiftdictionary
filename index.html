@@ -2335,7 +2335,10 @@
       if (pageLoadingState) hidePageLoading(pageLoadingState);
     }
     function schedulePageLoading(page, version, pending) {
-      if (!pending.length) return;
+      if (!pending.length) {
+        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) activatePage(page);
+        return;
+      }
       cancelPageLoading();
       const main = document.querySelector("main");
       const header = document.querySelector("body > header");
@@ -2361,6 +2364,7 @@
       }, 120);
       Promise.allSettled(pending).then(() => {
         if (pageLoadingState === token) hidePageLoading(token);
+        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) activatePage(page);
       });
     }
     function runWithPageLoading(page, version, task) {
@@ -2371,12 +2375,11 @@
       if (!page || page === nextPage) return;
       const featurePage = page === "lessonDetail" ? "lessons" : page;
       if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
-      if (featurePage === "lessons") {
-        window.SwiftDictionaryLessons?.deactivate?.({ nextPage });
-        window.SwiftDictionaryDailyLearning?.deactivate?.({ nextPage });
-      }
       if (featurePage === "flashcards") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
-      if (featurePage === "profile") window.SwiftDictionaryFavoriteCollections?.deactivate?.({ nextPage });
+      if (featurePage === "profile") window.deactivateFavoriteCollections?.({ nextPage });
+    }
+    function activatePage(page) {
+      if (page === "flashcards") window.SwiftDictionaryFlashcards?.activate?.();
     }
     function featureLoadCopy() {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
@@ -2480,7 +2483,7 @@
         }));
       }
       if (page === "preferences") {
-        requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
+        pendingPageLoads.push(requestFeatureForPage("dailyLearning","preferences",navigationVersion,async() => {
           await window.SwiftDictionaryDailyLearning?.initialise?.();
         }));
       }
