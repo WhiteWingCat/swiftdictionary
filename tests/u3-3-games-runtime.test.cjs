@@ -44,6 +44,11 @@ test("EducationTile uses only the authenticated RPC surface", () => {
   assert.doesNotMatch(games, /service_role|secret_key/i);
 });
 
+test("Switching from an active EducationTile session to Flashcards abandons without charging", () => {
+  assert.match(games, /call\("abandon_my_educationtile_game",\{p_session_id:active\.session_id\}\)/);
+  assert.match(games, /state\.pendingReplacementKey=null/);
+});
+
 test("EducationTile answer flow sends an opaque attempt token and server-evaluated answer", () => {
   assert.match(games, /p_attempt_token:q\.attempt_token/);
   assert.match(games, /p_answer:answer/);
