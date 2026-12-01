@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phases 0–5 are complete on isolated branch `perf/u3.2-feature-splitting`. Phase 6 before/after performance comparison and full regression validation is in progress. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
+**Status:** Phases 0–6 are complete on isolated branch `perf/u3.2-feature-splitting`. Phase 7 release preparation is pending owner review and explicit approval before any production merge/deployment. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -519,6 +519,25 @@ Relative to the Phase 0 production Lighthouse baseline (about 1.81 MB and 57 req
 
 The existing architecture/content suite passed 204 tests in [run 46566916463](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566916463). The broad Chromium regression suite and focused feature/course-switch checks have passed on the Phase 5 code checkpoint; targeted tests also passed for late Malay Daily Learning switching, localized and aggregate-only Daily Application handling, Chinese Lessons and course-separated progress, English permanent lesson expansion, Free/Premium Daily Learning allowances and globally consistent Discovery allowances.
 
-To avoid the previous CI gap where the main browser job repeated only the Flashcards style smoke test, the validation workflow has been expanded to run the complete Playwright browser suite followed by the ten-repeat Flashcards smoke test. The full run for the latest branch revision is [run 46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737) and was in progress when this entry was written. Phase 6 must not be closed until both Node and full Chromium jobs pass on the latest code/test revision.
+To avoid the previous CI gap where the main browser job repeated only the Flashcards style smoke test, the validation workflow has been expanded to run the complete Playwright browser suite followed by the ten-repeat Flashcards smoke test. The full run for the latest branch revision is [run 46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737): Node architecture/content/security/Quiz regression **204 passed, 0 failed**; complete Chromium browser suite **118 passed, 0 failed**; repeated Flashcards styling smoke **10 passed, 0 failed**. Both jobs passed on the latest branch revision. Phase 6 is complete.
 
 The latest branch-only workflow change does not alter application runtime code. No production main, production Supabase, production data or Cloudflare Pages settings have been changed.
+
+
+## 22. Phase 6 completed — full regression and performance comparison (2026-12-01)
+
+The latest full validation run [46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737) passed on branch revision `99922bdf90031576119901113a81ede2dacc52c5`:
+
+- Node architecture/content/security/Quiz regression: **204 passed, 0 failed, 0 skipped**.
+- Complete Chromium browser regression suite: **118 passed, 0 failed**.
+- Additional repeated Flashcards home styling smoke: **10 passed, 0 failed**.
+- The dictionary search benchmark ran as an informational step and all tested indexed-search result-parity assertions passed.
+- Targeted browser regressions for late Malay Daily Learning switching, localized/aggregate-only Daily Application, Chinese Lessons and course-separated progress, English permanent lesson expansion, Free/Premium Daily Learning allowances and global Discovery allowances also passed in their individual workflow runs.
+
+The full-browser workflow now runs the complete Playwright suite before the repeated Flashcards smoke. This closes the prior validation gap in which the generic Chromium job only repeated one Flashcards scenario.
+
+### Phase 7 — release preparation (not yet approved for production)
+
+Implementation and test validation are complete on the isolated feature branch. Remaining release-preparation tasks are a final source diff and secret/configuration review, verify the preview is on the validated application revision, confirm there are no required Supabase migrations, prepare README and What's New changes for the actual release, and present the exact merge/deployment plan for owner approval.
+
+No production main, production Supabase, production data or production Cloudflare Pages settings have been changed. Do not merge, deploy, or apply migrations without explicit approval.
