@@ -556,3 +556,43 @@ The final source comparison was performed against production `main` at `fc542722
 - The feature branch is 361 commits ahead of `main`, 0 behind, with no open PR. Because the work was developed through many small isolated commits, recommend a **squash merge** if/when the owner approves production integration, to keep the production history concise.
 
 **Phase 7 preparation is complete; production integration is not authorized by this work request.** No PR was opened, no production main commit was created, no Cloudflare production deployment was triggered, and no production Supabase operation was performed. The next action requires the owner's explicit approval to open/merge the release PR and deploy.
+
+
+## 24. Phase 7 release readiness and owner approval (2026-12-01)
+
+The owner has approved the U3.2 release preparation and merge to production `main`. The final runtime/layout diagnostic workflow completed successfully in [run 46572841509](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46572841509); its artifact is `u3-2-runtime-and-layout-shift-diagnostics`.
+
+### Final synthetic runtime diagnostic
+
+The run used Chromium 141, an unauthenticated synthetic session, one disposable browser context per profile, CDP network/CPU throttling and explicit garbage collection for heap observations. These are lab measurements, not real-user telemetry.
+
+| Measure | Desktop | Constrained mobile |
+|---|---:|---:|
+| Cold initial transfer | 375,594 bytes | 375,851 bytes |
+| Cold resources | 23 | 23 |
+| Cold decoded resource bodies | 1,656,364 bytes | 1,656,364 bytes |
+| Cold load event end | 944 ms | 3,317 ms |
+| Warm reload transfer | 909 bytes | 909 bytes |
+| Warm load event end | 186 ms | 888 ms |
+| First Lessons activation transfer | 146,988 bytes | 146,854 bytes |
+| First Quiz activation transfer | 16,148 bytes | 16,106 bytes |
+| First Flashcards activation transfer | 32,894 bytes | 32,838 bytes |
+
+The diagnostic confirmed that feature assets are requested on first use and repeat navigation is served from the browser cache without repeat transfer in the measured sequence. The preview response-header sample showed immutable caching for versioned public assets, HTML revalidation, and `no-store` for generated Supabase configuration.
+
+Dictionary search completed without errors in all three tested languages: desktop 7–10 ms; mobile 21–29 ms across the repeated sample. Preview layout-shift capture recorded desktop CLS 0.00038 and mobile CLS 0 for shifts not associated with recent user input. The production comparison capture recorded desktop CLS 0.1909; mobile shifts were associated with recent input and therefore did not contribute to CLS. This is a controlled single-session diagnostic, not a Lighthouse or field-data replacement.
+
+The hosted Dashboard section measurements were skipped because the disposable mock account was unavailable on the Pages preview. The existing local authenticated/mock browser regression suite covers Dashboard navigation and collections, but no hosted Dashboard tab timing is claimed.
+
+### Release review
+
+- Full latest application regression passed in [run 46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737): 204 Node tests, 118 Chromium browser tests and 10 repeated Flashcards smoke tests; zero failures.
+- No `supabase/migrations/**` files are included in the U3.2 application diff. No Live Supabase migration or production database change is required.
+- No credential or secret files are included in the application diff. Cloudflare Pages remains the sole production deployment platform; the existing build routes `main` to production and feature previews to the approved staging environment.
+- README and What's New release content are being updated for version 3.2.0 before the PR is opened.
+- Application branch: `perf/u3.2-feature-splitting`; latest source commit at diagnostic completion: `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`.
+- The branch is 362 commits ahead and 0 behind current `main`; use a squash merge to keep production history concise.
+
+**Owner approval:** 2026-12-01 — owner requested that the new performance safeguards be added to the standing development rules, made the highest-priority MDR reading, and approved preparing/merging U3.2 to `main`. Proceed with PR validation and squash merge. Do not apply any Supabase migration for this frontend-only update.
+
+**Recovery point:** application branch `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`; docs branch `docs/master-development-record`; production baseline remains `fc542722c57678d5df5bde26c96713a4fdce29e1` until the PR merge.
