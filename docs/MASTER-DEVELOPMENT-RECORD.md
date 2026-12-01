@@ -6593,6 +6593,6 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 
 **Remaining:** Complete one full CI run; browser-test reciprocal Flashcards/EducationTile switching, Dashboard review, account switching/sign-out/history deletion/account deletion, responsive layout, overflow, live announcements and reduced motion; perform authenticated staging JWT/API testing only if a safe synthetic sign-in path is available. Phase 4 reviewed content is still outstanding.
 
-**Latest frontend branch commit:** `57bc3a6f1c0bbd1f381fc1c6bbaf36bddf9c6b33`.
+**Latest frontend branch commit:** `220078f47450b5d07d7ef1c60f690dc93a0d4554`.
 
 **Authorization:** Phase 3 implementation is approved. Staging preview, Production migration, main merge and deployment remain separate approval gates.
