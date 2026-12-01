@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2 — Performance and Scalability Plan
 
-**Status:** Phases 0–3 are complete on isolated branch `perf/u3.2-feature-splitting`, including the full Node and Chromium regression gates. Phase 4 dictionary indexing/partitioning and runtime scalability work is in progress on the same isolated branch. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
+**Status:** Phases 0–5 are complete on isolated branch `perf/u3.2-feature-splitting`. Phase 6 before/after performance comparison and full regression validation is in progress. No U3.2 application changes have been merged to `main`, deployed to production, or applied to production Supabase.
 **Date:** 2026-11-29  
 **Documentation branch:** docs/master-development-record
 
@@ -490,6 +490,35 @@ The preview was profiled through five feature/course-switch cycles. After cycle 
 
 First feature activation is slower by design because code/content is deferred until first use (constrained-mobile first Lessons ~2.03 s, Quiz ~466 ms, Flashcards ~383 ms); warm repeat feature navigation is generally ~85–165 ms. This is the trade-off for much faster Dictionary startup and a smaller initial payload.
 
-**Phase 5 decision:** cache policy and long-session memory review are complete on the isolated branch; do not add memory eviction without a new measured retention problem. The 12-run Lighthouse preview comparison for build marker `u3.2-phase5-cache-mem-validation-02` is still pending its final artifact analysis at this checkpoint. Phase 6 full before/after feature/account regression is the next planned stage once that comparison is recorded.
+**Phase 5 decision:** cache policy and long-session memory review are complete on the isolated branch; do not add memory eviction without a new measured retention problem. The 12-run Lighthouse preview comparison for build marker `u3.2-phase5-cache-mem-validation-03` is complete and recorded in Section 21. Phase 6 full before/after feature/account regression is now the active gate.
 
 No production main, production Supabase, production data, or Cloudflare dashboard cache settings have been changed.
+
+
+## 21. Phase 5 final performance comparison and Phase 6 regression gate (2026-12-01)
+
+### Latest repeated Lighthouse comparison
+
+The 12-run-per-profile preview comparison completed successfully in [Actions run 46565981857](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46565981857), on feature candidate commit `df2072aca7b2ab77f2fe61998cab7a06951f174e` and Pages build marker `u3.2-phase5-cache-mem-validation-03`. Lighthouse CLI 12.8.2 / HeadlessChrome 158 ran 12 cold mobile and 12 cold desktop samples using the same profiles as the Phase 0 baseline.
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 97 / 97 | 99 / 100 |
+| First Contentful Paint | 1,698 / 1,721 ms | 646 / 709 ms |
+| Largest Contentful Paint | 2,465 / 2,520 ms | 734 / 1,004 ms |
+| Speed Index | 1,698 / 1,721 ms | 646 / 709 ms |
+| Total Blocking Time | 0 / 6 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 2,508 / 2,687 ms | 734 / 1,004 ms |
+| Total byte weight | 478,703 / 478,842 bytes | 478,672 / 478,696 bytes |
+| Network requests | 25 / 25 | 25 / 25 |
+
+Relative to the Phase 0 production Lighthouse baseline (about 1.81 MB and 57 requests), this candidate reduces initial byte weight by approximately 73.5% and request count by 56.1%. Mobile median LCP improves from 5,127 ms to 2,465 ms (about 51.9%); desktop median LCP improves from 1,685 ms to 734 ms (about 56.4%). Both profiles have zero measured CLS in this sample. These are controlled lab comparisons, not real-user guarantees; the feature preview uses a separate Pages hostname and the figures are not a production deployment measurement.
+
+### Phase 6 regression validation
+
+The existing architecture/content suite passed 204 tests in [run 46566916463](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566916463). The broad Chromium regression suite and focused feature/course-switch checks have passed on the Phase 5 code checkpoint; targeted tests also passed for late Malay Daily Learning switching, localized and aggregate-only Daily Application handling, Chinese Lessons and course-separated progress, English permanent lesson expansion, Free/Premium Daily Learning allowances and globally consistent Discovery allowances.
+
+To avoid the previous CI gap where the main browser job repeated only the Flashcards style smoke test, the validation workflow has been expanded to run the complete Playwright browser suite followed by the ten-repeat Flashcards smoke test. The full run for the latest branch revision is [run 46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737) and was in progress when this entry was written. Phase 6 must not be closed until both Node and full Chromium jobs pass on the latest code/test revision.
+
+The latest branch-only workflow change does not alter application runtime code. No production main, production Supabase, production data or Cloudflare Pages settings have been changed.
