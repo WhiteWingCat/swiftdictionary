@@ -2833,7 +2833,7 @@
         quiz:()=>"Participate in a Quiz test.",
         flashcard:maximum=>"Play "+maximum+" Flashcard game"+(maximum===1?"":"s")+" today."
       };
-      const unavailableText={lesson:"Permanent lessons are not enabled on this plan.",daily_topic:"Daily Topic is not enabled on this plan.",daily_application:"Daily Application is not enabled on this plan.",daily_discovery:"Daily Discovery is not enabled on this plan.",daily_revision:"Daily Revision is not enabled on this plan.",quiz:"Quiz is not enabled on this plan.",flashcard:"Flashcards are not enabled on this plan."};
+      const unavailableText={lesson:"Permanent lessons are not enabled on this plan.",games:"Games are not enabled on this plan.",daily_topic:"Daily Topic is not enabled on this plan.",daily_application:"Daily Application is not enabled on this plan.",daily_discovery:"Daily Discovery is not enabled on this plan.",daily_revision:"Daily Revision is not enabled on this plan.",quiz:"Quiz is not enabled on this plan.",flashcard:"Flashcards are not enabled on this plan."};
       host.setAttribute("role","list");
       host.innerHTML=types.map(type=>{
         const row=limits.find(item=>item.plan_code===plan&&item.activity_type===type);
