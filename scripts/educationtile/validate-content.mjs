@@ -109,7 +109,7 @@ if (total && Math.abs(ratio - 0.8) > 0.005) errors.push("source mix must be 80% 
 for (const type of ["Q", "T", "L", "B"]) {
   if (counts[type] < 30) errors.push(type + " has fewer than 30 questions");
   for (const difficulty of ["beginner", "intermediate", "advanced"]) {
-    if (!byDifficulty[type][difficulty]) errors.push(type + " has no " + difficulty + " questions");
+    if (byDifficulty[type][difficulty] < 10) errors.push(type + " has fewer than 10 " + difficulty + " questions");
   }
 }
 if (errors.length) {
