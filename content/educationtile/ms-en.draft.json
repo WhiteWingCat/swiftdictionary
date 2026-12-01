@@ -1,0 +1,3298 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u33-et-ms-en-0.1",
+  "learning_language_code": "ms",
+  "translation_language_code": "en",
+  "notes": "First Malaysian Standard Malay→English EducationTile draft batch. 96 EducationTile-original items plus 24 source-attributed approved Quiz reuse candidates. All items remain pending language/answer review; no import or runtime use.",
+  "questions": [
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Anda tiba di kelas pada pukul 8.00 pagi. Apakah sapaan yang paling sesuai?",
+      "prompt_translation": "You arrive in class at 8:00 a.m. Which greeting is most appropriate?",
+      "explanation_learning": "Selamat pagi is used in the morning.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Selamat pagi",
+          "translation_text": "Good morning"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selamat malam",
+          "translation_text": "Good night"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat tinggal",
+          "translation_text": "Goodbye"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sama-sama",
+          "translation_text": "You're welcome"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Seseorang mengucapkan “Terima kasih” selepas anda membantunya. Apakah jawapan yang sesuai?",
+      "prompt_translation": "Someone says “Terima kasih” after you help them. What is an appropriate reply?",
+      "explanation_learning": "Sama-sama is a common response to Terima kasih.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sama-sama",
+          "translation_text": "You're welcome"
+        },
+        {
+          "id": "b",
+          "learning_text": "Apa khabar?",
+          "translation_text": "How are you?"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat pagi",
+          "translation_text": "Good morning"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maafkan saya",
+          "translation_text": "Forgive me"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menyatakan tempat tinggal seseorang sekarang.",
+      "prompt_translation": "Choose the sentence that states where someone currently lives.",
+      "explanation_learning": "Tinggal di states where someone lives.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya tinggal di Ipoh.",
+          "translation_text": "I live in Ipoh."
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya berasal dari Ipoh.",
+          "translation_text": "I come from Ipoh."
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya pergi ke Ipoh.",
+          "translation_text": "I am going to Ipoh."
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya suka Ipoh.",
+          "translation_text": "I like Ipoh."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
+      "prompt_translation": "In “Murid itu membaca buku”, which phrase is the subject?",
+      "explanation_learning": "Murid itu is the subject performing the action of reading.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Murid itu",
+          "translation_text": "That pupil"
+        },
+        {
+          "id": "b",
+          "learning_text": "membaca",
+          "translation_text": "reads"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "book"
+        },
+        {
+          "id": "d",
+          "learning_text": "membaca buku",
+          "translation_text": "reads a book"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
+      "prompt_translation": "Choose the correctly formed meN- verb derived from “tulis”.",
+      "explanation_learning": "The root tulis takes the meN- prefix to form menulis.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "menulis",
+          "translation_text": "to write"
+        },
+        {
+          "id": "b",
+          "learning_text": "metulis",
+          "translation_text": "non-standard form"
+        },
+        {
+          "id": "c",
+          "learning_text": "memtulis",
+          "translation_text": "incorrect prefix form"
+        },
+        {
+          "id": "d",
+          "learning_text": "mengtulis",
+          "translation_text": "incorrect consonant pattern"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
+      "prompt_translation": "Choose the suitable classifier phrase: “seekor ___”.",
+      "explanation_learning": "The classifier ekor is used for animals such as cats.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b007",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "kucing",
+          "translation_text": "cat"
+        },
+        {
+          "id": "b",
+          "learning_text": "pensel",
+          "translation_text": "pencil"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "book"
+        },
+        {
+          "id": "d",
+          "learning_text": "meja",
+          "translation_text": "table"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah fungsi kata ganda “buku-buku” dalam ayat biasa?",
+      "prompt_translation": "What does the reduplicated form “buku-buku” usually indicate?",
+      "explanation_learning": "Full noun reduplication commonly indicates plurality or multiple items.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b008",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Lebih daripada sebuah buku",
+          "translation_text": "More than one book"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sebuah buku yang kecil",
+          "translation_text": "A small book"
+        },
+        {
+          "id": "c",
+          "learning_text": "Buku yang baharu",
+          "translation_text": "A new book"
+        },
+        {
+          "id": "d",
+          "learning_text": "Buku kepunyaan guru",
+          "translation_text": "The teacher's book"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b009",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan ayat dengan bentuk kata kerja yang tepat: “Kakak ___ surat itu.” (tulis)",
+      "prompt_translation": "Complete the sentence with the correct verb form: “Kakak ___ surat itu.” (write)",
+      "explanation_learning": "Kakak menulis surat itu is the correct active sentence.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b009",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "menulis",
+          "translation_text": "writes"
+        },
+        {
+          "id": "b",
+          "learning_text": "menuliskan",
+          "translation_text": "writes it down"
+        },
+        {
+          "id": "c",
+          "learning_text": "ditulis",
+          "translation_text": "is written"
+        },
+        {
+          "id": "d",
+          "learning_text": "tertulis",
+          "translation_text": "written accidentally"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah tindakan paling wajar apabila dua sumber memberikan angka yang berbeza tentang perkara yang sama?",
+      "prompt_translation": "What is the most appropriate action when two sources give different figures about the same issue?",
+      "explanation_learning": "Differences should be investigated by checking the method, date and original source.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Semak kaedah, tarikh dan sumber data asal.",
+          "translation_text": "Check the method, date and original data source."
+        },
+        {
+          "id": "b",
+          "learning_text": "Pilih angka yang paling besar.",
+          "translation_text": "Choose the largest figure."
+        },
+        {
+          "id": "c",
+          "learning_text": "Abaikan kedua-dua sumber.",
+          "translation_text": "Ignore both sources."
+        },
+        {
+          "id": "d",
+          "learning_text": "Gabungkan angka tanpa menyemak.",
+          "translation_text": "Combine the figures without checking."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b010",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Anda menulis e-mel rasmi kepada pihak pentadbiran. Pilih pembuka permintaan yang paling sesuai.",
+      "prompt_translation": "You are writing a formal email to an administrative office. Choose the most suitable request opening.",
+      "explanation_learning": "Saya ingin memohon… is a polite and suitable formal request.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b010",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya ingin memohon maklumat lanjut berkenaan perkara tersebut.",
+          "translation_text": "I would like to request further information about the matter."
+        },
+        {
+          "id": "b",
+          "learning_text": "Oi, bagi tahu saya pasal benda itu.",
+          "translation_text": "Hey, tell me about that thing."
+        },
+        {
+          "id": "c",
+          "learning_text": "Kau kena jawab sekarang.",
+          "translation_text": "You have to answer now."
+        },
+        {
+          "id": "d",
+          "learning_text": "Aku nak tahu benda tu.",
+          "translation_text": "I want to know that thing."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b011",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penanda wacana yang paling tepat untuk menunjukkan pertentangan: “Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
+      "prompt_translation": "Choose the best discourse marker to show contrast: “The proposal saves costs. ___, its implementation takes time.”",
+      "explanation_learning": "Walau bagaimanapun signals contrast with the preceding idea.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b011",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Walau bagaimanapun",
+          "translation_text": "However"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selain itu",
+          "translation_text": "Furthermore"
+        },
+        {
+          "id": "c",
+          "learning_text": "Seterusnya",
+          "translation_text": "Next"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sebagai contoh",
+          "translation_text": "For example"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-quiz-ms-en-b012",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang paling jelas dan gramatis untuk laporan rasmi.",
+      "prompt_translation": "Choose the clearest and most grammatical sentence for a formal report.",
+      "explanation_learning": "This sentence uses clear and grammatical word order.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b012",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pihak sekolah akan mengadakan mesyuarat pada hari Isnin.",
+          "translation_text": "The school will hold a meeting on Monday."
+        },
+        {
+          "id": "b",
+          "learning_text": "Sekolah pihak Isnin mesyuarat akan mengadakan.",
+          "translation_text": "Incorrect word order."
+        },
+        {
+          "id": "c",
+          "learning_text": "Mesyuarat akan pihak sekolah hari Isnin mengadakan.",
+          "translation_text": "Incorrect word order."
+        },
+        {
+          "id": "d",
+          "learning_text": "Pada Isnin mesyuarat sekolah pihak mengadakan akan.",
+          "translation_text": "Incorrect word order."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-beg-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pada pukul 1.00 tengah hari, kita menyapa rakan dengan ucapan “Selamat {{blank}}”.",
+      "prompt_translation": "At 1 p.m., the Malay greeting is “Selamat {{blank}}”.",
+      "explanation_learning": "Selamat tengah hari digunakan pada waktu tengah hari.",
+      "explanation_translation": "Selamat tengah hari is used around noon.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tengah hari"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-beg-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Untuk meminta izin masuk ke sebuah bilik, anda boleh berkata “Boleh saya {{blank}}?”",
+      "prompt_translation": "To politely ask permission to enter a room, complete “Boleh saya {{blank}}?”",
+      "explanation_learning": "Masuk bermaksud bergerak ke bahagian dalam sesuatu tempat.",
+      "explanation_translation": "Masuk means to enter a place.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "masuk"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-beg-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Jawapan biasa bagi “Apa khabar?” ialah “Khabar {{blank}}, terima kasih”.",
+      "prompt_translation": "A common reply to “How are you?” is “I'm {{blank}}, thank you”.",
+      "explanation_learning": "Khabar baik ialah jawapan lazim untuk menyatakan keadaan yang baik.",
+      "explanation_translation": "Khabar baik is a common reply indicating that one is well.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "baik"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-beg-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Selamat malam” digunakan pada waktu {{blank}}.",
+      "prompt_translation": "“Good night” is used at {{blank}}.",
+      "explanation_learning": "Malam merujuk kepada waktu selepas petang.",
+      "explanation_translation": "Malam refers to the period after evening.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "malam"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-int-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata kerja “tulis” menjadi “{{blank}}” apabila menerima awalan meN- dengan bentuk yang betul.",
+      "prompt_translation": "The verb “tulis” becomes “{{blank}}” with the correct meN- prefix.",
+      "explanation_learning": "Awalan meN- pada kata dasar tulis menghasilkan bentuk menulis.",
+      "explanation_translation": "The meN- prefix applied to tulis forms menulis.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menulis"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-int-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bentuk terbitan yang betul daripada kata dasar “sapu” ialah “{{blank}}”.",
+      "prompt_translation": "The correct derived form from the root “sapu” is “{{blank}}”.",
+      "explanation_learning": "Kata dasar sapu berubah menjadi menyapu apabila menerima awalan meN-.",
+      "explanation_translation": "The root sapu becomes menyapu with the meN- prefix.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menyapu"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-int-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata dasar “ambil” membentuk kata kerja aktif “{{blank}}”.",
+      "prompt_translation": "The root “ambil” forms the active verb “{{blank}}”.",
+      "explanation_learning": "Kata dasar ambil menerima awalan meng- menjadi mengambil.",
+      "explanation_translation": "The root ambil takes the meng- prefix to form mengambil.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "mengambil"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-int-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat “Mereka {{blank}} keputusan bersama-sama” menggunakan kata kerja yang tepat.",
+      "prompt_translation": "The sentence “They {{blank}} a decision together” uses the correct verb.",
+      "explanation_learning": "Membuat keputusan ialah padanan kata kerja yang lazim.",
+      "explanation_translation": "Membuat keputusan is the usual collocation for making a decision.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "membuat"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-adv-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam penulisan rasmi, kata ganti nama diri hendaklah digunakan secara {{blank}}.",
+      "prompt_translation": "In formal writing, personal pronouns should be used {{blank}}.",
+      "explanation_learning": "Konsisten bermaksud digunakan secara tetap dan tidak berubah-ubah tanpa sebab.",
+      "explanation_translation": "Konsisten means used consistently and without arbitrary changes.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-adv-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "konsisten"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-adv-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pemilihan laras bahasa perlu disesuaikan dengan {{blank}} komunikasi.",
+      "prompt_translation": "The choice of language register should suit the communication {{blank}}.",
+      "explanation_learning": "Konteks komunikasi membantu menentukan laras bahasa yang sesuai.",
+      "explanation_translation": "The communication context helps determine the appropriate register.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-adv-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "konteks"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-adv-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Perkataan “mohon” lebih sesuai digunakan dalam surat {{blank}}.",
+      "prompt_translation": "The word “mohon” is more suitable in a {{blank}} letter.",
+      "explanation_learning": "Mohon ialah kata yang sesuai untuk permintaan dalam surat rasmi.",
+      "explanation_translation": "Mohon is suitable for requests in formal correspondence.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-adv-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rasmi"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-reuse-u31-ms-adv-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Elakkan penggunaan bahasa pasar dalam penulisan {{blank}}.",
+      "prompt_translation": "Avoid colloquial language in {{blank}} writing.",
+      "explanation_learning": "Penulisan akademik memerlukan laras yang baku dan tepat.",
+      "explanation_translation": "Academic writing requires a standard and precise register.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-adv-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "akademik"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-q-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata nama yang merujuk kepada tempat menyimpan dan meminjam buku.",
+      "prompt_translation": "Choose the noun that refers to a place where books are stored and borrowed.",
+      "explanation_learning": "Perpustakaan menyediakan bahan bacaan dan perkhidmatan pinjaman buku.",
+      "explanation_translation": "A perpustakaan provides reading materials and book-lending services.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "perpustakaan",
+          "translation_text": "library"
+        },
+        {
+          "id": "b",
+          "learning_text": "hospital",
+          "translation_text": "hospital"
+        },
+        {
+          "id": "c",
+          "learning_text": "lapangan terbang",
+          "translation_text": "airport"
+        },
+        {
+          "id": "d",
+          "learning_text": "bengkel",
+          "translation_text": "workshop"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: se___ pisang.",
+      "prompt_translation": "Choose the suitable classifier: one ___ of bananas.",
+      "explanation_learning": "Pisang lazimnya dihitung dengan penjodoh bilangan sisir.",
+      "explanation_translation": "Bananas are commonly counted using the classifier sisir.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "sisir",
+          "translation_text": "bunch"
+        },
+        {
+          "id": "b",
+          "learning_text": "utas",
+          "translation_text": "strand"
+        },
+        {
+          "id": "c",
+          "learning_text": "keping",
+          "translation_text": "piece"
+        },
+        {
+          "id": "d",
+          "learning_text": "batang",
+          "translation_text": "stick"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah antonim bagi perkataan “tinggi”?",
+      "prompt_translation": "What is the antonym of tinggi?",
+      "explanation_learning": "Rendah ialah lawan kata tinggi.",
+      "explanation_translation": "Rendah is the opposite of tinggi.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "rendah",
+          "translation_text": "low"
+        },
+        {
+          "id": "b",
+          "learning_text": "luas",
+          "translation_text": "wide"
+        },
+        {
+          "id": "c",
+          "learning_text": "panjang",
+          "translation_text": "long"
+        },
+        {
+          "id": "d",
+          "learning_text": "dalam",
+          "translation_text": "deep"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata sendi nama dengan betul.",
+      "prompt_translation": "Choose the sentence that uses the preposition correctly.",
+      "explanation_learning": "Di atas menunjukkan kedudukan sesuatu benda pada permukaan meja.",
+      "explanation_translation": "Di atas indicates that an object is on the table surface.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Buku itu di atas meja.",
+          "translation_text": "The book is on the table."
+        },
+        {
+          "id": "b",
+          "learning_text": "Buku itu ke atas meja semalam.",
+          "translation_text": "The book to on the table yesterday."
+        },
+        {
+          "id": "c",
+          "learning_text": "Buku itu daripada meja.",
+          "translation_text": "The book from the table."
+        },
+        {
+          "id": "d",
+          "learning_text": "Buku itu kepada meja.",
+          "translation_text": "The book to the table."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja yang sesuai: Adik sedang ___ air.",
+      "prompt_translation": "Choose the suitable verb: Adik is ___ water.",
+      "explanation_learning": "Minum digunakan untuk mengambil air atau minuman.",
+      "explanation_translation": "Minum is used for drinking water or beverages.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "minum",
+          "translation_text": "drinking"
+        },
+        {
+          "id": "b",
+          "learning_text": "makan",
+          "translation_text": "eating"
+        },
+        {
+          "id": "c",
+          "learning_text": "membaca",
+          "translation_text": "reading"
+        },
+        {
+          "id": "d",
+          "learning_text": "menulis",
+          "translation_text": "writing"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “terima kasih”?",
+      "prompt_translation": "What does terima kasih mean?",
+      "explanation_learning": "Terima kasih ialah ungkapan untuk menghargai bantuan atau kebaikan.",
+      "explanation_translation": "Terima kasih expresses gratitude for help or kindness.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "thank you",
+          "translation_text": "thank you"
+        },
+        {
+          "id": "b",
+          "learning_text": "goodbye",
+          "translation_text": "goodbye"
+        },
+        {
+          "id": "c",
+          "learning_text": "good morning",
+          "translation_text": "good morning"
+        },
+        {
+          "id": "d",
+          "learning_text": "excuse me",
+          "translation_text": "excuse me"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih bentuk jamak yang betul bagi “buku”.",
+      "prompt_translation": "Choose the correct reduplicated plural form of buku.",
+      "explanation_learning": "Penggandaan penuh buku-buku boleh menunjukkan lebih daripada sebuah buku.",
+      "explanation_translation": "Full reduplication buku-buku can indicate more than one book.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "buku-buku",
+          "translation_text": "books"
+        },
+        {
+          "id": "b",
+          "learning_text": "berbuku",
+          "translation_text": "to have books"
+        },
+        {
+          "id": "c",
+          "learning_text": "membuku",
+          "translation_text": "to book"
+        },
+        {
+          "id": "d",
+          "learning_text": "kebukuan",
+          "translation_text": "bookishness"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata adjektif dalam ayat “Rumah itu sangat luas.”",
+      "prompt_translation": "Choose the adjective in “Rumah itu sangat luas.”",
+      "explanation_learning": "Luas menerangkan sifat atau ukuran rumah.",
+      "explanation_translation": "Luas describes the size or quality of the house.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "luas",
+          "translation_text": "wide / spacious"
+        },
+        {
+          "id": "b",
+          "learning_text": "rumah",
+          "translation_text": "house"
+        },
+        {
+          "id": "c",
+          "learning_text": "itu",
+          "translation_text": "that"
+        },
+        {
+          "id": "d",
+          "learning_text": "sangat",
+          "translation_text": "very"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang paling sesuai untuk meminta izin secara sopan.",
+      "prompt_translation": "Choose the most suitable sentence for asking permission politely.",
+      "explanation_learning": "Bolehkah saya…? ialah bentuk pertanyaan yang sopan.",
+      "explanation_translation": "Bolehkah saya…? is a polite question form.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Bolehkah saya menggunakan telefon ini?",
+          "translation_text": "May I use this phone?"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya ambil telefon ini sekarang.",
+          "translation_text": "I am taking this phone now."
+        },
+        {
+          "id": "c",
+          "learning_text": "Telefon ini mesti diberi kepada saya.",
+          "translation_text": "This phone must be given to me."
+        },
+        {
+          "id": "d",
+          "learning_text": "Jangan tanya saya.",
+          "translation_text": "Do not ask me."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih imbuhan yang membentuk kata kerja aktif daripada kata dasar “baca”.",
+      "prompt_translation": "Choose the prefix that forms the active verb from the root baca.",
+      "explanation_learning": "Awalan mem- membentuk kata kerja aktif membaca daripada baca.",
+      "explanation_translation": "The mem- prefix forms the active verb membaca from baca.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "membaca",
+          "translation_text": "to read"
+        },
+        {
+          "id": "b",
+          "learning_text": "dibaca",
+          "translation_text": "is read"
+        },
+        {
+          "id": "c",
+          "learning_text": "terbaca",
+          "translation_text": "read unintentionally"
+        },
+        {
+          "id": "d",
+          "learning_text": "pembaca",
+          "translation_text": "reader"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat manakah menggunakan kata hubung pancangan yang betul?",
+      "prompt_translation": "Which sentence correctly uses a subordinating conjunction?",
+      "explanation_learning": "Kerana memperkenalkan sebab bagi tindakan pulang.",
+      "explanation_translation": "Kerana introduces the reason for going home.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya pulang kerana hari sudah lewat.",
+          "translation_text": "I went home because it was late."
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya pulang tetapi hari sudah lewat kerana.",
+          "translation_text": "I went home but it was late because."
+        },
+        {
+          "id": "c",
+          "learning_text": "Kerana saya pulang tetapi lewat.",
+          "translation_text": "Because I went home but late."
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya kerana pulang hari lewat.",
+          "translation_text": "I because went home day late."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih maksud paling tepat bagi “menangguhkan”.",
+      "prompt_translation": "Choose the closest meaning of menangguhkan.",
+      "explanation_learning": "Menangguhkan bermaksud menjadikan sesuatu berlaku pada masa yang lebih lewat.",
+      "explanation_translation": "Menangguhkan means to postpone something to a later time.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "melewatkan",
+          "translation_text": "to postpone"
+        },
+        {
+          "id": "b",
+          "learning_text": "mempercepat",
+          "translation_text": "to accelerate"
+        },
+        {
+          "id": "c",
+          "learning_text": "membatalkan",
+          "translation_text": "to cancel"
+        },
+        {
+          "id": "d",
+          "learning_text": "menyelesaikan",
+          "translation_text": "to complete"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-13",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata ganti nama diri dengan tepat.",
+      "prompt_translation": "Choose the sentence that uses the personal pronoun correctly.",
+      "explanation_learning": "Mereka merujuk kepada pihak ketiga yang lebih daripada seorang.",
+      "explanation_translation": "Mereka refers to more than one third party.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Mereka akan menghadiri mesyuarat itu.",
+          "translation_text": "They will attend the meeting."
+        },
+        {
+          "id": "b",
+          "learning_text": "Kami akan menghadiri mesyuarat itu bersama kamu semua tanpa mereka.",
+          "translation_text": "We will attend that meeting with all of you without them."
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia orang akan hadir.",
+          "translation_text": "They person will attend."
+        },
+        {
+          "id": "d",
+          "learning_text": "Kita semua hadir tanpa saya dan kamu.",
+          "translation_text": "We all attend without me and you."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-14",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata pemeri yang sesuai: Keputusan itu ___ muktamad.",
+      "prompt_translation": "Choose the suitable copula: The decision is final.",
+      "explanation_learning": "Adalah boleh digunakan sebelum frasa adjektif seperti muktamad.",
+      "explanation_translation": "Adalah can precede an adjective phrase such as muktamad.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ialah",
+          "translation_text": "is"
+        },
+        {
+          "id": "b",
+          "learning_text": "adalah",
+          "translation_text": "is"
+        },
+        {
+          "id": "c",
+          "learning_text": "akan",
+          "translation_text": "will"
+        },
+        {
+          "id": "d",
+          "learning_text": "telah",
+          "translation_text": "has"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-en-q-15",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat pasif yang betul bagi “Aina menyiapkan laporan itu.”",
+      "prompt_translation": "Choose the correct passive form of “Aina menyiapkan laporan itu.”",
+      "explanation_learning": "Objek ayat aktif menjadi subjek dalam ayat pasif; kata kerja menerima imbuhan di-.",
+      "explanation_translation": "The object of the active sentence becomes the subject of the passive sentence, and the verb takes di-.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Laporan itu disiapkan oleh Aina.",
+          "translation_text": "The report was completed by Aina."
+        },
+        {
+          "id": "b",
+          "learning_text": "Laporan itu menyiapkan Aina.",
+          "translation_text": "The report completes Aina."
+        },
+        {
+          "id": "c",
+          "learning_text": "Aina disiapkan laporan itu.",
+          "translation_text": "Aina was completed by the report."
+        },
+        {
+          "id": "d",
+          "learning_text": "Disiapkan Aina laporan itu oleh.",
+          "translation_text": "Completed Aina report that by."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-16",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih frasa yang paling tepat untuk penulisan akademik.",
+      "prompt_translation": "Choose the most appropriate phrase for academic writing.",
+      "explanation_learning": "Frasa ini bersifat formal dan merujuk kepada bukti kajian.",
+      "explanation_translation": "This phrase is formal and refers to research evidence.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "berdasarkan dapatan kajian",
+          "translation_text": "based on the study findings"
+        },
+        {
+          "id": "b",
+          "learning_text": "ikut apa yang orang cakap",
+          "translation_text": "according to what people say"
+        },
+        {
+          "id": "c",
+          "learning_text": "macam yang kita tahu",
+          "translation_text": "as we all know"
+        },
+        {
+          "id": "d",
+          "learning_text": "benda itu memang bagus",
+          "translation_text": "that thing is really good"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-17",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penanda wacana yang menunjukkan kesimpulan.",
+      "prompt_translation": "Choose the discourse marker that signals a conclusion.",
+      "explanation_learning": "Kesimpulannya memperkenalkan rumusan atau penutup hujah.",
+      "explanation_translation": "Kesimpulannya introduces a summary or conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kesimpulannya",
+          "translation_text": "In conclusion"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sebaliknya",
+          "translation_text": "On the contrary"
+        },
+        {
+          "id": "c",
+          "learning_text": "Misalnya",
+          "translation_text": "For example"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sementara itu",
+          "translation_text": "Meanwhile"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-q-18",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang paling tepat dari segi laras rasmi.",
+      "prompt_translation": "Choose the sentence most appropriate for a formal register.",
+      "explanation_learning": "Ayat pertama menggunakan kata ganti dan ungkapan permohonan yang sopan serta rasmi.",
+      "explanation_translation": "The first sentence uses polite and formal pronouns and request wording.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pihak kami memohon kerjasama tuan untuk mengemukakan dokumen tersebut.",
+          "translation_text": "We request your cooperation in submitting the document."
+        },
+        {
+          "id": "b",
+          "learning_text": "Kau hantar dokumen itu cepat.",
+          "translation_text": "Send that document quickly."
+        },
+        {
+          "id": "c",
+          "learning_text": "Aku nak dokumen tu sekarang.",
+          "translation_text": "I want that document now."
+        },
+        {
+          "id": "d",
+          "learning_text": "Bagi dokumen itu kat kami.",
+          "translation_text": "Give us that document."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-en-b-01",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Setiap pagi, Farah ___ sarapan sebelum pergi bekerja.",
+      "prompt_translation": "Every morning, Farah ___ breakfast before going to work.",
+      "explanation_learning": "Menyediakan sarapan ialah ungkapan yang sesuai untuk membuat persediaan makanan.",
+      "explanation_translation": "Menyediakan sarapan means to prepare breakfast.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menyediakan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-02",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Murid-murid beratur ___ memasuki dewan.",
+      "prompt_translation": "The pupils line up ___ entering the hall.",
+      "explanation_learning": "Sebelum menunjukkan bahawa satu perbuatan berlaku lebih awal.",
+      "explanation_translation": "Sebelum indicates that one action happens earlier.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sebelum"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-03",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Buku itu terletak ___ rak yang berwarna biru.",
+      "prompt_translation": "The book is located ___ the blue shelf.",
+      "explanation_learning": "Di digunakan untuk menunjukkan tempat atau kedudukan.",
+      "explanation_translation": "Di is used to indicate a place or location.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "di"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-04",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kami akan bertolak ___ pukul lapan pagi.",
+      "prompt_translation": "We will depart ___ eight in the morning.",
+      "explanation_learning": "Pada digunakan untuk menunjukkan masa tertentu.",
+      "explanation_translation": "Pada is used to indicate a specific time.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pada"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-05",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Adik menangis kerana lututnya ___ selepas terjatuh.",
+      "prompt_translation": "The younger sibling cried because their knee ___ after falling.",
+      "explanation_learning": "Sakit menerangkan keadaan yang dialami pada lutut.",
+      "explanation_translation": "Sakit describes the painful condition of the knee.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sakit"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-06",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Walaupun hujan lebat, mereka tetap ___ ke sekolah.",
+      "prompt_translation": "Although it rained heavily, they still ___ to school.",
+      "explanation_learning": "Tetap menunjukkan tindakan diteruskan walaupun terdapat halangan.",
+      "explanation_translation": "Tetap shows that an action continues despite an obstacle.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pergi"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-07",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Permohonan itu perlu dihantar ___ hari Jumaat.",
+      "prompt_translation": "The application must be submitted ___ Friday.",
+      "explanation_learning": "Sebelum menetapkan had masa yang lebih awal daripada hari Jumaat.",
+      "explanation_translation": "Sebelum sets a time limit earlier than Friday.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sebelum"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-08",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia tidak hadir ke latihan ___ mengalami demam.",
+      "prompt_translation": "He did not attend training ___ he had a fever.",
+      "explanation_learning": "Kerana memperkenalkan sebab ketidakhadiran.",
+      "explanation_translation": "Kerana introduces the reason for the absence.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-09",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pihak sekolah akan mengumumkan keputusan ___ semua calon selesai ditemu duga.",
+      "prompt_translation": "The school will announce the results ___ all candidates have been interviewed.",
+      "explanation_learning": "Selepas menunjukkan sesuatu tindakan berlaku kemudian.",
+      "explanation_translation": "Selepas indicates that an action happens later.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "selepas"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-10",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita perlu menyemak fakta ___ membuat kesimpulan.",
+      "prompt_translation": "We should check the facts ___ drawing a conclusion.",
+      "explanation_learning": "Semakan fakta perlu dilakukan terlebih dahulu.",
+      "explanation_translation": "Fact-checking should be done first.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sebelum"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-11",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Bukan sahaja ketua pasukan hadir, ___ semua ahli turut serta.",
+      "prompt_translation": "Not only did the team leader attend, ___ all members also took part.",
+      "explanation_learning": "Malah menambah maklumat yang menguatkan kenyataan sebelumnya.",
+      "explanation_translation": "Malah adds information that reinforces the previous statement.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "malah"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-12",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Jika semua pihak bekerjasama, masalah itu dapat ___ dengan lebih cepat.",
+      "prompt_translation": "If all parties cooperate, the problem can be ___ more quickly.",
+      "explanation_learning": "Diselesaikan ialah bentuk pasif bagi menyatakan masalah berjaya diatasi.",
+      "explanation_translation": "Diselesaikan is the passive form meaning that a problem is resolved.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "diselesaikan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-13",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Cadangan itu wajar dipertimbangkan, ___ kos pelaksanaannya masih belum dipastikan.",
+      "prompt_translation": "The proposal deserves consideration, ___ its implementation cost has not yet been confirmed.",
+      "explanation_learning": "Walaupun memperkenalkan klausa yang menunjukkan konsesi.",
+      "explanation_translation": "Walaupun introduces a concessive clause.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "walaupun"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-14",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Keputusan tersebut dibuat berdasarkan bukti yang telah ___ secara menyeluruh.",
+      "prompt_translation": "The decision was made based on evidence that had been thoroughly ___.",
+      "explanation_learning": "Dinilai ialah kata kerja pasif yang sesuai dengan bukti.",
+      "explanation_translation": "Dinilai is the appropriate passive verb for evidence.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "dinilai"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-15",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pihak pengurusan akan meneliti aduan itu dengan ___ sebelum memberikan maklum balas.",
+      "prompt_translation": "Management will examine the complaint ___ before responding.",
+      "explanation_learning": "Dengan teliti ialah frasa adverba yang menunjukkan cara pemeriksaan.",
+      "explanation_translation": "Dengan teliti is an adverbial phrase describing how the review is conducted.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "teliti"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-16",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Walau bagaimanapun, dapatan awal itu belum cukup kukuh untuk ___ kesimpulan muktamad.",
+      "prompt_translation": "However, the preliminary findings are not strong enough to ___ a final conclusion.",
+      "explanation_learning": "Membuat kesimpulan ialah padanan kata kerja yang lazim.",
+      "explanation_translation": "Membuat kesimpulan is the standard collocation for drawing a conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "membuat"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-17",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sekiranya maklumat tambahan diterima, laporan itu akan ___ semula.",
+      "prompt_translation": "If additional information is received, the report will be ___ again.",
+      "explanation_learning": "Dikemas kini ialah bentuk pasif yang bermaksud diperbaharui.",
+      "explanation_translation": "Dikemas kini means updated or revised.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "dikemas kini"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-b-18",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penyelidik perlu membezakan antara hubungan dan sebab-akibat supaya tafsiran tidak menjadi ___.",
+      "prompt_translation": "Researchers must distinguish correlation from causation so that the interpretation does not become ___.",
+      "explanation_learning": "Mengelirukan bermaksud menyebabkan salah faham atau tafsiran yang tidak tepat.",
+      "explanation_translation": "Mengelirukan means misleading or causing misunderstanding.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "mengelirukan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-t-01",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata nama merujuk kepada orang, tempat, benda atau konsep.",
+      "prompt_translation": "A noun refers to a person, place, thing or concept.",
+      "explanation_learning": "Kata nama merangkumi nama orang, tempat, benda dan konsep.",
+      "explanation_translation": "Nouns include names of people, places, things and concepts.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-02",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Mereka” ialah kata ganti nama diri ketiga jamak.",
+      "prompt_translation": "Mereka is a third-person plural pronoun.",
+      "explanation_learning": "Mereka merujuk kepada lebih daripada seorang pihak ketiga.",
+      "explanation_translation": "Mereka refers to more than one third party.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-03",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata adjektif menerangkan sifat atau keadaan sesuatu kata nama.",
+      "prompt_translation": "An adjective describes a quality or state of a noun.",
+      "explanation_learning": "Contohnya, besar dan cantik ialah kata adjektif.",
+      "explanation_translation": "For example, besar and cantik are adjectives.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-04",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Ke” lazimnya digunakan untuk menunjukkan arah atau tempat yang dituju.",
+      "prompt_translation": "Ke is commonly used to indicate a direction or destination.",
+      "explanation_learning": "Contohnya, pergi ke sekolah.",
+      "explanation_translation": "For example, pergi ke sekolah.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-05",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Di” dan “ke” boleh saling menggantikan dalam semua ayat.",
+      "prompt_translation": "Di and ke can replace each other in every sentence.",
+      "explanation_learning": "Di menunjukkan lokasi, manakala ke biasanya menunjukkan arah atau destinasi.",
+      "explanation_translation": "Di indicates location, while ke usually indicates direction or destination.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-t-06",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata ganda penuh boleh menunjukkan bilangan jamak.",
+      "prompt_translation": "Full reduplication can indicate plurality.",
+      "explanation_learning": "Contohnya, buku-buku boleh merujuk kepada lebih daripada sebuah buku.",
+      "explanation_translation": "For example, buku-buku can refer to more than one book.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-07",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Selamat pagi” ialah sapaan yang sesuai pada waktu pagi.",
+      "prompt_translation": "Selamat pagi is an appropriate greeting in the morning.",
+      "explanation_learning": "Selamat pagi digunakan sebagai sapaan pada waktu pagi.",
+      "explanation_translation": "Selamat pagi is used as a morning greeting.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-08",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata kerja menunjukkan perbuatan atau keadaan.",
+      "prompt_translation": "A verb expresses an action or state.",
+      "explanation_learning": "Contohnya, membaca menunjukkan perbuatan manakala berada menunjukkan keadaan.",
+      "explanation_translation": "For example, membaca expresses an action and berada expresses a state.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-09",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penjodoh bilangan “ekor” lazimnya digunakan untuk haiwan.",
+      "prompt_translation": "The classifier ekor is commonly used for animals.",
+      "explanation_learning": "Contohnya, seekor kucing.",
+      "explanation_translation": "For example, seekor kucing.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-10",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi nama “daripada” boleh digunakan untuk menyatakan sumber atau asal sesuatu bahan.",
+      "prompt_translation": "The preposition daripada can indicate the source or origin of something.",
+      "explanation_learning": "Contohnya, maklumat daripada laporan.",
+      "explanation_translation": "For example, maklumat daripada laporan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-11",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Awalan meN- boleh mengubah bentuk kata dasar apabila membentuk kata kerja aktif.",
+      "prompt_translation": "The meN- prefix can change the form of a root when forming an active verb.",
+      "explanation_learning": "Contohnya, tulis menjadi menulis dan sapu menjadi menyapu.",
+      "explanation_translation": "For example, tulis becomes menulis and sapu becomes menyapu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-12",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata kerja pasif lazimnya boleh menggunakan imbuhan di-.",
+      "prompt_translation": "Passive verbs commonly use the di- prefix.",
+      "explanation_learning": "Contohnya, surat itu ditulis oleh Ali.",
+      "explanation_translation": "For example, surat itu ditulis oleh Ali.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-13",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Kerana” digunakan untuk memperkenalkan sebab.",
+      "prompt_translation": "Kerana is used to introduce a reason.",
+      "explanation_learning": "Kerana menjelaskan sebab sesuatu perkara berlaku.",
+      "explanation_translation": "Kerana explains why something happens.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-14",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Walau bagaimanapun” menandakan pertentangan dengan idea sebelumnya.",
+      "prompt_translation": "Walau bagaimanapun signals contrast with the preceding idea.",
+      "explanation_learning": "Penanda wacana ini memperkenalkan idea yang berbeza atau berlawanan.",
+      "explanation_translation": "This discourse marker introduces a different or contrasting idea.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-15",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata pemeri “ialah” lazimnya hadir sebelum frasa nama.",
+      "prompt_translation": "The copula ialah commonly appears before a noun phrase.",
+      "explanation_learning": "Contohnya, tujuan program ini ialah peningkatan kemahiran.",
+      "explanation_translation": "For example, tujuan program ini ialah peningkatan kemahiran.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-16",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata pemeri “adalah” boleh hadir sebelum frasa adjektif.",
+      "prompt_translation": "The copula adalah can appear before an adjective phrase.",
+      "explanation_learning": "Contohnya, keputusan itu adalah muktamad.",
+      "explanation_translation": "For example, keputusan itu adalah muktamad.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-17",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat tanya boleh dibentuk menggunakan kata tanya seperti siapa, apa dan bila.",
+      "prompt_translation": "Questions can be formed using interrogative words such as siapa, apa and bila.",
+      "explanation_learning": "Kata tanya digunakan untuk mendapatkan maklumat tertentu.",
+      "explanation_translation": "Interrogative words are used to request specific information.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-18",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penanda wacana “selain itu” lazimnya menambah maklumat.",
+      "prompt_translation": "The discourse marker selain itu commonly adds information.",
+      "explanation_learning": "Selain itu memperkenalkan maklumat tambahan.",
+      "explanation_translation": "Selain itu introduces additional information.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-19",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Oleh sebab” dan “oleh itu” mempunyai fungsi yang sama.",
+      "prompt_translation": "Oleh sebab and oleh itu have the same function.",
+      "explanation_learning": "Oleh sebab memperkenalkan sebab; oleh itu memperkenalkan kesan atau kesimpulan.",
+      "explanation_translation": "Oleh sebab introduces a cause; oleh itu introduces a result or conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-t-20",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata majmuk mantap seperti kerjasama dieja sebagai satu perkataan.",
+      "prompt_translation": "Established compound words such as kerjasama are written as one word.",
+      "explanation_learning": "Kerjasama ialah bentuk mantap yang dieja rapat.",
+      "explanation_translation": "Kerjasama is an established compound written as one word.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-21",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laras bahasa rasmi perlu mengambil kira tujuan, khalayak dan konteks komunikasi.",
+      "prompt_translation": "Formal register should consider the purpose, audience and communication context.",
+      "explanation_learning": "Ketiga-tiga faktor mempengaruhi pemilihan kata dan nada.",
+      "explanation_translation": "All three factors affect word choice and tone.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-22",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam penulisan formal, bahasa pasar biasanya lebih sesuai daripada bahasa baku.",
+      "prompt_translation": "In formal writing, colloquial language is usually more suitable than standard language.",
+      "explanation_learning": "Penulisan formal lazimnya menggunakan bahasa baku dan ungkapan yang tepat.",
+      "explanation_translation": "Formal writing generally uses standard language and precise expressions.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-t-23",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat pasif boleh digunakan untuk menumpukan perhatian pada penerima tindakan.",
+      "prompt_translation": "A passive sentence can focus attention on the receiver of an action.",
+      "explanation_learning": "Contohnya, laporan itu disediakan oleh pasukan penyelidik.",
+      "explanation_translation": "For example, laporan itu disediakan oleh pasukan penyelidik.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-24",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penanda wacana perlu dipilih berdasarkan hubungan makna antara ayat.",
+      "prompt_translation": "Discourse markers should be selected according to the semantic relationship between sentences.",
+      "explanation_learning": "Pemilihan yang tepat membantu pembaca memahami aliran hujah.",
+      "explanation_translation": "Correct selection helps readers follow the argument.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-25",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Sehubungan dengan itu” boleh digunakan untuk menghubungkan sesuatu perkara dengan kesan atau tindakan susulan.",
+      "prompt_translation": "Sehubungan dengan itu can connect an issue with a consequence or follow-up action.",
+      "explanation_learning": "Frasa ini menghubungkan maklumat terdahulu dengan tindakan atau kesimpulan berkaitan.",
+      "explanation_translation": "This phrase links earlier information to a related action or conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-26",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata ganda separa sentiasa membawa maksud jamak.",
+      "prompt_translation": "Partial reduplication always indicates plurality.",
+      "explanation_learning": "Kata ganda separa boleh membentuk makna atau golongan kata yang berbeza dan tidak semestinya jamak.",
+      "explanation_translation": "Partial reduplication can form different meanings or word classes and does not always indicate plurality.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-t-27",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi nama “antara” boleh digunakan untuk menunjukkan hubungan dua pihak atau lebih.",
+      "prompt_translation": "The preposition antara can show a relationship between two or more parties.",
+      "explanation_learning": "Contohnya, kerjasama antara sekolah dengan komuniti.",
+      "explanation_translation": "For example, kerjasama antara sekolah dengan komuniti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-28",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayat yang gramatis semestinya sesuai untuk semua situasi komunikasi.",
+      "prompt_translation": "A grammatical sentence is necessarily suitable for every communication situation.",
+      "explanation_learning": "Kesesuaian juga bergantung pada laras, khalayak, tujuan dan konteks.",
+      "explanation_translation": "Suitability also depends on register, audience, purpose and context.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-en-t-29",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam surat rasmi, kata ganti nama dan bentuk sapaan perlu konsisten.",
+      "prompt_translation": "In formal letters, pronouns and forms of address should be consistent.",
+      "explanation_learning": "Konsistensi membantu mengekalkan nada profesional dan jelas.",
+      "explanation_translation": "Consistency helps maintain a clear and professional tone.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-t-30",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Parafrasa yang baik mengekalkan maksud asal walaupun struktur ayat berubah.",
+      "prompt_translation": "A good paraphrase preserves the original meaning even when the sentence structure changes.",
+      "explanation_learning": "Parafrasa mengubah bentuk penyampaian tanpa mengubah isi utama.",
+      "explanation_translation": "A paraphrase changes expression without changing the central meaning.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-en-l-01",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: b_k_u (something you read).",
+      "prompt_translation": "Complete the Malay word: b_k_u (something you read).",
+      "explanation_learning": "Perkataan lengkap ialah “buku”.",
+      "explanation_translation": "The completed word is “buku”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "buku"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-02",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: r_ma_ (the part of the day after afternoon).",
+      "prompt_translation": "Complete the Malay word: r_ma_ (the part of the day after afternoon).",
+      "explanation_learning": "Perkataan lengkap ialah “malam”.",
+      "explanation_translation": "The completed word is “malam”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "malam"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-03",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: p_sa_ (a place where people buy and sell goods).",
+      "prompt_translation": "Complete the Malay word: p_sa_ (a place where people buy and sell goods).",
+      "explanation_learning": "Perkataan lengkap ialah “pasar”.",
+      "explanation_translation": "The completed word is “pasar”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pasar"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-04",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: k_c_ng (a common household pet).",
+      "prompt_translation": "Complete the Malay word: k_c_ng (a common household pet).",
+      "explanation_learning": "Perkataan lengkap ialah “kucing”.",
+      "explanation_translation": "The completed word is “kucing”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kucing"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-05",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: m_j_ (furniture used for placing items or eating).",
+      "prompt_translation": "Complete the Malay word: m_j_ (furniture used for placing items or eating).",
+      "explanation_learning": "Perkataan lengkap ialah “meja”.",
+      "explanation_translation": "The completed word is “meja”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "meja"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-06",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: s_ko_ah (a place where pupils learn).",
+      "prompt_translation": "Complete the Malay word: s_ko_ah (a place where pupils learn).",
+      "explanation_learning": "Perkataan lengkap ialah “sekolah”.",
+      "explanation_translation": "The completed word is “sekolah”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sekolah"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-07",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: k_r_si (a seat for one person).",
+      "prompt_translation": "Complete the Malay word: k_r_si (a seat for one person).",
+      "explanation_learning": "Perkataan lengkap ialah “kerusi”.",
+      "explanation_translation": "The completed word is “kerusi”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerusi"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-08",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: j_l_n (a route for vehicles and people).",
+      "prompt_translation": "Complete the Malay word: j_l_n (a route for vehicles and people).",
+      "explanation_learning": "Perkataan lengkap ialah “jalan”.",
+      "explanation_translation": "The completed word is “jalan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "jalan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-09",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: a_r (a liquid needed for life).",
+      "prompt_translation": "Complete the Malay word: a_r (a liquid needed for life).",
+      "explanation_learning": "Perkataan lengkap ialah “air”.",
+      "explanation_translation": "The completed word is “air”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "air"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-10",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: b_la (a round object used in many games).",
+      "prompt_translation": "Complete the Malay word: b_la (a round object used in many games).",
+      "explanation_learning": "Perkataan lengkap ialah “bola”.",
+      "explanation_translation": "The completed word is “bola”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bola"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-11",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: keputusan (a choice or outcome reached after consideration).",
+      "prompt_translation": "Complete the Malay word: keputusan (a choice or outcome reached after consideration).",
+      "explanation_learning": "Perkataan lengkap ialah “keputusan”.",
+      "explanation_translation": "The completed word is “keputusan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keputusan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-12",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: perjalanan (the act of going from one place to another).",
+      "prompt_translation": "Complete the Malay word: perjalanan (the act of going from one place to another).",
+      "explanation_learning": "Perkataan lengkap ialah “perjalanan”.",
+      "explanation_translation": "The completed word is “perjalanan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "perjalanan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-13",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: kesihatan (the condition of a person's body and mind).",
+      "prompt_translation": "Complete the Malay word: kesihatan (the condition of a person's body and mind).",
+      "explanation_learning": "Perkataan lengkap ialah “kesihatan”.",
+      "explanation_translation": "The completed word is “kesihatan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kesihatan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-14",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: kemahiran (the ability to do something well).",
+      "prompt_translation": "Complete the Malay word: kemahiran (the ability to do something well).",
+      "explanation_learning": "Perkataan lengkap ialah “kemahiran”.",
+      "explanation_translation": "The completed word is “kemahiran”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kemahiran"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-15",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: persekitaran (the conditions and area around something).",
+      "prompt_translation": "Complete the Malay word: persekitaran (the conditions and area around something).",
+      "explanation_learning": "Perkataan lengkap ialah “persekitaran”.",
+      "explanation_translation": "The completed word is “persekitaran”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "persekitaran"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-16",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: menyampaikan (to communicate or deliver information).",
+      "prompt_translation": "Complete the Malay word: menyampaikan (to communicate or deliver information).",
+      "explanation_learning": "Perkataan lengkap ialah “menyampaikan”.",
+      "explanation_translation": "The completed word is “menyampaikan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menyampaikan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-17",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: mengurangkan (to make something smaller in amount).",
+      "prompt_translation": "Complete the Malay word: mengurangkan (to make something smaller in amount).",
+      "explanation_learning": "Perkataan lengkap ialah “mengurangkan”.",
+      "explanation_translation": "The completed word is “mengurangkan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "mengurangkan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-18",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: berkesan (producing the intended result).",
+      "prompt_translation": "Complete the Malay word: berkesan (producing the intended result).",
+      "explanation_learning": "Perkataan lengkap ialah “berkesan”.",
+      "explanation_translation": "The completed word is “berkesan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berkesan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-19",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: kerjasama (working together towards a shared aim).",
+      "prompt_translation": "Complete the Malay word: kerjasama (working together towards a shared aim).",
+      "explanation_learning": "Perkataan lengkap ialah “kerjasama”.",
+      "explanation_translation": "The completed word is “kerjasama”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerjasama"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-20",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: tanggungjawab (a duty that someone is expected to fulfil).",
+      "prompt_translation": "Complete the Malay word: tanggungjawab (a duty that someone is expected to fulfil).",
+      "explanation_learning": "Perkataan lengkap ialah “tanggungjawab”.",
+      "explanation_translation": "The completed word is “tanggungjawab”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tanggungjawab"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-21",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: ketidakselarasan (a lack of consistency between things).",
+      "prompt_translation": "Complete the Malay word: ketidakselarasan (a lack of consistency between things).",
+      "explanation_learning": "Perkataan lengkap ialah “ketidakselarasan”.",
+      "explanation_translation": "The completed word is “ketidakselarasan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakselarasan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-22",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: kebertanggungjawaban (the obligation to explain or justify actions).",
+      "prompt_translation": "Complete the Malay word: kebertanggungjawaban (the obligation to explain or justify actions).",
+      "explanation_learning": "Perkataan lengkap ialah “kebertanggungjawaban”.",
+      "explanation_translation": "The completed word is “kebertanggungjawaban”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kebertanggungjawaban"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-23",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: penambahbaikan (an action that makes something better).",
+      "prompt_translation": "Complete the Malay word: penambahbaikan (an action that makes something better).",
+      "explanation_learning": "Perkataan lengkap ialah “penambahbaikan”.",
+      "explanation_translation": "The completed word is “penambahbaikan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "penambahbaikan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-24",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: kebolehpercayaan (the quality of being reliable).",
+      "prompt_translation": "Complete the Malay word: kebolehpercayaan (the quality of being reliable).",
+      "explanation_learning": "Perkataan lengkap ialah “kebolehpercayaan”.",
+      "explanation_translation": "The completed word is “kebolehpercayaan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kebolehpercayaan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-25",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: ketidakpastian (the state of not being certain).",
+      "prompt_translation": "Complete the Malay word: ketidakpastian (the state of not being certain).",
+      "explanation_learning": "Perkataan lengkap ialah “ketidakpastian”.",
+      "explanation_translation": "The completed word is “ketidakpastian”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakpastian"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-26",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: memperkemas (to make something more orderly or refined).",
+      "prompt_translation": "Complete the Malay word: memperkemas (to make something more orderly or refined).",
+      "explanation_learning": "Perkataan lengkap ialah “memperkemas”.",
+      "explanation_translation": "The completed word is “memperkemas”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "memperkemas"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-27",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: dipertimbangkan (to be considered carefully).",
+      "prompt_translation": "Complete the Malay word: dipertimbangkan (to be considered carefully).",
+      "explanation_learning": "Perkataan lengkap ialah “dipertimbangkan”.",
+      "explanation_translation": "The completed word is “dipertimbangkan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "dipertimbangkan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-28",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: pelaksanaan (the act of putting a plan into effect).",
+      "prompt_translation": "Complete the Malay word: pelaksanaan (the act of putting a plan into effect).",
+      "explanation_learning": "Perkataan lengkap ialah “pelaksanaan”.",
+      "explanation_translation": "The completed word is “pelaksanaan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pelaksanaan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-29",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: keberkesanan (the degree to which something achieves its purpose).",
+      "prompt_translation": "Complete the Malay word: keberkesanan (the degree to which something achieves its purpose).",
+      "explanation_learning": "Perkataan lengkap ialah “keberkesanan”.",
+      "explanation_translation": "The completed word is “keberkesanan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keberkesanan"
+      ]
+    },
+    {
+      "question_id": "et-ms-en-l-30",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan Bahasa Melayu: berpandukan (guided or based on something).",
+      "prompt_translation": "Complete the Malay word: berpandukan (guided or based on something).",
+      "explanation_learning": "Perkataan lengkap ialah “berpandukan”.",
+      "explanation_translation": "The completed word is “berpandukan”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berpandukan"
+      ]
+    }
+  ]
+}
