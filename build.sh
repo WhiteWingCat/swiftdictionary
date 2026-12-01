@@ -99,6 +99,9 @@ try {
 } catch {}
 EOF
 
+# Internal operations (including staging-only SQL seeds) are never public Pages assets.
+rm -rf ops
+
 # Production Pages output contains only runtime assets and public legal notices.
 # Keep development, authoring, test, migration and internal documentation sources
 # in Git, but do not publish them as part of the live website.
