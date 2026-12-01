@@ -255,7 +255,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator(".educationtile-dialog")).toContainText("Game Over");
   await expect(page.locator(".educationtile-dialog")).toContainText("1 successful rounds · 5 mistakes");
-  await page.locator(".educationtile-dialog button").click();
+  await expect(page.locator(".educationtile-dialog button")).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
   await expect(page.locator(".games-recent-row")).toContainText("lost");
