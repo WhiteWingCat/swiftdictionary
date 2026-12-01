@@ -43,6 +43,7 @@ do $$
 declare
  v_session uuid; v_second uuid; v_win_session uuid; v_loss_session uuid;
  v_payload jsonb; v_result jsonb; v_replay jsonb; v_review jsonb; v_recent jsonb; v_overview jsonb;
+ v_active jsonb; v_restored_question jsonb;
  v_token uuid; v_type text; v_answer jsonb; v_ids text[]:='{}'; v_status text;
  v_before integer; v_after integer; v_logs integer; v_used integer;
 begin
@@ -91,6 +92,23 @@ begin
  for i in 1..5 loop
   v_payload:=public.present_my_educationtile_question(v_session,i::smallint);
   v_type:=v_payload->>'question_type'; v_token:=(v_payload->>'attempt_token')::uuid;
+  if i=1 then
+   -- Simulate a page refresh: the active-session RPC must restore the same preview
+   -- question ID and both explanations, without exposing any correct-answer key.
+   v_active:=public.get_my_active_educationtile_game();
+   select tile->'question' into v_restored_question
+     from pg_catalog.jsonb_array_elements(v_active->'tiles') tile
+    where (tile->>'position')::integer=i;
+   if v_restored_question->>'question_id' is distinct from v_payload->>'question_id'
+      or v_restored_question->>'explanation_learning' is distinct from 'Temporary test explanation'
+      or v_restored_question->>'explanation_translation' is distinct from 'Temporary test translation explanation' then
+    raise exception 'Active-game restore lost question ID/explanation metadata: %',v_restored_question;
+   end if;
+   if v_restored_question ? 'correct_option_id' or v_restored_question ? 'expected_boolean'
+      or v_restored_question ? 'accepted_answers' then
+    raise exception 'Active-game restore exposed a correct-answer key: %',v_restored_question;
+   end if;
+  end if;
   v_ids:=array_append(v_ids,v_payload->>'question_id');
   if v_type not in ('Q','T','L','B') then raise exception 'Unexpected resolved question type: %',v_type; end if;
   v_answer:=case when v_type='Q' then '{"option_id":"a"}'::jsonb
