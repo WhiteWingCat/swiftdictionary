@@ -18,7 +18,7 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — Update 3.1 remains owner-confirmed complete. Update 3.2.0 is squash-merged to production `main`; its Cloudflare Pages deployment check is still awaiting independent confirmation. Update 3.2.1 was squash-merged to production `main` as `aa17d09c8fcf0fdac492246420460b5a8120efda`; README/What's New were updated through latest main commit `ec494254927e9e38b67e8981d8717364b6ec2e13`. Targeted and full architecture/browser regressions passed, and the PR's Cloudflare Pages preview passed. The final post-merge production Pages deployment verification remains pending. Standing performance and page-lifecycle requirements are now the highest-priority MDR reading.
+**Last consolidated:** 2026-12-01 — Update 3.1 remains owner-confirmed complete. Update 3.2.1 is confirmed deployed to Cloudflare Pages. U3.3 EducationTile product and responsive-layout planning is now owner-finalized; see `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` and the 2026-12-01 archive. U3.3 remains planning-only: no implementation branch, application change, database change, staging preview, merge or deployment is authorized by this planning record. Standing performance and page-lifecycle requirements remain mandatory.
 
 **Current production baseline:** `main` at `75197ee8d07057e46db1a7d5d80843cedde6fb02`. Update 3.2.0 PR #27 is squash-merged. The merge-triggered Cloudflare Pages production check is pending independent confirmation. No Live Supabase migration was required.
 
@@ -6442,3 +6442,15 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - First-use feature activation is slower by design than the eager production baseline: constrained-mobile first Lessons about 2.03 s, Quiz 466 ms and Flashcards 383 ms; warm repeat feature navigation was generally ~85–165 ms. This is the deferred-load trade-off for a much smaller initial Dictionary payload.
 - Detailed archive: `docs/conversation-archive/2026-12-01-u3-2-phase5-cache-and-memory-validation.md`. The latest 12-run Lighthouse preview comparison for build marker `u3.2-phase5-cache-mem-validation-02` was still running at this checkpoint; append its verified p50/p75 results to the U3.2 performance plan before closing Phase 5.
 - No production merge, live Supabase migration, production data change or Cloudflare dashboard cache-rule change has been made. Next: inspect the latest Lighthouse comparison, finish the Phase 5 record, then proceed to Phase 6 full before/after regression on the isolated branch.
+
+
+## 2026-12-01 — U3.3 EducationTile product and responsive layout plan finalized
+
+- Owner selected **EducationTile** as the new game name, replacing the historical working name Wordmine.
+- Added **R — Random** as a fifth tile label; selecting R resolves to Q, T, L or B at selection time and still represents one question attempt.
+- Finalized first-pass desktop/window and mobile choreography: the nine-tile board preserves its size and moves left/up respectively; the question panel emerges from behind it to the right/down; answer feedback is green bounce or red shake; the panel then fades out and the board returns to center.
+- Correct tiles remain green for five seconds after board return before same-position replacement. Incorrect tiles remain red and locked.
+- Added the terminal sequence: blur, brief “Game Over!” overlay, result prompt, then return to Games. Completed sessions are reviewable in Games Recent Games and Dashboard Daily History.
+- Full product/layout acceptance and remaining open decisions are recorded in `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md`; this session is archived at `docs/conversation-archive/2026-12-01-u3-3-educationtile-name-and-layout-plan.md`.
+- The plan reconciles the older U3.2 Wordmine concept: EducationTile supersedes the name, R is added, and the result prompt supersedes direct return without a result view. Unchanged rules (no repeats, 10/15/20 targets, Endless 100, five-red loss, shared Games allowance and no charge for abandonment) remain in force.
+- Planning is finalized only. No U3.3 implementation branch, application source, Supabase, production data, Cloudflare configuration, main branch or deployment was changed. Implementation/staging/migration/release require separate explicit authorization.
