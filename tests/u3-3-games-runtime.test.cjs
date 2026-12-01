@@ -26,6 +26,10 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /api\.activate=\(\)=>\{if\(state\.view==="flashcards"\)originalActivate\?\.\(\);else showHub\(\);\}/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
+  assert.match(games, /REPLACEMENT_VISIBLE_MS=5800/);
+  assert.match(games, /focusTarget:null/);
+  assert.match(games, /educationtile-question" role="status" tabindex="-1"/);
+  assert.match(games, /e\.key==="Enter"/);
 });
 
 test("EducationTile uses only the authenticated RPC surface", () => {
