@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-1.2",
+  "status": "draft",
+  "content_version": "u33-et-en-ms-work-1.3",
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "notes": "Working inventory contains 96 EducationTile-original questions and 24 source-attributed reuse candidates (six per Q/T/L/B). All rows remain pending review; not approved or importable.",
@@ -2921,7 +2921,7 @@
       "prompt_learning": "Choose the correct verb: Everyone can ___ a mistake when they are tired.",
       "prompt_translation": "Pilih kata kerja yang betul: Setiap orang boleh ___ kesilapan apabila mereka letih.",
       "explanation_learning": "The standard collocation is “make a mistake.”",
-      "explanation_translation": "Kolokasi standard ialah “make a mistake”, yang bermaksud melakukan kesilapan.",
+      "explanation_translation": "Kolokasi standard ialah “make a mistake”.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-beginner-001",
       "source_revision": 1,
@@ -3047,145 +3047,13 @@
       "question_id": "et-en-ms-quiz-q-003",
       "revision": 1,
       "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
-      "answer_language_code": "en",
-      "prompt_learning": "Which phrase is commonly used to say that you eat the morning meal?",
-      "prompt_translation": "Frasa manakah lazim digunakan untuk menyatakan bahawa seseorang makan pada waktu pagi?",
-      "explanation_learning": "“Have breakfast” is the usual expression for eating the morning meal.",
-      "explanation_translation": "“Have breakfast” ialah ungkapan biasa untuk bersarapan.",
-      "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-beginner-003",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "make breakfast",
-          "translation_text": "menyediakan sarapan"
-        },
-        {
-          "id": "b",
-          "learning_text": "have breakfast",
-          "translation_text": "bersarapan"
-        },
-        {
-          "id": "c",
-          "learning_text": "do breakfast",
-          "translation_text": "melakukan sarapan"
-        },
-        {
-          "id": "d",
-          "learning_text": "cook breakfast",
-          "translation_text": "memasak sarapan"
-        }
-      ],
-      "correct_option_id": "b"
-    },
-    {
-      "question_id": "et-en-ms-quiz-b-003",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
-      "answer_language_code": "en",
-      "prompt_learning": "The shop {{blank}} at nine every morning.",
-      "prompt_translation": "Kedai itu {{blank}} pada pukul sembilan setiap pagi.",
-      "explanation_learning": "The singular subject “the shop” takes the -s form in the present simple.",
-      "explanation_translation": "Subjek tunggal “the shop” menggunakan bentuk kata kerja berakhiran -s dalam present simple.",
-      "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-beg-003",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "opens"
-      ]
-    },
-    {
-      "question_id": "et-en-ms-quiz-q-004",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
-      "answer_language_code": "en",
-      "prompt_learning": "Complete the sentence: I ___ my homework after dinner.",
-      "prompt_translation": "Lengkapkan ayat: Saya ___ kerja rumah selepas makan malam.",
-      "explanation_learning": "The usual collocation is “do homework.”",
-      "explanation_translation": "Kolokasi yang lazim ialah “do homework”, iaitu membuat kerja rumah.",
-      "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-beginner-004",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "make",
-          "translation_text": "membuat"
-        },
-        {
-          "id": "b",
-          "learning_text": "take",
-          "translation_text": "mengambil"
-        },
-        {
-          "id": "c",
-          "learning_text": "do",
-          "translation_text": "melakukan"
-        },
-        {
-          "id": "d",
-          "learning_text": "have",
-          "translation_text": "mempunyai"
-        }
-      ],
-      "correct_option_id": "c"
-    },
-    {
-      "question_id": "et-en-ms-quiz-b-004",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
-      "answer_language_code": "en",
-      "prompt_learning": "She usually {{blank}} tea in the evening.",
-      "prompt_translation": "Dia biasanya {{blank}} teh pada waktu petang.",
-      "explanation_learning": "Use drinks with the third-person singular subject she.",
-      "explanation_translation": "Gunakan “drinks” dengan subjek orang ketiga tunggal “she”.",
-      "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-beg-004",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "drinks"
-      ]
-    },
-    {
-      "question_id": "et-en-ms-quiz-q-005",
-      "revision": 1,
-      "question_type": "Q",
       "difficulty": "intermediate",
       "topic": "Approved Quiz source reuse",
       "answer_language_code": "en",
       "prompt_learning": "The new training programme should help employees ___ progress in their communication skills.",
       "prompt_translation": "Program latihan baharu sepatutnya membantu pekerja ___ kemajuan dalam kemahiran komunikasi mereka.",
       "explanation_learning": "The standard collocation is “make progress.”",
-      "explanation_translation": "Kolokasi standard ialah “make progress”, yang bermaksud mencapai kemajuan.",
+      "explanation_translation": "Kolokasi standard ialah “make progress”.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-intermediate-001",
       "source_revision": 1,
@@ -3219,7 +3087,7 @@
       "correct_option_id": "c"
     },
     {
-      "question_id": "et-en-ms-quiz-b-005",
+      "question_id": "et-en-ms-quiz-b-003",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
@@ -3242,7 +3110,7 @@
       ]
     },
     {
-      "question_id": "et-en-ms-quiz-q-006",
+      "question_id": "et-en-ms-quiz-q-004",
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
@@ -3285,7 +3153,7 @@
       "correct_option_id": "a"
     },
     {
-      "question_id": "et-en-ms-quiz-b-006",
+      "question_id": "et-en-ms-quiz-b-004",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
@@ -3305,6 +3173,138 @@
       },
       "accepted_answers": [
         "since"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Which verb most appropriately hedges this claim? “The initial results ___ that the new process may reduce delays.”",
+      "prompt_translation": "Kata kerja manakah paling sesuai untuk menyampaikan dakwaan secara berhati-hati? “Keputusan awal ___ bahawa proses baharu mungkin mengurangkan kelewatan.”",
+      "explanation_learning": "“Suggest” presents a cautious interpretation rather than a conclusive claim.",
+      "explanation_translation": "“Suggest” menyampaikan tafsiran berhati-hati dan bukannya dakwaan muktamad.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "prove",
+          "translation_text": "membuktikan"
+        },
+        {
+          "id": "b",
+          "learning_text": "suggest",
+          "translation_text": "mencadangkan"
+        },
+        {
+          "id": "c",
+          "learning_text": "guarantee",
+          "translation_text": "menjamin"
+        },
+        {
+          "id": "d",
+          "learning_text": "establish",
+          "translation_text": "mengesahkan"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Rarely {{blank}} we see such a careful analysis of the evidence.",
+      "prompt_translation": "Jarang sekali {{blank}} kita melihat analisis bukti yang begitu teliti.",
+      "explanation_learning": "A negative or limiting adverb at the beginning triggers subject–auxiliary inversion.",
+      "explanation_translation": "Kata adverba negatif atau pembatas pada awal ayat mencetuskan penyongsangan subjek dan kata bantu.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "do"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the cautious statement: The difference may be ___ to variation in the sample.",
+      "prompt_translation": "Lengkapkan pernyataan berhati-hati: Perbezaan itu mungkin ___ kepada variasi dalam sampel.",
+      "explanation_learning": "“Partly attributable to” expresses a possible partial cause without overstating certainty.",
+      "explanation_translation": "“Partly attributable to” menyatakan kemungkinan sebab secara separa tanpa keterlaluan.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "certainly due",
+          "translation_text": "pasti disebabkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "entirely caused",
+          "translation_text": "sepenuhnya berpunca"
+        },
+        {
+          "id": "c",
+          "learning_text": "partly attributable",
+          "translation_text": "sebahagiannya berpunca"
+        },
+        {
+          "id": "d",
+          "learning_text": "undeniably explained",
+          "translation_text": "tidak dapat dinafikan dijelaskan"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Under no circumstances {{blank}} confidential files be shared outside the team.",
+      "prompt_translation": "Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.",
+      "explanation_learning": "The phrase under no circumstances requires an inverted modal construction.",
+      "explanation_translation": "Frasa “under no circumstances” memerlukan struktur songsang dengan kata modal.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "should"
       ]
     }
   ]
