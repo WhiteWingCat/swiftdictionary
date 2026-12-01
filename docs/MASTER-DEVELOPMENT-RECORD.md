@@ -6545,11 +6545,11 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - The browser submits opaque attempt tokens and learner answer payloads only; the server remains authoritative for question resolution, correctness, scoring, no-repeat, session terminal state and allowance settlement.
 - Added the 3 × 3 board, Q/T/L/B/R tile display, typed/choice answer controls, feedback, correct/incorrect tile states, result overlay and review.
 - Added mixed Games Recent Games and EducationTile review to Dashboard Daily History. Dashboard quota presentation now uses the shared Games bucket.
-- Added static integration tests and CI workflow. Latest successful run at the time of this checkpoint: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601234565.
+- Added static integration tests and CI workflow. Latest successful run at the time of this checkpoint: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425. It includes a Playwright smoke test proving that the Games hub is loaded on demand, the existing Flashcards app remains hidden while the hub is active, signed-out EducationTile start is gated, and repeated navigation does not reload games.js.
 
 ### Verification and limitations
 - Latest CI run passed node syntax validation for games.js, static Games integration contract assertions and syntax parsing for inline scripts in index.html.
-- This does not yet prove browser interaction, authenticated JWT/API execution or real question gameplay.
+- The signed-out Games hub smoke test now verifies a real browser navigation path. It does not prove authenticated JWT/API execution, active-session recovery, EducationTile answer/replacement/result flows or real question gameplay.
 - Phase 2 staging database and its 12 U3.3 migrations are unchanged by Phase 3. No Phase 3 database migration was applied.
 - Production Supabase, main, Cloudflare Pages and deployment remain untouched.
 - No staging preview was produced or offered.
@@ -6562,5 +6562,7 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Verify account switching, sign-out, history deletion and account deletion for EducationTile records.
 - Confirm Recent Games review actions for both game types.
 - Continue to Phase 4 content authoring and review only after frontend runtime validation. Maintain the per-course/type 30-question minimum and 80% original / 20% reused source target.
+
+**Latest frontend branch head:** 71bf5bbce526ea3e04ca600de758c55222a8c72e. Latest browser/static CI passed.
 
 **Authorization boundary:** The owner authorized Phase 3 implementation. This does not authorize a staging preview, Production changes, main merge or deployment. Keep working on u3.3-phase-3-frontend; obtain separate approval before any later release gate.
