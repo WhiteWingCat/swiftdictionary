@@ -39,7 +39,7 @@ The user approved development on an isolated feature branch. On 2026-12-01, the 
 - Bumped the Daily Learning and feature-loader cache versions after the final source changes.
 - Updated `build.sh` so Cloudflare Pages builds no longer rewrite the U3.2.1 feature-loader and feature-script cache keys back to obsolete U3.2.0 values. The Cloudflare build-routing guard exposed this stale build-time override; its corrected run [46582339546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582339546) passed.
 - Updated legacy U2.6 static tests to reflect U3.2 lazy loading: Flashcards and Malay language support assets are now expected in the on-demand feature/content loaders rather than eagerly in `index.html`.
-- The first full Chromium suite reached 113 passed and 8 failed; all eight failures shared one outdated U2.9 Collections fixture that called the lightweight `initialiseFavoriteCollections` boot hook while expecting the Dashboard panel to be mounted. Updated Dashboard fixtures to call `activateFavoriteCollections`, and changed the Dictionary detail test to verify lightweight boot without activating Dashboard observers/realtime resources. The rerun is in progress.
+- The first full Chromium suite reached 113 passed and 8 failed; all eight failures shared one outdated U2.9 Collections fixture that called the lightweight `initialiseFavoriteCollections` boot hook while expecting the Dashboard panel to be mounted. Updated Dashboard fixtures to call `activateFavoriteCollections`, and changed the Dictionary detail test to verify lightweight boot without activating Dashboard observers/realtime resources. The corrected rerun passed on the current branch; details are recorded below.
 
 ## Test history and corrections
 
@@ -49,6 +49,15 @@ The user approved development on an isolated feature branch. On 2026-12-01, the 
 - Subsequent refinements separated one-time Favorite Collections initialization from Profile activation, kept Dashboard realtime/observer work dormant when invoked only for a Dictionary word-collection dialog, handled a detached panel on Profile re-entry, and sequenced collection activation after profile data loading.
 - The full Node suite exposed stale asset-version/release-note assertions and a malformed Daily Learning lifecycle test block; these were corrected. Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is currently running and must pass before release preparation.
 - Test failures and corrections are recorded here rather than hidden.
+
+## Final current-head validation
+
+- Current branch head: `3316d69caca53e95ce8b0792ae879de8c685d6ef`.
+- Targeted PR workflow [46585071944](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071944) passed all steps: architecture/content regression, complete Chromium browser suite, U3.2 lazy feature-loading browser test, Malay Daily Learning compatibility and course-switch regressions, Chinese Lessons/translation and progress regressions, English permanent Lessons, and daily allowance regressions.
+- Full architecture/browser workflow [46585071956](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071956) passed both jobs, including the complete Chromium suite and ten repeated Flashcards smoke tests.
+- Cloudflare build-routing guard [46585071946](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071946) passed. The pull request's Cloudflare Pages preview check also passed.
+- Several older workflows were triggered because the branch touches shared files. Their failures were triaged: legacy U2.7/U2.3/Quiz static checks still expect pre-U3.2 eager script inclusion or old runtime placement; the U2.9 English validator expects the earlier expansion-script ordering; a local Supabase CLI test encountered a runner port collision on 54324. These are stale test assumptions/environment issues, not failures in the current targeted lifecycle/browser validation. The legacy Workers Builds check is obsolete; Cloudflare Pages is the only active deployment platform.
+- The PR is #28 and the user has explicitly approved merging after validation. No Supabase migration is included or required. Production deployment remains unverified until the post-merge Cloudflare Pages run completes.
 
 ## Flashcards pause/resume constraint
 
@@ -64,11 +73,10 @@ A real pause/resume feature requires a coordinated backend migration/RPC change,
 - No paid service or recurring infrastructure was added.
 - Full page-root DOM unmounting remains deferred where it could discard active user state; stable shell nodes remain hidden and reusable.
 
-## Recovery point / outstanding work
+## Recovery point / next steps
 
-1. Continue from `perf/u3.2.1-page-lifecycle-loading`; recheck the latest commit and CI result before further edits.
-2. Confirm the current test run passes after cache-key and lifecycle refinements.
-3. Review route loading for course/translation switches and failure/retry behaviour.
-4. Reassess safe disposal of generated page DOM without losing active lesson/quiz/game state.
-5. Ask the owner whether a staging-first Supabase migration for true Flashcards pause/resume is wanted; do not proceed with that migration without explicit approval.
-6. Do not open/merge a PR, modify production `main`, deploy Cloudflare Pages or modify production Supabase until the owner explicitly approves the release after validation.
+1. Finalize and squash-merge PR #28 after confirming its head remains `3316d69caca53e95ce8b0792ae879de8c685d6ef`.
+2. Do not apply a Supabase migration; none is included or required.
+3. After merge, independently verify the Cloudflare Pages production deployment and update README/What's New release metadata and cache keys.
+4. Keep obsolete eager-loading static assertions and the isolated local Supabase port collision documented as CI debt; do not change application behavior to satisfy stale checks.
+5. Keep true Flashcards pause/resume deferred pending a separately approved backend migration.
