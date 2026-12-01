@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging. Phase 3 frontend implementation is underway on u3.3-phase-3-frontend: Games navigation/hub, EducationTile RPC client, session resume/abandonment, mixed Recent Games and Dashboard Daily History integration are implemented; static CI checks pass. Broader browser/API end-to-end validation and Phase 4 reviewed content remain outstanding; a signed-out Games hub browser smoke test now passes. Production, main, staging preview and deployment remain untouched.
+**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging. Phase 3 frontend/runtime implementation is underway on u3.3-phase-3-frontend. The Games hub, EducationTile RPC client, board/question flow, session recovery, completed history, shared allowance UI, board-only initial layout, mobile question entrance and keyboard-managed dialogs are implemented; browser tests now cover simulated win/loss and settlement. Full regression and real JWT/API validation remain outstanding. The approved question bank is empty, so no staging preview is ready or authorized. Production, main, Cloudflare Pages and deployment remain untouched.
 
 ## 1. Release placement and identity
 
@@ -569,3 +569,42 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - No staging preview, Production migration, merge or deployment is authorized by this checkpoint.
 
 **Phase 3 implementation branch head at checkpoint:** 267fbba6ec22543f317fc736526da77bfbc67e71. Latest CI run 46605332814 has passed the Games hub smoke test and U3.2 lifecycle regression; the existing Flashcards regression is still running. Check the live branch head and CI result before continuing.
+
+
+## 20. Phase 3 frontend QA follow-up — 2026-12-01
+
+**Status: IN PROGRESS — frontend interaction and browser-test coverage strengthened.** This remains implementation work only, not a staging preview or release.
+
+### Follow-up fixes on `u3.3-phase-3-frontend`
+- The EducationTile game now starts with the centered 3 × 3 board only. The question panel is not rendered until a tile is selected; this removes the placeholder panel that previously appeared below the board at game start.
+- Added a mobile-specific question-panel entrance animation that moves downward from behind the board. The existing board dimensions are preserved when the question panel opens, and reduced-motion preferences still disable motion.
+- Added shared dialog keyboard handling for abandonment, result and review prompts: initial focus, Tab/Shift+Tab focus containment, Escape handling where dismissal is safe, and focus restoration/return after closing.
+- Corrected Dashboard allowance helper copy to describe the shared Games allowance rather than Flashcards alone.
+- Extended the mock adapter so completed EducationTile wins/losses appear in Recent Games and consume one shared Games allowance use. This is test-only behaviour; it does not change staging or Production allowance data.
+
+### Expanded verification coverage authored
+- Static runtime assertions now check the board-only start state, mobile panel animation and dialog keyboard-focus handling.
+- Playwright Games tests now assert that no question panel appears before selection and that the mobile board retains its dimensions when a question opens.
+- The simulated five-mistake path now checks the Game Over/result prompt, keyboard focus/activation, completed Recent Games entry and one-time shared Games allowance settlement.
+- Added a simulated ten-round victory path that checks the victory summary, completed Recent Games entry and shared Games allowance settlement.
+- The workflow concurrency setting is now `cancel-in-progress: false` so subsequent branch pushes do not cancel the longer frontend regression run.
+
+### Verification status and boundaries
+- The earlier CI run 46601746425 passed the initial syntax/static checks and signed-out Games hub smoke test; it did not exercise the full newly expanded gameplay suite.
+- Expanded runs 46605332814 and 46607460547 were cancelled before the full workflow completed. They are not evidence of a complete regression pass. The latest branch commits include the new test cases, but a complete successful CI result has not yet been confirmed.
+- The staging database remains at 120 migration entries, latest 20261201082220. This follow-up added no Supabase migrations and changed no staging data.
+- The real approved EducationTile question bank remains empty (zero rows). No real learner content or answer keys were seeded.
+- Production remains at 122 migrations, latest 20261129112340. No Production database, Production data, main branch, Cloudflare Pages project or deployment was modified.
+- No staging preview was created.
+
+### Remaining Phase 3 exit work
+- Obtain one complete successful CI run covering the Games browser suite, U3.2 lifecycle regression and the existing Flashcards regression; fix any failures rather than treating cancelled runs as passes.
+- Verify browser-level Flashcards/EducationTile switching and reciprocal one-active-game behaviour, including pending replacement/timer lifecycle.
+- Complete browser checks for Dashboard EducationTile review, Flashcards review, account switching, sign-out, Delete Learning History and account deletion.
+- Complete desktop and mobile choreography, panel overflow, keyboard navigation, focus return, live announcements, reduced-motion and screen-reader checks.
+- Validate authenticated staging JWT/API behaviour with a synthetic account and temporary test content if a safe staging sign-in path is available. Keep all fixtures synthetic and remove them after testing. The current connector does not provide a dedicated Auth-user/token administration action, so do not claim this validation has been completed.
+- Keep EducationTile start disabled for every language pair/difficulty until the real approved question bank satisfies the owner-approved content gate. Phase 4 content authoring/review remains a separate phase.
+
+**Latest frontend branch commit recorded in this checkpoint:** `1122b00b92bdd713b77dd229098b812c28f04da0`.
+
+**Authorization boundary:** Phase 3 implementation is approved. This does not authorize a staging preview, Production migration, main merge or deployment. Obtain separate approval before any of those release actions.
