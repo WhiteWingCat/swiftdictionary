@@ -30,9 +30,6 @@ const answerAppearsInPrompt = (answer, prompt, language) => {
   if (!expected.length) return false;
   return tokens.some((_, index) => expected.every((token, offset) => tokens[index + offset] === token));
 };
-");
-  return new RegExp("(^|[^\\p{L}\\p{N}])" + escaped + "(?=$|[^\\p{L}\\p{N}])", "iu").test(visiblePrompt);
-};
 if (pack.schema_version !== 1) errors.push("schema_version must be 1");
 if (pack.status !== "draft") errors.push("pack.status must remain draft");
 if (!allowedLanguages.has(pack.learning_language_code)) errors.push("unsupported learning_language_code");
