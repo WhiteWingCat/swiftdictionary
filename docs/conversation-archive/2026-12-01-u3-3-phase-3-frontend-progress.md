@@ -34,14 +34,14 @@ The owner explicitly authorized Phase 3. Work is limited to the dedicated fronte
 The static test suite checks Games labels, on-demand feature loading, the authenticated RPC contract, answer-token use, Dashboard integration and shared Games allowance presentation. It also compiles inline application scripts for syntax validation.
 
 Latest successful CI run recorded at checkpoint:
-https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601234565
+https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425
 
-The workflow validates games.js syntax and static integration contracts. It does not establish browser interaction, real JWT/API behaviour or real EducationTile gameplay.
+The workflow validates games.js syntax and static integration contracts, parses inline application scripts, and runs a Playwright smoke test confirming on-demand Games hub loading, signed-out EducationTile gating, hidden Flashcards app while the hub is active, and no duplicate games.js load after repeated navigation. It does not establish authenticated JWT/API behaviour or real EducationTile gameplay.
 
 ## Known limitations and remaining work
 
 - The approved EducationTile question bank remains empty. The Phase 2 backend requires at least 30 approved questions per Q/T/L/B type for each course/translation pair. Real play is therefore not ready.
-- Browser-level regression is still required for Games navigation, Flashcards preservation, EducationTile session resume/abandonment, answers, tile replacement, result/review flows and Dashboard history.
+- Broader browser-level regression is still required for authenticated Games navigation, Flashcards preservation, EducationTile session resume/abandonment, answers, tile replacement, result/review flows and Dashboard history. Only the signed-out hub smoke path has passed so far.
 - Real staging JWT/API testing with synthetic accounts and temporary approved test fixtures remains outstanding.
 - Desktop/mobile choreography, focus management, live announcements, keyboard use, reduced-motion behaviour and question-panel overflow need browser verification and further polish.
 - Flashcards-to-EducationTile switching and reciprocal shared active-game guards need browser-level lifecycle testing.
@@ -51,7 +51,7 @@ The workflow validates games.js syntax and static integration contracts. It does
 
 ## Current branch and safety state
 
-At the time of this checkpoint, the frontend branch has progressed beyond the first static test run. Check the live branch head before continuing.
+Frontend branch head at the latest browser smoke-test checkpoint: 71bf5bbce526ea3e04ca600de758c55222a8c72e. Check the live branch head before continuing.
 
 - Phase 2 staging schema and migrations are unchanged.
 - Production Supabase remains untouched.
