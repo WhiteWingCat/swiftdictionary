@@ -527,7 +527,7 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 
 ### Branch and boundaries
 - Phase 3 branch: u3.3-phase-3-frontend, created from u3.3-phase-2-backend-foundation.
-- Phase 2 staging database remains the only U3.3 database implementation. No new Phase 3 migration or database write was required.
+- Phase 2 and Phase 3 staging database work remains isolated to SwiftDictionary Indie Staging. One Phase 3 migration (20261201080854_u33_phase3_educationtile_history_deletion) extends Delete Learning History to remove EducationTile sessions and per-user question exposure; child attempts, tiles and question-use rows cascade from session deletion. The recent-authentication requirement is unchanged.
 - Production Supabase, main, Cloudflare Pages and deployment remain untouched.
 - The real approved EducationTile question bank remains empty. The Phase 2 server readiness gate still requires at least 30 approved questions per Q/T/L/B type for each course/translation pair. Therefore a working visual shell does not mean the game can yet start with real content.
 
@@ -541,13 +541,19 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Added the 3 × 3 board, question panel, answer controls, green/red tile states, feedback, result transition, result summary and completed-session review.
 - Correct-tile replacement waits for the server's five-second gate; explicit abandonment calls the uncharged server RPC. Returning to the Games hub preserves the active session for resumption.
 - Added EducationTile entries to Dashboard Daily History and a matching review action. Dashboard allowance/progress presentation now recognises the shared Games bucket instead of presenting Flashcards as a separate daily quota.
+- Updated the Games learning introduction and EducationTile help FAQs in English, Simplified Chinese and Malay.
+- Extended the learning-history deletion confirmation copy to include Flashcards and EducationTile history.
+- Verified account-deletion cascade paths: EducationTile sessions and per-user question exposure reference auth.users with ON DELETE CASCADE; session-owned attempts, tiles and question-use rows cascade from sessions.
 
 ### Verification completed
 - Added tests/u3-3-games-runtime.test.cjs covering navigation labels, on-demand loading, authenticated RPC use, answer-token contract, Dashboard history integration and shared Games allowance display.
-- Added CI workflow .github/workflows/u3-3-phase3-frontend.yml and browser smoke test tests/browser/u3-3-games-hub.spec.js.
+- Added CI workflow .github/workflows/u3-3-phase3-frontend.yml, Games hub browser test tests/browser/u3-3-games-hub.spec.js, updated U3.2 lifecycle assertions and adapted the existing Flashcards browser suite to enter Flashcards from the Games hub.
 - Latest successful workflow run: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425. It includes node --check games.js, Games integration assertions, JavaScript syntax parsing of inline application scripts, and a Playwright browser smoke test confirming that the Games hub loads on demand, the legacy app remains hidden in hub mode, signed-out EducationTile access is gated, and repeated navigation loads games.js only once.
 - Earlier run 46600759277 failed during the initial test-authoring iteration; corrected test assertions passed in subsequent runs. The latest run is the authoritative result.
-- The signed-out hub smoke test is a real browser interaction check. Authenticated gameplay, real JWT/API behaviour, answer/replacement/result flows and real-question gameplay are still unverified.
+- The signed-out Games hub browser smoke test passes, including the return-to-Games overlay lifecycle. The updated U3.2 page lifecycle browser regression also passes. The full 42-case Flashcards browser regression is running in the latest CI run; older runs failed because their test helper still expected the previous direct-to-Flashcards navigation, and those assertions have been updated.
+- Added and ran supabase/tests/educationtile_history_deletion_transactional.sql against staging. It created a synthetic user/session/question/educationtile session/exposure inside a transaction, called Delete Learning History with a recent-auth session claim, confirmed session and exposure removal while preserving the auth session and shared question bank, then rolled back. Follow-up counts confirmed zero synthetic rows remain.
+- Staging migration ledger is now 118 entries (latest 20261201080854); Production remains at 122 entries (latest 20261129112340). No Production migration or data change was made.
+- Authenticated browser gameplay, real JWT/API behaviour, EducationTile answer/replacement/result flows and real-question gameplay remain unverified.
 
 ### Remaining Phase 3 work
 - Run browser-level tests for Games navigation, Flashcards preservation, education tile selection, answer states, session recovery, explicit abandonment, review flows, Dashboard Daily History and responsive/reduced-motion behaviour.
@@ -559,4 +565,4 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Continue with Phase 4 content authoring/review only after frontend integration is sufficiently stable; the empty approved content pool remains a hard playability gate.
 - No staging preview, Production migration, merge or deployment is authorized by this checkpoint.
 
-**Phase 3 implementation branch head at checkpoint:** 71bf5bbce526ea3e04ca600de758c55222a8c72e. Latest CI run passed; later commits should be checked before continuing.
+**Phase 3 implementation branch head at checkpoint:** 267fbba6ec22543f317fc736526da77bfbc67e71. Latest CI run 46605332814 has passed the Games hub smoke test and U3.2 lifecycle regression; the existing Flashcards regression is still running. Check the live branch head and CI result before continuing.
