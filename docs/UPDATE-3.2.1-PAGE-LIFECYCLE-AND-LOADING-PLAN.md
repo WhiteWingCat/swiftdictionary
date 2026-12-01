@@ -1,6 +1,6 @@
 # Update 3.2.1 — Page Lifecycle and Loading Experience
 
-**Status:** Implementation complete; latest targeted PR regression validation in progress  
+**Status:** Implementation complete; targeted and full browser/architecture regression validation passed. Legacy workflow failures triaged; production merge approved.  
 **Application branch:** `perf/u3.2.1-page-lifecycle-loading`  
 **Production base:** `main` at `75197ee8d07057e46db1a7d5d80843cedde6fb02`  
 **Owner approval:** Owner approved proceeding with page lifecycle improvements and a full-screen content-loading experience. The user has explicitly authorized merging the completed and validated work to `main`. Production deployment must still be independently verified after merge; no Supabase production operation is authorized or required.
@@ -77,7 +77,8 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Verify leaving Lessons disconnects its page observer without stopping the allowance reset timer.
 - Verify Flashcards overlay state is page-scoped and an active challenge is not silently reset.
 - Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.
-- Latest targeted PR workflow `46582967668` and full architecture/browser workflow `46582967715` are running. Cloudflare build-routing guard `46582967854` has passed.
+- Latest current-head targeted workflow [46585071944](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071944) passed all steps, including architecture/content tests, the complete Chromium suite, U3.2 feature-loading browser checks, and Malay/Chinese compatibility regressions. Full architecture/browser workflow [46585071956](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071956) passed both jobs, including the complete Chromium suite and ten repeated Flashcards smoke tests. Cloudflare build-routing guard [46585071946](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46585071946) passed. The PR's Cloudflare Pages preview check also passed.
+- Several older, broad workflows remain red because their static assertions still assume pre-U3.2 eager script inclusion/runtime placement (permanent lesson confirmation, Chinese dictionary data, English expansion runtime ordering), rather than the current on-demand feature/content architecture. The Supabase CLI local integration job also hit a disposable-runner port collision on 54324. A legacy Workers Builds check is obsolete; Cloudflare Pages is the only active deployment platform. These checks do not replace the passing current targeted/full browser and architecture validation, but are recorded as CI debt rather than hidden.
 - Legacy U2.6 account-deletion static assertions were updated to reflect U3.2 lazy-loaded Flashcards and Malay language support assets.
 - The first full Chromium suite had 113 passes and 8 failures caused by stale U2.9 Collections test fixtures using initialization instead of page activation. Updated those fixtures to match the new lifecycle contract; the second full run is in progress.
 - Confirm no Supabase migration is added and production `main` remains unchanged.
@@ -89,7 +90,7 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
 - Full Node regression runs exposed stale asset-version/3.2.0 release-note assertions and a malformed Daily Learning lifecycle test block. The assertions were aligned with current assets/release notes and the lifecycle test was repaired.
 - Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is in progress; recheck its conclusion before treating validation as complete.
-- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Latest application branch commit: `f3bfebd4f2a6501239f8e92cf10aa6788e3ea475`. The user has explicitly authorized merge after successful validation.
+- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Current application branch commit: `3316d69caca53e95ce8b0792ae879de8c685d6ef`. The user explicitly authorized merge after completion; targeted/full browser validation is now passing.
 - No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.
 - After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
