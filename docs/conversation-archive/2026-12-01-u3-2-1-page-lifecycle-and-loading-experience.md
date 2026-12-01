@@ -28,10 +28,11 @@ The user approved development on an isolated feature branch. On 2026-12-01, the 
 - Added a full-screen dark loading surface with a blurred background, spinner and English/Simplified Chinese/Malay status text.
 - Interaction is blocked as soon as a route has pending work. The visible overlay is delayed about 120 ms to avoid flicker for fast/cached transitions.
 - Loading work is tied to the active navigation version so stale route requests cannot reactivate an older page.
-- Quiz deactivation clears the page-specific focus class without discarding the active session.
-- Daily Learning disconnects its Lessons MutationObserver while inactive; the midnight allowance timer and global listeners remain active.
-- Favorite Collections suspends its Dashboard observer and realtime channel outside Profile and reconnects/refreshes on Profile activation.
-- Flashcards hides its page-owned overlay when inactive and restores it on return. Its active challenge and server-authoritative countdown remain unchanged.
+- Lessons releases generated lesson-card DOM when no lesson is active, while preserving an active lesson reader.
+- Quiz clears generated history DOM/cache only when no session/result is active, preserving unfinished sessions and result views.
+- Daily Learning disconnects its Lessons MutationObserver while inactive, hides its body-level reader while retaining answers/session state, restores it on Lessons/lesson-detail activation, and clears it on account change. The midnight allowance timer and global listeners remain active.
+- Favorite Collections suspends its Dashboard observer and realtime channel outside Profile, clears rendered folder/card DOM, waits for profile data before mounting, and reconnects/refreshes on Profile activation.
+- Flashcards hides its page-owned overlay when inactive and clears its generated home DOM only when no game is active/finishing. An active challenge and its server-authoritative countdown remain unchanged.
 - Feature asset query versions were bumped for the changed scripts and feature loader to avoid stale immutable-cache copies.
 - Added browser tests for loading interaction blocking, blurred overlay accessibility, Flashcards overlay lifecycle and Lessons DOM release/rebuild.\n- Follow-up lifecycle audit found that Daily Learning's reader was being hidden and its in-memory answer state retained but not restored on return. Updated activation/deactivation so the reader DOM and answers are suspended while away and restored only when returning to Lessons for the same signed-in account; authentication changes continue to clear account-specific state.\n- Bumped the Daily Learning and feature-loader cache versions after the final source changes.
 
@@ -40,7 +41,8 @@ The user approved development on an isolated feature branch. On 2026-12-01, the 
 - Initial targeted run `46576845520` failed only in the two newly added browser tests because the What's New/release backdrop intercepted clicks. Added the same release/intro dismissal setup used by the existing browser harness.
 - Follow-up run `46577594790` passed the lifecycle tests except the test assertion used a generic `header` locator, which matched both the application header and a Dashboard review header. Corrected it to target `body > header`.
 - Run `46577821293` passed the targeted feature-loading browser tests and all listed compatibility regressions at that commit.
-- Subsequent refinements separated one-time Favorite Collections initialization from Profile activation, kept Dashboard realtime/observer work dormant when invoked only for a Dictionary word-collection dialog, handled a detached panel on Profile re-entry, and updated asset cache keys. The latest validation run must be checked before the next release decision.
+- Subsequent refinements separated one-time Favorite Collections initialization from Profile activation, kept Dashboard realtime/observer work dormant when invoked only for a Dictionary word-collection dialog, handled a detached panel on Profile re-entry, and sequenced collection activation after profile data loading.
+- The full Node suite exposed stale asset-version/release-note assertions and a malformed Daily Learning lifecycle test block; these were corrected. Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is currently running and must pass before release preparation.
 - Test failures and corrections are recorded here rather than hidden.
 
 ## Flashcards pause/resume constraint
