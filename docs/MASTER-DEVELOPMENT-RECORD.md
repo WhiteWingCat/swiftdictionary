@@ -18,11 +18,11 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — U3.3 Phase 0–3 are complete. Phase 4 has started on `u3.3-phase-4-content-pipeline`: draft-only authoring schema, structural validator, inventory report, validator tests and a focused CI workflow are authored. The read-only Production Quiz source inventory is documented; staging EducationTile bank remains empty. No content is approved/imported, and Phase 5 release validation remains ahead.
+**Last consolidated:** 2026-12-01 — U3.3 Phase 0–3 are complete. Phase 4 now has three complete 120-item draft packs (English→Chinese, Chinese→English, Malay→English), each structurally balanced at 30 Q/T/L/B and 96 original / 24 Quiz reuse. CI run 46635029016 passed six validator tests and reported all three packs at the 80/20 target. All items remain pending review; staging EducationTile bank is still empty.
 
 **Current production baseline:** `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no application runtime change. The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` remains the confirmed deployed application commit for Cloudflare Pages project `swiftdictionary`. No U3.3 frontend runtime has been merged to `main` or deployed by this work.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. Phase 4 content work is underway on `u3.3-phase-4-content-pipeline`, created from `502138ddaa49cab18e5835584cdac817297b9f80`. The latest feature commit is `f1ec0a6fd4d117b5dafcce125f8c3ce0279d2052`; validator CI run 46631395087 passed 5/5 tests. Content authoring/review remains outstanding. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 22 and `docs/conversation-archive/2026-12-01-u3-3-phase-4-content-pipeline-kickoff.md`.
+**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. Phase 4 content work is underway on `u3.3-phase-4-content-pipeline`. Three 120-item packs are committed: `content/educationtile/en-zh.draft.json`, `zh-en.draft.json` and `ms-en.draft.json`. Each has 30 Q/T/L/B, 96 EducationTile-original items and 24 source-attributed Quiz reuse candidates. The latest feature commit before documentation consolidation is `8b1290390a814f21d59e2054e7ffd3767346b7e6`; CI run 46635029016 passed six tests and reported all three packs at 80/20. All content remains pending review. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Sections 22–23 and the latest Phase 4 archive.
 
 **U3.3 authorization boundary:** Phase 2 database work remains staging-only and Phase 3 frontend implementation/automated regression is complete. The real approved EducationTile question bank is still empty, so the UI remains gated by the per-course/type readiness rule. Real staging JWT/API gameplay and manual assistive-technology acceptance are Phase 5 release-validation items; no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production database/data, `main`, Cloudflare Pages and deployment remain untouched. Phase 4 content, Phase 5 validation, Production migration, merge and deployment remain separate gates.
 
@@ -6677,3 +6677,26 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 **Next:** verify the CI, author original Q/T/L/B content independently for en/zh/ms, map 20% reuse with provenance, validate all six language pairs and review all prompts/answers/translations before requesting separate staging-import approval.
 
 **Recovery point:** continue from `u3.3-phase-4-content-pipeline` at `f1ec0a6fd4d117b5dafcce125f8c3ce0279d2052`. Phase 4 remains open; do not claim readiness or proceed to Phase 5.
+
+
+## 23. U3.3 Phase 4 — three full-size draft banks — 2026-12-01
+
+**Status: IN PROGRESS.** Three of the six directional language-pair packs have reached structural minimum. No pack is approved for import or runtime use.
+
+| Learning → support | Q | T | L | B | Total | Original | Quiz reuse |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English→Chinese | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| Chinese→English | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| Malay→English | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| **Total** | **90** | **90** | **90** | **90** | **360** | **288** | **72** |
+
+- Draft pack files: `content/educationtile/en-zh.draft.json`, `content/educationtile/zh-en.draft.json`, `content/educationtile/ms-en.draft.json`.
+- Every pack has 10 items per type per difficulty band, exact 80/20 source mix, stable IDs/revisions, and Quiz source IDs/revisions for reused rows. All review statuses remain pending.
+- Chinese L format is script-aware: missing Han characters with Simplified Chinese character answers, not pinyin.
+- Duplicate support-language option translations were found during review and corrected. Validator now rejects Q packs with duplicate translated option text. Test coverage expanded from five to six cases.
+- Latest CI run [46635029016](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46635029016) passed all six validator tests and the inventory-report step. It confirmed all three packs have 120 items, 30 per type, 96 original, 24 reused, and 80% original share.
+- No Supabase writes, migrations, imports, staging previews, Production changes, main changes or deployments occurred. The staging EducationTile bank remains empty. Content is not approved and must not be activated.
+
+**Remaining Phase 4 work:** author English→Malay, Chinese→Malay and Malay→Chinese packs; complete language, answer, distractor and pedagogical review across all six pairs; run cross-pack duplicate/exposure analysis; then request separate staging-import approval only after the complete reviewed inventory passes.
+
+**Recovery point:** continue from `u3.3-phase-4-content-pipeline` at `8b1290390a814f21d59e2054e7ffd3767346b7e6`. Do not merge to `main` or deploy as part of Phase 4 authoring.
