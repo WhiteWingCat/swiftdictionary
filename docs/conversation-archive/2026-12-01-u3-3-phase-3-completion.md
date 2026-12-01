@@ -65,7 +65,7 @@ Earlier failed/cancelled runs are retained as history and are not counted as pas
 - Real authenticated browser gameplay against staging with a real JWT/PostgREST session was not performed. The current connected Supabase tools do not provide a safe Auth-user/token administration path, and no staging preview is authorized. Carry this into Phase 5 after a safe synthetic sign-in path and preview approval are available.
 - Manual screen-reader/device acceptance remains outstanding. Automated keyboard, focus and reduced-motion checks passed.
 - No staging preview was created.
-- Production Supabase, Production data, `main`, Cloudflare Pages configuration and deployment remain untouched.
+- No main-branch write was made during this Phase 3 closeout. Current `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no U3.3 application runtime change. The confirmed deployed Pages application remains U3.2.1 commit `ec494254927e9e38b67e8981d8717364b6ec2e13`. Production Supabase/data, Cloudflare Pages configuration and deployment remain untouched.
 
 ## Next steps
 
