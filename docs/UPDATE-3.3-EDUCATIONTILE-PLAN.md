@@ -272,3 +272,164 @@ The production private Quiz bank contains approved items that may be candidates 
 - Phase 0 is complete. Phase 1 architecture and implementation planning can proceed from the findings above.
 - No implementation branch was created and no application code, production or staging database, Cloudflare configuration, main branch or deployment was changed.
 - Phase 1 implementation, staging writes/previews, Supabase migrations, production changes and merge/deployment remain separate authorization gates.
+
+
+## 16. Phase 1 — technical architecture and implementation blueprint (2026-12-01)
+
+**Status:** Architecture baseline defined. This phase is design/specification only. No application implementation, migration file, database write, staging preview or deployment has been made.
+
+### 16.1 Overall phase sequence
+
+| Phase | Scope | Exit gate |
+|---|---|---|
+| 0 — Assessment | Read-only codebase, content, schema, environment and migration audit | Complete; findings archived |
+| 1 — Architecture | Define client/server boundaries, state machine, schema model, RPC contracts, shared Games allowance compatibility, UI/lifecycle integration and test strategy | Architecture documented; unresolved owner decisions surfaced |
+| 2 — Backend foundation | Implement EducationTile private schema, question-bank storage, authenticated RPCs, idempotent settlement and shared Games allowance compatibility; apply only to approved staging after migration reconciliation | SQL tests, RLS/privilege checks, concurrency and allowance tests pass in staging |
+| 3 — Frontend runtime | Add lazy-loaded EducationTile module, Games landing-page integration, responsive board/question panel, transitions, accessibility and result/recent-game UI using the backend contract | Browser tests pass against staging; no production changes |
+| 4 — Content pipeline and release inventory | Build reviewed Q/T/L/B pools for English, Simplified Chinese and Malaysian Standard Malay; provenance/reuse rotation and validation | Every course has 30+ approved questions per Q/T/L/B; 80/20 source mix validated |
+| 5 — Full regression and release readiness | Cross-course/auth/navigation/allowance/history/accessibility/security/performance regression; review deployment and migration sequence | Release checklist signed off; production approval requested separately |
+| 6 — Release | Apply reconciled live migration, update README/What's New/MDR, merge and deploy under explicit approval | Live migration verified before main merge is treated as complete |
+
+Phase 2 and Phase 3 can be developed in parallel only after their contracts are frozen; staging database work and staging preview remain separate operational gates. Phase 4 content production can proceed alongside implementation, but content is not exposed until reviewed and release-ready.
+
+### 16.2 Runtime ownership and boundaries
+
+- The existing single-page shell owns navigation, authentication, global course/translation selectors, loading overlay, and route lifecycle.
+- The existing `SwiftDictionaryFeatureLoader` owns EducationTile's on-demand script/style loading. Register a new `educationTile` feature; do not eagerly load its runtime or content in the initial shell.
+- The existing `showPage`, `requestFeatureForPage`, `deactivatePage` and `activatePage` patterns own route transitions. Add a Games page route and call the EducationTile lifecycle through the feature module; do not introduce a second router or page lifecycle system.
+- A small Games page/landing view owns activity selection, allowance display and recent-game list. Flashcards remains a distinct activity module; EducationTile is a separate activity module.
+- The EducationTile client runtime owns rendering, input, keyboard/focus handling, reduced-motion presentation, and animation timing only. It must not decide correctness, select authoritative question IDs, increment authoritative rounds, mark tiles permanently incorrect, decide victory/defeat, or settle allowance.
+- Supabase owns the question bank, question selection, R resolution, question presentation/uniqueness, answer evaluation, tile/session state, terminal result, history record and Games allowance settlement.
+- A session freezes learning course, support/translation language, mode, difficulty and content/schema version at start. Changing global course/translation while a session is active must not mutate the current game; the next game uses the new selectors.
+
+### 16.3 Server-authoritative state machine
+
+Session lifecycle:
+
+`created → active → won | lost`
+
+An active session may instead be explicitly abandoned:
+
+`active → abandoned`
+
+Terminal states are immutable. Abandoned sessions are not completed games and do not consume a Games allowance.
+
+Each of the nine board positions has one of these states:
+
+- `available`: a live tile may be selected.
+- `question_open`: the server has issued one question attempt for that position; duplicate presentation/submission is rejected or returns the stored idempotent response.
+- `correct_waiting_replacement`: the answer is correct; client shows green feedback and waits five seconds after the board returns before requesting a replacement.
+- `incorrect_locked`: the answer is incorrect; the position remains red and cannot be selected again.
+
+Replacement changes only the same board position from `correct_waiting_replacement` to `available`, assigns a fresh tile type and never resets other positions. The question already presented is permanently included in the session's used-question set regardless of answer outcome.
+
+Terminal outcome is calculated server-side after a valid submission:
+- Win when successful rounds reach the selected mode target (10/15/20) or Endless reaches 100.
+- Loss when red/incorrect locked positions reach five.
+- A terminal outcome stops all further question, answer and replacement actions.
+- If both terminal conditions could occur in one transition, the server applies the explicit transition order: validate answer → update tile and counters → evaluate loss threshold → evaluate round target; five mistakes is a loss and a target reached before the fifth mistake is a win. A single submission cannot produce both because only one outcome transition is accepted.
+
+No timer applies to the game. Duration is measured from server session creation to terminal completion; abandoned duration is not shown as a completed-game statistic.
+
+### 16.4 Question delivery and answer contract
+
+Use a private, versioned EducationTile question bank with fields conceptually covering:
+
+- Stable question ID and revision.
+- Course language (`en`, `zh`, `ms`) and optional support-language payload.
+- Type (`Q`, `T`, `L`, `B`), difficulty, topic/skill and prompt/answer payload.
+- Original/reused source class; reused source table, source ID and source revision.
+- Draft/reviewed/approved/retired lifecycle, reviewer and content version.
+- Deterministic evaluation metadata and explicitly reviewed accepted answer variants.
+
+The private answer key and evaluation metadata must never be sent to the browser. An active-question response includes only the prompt, required input shape, display options/hints and an opaque attempt token. For Q, options are shuffled server-side and the correct option is not disclosed. For T, the response offers true/false controls. For L/B, it supplies the prompt and any approved hint but not the expected answer or accepted variants.
+
+Language evaluation is deterministic and authored per question:
+- Q validates a server-issued option ID.
+- T validates a boolean choice.
+- L validates the exact missing grapheme/character or reviewed answer variant after language-specific Unicode normalization.
+- B validates the canonical answer or explicitly reviewed accepted variants; no AI/semantic grading.
+- Simplified Chinese L uses a missing-character exercise rather than pretending Chinese writing uses alphabetic letters. The internal type remains L so all three course banks retain the same Q/T/L/B model; learner-facing wording is localized to “Missing character” for Chinese.
+- Never accept client-supplied correctness, score, answer key or question identity as authority.
+
+Question selection:
+- A question is marked used when first presented, not after answer.
+- No question ID/revision may repeat within one session, across any tile/type or replacement round.
+- R is a displayed selector tile; when its question is requested the server resolves it uniformly among eligible Q/T/L/B types with sufficient eligible content, and the resolved question is consumed exactly once.
+- Select from approved, eligible, not-yet-used questions matching course, difficulty and type; rotation prefers least-recently-served while respecting the approved 80/20 inventory target.
+- If no eligible question remains, the server must return a typed `content_pool_exhausted` state. It must not silently repeat, substitute another course, downgrade difficulty or invent a question. The UX should end safely as an incomplete/technical stop without recording a win/loss or charging allowance. This edge case is a Phase 2/4 test gate.
+
+### 16.5 RPC contract (logical names; final SQL signatures are Phase 2 work)
+
+Use authenticated public-schema wrappers that delegate to private implementations only where the current project's established RPC pattern requires it. Derive user ownership from `auth.uid()`; do not accept a caller-supplied user ID. Use fixed `search_path`, narrow grants, explicit auth checks, least privilege and RLS as defence in depth. No direct browser table access to private answer keys.
+
+| Operation | Responsibility | Idempotency / security |
+|---|---|---|
+| `get_my_games_overview` | Return shared Games allowance and recent activity summary | Authenticated owner only; no account-wide data |
+| `start_my_educationtile_game` | Validate mode/difficulty/course, check Games quota without reserving/charging, freeze settings and create session/initial 3×3 board | Request key prevents duplicate start if retried; server owns session |
+| `present_my_educationtile_question` | Lock available position, resolve R if needed, choose unique approved question and issue sanitized prompt + attempt token | Unique attempt token; concurrent requests for same tile cannot issue two questions |
+| `submit_my_educationtile_answer` | Evaluate answer, persist tile outcome and counters, decide terminal state | Token-scoped, one accepted submission; retry returns stored outcome |
+| `replace_my_educationtile_tile` | Replace a correct tile at same position after client feedback interval | Only valid from correct-waiting state; repeated request returns same replacement |
+| `abandon_my_educationtile_game` | Mark active session abandoned | Idempotent; no allowance charge or completed activity |
+| `get_my_educationtile_game_review` | Return owner-scoped completed session and reviewed question/result details | Owner-only; no cross-account IDOR |
+| `get_my_games_recent` | Return mixed Flashcards/EducationTile history in one Games recent list | Preserve source-specific historic fields and review routes |
+
+Names above are logical API labels, not approved SQL names. Final signatures, grants, RLS policies and wrapper security are to be validated against current project schema and Supabase guidance before Phase 2 migration creation.
+
+### 16.6 Shared Games allowance compatibility model
+
+- Keep the current numeric limits unchanged: Free 3/day and Premium 10/day.
+- Introduce one policy bucket named `games`, while retaining source-specific activity records (existing `flashcard`, new `educationtile`) so historical records remain distinguishable.
+- Shared usage calculation must include all completed game source events in the current Asia/Kuala_Lumpur day window. Starting, in-progress, failed technical sessions and abandoned sessions are not charged.
+- One terminal win or loss inserts exactly one source-specific completion event and increments the shared Games usage exactly once. A unique session/settlement constraint and transactionally coupled update/insert prevents double charge.
+- Flashcards start and completion continue to use their existing session tables and history representation, but their allowance check reads the shared Games bucket. EducationTile uses its dedicated session table and settlement event.
+- Preserve the current-day Flashcards count when the migration is applied; do not reset or rewrite old events. Historical dates and activity source labels remain unchanged.
+- The final migration must account for the actual differences between Production and staging migration ledgers, not assume matching migration versions. Before Phase 2 writes, compare actual schema/ACL/ledger and test the migration against a production-shaped staging fixture.
+- If existing allowance implementation cannot be safely adapted without rewriting prior ledger semantics, stop and design a compatibility view/function that counts legacy Flashcards plus new EducationTile events rather than bulk-renaming stored activity types.
+
+### 16.7 Client API and animation sequencing
+
+1. Start call creates the server session and initial nine positions. The client renders them and records the returned session version.
+2. On tile activation, immediately disable all board inputs and request that position's question. The server returns a sanitized question/attempt token. The question panel opens only after the request succeeds.
+3. On answer, immediately disable all answer controls before sending the attempt token and answer. Only the server response determines correct/incorrect and any terminal outcome.
+4. Correct: show green panel, gentle bounce and selected green tile; panel fades away and board recentres; start the five-second visible-green interval only after the board has returned. Then request same-position replacement and re-enable the tile after a successful server response.
+5. Incorrect: show red panel and subtle shake; selected tile becomes red/locked. Do not replace it.
+6. If server reports win/loss, lock all interaction immediately, finish feedback safely, show the blur + “Game Over!” transition and result prompt. On dismissal, return to Games landing page.
+7. A navigation/unmount during a non-terminal game preserves server state and the client resumes by fetching the session snapshot. A user may explicitly abandon from the game UI; only that explicit action marks abandoned. Navigating away is not abandonment.
+8. All asynchronous responses carry session/version/attempt identifiers. Ignore stale responses after a route change or newer state version. Animation completion callbacks may trigger a single replacement request but cannot mutate score or settle a game.
+
+### 16.8 Games page, recent history and Dashboard integration
+
+- Rename the top navigation entry from Flashcards to Games only when the Games landing page and existing Flashcards activity route are ready together.
+- Games landing page contains Flashcards and EducationTile activity cards, the shared allowance display and Recent Games list.
+- Flashcards activity retains its current setup, active game, review and historical data.
+- EducationTile history stores mode, difficulty, course/translation snapshot, outcome, successful rounds, mistakes/red tiles, total presented questions, start/completion timestamps and duration. Store only minimal question review snapshots necessary for a user to understand the completed result.
+- Recent Games and Dashboard Daily History display source-specific entries. Dashboard review action routes to the matching game review module, not to a generic Flashcards review.
+- Existing Flashcards history rows must continue to display and open exactly as before. No migration may drop or rewrite these rows.
+
+### 16.9 Accessibility, privacy and operational constraints
+
+- Preserve the dark overall background and dark-blue panel design.
+- All tile and answer controls are keyboard operable with visible focus; announce question, correctness, terminal state and errors through appropriate live regions.
+- Use text/icons/patterns as well as colour for correct, incorrect, disabled and selected states. Never communicate correctness only through green/red.
+- Respect `prefers-reduced-motion`; retain clear state transitions without bounce/shake/slide when requested.
+- Keep the original tile size; use horizontal composition only when viewport width supports it, otherwise use the approved vertical board-above-question layout. Do not reset a game on resize.
+- Use server-side authorization and minimal personal data. No third-party analytics or new recurring-cost service. Store no unnecessary device/location data or free-form answer history. Account deletion must remove EducationTile sessions/history consistently with the existing account deletion contract.
+- Avoid public Data API exposure for answer keys. Private schema, narrow RPCs, fixed search paths, ownership checks, RLS/ACL assertions and Supabase security advisors are required.
+- Content review is language-specific. Chinese Missing Character wording and Unicode handling must be explicit; Malay and English must not accept ambiguous or accidental variants.
+- Include Malaysia PDPA, terms/privacy disclosures and account-deletion review in release readiness.
+
+### 16.10 Phase 1 exit criteria
+
+- [x] Existing architecture and environment audited in Phase 0.
+- [x] Client/server ownership and lifecycle boundaries defined.
+- [x] Server-authoritative state machine defined.
+- [x] Question schema/provenance and no-repeat rules defined.
+- [x] Logical RPC responsibilities defined.
+- [x] Shared Games allowance compatibility model defined without changing quota values.
+- [x] Frontend animation, route and history integration sequence defined.
+- [x] Accessibility, privacy and security requirements defined.
+- [ ] Final SQL schema and RPC signatures implemented/tested — Phase 2.
+- [ ] Owner review of any newly surfaced gameplay/content decision, if required, before it becomes a release blocker.
+
+**Phase 1 completion boundary:** The technical architecture is documented and ready to guide Phase 2 backend foundation and Phase 3 frontend runtime. This does not authorize Production changes, live migrations, merge or deployment. Staging schema writes/previews are to be performed only in the corresponding implementation phase and kept separate from Production.
