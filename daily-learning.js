@@ -1722,7 +1722,7 @@
       if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
     }
     const lessonsPage = byId("lessonsPage");
-    if (!dailyPageObserver && lessonsPage && typeof MutationObserver !== "undefined") {
+    if (!dailyPageObserver && lessonsPage && !lessonsPage.hidden && typeof MutationObserver !== "undefined") {
       dailyPageObserver = new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); });
       dailyPageObserver.observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
     }
