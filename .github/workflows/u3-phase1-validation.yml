@@ -135,7 +135,7 @@ jobs:
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
 
   age-gate-browser:
-    name: Chromium feature-loading and account-flow browser regressions
+    name: Chromium Flashcards home styling regression
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -150,7 +150,7 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install chromium
-      - name: Run all browser regression suites, including U3.2 lazy feature loading
+      - name: Repeat the Flashcards home styling regression ten times
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --grep "Flashcards home panels match Lessons and Quiz styling" --config=playwright.config.js --workers=1 --retries=0 --repeat-each=10
