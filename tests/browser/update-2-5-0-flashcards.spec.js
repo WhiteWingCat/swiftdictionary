@@ -51,6 +51,8 @@ async function openMockFlashcards(page) {
   // switch to English for the legacy regression cases, as the pre-Games helper did.
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect(page.locator("#gamesHub")).toBeHidden();
+  await expect(page.locator("#flashcardsApp")).toBeVisible();
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
