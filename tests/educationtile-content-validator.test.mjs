@@ -101,3 +101,12 @@ test("rejects answer-key approval claims in draft packs", () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /review.status must remain pending/);
 });
+
+test("rejects duplicate support-language distractor translations", () => {
+  const pack = makePack();
+  const question = pack.questions.find(q => q.question_type === "Q");
+  question.options[1].translation_text = question.options[0].translation_text;
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /support-language option texts must be four distinct/);
+});
