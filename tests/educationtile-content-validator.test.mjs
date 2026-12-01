@@ -1,0 +1,103 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const validator = path.join(root, "scripts/educationtile/validate-content.mjs");
+function makePack() {
+  const questions = [];
+  for (const type of ["Q", "T", "L", "B"]) {
+    for (const difficulty of ["beginner", "intermediate", "advanced"]) {
+      for (let n = 0; n < 10; n++) {
+        const index = questions.length + 1;
+        const reused = (type === "Q" || type === "B") && n < 6;
+        const q = {
+          question_id: "test-" + type + "-" + difficulty + "-" + n,
+          revision: 1,
+          question_type: type,
+          difficulty,
+          answer_language_code: "en",
+          prompt_learning: type === "L" ? "Complete the test word: c_t_" + index : type === "B" ? "A test sentence has {{blank}} item " + index : "Test prompt " + index,
+          prompt_translation: "Test support prompt " + index,
+          explanation_learning: "Test explanation " + index,
+          explanation_translation: "Support explanation " + index,
+          source_kind: reused ? "quiz_reuse" : "educationtile_original",
+          source_question_id: reused ? "quiz-source-" + type + "-" + difficulty + "-" + n : null,
+          source_revision: reused ? 1 : null,
+          review: { status: "pending", reviewer_id: null, reviewed_at: null }
+        };
+        if (type === "Q") {
+          q.options = [
+            { id: "a", learning_text: "Option A " + index, translation_text: "选项甲" + index },
+            { id: "b", learning_text: "Option B " + index, translation_text: "选项乙" + index },
+            { id: "c", learning_text: "Option C " + index, translation_text: "选项丙" + index },
+            { id: "d", learning_text: "Option D " + index, translation_text: "选项丁" + index }
+          ];
+          q.correct_option_id = "a";
+        } else if (type === "T") {
+          q.expected_boolean = index % 2 === 0;
+        } else {
+          q.accepted_answers = ["answer" + index];
+        }
+        questions.push(q);
+      }
+    }
+  }
+  return {
+    schema_version: 1, status: "draft", content_version: "test-v1",
+    learning_language_code: "en", translation_language_code: "zh", questions
+  };
+}
+function run(pack) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "educationtile-content-"));
+  const file = path.join(dir, "pack.json");
+  fs.writeFileSync(file, JSON.stringify(pack));
+  try {
+    execFileSync(process.execPath, [validator, file], { encoding: "utf8", stdio: "pipe" });
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, output: String(error.stdout || "") + String(error.stderr || "") };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("accepts 30 per type, all difficulty bands, and exact 80/20 provenance", () => {
+  assert.deepEqual(run(makePack()), { ok: true });
+});
+
+test("rejects a missing type minimum", () => {
+  const pack = makePack();
+  pack.questions = pack.questions.filter(q => !(q.question_type === "T" && q.difficulty === "beginner" && q.question_id.endsWith("-9")));
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /T has fewer than 30 questions/);
+});
+
+test("rejects a broken 80/20 source mix", () => {
+  const pack = makePack();
+  pack.questions.find(q => q.question_type === "Q" && q.source_kind === "quiz_reuse").source_kind = "educationtile_original";
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /source mix must be 80% original/);
+});
+
+test("rejects ambiguous multiple-choice structure", () => {
+  const pack = makePack();
+  pack.questions.find(q => q.question_type === "Q").options.pop();
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /Q requires exactly four options/);
+});
+
+test("rejects answer-key approval claims in draft packs", () => {
+  const pack = makePack();
+  pack.questions[0].review.status = "approved";
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /review.status must remain pending/);
+});
