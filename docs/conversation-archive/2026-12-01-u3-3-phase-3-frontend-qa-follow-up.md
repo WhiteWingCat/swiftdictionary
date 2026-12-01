@@ -22,10 +22,12 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 ## Expanded tests authored
 
 - Static runtime assertions cover board-only initial state, mobile panel animation and dialog focus management.
-- Browser tests assert no question panel before selection and that the board retains its dimensions after the mobile question panel opens.
+- Browser tests assert no question panel before selection, unchanged mobile board dimensions, and the desktop board's leftward transition without shrinking.
+- A sign-out/account-switch test verifies that the client clears EducationTile state, a second account cannot access the first account's active session, and the owner can resume after signing back in.
 - The simulated five-mistake loss flow now checks the Game Over/result summary, keyboard focus and activation, completed Recent Games entry and shared allowance settlement.
 - A simulated ten-round victory flow checks the victory summary, completed Recent Games entry and shared allowance settlement.
-- The workflow concurrency policy was changed to `cancel-in-progress: false` so later pushes do not cancel the longer browser regression run. Syntax checks now cover games.js, flashcards.js and mock-testing.js.
+- The workflow concurrency policy was changed to `cancel-in-progress: false` so later pushes do not cancel the longer browser regression run. Syntax checks cover games.js, flashcards.js and mock-testing.js.
+- The current browser inventory is seven Games hub/gameplay scenarios and 41 Flashcards browser scenarios. The latest edited JavaScript/test sources passed an isolated syntax-parse check, which is not a substitute for a complete CI run.
 
 ## CI verification status
 
@@ -51,7 +53,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 
 ## Recovery point
 
-Latest frontend branch commit recorded at this checkpoint: `acefc4b1a1c57e9f91591c7f02a672b83c8bf7fc`.
+Latest frontend branch commit recorded at this checkpoint: `4fa4bf09802c260ac109d8d0584bf36db07afd04`.
 
 Continue on `u3.3-phase-3-frontend`. Staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` remains untouched.
 
