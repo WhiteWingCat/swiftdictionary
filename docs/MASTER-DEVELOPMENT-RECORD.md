@@ -18,13 +18,13 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — U3.3 Phase 0 and Phase 1 are complete. Phase 2 staging backend foundation and database-level integration/concurrency verification are complete. Staging has twelve successful U3.3 migrations (117 total); Production remains untouched at 122. Phase 3 frontend runtime and Phase 4 reviewed content remain ahead.
+**Last consolidated:** 2026-12-01 — U3.3 Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend implementation/automated regression are complete. Staging has 120 migration entries (latest `20261201082220`); Production remains at 122 (latest `20261129112340`) and untouched. Phase 4 reviewed content and Phase 5 release validation remain ahead.
 
-**Current production baseline:** `main` HEAD at `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to Cloudflare Pages project `swiftdictionary`. No U3.3 changes exist.
+**Current production baseline:** `main` HEAD remains `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to Cloudflare Pages project `swiftdictionary`. No U3.3 application changes have been merged to `main` or deployed.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0, Phase 1 and Phase 2 staging backend foundation are complete. The feature branch `u3.3-phase-2-backend-foundation` contains the staging schema snapshot and transactional integration tests. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Sections 15–18 and `docs/conversation-archive/2026-12-01-u3-3-phase-2-completion.md`.
+**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. The frontend feature branch `u3.3-phase-3-frontend` is at `502138ddaa49cab18e5835584cdac817297b9f80`; its latest complete CI run 46628187789 passed 19 static/runtime tests, seven Games browser scenarios, 15 U3.2 lifecycle scenarios and 41 Flashcards regression scenarios. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 21 and `docs/conversation-archive/2026-12-01-u3-3-phase-3-completion.md`.
 
-**U3.3 authorization boundary:** The owner explicitly approved Phase 2 staging-only database implementation on 2026-12-01; that phase is now complete on staging. Production database/data, main, Cloudflare Pages and deployment remain untouched. Phase 3 frontend work, Phase 4 content release, live Production migration, merge and deployment remain separate approval gates.
+**U3.3 authorization boundary:** Phase 2 database work remains staging-only and Phase 3 frontend implementation/automated regression is complete. The real approved EducationTile question bank is still empty, so the UI remains gated by the per-course/type readiness rule. Real staging JWT/API gameplay and manual assistive-technology acceptance are Phase 5 release-validation items; no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production database/data, `main`, Cloudflare Pages and deployment remain untouched. Phase 4 content, Phase 5 validation, Production migration, merge and deployment remain separate gates.
 
 
 ## 1. Project identity and goals
@@ -6598,3 +6598,61 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 **Latest frontend branch commit:** `4fa4bf09802c260ac109d8d0584bf36db07afd04`.
 
 **Authorization:** Phase 3 implementation is approved. Staging preview, Production migration, main merge and deployment remain separate approval gates.
+
+
+## 21. U3.3 Phase 3 frontend implementation and automated regression completion — 2026-12-01
+
+**Status: COMPLETE — frontend implementation and automated regression.** This is an implementation-phase closeout, not a public release or staging-preview approval.
+
+### Branch and final commit
+
+- Feature branch: `u3.3-phase-3-frontend`.
+- Final branch head: `502138ddaa49cab18e5835584cdac817297b9f80`.
+- Latest complete CI run: [46628187789](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46628187789) — PASS.
+- Phase 3 remains based on the Phase 2 backend foundation. No merge to `main`, Production migration or deployment occurred.
+
+### Final implementation and correction
+
+- Added the lazy-loaded Games hub and EducationTile runtime through the existing U3.2 feature loader and lifecycle.
+- Preserved Flashcards as an activity within Games and kept the legacy route compatible.
+- Implemented the authenticated RPC client, Q/T/L/B question UI, server-side R resolution, attempt-token submission, board/tile feedback, session recovery, uncharged abandonment, result/review flows, Recent Games and Dashboard Daily History integration.
+- Implemented reciprocal Flashcards/EducationTile switching with timer cleanup and no allowance charge on abandonment.
+- Implemented per-tile replacement timers. The earlier global pending flag disabled all tiles during a correct tile's five-second replacement wait; a per-session/per-position Set now allows the other available tiles to remain playable. Session/account reset paths clear the Set.
+- Bumped the Games runtime cache version to `games.js?v=3.3.0-p5`.
+- Added responsive board/question-panel choreography, bounded overflow, reduced-motion handling, keyboard focus containment/restoration and polite progress announcements.
+- Added multilingual Games/EducationTile help and UI text in English, Simplified Chinese and Malay, with readiness refreshed when the course/translation pair changes.
+
+### Final verification
+
+| Check | Result |
+|---|---:|
+| Node static/runtime contract tests | 19 passed |
+| Games/EducationTile Playwright browser scenarios | 7 passed |
+| U3.2 feature lifecycle browser regression | 15 passed |
+| Existing Flashcards browser regression | 41 passed |
+| JavaScript syntax checks | Passed |
+| Inline application script syntax validation | Passed |
+
+The final complete run's three browser suites reported 7, 15 and 41 passing tests respectively. The static Node suite reported 19/19 passing. Earlier failed/cancelled runs are historical and not counted as passes; the final result is run 46628187789.
+
+### Database and environment state
+
+- Staging: 120 migration entries; latest `20261201082220` (`u33_phase3_games_overview_educationtile_readiness`).
+- Production: 122 migration entries; latest `20261129112340`; unchanged.
+- The three Phase 3 staging migrations are the learning-history deletion extension and Games readiness/overview additions. No additional migration was applied during final frontend QA.
+- The final CI browser gameplay paths use the mock adapter; no synthetic user, question, session or exposure data was added by the final CI run.
+- The real approved EducationTile question bank remains empty. Start remains disabled until at least 30 approved questions per Q/T/L/B type exist for the selected course/translation pair and difficulty, consistent with the owner's content-readiness decision.
+
+### Explicitly deferred release validation
+
+- Authenticated browser gameplay against staging with a real JWT/PostgREST session was not performed. The connected Supabase tools do not expose a safe Auth-user/token administration path, and a staging preview is not authorized. Carry this check into Phase 5; do not report it as passed.
+- Manual screen-reader/device acceptance remains outstanding. Automated keyboard, focus and reduced-motion checks passed.
+- No staging preview was created. Production Supabase, Production data, `main`, Cloudflare Pages configuration and deployment remain untouched.
+
+### Next phase and recovery
+
+- Phase 4: author, review and approve the multilingual Q/T/L/B question pools. Enforce 30+ unique approved questions per type per course and the overall 80% original / 20% reused target. Do not seed unreviewed questions or bypass readiness.
+- Phase 5: obtain separate staging-preview authorization, verify real authenticated staging gameplay, complete manual accessibility and cross-feature release regression, reconcile Production migrations and request release approval.
+- Recovery point: `u3.3-phase-3-frontend` at `502138ddaa49cab18e5835584cdac817297b9f80`.
+
+**Authorization:** Phase 3 implementation is closed. This does not authorize Phase 4 content release, staging preview, Production migration, `main` merge or deployment.
