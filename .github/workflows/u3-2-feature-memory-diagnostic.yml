@@ -8,6 +8,8 @@ on:
       - index.html
       - _headers
       - build.sh
+      - _headers
+      - build.sh
       - .github/workflows/u3-2-feature-memory-diagnostic.yml
       - scripts/performance/capture-feature-memory.cjs
       - scripts/performance/capture-layout-shifts.cjs
@@ -46,7 +48,7 @@ jobs:
           set -euo pipefail
           for attempt in $(seq 1 30); do
             if curl -fsS "$SWIFT_URL" -o /tmp/swift-preview-index.html && \
-              grep -Fq 'name="swift-build-revision" content="u3.2-phase5-cache-mem-validation-01"' /tmp/swift-preview-index.html; then
+              grep -Fq 'name="swift-build-revision" content="u3.2-phase5-cache-mem-validation-02"' /tmp/swift-preview-index.html; then
               echo "The expected feature-splitting preview revision is deployed."
               exit 0
             fi
@@ -69,6 +71,8 @@ jobs:
             /lessons-ui.css?v=3.1.0-p3 \
             /data/languages/english-dictionary.js?v=3.0.0 \
             /data/languages/malay-dictionary.js?v=3.0.0 \
+            /banner.svg?v=3.2.0-p2 \
+            /favicon.svg?v=3.2.0-p1 \
             /supabase-config.js; do
             printf '\\n--- %s ---\\n' "$path"
             curl -fsSI "$SWIFT_URL$path" | grep -iE '^(HTTP/|cache-control:|etag:|content-encoding:)' || true
