@@ -11,6 +11,21 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
+function focusDialog(overlay,onEscape){
+ const dialog=overlay.querySelector('[role="dialog"]');
+ if(!dialog)return;
+ const focusable=()=>[...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+ const onKeydown=event=>{
+  if(event.key==="Escape"&&onEscape){event.preventDefault();onEscape();return;}
+  if(event.key!=="Tab")return;
+  const nodes=focusable();if(!nodes.length){event.preventDefault();dialog.focus();return;}
+  const first=nodes[0],last=nodes[nodes.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ };
+ overlay.addEventListener("keydown",onKeydown);
+ (focusable()[0]||dialog).focus({preventScroll:true});
+}
 // 650ms feedback transition + five full seconds after board return + 150ms RPC gate buffer.
 const REPLACEMENT_VISIBLE_MS=5800;
 const styles=[
@@ -156,14 +171,17 @@ function bindQuestion(){
  hub.querySelector("[data-submit]")?.addEventListener("click",submitAnswer);
 }
 function confirmAbandon(){
+ const returnFocus=document.activeElement;
  const overlay=document.createElement("div");overlay.className="educationtile-overlay";
  overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true" aria-labelledby="educationtileAbandonTitle"><h2 id="educationtileAbandonTitle">Abandon this game?</h2><p>Your current board progress will be lost. This will not use a Games allowance.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="games-action" data-cancel>Keep playing</button><button type="button" class="games-action" data-confirm>Abandon game</button></div></section>';
- document.body.append(overlay);overlay.querySelector("[data-cancel]").addEventListener("click",()=>overlay.remove());
+ document.body.append(overlay);
+ overlay.querySelector("[data-cancel]").addEventListener("click",()=>{overlay.remove();if(returnFocus?.isConnected)returnFocus.focus();});
  overlay.querySelector("[data-confirm]").addEventListener("click",async()=>{
   const button=overlay.querySelector("[data-confirm]");button.disabled=true;
-  try{await call("abandon_my_educationtile_game",{p_session_id:state.session.session_id});overlay.remove();state.session=null;state.question=null;state.feedback=null;state.view="hub";await loadHub();}
-  catch(e){overlay.querySelector("p").textContent=e.message||"The game could not be abandoned.";button.disabled=false;}
+  try{await call("abandon_my_educationtile_game",{p_session_id:state.session.session_id});overlay.remove();state.session=null;state.question=null;state.feedback=null;state.view="hub";await loadHub();hub.querySelector('[data-action="educationtile"]')?.focus();}
+  catch(e){overlay.querySelector("p").textContent=e.message||"The game could not be abandoned.";button.disabled=false;button.focus();}
  });
+ focusDialog(overlay,()=>overlay.querySelector("[data-cancel]")?.click());
 }
 async function present(position){
  if(state.busy||state.question||!state.session)return;
@@ -210,13 +228,13 @@ async function terminal(status){
  overlay.remove();state.busy=false;showResult(status);
 }
 function showResult(status){
- const r=state.review||{},overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true" aria-labelledby="etResultTitle"><p class="eyebrow">SESSION SUMMARY</p><h2 id="etResultTitle">'+(status==="won"?"Victory!":"Game Over")+'</h2><p>'+esc(modeLabel(r.mode||state.mode))+' · '+esc(r.successful_rounds??0)+' successful rounds · '+esc(r.mistake_count??0)+' mistakes</p><p>'+esc(r.elapsed_seconds??"—")+' seconds played</p><button type="button" class="games-action">Return to Games</button></section>';document.body.append(overlay);overlay.querySelector("button").addEventListener("click",()=>{overlay.remove();state.session=null;state.question=null;state.review=null;state.view="hub";loadHub();});
+ const r=state.review||{},overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true" aria-labelledby="etResultTitle"><p class="eyebrow">SESSION SUMMARY</p><h2 id="etResultTitle">'+(status==="won"?"Victory!":"Game Over")+'</h2><p>'+esc(modeLabel(r.mode||state.mode))+' · '+esc(r.successful_rounds??0)+' successful rounds · '+esc(r.mistake_count??0)+' mistakes</p><p>'+esc(r.elapsed_seconds??"—")+' seconds played</p><button type="button" class="games-action">Return to Games</button></section>';document.body.append(overlay);overlay.querySelector("button").addEventListener("click",async()=>{overlay.remove();state.session=null;state.question=null;state.review=null;state.view="hub";await loadHub();hub.querySelector('[data-action="flashcards"]')?.focus();});focusDialog(overlay,()=>overlay.querySelector("button")?.click());
 }
 async function openReview(id,fromDashboard=false){
  const accountId=activeUserId(),contextPage=fromDashboard?document.getElementById("profilePage"):page;
  const contextVisible=()=>!!contextPage&&!contextPage.hidden;
  if(!contextVisible())return;
- try{const r=await call("get_my_educationtile_game_review",{p_session_id:id});if(activeUserId()!==accountId||!contextVisible())return;const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);overlay.querySelector("[data-close]").addEventListener("click",()=>overlay.remove());}
+ try{const r=await call("get_my_educationtile_game_review",{p_session_id:id});if(activeUserId()!==accountId||!contextVisible())return;const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);const returnFocus=document.activeElement;overlay.querySelector("[data-close]").addEventListener("click",()=>{overlay.remove();if(returnFocus?.isConnected)returnFocus.focus();});focusDialog(overlay,()=>overlay.querySelector("[data-close]")?.click());}
  catch(e){if(fromDashboard)throw e;state.notice=e.message||"Review could not be loaded.";renderHub();}
 }
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
