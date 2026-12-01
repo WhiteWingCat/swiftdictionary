@@ -595,4 +595,4 @@ The hosted Dashboard section measurements were skipped because the disposable mo
 
 **Owner approval and merge:** 2026-12-01 — owner requested that the new performance safeguards be added to the standing development rules, made the highest-priority MDR reading, and approved merging U3.2 to `main`. PR #27 was squash-merged as `70d0a0c42a85f7356beade86329c23db9c399386`. The merge-triggered Cloudflare Pages production deployment check is pending independent confirmation. No Supabase migration was applied or required.
 
-**Recovery point:** production `main` at `70d0a0c42a85f7356beade86329c23db9c399386`; original application branch `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`; docs branch `docs/master-development-record`.
+**Recovery point:** production `main` at `75197ee8d07057e46db1a7d5d80843cedde6fb02` (README release-status follow-up after the squash merge); original application branch `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`; docs branch `docs/master-development-record`.
