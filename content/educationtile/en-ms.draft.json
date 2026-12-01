@@ -2961,10 +2961,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Isabella membaca sebuah {{blank}} setiap petang.",
-      "prompt_translation": "Kata nama yang hilang ialah objek bagi kata kerja “reads”.",
-      "explanation_learning": "book",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "Isabella reads a {{blank}} every evening.",
+      "prompt_translation": "Isabella membaca sebuah {{blank}} setiap petang.",
+      "explanation_learning": "The missing word is the object of “reads”.",
+      "explanation_translation": "Kata yang hilang ialah objek bagi kata kerja “reads”.",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-en-beg-005",
       "source_revision": 1,
@@ -2974,7 +2974,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "book"
       ]
     },
     {
@@ -3027,10 +3027,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Kanak-kanak itu {{blank}} bunga di taman.",
-      "prompt_translation": "Pilih kata kerja yang menerangkan tindakan menanam bunga di dalam tanah.",
-      "explanation_learning": "plant",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "The children {{blank}} flowers in the garden.",
+      "prompt_translation": "Kanak-kanak itu {{blank}} bunga di taman.",
+      "explanation_learning": "Choose the verb that describes putting flowers in soil.",
+      "explanation_translation": "Pilih kata kerja yang menerangkan tindakan menanam bunga di dalam tanah.",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-en-beg-006",
       "source_revision": 1,
@@ -3040,7 +3040,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "plant"
       ]
     },
     {
@@ -3093,12 +3093,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Saya {{blank}} tidak pernah melawat Pulau Pinang sebelum tahun lepas.",
-      "prompt_translation": "Gunakan past perfect untuk pengalaman yang berlaku sebelum suatu masa lampau.",
-      "explanation_learning": "had",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "When the phone rang, I {{blank}} cooking dinner.",
+      "prompt_translation": "Apabila telefon berdering, saya sedang {{blank}} makan malam.",
+      "explanation_learning": "The past continuous describes an action in progress at a past moment.",
+      "explanation_translation": "Past continuous menerangkan tindakan yang sedang berlangsung pada suatu waktu lampau.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-int-003",
+      "source_question_id": "u31-en-int-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3106,7 +3106,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "was"
       ]
     },
     {
@@ -3159,12 +3159,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Mereka telah tinggal di sini selama {{blank}} lima tahun.",
-      "prompt_translation": "“For” digunakan untuk menyatakan tempoh masa.",
-      "explanation_learning": "for",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "Please {{blank}} the form before you submit it.",
+      "prompt_translation": "Sila {{blank}} borang itu sebelum menghantarnya.",
+      "explanation_learning": "“Fill in” means complete the missing information on a form.",
+      "explanation_translation": "“Fill in” bermaksud melengkapkan maklumat yang diperlukan pada borang.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-int-004",
+      "source_question_id": "u31-en-int-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3172,7 +3172,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "fill in"
       ]
     },
     {
@@ -3225,12 +3225,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Hanya selepas menyemak setiap angka {{blank}} penganalisis itu menerbitkan laporan tersebut.",
-      "prompt_translation": "Frasa “Only after” pada permulaan ayat mencetuskan penyongsangan kata bantu dan subjek.",
-      "explanation_learning": "did",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "After several revisions, the proposal finally saw the light of {{blank}}.",
+      "prompt_translation": "Selepas beberapa pindaan, cadangan itu akhirnya dapat {{blank}}.",
+      "explanation_learning": "The idiom “see the light of day” means to become known or available.",
+      "explanation_translation": "Simpulan bahasa “see the light of day” bermaksud akhirnya muncul atau tersedia.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-adv-003",
+      "source_question_id": "u31-en-adv-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3238,7 +3238,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "day"
       ]
     },
     {
@@ -3291,12 +3291,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Hanya pada bab terakhir {{blank}} pembaca memahami tajuk tersebut.",
-      "prompt_translation": "“Not until” pada permulaan ayat memerlukan penyongsangan dalam klausa utama.",
-      "explanation_learning": "did",
-      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "She decided to take his criticism with a grain of {{blank}}.",
+      "prompt_translation": "Dia memutuskan untuk menerima kritikannya dengan penuh {{blank}}.",
+      "explanation_learning": "“Take something with a grain of salt” means not to accept it as completely true.",
+      "explanation_translation": "“Take something with a grain of salt” bermaksud tidak menerima sesuatu sebagai benar sepenuhnya.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-adv-004",
+      "source_question_id": "u31-en-adv-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3304,7 +3304,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "salt"
       ]
     }
   ]
