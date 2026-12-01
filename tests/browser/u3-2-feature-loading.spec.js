@@ -620,3 +620,64 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
   await measureSearch("ms",["makan","kan","ber","per","meng","jalan","a","xyl"]);
   await cdp.detach();
 });
+
+
+test("page loading overlay blocks navigation and page interaction until the requested feature is ready", async ({ page }) => {
+  let releaseQuiz;
+  let quizRequestStarted = false;
+  const quizGate = new Promise(resolve => { releaseQuiz = resolve; });
+  await page.route("**/quiz.js*", async route => {
+    quizRequestStarted = true;
+    await quizGate;
+    await route.continue();
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return { auth: { getSession: async function(){ return { data: { session: null }, error: null }; }, onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; }, signOut: async function(){ return { error: null }; } } }; } };"
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+
+  await page.goto("/", { waitUntil:"domcontentloaded" });
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
+  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await page.locator('[data-page="quiz"]').click();
+  await expect.poll(() => quizRequestStarted, { timeout:10000 }).toBe(true);
+  await expect(page.locator("#swiftPageLoading")).toBeVisible({timeout:5000});
+  await expect.poll(() => page.locator("main").evaluate(element => element.inert)).toBe(true);
+  await expect.poll(() => page.locator("header").evaluate(element => element.inert)).toBe(true);
+
+  releaseQuiz();
+  await expect(page.locator("#swiftPageLoading")).toBeHidden({timeout:10000});
+  await expect.poll(() => page.locator("main").evaluate(element => element.inert)).toBe(false);
+  await expect.poll(() => page.locator("header").evaluate(element => element.inert)).toBe(false);
+  await expect(page.locator("#quizPage")).toBeVisible();
+});
+
+test("leaving Flashcards hides its page-owned overlay without discarding its in-memory session", async ({ page }) => {
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await page.locator('[data-page="flashcards"]').click();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
+  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await page.evaluate(() => {
+    const overlay = document.getElementById("flashOverlayRoot");
+    if (overlay) overlay.hidden = false;
+  });
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#flashcardsPage")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(false);
+});
