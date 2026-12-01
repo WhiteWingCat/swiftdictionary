@@ -7,6 +7,8 @@ on:
     paths:
       - "index.html"
       - "games.js"
+      - "flashcards.js"
+      - "mock-testing.js"
       - "js/core/feature-loader.js"
       - "tests/u3-3-games-runtime.test.cjs"
       - "tests/browser/u3-3-games-hub.spec.js"
@@ -33,6 +35,8 @@ jobs:
           node-version: 22
       - name: Check EducationTile runtime syntax
         run: node --check games.js
+      - name: Check Flashcards runtime syntax
+        run: node --check flashcards.js
       - name: Check Games integration contracts
         run: node --test tests/u3-3-games-runtime.test.cjs
       - name: Install Playwright and Chromium
