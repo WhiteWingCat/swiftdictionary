@@ -1,3 +1,5 @@
+- [U3.3 EducationTile naming and responsive layout plan (2026-12-01)](2026-12-01-u3-3-educationtile-name-and-layout-plan.md) — records the owner-selected EducationTile name, fifth Random tile type, desktop/mobile board-and-question choreography, answer feedback, Game Over/result flow, Recent Games/Daily History requirement and the finalized planning boundary.
+
 - [U3.2.1 Page Lifecycle and Loading Experience (2026-12-01)](2026-12-01-u3-2-1-page-lifecycle-and-loading-experience.md) — records the owner-approved route loading overlay and page lifecycle work, navigation/feature-loader audit, observer/realtime cleanup, Flashcards server-timer constraint, test failures/corrections and current recovery point.
 
 - [U3.2 Phase 0 expanded browser baseline (2026-11-30)](2026-11-30-u3-2-phase-0-expanded-measurements.md) — records the twelve-run desktop/mobile Lighthouse baseline, cold/warm cache measurements, feature/course/translation navigation, multilingual dictionary-search latency, JS-heap profiling and Brotli/cache-header evidence.
