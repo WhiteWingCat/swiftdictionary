@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging. Phase 3 frontend implementation is underway on u3.3-phase-3-frontend: Games navigation/hub, EducationTile RPC client, session resume/abandonment, mixed Recent Games and Dashboard Daily History integration are implemented; static CI checks pass. Browser/API end-to-end validation and Phase 4 reviewed content remain outstanding. Production, main, staging preview and deployment remain untouched.
+**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging. Phase 3 frontend implementation is underway on u3.3-phase-3-frontend: Games navigation/hub, EducationTile RPC client, session resume/abandonment, mixed Recent Games and Dashboard Daily History integration are implemented; static CI checks pass. Broader browser/API end-to-end validation and Phase 4 reviewed content remain outstanding; a signed-out Games hub browser smoke test now passes. Production, main, staging preview and deployment remain untouched.
 
 ## 1. Release placement and identity
 
@@ -544,10 +544,10 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 
 ### Verification completed
 - Added tests/u3-3-games-runtime.test.cjs covering navigation labels, on-demand loading, authenticated RPC use, answer-token contract, Dashboard history integration and shared Games allowance display.
-- Added CI workflow .github/workflows/u3-3-phase3-frontend.yml.
-- Latest successful workflow run: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601234565, including node --check games.js, Games integration assertions and JavaScript syntax parsing of inline application scripts.
+- Added CI workflow .github/workflows/u3-3-phase3-frontend.yml and browser smoke test tests/browser/u3-3-games-hub.spec.js.
+- Latest successful workflow run: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425. It includes node --check games.js, Games integration assertions, JavaScript syntax parsing of inline application scripts, and a Playwright browser smoke test confirming that the Games hub loads on demand, the legacy app remains hidden in hub mode, signed-out EducationTile access is gated, and repeated navigation loads games.js only once.
 - Earlier run 46600759277 failed during the initial test-authoring iteration; corrected test assertions passed in subsequent runs. The latest run is the authoritative result.
-- These are static/syntax/integration-contract checks, **not** browser interaction, real JWT/API or real-question gameplay tests.
+- The signed-out hub smoke test is a real browser interaction check. Authenticated gameplay, real JWT/API behaviour, answer/replacement/result flows and real-question gameplay are still unverified.
 
 ### Remaining Phase 3 work
 - Run browser-level tests for Games navigation, Flashcards preservation, education tile selection, answer states, session recovery, explicit abandonment, review flows, Dashboard Daily History and responsive/reduced-motion behaviour.
@@ -559,4 +559,4 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Continue with Phase 4 content authoring/review only after frontend integration is sufficiently stable; the empty approved content pool remains a hard playability gate.
 - No staging preview, Production migration, merge or deployment is authorized by this checkpoint.
 
-**Phase 3 implementation branch head at checkpoint:** 7d3182a8b553657ee0f1b487c2abacd98a254413. Later commits should be checked before continuing.
+**Phase 3 implementation branch head at checkpoint:** 71bf5bbce526ea3e04ca600de758c55222a8c72e. Latest CI run passed; later commits should be checked before continuing.
