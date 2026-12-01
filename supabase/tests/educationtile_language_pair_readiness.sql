@@ -28,7 +28,7 @@ cross join (values('Q'),('T'),('L'),('B')) types(qt);
 
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 do $$
-declare pair record; v_payload jsonb; v_id uuid; v_count integer:=0; v_used integer;
+declare pair record; v_payload jsonb; v_overview jsonb; v_id uuid; v_count integer:=0; v_used integer;
 begin
  for pair in select * from (values
   ('en','zh'),('zh','en'),('ms','en'),('en','ms'),('zh','ms'),('ms','zh')
@@ -36,6 +36,14 @@ begin
  loop
   update public.user_preferences set learning_language=pair.learning,translation_language=pair.translation
   where user_id=auth.uid();
+  v_overview:=public.get_my_games_overview();
+  if v_overview->'educationtile'->>'available'<>'true'
+   or v_overview->'educationtile'->'difficulty_ready'->>'beginner'<>'true'
+   or v_overview->'educationtile'->'difficulty_ready'->>'endless'<>'true'
+   or v_overview->'educationtile'->'difficulty_ready'->>'intermediate'<>'false'
+   or v_overview->'educationtile'->'difficulty_ready'->>'advanced'<>'false' then
+   raise exception 'Incorrect readiness response for language pair %/%: %',pair.learning,pair.translation,v_overview->'educationtile';
+  end if;
   v_payload:=public.start_my_educationtile_game('beginner');
   if v_payload->>'learning_language_code'<>pair.learning
    or v_payload->>'translation_language_code'<>pair.translation then
