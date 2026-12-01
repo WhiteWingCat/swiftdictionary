@@ -2347,6 +2347,8 @@
         previousHeaderInert: !!header?.inert
       };
       pageLoadingState = token;
+      if (main) { main.inert = true; main.setAttribute("aria-busy","true"); }
+      if (header) header.inert = true;
       token.timer = window.setTimeout(() => {
         if (pageLoadingState !== token || version !== pageNavigationVersion) return;
         const pageElement = document.getElementById(pageIds[page]);
@@ -2375,10 +2377,16 @@
       if (!page || page === nextPage) return;
       const featurePage = page === "lessonDetail" ? "lessons" : page;
       if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
+      if (featurePage === "lessons" || featurePage === "lessonDetail" || featurePage === "preferences") {
+        window.SwiftDictionaryDailyLearning?.deactivate?.({ nextPage });
+      }
       if (featurePage === "flashcards") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
       if (featurePage === "profile") window.deactivateFavoriteCollections?.({ nextPage });
     }
     function activatePage(page) {
+      if (page === "lessons" || page === "lessonDetail" || page === "preferences") {
+        window.SwiftDictionaryDailyLearning?.activate?.();
+      }
       if (page === "flashcards") window.SwiftDictionaryFlashcards?.activate?.();
     }
     function featureLoadCopy() {
