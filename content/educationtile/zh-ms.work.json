@@ -1856,10 +1856,10 @@
       "difficulty": "beginner",
       "topic": "常用汉字",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：大＿（与小相反）",
-      "prompt_translation": "Lengkapkan perkataan: 大＿ (lawan bagi kecil).",
-      "explanation_learning": "缺少的汉字是“小”，组成“大/小”对义词组；此题应以单词“大人”或“大门”改写。",
-      "explanation_translation": "Aksara yang hilang tidak menghasilkan satu perkataan tunggal yang sesuai; item ini perlu diganti sebelum digunakan.",
+      "prompt_learning": "补全词语：大＿（成年男子）",
+      "prompt_translation": "Lengkapkan perkataan: 大＿ (lelaki dewasa).",
+      "explanation_learning": "缺少的汉字是“人”，组成“大人”。",
+      "explanation_translation": "Aksara yang hilang ialah “人”, lalu membentuk “大人” (orang dewasa).",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -1869,7 +1869,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "小"
+        "人"
       ]
     },
     {
@@ -1902,10 +1902,10 @@
       "difficulty": "advanced",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：可＿性（能够被接受或认可的程度）",
-      "prompt_translation": "Lengkapkan perkataan: 可＿性 (tahap sesuatu perkara boleh diterima atau diiktiraf).",
-      "explanation_learning": "缺少的汉字是“接受”中的“接”不适用；正确词语是“可接受性”，缺少“接”后应为“可＿受性”。",
-      "explanation_translation": "Perkataan yang dimaksudkan ialah “可接受性”; aksara yang hilang ialah “接”.",
+      "prompt_learning": "补全词语：可接＿性（能够被接受或认可的程度）",
+      "prompt_translation": "Lengkapkan perkataan: 可接＿性 (tahap sesuatu perkara boleh diterima atau diiktiraf).",
+      "explanation_learning": "缺少的汉字是“受”，组成“可接受性”。",
+      "explanation_translation": "Aksara yang hilang ialah “受”, lalu membentuk “可接受性” (kebolehterimaan).",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -1915,7 +1915,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "接"
+        "受"
       ]
     },
     {
