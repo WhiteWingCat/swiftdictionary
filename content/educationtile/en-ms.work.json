@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.7",
+  "content_version": "u33-et-en-ms-work-0.8",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Eighth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -2315,6 +2315,336 @@
       },
       "accepted_answers": [
         "illustrate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: A week has seven ___.",
+      "prompt_translation": "Pilih perkataan yang betul: A week has seven ___.",
+      "explanation_learning": "The plural noun “days” completes the sentence.",
+      "explanation_translation": "Kata nama jamak “days” melengkapkan ayat ini.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "hours",
+          "translation_text": "jam"
+        },
+        {
+          "id": "b",
+          "learning_text": "days",
+          "translation_text": "hari"
+        },
+        {
+          "id": "c",
+          "learning_text": "months",
+          "translation_text": "bulan"
+        },
+        {
+          "id": "d",
+          "learning_text": "years",
+          "translation_text": "tahun"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: This is the person ___ helped me yesterday.",
+      "prompt_translation": "Pilih bentuk yang betul: This is the person ___ helped me yesterday.",
+      "explanation_learning": "“Who” is the subject relative pronoun referring to a person.",
+      "explanation_translation": "“Who” ialah kata ganti relatif subjek yang merujuk kepada orang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "which",
+          "translation_text": "yang"
+        },
+        {
+          "id": "b",
+          "learning_text": "who",
+          "translation_text": "yang"
+        },
+        {
+          "id": "c",
+          "learning_text": "where",
+          "translation_text": "tempat"
+        },
+        {
+          "id": "d",
+          "learning_text": "whose",
+          "translation_text": "milik siapa"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means to make an idea or statement clearer by giving additional detail?",
+      "prompt_translation": "Perkataan manakah bermaksud menjadikan idea atau pernyataan lebih jelas dengan memberikan butiran tambahan?",
+      "explanation_learning": "“Elaborate” can mean to explain or develop an idea in greater detail.",
+      "explanation_translation": "“Elaborate” boleh bermaksud menghuraikan atau mengembangkan idea dengan lebih terperinci.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "elaborate",
+          "translation_text": "menghuraikan"
+        },
+        {
+          "id": "b",
+          "learning_text": "conceal",
+          "translation_text": "menyembunyikan"
+        },
+        {
+          "id": "c",
+          "learning_text": "condense",
+          "translation_text": "meringkaskan"
+        },
+        {
+          "id": "d",
+          "learning_text": "dismiss",
+          "translation_text": "menolak"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Beautiful” is an adjective.",
+      "prompt_translation": "“Beautiful” ialah kata adjektif.",
+      "explanation_learning": "“Beautiful” describes a quality or appearance.",
+      "explanation_translation": "“Beautiful” menerangkan sifat atau penampilan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In “She suggested going by train”, the verb “suggested” is followed by a gerund.",
+      "prompt_translation": "Dalam “She suggested going by train”, kata kerja “suggested” diikuti oleh gerund.",
+      "explanation_learning": "“Suggest” can be followed by an -ing form when proposing an action.",
+      "explanation_translation": "“Suggest” boleh diikuti bentuk -ing apabila mencadangkan sesuatu tindakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “The data, which were collected last year, are available” uses plural agreement with “data”.",
+      "prompt_translation": "Ayat “The data, which were collected last year, are available” menggunakan persetujuan jamak dengan “data”.",
+      "explanation_learning": "The sentence consistently treats “data” as plural in formal usage.",
+      "explanation_translation": "Ayat ini secara konsisten menganggap “data” sebagai jamak dalam penggunaan formal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ba＿l (used to play many sports).",
+      "prompt_translation": "Lengkapkan perkataan: ba＿l (digunakan untuk bermain pelbagai sukan).",
+      "explanation_learning": "The missing letter is “l”, forming “ball”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “ball” (bola).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ball"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: imme＿sely (to a very great extent).",
+      "prompt_translation": "Lengkapkan perkataan: imme＿sely (pada tahap yang sangat besar).",
+      "explanation_learning": "The missing letter is “n”, forming “immensely”.",
+      "explanation_translation": "Huruf yang hilang ialah “n”, lalu membentuk “immensely” (amat sangat).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immensely"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: circum＿tances (the conditions surrounding an event).",
+      "prompt_translation": "Lengkapkan perkataan: circum＿tances (keadaan yang mengelilingi sesuatu peristiwa).",
+      "explanation_learning": "The missing letter is “s”, forming “circumstances”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “circumstances” (keadaan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "circumstances"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "We wear shoes on our {{blank}}.",
+      "prompt_translation": "Kita memakai kasut pada {{blank}}.",
+      "explanation_learning": "“Feet” is the plural noun for the body parts inside shoes.",
+      "explanation_translation": "“Feet” ialah kata nama jamak bagi anggota badan yang memakai kasut (kaki).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "feet"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The book is worth {{blank}} because it explains the topic clearly.",
+      "prompt_translation": "Buku itu berbaloi {{blank}} kerana menerangkan topik dengan jelas.",
+      "explanation_learning": "“Reading” is a gerund that follows the expression “worth”.",
+      "explanation_translation": "“Reading” ialah gerund yang mengikuti ungkapan “worth”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reading"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The policy aims to ensure that public resources are allocated in an {{blank}} manner.",
+      "prompt_translation": "Dasar itu bertujuan memastikan sumber awam diagihkan dengan cara yang {{blank}}.",
+      "explanation_learning": "“Equitable” means fair and impartial, especially in the distribution of resources.",
+      "explanation_translation": "“Equitable” bermaksud adil dan saksama, khususnya dalam pengagihan sumber.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "equitable"
       ]
     }
   ]
