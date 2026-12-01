@@ -455,3 +455,56 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   expect(boardAfter.x).toBeLessThan(boardBefore.x-10);
   expect(Math.abs(boardAfter.width-boardBefore.width)).toBeLessThan(2);
 });
+
+
+test("Signing out clears EducationTile client state and the owner can resume without exposing it to another account",async({page})=>{
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+
+  await page.locator("#accountButton").click();
+  await page.locator("#menuSignOut").click();
+  await expect(page.locator("#gamesHub")).toContainText("Sign in to play Games");
+  await expect(page.locator(".educationtile-board")).toHaveCount(0);
+  await expect(page.locator("#swiftMockPanel")).toContainText("Signed out in mock mode");
+
+  await page.locator("#swiftMockUser").selectOption("mock-user-b");
+  await expect(page.locator("#gamesHub")).toContainText("Sign in to play Games");
+  await expect(page.locator(".educationtile-board")).toHaveCount(0);
+
+  await page.locator("#swiftMockUser").selectOption("mock-user-a");
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+});
