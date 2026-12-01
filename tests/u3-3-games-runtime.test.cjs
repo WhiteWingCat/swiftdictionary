@@ -167,6 +167,8 @@ test("EducationTile starts with a centered board-only view and uses a downward m
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
   assert.match(games, /event\.key!=="Tab"/);
+  assert.match(games, /max-height:min\(72vh,680px\);overflow:auto/);
+  assert.match(games, /aria-live="polite" aria-atomic="true"/);
 });
 
 test("EducationTile difficulty selection is custom UI and the board reflows smoothly", () => {
