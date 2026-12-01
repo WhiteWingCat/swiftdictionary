@@ -6,7 +6,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
-const readinessMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
+const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
 
@@ -75,9 +75,10 @@ test("Games gates EducationTile until the selected language pair and difficulty 
   assert.match(games, /difficulty_ready/);
   assert.match(games, /EducationTile is being prepared for this language pair/);
   assert.match(games, /Coming soon/);
-  assert.match(readinessMigration, /'minimum_per_type',30/);
-  assert.match(readinessMigration, /'difficulty_ready'/);
-  assert.match(readinessMigration, /set search_path to ''/i);
+  assert.match(readinessOverviewMigration, /v_available/);
+  assert.match(readinessOverviewMigration, /'difficulty_ready'/);
+  assert.match(readinessOverviewMigration, /set search_path to ''/i);
+  assert.match(readinessInitialMigration, /create or replace function private\.get_my_games_overview_impl/);
 });
 
 test("Games clears account-scoped state and ignores stale account responses", () => {
@@ -112,12 +113,12 @@ test("The latest applied staging readiness migration is tracked", () => {
 });
 
 test("Games overview exposes only per-type readiness counts for the selected language pair", () => {
-  assert.match(readinessMigration, /'educationtile'/);
-  assert.match(readinessMigration, /'available'/);
-  assert.match(readinessMigration, /'difficulty_ready'/);
-  assert.match(readinessMigration, /count\(distinct question_id\)/i);
-  assert.match(readinessMigration, /question_type in \('Q','T','L','B'\)/i);
-  assert.doesNotMatch(readinessMigration, /correct_option_id|accepted_answers|expected_boolean/);
+  assert.match(readinessOverviewMigration, /'educationtile'/);
+  assert.match(readinessOverviewMigration, /'available'/);
+  assert.match(readinessOverviewMigration, /'difficulty_ready'/);
+  assert.match(readinessOverviewMigration, /count\(distinct question_id\)/i);
+  assert.match(readinessOverviewMigration, /question_type in \('Q','T','L','B'\)/i);
+  assert.doesNotMatch(readinessOverviewMigration, /correct_option_id|accepted_answers|expected_boolean/);
   assert.match(games, /educationtileReady=mode=>/);
   assert.match(games, /swift-course-preferences-updated/);
   assert.match(games, /swiftdictionary:course-changed/);
