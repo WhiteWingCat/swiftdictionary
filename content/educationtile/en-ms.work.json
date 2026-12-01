@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-1.1",
+  "content_version": "u33-et-en-ms-work-1.2",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Working draft inventory: 96 EducationTile-original questions and 24 lesson-derived reuse candidates (six per Q/T/L/B). All entries pending human review; not approved or importable.",
+  "notes": "Working inventory contains 96 EducationTile-original questions and 24 source-attributed reuse candidates (six per Q/T/L/B). All rows remain pending review; not approved or importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -514,10 +514,10 @@
       "difficulty": "advanced",
       "topic": "English grammar",
       "answer_language_code": "en",
-      "prompt_learning": "A defining relative clause normally requires commas to separate it from the noun it identifies.",
-      "prompt_translation": "Defining relative clause biasanya perlu dipisahkan daripada kata nama yang diterangkannya dengan tanda koma.",
-      "explanation_learning": "Defining relative clauses identify the noun and are not normally set off by commas.",
-      "explanation_translation": "Defining relative clause mengenal pasti kata nama dan biasanya tidak dipisahkan dengan tanda koma.",
+      "prompt_learning": "A mixed conditional can connect a past condition with a present result.",
+      "prompt_translation": "Mixed conditional boleh menghubungkan syarat lampau dengan hasil pada masa kini.",
+      "explanation_learning": "For example, “If she had accepted the offer, she would be working here now” combines a past condition with a present result.",
+      "explanation_translation": "Contohnya, “If she had accepted the offer, she would be working here now” menggabungkan syarat lampau dengan hasil masa kini.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2648,264 +2648,6 @@
       ]
     },
     {
-      "question_id": "et-en-ms-reuse-q-b-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Choose the correct collocation: ___ a mistake.",
-      "prompt_translation": "Pilih kolokasi yang betul: ___ a mistake.",
-      "explanation_learning": "The established collocation is “make a mistake”.",
-      "explanation_translation": "Kolokasi yang betul ialah “make a mistake” (melakukan kesilapan).",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "b-verb-combinations",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "do",
-          "translation_text": "melakukan"
-        },
-        {
-          "id": "b",
-          "learning_text": "make",
-          "translation_text": "membuat"
-        },
-        {
-          "id": "c",
-          "learning_text": "take",
-          "translation_text": "mengambil"
-        },
-        {
-          "id": "d",
-          "learning_text": "have",
-          "translation_text": "mempunyai"
-        }
-      ],
-      "correct_option_id": "b"
-    },
-    {
-      "question_id": "et-en-ms-reuse-q-b-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Choose the correct article: She bought ___ umbrella.",
-      "prompt_translation": "Pilih artikel yang betul: She bought ___ umbrella.",
-      "explanation_learning": "Use “an” before the vowel sound at the beginning of “umbrella”.",
-      "explanation_translation": "Gunakan “an” sebelum bunyi vokal pada awal perkataan “umbrella”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "b-articles",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "a",
-          "translation_text": "satu"
-        },
-        {
-          "id": "b",
-          "learning_text": "an",
-          "translation_text": "satu"
-        },
-        {
-          "id": "c",
-          "learning_text": "the",
-          "translation_text": "itu"
-        },
-        {
-          "id": "d",
-          "learning_text": "no article",
-          "translation_text": "tanpa artikel"
-        }
-      ],
-      "correct_option_id": "b"
-    },
-    {
-      "question_id": "et-en-ms-reuse-q-b-003",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Choose the correct plural: one child, two ___.",
-      "prompt_translation": "Pilih bentuk jamak yang betul: one child, two ___.",
-      "explanation_learning": "“Children” is the irregular plural form of “child”.",
-      "explanation_translation": "“Children” ialah bentuk jamak tidak sekata bagi “child”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "b-countable-nouns",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "childs",
-          "translation_text": "kanak-kanak"
-        },
-        {
-          "id": "b",
-          "learning_text": "childes",
-          "translation_text": "kanak-kanak"
-        },
-        {
-          "id": "c",
-          "learning_text": "children",
-          "translation_text": "kanak-kanak"
-        },
-        {
-          "id": "d",
-          "learning_text": "childrens",
-          "translation_text": "kanak-kanak"
-        }
-      ],
-      "correct_option_id": "c"
-    },
-    {
-      "question_id": "et-en-ms-reuse-q-i-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Choose the correct completion: If I had more time, I ___ another language.",
-      "prompt_translation": "Pilih pelengkap yang betul: If I had more time, I ___ another language.",
-      "explanation_learning": "The second conditional uses “would” plus the base verb for the imagined result.",
-      "explanation_translation": "Second conditional menggunakan “would” diikuti kata kerja dasar untuk hasil andaian.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "i-conditionals",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "learn",
-          "translation_text": "belajar"
-        },
-        {
-          "id": "b",
-          "learning_text": "will learn",
-          "translation_text": "akan belajar"
-        },
-        {
-          "id": "c",
-          "learning_text": "would learn",
-          "translation_text": "akan belajar"
-        },
-        {
-          "id": "d",
-          "learning_text": "learned",
-          "translation_text": "telah belajar"
-        }
-      ],
-      "correct_option_id": "c"
-    },
-    {
-      "question_id": "et-en-ms-reuse-q-i-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Choose the correct form: She has ___ here since 2021.",
-      "prompt_translation": "Pilih bentuk yang betul: She has ___ here since 2021.",
-      "explanation_learning": "The present perfect uses the past participle after “has”.",
-      "explanation_translation": "Present perfect menggunakan past participle selepas “has”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "i-perfect",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "work",
-          "translation_text": "bekerja"
-        },
-        {
-          "id": "b",
-          "learning_text": "worked",
-          "translation_text": "bekerja"
-        },
-        {
-          "id": "c",
-          "learning_text": "working",
-          "translation_text": "sedang bekerja"
-        },
-        {
-          "id": "d",
-          "learning_text": "works",
-          "translation_text": "bekerja"
-        }
-      ],
-      "correct_option_id": "b"
-    },
-    {
-      "question_id": "et-en-ms-reuse-q-a-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "Which verb presents a claim cautiously rather than as proven?",
-      "prompt_translation": "Kata kerja manakah menyampaikan dakwaan secara berhati-hati dan bukannya sebagai fakta terbukti?",
-      "explanation_learning": "“Suggest” signals a cautious interpretation rather than certainty.",
-      "explanation_translation": "“Suggest” menandakan tafsiran berhati-hati dan bukannya kepastian.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "a-hedging",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "prove",
-          "translation_text": "membuktikan"
-        },
-        {
-          "id": "b",
-          "learning_text": "guarantee",
-          "translation_text": "menjamin"
-        },
-        {
-          "id": "c",
-          "learning_text": "suggest",
-          "translation_text": "mencadangkan"
-        },
-        {
-          "id": "d",
-          "learning_text": "establish",
-          "translation_text": "menetapkan"
-        }
-      ],
-      "correct_option_id": "c"
-    },
-    {
       "question_id": "et-en-ms-reuse-t-b-001",
       "revision": 1,
       "question_type": "T",
@@ -3022,7 +2764,7 @@
       "explanation_learning": "Tense backshift is common when the reporting verb is in the past, though context can affect it.",
       "explanation_translation": "Perubahan kala ke bentuk lampau lazim berlaku apabila kata kerja pelapor berbentuk lampau, walaupun konteks boleh mempengaruhinya.",
       "source_kind": "lesson_reuse",
-      "source_question_id": "a-reported-speech",
+      "source_question_id": "a-mixed-conditionals",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3170,18 +2912,61 @@
       ]
     },
     {
-      "question_id": "et-en-ms-reuse-b-b-001",
+      "question_id": "et-en-ms-quiz-q-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct verb: Everyone can ___ a mistake when they are tired.",
+      "prompt_translation": "Pilih kata kerja yang betul: Setiap orang boleh ___ kesilapan apabila mereka letih.",
+      "explanation_learning": "The standard collocation is “make a mistake.”",
+      "explanation_translation": "Kolokasi standard ialah “make a mistake”, yang bermaksud melakukan kesilapan.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "mempunyai"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-001",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "The natural phrase for resting briefly is to {{blank}} a break.",
-      "prompt_translation": "Frasa yang sesuai untuk berehat sebentar ialah {{blank}} a break.",
-      "explanation_learning": "The lesson teaches the collocation “take a break”.",
-      "explanation_translation": "Pelajaran ini mengajar kolokasi “take a break” (berehat sebentar).",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "b-verb-combinations",
+      "prompt_learning": "In the present simple, the third-person singular form of “travel” is {{blank}}.",
+      "prompt_translation": "Dalam present simple, bentuk kata kerja “travel” bagi subjek orang ketiga tunggal ialah {{blank}}.",
+      "explanation_learning": "In the present simple, add -s to most verbs with he, she or it.",
+      "explanation_translation": "Dalam present simple, kebanyakan kata kerja menerima akhiran -s apabila digunakan dengan he, she atau it.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3189,22 +2974,65 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "take"
+        "travels"
       ]
     },
     {
-      "question_id": "et-en-ms-reuse-b-b-002",
+      "question_id": "et-en-ms-quiz-q-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase means to stop working briefly and rest?",
+      "prompt_translation": "Frasa manakah bermaksud berhenti bekerja seketika untuk berehat?",
+      "explanation_learning": "“Take a break” is the natural expression for resting briefly.",
+      "explanation_translation": "“Take a break” ialah ungkapan semula jadi untuk berehat sebentar.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make a break",
+          "translation_text": "membuat rehat"
+        },
+        {
+          "id": "b",
+          "learning_text": "do a break",
+          "translation_text": "melakukan rehat"
+        },
+        {
+          "id": "c",
+          "learning_text": "take a break",
+          "translation_text": "berehat sebentar"
+        },
+        {
+          "id": "d",
+          "learning_text": "hold a break",
+          "translation_text": "mengadakan rehat"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-002",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "She {{blank}} to school every weekday.",
-      "prompt_translation": "Dia {{blank}} ke sekolah setiap hari bekerja.",
-      "explanation_learning": "The present-simple form for “she” is “goes”.",
-      "explanation_translation": "Bentuk present simple bagi “she” ialah “goes”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "b-present",
+      "prompt_learning": "After the auxiliary “does”, the base form of “goes” is {{blank}}.",
+      "prompt_translation": "Selepas kata bantu “does”, bentuk dasar bagi “goes” ialah {{blank}}.",
+      "explanation_learning": "The auxiliary does carries the tense and the main verb stays in its base form.",
+      "explanation_translation": "Kata bantu “does” membawa penanda kala, maka kata kerja utama kekal dalam bentuk dasar.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3212,22 +3040,197 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "goes"
+        "go"
       ]
     },
     {
-      "question_id": "et-en-ms-reuse-b-i-001",
+      "question_id": "et-en-ms-quiz-q-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase is commonly used to say that you eat the morning meal?",
+      "prompt_translation": "Frasa manakah lazim digunakan untuk menyatakan bahawa seseorang makan pada waktu pagi?",
+      "explanation_learning": "“Have breakfast” is the usual expression for eating the morning meal.",
+      "explanation_translation": "“Have breakfast” ialah ungkapan biasa untuk bersarapan.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make breakfast",
+          "translation_text": "menyediakan sarapan"
+        },
+        {
+          "id": "b",
+          "learning_text": "have breakfast",
+          "translation_text": "bersarapan"
+        },
+        {
+          "id": "c",
+          "learning_text": "do breakfast",
+          "translation_text": "melakukan sarapan"
+        },
+        {
+          "id": "d",
+          "learning_text": "cook breakfast",
+          "translation_text": "memasak sarapan"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "The shop {{blank}} at nine every morning.",
+      "prompt_translation": "Kedai itu {{blank}} pada pukul sembilan setiap pagi.",
+      "explanation_learning": "The singular subject “the shop” takes the -s form in the present simple.",
+      "explanation_translation": "Subjek tunggal “the shop” menggunakan bentuk kata kerja berakhiran -s dalam present simple.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "opens"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the sentence: I ___ my homework after dinner.",
+      "prompt_translation": "Lengkapkan ayat: Saya ___ kerja rumah selepas makan malam.",
+      "explanation_learning": "The usual collocation is “do homework.”",
+      "explanation_translation": "Kolokasi yang lazim ialah “do homework”, iaitu membuat kerja rumah.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        },
+        {
+          "id": "c",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "mempunyai"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "She usually {{blank}} tea in the evening.",
+      "prompt_translation": "Dia biasanya {{blank}} teh pada waktu petang.",
+      "explanation_learning": "Use drinks with the third-person singular subject she.",
+      "explanation_translation": "Gunakan “drinks” dengan subjek orang ketiga tunggal “she”.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "drinks"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "The new training programme should help employees ___ progress in their communication skills.",
+      "prompt_translation": "Program latihan baharu sepatutnya membantu pekerja ___ kemajuan dalam kemahiran komunikasi mereka.",
+      "explanation_learning": "The standard collocation is “make progress.”",
+      "explanation_translation": "Kolokasi standard ialah “make progress”, yang bermaksud mencapai kemajuan.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "mencapai"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "mempunyai"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-005",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "We need to {{blank}} a decision before Friday.",
-      "prompt_translation": "Kita perlu {{blank}} keputusan sebelum hari Jumaat.",
-      "explanation_learning": "The established collocation is “make a decision”.",
-      "explanation_translation": "Kolokasi yang betul ialah “make a decision” (membuat keputusan).",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "i-collocations",
+      "prompt_learning": "By the time we arrived, the film {{blank}} already started.",
+      "prompt_translation": "Apabila kami tiba, filem itu sudah pun bermula {{blank}}.",
+      "explanation_learning": "The past perfect marks the earlier of two past events.",
+      "explanation_translation": "Past perfect menandakan peristiwa yang berlaku lebih awal antara dua peristiwa lampau.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3235,22 +3238,65 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "make"
+        "had"
       ]
     },
     {
-      "question_id": "et-en-ms-reuse-b-i-002",
+      "question_id": "et-en-ms-quiz-q-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "The outdoor event was canceled because of ___ rain.",
+      "prompt_translation": "Acara luar itu dibatalkan kerana hujan yang ___.",
+      "explanation_learning": "“Heavy rain” is the natural collocation.",
+      "explanation_translation": "“Heavy rain” ialah kolokasi semula jadi yang bermaksud hujan lebat.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "heavy",
+          "translation_text": "lebat"
+        },
+        {
+          "id": "b",
+          "learning_text": "powerful",
+          "translation_text": "berkuasa"
+        },
+        {
+          "id": "c",
+          "learning_text": "thick",
+          "translation_text": "tebal"
+        },
+        {
+          "id": "d",
+          "learning_text": "solid",
+          "translation_text": "pejal"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-006",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Please {{blank}} the form before submitting it.",
-      "prompt_translation": "Sila {{blank}} borang itu sebelum menghantarnya.",
-      "explanation_learning": "“Fill in” means to complete the information on a form.",
-      "explanation_translation": "“Fill in” bermaksud melengkapkan maklumat dalam borang.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "i-phrasal",
+      "prompt_learning": "She has worked at this company {{blank}} 2021.",
+      "prompt_translation": "Dia telah bekerja di syarikat ini {{blank}} tahun 2021.",
+      "explanation_learning": "Use since with the starting point of a period of time.",
+      "explanation_translation": "Gunakan “since” untuk menyatakan titik permulaan sesuatu tempoh.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3258,53 +3304,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "fill in"
-      ]
-    },
-    {
-      "question_id": "et-en-ms-reuse-b-a-001",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "The available evidence appears to {{blank}} the possibility of a link, but does not prove it.",
-      "prompt_translation": "Bukti yang ada kelihatan {{blank}} kemungkinan wujudnya kaitan, tetapi tidak membuktikannya.",
-      "explanation_learning": "“Suggest” expresses a cautious inference.",
-      "explanation_translation": "“Suggest” menyatakan inferens secara berhati-hati.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "a-hedging",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "suggest"
-      ]
-    },
-    {
-      "question_id": "et-en-ms-reuse-b-a-002",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "en",
-      "prompt_learning": "If she had accepted the offer, she {{blank}} working here now.",
-      "prompt_translation": "Jika dia menerima tawaran itu dahulu, dia {{blank}} bekerja di sini sekarang.",
-      "explanation_learning": "A mixed conditional links a past condition with a present result: “would be”.",
-      "explanation_translation": "Mixed conditional menghubungkan syarat lampau dengan hasil masa kini: “would be”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "a-mixed-conditionals",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "would be"
+        "since"
       ]
     }
   ]
