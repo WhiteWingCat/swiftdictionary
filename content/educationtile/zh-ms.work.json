@@ -2232,10 +2232,10 @@
       "difficulty": "advanced",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：可＿性（能够被复制或再现的性质）",
-      "prompt_translation": "Lengkapkan perkataan: 可＿性 (sifat sesuatu yang boleh disalin atau dihasilkan semula).",
-      "explanation_learning": "缺少的汉字是“重复”中的“重”不合词形；“可重复性”缺少“重”，提示应为“可＿复性”。",
-      "explanation_translation": "Perkataan yang dimaksudkan ialah “可重复性”; aksara yang hilang ialah “重”.",
+      "prompt_learning": "补全词语：可重＿性（能够被复制或再现的性质）",
+      "prompt_translation": "Lengkapkan perkataan: 可重＿性 (sifat sesuatu yang boleh disalin atau dihasilkan semula).",
+      "explanation_learning": "缺少的汉字是“复”，组成“可重复性”。",
+      "explanation_translation": "Aksara yang hilang ialah “复”, lalu membentuk “可重复性” (kebolehulangan).",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2245,7 +2245,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "重"
+        "复"
       ]
     },
     {
