@@ -11,6 +11,7 @@ on:
       - "tests/u3-3-games-runtime.test.cjs"
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - ".github/workflows/u3-3-phase3-frontend.yml"
   workflow_dispatch:
 
