@@ -16,6 +16,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 - Added shared dialog keyboard handling for abandon, result and review prompts: initial focus, Tab/Shift+Tab containment, Escape handling where safe and focus restoration/return.
 - Updated Dashboard allowance helper text to describe Games rather than Flashcards as the shared daily quota.
 - Extended the test-only mock adapter to model completed wins/losses in Recent Games and one Games allowance use per terminal EducationTile session. No real database or allowance data was changed.
+- Switching from an active EducationTile session into Flashcards now calls the uncharged abandonment RPC and clears pending replacement state; returning to Games no longer offers the abandoned session for resumption.
 
 ## Expanded tests authored
 
@@ -49,7 +50,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 
 ## Recovery point
 
-Latest frontend branch commit recorded at this checkpoint: `1122b00b92bdd713b77dd229098b812c28f04da0`.
+Latest frontend branch commit recorded at this checkpoint: `57bc3a6f1c0bbd1f381fc1c6bbaf36bddf9c6b33`.
 
 Continue on `u3.3-phase-3-frontend`. Staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` remains untouched.
 
