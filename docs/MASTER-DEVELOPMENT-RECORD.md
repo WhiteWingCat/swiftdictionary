@@ -6766,3 +6766,20 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - Six-pack content validation passed (run `46645132124`). Full Phase 3/4 frontend validation passed (run `46656722173`): EducationTile/Games/Flashcards syntax, staging/production Pages routing and artifact pruning, static Games contracts, Games hub browser smoke, U3.2 page-lifecycle regression and existing Flashcards browser regression. Real authenticated staging gameplay and owner review remain outstanding.
 
 See `docs/conversation-archive/2026-12-01-u3-3-phase4-staging-preview-ready.md` for detailed state, links and next steps.
+
+## 27. U3.3 EducationTile staging preview ready — 2026-12-01
+
+**Status: PHASE 4 IS READY FOR OWNER-LED HUMAN REVIEW IN STAGING.** Human linguistic review is performed against the playable preview and is not a prerequisite to it. All preview content remains unapproved.
+
+- Draft PR #29 remains open/draft and targets `main`; it has not been merged. Feature branch `u3.3-phase-4-content-pipeline` head is `eabf2602415a9e2ddf12fa51673e49814467bd90`.
+- Cloudflare Pages preview deployed successfully for that commit. Branch URL: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev ; immutable URL: https://fff0eb9a.swiftdictionary.pages.dev.
+- Full Phase 3/4 frontend regression passed: [run 46656722173](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46656722173). All syntax, Pages routing/artifact pruning, Games contracts, Games hub browser, U3.2 lifecycle and Flashcards regression steps passed.
+- Six-pack content validation passed: [run 46645132124](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46645132124).
+- Staging project `ivatvkfrtifgfheeaelj` contains 720 rows, all `status='preview'`, `review_status='pending'`, and zero approved. Each of six pairs has 120 questions: 30 Q/T/L/B each, with 10 per difficulty/type. Reuse source revisions and deterministic topic IDs are present.
+- Preview build isolation was verified: non-main Pages builds are pinned by `build.sh` to staging; production builds require production credentials; `ops/` and `content/educationtile/` are removed from Pages output so draft answer keys and staging SQL are not published.
+- Games hub explicitly labels the content as staging preview / pending human review; it displays question IDs for feedback. The preview runtime status does not change human review status or production approval.
+- A redundant attempt to apply the Phase 4 staging schema migration was rejected because the named constraint already existed. Subsequent catalog and migration-ledger inspection confirmed both Phase 4 migrations had already been applied; no data was changed by that attempt.
+- No production DB, `main`, production Pages deployment, Cloudflare project setting or Workers deployment was changed.
+- **Next:** owner opens the preview, signs in to staging and reviews all six language pairs, four question types, modes, allowance/session behaviour and responsive UI. Keep PR #29 draft until review and release authorization.
+
+Detailed deployment, staging data, isolation and owner-validation checklist: docs/conversation-archive/2026-12-01-u3-3-staging-preview-ready.md.
