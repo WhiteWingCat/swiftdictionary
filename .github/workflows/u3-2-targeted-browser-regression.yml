@@ -4,11 +4,15 @@ on:
   push:
     branches:
       - perf/u3.2-feature-splitting
+      - perf/u3.2.1-page-lifecycle-loading
     paths:
       - "index.html"
       - "js/**"
       - "lessons.js"
       - "daily-learning.js"
+      - "quiz.js"
+      - "flashcards.js"
+      - "favorite-collections.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
       - ".github/workflows/u3-2-targeted-browser-regression.yml"
   workflow_dispatch:
