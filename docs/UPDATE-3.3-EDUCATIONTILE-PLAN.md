@@ -605,6 +605,6 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Validate authenticated staging JWT/API behaviour with a synthetic account and temporary test content if a safe staging sign-in path is available. Keep all fixtures synthetic and remove them after testing. The current connector does not provide a dedicated Auth-user/token administration action, so do not claim this validation has been completed.
 - Keep EducationTile start disabled for every language pair/difficulty until the real approved question bank satisfies the owner-approved content gate. Phase 4 content authoring/review remains a separate phase.
 
-**Latest frontend branch commit recorded in this checkpoint:** `1122b00b92bdd713b77dd229098b812c28f04da0`.
+**Latest frontend branch commit recorded in this checkpoint:** `57bc3a6f1c0bbd1f381fc1c6bbaf36bddf9c6b33`.
 
 **Authorization boundary:** Phase 3 implementation is approved. This does not authorize a staging preview, Production migration, main merge or deployment. Obtain separate approval before any of those release actions.
