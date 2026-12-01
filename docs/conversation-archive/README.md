@@ -384,3 +384,7 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-01 — U3.3 Phase 4 validator hardening continuation](2026-12-01-u3-3-phase-4-validator-hardening.md) — records answer-language consistency checks, Unicode-normalized accepted-answer uniqueness, regression coverage and the explicit unverified-CI/remaining-content boundary.
 
 - [2026-12-01 — U3.3 Phase 4 six directional draft packs authored](2026-12-01-u3-3-phase-4-six-packs-authored.md) — records completion of all 720 draft questions, exact 80/20 source mix, 10-per-difficulty/type coverage, zero shared reused source identities, passing CI run 46644841084 and the remaining human-review/release-approval gate.
+
+## 2026-12-01 — U3.3 staging-preview readiness preflight
+
+- [Staging-preview readiness preflight](2026-12-01-u3-3-staging-preview-readiness-preflight.md) — Phase 3/4 status reconciliation, six-pack independent audit, staging schema/provenance gap, security advisor observations and exact next steps. No database writes or preview were made.
