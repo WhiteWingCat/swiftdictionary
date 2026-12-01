@@ -47,6 +47,10 @@ async function openMockFlashcards(page) {
   const bannerBox=await page.locator(".flash-banner").boundingBox(),helpBox=await flashHelp.boundingBox();
   expect(Math.abs((helpBox.y+helpBox.height/2)-(bannerBox.y+bannerBox.height/2))).toBeLessThanOrEqual(2);
   await expect(page.locator(".flash-mode")).toHaveCount(4);
+  // Preserve the user's default locale for the initial banner assertion, then
+  // switch to English for the legacy regression cases, as the pre-Games helper did.
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
