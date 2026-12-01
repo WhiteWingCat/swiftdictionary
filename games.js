@@ -7,7 +7,7 @@ const $=(s,r=page)=>r.querySelector(s);
 const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
-const call=async(name,args={})=>{if(!window.supabaseClient)throw new Error("Please sign in to use Games.");const {data,error}=await window.supabaseClient.rpc(name,args);if(error)throw error;return data;};
+const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const styles=[
 "#gamesHub{display:grid;gap:18px}",
@@ -31,7 +31,7 @@ async function showFlashcards(){state.view="flashcards";hub.hidden=true;app.hidd
 function showHub(){state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;renderHub();}
 back.addEventListener("click",showHub);
 async function loadHub(){
- if(!window.currentUser){state.overview=null;state.recent=[];renderHub();return;}
+ if(!(typeof currentUser!=="undefined"?currentUser:window.currentUser)){state.overview=null;state.recent=[];renderHub();return;}
  state.busy=true;renderHub();
  try{const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);state.overview=o||{};state.recent=r?.items||o?.recent||[];const active=await call("get_my_active_educationtile_game");if(active){state.session=active;state.view="educationtile";const open=active.tiles?.find(t=>t.state==="question_open");if(open){state.activePosition=open.position;state.question=await call("present_my_educationtile_question",{p_session_id:active.session_id,p_position:open.position});}renderGame();}else showHub();}
  catch(e){state.notice=e.message||"Games could not be loaded.";showHub();}finally{state.busy=false;}
@@ -42,7 +42,7 @@ function renderHub(){
  hub.innerHTML='<section class="games-hero"><div><p class="eyebrow">YOUR GAME SPACE</p><h2>Games</h2><p>Build vocabulary through focused recall and interactive challenges.</p></div><div class="games-allowance">Daily Games: '+esc(used)+' / '+esc(limit)+' · '+esc(remaining)+' remaining</div></section>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<section class="games-activity-grid" aria-label="Available games"><article class="games-card"><div aria-hidden="true" style="font-size:2rem">🗂️</div><h3>Flashcards</h3><p>Practise word, definition, translation and sentence recall using your selected course.</p><button type="button" data-action="flashcards">Play Flashcards</button></article>'+
- '<article class="games-card"><div aria-hidden="true" style="font-size:2rem">🟦</div><h3>EducationTile</h3><p>Reveal question tiles, build successful rounds and avoid five mistakes. No timer.</p><label for="educationtileMode">Difficulty</label><select id="educationtileMode"><option value="beginner">Beginner · 10 rounds</option><option value="intermediate">Intermediate · 15 rounds</option><option value="advanced">Advanced · 20 rounds</option><option value="endless">Endless · up to 100 rounds</option></select><button type="button" data-action="educationtile" '+(remaining<=0||!window.currentUser?'disabled':'')+'>Start EducationTile</button></article></section>'+
+ '<article class="games-card"><div aria-hidden="true" style="font-size:2rem">🟦</div><h3>EducationTile</h3><p>Reveal question tiles, build successful rounds and avoid five mistakes. No timer.</p><label for="educationtileMode">Difficulty</label><select id="educationtileMode"><option value="beginner">Beginner · 10 rounds</option><option value="intermediate">Intermediate · 15 rounds</option><option value="advanced">Advanced · 20 rounds</option><option value="endless">Endless · up to 100 rounds</option></select><button type="button" data-action="educationtile" '+(remaining<=0||!(typeof currentUser!=="undefined"?currentUser:window.currentUser)?'disabled':'')+'>Start EducationTile</button></article></section>'+
  '<section class="games-recent"><h3>Recent Games</h3><div class="games-recent-list">'+(state.recent.length?state.recent.map(x=>'<article class="games-recent-row"><div><strong>'+(x.game==="educationtile"?"EducationTile":"Flashcards")+' · '+esc(modeLabel(x.mode))+'</strong><small>'+esc(x.completed_at||x.started_at||"")+' · '+esc(x.rounds??0)+' rounds · '+esc(x.status)+'</small></div>'+(x.game==="educationtile"?'<button type="button" class="games-action" data-review="'+esc(x.session_id)+'">Review</button>':'')+'</article>').join(""):'<p class="educationtile-status">Completed games will appear here.</p>')+'</div></section>';
  hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",showFlashcards);
  hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>startGame($("#educationtileMode",hub)?.value||"beginner"));
@@ -114,5 +114,5 @@ async function openReview(id){
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){const api=window.SwiftDictionaryFlashcards;api.activate=()=>{if(state.view==="flashcards")originalActivate?.();else showHub();};api.openEducationTileReview=openReview;}
 window.SwiftDictionaryGames=Object.freeze({refresh:loadHub,reviewEducationTile:openReview});
-if(window.currentUser)void loadHub();else renderHub();
+if(typeof currentUser!=="undefined"?currentUser:window.currentUser)void loadHub();else renderHub();
 })();
