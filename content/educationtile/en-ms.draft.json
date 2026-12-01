@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-en-ms-0.1",
+  "content_version": "u33-et-en-ms-0.2",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). All questions remain pending review; this file is private draft authoring content and is not approved or importable.",
+  "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). Quiz reuse source identities are unique across directional packs. All questions remain pending review; not approved or importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -2916,14 +2916,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Choose the correct verb: Everyone can ___ a mistake when they are tired.",
-      "prompt_translation": "Pilih kata kerja yang betul: Setiap orang boleh ___ kesilapan apabila mereka letih.",
-      "explanation_learning": "The standard collocation is “make a mistake.”",
-      "explanation_translation": "Kolokasi standard ialah “make a mistake”.",
+      "prompt_learning": "Choose the correct article: She bought ___ umbrella.",
+      "prompt_translation": "Pilih artikel bahasa Inggeris yang betul untuk melengkapkan ayat “She bought ___ umbrella.”",
+      "explanation_learning": "“Umbrella” begins with a vowel sound, so the singular countable noun takes “an.”",
+      "explanation_translation": "“Umbrella” bermula dengan bunyi vokal, maka gunakan artikel “an”.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-beginner-001",
+      "source_question_id": "quiz-beginner-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2933,40 +2933,40 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "do",
-          "translation_text": "melakukan"
+          "learning_text": "a",
+          "translation_text": "artikel “a”"
         },
         {
           "id": "b",
-          "learning_text": "take",
-          "translation_text": "mengambil"
+          "learning_text": "an",
+          "translation_text": "artikel “an”"
         },
         {
           "id": "c",
-          "learning_text": "make",
-          "translation_text": "membuat"
+          "learning_text": "the",
+          "translation_text": "artikel “the”"
         },
         {
           "id": "d",
-          "learning_text": "have",
-          "translation_text": "mempunyai"
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
         }
       ],
-      "correct_option_id": "c"
+      "correct_option_id": "b"
     },
     {
       "question_id": "et-en-ms-quiz-b-001",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "In the present simple, the third-person singular form of “travel” is {{blank}}.",
-      "prompt_translation": "Dalam present simple, bentuk kata kerja “travel” bagi subjek orang ketiga tunggal ialah {{blank}}.",
-      "explanation_learning": "In the present simple, add -s to most verbs with he, she or it.",
-      "explanation_translation": "Dalam present simple, kebanyakan kata kerja menerima akhiran -s apabila digunakan dengan he, she atau it.",
+      "prompt_learning": "Isabella membaca sebuah {{blank}} setiap petang.",
+      "prompt_translation": "Kata nama yang hilang ialah objek bagi kata kerja “reads”.",
+      "explanation_learning": "book",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-beg-001",
+      "source_question_id": "u31-en-beg-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2974,7 +2974,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "travels"
+        null
       ]
     },
     {
@@ -2982,14 +2982,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Which phrase means to stop working briefly and rest?",
-      "prompt_translation": "Frasa manakah bermaksud berhenti bekerja seketika untuk berehat?",
-      "explanation_learning": "“Take a break” is the natural expression for resting briefly.",
-      "explanation_translation": "“Take a break” ialah ungkapan semula jadi untuk berehat sebentar.",
+      "prompt_learning": "Choose the correct article: ___ sun rises in the east.",
+      "prompt_translation": "Pilih artikel bahasa Inggeris yang betul: “___ sun rises in the east.”",
+      "explanation_learning": "We use “the” for the unique sun in this context.",
+      "explanation_translation": "“The” digunakan untuk merujuk matahari yang unik dalam konteks ini.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-beginner-002",
+      "source_question_id": "quiz-beginner-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2999,23 +2999,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "make a break",
-          "translation_text": "membuat rehat"
+          "learning_text": "A",
+          "translation_text": "artikel “a”"
         },
         {
           "id": "b",
-          "learning_text": "do a break",
-          "translation_text": "melakukan rehat"
+          "learning_text": "An",
+          "translation_text": "artikel “an”"
         },
         {
           "id": "c",
-          "learning_text": "take a break",
-          "translation_text": "berehat sebentar"
+          "learning_text": "The",
+          "translation_text": "artikel “the”"
         },
         {
           "id": "d",
-          "learning_text": "hold a break",
-          "translation_text": "mengadakan rehat"
+          "learning_text": "No article",
+          "translation_text": "tanpa artikel"
         }
       ],
       "correct_option_id": "c"
@@ -3025,14 +3025,14 @@
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "After the auxiliary “does”, the base form of “goes” is {{blank}}.",
-      "prompt_translation": "Selepas kata bantu “does”, bentuk dasar bagi “goes” ialah {{blank}}.",
-      "explanation_learning": "The auxiliary does carries the tense and the main verb stays in its base form.",
-      "explanation_translation": "Kata bantu “does” membawa penanda kala, maka kata kerja utama kekal dalam bentuk dasar.",
+      "prompt_learning": "Kanak-kanak itu {{blank}} bunga di taman.",
+      "prompt_translation": "Pilih kata kerja yang menerangkan tindakan menanam bunga di dalam tanah.",
+      "explanation_learning": "plant",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-beg-002",
+      "source_question_id": "u31-en-beg-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3040,7 +3040,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "go"
+        null
       ]
     },
     {
@@ -3048,14 +3048,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "The new training programme should help employees ___ progress in their communication skills.",
-      "prompt_translation": "Program latihan baharu sepatutnya membantu pekerja ___ kemajuan dalam kemahiran komunikasi mereka.",
-      "explanation_learning": "The standard collocation is “make progress.”",
-      "explanation_translation": "Kolokasi standard ialah “make progress”.",
+      "prompt_learning": "Given the clear weather forecast, it is ___ that the outdoor concert will be canceled.",
+      "prompt_translation": "Berdasarkan ramalan cuaca yang cerah, acara konsert luar itu ___ akan dibatalkan.",
+      "explanation_learning": "“Highly unlikely” is the natural collocation meaning very improbable.",
+      "explanation_translation": "“Highly unlikely” ialah kolokasi semula jadi yang bermaksud sangat tidak mungkin berlaku.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-intermediate-001",
+      "source_question_id": "quiz-intermediate-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3065,23 +3065,23 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "do",
-          "translation_text": "melakukan"
+          "learning_text": "strongly unlikely",
+          "translation_text": "sangat tidak mungkin (kolokasi janggal)"
         },
         {
           "id": "b",
-          "learning_text": "take",
-          "translation_text": "mengambil"
+          "learning_text": "deeply unlikely",
+          "translation_text": "amat tidak mungkin (kolokasi janggal)"
         },
         {
           "id": "c",
-          "learning_text": "make",
-          "translation_text": "mencapai"
+          "learning_text": "highly unlikely",
+          "translation_text": "sangat tidak berkemungkinan (kolokasi semula jadi)"
         },
         {
           "id": "d",
-          "learning_text": "have",
-          "translation_text": "mempunyai"
+          "learning_text": "heavily unlikely",
+          "translation_text": "berat tidak mungkin (tidak gramatis)"
         }
       ],
       "correct_option_id": "c"
@@ -3091,14 +3091,14 @@
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "By the time we arrived, the film {{blank}} already started.",
-      "prompt_translation": "Apabila kami tiba, filem itu sudah pun bermula {{blank}}.",
-      "explanation_learning": "The past perfect marks the earlier of two past events.",
-      "explanation_translation": "Past perfect menandakan peristiwa yang berlaku lebih awal antara dua peristiwa lampau.",
+      "prompt_learning": "Saya {{blank}} tidak pernah melawat Pulau Pinang sebelum tahun lepas.",
+      "prompt_translation": "Gunakan past perfect untuk pengalaman yang berlaku sebelum suatu masa lampau.",
+      "explanation_learning": "had",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-int-001",
+      "source_question_id": "u31-en-int-003",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3106,7 +3106,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "had"
+        null
       ]
     },
     {
@@ -3114,14 +3114,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "The outdoor event was canceled because of ___ rain.",
-      "prompt_translation": "Acara luar itu dibatalkan kerana hujan yang ___.",
-      "explanation_learning": "“Heavy rain” is the natural collocation.",
-      "explanation_translation": "“Heavy rain” ialah kolokasi semula jadi yang bermaksud hujan lebat.",
+      "prompt_learning": "Every team member must ___ responsibility for checking their own work.",
+      "prompt_translation": "Setiap ahli pasukan mesti ___ tanggungjawab untuk menyemak kerja masing-masing.",
+      "explanation_learning": "The standard expression is “take responsibility for” something.",
+      "explanation_translation": "Ungkapan standard ialah “take responsibility for” sesuatu perkara.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-intermediate-002",
+      "source_question_id": "quiz-intermediate-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3131,40 +3131,40 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "heavy",
-          "translation_text": "lebat"
+          "learning_text": "make",
+          "translation_text": "membuat"
         },
         {
           "id": "b",
-          "learning_text": "powerful",
-          "translation_text": "berkuasa"
+          "learning_text": "do",
+          "translation_text": "melakukan"
         },
         {
           "id": "c",
-          "learning_text": "thick",
-          "translation_text": "tebal"
+          "learning_text": "take",
+          "translation_text": "memikul"
         },
         {
           "id": "d",
-          "learning_text": "solid",
-          "translation_text": "pejal"
+          "learning_text": "hold",
+          "translation_text": "memegang"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "c"
     },
     {
       "question_id": "et-en-ms-quiz-b-004",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "She has worked at this company {{blank}} 2021.",
-      "prompt_translation": "Dia telah bekerja di syarikat ini {{blank}} tahun 2021.",
-      "explanation_learning": "Use since with the starting point of a period of time.",
-      "explanation_translation": "Gunakan “since” untuk menyatakan titik permulaan sesuatu tempoh.",
+      "prompt_learning": "Mereka telah tinggal di sini selama {{blank}} lima tahun.",
+      "prompt_translation": "“For” digunakan untuk menyatakan tempoh masa.",
+      "explanation_learning": "for",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-int-002",
+      "source_question_id": "u31-en-int-004",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3172,7 +3172,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "since"
+        null
       ]
     },
     {
@@ -3180,14 +3180,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Which verb most appropriately hedges this claim? “The initial results ___ that the new process may reduce delays.”",
-      "prompt_translation": "Kata kerja manakah paling sesuai untuk menyampaikan dakwaan secara berhati-hati? “Keputusan awal ___ bahawa proses baharu mungkin mengurangkan kelewatan.”",
-      "explanation_learning": "“Suggest” presents a cautious interpretation rather than a conclusive claim.",
-      "explanation_translation": "“Suggest” menyampaikan tafsiran berhati-hati dan bukannya dakwaan muktamad.",
+      "prompt_learning": "The increase in costs may ___ from changes in supplier prices.",
+      "prompt_translation": "Peningkatan kos itu mungkin ___ daripada perubahan harga pembekal.",
+      "explanation_learning": "“Stem from” means to originate from or be caused by something.",
+      "explanation_translation": "“Stem from” bermaksud berpunca daripada atau disebabkan oleh sesuatu.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-advanced-001",
+      "source_question_id": "quiz-advanced-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3197,40 +3197,40 @@
       "options": [
         {
           "id": "a",
+          "learning_text": "stem",
+          "translation_text": "berpunca"
+        },
+        {
+          "id": "b",
           "learning_text": "prove",
           "translation_text": "membuktikan"
         },
         {
-          "id": "b",
-          "learning_text": "suggest",
-          "translation_text": "mencadangkan"
-        },
-        {
           "id": "c",
-          "learning_text": "guarantee",
-          "translation_text": "menjamin"
+          "learning_text": "conclude",
+          "translation_text": "menyimpulkan"
         },
         {
           "id": "d",
-          "learning_text": "establish",
-          "translation_text": "mengesahkan"
+          "learning_text": "ensure",
+          "translation_text": "memastikan"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "a"
     },
     {
       "question_id": "et-en-ms-quiz-b-005",
       "revision": 1,
       "question_type": "B",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Rarely {{blank}} we see such a careful analysis of the evidence.",
-      "prompt_translation": "Jarang sekali {{blank}} kita melihat analisis bukti yang begitu teliti.",
-      "explanation_learning": "A negative or limiting adverb at the beginning triggers subject–auxiliary inversion.",
-      "explanation_translation": "Kata adverba negatif atau pembatas pada awal ayat mencetuskan penyongsangan subjek dan kata bantu.",
+      "prompt_learning": "Hanya selepas menyemak setiap angka {{blank}} penganalisis itu menerbitkan laporan tersebut.",
+      "prompt_translation": "Frasa “Only after” pada permulaan ayat mencetuskan penyongsangan kata bantu dan subjek.",
+      "explanation_learning": "did",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-adv-001",
+      "source_question_id": "u31-en-adv-003",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3238,7 +3238,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "do"
+        null
       ]
     },
     {
@@ -3246,14 +3246,14 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Complete the cautious statement: The difference may be ___ to variation in the sample.",
-      "prompt_translation": "Lengkapkan pernyataan berhati-hati: Perbezaan itu mungkin ___ kepada variasi dalam sampel.",
-      "explanation_learning": "“Partly attributable to” expresses a possible partial cause without overstating certainty.",
-      "explanation_translation": "“Partly attributable to” menyatakan kemungkinan sebab secara separa tanpa keterlaluan.",
+      "prompt_learning": "Without a larger comparison group, it would be ___ to claim that the treatment is more effective.",
+      "prompt_translation": "Tanpa kumpulan perbandingan yang lebih besar, adalah ___ untuk mendakwa bahawa rawatan itu lebih berkesan.",
+      "explanation_learning": "“Premature” indicates that the available evidence is not yet sufficient for the conclusion.",
+      "explanation_translation": "“Premature” menunjukkan bukti yang ada masih belum mencukupi untuk membuat kesimpulan.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "quiz-advanced-002",
+      "source_question_id": "quiz-advanced-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3263,40 +3263,40 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "certainly due",
-          "translation_text": "pasti disebabkan"
+          "learning_text": "inevitable",
+          "translation_text": "tidak dapat dielakkan"
         },
         {
           "id": "b",
-          "learning_text": "entirely caused",
-          "translation_text": "sepenuhnya berpunca"
+          "learning_text": "premature",
+          "translation_text": "terlalu awal"
         },
         {
           "id": "c",
-          "learning_text": "partly attributable",
-          "translation_text": "sebahagiannya berpunca"
+          "learning_text": "conclusive",
+          "translation_text": "muktamad"
         },
         {
           "id": "d",
-          "learning_text": "undeniably explained",
-          "translation_text": "tidak dapat dinafikan dijelaskan"
+          "learning_text": "universal",
+          "translation_text": "sejagat"
         }
       ],
-      "correct_option_id": "c"
+      "correct_option_id": "b"
     },
     {
       "question_id": "et-en-ms-quiz-b-006",
       "revision": 1,
       "question_type": "B",
       "difficulty": "advanced",
-      "topic": "Approved Quiz source reuse",
+      "topic": "Quiz typing source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Under no circumstances {{blank}} confidential files be shared outside the team.",
-      "prompt_translation": "Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.",
-      "explanation_learning": "The phrase under no circumstances requires an inverted modal construction.",
-      "explanation_translation": "Frasa “under no circumstances” memerlukan struktur songsang dengan kata modal.",
+      "prompt_learning": "Hanya pada bab terakhir {{blank}} pembaca memahami tajuk tersebut.",
+      "prompt_translation": "“Not until” pada permulaan ayat memerlukan penyongsangan dalam klausa utama.",
+      "explanation_learning": "did",
+      "explanation_translation": "Penerangan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-en-adv-002",
+      "source_question_id": "u31-en-adv-004",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3304,7 +3304,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "should"
+        null
       ]
     }
   ]
