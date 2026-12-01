@@ -45,13 +45,8 @@ async function loadHub({resumeActive=true}={}){
   state.overview=o||{};state.recent=r?.items||o?.recent||[];
   const active=resumeActive?await call("get_my_active_educationtile_game"):null;
   if(activeUserId()!==accountId)return;
-  if(active){
-   state.session=active;state.view="educationtile";
-   const open=active.tiles?.find(t=>t.state==="question_open");
-   if(open){state.activePosition=open.position;state.question={...(open.question||{}),attempt_token:open.attempt_token,position:open.position};state.focusQuestionOnRender=true;}
-   else{state.question=null;const pending=active.tiles?.find(t=>t.state==="correct_waiting_replacement");if(pending)void resumePendingReplacement(active,pending,accountId);}
-   renderGame();
-  }else{
+  if(active){enterActiveSession(active);}
+  else{
    if(resumeActive){state.session=null;state.question=null;state.feedback=null;}
    state.view="hub";renderHub();
   }
@@ -61,6 +56,20 @@ async function loadHub({resumeActive=true}={}){
  }finally{
   if(activeUserId()===accountId){state.busy=false;if(state.view==="educationtile")renderGame();else renderHub();}
  }
+}
+function enterActiveSession(active){
+ state.session=active;state.mode=active.mode||state.mode;state.view="educationtile";
+ const open=active.tiles?.find(t=>t.state==="question_open");
+ if(open){
+  state.activePosition=open.position;
+  state.question={...(open.question||{}),attempt_token:open.attempt_token,position:open.position};
+  state.focusQuestionOnRender=true;
+ }else{
+  state.question=null;
+  const pending=active.tiles?.find(t=>t.state==="correct_waiting_replacement");
+  if(pending)void resumePendingReplacement(active,pending,activeUserId());
+ }
+ renderGame();
 }
 async function resumePendingReplacement(session,tile,accountId){
  const key=session.session_id+":"+tile.position;
@@ -73,7 +82,7 @@ async function resumePendingReplacement(session,tile,accountId){
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
-  Object.assign(tile,replacement);state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
+  Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
  }catch(e){
   if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";renderGame();}
  }finally{if(state.pendingReplacementKey===key){state.pendingReplacementKey=null;if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
@@ -95,7 +104,7 @@ function renderHub(){
  hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",showFlashcards);
  hub.querySelectorAll("[data-flashcard-review]").forEach(b=>b.addEventListener("click",async()=>{await showFlashcards();await window.SwiftDictionaryFlashcards?.reviewGame?.(b.dataset.flashcardReview);}));
  hub.querySelector("#educationtileMode")?.addEventListener("change",event=>{state.mode=event.target.value;renderHub();});
- hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){renderGame();return;}startGame($("#educationtileMode",hub)?.value||state.mode);});
+ hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){enterActiveSession(state.session);return;}startGame($("#educationtileMode",hub)?.value||state.mode);});
  hub.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>openReview(b.dataset.review)));
 }
 async function startGame(mode){
@@ -159,6 +168,8 @@ async function present(position){
   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
   if(q.status==="technical_stop"){state.session=null;state.question=null;state.notice="The approved question pool ran out. This session ended without a win/loss or allowance charge.";state.view="hub";await loadHub();return;}
   state.question=q;state.focusQuestionOnRender=true;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
+  const tile=state.session.tiles.find(t=>Number(t.position)===Number(position));
+  if(tile){tile.state="question_open";tile.attempt_token=q.attempt_token;tile.question={...q};}
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId)state.notice=e.message||"Question could not be loaded.";}
  finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;renderGame();}}
 }
@@ -174,18 +185,12 @@ async function submitAnswer(){
   const result=await call("submit_my_educationtile_answer",{p_session_id:sessionId,p_position:state.activePosition,p_attempt_token:q.attempt_token,p_answer:answer});
   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
   state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
-  const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));if(tile)tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";
+  const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));
+  if(tile){tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=result.is_correct?new Date().toISOString():null;delete tile.question;delete tile.attempt_token;}
   state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};renderGame();
   await delay(650);state.question=null;state.feedback=null;if(state.view==="educationtile"&&!page.hidden)renderGame();
   if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
-  if(result.is_correct){
-   const key=sessionId+":"+state.activePosition;state.pendingReplacementKey=key;
-   await delay(5100);
-   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
-   const replacement=await call("replace_my_educationtile_tile",{p_session_id:sessionId,p_position:state.activePosition});
-   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
-   Object.assign(tile,replacement);state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
-  }
+  if(result.is_correct)await resumePendingReplacement(state.session,tile,accountId);
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";renderGame();}}
  finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.session)renderGame();}}
 }
