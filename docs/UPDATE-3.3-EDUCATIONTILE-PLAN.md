@@ -813,3 +813,16 @@ Owner review should now be performed in the preview, using visible question IDs 
 - No production DB, `main`, production deployment or Workers deployment changes.
 
 Owner validation now proceeds in the deployed preview; retain PR #29 as draft until review and release authorization. Full checklist: docs/conversation-archive/2026-12-01-u3-3-staging-preview-ready.md.
+
+
+## 28. Phase 4 QA findings — 2026-12-01
+
+**QA outcome: one confirmed runtime defect; owner review should wait until its fix and regression pass.**
+
+- Active-session restore omits the nested question's `question_id` and explanation fields. A preview question resumed after refresh loses its preview feedback ID and its post-answer explanation. Fix the private restore RPC payload and add a test covering refresh/resume in pending-review preview mode.
+- Staging data integrity checks passed for all 720 rows, six directional pairs, Q/T/L/B and difficulty coverage, unique IDs/prompts, type-specific answer payloads, complete translations/explanations/topic metadata and source revision provenance.
+- Public RPC permissions were checked: anon cannot execute EducationTile RPCs; authenticated users can. Private implementations use SECURITY DEFINER with empty search_path.
+- CI run 46656722173 passed, including 19 static/runtime-contract tests and existing browser suites. The Games browser smoke focuses on the hub and the workflow uses a local mock backend; it does not prove live authenticated gameplay against deployed staging. Direct live browser interaction was unavailable during this QA session. Owner review and real authenticated staging gameplay remain required.
+- No staging rows were changed and Production/main were untouched. Keep PR #29 draft.
+
+See `docs/conversation-archive/2026-12-01-u3-3-phase4-qa-findings.md`.
