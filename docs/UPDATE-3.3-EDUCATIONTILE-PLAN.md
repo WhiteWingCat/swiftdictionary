@@ -773,3 +773,16 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 4. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
 
 **Recovery point:** `u3.3-phase-4-content-pipeline` at `2568cae93fa07895fc7307cacacadfdb3d74bd60`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
+
+## 26. Staging-preview readiness preflight (2026-12-01)
+
+**Status: NOT READY for playable staging preview.** Phase 3 implementation is complete; Phase 4 authoring has produced all 720 structurally validated draft questions across six directional pairs. All rows remain pending human review.
+
+- Latest successful content CI: [46644841084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46644841084). All six packs meet 30 Q/T/L/B each, 10 per difficulty per type, and 80/20 original/reused. Independent audit found unique question IDs and reused source identities, with no duplicate normalized prompts or malformed Q/T shapes.
+- Staging bank remains empty (0 rows). All private EducationTile tables have RLS enabled. No staging write or migration was made during the preflight.
+- A staging schema mismatch must be fixed before importing: draft packs retain source_revision for every reused source, but private.educationtile_question_bank has no source_revision column. The pack's topic metadata also needs deterministic mapping to the DB's topic_id. Do not discard provenance.
+- Do not import pending questions as approved or bypass the frontend readiness gate. Human review and explicit approval remain mandatory.
+- Real authenticated staging JWT/API gameplay and manual assistive-technology acceptance remain Phase 5 validation. The automated Phase 3 mock-browser suite does not replace these checks.
+- No preview, Production change, main merge/write or deployment occurred.
+
+Exact audit, security observations and next steps: docs/conversation-archive/2026-12-01-u3-3-staging-preview-readiness-preflight.md.
