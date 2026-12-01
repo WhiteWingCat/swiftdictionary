@@ -178,7 +178,7 @@ function confirmAbandon(){
  overlay.querySelector("[data-cancel]").addEventListener("click",()=>{overlay.remove();if(returnFocus?.isConnected)returnFocus.focus();});
  overlay.querySelector("[data-confirm]").addEventListener("click",async()=>{
   const button=overlay.querySelector("[data-confirm]");button.disabled=true;
-  try{await call("abandon_my_educationtile_game",{p_session_id:state.session.session_id});overlay.remove();state.session=null;state.question=null;state.feedback=null;state.view="hub";await loadHub();hub.querySelector('[data-action="educationtile"]')?.focus();}
+  try{await call("abandon_my_educationtile_game",{p_session_id:state.session.session_id});overlay.remove();state.session=null;state.question=null;state.feedback=null;state.view="hub";await loadHub();hub.querySelector('[data-action="flashcards"]')?.focus();}
   catch(e){overlay.querySelector("p").textContent=e.message||"The game could not be abandoned.";button.disabled=false;button.focus();}
  });
  focusDialog(overlay,()=>overlay.querySelector("[data-cancel]")?.click());
