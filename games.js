@@ -62,7 +62,7 @@ function renderGame(){
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
  (state.question?questionMarkup(state.question):'<section class="educationtile-question"><h3>Select a tile</h3><p class="educationtile-status">Choose an available Q, T, L, B or R tile. R selects a question type for you.</p></section>')+
  '</div></div></section>';
- hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;state.session=null;loadHub();});
+ hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;renderHub();});
  hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
  hub.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>present(Number(b.dataset.position))));
  bindQuestion();
