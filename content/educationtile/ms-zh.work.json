@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.7",
+  "content_version": "u33-et-ms-zh-work-0.8",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Eighth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -2314,6 +2314,336 @@
       },
       "accepted_answers": [
         "rapi"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “air”?",
+      "prompt_translation": "“air”是什么意思？",
+      "explanation_learning": "Air ialah cecair yang penting untuk kehidupan.",
+      "explanation_translation": "Air是生命所需的重要液体。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Cecair",
+          "translation_text": "液体"
+        },
+        {
+          "id": "b",
+          "learning_text": "Gas",
+          "translation_text": "气体"
+        },
+        {
+          "id": "c",
+          "learning_text": "Batu",
+          "translation_text": "石头"
+        },
+        {
+          "id": "d",
+          "learning_text": "Logam",
+          "translation_text": "金属"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata kerja tak transitif dengan betul.",
+      "prompt_translation": "选择正确使用不及物动词的马来语句子。",
+      "explanation_learning": "“Tidur” is an intransitive verb and does not require a direct object in this sentence.",
+      "explanation_translation": "“Tidur”是不及物动词，在此句中不需要直接宾语。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Adik sedang tidur.",
+          "translation_text": "弟弟正在睡觉。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Adik sedang tidur buku.",
+          "translation_text": "弟弟正在睡觉书。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Adik sedang tidurkan.",
+          "translation_text": "弟弟正在睡觉。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Adik sedang menidur katil.",
+          "translation_text": "弟弟正在睡觉床。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “kredibiliti” apabila merujuk kepada sesuatu sumber maklumat?",
+      "prompt_translation": "当“kredibiliti”用于描述信息来源时，是什么意思？",
+      "explanation_learning": "“Kredibiliti” merujuk kepada tahap kebolehpercayaan sesuatu sumber atau pihak.",
+      "explanation_translation": "“Kredibiliti”指某个来源或主体的可信程度。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tahap kebolehpercayaan",
+          "translation_text": "可信程度"
+        },
+        {
+          "id": "b",
+          "learning_text": "Jumlah maklumat",
+          "translation_text": "信息数量"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kelajuan penyebaran",
+          "translation_text": "传播速度"
+        },
+        {
+          "id": "d",
+          "learning_text": "Gaya persembahan",
+          "translation_text": "呈现风格"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Kereta” ialah kenderaan yang digunakan untuk bergerak dari satu tempat ke tempat lain.",
+      "prompt_translation": "“Kereta”是用于从一个地方移动到另一个地方的交通工具。",
+      "explanation_learning": "Kereta ialah sejenis kenderaan darat.",
+      "explanation_translation": "Kereta是一种陆上交通工具。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata bantu aspek “telah” boleh menunjukkan sesuatu perbuatan sudah berlaku.",
+      "prompt_translation": "体貌助动词“telah”可以表示某个动作已经发生。",
+      "explanation_learning": "“Telah selesai” indicates that something has been completed.",
+      "explanation_translation": "“Telah selesai”表示某事已经完成。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Buku itu dibaca oleh saya”, bentuk pasif diri pertama itu merupakan bentuk yang paling lazim dan digalakkan dalam bahasa Melayu baku.",
+      "prompt_translation": "在句子“Buku itu dibaca oleh saya”中，这种第一人称被动形式是标准马来语中最常见且最推荐的形式。",
+      "explanation_learning": "A more standard first-person passive construction is “Buku itu saya baca”; the “oleh saya” form is generally avoided in this pattern.",
+      "explanation_translation": "更标准的第一人称被动结构是“Buku itu saya baca”；此结构通常避免使用“oleh saya”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ka＿ak (anggota badan untuk berjalan).",
+      "prompt_translation": "补全单词：ka＿ak（用于行走的身体部位）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “kaki”.",
+      "explanation_translation": "缺少的字母是“k”，组成“kaki”（脚）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kaki"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ke＿elamatan (keadaan bebas daripada bahaya).",
+      "prompt_translation": "补全单词：ke＿elamatan（没有危险的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “s”, membentuk “keselamatan”.",
+      "explanation_translation": "缺少的字母是“s”，组成“keselamatan”（安全）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keselamatan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿pastian (keadaan yang tidak pasti).",
+      "prompt_translation": "补全单词：ketidak＿pastian（不确定的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “p”, membentuk “ketidakpastian”.",
+      "explanation_translation": "缺少的字母是“p”，组成“ketidakpastian”（不确定性）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakpastian"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita tidur pada waktu {{blank}}.",
+      "prompt_translation": "我们在{{blank}}睡觉。",
+      "explanation_learning": "“Malam” is the usual time for sleeping.",
+      "explanation_translation": "“Malam”通常指睡觉的时间（夜晚）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "malam"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Mereka berbincang {{blank}} mencari jalan penyelesaian.",
+      "prompt_translation": "他们讨论以寻找解决办法。",
+      "explanation_learning": "“Untuk” introduces the purpose of the discussion.",
+      "explanation_translation": "“Untuk”引出讨论的目的。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "untuk"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penilaian itu perlu mengambil kira kesan jangka panjang dan bukannya hanya manfaat {{blank}}.",
+      "prompt_translation": "评估必须考虑长期影响，而不只是{{blank}}的利益。",
+      "explanation_learning": "“Sementara” means temporary or short-term in this context.",
+      "explanation_translation": "“Sementara”在此语境中表示暂时或短期。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sementara"
       ]
     }
   ]
