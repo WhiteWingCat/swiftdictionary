@@ -30,6 +30,11 @@ jobs:
           node-version: 22
       - name: Test content validator
         run: node --test tests/educationtile-content-validator.test.mjs
+      - name: Validate every committed draft pack
+        run: |
+          for pack in content/educationtile/*.draft.json; do
+            node scripts/educationtile/validate-content.mjs "$pack"
+          done
       - name: Report draft inventory
         run: node scripts/educationtile/report-inventory.mjs
       - name: Audit cross-pack coverage and reuse
