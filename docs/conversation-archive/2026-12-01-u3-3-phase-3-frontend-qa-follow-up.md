@@ -50,7 +50,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 
 ## Recovery point
 
-Latest frontend branch commit recorded at this checkpoint: `57bc3a6f1c0bbd1f381fc1c6bbaf36bddf9c6b33`.
+Latest frontend branch commit recorded at this checkpoint: `220078f47450b5d07d7ef1c60f690dc93a0d4554`.
 
 Continue on `u3.3-phase-3-frontend`. Staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` remains untouched.
 
