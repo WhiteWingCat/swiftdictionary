@@ -2066,7 +2066,11 @@
         if (typeof quizApplyPageTranslation === "function") quizApplyPageTranslation();
       } else if (activePage === "flashcards") {
         await window.SwiftDictionaryFeatureLoader.load("flashcards");
-        await window.initialiseFlashcards?.();
+        if (window.SwiftDictionaryGames?.refreshForPreferences) {
+          await window.SwiftDictionaryGames.refreshForPreferences();
+        } else {
+          await window.initialiseFlashcards?.();
+        }
         window.SwiftDictionaryFlashcards?.refreshTranslation?.();
       }
     }
