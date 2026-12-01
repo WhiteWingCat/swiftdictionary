@@ -2960,10 +2960,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "中午一点钟，我们用“Selamat {{blank}}”向朋友问候。",
-      "prompt_translation": "Selamat tengah hari digunakan pada waktu tengah hari.",
-      "explanation_learning": "tengah hari",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "Untuk memperkenalkan nama, kita boleh berkata “Nama {{blank}} Aina”.",
+      "prompt_translation": "介绍姓名时，可以说“Nama {{blank}} Aina”。",
+      "explanation_learning": "Ungkapan ini bermaksud “My name is Aina”.",
+      "explanation_translation": "这句话的意思是“我的名字是 Aina”。",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-ms-beg-005",
       "source_revision": 1,
@@ -2973,7 +2973,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "saya"
       ]
     },
     {
@@ -3026,10 +3026,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "站在房间门口时，礼貌请求“Boleh saya {{blank}}?”中应填入哪个词？",
-      "prompt_translation": "Masuk bermaksud bergerak ke bahagian dalam sesuatu tempat.",
-      "explanation_learning": "masuk",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "“Saya tinggal {{blank}} Shah Alam” menyatakan tempat kediaman.",
+      "prompt_translation": "“Saya tinggal {{blank}} Shah Alam”表示居住在 Shah Alam。",
+      "explanation_learning": "Gunakan kata sendi yang menunjukkan lokasi.",
+      "explanation_translation": "使用表示地点的介词。",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-ms-beg-006",
       "source_revision": 1,
@@ -3039,7 +3039,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "di"
       ]
     },
     {
@@ -3092,12 +3092,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "词根“tulis”加上正确的 meN- 前缀后变成“{{blank}}”。",
-      "prompt_translation": "Awalan meN- pada kata dasar tulis menghasilkan bentuk menulis.",
-      "explanation_learning": "menulis",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "Kata terbitan daripada “kaji” yang bermaksud menjalankan penyelidikan ialah “{{blank}}”.",
+      "prompt_translation": "由“kaji”派生、表示进行研究的词语是“{{blank}}”。",
+      "explanation_learning": "Bentuk “mengkaji” menggunakan awalan meng- sebelum kata dasar ini.",
+      "explanation_translation": "“Mengkaji”在词根前使用 meng- 前缀。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-int-003",
+      "source_question_id": "u31-ms-int-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3105,7 +3105,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "mengkaji"
       ]
     },
     {
@@ -3158,12 +3158,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "词根“sapu”正确的派生形式是“{{blank}}”。",
-      "prompt_translation": "Kata dasar sapu berubah menjadi menyapu apabila menerima awalan meN-.",
-      "explanation_learning": "menyapu",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "Pihak sekolah membeli tiga {{blank}} komputer untuk makmal.",
+      "prompt_translation": "学校为实验室购买了三{{blank}}电脑。",
+      "explanation_learning": "“Buah” digunakan sebagai penjodoh bilangan umum bagi banyak benda dan mesin.",
+      "explanation_translation": "“Buah”是许多物品和机器常用的通用量词。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-int-004",
+      "source_question_id": "u31-ms-int-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3171,7 +3171,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "buah"
       ]
     },
     {
@@ -3224,12 +3224,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "在正式写作中，人称代词应当使用得{{blank}}。",
-      "prompt_translation": "Penggunaan kata ganti nama yang konsisten mengekalkan laras bahasa yang sesuai.",
-      "explanation_learning": "konsisten",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "Laras bahasa undang-undang lazimnya bersifat tepat dan {{blank}}.",
+      "prompt_translation": "法律语体通常具有准确和{{blank}}的特点。",
+      "explanation_learning": "Istilah khusus membantu menyampaikan maksud undang-undang dengan tepat.",
+      "explanation_translation": "专门术语有助于准确表达法律含义。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-adv-003",
+      "source_question_id": "u31-ms-adv-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3237,7 +3237,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "jelas"
       ]
     },
     {
@@ -3290,12 +3290,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "选择语言语体时，应考虑沟通的{{blank}}。",
-      "prompt_translation": "Laras bahasa bergantung pada tujuan, khalayak dan konteks komunikasi.",
-      "explanation_learning": "konteks",
-      "explanation_translation": "这段说明解释了该答案为何能正确补全句子。",
+      "prompt_learning": "Penanda wacana “sebaliknya” digunakan untuk menunjukkan {{blank}}.",
+      "prompt_translation": "语篇标记“sebaliknya”用于表示{{blank}}。",
+      "explanation_learning": "“Sebaliknya” memperkenalkan idea yang berlawanan atau berbeza.",
+      "explanation_translation": "“Sebaliknya”引出相反或不同的观点。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-ms-adv-004",
+      "source_question_id": "u31-ms-adv-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3303,7 +3303,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "pertentangan"
       ]
     }
   ]
