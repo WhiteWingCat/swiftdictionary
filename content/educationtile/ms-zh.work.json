@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-1.1",
+  "content_version": "u33-et-ms-zh-work-1.2",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Working draft inventory: 96 EducationTile-original questions and 24 lesson-derived reuse candidates (six per Q/T/L/B). All entries pending human review; not approved or importable.",
+  "notes": "Working inventory contains 96 EducationTile-original questions and 24 source-attributed reuse candidates (six per Q/T/L/B). All rows remain pending review; not approved or importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -142,10 +142,10 @@
       "difficulty": "beginner",
       "topic": "Kosa kata harian",
       "answer_language_code": "ms",
-      "prompt_learning": "“Buku” ialah bahan yang mengandungi tulisan atau gambar untuk dibaca.",
-      "prompt_translation": "“Buku”是包含文字或图画、供人阅读的材料。",
-      "explanation_learning": "Pernyataan ini menerangkan maksud umum perkataan “buku”.",
-      "explanation_translation": "这句话说明了“buku”（书）的一般含义。",
+      "prompt_learning": "Tempat seperti balai raya dan perpustakaan boleh menjadi kemudahan masyarakat setempat.",
+      "prompt_translation": "礼堂和图书馆等场所可以成为当地社区的公共设施。",
+      "explanation_learning": "Kemudahan masyarakat menyediakan ruang dan perkhidmatan untuk penduduk setempat.",
+      "explanation_translation": "社区设施为当地居民提供空间和服务。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -163,10 +163,10 @@
       "difficulty": "intermediate",
       "topic": "Tatabahasa Melayu",
       "answer_language_code": "ms",
-      "prompt_learning": "Kata adjektif boleh digunakan untuk menerangkan sifat atau keadaan sesuatu benda.",
-      "prompt_translation": "形容词可以用来描述事物的性质或状态。",
-      "explanation_learning": "Kata adjektif menerangkan sifat seperti warna, ukuran dan perasaan.",
-      "explanation_translation": "形容词可以描述颜色、大小和感受等性质。",
+      "prompt_learning": "Kata kerja boleh menerangkan tindakan yang dilakukan dalam aktiviti harian.",
+      "prompt_translation": "动词可以描述日常活动中所进行的动作。",
+      "explanation_learning": "Kata kerja seperti “makan”, “berjalan” dan “membaca” menyatakan perbuatan.",
+      "explanation_translation": "“makan”、“berjalan”和“membaca”等动词表示动作。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -493,10 +493,10 @@
       "difficulty": "intermediate",
       "topic": "Tatabahasa Melayu",
       "answer_language_code": "ms",
-      "prompt_learning": "Kata hubung “kerana” boleh digunakan untuk memperkenalkan sebab.",
-      "prompt_translation": "连词“kerana”可以用来引出原因。",
-      "explanation_learning": "“Kerana” menghubungkan sesuatu perbuatan atau keadaan dengan sebabnya.",
-      "explanation_translation": "“Kerana”把某个行为或情况与其原因连接起来。",
+      "prompt_learning": "Penjodoh bilangan “ekor” digunakan untuk haiwan seperti kucing.",
+      "prompt_translation": "量词“ekor”用于猫等动物。",
+      "explanation_learning": "Contohnya, “seekor kucing” ialah penggunaan yang betul.",
+      "explanation_translation": "例如，“seekor kucing”是正确用法。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2647,264 +2647,6 @@
       ]
     },
     {
-      "question_id": "et-ms-zh-reuse-q-b-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Apakah sapaan yang sesuai pada pukul 8.00 pagi?",
-      "prompt_translation": "早上八点适合使用哪一种问候语？",
-      "explanation_learning": "“Selamat pagi” digunakan pada waktu pagi.",
-      "explanation_translation": "“Selamat pagi”用于早上。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-greetings",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "Selamat pagi",
-          "translation_text": "早上好"
-        },
-        {
-          "id": "b",
-          "learning_text": "Selamat malam",
-          "translation_text": "晚上好"
-        },
-        {
-          "id": "c",
-          "learning_text": "Selamat tinggal",
-          "translation_text": "再见"
-        },
-        {
-          "id": "d",
-          "learning_text": "Sama-sama",
-          "translation_text": "不客气"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-zh-reuse-q-b-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih ayat yang menyatakan tempat tinggal seseorang sekarang.",
-      "prompt_translation": "选择表示某人目前居住地点的句子。",
-      "explanation_learning": "“Saya tinggal di Ipoh” states a current place of residence.",
-      "explanation_translation": "“Saya tinggal di Ipoh”表示目前居住在怡保。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-personal-information",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "Saya tinggal di Ipoh.",
-          "translation_text": "我住在怡保。"
-        },
-        {
-          "id": "b",
-          "learning_text": "Saya berasal dari Ipoh.",
-          "translation_text": "我来自怡保。"
-        },
-        {
-          "id": "c",
-          "learning_text": "Saya pergi ke Ipoh.",
-          "translation_text": "我去怡保。"
-        },
-        {
-          "id": "d",
-          "learning_text": "Saya suka Ipoh.",
-          "translation_text": "我喜欢怡保。"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-zh-reuse-q-b-003",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
-      "prompt_translation": "在句子“Murid itu membaca buku”中，哪一个短语是主语？",
-      "explanation_learning": "“Murid itu” is the subject performing the action.",
-      "explanation_translation": "“Murid itu”是执行动作的主语。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-basic-sentence-order",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "Murid itu",
-          "translation_text": "那名学生"
-        },
-        {
-          "id": "b",
-          "learning_text": "membaca",
-          "translation_text": "阅读"
-        },
-        {
-          "id": "c",
-          "learning_text": "buku",
-          "translation_text": "书"
-        },
-        {
-          "id": "d",
-          "learning_text": "membaca buku",
-          "translation_text": "读书"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-zh-reuse-q-i-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
-      "prompt_translation": "选择由词根“tulis”正确加上 meN- 前缀形成的动词。",
-      "explanation_learning": "The correct derived form is “menulis”.",
-      "explanation_translation": "正确的派生形式是“menulis”（写）。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-i-imbuhan-meN",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "menulis",
-          "translation_text": "写"
-        },
-        {
-          "id": "b",
-          "learning_text": "metulis",
-          "translation_text": "错误形式"
-        },
-        {
-          "id": "c",
-          "learning_text": "memtulis",
-          "translation_text": "错误形式"
-        },
-        {
-          "id": "d",
-          "learning_text": "mengtulis",
-          "translation_text": "错误形式"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-zh-reuse-q-i-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
-      "prompt_translation": "选择合适的量词：“seekor ___”。",
-      "explanation_learning": "“Ekor” is the classifier used for animals such as cats.",
-      "explanation_translation": "“Ekor”是用于猫等动物的量词。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-i-penjodoh-bilangan",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "kucing",
-          "translation_text": "猫"
-        },
-        {
-          "id": "b",
-          "learning_text": "pensel",
-          "translation_text": "铅笔"
-        },
-        {
-          "id": "c",
-          "learning_text": "buku",
-          "translation_text": "书"
-        },
-        {
-          "id": "d",
-          "learning_text": "meja",
-          "translation_text": "桌子"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-ms-zh-reuse-q-a-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Pilih penanda wacana yang menunjukkan pertentangan: “Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
-      "prompt_translation": "选择表示转折的语篇标记：“Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
-      "explanation_learning": "“Walau bagaimanapun” signals contrast with the previous statement.",
-      "explanation_translation": "“Walau bagaimanapun”表示与前一句形成转折。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-a-wacana-penanda",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "Walau bagaimanapun",
-          "translation_text": "然而"
-        },
-        {
-          "id": "b",
-          "learning_text": "Selain itu",
-          "translation_text": "此外"
-        },
-        {
-          "id": "c",
-          "learning_text": "Seterusnya",
-          "translation_text": "接下来"
-        },
-        {
-          "id": "d",
-          "learning_text": "Sebagai contoh",
-          "translation_text": "例如"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
       "question_id": "et-ms-zh-reuse-t-b-001",
       "revision": 1,
       "question_type": "T",
@@ -2916,7 +2658,7 @@
       "explanation_learning": "The phrase is the standard morning greeting.",
       "explanation_translation": "这是标准的早晨问候语。",
       "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-greetings",
+      "source_question_id": "ms-b-community-places",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -2958,7 +2700,7 @@
       "explanation_learning": "Full reduplication can indicate more than one item.",
       "explanation_translation": "完全重叠形式可以表示多个事物。",
       "source_kind": "lesson_reuse",
-      "source_question_id": "ms-i-kata-ganda",
+      "source_question_id": "ms-b-daily-activities",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3169,18 +2911,61 @@
       ]
     },
     {
-      "question_id": "et-ms-zh-reuse-b-b-001",
+      "question_id": "et-ms-zh-quiz-q-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Anda tiba di kelas pada pukul 8.00 pagi. Apakah sapaan yang paling sesuai?",
+      "prompt_translation": "早上八点到达教室时，哪一种问候语最合适？",
+      "explanation_learning": "“Selamat pagi” digunakan pada waktu pagi.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Selamat pagi",
+          "translation_text": "早上好"
+        },
+        {
+          "id": "b",
+          "learning_text": "Selamat malam",
+          "translation_text": "晚上好"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat tinggal",
+          "translation_text": "再见"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sama-sama",
+          "translation_text": "不客气"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "“Selamat pagi”用于早上。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-001",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Sapaan pada waktu tengah hari ialah “Selamat {{blank}}”.",
-      "prompt_translation": "中午时的问候语是“Selamat {{blank}}”。",
-      "explanation_learning": "“Tengah hari” is used for the midday greeting.",
-      "explanation_translation": "“Tengah hari”用于中午问候。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-greetings",
+      "prompt_learning": "Pada pukul 1.00, kita menyapa rakan dengan ucapan “Selamat {{blank}}”.",
+      "prompt_translation": "下午一点钟，我们用“Selamat {{blank}}”向朋友问候。",
+      "explanation_learning": "Selamat tengah hari digunakan pada waktu tengah hari.",
+      "explanation_translation": "“Selamat tengah hari”用于中午时段。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3192,18 +2977,61 @@
       ]
     },
     {
-      "question_id": "et-ms-zh-reuse-b-b-002",
+      "question_id": "et-ms-zh-quiz-q-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Seseorang mengucapkan “Terima kasih” selepas anda membantunya. Apakah jawapan yang sesuai?",
+      "prompt_translation": "有人在你帮助他之后说“Terima kasih”。你应该怎样回答？",
+      "explanation_learning": "“Sama-sama” ialah jawapan lazim kepada ucapan terima kasih.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sama-sama",
+          "translation_text": "不客气"
+        },
+        {
+          "id": "b",
+          "learning_text": "Apa khabar?",
+          "translation_text": "你好吗？"
+        },
+        {
+          "id": "c",
+          "learning_text": "Selamat pagi",
+          "translation_text": "早上好"
+        },
+        {
+          "id": "d",
+          "learning_text": "Maafkan saya",
+          "translation_text": "请原谅我"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "“Sama-sama”是回应感谢的常见说法。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-002",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Untuk menyatakan tempat tinggal, kita boleh berkata “Saya {{blank}} di Ipoh”.",
-      "prompt_translation": "要说明居住地点，可以说“Saya {{blank}} di Ipoh”。",
-      "explanation_learning": "“Tinggal” completes the phrase “Saya tinggal di Ipoh”.",
-      "explanation_translation": "“Tinggal”补全短语“Saya tinggal di Ipoh”（我住在怡保）。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-b-personal-information",
+      "prompt_learning": "Apakah perkataan yang melengkapkan permintaan sopan “Boleh saya {{blank}}?” apabila berada di hadapan pintu bilik?",
+      "prompt_translation": "站在房间门口时，礼貌请求“Boleh saya {{blank}}?”中应填入哪个词？",
+      "explanation_learning": "Masuk bermaksud bergerak ke bahagian dalam sesuatu tempat.",
+      "explanation_translation": "“Masuk”表示进入某个地方。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3211,22 +3039,197 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "tinggal"
+        "masuk"
       ]
     },
     {
-      "question_id": "et-ms-zh-reuse-b-i-001",
+      "question_id": "et-ms-zh-quiz-q-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menyatakan tempat tinggal seseorang sekarang.",
+      "prompt_translation": "哪句话表示一个人目前居住的地点？",
+      "explanation_learning": "“Tinggal di” menyatakan tempat seseorang menetap.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Saya tinggal di Ipoh.",
+          "translation_text": "我住在怡保。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Saya berasal dari Ipoh.",
+          "translation_text": "我来自怡保。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Saya pergi ke Ipoh.",
+          "translation_text": "我去怡保。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Saya suka Ipoh.",
+          "translation_text": "我喜欢怡保。"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "“Saya tinggal di Ipoh”表示目前住在怡保。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Jawapan biasa bagi “Apa khabar?” ialah “Khabar {{blank}}, terima kasih”.",
+      "prompt_translation": "对“ Apa khabar?”的一种常见回答是“Khabar {{blank}}, terima kasih”。",
+      "explanation_learning": "Khabar baik ialah jawapan lazim untuk menyatakan keadaan yang baik.",
+      "explanation_translation": "“Khabar baik”是表示自己状况良好的常见回答。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "baik"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-quiz-q-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
+      "prompt_translation": "在句子“Murid itu membaca buku”中，哪一个短语是主语？",
+      "explanation_learning": "“Murid itu” ialah subjek yang melakukan perbuatan membaca.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Murid itu",
+          "translation_text": "那名学生"
+        },
+        {
+          "id": "b",
+          "learning_text": "membaca",
+          "translation_text": "阅读"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "书"
+        },
+        {
+          "id": "d",
+          "learning_text": "membaca buku",
+          "translation_text": "读书"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "“Murid itu”是执行阅读动作的主语。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ucapan “Selamat {{blank}}” digunakan selepas waktu petang.",
+      "prompt_translation": "傍晚之后使用的问候语是“Selamat {{blank}}”。",
+      "explanation_learning": "Malam merujuk kepada waktu selepas petang.",
+      "explanation_translation": "“Malam”指傍晚之后的夜间时段。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "malam"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-quiz-q-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
+      "prompt_translation": "选择由词根“tulis”正确加上 meN- 前缀形成的动词。",
+      "explanation_learning": "Kata dasar tulis menerima awalan meN- menjadi menulis.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "menulis",
+          "translation_text": "写"
+        },
+        {
+          "id": "b",
+          "learning_text": "metulis",
+          "translation_text": "错误形式"
+        },
+        {
+          "id": "c",
+          "learning_text": "memtulis",
+          "translation_text": "错误的前缀形式"
+        },
+        {
+          "id": "d",
+          "learning_text": "mengtulis",
+          "translation_text": "错误的辅音变化形式"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "词根“tulis”加上 meN- 前缀后形成“menulis”。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-005",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Kata dasar “tulis” menerima awalan meN- menjadi {{blank}}.",
-      "prompt_translation": "词根“tulis”加上 meN- 前缀后变成{{blank}}。",
-      "explanation_learning": "The correct form is “menulis”.",
-      "explanation_translation": "正确形式是“menulis”（写）。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-i-imbuhan-meN",
+      "prompt_learning": "Kata kerja “tulis” menjadi “{{blank}}” apabila menerima awalan meN- dengan bentuk yang betul.",
+      "prompt_translation": "动词“tulis”加上正确的 meN- 前缀后变成“{{blank}}”。",
+      "explanation_learning": "Awalan meN- pada kata dasar tulis menghasilkan bentuk menulis.",
+      "explanation_translation": "词根“tulis”加上 meN- 前缀后形成“menulis”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3238,18 +3241,61 @@
       ]
     },
     {
-      "question_id": "et-ms-zh-reuse-b-i-002",
+      "question_id": "et-ms-zh-quiz-q-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
+      "prompt_translation": "选择合适的量词短语：“seekor ___”。",
+      "explanation_learning": "Penjodoh bilangan ekor digunakan untuk haiwan seperti kucing.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-ms-en-b007",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "kucing",
+          "translation_text": "猫"
+        },
+        {
+          "id": "b",
+          "learning_text": "pensel",
+          "translation_text": "铅笔"
+        },
+        {
+          "id": "c",
+          "learning_text": "buku",
+          "translation_text": "书"
+        },
+        {
+          "id": "d",
+          "learning_text": "meja",
+          "translation_text": "桌子"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation_translation": "“Ekor”是用于猫等动物的量词。"
+    },
+    {
+      "question_id": "et-ms-zh-quiz-b-006",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "ms",
-      "prompt_learning": "Kita menggunakan penjodoh bilangan “seekor” untuk {{blank}}.",
-      "prompt_translation": "我们使用量词“seekor”来{{blank}}。",
-      "explanation_learning": "“Haiwan” identifies the category counted by “seekor”.",
-      "explanation_translation": "“Haiwan”指出“seekor”所计量的类别（动物）。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-i-penjodoh-bilangan",
+      "prompt_learning": "Bentuk terbitan yang betul daripada kata dasar “sapu” ialah “{{blank}}”.",
+      "prompt_translation": "词根“sapu”正确的派生形式是“{{blank}}”。",
+      "explanation_learning": "Kata dasar sapu berubah menjadi menyapu apabila menerima awalan meN-.",
+      "explanation_translation": "词根“sapu”加上 meN- 前缀后变成“menyapu”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-ms-int-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3257,53 +3303,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "haiwan"
-      ]
-    },
-    {
-      "question_id": "et-ms-zh-reuse-b-a-001",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Penanda wacana yang sesuai untuk menunjukkan pertentangan ialah “Walau {{blank}}”.",
-      "prompt_translation": "表示转折的合适语篇标记是“Walau {{blank}}”。",
-      "explanation_learning": "“Bagaimanapun” completes the expression “Walau bagaimanapun”.",
-      "explanation_translation": "“Bagaimanapun”补全表达“Walau bagaimanapun”（然而）。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-a-wacana-penanda",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "bagaimanapun"
-      ]
-    },
-    {
-      "question_id": "et-ms-zh-reuse-b-a-002",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "ms",
-      "prompt_learning": "Apabila maklumat bercanggah, semak sumber data {{blank}} sebelum membuat kesimpulan.",
-      "prompt_translation": "当信息相互矛盾时，在下结论前应检查{{blank}}数据来源。",
-      "explanation_learning": "“Asal” means original and points to the primary data source.",
-      "explanation_translation": "“Asal”表示原始的，指向初始数据来源。",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "ms-a-source-credibility",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "asal"
+        "menyapu"
       ]
     }
   ]
