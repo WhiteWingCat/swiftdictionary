@@ -6531,3 +6531,36 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Supabase advisors show expected private-schema RLS-without-policy INFO findings, plus pre-existing warnings for leaked-password protection (owner previously elected to skip) and `public.confirm_my_age_eligibility()`. No new U3.3 security warning was identified. Unused-index INFO findings are expected before real EducationTile content/session traffic and are not grounds to remove indexes.
 - Phase 3 frontend/runtime, real API/browser validation, Phase 4 reviewed content, staging preview, Production migration, main merge and deployment remain outstanding and separately gated.
 - Recovery: feature branch `u3.3-phase-2-backend-foundation`; staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` untouched. Next project work is Phase 3 only after owner authorization.
+
+
+## U3.3 Phase 3 frontend progress — 2026-12-01
+
+**Current status:** Phase 3 is in progress. Phase 0/1 are complete and Phase 2 backend foundation is complete on staging. The first frontend integration slice is on branch u3.3-phase-3-frontend. Do not infer that the feature is ready for a public/staging preview: the approved question bank is still empty and browser/API end-to-end validation remains outstanding.
+
+### Delivered in this checkpoint
+- Added a dedicated Phase 3 branch from the Phase 2 backend foundation.
+- Renamed the Flashcards navigation destination to Games in English, Simplified Chinese and Malay while retaining the backwards-compatible internal route.
+- Added a lazily loaded Games hub and an EducationTile client runtime. Flashcards remains an activity within Games and retains its existing module.
+- Connected the EducationTile UI to the authenticated Phase 2 RPCs for session start/recovery, question presentation, answer submission, five-second tile replacement, explicit uncharged abandonment, completed review and recent history.
+- The browser submits opaque attempt tokens and learner answer payloads only; the server remains authoritative for question resolution, correctness, scoring, no-repeat, session terminal state and allowance settlement.
+- Added the 3 × 3 board, Q/T/L/B/R tile display, typed/choice answer controls, feedback, correct/incorrect tile states, result overlay and review.
+- Added mixed Games Recent Games and EducationTile review to Dashboard Daily History. Dashboard quota presentation now uses the shared Games bucket.
+- Added static integration tests and CI workflow. Latest successful run at the time of this checkpoint: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601234565.
+
+### Verification and limitations
+- Latest CI run passed node syntax validation for games.js, static Games integration contract assertions and syntax parsing for inline scripts in index.html.
+- This does not yet prove browser interaction, authenticated JWT/API execution or real question gameplay.
+- Phase 2 staging database and its 12 U3.3 migrations are unchanged by Phase 3. No Phase 3 database migration was applied.
+- Production Supabase, main, Cloudflare Pages and deployment remain untouched.
+- No staging preview was produced or offered.
+- The actual EducationTile question bank is still empty. The server requires at least 30 approved questions for each Q/T/L/B type for every course/translation pair before start succeeds.
+
+### Next actions
+- Complete browser regression for Games navigation, Flashcards compatibility, active-session resume/abandon, EducationTile answer/replacement/result/review flows and Dashboard history.
+- Validate real staging API calls with synthetic accounts and temporary reviewed test fixtures; clean them up after verification.
+- Complete desktop/mobile animation choreography, focus management, live announcements, keyboard accessibility and reduced-motion checks.
+- Verify account switching, sign-out, history deletion and account deletion for EducationTile records.
+- Confirm Recent Games review actions for both game types.
+- Continue to Phase 4 content authoring and review only after frontend runtime validation. Maintain the per-course/type 30-question minimum and 80% original / 20% reused source target.
+
+**Authorization boundary:** The owner authorized Phase 3 implementation. This does not authorize a staging preview, Production changes, main merge or deployment. Keep working on u3.3-phase-3-frontend; obtain separate approval before any later release gate.
