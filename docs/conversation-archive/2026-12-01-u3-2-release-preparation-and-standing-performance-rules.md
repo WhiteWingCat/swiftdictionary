@@ -68,4 +68,4 @@ These measurements are synthetic lab results, not real-user telemetry. They supp
 
 - Application branch: `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`.
 - Documentation branch: `docs/master-development-record`.
-- Production main after merge: `70d0a0c42a85f7356beade86329c23db9c399386`.
+- Squash merge commit: `70d0a0c42a85f7356beade86329c23db9c399386`; current `main` after the README release-status follow-up: `75197ee8d07057e46db1a7d5d80843cedde6fb02`.
