@@ -44,6 +44,10 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run late Malay Daily Learning UI course-switch regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Learning late course switch restores Topics, Applications and Discovery" --config=playwright.config.js --workers=1 --retries=0
       - name: Run localized Daily Application rendering regression
         env:
           CI: "true"
