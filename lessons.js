@@ -618,6 +618,9 @@ function openDashboardLessonReview(lessonId,difficulty,languageCode){
 
   window.SwiftDictionaryLessons = Object.freeze({
     initialise: initialiseLessons,
+    deactivate() {
+      if (!ls.active) el("lessonCards")?.replaceChildren();
+    },
     refreshTranslation,
     resetForCourseChange,
     resetToLibrary,
