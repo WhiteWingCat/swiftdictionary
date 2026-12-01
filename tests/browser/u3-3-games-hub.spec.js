@@ -178,8 +178,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   expect(Math.abs(mobileBoard.width-mobileBoard.height)).toBeLessThan(2);
 
   await page.emulateMedia({reducedMotion:"reduce"});
-  await page.locator('[data-position="1"]').click();
-  console.log("U3.3 gameplay: opened Q tile");
+  await page.locator('[data-position="1"]').focus();
+  await page.keyboard.press("Enter");
+  console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   console.log("U3.3 gameplay: Q question rendered");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
@@ -192,12 +193,19 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: resumed session");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
-  await page.locator('[data-option="a"]').click();
-  console.log("U3.3 gameplay: selected Q answer");
-  await page.locator("[data-submit]").click();
-  console.log("U3.3 gameplay: Q answer submitted");
+  await page.keyboard.press("Enter");
+  console.log("U3.3 gameplay: selected Q answer by keyboard");
+  await expect(page.locator('[data-option="a"]')).toBeFocused();
+  await page.locator("[data-submit]").focus();
+  await page.keyboard.press("Enter");
+  console.log("U3.3 gameplay: Q answer submitted by keyboard");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect(page.locator(".educationtile-question")).toBeFocused();
+  await expect(page.locator("#gamesHub")).not.toHaveClass(/has-question/);
+  const boardReturnedAt=Date.now();
   await expect.poll(()=>page.locator('[data-position="1"]').getAttribute("data-state"),{timeout:10000}).toBe("available");
+  expect(Date.now()-boardReturnedAt).toBeGreaterThanOrEqual(4900);
+  await expect(page.locator('[data-position="1"]')).toBeFocused();
   await expect(page.locator('[data-position="1"]')).toHaveText("R");
   console.log("U3.3 gameplay: Q replacement completed");
 
