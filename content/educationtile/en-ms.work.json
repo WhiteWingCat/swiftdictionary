@@ -72,7 +72,7 @@
         {
           "id": "a",
           "learning_text": "Each of the players are ready.",
-          "translation_text": "Setiap pemain sudah bersedia."
+          "translation_text": "Setiap pemain sudah bersedia (ayat dengan kata kerja jamak)."
         },
         {
           "id": "b",
@@ -82,12 +82,12 @@
         {
           "id": "c",
           "learning_text": "Each players is ready.",
-          "translation_text": "Setiap pemain sudah bersedia."
+          "translation_text": "Setiap pemain bersedia (struktur tidak lengkap)."
         },
         {
           "id": "d",
           "learning_text": "Each of players are ready.",
-          "translation_text": "Setiap pemain sudah bersedia."
+          "translation_text": "Setiap daripada pemain sudah bersedia."
         }
       ],
       "correct_option_id": "b"
@@ -359,22 +359,22 @@
         {
           "id": "a",
           "learning_text": "is",
-          "translation_text": "ialah"
+          "translation_text": "ada (subjek tunggal)"
         },
         {
           "id": "b",
           "learning_text": "are",
-          "translation_text": "ialah"
+          "translation_text": "ada (subjek jamak)"
         },
         {
           "id": "c",
           "learning_text": "was",
-          "translation_text": "ialah"
+          "translation_text": "ada (bentuk lampau)"
         },
         {
           "id": "d",
           "learning_text": "be",
-          "translation_text": "ialah"
+          "translation_text": "kata kerja dasar"
         }
       ],
       "correct_option_id": "b"
@@ -627,10 +627,10 @@
       "difficulty": "intermediate",
       "topic": "English grammar",
       "answer_language_code": "en",
-      "prompt_learning": "By the time we arrived, the film {{blank}} already started.",
-      "prompt_translation": "Apabila kami tiba, filem itu sudah pun {{blank}}.",
-      "explanation_learning": "The past perfect “had started” shows that the film began before we arrived.",
-      "explanation_translation": "Past perfect “had started” menunjukkan filem bermula sebelum kami tiba.",
+      "prompt_learning": "The students were interested {{blank}} the science exhibition.",
+      "prompt_translation": "Para pelajar berminat {{blank}} pameran sains itu.",
+      "explanation_learning": "The adjective “interested” is followed by the preposition “in”.",
+      "explanation_translation": "Kata adjektif “interested” diikuti oleh kata sendi “in”.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -640,7 +640,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "had"
+        "in"
       ]
     },
     {
@@ -732,12 +732,12 @@
         {
           "id": "a",
           "learning_text": "She said that she is busy.",
-          "translation_text": "Dia berkata bahawa dia sibuk."
+          "translation_text": "Dia berkata bahawa dia sibuk (present tense)."
         },
         {
           "id": "b",
           "learning_text": "She said that she was busy.",
-          "translation_text": "Dia berkata bahawa dia sibuk."
+          "translation_text": "Dia berkata bahawa dia sibuk (past tense)."
         },
         {
           "id": "c",
@@ -747,7 +747,7 @@
         {
           "id": "d",
           "learning_text": "She said that she has busy.",
-          "translation_text": "Dia berkata bahawa dia sibuk."
+          "translation_text": "Dia berkata bahawa dia telah sibuk."
         }
       ],
       "correct_option_id": "b"
@@ -1020,22 +1020,22 @@
         {
           "id": "a",
           "learning_text": "have",
-          "translation_text": "mempunyai"
+          "translation_text": "mempunyai (bentuk dasar)"
         },
         {
           "id": "b",
           "learning_text": "has",
-          "translation_text": "mempunyai"
+          "translation_text": "mempunyai (orang ketiga tunggal)"
         },
         {
           "id": "c",
           "learning_text": "having",
-          "translation_text": "mempunyai"
+          "translation_text": "sedang mempunyai"
         },
         {
           "id": "d",
           "learning_text": "had have",
-          "translation_text": "mempunyai"
+          "translation_text": "telah mempunyai"
         }
       ],
       "correct_option_id": "b"
@@ -1350,22 +1350,22 @@
         {
           "id": "a",
           "learning_text": "play",
-          "translation_text": "bermain"
+          "translation_text": "bermain (bentuk dasar)"
         },
         {
           "id": "b",
           "learning_text": "plays",
-          "translation_text": "bermain"
+          "translation_text": "bermain (orang ketiga tunggal)"
         },
         {
           "id": "c",
           "learning_text": "playing",
-          "translation_text": "bermain"
+          "translation_text": "sedang bermain"
         },
         {
           "id": "d",
           "learning_text": "played",
-          "translation_text": "bermain"
+          "translation_text": "telah bermain"
         }
       ],
       "correct_option_id": "a"
@@ -1393,22 +1393,22 @@
         {
           "id": "a",
           "learning_text": "There are less mistakes today.",
-          "translation_text": "Terdapat kurang kesilapan hari ini."
+          "translation_text": "kurang (untuk kata nama tidak boleh dihitung)"
         },
         {
           "id": "b",
           "learning_text": "There are fewer mistakes today.",
-          "translation_text": "Terdapat kurang kesilapan hari ini."
+          "translation_text": "lebih sedikit (untuk kata nama boleh dihitung)"
         },
         {
           "id": "c",
           "learning_text": "There is fewer mistakes today.",
-          "translation_text": "Terdapat kurang kesilapan hari ini."
+          "translation_text": "ialah lebih sedikit (kata kerja tidak sepadan)"
         },
         {
           "id": "d",
           "learning_text": "There are fewest mistake today.",
-          "translation_text": "Terdapat kurang kesilapan hari ini."
+          "translation_text": "bilangan paling sedikit (kata nama tunggal tidak sepadan)"
         }
       ],
       "correct_option_id": "b"
@@ -1723,12 +1723,12 @@
         {
           "id": "a",
           "learning_text": "would catch",
-          "translation_text": "akan menaiki"
+          "translation_text": "akan menaiki (andaian)"
         },
         {
           "id": "b",
           "learning_text": "will catch",
-          "translation_text": "akan menaiki"
+          "translation_text": "akan menaiki (masa hadapan)"
         },
         {
           "id": "c",
@@ -2037,8 +2037,8 @@
       "difficulty": "intermediate",
       "topic": "English grammar",
       "answer_language_code": "en",
-      "prompt_learning": "Choose the correct sentence.",
-      "prompt_translation": "Pilih ayat yang betul.",
+      "prompt_learning": "Which sentence uses the uncountable noun “information” correctly?",
+      "prompt_translation": "Ayat manakah menggunakan kata nama tidak boleh dihitung “information” dengan betul?",
       "explanation_learning": "“Information” is an uncountable noun and does not normally take a plural “-s”.",
       "explanation_translation": "“Information” ialah kata nama tidak boleh dihitung dan biasanya tidak menerima akhiran jamak “-s”.",
       "source_kind": "educationtile_original",
@@ -2053,7 +2053,7 @@
         {
           "id": "a",
           "learning_text": "These informations are useful.",
-          "translation_text": "Maklumat ini berguna."
+          "translation_text": "Maklumat-maklumat ini adalah berguna."
         },
         {
           "id": "b",
@@ -2063,12 +2063,12 @@
         {
           "id": "c",
           "learning_text": "This informations are useful.",
-          "translation_text": "Maklumat ini berguna."
+          "translation_text": "Maklumat ini adalah berguna (bentuk jamak yang salah)."
         },
         {
           "id": "d",
           "learning_text": "These information is useful.",
-          "translation_text": "Maklumat ini berguna."
+          "translation_text": "Maklumat ini berguna (penentu jamak tidak sesuai)."
         }
       ],
       "correct_option_id": "b"
@@ -2383,12 +2383,12 @@
         {
           "id": "a",
           "learning_text": "which",
-          "translation_text": "yang"
+          "translation_text": "yang (merujuk benda)"
         },
         {
           "id": "b",
           "learning_text": "who",
-          "translation_text": "yang"
+          "translation_text": "yang (merujuk orang)"
         },
         {
           "id": "c",
