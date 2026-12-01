@@ -111,3 +111,10 @@ The workflow was deliberately expanded so future U3.2 validation executes the co
 ## Phase 7 release preparation
 
 The isolated feature branch is ready for final source/configuration review and owner review. No changes have been merged to production `main`, deployed to the production Cloudflare Pages project, or applied to production Supabase. README and What's New will be updated for the actual release. Do not merge, deploy or apply migrations without explicit approval.
+
+
+## Final Phase 7 source review
+
+Compared `perf/u3.2-feature-splitting` with production `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`. The feature branch is 361 commits ahead and 0 behind, with 65 changed files (22 runtime/application, 31 test, 7 workflow, 5 other assets/configuration). No Supabase migrations, environment files, credential files or secret-named files are changed. Non-main Cloudflare Pages builds route to the approved staging Supabase project; generated Supabase config is no-store. No PR is open.
+
+README and What's New have not been changed before release. Recommend a squash merge if the owner approves integration, keeping the many isolated development commits out of the main production history. Phase 7 preparation is complete, but no PR, main merge, production deployment or production Supabase operation has been performed. Explicit owner approval is required before those actions.
