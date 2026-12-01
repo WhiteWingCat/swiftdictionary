@@ -799,3 +799,17 @@ Exact audit, security observations and next steps: docs/conversation-archive/202
 - No Production DB, `main` or production deployment changes. Full automated Phase 3/4 frontend regression passed (run `46656722173`); real authenticated staging gameplay and owner review remain outstanding.
 
 Owner review should now be performed in the preview, using visible question IDs to report individual content issues. Phase 4 must not be marked fully complete or content promoted until feedback and explicit approval are recorded.
+
+## 27. Staging preview deployed — 2026-12-01
+
+**Ready for owner-led human linguistic/pedagogical review.** Human review is intended to happen in the staging preview; it does not block providing the preview. All 720 questions remain pending and unapproved.
+
+- Draft PR: [#29](https://github.com/WhiteWingCat/swiftdictionary/pull/29), head `eabf2602415a9e2ddf12fa51673e49814467bd90`, not merged.
+- Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev ; immutable deployment: https://fff0eb9a.swiftdictionary.pages.dev.
+- Cloudflare Pages deployment succeeded. Full frontend regression passed in [run 46656722173](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46656722173); content validation passed in [run 46645132124](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46645132124).
+- Staging contains 720 preview/pending rows, zero approved. All six pairs have 30 each of Q/T/L/B and 10 per difficulty/type. Source revision provenance and deterministic topic IDs are intact.
+- `build.sh` pins non-main Pages builds to staging, validates production configuration separately, and prunes `ops/` plus `content/educationtile/` so draft answer keys and seed SQL are not public assets.
+- Games UI labels the content as pending-review staging preview and displays question IDs. No content is auto-approved.
+- No production DB, `main`, production deployment or Workers deployment changes.
+
+Owner validation now proceeds in the deployed preview; retain PR #29 as draft until review and release authorization. Full checklist: docs/conversation-archive/2026-12-01-u3-3-staging-preview-ready.md.
