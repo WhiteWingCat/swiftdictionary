@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.2",
+  "content_version": "u33-et-en-ms-work-0.3",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
+  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -664,6 +664,337 @@
       },
       "accepted_answers": [
         "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct preposition: The cat is hiding ___ the bed.",
+      "prompt_translation": "Pilih kata sendi yang betul: The cat is hiding ___ the bed.",
+      "explanation_learning": "“Under” indicates a position below the bed.",
+      "explanation_translation": "“Under” menunjukkan kedudukan di bawah katil.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "under",
+          "translation_text": "di bawah"
+        },
+        {
+          "id": "b",
+          "learning_text": "between",
+          "translation_text": "di antara"
+        },
+        {
+          "id": "c",
+          "learning_text": "across",
+          "translation_text": "merentasi"
+        },
+        {
+          "id": "d",
+          "learning_text": "during",
+          "translation_text": "semasa"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct reported speech: “I am busy,” she said.",
+      "prompt_translation": "Pilih bentuk reported speech yang betul bagi “I am busy,” she said.",
+      "explanation_learning": "The present tense normally shifts back to the past in this reported statement: “was”.",
+      "explanation_translation": "Dalam reported speech ini, present tense biasanya berubah kepada past tense, iaitu “was”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She said that she is busy.",
+          "translation_text": "Dia berkata bahawa dia sibuk."
+        },
+        {
+          "id": "b",
+          "learning_text": "She said that she was busy.",
+          "translation_text": "Dia berkata bahawa dia sibuk."
+        },
+        {
+          "id": "c",
+          "learning_text": "She said that I was busy.",
+          "translation_text": "Dia berkata bahawa saya sibuk."
+        },
+        {
+          "id": "d",
+          "learning_text": "She said that she has busy.",
+          "translation_text": "Dia berkata bahawa dia sibuk."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which term describes a statement that appears self-contradictory but may reveal a truth?",
+      "prompt_translation": "Istilah manakah menerangkan pernyataan yang kelihatan bercanggah dengan dirinya tetapi mungkin mengungkapkan kebenaran?",
+      "explanation_learning": "A paradox contains an apparent contradiction that can prompt deeper thought.",
+      "explanation_translation": "Paradox mengandungi percanggahan yang kelihatan nyata tetapi boleh mendorong pemikiran lebih mendalam.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "paradox",
+          "translation_text": "paradoks"
+        },
+        {
+          "id": "b",
+          "learning_text": "analogy",
+          "translation_text": "analogi"
+        },
+        {
+          "id": "c",
+          "learning_text": "anecdote",
+          "translation_text": "anekdot"
+        },
+        {
+          "id": "d",
+          "learning_text": "euphemism",
+          "translation_text": "eufemisme"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Bigger” is the comparative form of “big”.",
+      "prompt_translation": "“Bigger” ialah bentuk comparative bagi “big”.",
+      "explanation_learning": "For a one-syllable adjective like “big”, the comparative is usually formed with “-er”.",
+      "explanation_translation": "Bagi kata adjektif satu suku kata seperti “big”, bentuk comparative biasanya dibina dengan “-er”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The modal verb “must” can express a strong obligation.",
+      "prompt_translation": "Kata kerja modal “must” boleh menyatakan kewajipan yang kuat.",
+      "explanation_learning": "“Must” is commonly used to express strong obligation or necessity.",
+      "explanation_translation": "“Must” lazim digunakan untuk menyatakan kewajipan atau keperluan yang kuat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal English, a subjunctive clause after “recommend” may use the base form of the verb.",
+      "prompt_translation": "Dalam bahasa Inggeris formal, klausa subjunctive selepas “recommend” boleh menggunakan bentuk dasar kata kerja.",
+      "explanation_learning": "For example, “They recommended that he attend the meeting” uses the base form “attend”.",
+      "explanation_translation": "Contohnya, “They recommended that he attend the meeting” menggunakan bentuk dasar “attend”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: mo＿ey (used to pay for things).",
+      "prompt_translation": "Lengkapkan perkataan: mo＿ey (digunakan untuk membayar sesuatu).",
+      "explanation_learning": "The missing letter is “n”, forming “money”.",
+      "explanation_translation": "Huruf yang hilang ialah “n”, lalu membentuk “money” (wang).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "money"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: res＿onsible (having a duty to deal with something).",
+      "prompt_translation": "Lengkapkan perkataan: res＿onsible (mempunyai tanggungjawab mengurus sesuatu).",
+      "explanation_learning": "The missing letter is “p”, forming “responsible”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “responsible” (bertanggungjawab).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "responsible"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: in＿erent (existing as a natural or permanent part).",
+      "prompt_translation": "Lengkapkan perkataan: in＿erent (wujud sebagai sebahagian semula jadi atau kekal).",
+      "explanation_learning": "The missing letter is “h”, forming “inherent”.",
+      "explanation_translation": "Huruf yang hilang ialah “h”, lalu membentuk “inherent” (semula jadi atau sedia ada).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "inherent"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "We use an umbrella when it {{blank}}.",
+      "prompt_translation": "Kita menggunakan payung apabila {{blank}}.",
+      "explanation_learning": "“Rains” completes the third-person singular present-tense sentence.",
+      "explanation_translation": "“Rains” melengkapkan ayat present tense bagi subjek orang ketiga tunggal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rains"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The manager asked us {{blank}} the report by Friday.",
+      "prompt_translation": "Pengurus meminta kami {{blank}} laporan itu sebelum hari Jumaat.",
+      "explanation_learning": "The verb “ask” can be followed by an object and a to-infinitive: “to finish”.",
+      "explanation_translation": "Kata kerja “ask” boleh diikuti objek dan to-infinitive: “to finish”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to finish"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Although the proposal was popular, the board remained {{blank}} and requested further evidence.",
+      "prompt_translation": "Walaupun cadangan itu popular, lembaga tersebut kekal {{blank}} dan meminta bukti tambahan.",
+      "explanation_learning": "“Sceptical” means not easily convinced and requiring evidence.",
+      "explanation_translation": "“Sceptical” bermaksud tidak mudah diyakinkan dan memerlukan bukti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sceptical",
+        "skeptical"
       ]
     }
   ]
