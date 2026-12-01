@@ -4,7 +4,9 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKey:null};
+const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
+const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
@@ -31,29 +33,83 @@ async function showFlashcards(){if(window.SWIFT_LANGUAGE_REGISTRY?.supports(type
 function showHub(){originalDeactivate?.();state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 back.addEventListener("click",showHub);
 async function loadHub(){
- if(!(typeof currentUser!=="undefined"?currentUser:window.currentUser)){state.overview=null;state.recent=[];renderHub();return;}
- state.busy=true;renderHub();
- try{const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);state.overview=o||{};state.recent=r?.items||o?.recent||[];const active=await call("get_my_active_educationtile_game");if(active){state.session=active;state.view="educationtile";const open=active.tiles?.find(t=>t.state==="question_open");if(open){state.activePosition=open.position;state.question={...(open.question||{}),attempt_token:open.attempt_token,position:open.position};}renderGame();}else showHub();}
- catch(e){state.notice=e.message||"Games could not be loaded.";showHub();}finally{state.busy=false;}
+ const accountId=activeUserId();
+ if(!accountId){
+  state.overview=null;state.recent=[];state.session=null;state.question=null;state.feedback=null;
+  state.busy=false;state.notice="";state.view="hub";state.pendingReplacementKey=null;renderHub();return;
+ }
+ state.busy=true;state.notice="";renderHub();
+ try{
+  const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);
+  if(activeUserId()!==accountId)return;
+  state.overview=o||{};state.recent=r?.items||o?.recent||[];
+  const active=await call("get_my_active_educationtile_game");
+  if(activeUserId()!==accountId)return;
+  if(active){
+   state.session=active;state.view="educationtile";
+   const open=active.tiles?.find(t=>t.state==="question_open");
+   if(open){state.activePosition=open.position;state.question={...(open.question||{}),attempt_token:open.attempt_token,position:open.position};}
+   else{state.question=null;const pending=active.tiles?.find(t=>t.state==="correct_waiting_replacement");if(pending)void resumePendingReplacement(active,pending,accountId);}
+   renderGame();
+  }else{
+   state.session=null;state.question=null;state.feedback=null;state.view="hub";renderHub();
+  }
+ }catch(e){
+  if(activeUserId()!==accountId)return;
+  state.notice=e.message||"Games could not be loaded.";state.view="hub";renderHub();
+ }finally{
+  if(activeUserId()===accountId){state.busy=false;if(state.view==="educationtile")renderGame();else renderHub();}
+ }
+}
+async function resumePendingReplacement(session,tile,accountId){
+ const key=session.session_id+":"+tile.position;
+ if(state.pendingReplacementKey===key)return;
+ state.pendingReplacementKey=key;
+ const answeredAt=Date.parse(tile.answered_at||"");
+ const elapsed=Number.isFinite(answeredAt)?Math.max(0,Date.now()-answeredAt):0;
+ try{
+  await delay(Math.max(0,5100-elapsed));
+  if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
+  const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
+  if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
+  Object.assign(tile,replacement);renderGame();
+ }catch(e){
+  if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";renderGame();}
+ }finally{if(state.pendingReplacementKey===key)state.pendingReplacementKey=null;}
 }
 function renderHub(){
  if(state.view!=="hub")return;hub.hidden=false;app.hidden=true;back.hidden=true;
  const a=state.overview?.allowance||{},used=Number(a.used_count??a.used??0),limit=Number(a.daily_limit??3),remaining=Number(a.remaining??Math.max(0,limit-used));
+ const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!!state.session||(signedIn&&ready&&remaining>0);
+ const readiness=state.overview?.educationtile||{};
+ const readinessMessage=readiness.available===true
+  ? (ready?"":"This difficulty is not ready for this language pair yet. Choose another difficulty when it becomes available.")
+  : "EducationTile is being prepared for this language pair. It will become playable after the reviewed Q, T, L and B question bank is ready.";
  hub.innerHTML='<section class="games-hero"><div><p class="eyebrow">YOUR GAME SPACE</p><h2>Games</h2><p>Build vocabulary through focused recall and interactive challenges.</p></div><div class="games-allowance">Daily Games: '+esc(used)+' / '+esc(limit)+' · '+esc(remaining)+' remaining</div></section>'+
+ (state.busy?'<p role="status">Loading your Games…</p>':'')+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<section class="games-activity-grid" aria-label="Available games"><article class="games-card"><div aria-hidden="true" style="font-size:2rem">🗂️</div><h3>Flashcards</h3><p>Practise word, definition, translation and sentence recall using your selected course.</p><button type="button" data-action="flashcards" '+(window.SWIFT_LANGUAGE_REGISTRY?.supports(typeof course!=="undefined"?course:"en","flashcards")===false?'disabled':'')+'>Play Flashcards</button></article>'+
- '<article class="games-card"><div aria-hidden="true" style="font-size:2rem">🟦</div><h3>EducationTile</h3><p>Reveal question tiles, build successful rounds and avoid five mistakes. No timer.</p><label for="educationtileMode">Difficulty</label><select id="educationtileMode"><option value="beginner">Beginner · 10 rounds</option><option value="intermediate">Intermediate · 15 rounds</option><option value="advanced">Advanced · 20 rounds</option><option value="endless">Endless · up to 100 rounds</option></select><button type="button" data-action="educationtile" '+(!state.session&&remaining<=0||!(typeof currentUser!=="undefined"?currentUser:window.currentUser)?'disabled':'')+'>'+(state.session?'Resume EducationTile':'Start EducationTile')+'</button></article></section>'+
+ '<article class="games-card"><div aria-hidden="true" style="font-size:2rem">🟦</div><h3>EducationTile</h3><p>Reveal question tiles, build successful rounds and avoid five mistakes. No timer.</p><label for="educationtileMode">Difficulty</label><select id="educationtileMode"><option value="beginner" '+(state.mode==="beginner"?"selected":"")+'>Beginner · 10 rounds</option><option value="intermediate" '+(state.mode==="intermediate"?"selected":"")+'>Intermediate · 15 rounds</option><option value="advanced" '+(state.mode==="advanced"?"selected":"")+'>Advanced · 20 rounds</option><option value="endless" '+(state.mode==="endless"?"selected":"")+'>Endless · up to 100 rounds</option></select><button type="button" data-action="educationtile" '+(!canStart?'disabled':'')+'>'+(state.session?'Resume EducationTile':ready?'Start EducationTile':'Coming soon')+'</button>'+(readinessMessage?'<p class="educationtile-status" role="status">'+esc(readinessMessage)+'</p>':'')+'</article></section>'+
  '<section class="games-recent"><h3>Recent Games</h3><div class="games-recent-list">'+(state.recent.length?state.recent.map(x=>'<article class="games-recent-row"><div><strong>'+(x.game==="educationtile"?"EducationTile":"Flashcards")+' · '+esc(modeLabel(x.mode))+'</strong><small>'+esc(x.completed_at||x.started_at||"")+' · '+esc(x.rounds??0)+' rounds · '+esc(x.status)+'</small></div>'+(x.game==="educationtile"?'<button type="button" class="games-action" data-review="'+esc(x.session_id)+'">Review</button>':'<button type="button" class="games-action" data-flashcard-review="'+esc(x.session_id)+'">Review</button>')+'</article>').join(""):'<p class="educationtile-status">Completed games will appear here.</p>')+'</div></section>';
  hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",showFlashcards);
  hub.querySelectorAll("[data-flashcard-review]").forEach(b=>b.addEventListener("click",async()=>{await showFlashcards();await window.SwiftDictionaryFlashcards?.reviewGame?.(b.dataset.flashcardReview);}));
- hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){renderGame();return;}startGame($("#educationtileMode",hub)?.value||"beginner");});
+ hub.querySelector("#educationtileMode")?.addEventListener("change",event=>{state.mode=event.target.value;renderHub();});
+ hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){renderGame();return;}startGame($("#educationtileMode",hub)?.value||state.mode);});
  hub.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>openReview(b.dataset.review)));
 }
 async function startGame(mode){
- if(state.busy)return;state.busy=true;state.notice="";renderHub();
- try{state.session=await call("start_my_educationtile_game",{p_mode:mode});state.mode=mode;state.view="educationtile";renderGame();}
- catch(e){state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();}
- finally{state.busy=false;if(state.session)renderGame();}
+ if(state.busy)return;
+ const accountId=activeUserId();
+ if(!accountId||!educationtileReady(mode)){state.notice="EducationTile is not ready for this course, translation and difficulty yet.";renderHub();return;}
+ state.busy=true;state.notice="";renderHub();
+ try{
+  const session=await call("start_my_educationtile_game",{p_mode:mode});
+  if(activeUserId()!==accountId)return;
+  state.session=session;state.mode=mode;state.view="educationtile";renderGame();
+ }catch(e){
+  if(activeUserId()!==accountId)return;
+  state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();
+ }finally{if(activeUserId()===accountId){state.busy=false;if(state.session)renderGame();else renderHub();}}
 }
 function renderGame(){
  const s=state.session;if(!s)return;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
@@ -93,40 +149,69 @@ function confirmAbandon(){
  });
 }
 async function present(position){
- if(state.busy||state.question)return;state.busy=true;state.activePosition=position;renderGame();
- try{const q=await call("present_my_educationtile_question",{p_session_id:state.session.session_id,p_position:position});if(q.status==="technical_stop"){state.session=null;state.question=null;state.notice="The approved question pool ran out. This session ended without a win/loss or allowance charge.";state.view="hub";await loadHub();return;}state.question=q;state.answerText="";state.answerChoice=null;state.answerBoolean=null;}
- catch(e){state.notice=e.message||"Question could not be loaded.";}finally{state.busy=false;renderGame();}
+ if(state.busy||state.question||!state.session)return;
+ const accountId=activeUserId(),sessionId=state.session.session_id;
+ state.busy=true;state.activePosition=position;renderGame();
+ try{
+  const q=await call("present_my_educationtile_question",{p_session_id:sessionId,p_position:position});
+  if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
+  if(q.status==="technical_stop"){state.session=null;state.question=null;state.notice="The approved question pool ran out. This session ended without a win/loss or allowance charge.";state.view="hub";await loadHub();return;}
+  state.question=q;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
+ }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId)state.notice=e.message||"Question could not be loaded.";}
+ finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;renderGame();}}
 }
 async function submitAnswer(){
- if(state.busy||!state.question)return;const q=state.question;let answer;
+ if(state.busy||!state.question||!state.session)return;
+ const accountId=activeUserId(),sessionId=state.session.session_id;
+ const q=state.question;let answer;
  if(q.question_type==="Q"){if(!state.answerChoice){state.notice="Choose an answer first.";renderGame();return;}answer={option_id:state.answerChoice};}
  else if(q.question_type==="T"){if(state.answerBoolean===null){state.notice="Choose True or False first.";renderGame();return;}answer={value:state.answerBoolean};}
  else{if(!state.answerText.trim()){state.notice="Enter an answer first.";renderGame();return;}answer={text:state.answerText.trim()};}
  state.busy=true;renderGame();
  try{
-  const result=await call("submit_my_educationtile_answer",{p_session_id:state.session.session_id,p_position:state.activePosition,p_attempt_token:q.attempt_token,p_answer:answer});
+  const result=await call("submit_my_educationtile_answer",{p_session_id:sessionId,p_position:state.activePosition,p_attempt_token:q.attempt_token,p_answer:answer});
+  if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
   state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));if(tile)tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";
   state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};renderGame();
   await delay(650);state.question=null;state.feedback=null;renderGame();
   if(result.status==="won"||result.status==="lost"){await terminal(result.status);return;}
-  if(result.is_correct){await delay(5100);const replacement=await call("replace_my_educationtile_tile",{p_session_id:state.session.session_id,p_position:state.activePosition});Object.assign(tile,replacement);renderGame();}
- }catch(e){state.notice=e.message||"Your answer could not be submitted.";renderGame();}finally{state.busy=false;if(state.session)renderGame();}
+  if(result.is_correct){
+   const key=sessionId+":"+state.activePosition;state.pendingReplacementKey=key;
+   await delay(5100);
+   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
+   const replacement=await call("replace_my_educationtile_tile",{p_session_id:sessionId,p_position:state.activePosition});
+   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
+   Object.assign(tile,replacement);state.pendingReplacementKey=null;renderGame();
+  }
+ }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";renderGame();}}
+ finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.session)renderGame();}}
 }
 async function terminal(status){
+ const accountId=activeUserId(),sessionId=state.session?.session_id;
  state.busy=true;renderGame();const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="status"><p class="eyebrow">EDUCATIONTILE</p><h2>Game Over!</h2><p>'+(status==="won"?"You won the game.":"The board has reached five mistakes.")+'</p></section>';document.body.append(overlay);await delay(1100);
- try{state.review=await call("get_my_educationtile_game_review",{p_session_id:state.session.session_id});}catch(e){state.notice=e.message||"Result details could not be loaded.";}
+ try{state.review=await call("get_my_educationtile_game_review",{p_session_id:sessionId});}catch(e){if(activeUserId()===accountId)state.notice=e.message||"Result details could not be loaded.";}
+ if(activeUserId()!==accountId||state.session?.session_id!==sessionId){overlay.remove();return;}
  overlay.remove();state.busy=false;showResult(status);
 }
 function showResult(status){
  const r=state.review||{},overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true" aria-labelledby="etResultTitle"><p class="eyebrow">SESSION SUMMARY</p><h2 id="etResultTitle">'+(status==="won"?"Victory!":"Game Over")+'</h2><p>'+esc(modeLabel(r.mode||state.mode))+' · '+esc(r.successful_rounds??0)+' successful rounds · '+esc(r.mistake_count??0)+' mistakes</p><p>'+esc(r.elapsed_seconds??"—")+' seconds played</p><button type="button" class="games-action">Return to Games</button></section>';document.body.append(overlay);overlay.querySelector("button").addEventListener("click",()=>{overlay.remove();state.session=null;state.question=null;state.review=null;state.view="hub";loadHub();});
 }
 async function openReview(id){
- try{const r=await call("get_my_educationtile_game_review",{p_session_id:id}),overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);overlay.querySelector("[data-close]").addEventListener("click",()=>overlay.remove());}
+ const accountId=activeUserId();
+ try{const r=await call("get_my_educationtile_game_review",{p_session_id:id});if(activeUserId()!==accountId)return;const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);overlay.querySelector("[data-close]").addEventListener("click",()=>overlay.remove());}
  catch(e){state.notice=e.message||"Review could not be loaded.";renderHub();}
 }
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){const api=window.SwiftDictionaryFlashcards;api.activate=()=>{if(state.view==="flashcards")originalActivate?.();else showHub();};api.openEducationTileReview=openReview;}
 window.SwiftDictionaryGames=Object.freeze({refresh:loadHub,reviewEducationTile:openReview});
-if(typeof currentUser!=="undefined"?currentUser:window.currentUser)void loadHub();else renderHub();
+window.addEventListener("swift-auth-updated",()=>{
+ state.session=null;state.question=null;state.feedback=null;state.review=null;state.overview=null;state.recent=[];
+ state.notice="";state.busy=false;state.view="hub";state.activePosition=null;state.pendingReplacementKey=null;
+ if(!page.hidden)void loadHub();else renderHub();
+});
+window.addEventListener("swiftdictionary:course-changed",()=>{
+ if(state.view==="hub"&&!page.hidden)void loadHub();
+});
+if(activeUserId())void loadHub();else renderHub();
 })();
