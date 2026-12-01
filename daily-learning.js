@@ -376,6 +376,7 @@
   let selectedDailyTab = "daily_topic";
   let snapshot = { timezone:"UTC", day:"", plan:"free", limits:{}, completed:{}, completedToday:[], openSessions:[], dailyResults:[], content:{} };
   let readerState = null;
+  let readerStateUserId = null;
   let loadSequence = 0;
   let preferenceListenersReady = false;
   let dailyResetTimer = null;
@@ -1180,6 +1181,7 @@
         reader.setAttribute("aria-hidden","true");
         reader.innerHTML="";
         readerState=null;
+        readerStateUserId=null;
         document.body.style.overflow="";
       }
       byId("dailyLearningStatus").textContent = error.message || "The activity could not be opened. Please try again.";
@@ -1209,6 +1211,7 @@
     reader.removeAttribute("aria-hidden");
     document.body.style.overflow = "hidden";
     readerState = existingState || { activityType,content,session,firstTry:(content.questions || []).map(() => null),passed:(content.questions || []).map(() => false),attempts:(content.questions || []).map(() => 0),lastChecked:(content.questions || []).map(() => null),incorrectAttemptCount:0,retryCount:0 };
+    readerStateUserId = currentUser?.id || null;
     const closeButton = '<button type="button" class="icon-button" data-daily-close aria-label="' + esc(dailyUi("Close activity","关闭活动")) + '">×</button>';
     let html = "";
     if (isDiscovery) {
@@ -1349,6 +1352,7 @@
     reader.classList.add("closing");
     reader.setAttribute("aria-hidden","true");
     readerState=null;
+    readerStateUserId=null;
     document.body.style.overflow="";
     const closeDelay = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 500;
     window.setTimeout(()=>{
@@ -1473,6 +1477,10 @@
     if (!byId("dailyLearningPage")) return;
     try {
       await loadDailyData();
+      if (location.hash === "#lessons" && readerState && readerStateUserId === (currentUser?.id || null)) {
+        const reader = byId("dailyActivityReader");
+        if (reader?.hidden) renderReader(readerState.activityType,readerState.content,readerState.session,readerState);
+      }
     } catch (error) {
       const message = String(error.message || "");
       const needsServerUpdate = /PGRST202|PGRST204|PGRST205|42703|42P01|does not exist|schema cache/i.test(message);
@@ -1707,6 +1715,18 @@
       bindPreferenceControls();
       window.addEventListener("swift-auth-updated",() => {
       const userId = currentUser?.id || null;
+      if (readerState && readerStateUserId !== userId) {
+        const reader = byId("dailyActivityReader");
+        if (reader) {
+          reader.hidden = true;
+          reader.classList.remove("open","closing");
+          reader.setAttribute("aria-hidden","true");
+          reader.innerHTML = "";
+        }
+        readerState = null;
+        readerStateUserId = null;
+        document.body.style.overflow = "";
+      }
       if (!userId) clearDailyResetTimer();
       if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
         window.__swiftDailyLearningHydratedFor = userId;
@@ -1730,6 +1750,13 @@
   function deactivateDailyLearning() {
     dailyPageObserver?.disconnect();
     dailyPageObserver = null;
+    const reader = byId("dailyActivityReader");
+    if (reader && !reader.hidden) {
+      reader.hidden = true;
+      reader.classList.remove("open","closing");
+      reader.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
   }
 
 })();
