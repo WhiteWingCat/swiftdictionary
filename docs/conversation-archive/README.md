@@ -353,3 +353,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 - [2026-11-30 — U3.2 Phase 2 feature-level code splitting and validation](2026-11-30-u3-2-phase-2-feature-splitting.md) — records the isolated feature-loader implementation, 115 passing browser tests, 191 passing architecture/content tests, repeated Lighthouse preview results, layout-shift and memory diagnostics, and the remaining Phase 3 language-data lazy-loading work.
 - [2026-11-30 — U3.2 Phase 1 application-shell and module-boundary design](2026-11-30-u3-2-phase-1-architecture.md) — records the evidence-based shared-shell/feature map, classic-script compatibility constraints, lazy-loading lifecycle, retry/rollback contract, privacy boundaries and Phase 2/3 acceptance matrix.
+
+
+- [2026-12-01 — U3.2 release preparation and standing performance rules](2026-12-01-u3-2-release-preparation-and-standing-performance-rules.md) — records the owner's approval to merge U3.2, the new highest-priority MDR reading order, reusable performance requirements for Japanese/Korean/Wordmine and later expansions, final runtime/layout diagnostics, full test evidence and the frontend-only/no-Supabase-migration release boundary.
