@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.4",
+  "content_version": "u33-et-zh-ms-work-0.5",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -1325,6 +1325,336 @@
       },
       "accepted_answers": [
         "职责"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“医院”是人们通常去哪里看病的地方？",
+      "prompt_translation": "“医院”通常是人们去哪里看病的地方？",
+      "explanation_learning": "医院是提供医疗诊断和治疗服务的地方。",
+      "explanation_translation": "医院 ialah tempat yang menyediakan diagnosis dan rawatan perubatan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "医院",
+          "translation_text": "hospital"
+        },
+        {
+          "id": "b",
+          "learning_text": "市场",
+          "translation_text": "pasar"
+        },
+        {
+          "id": "c",
+          "learning_text": "银行",
+          "translation_text": "bank"
+        },
+        {
+          "id": "d",
+          "learning_text": "公园",
+          "translation_text": "taman"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的趋向补语：请把这本书拿___。",
+      "prompt_translation": "Pilih pelengkap arah yang betul: 请把这本书拿___。",
+      "explanation_learning": "“过来” indicates movement towards the speaker.",
+      "explanation_translation": "“过来” menunjukkan pergerakan menuju ke arah penutur.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "过去",
+          "translation_text": "pergi ke sana"
+        },
+        {
+          "id": "b",
+          "learning_text": "过来",
+          "translation_text": "datang ke sini"
+        },
+        {
+          "id": "c",
+          "learning_text": "出去",
+          "translation_text": "keluar"
+        },
+        {
+          "id": "d",
+          "learning_text": "下来",
+          "translation_text": "turun"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“他的论证缺乏充分依据。”这里的“依据”最接近什么含义？",
+      "prompt_translation": "Apakah maksud “依据” yang paling hampir dalam ayat ini?",
+      "explanation_learning": "“依据”指支持判断或结论的事实、理由或材料。",
+      "explanation_translation": "“依据” merujuk kepada fakta, alasan atau bahan yang menyokong penilaian atau kesimpulan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "根据",
+          "translation_text": "asas atau bukti"
+        },
+        {
+          "id": "b",
+          "learning_text": "愿望",
+          "translation_text": "hasrat"
+        },
+        {
+          "id": "c",
+          "learning_text": "结果",
+          "translation_text": "hasil"
+        },
+        {
+          "id": "d",
+          "learning_text": "态度",
+          "translation_text": "sikap"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“苹果”是一种水果。",
+      "prompt_translation": "“苹果” ialah sejenis buah.",
+      "explanation_learning": "“苹果” means apple.",
+      "explanation_translation": "“苹果” bermaksud epal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“除了他以外，其他人都到了”表示只有他没有到。",
+      "prompt_translation": "Ayat “除了他以外，其他人都到了” bermaksud hanya dia yang belum tiba.",
+      "explanation_learning": "“除了……以外” excludes him from the group described as having arrived.",
+      "explanation_translation": "“除了……以外” mengecualikan dirinya daripada kumpulan yang telah tiba.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不免”与“避免”在所有语境中都可以互换。",
+      "prompt_translation": "“不免” dan “避免” boleh saling menggantikan dalam semua konteks.",
+      "explanation_learning": "“不免” means cannot help but or inevitably, while “避免” means to avoid.",
+      "explanation_translation": "“不免” bermaksud tidak dapat dielakkan, manakala “避免” bermaksud mengelakkan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：火＿（用来照明或取暖的燃烧现象）",
+      "prompt_translation": "Lengkapkan perkataan: 火＿ (fenomena pembakaran untuk pencahayaan atau pemanasan).",
+      "explanation_learning": "缺少的汉字是“焰”，组成“火焰”。",
+      "explanation_translation": "Aksara yang hilang ialah “焰”, lalu membentuk “火焰” (nyalaan api).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "焰"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：信＿（值得相信的程度或性质）",
+      "prompt_translation": "Lengkapkan perkataan: 信＿ (tahap atau sifat yang boleh dipercayai).",
+      "explanation_learning": "缺少的汉字是“赖”，组成“信赖”。",
+      "explanation_translation": "Aksara yang hilang ialah “赖”, lalu membentuk “信赖” (kepercayaan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "赖"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：相＿性（两个事物之间能够协调或共存的性质）",
+      "prompt_translation": "Lengkapkan perkataan: 相＿性 (sifat dua perkara yang boleh diselaraskan atau wujud bersama).",
+      "explanation_learning": "缺少的汉字是“容”，组成“相容性”。",
+      "explanation_translation": "Aksara yang hilang ialah “容”, lalu membentuk “相容性” (keserasian atau kesalingserasian).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "容"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天乘公共汽车去{{blank}}。",
+      "prompt_translation": "Saya menaiki bas awam ke {{blank}} setiap hari.",
+      "explanation_learning": "“学校” is a common destination for a student.",
+      "explanation_translation": "“学校” ialah destinasi biasa bagi seorang pelajar.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "学校"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这家餐厅的服务很好，价格{{blank}}很合理。",
+      "prompt_translation": "Perkhidmatan restoran ini sangat baik dan harganya juga sangat berpatutan.",
+      "explanation_learning": "“也” adds another positive point to the statement.",
+      "explanation_translation": "“也” menambahkan satu lagi perkara positif dalam pernyataan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "也"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "在评估项目风险时，必须充分考虑各种潜在的{{blank}}。",
+      "prompt_translation": "Semasa menilai risiko projek, pelbagai {{blank}} yang berpotensi mesti dipertimbangkan sepenuhnya.",
+      "explanation_learning": "“后果” refers to consequences that may follow from an action or event.",
+      "explanation_translation": "“后果” merujuk kepada akibat yang mungkin timbul daripada tindakan atau peristiwa.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "后果"
       ]
     }
   ]
