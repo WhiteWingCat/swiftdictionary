@@ -2822,9 +2822,10 @@
     function renderDashboardAllowanceBars(plan,limits,usageRows,timezone,personalLessonExemption) {
       const host=document.getElementById("dashboardAllowanceBars");
       if(!host)return;
-      const types=["lesson","daily_topic","daily_application","daily_discovery","daily_revision","quiz","flashcard"];
+      const types=["lesson","daily_topic","daily_application","daily_discovery","daily_revision","quiz","games"];
       const taskText={
         lesson:maximum=>"Complete "+maximum+" of any permanent lessons today.",
+        games:maximum=>"Complete "+maximum+" Flashcards or EducationTile games today.",
         daily_topic:()=>"Complete Daily Topic of any course.",
         daily_application:()=>"Complete Daily Application of any course.",
         daily_discovery:()=>"Complete Daily Discovery of any course.",
@@ -3139,8 +3140,8 @@
           const label=registeredLanguage ? escapeHTML(code==="zh" ? registeredLanguage.nativeName : registeredLanguage.name) : escapeHTML(code||"English");
           return '<div class="active-language-row"><strong>'+label+'</strong><span>'+escapeHTML(relativeLastActive(stamp))+'</span></div>';
         }).join("") : "No completed learning activity recorded yet.";
-        const counts=Object.fromEntries(types.map(type=>[type,completedActivity.filter(row=>row.activity_type===type).length]));
-        const activityLabels={lesson:"Permanent lessons",quiz:"Quiz",flashcard:"Flashcards",daily_topic:"Daily Topic",daily_application:"Daily Application",daily_discovery:"Daily Discovery",daily_revision:"Daily Revision"};
+        const counts=Object.fromEntries(types.map(type=>[type,type==="games"?completedActivity.filter(row=>["flashcard","educationtile"].includes(row.activity_type)).length:completedActivity.filter(row=>row.activity_type===type).length]));
+        const activityLabels={lesson:"Permanent lessons",quiz:"Quiz",games:"Games",daily_topic:"Daily Topic",daily_application:"Daily Application",daily_discovery:"Daily Discovery",daily_revision:"Daily Revision"};
         const maxCount=Math.max(1,...Object.values(counts));
         const progressHost=document.getElementById("progressDetails");
         progressHost.classList.remove("muted-note"); progressHost.classList.add("activity-overview");
@@ -3152,10 +3153,10 @@
           ...(!quizAvailabilityQ.error&&Number.isInteger(Number(quizAvailabilityQ.data?.allowance?.used_count))
             ? [{activity_type:"quiz",used_count:Number(quizAvailabilityQ.data.allowance.used_count)}] : []),
           ...(!flashcardAllowanceQ.error&&Number.isInteger(Number(flashcardAllowanceQ.data?.used_count))
-            ? [{activity_type:"flashcard",used_count:Number(flashcardAllowanceQ.data.used_count)}] : [])
+            ? [{activity_type:"games",used_count:Number(flashcardAllowanceQ.data.used_count)}] : [])
         ];
         const dashboardAllowanceUsageRows = Array.isArray(allowanceUsageRows)
-          ? [...allowanceUsageRows.filter(row=>!["quiz","flashcard"].includes(row.activity_type)),...fallbackAllowanceRows]
+          ? [...allowanceUsageRows.filter(row=>!["quiz","games","flashcard","educationtile"].includes(row.activity_type)),...fallbackAllowanceRows]
           : (fallbackAllowanceRows.length ? fallbackAllowanceRows : null);
         renderDashboardAllowanceBars(plan,limits,dashboardAllowanceUsageRows,tz,personalTestAccess);
         const flashcardData=flashcardDataQ.error?null:(flashcardDataQ.data||{});
