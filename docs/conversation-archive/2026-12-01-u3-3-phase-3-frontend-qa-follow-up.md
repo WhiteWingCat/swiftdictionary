@@ -11,12 +11,13 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 ## Frontend refinements
 
 - EducationTile now opens with only the centered 3 × 3 board. The question panel is created only after a tile is selected; the previous idle placeholder panel has been removed.
-- Added a mobile-specific downward entrance for the question panel while preserving the board dimensions.
+- Added a mobile-specific downward entrance for the question panel while preserving the board dimensions. Long question panels are bounded and scrollable on desktop/mobile, prompts and answers wrap safely, and round/mistake counts are polite live regions.
 - Reduced-motion styling continues to suppress board, panel and feedback animations.
 - Added shared dialog keyboard handling for abandon, result and review prompts: initial focus, Tab/Shift+Tab containment, Escape handling where safe and focus restoration/return.
 - Updated Dashboard allowance helper text to describe Games rather than Flashcards as the shared daily quota.
 - Extended the test-only mock adapter to model completed wins/losses in Recent Games and one Games allowance use per terminal EducationTile session. No real database or allowance data was changed.
 - Switching from an active EducationTile session into Flashcards now calls the uncharged abandonment RPC and clears pending replacement state; returning to Games no longer offers the abandoned session for resumption.
+- Switching from an active Flashcards game into EducationTile now calls the Flashcards client abandonment API, stops local timers, clears the client game and refreshes Flashcards data before the EducationTile start RPC. The backend reciprocal guard remains the fallback.
 
 ## Expanded tests authored
 
@@ -50,7 +51,7 @@ The owner explicitly authorized Phase 3 implementation. Work remains limited to 
 
 ## Recovery point
 
-Latest frontend branch commit recorded at this checkpoint: `220078f47450b5d07d7ef1c60f690dc93a0d4554`.
+Latest frontend branch commit recorded at this checkpoint: `59e8a1cae4c418d03e57b1b8717e9f9776c7b2e2`.
 
 Continue on `u3.3-phase-3-frontend`. Staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` remains untouched.
 
