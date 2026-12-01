@@ -2561,10 +2561,10 @@
       "difficulty": "advanced",
       "topic": "Perbendaharaan kata",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: ketidak＿adilan (keadaan yang tidak adil).",
-      "prompt_translation": "补全单词：ketidak＿adilan（不公平的状态）。",
-      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “ketidakadilan”.",
-      "explanation_translation": "缺少的字母是“k”，组成“ketidakadilan”（不公正）。",
+      "prompt_learning": "Lengkapkan perkataan: ketidakse＿ahaman (keadaan apabila dua pihak tidak memahami perkara yang sama).",
+      "prompt_translation": "补全单词：ketidakse＿ahaman（双方对同一事情理解不同的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “f”, membentuk “ketidaksefahaman”.",
+      "explanation_translation": "缺少的字母是“f”，组成“ketidaksefahaman”（意见不合或误解）。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2574,7 +2574,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "ketidakadilan"
+        "ketidaksefahaman"
       ]
     },
     {
