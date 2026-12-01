@@ -168,6 +168,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
   await page.locator('#gamesHub [data-action="educationtile"]').click();
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  await expect(page.locator(".educationtile-question")).toHaveCount(0);
   const desktopBoard=await page.locator(".educationtile-board").boundingBox();
   expect(desktopBoard.width).toBeLessThanOrEqual(420);
   expect(Math.abs(desktopBoard.width-desktopBoard.height)).toBeLessThan(2);
