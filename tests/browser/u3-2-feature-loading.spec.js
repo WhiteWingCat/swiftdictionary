@@ -228,12 +228,26 @@ test("Malay Daily Discovery rebuilds when Malay content is loaded after the Dail
 
   const state = await page.evaluate(() => ({
     dictionaryWords:window.SWIFT_MALAY_DICTIONARY?.length || 0,
+    sourceTopics:window.SWIFT_MALAY_DAILY_LEARNING?.topics?.length || 0,
+    sourceApplications:window.SWIFT_MALAY_DAILY_LEARNING?.applications?.length || 0,
     sourceDiscovery:window.SWIFT_MALAY_DAILY_LEARNING?.discovery?.length || 0,
+    runtimeTopics:window.SWIFT_DAILY_LEARNING_CONTENT?.ms?.topics?.length || 0,
+    runtimeApplications:window.SWIFT_DAILY_LEARNING_CONTENT?.ms?.applications?.length || 0,
+    runtimeDiscovery:window.SWIFT_DAILY_LEARNING_CONTENT?.ms?.discovery?.length || 0,
+    packageTopics:window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.topics?.length || 0,
+    packageApplications:window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.applications?.length || 0,
     packageDiscovery:window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.discovery?.length || 0
   }));
   console.log("U3.2 late Malay Daily Learning state:", JSON.stringify(state));
   expect(state.dictionaryWords).toBeGreaterThan(0);
+  expect(state.sourceTopics).toBeGreaterThanOrEqual(60);
+  expect(state.sourceApplications).toBeGreaterThanOrEqual(60);
   expect(state.sourceDiscovery).toBeGreaterThanOrEqual(80);
+  expect(state.runtimeTopics).toBe(state.sourceTopics);
+  expect(state.runtimeApplications).toBe(state.sourceApplications);
+  expect(state.runtimeDiscovery).toBe(state.sourceDiscovery);
+  expect(state.packageTopics).toBe(state.sourceTopics);
+  expect(state.packageApplications).toBe(state.sourceApplications);
   expect(state.packageDiscovery).toBe(state.sourceDiscovery);
 });
 
