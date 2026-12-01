@@ -134,3 +134,12 @@ test("An open EducationTile question remains resumable after returning to the Ga
   assert.match(games, /if\(state\.session\)\{enterActiveSession\(state\.session\);return;\}/);
   assert.match(games, /get_my_active_educationtile_game/);
 });
+
+
+test("EducationTile difficulty selection is custom UI and the board reflows smoothly", () => {
+  assert.doesNotMatch(games, /<select id="educationtileMode"/);
+  assert.match(games, /educationtile-mode-option/);
+  assert.match(games, /data-mode/);
+  assert.match(games, /transition:grid-template-columns \.4s ease/);
+  assert.match(games, /transition:transform \.35s ease/);
+});
