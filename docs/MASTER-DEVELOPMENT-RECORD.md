@@ -6783,3 +6783,16 @@ See `docs/conversation-archive/2026-12-01-u3-3-phase4-staging-preview-ready.md` 
 - **Next:** owner opens the preview, signs in to staging and reviews all six language pairs, four question types, modes, allowance/session behaviour and responsive UI. Keep PR #29 draft until review and release authorization.
 
 Detailed deployment, staging data, isolation and owner-validation checklist: docs/conversation-archive/2026-12-01-u3-3-staging-preview-ready.md.
+
+
+## 28. U3.3 Phase 4 QA checkpoint — 2026-12-01
+
+- QA confirmed one runtime defect in active-session restoration: `private.get_my_active_educationtile_game_impl()` does not include `question_id`, `explanation_learning` or `explanation_translation` in the nested open-question payload. On a refresh during a pending-review preview question, `games.js` restores the question and `questionMarkup()` attempts to display `q.question_id`; the preview feedback ID therefore renders as missing/undefined. If the resumed question is answered, its explanation is also unavailable to the feedback panel. Fix the restoration payload additively in the staging feature branch and add a regression test before owner review.
+- Staging data checks passed: 720 rows; all preview/pending; zero approved; six directional pairs; 30 each Q/T/L/B per pair; 10 per difficulty/type; no duplicate IDs/prompts; all required prompts, explanations, topic metadata and type-specific answer payloads present; Q option sets contain four unique options and valid correct-option IDs; L/B accepted answers and T booleans are populated.
+- Source provenance: 576 original, 36 Lesson reuse and 108 Quiz reuse; reused rows retain source revisions.
+- RPC permission inspection: all seven public EducationTile RPCs deny anon execution and allow authenticated execution. Private implementation functions are security-definer with empty search_path; client calls use the authenticated RPC surface.
+- CI run 46656722173 passed. Its 19 runtime contract tests and browser smoke checks passed; 41 existing Flashcards browser regression tests passed. Important limitation: the Games browser smoke is hub-focused and the current CI uses a local mocked app/backend, not a live authenticated browser session against the deployed staging Pages preview. Live end-to-end gameplay, OAuth, responsive visual inspection and assistive-technology acceptance remain unverified by this QA pass.
+- The deployed preview could not be opened through the current web/browser access path in this session. Do not represent this pass as direct live-site interactive testing. Owner's own staging test remains necessary after the restore-payload defect is fixed.
+- No staging data was modified by QA. No production database, `main`, production Pages deployment or Cloudflare project settings were changed. PR #29 remains draft.
+
+Detailed evidence and exact recovery point: `docs/conversation-archive/2026-12-01-u3-3-phase4-qa-findings.md`.
