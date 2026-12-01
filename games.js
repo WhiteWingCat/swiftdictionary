@@ -11,6 +11,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
+// 650ms feedback transition + five full seconds after board return + 150ms RPC gate buffer.
 const REPLACEMENT_VISIBLE_MS=5800;
 const styles=[
 "#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}",
