@@ -376,6 +376,7 @@
   let selectedDailyTab = "daily_topic";
   let snapshot = { timezone:"UTC", day:"", plan:"free", limits:{}, completed:{}, completedToday:[], openSessions:[], dailyResults:[], content:{} };
   let readerState = null;
+  let readerStateUserId = null;
   let loadSequence = 0;
   let preferenceListenersReady = false;
   let dailyResetTimer = null;
@@ -1180,6 +1181,7 @@
         reader.setAttribute("aria-hidden","true");
         reader.innerHTML="";
         readerState=null;
+        readerStateUserId=null;
         document.body.style.overflow="";
       }
       byId("dailyLearningStatus").textContent = error.message || "The activity could not be opened. Please try again.";
@@ -1209,6 +1211,7 @@
     reader.removeAttribute("aria-hidden");
     document.body.style.overflow = "hidden";
     readerState = existingState || { activityType,content,session,firstTry:(content.questions || []).map(() => null),passed:(content.questions || []).map(() => false),attempts:(content.questions || []).map(() => 0),lastChecked:(content.questions || []).map(() => null),incorrectAttemptCount:0,retryCount:0 };
+    readerStateUserId = currentUser?.id || null;
     const closeButton = '<button type="button" class="icon-button" data-daily-close aria-label="' + esc(dailyUi("Close activity","关闭活动")) + '">×</button>';
     let html = "";
     if (isDiscovery) {
@@ -1349,6 +1352,7 @@
     reader.classList.add("closing");
     reader.setAttribute("aria-hidden","true");
     readerState=null;
+    readerStateUserId=null;
     document.body.style.overflow="";
     const closeDelay = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 500;
     window.setTimeout(()=>{
@@ -1473,6 +1477,10 @@
     if (!byId("dailyLearningPage")) return;
     try {
       await loadDailyData();
+      if (location.hash === "#lessons" && readerState && readerStateUserId === (currentUser?.id || null)) {
+        const reader = byId("dailyActivityReader");
+        if (reader?.hidden) renderReader(readerState.activityType,readerState.content,readerState.session,readerState);
+      }
     } catch (error) {
       const message = String(error.message || "");
       const needsServerUpdate = /PGRST202|PGRST204|PGRST205|42703|42P01|does not exist|schema cache/i.test(message);
@@ -1695,33 +1703,73 @@
       }
     },
     initialise: initialiseDailyLearning,
-    activate: activateDailyLearning
+    activate: activateDailyLearning,
+    deactivate: deactivateDailyLearning
   };
 
   let dailyLearningActivated = false;
-  function activateDailyLearning() {
-    if (dailyLearningActivated) return;
-    dailyLearningActivated = true;
-    bindPreferenceControls();
-    window.addEventListener("swift-auth-updated",() => {
+  let dailyPageObserver = null;
+  function activateDailyLearning(options = {}) {
+    if (options.restoreReader && readerState && readerStateUserId === (currentUser?.id || null)) {
+      const reader = byId("dailyActivityReader");
+      if (reader) {
+        reader.hidden = false;
+        reader.classList.remove("closing");
+        reader.classList.add("open");
+        reader.setAttribute("aria-hidden","false");
+        document.body.style.overflow = "hidden";
+      }
+    }
+    if (!dailyLearningActivated) {
+      dailyLearningActivated = true;
+      bindPreferenceControls();
+      window.addEventListener("swift-auth-updated",() => {
       const userId = currentUser?.id || null;
+      if (readerState && readerStateUserId !== userId) {
+        const reader = byId("dailyActivityReader");
+        if (reader) {
+          reader.hidden = true;
+          reader.classList.remove("open","closing");
+          reader.setAttribute("aria-hidden","true");
+          reader.innerHTML = "";
+        }
+        readerState = null;
+        readerStateUserId = null;
+        document.body.style.overflow = "";
+      }
       if (!userId) clearDailyResetTimer();
       if (location.hash === "#lessons" && userId && window.__swiftDailyLearningHydratedFor !== userId) {
         window.__swiftDailyLearningHydratedFor = userId;
         initialiseDailyLearning();
       }
     });
-    window.addEventListener("swift-course-preferences-updated",() => {
-      if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
-    });
-    window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
-    window.addEventListener("focus",refreshDailyWindowIfNeeded);
-    window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
-    if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
+      window.addEventListener("swift-course-preferences-updated",() => {
+        if (location.hash === "#lessons" && currentUser) void initialiseDailyLearning();
+      });
+      window.addEventListener("hashchange",refreshDailyWindowIfNeeded);
+      window.addEventListener("focus",refreshDailyWindowIfNeeded);
+      window.addEventListener("pageshow",refreshDailyWindowIfNeeded);
+      if (typeof document.addEventListener === "function") document.addEventListener("visibilitychange",() => { if (!document.hidden) refreshDailyWindowIfNeeded(); });
+    }
     const lessonsPage = byId("lessonsPage");
-    if (lessonsPage && typeof MutationObserver !== "undefined") {
-      new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); })
-        .observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
+    if (!dailyPageObserver && lessonsPage && !lessonsPage.hidden && typeof MutationObserver !== "undefined") {
+      dailyPageObserver = new MutationObserver(() => { if (!lessonsPage.hidden) refreshDailyWindowIfNeeded(); });
+      dailyPageObserver.observe(lessonsPage,{attributes:true,attributeFilter:["hidden"]});
+    }
+  }
+  function deactivateDailyLearning() {
+    dailyPageObserver?.disconnect();
+    dailyPageObserver = null;
+    // Suspend the reader visually while another page is active, but retain
+    // its DOM and in-memory answers so returning to Lessons can resume exactly
+    // where the learner left off. Authentication changes still clear this
+    // state through the existing auth-update handler.
+    const reader = byId("dailyActivityReader");
+    if (reader && !reader.hidden) {
+      reader.hidden = true;
+      reader.classList.remove("open","closing");
+      reader.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
     }
   }
 

@@ -490,6 +490,18 @@
     quizEl("quizBackHome").addEventListener("click",async()=>{quizPageState.sessionView=false;await quizLoadHome();});
     quizEl("quizResultsContent").addEventListener("click",async event=>{if(event.target.closest("[data-quiz-review-close]")){const returnPage=quizPageState.returnPage||"quiz";quizPageState.result=null;quizPageState.returnPage="quiz";if(returnPage!=="quiz"){showPage(returnPage);return;}await quizLoadHome();}});
     quizEl("quizResultsHome").addEventListener("click",async()=>{const returnPage=quizPageState.returnPage||"quiz";quizPageState.result=null;quizPageState.returnPage="quiz";if(returnPage!=="quiz"){showPage(returnPage);return;}await quizLoadHome();});
+    window.SwiftDictionaryQuiz = Object.freeze({
+      deactivate() {
+        document.body.classList.remove("quiz-focused");
+        if (!quizPageState.sessionView && !quizPageState.result) {
+          quizPageState.history = [];
+          quizPageState.historyPage = 0;
+          quizPageState.loaded = false;
+          quizPageState.typedAnswersForReview = {};
+          quizEl("quizHistory")?.replaceChildren();
+        }
+      }
+    });
     window.addEventListener("swift-auth-updated",()=>{
       const nextUserId=currentUser?.id||null;
       // Supabase emits INITIAL_SESSION after page load. Do not reset a Quiz

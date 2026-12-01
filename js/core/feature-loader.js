@@ -8,7 +8,7 @@
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
       styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
-      scripts: Object.freeze(["daily-learning.js?v=3.2.0-p2"]),
+      scripts: Object.freeze(["daily-learning.js?v=3.2.1-p3"]),
       contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
@@ -16,21 +16,21 @@
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p3",
         "permanent-lesson-confirmation.js?v=2.8.0-r1",
-        "lessons.js?v=3.2.0-p1",
+        "lessons.js?v=3.2.1-p1",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
-      scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.0-p2"]),
+      scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p2"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.0-p3"]),
+      scripts: Object.freeze(["flashcards.js?v=3.2.1-p4"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
-      scripts: Object.freeze(["favorite-collections.js?v=3.2.0-p1"])
+      scripts: Object.freeze(["favorite-collections.js?v=3.2.1-p3"])
     }),
     strokeOrder: Object.freeze({
       scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"])

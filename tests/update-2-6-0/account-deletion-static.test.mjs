@@ -9,6 +9,8 @@ const build = readFileSync("build.sh", "utf8");
 const index = readFileSync("index.html", "utf8");
 const flashcards = readFileSync("flashcards.js", "utf8");
 const dailyLearning = readFileSync("daily-learning.js", "utf8");
+const featureLoader = readFileSync("js/core/feature-loader.js", "utf8");
+const contentLoader = readFileSync("js/core/content-loader.js", "utf8");
 const terms = readFileSync("terms.html", "utf8");
 
 test("optional local saved-word clearing is opt-in and scoped to its dedicated key", () => {
@@ -146,11 +148,15 @@ test("Flashcards resets and re-renders its signed-out view immediately on sign-o
 });
 
 test("updated auth-sensitive scripts use fresh cache-busting versions", () => {
-  assert.ok(index.includes('<script src="data/chinese-flashcards.js?v=2.8.0-draft3"></script>'));
-  assert.ok(index.includes('<script src="flashcards.js?v=3.0.0-ms31"></script>'));
-  assert.ok(index.includes('<script src="data/languages/malay-learning-support-translations.js?v=3.1.0-p3"></script>'));
-  assert.ok(index.includes('<script src="data/languages/malay-learning-support-overrides.js?v=3.0.0-ms4"></script>'));
-  assert.ok(index.includes('<script src="data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"></script>'));
+  assert.ok(!index.includes('<script src="data/chinese-flashcards.js'));
+  assert.ok(!index.includes('<script src="flashcards.js'));
+  assert.ok(featureLoader.includes('flashcards.js?v=3.2.1-p4'));
+  assert.ok(!index.includes('<script src="data/languages/malay-learning-support-'));
+  assert.ok(!index.includes('<script src="data/languages/malay-dictionary-manual-overrides.js'));
+  assert.ok(contentLoader.includes('malay-learning-support-quiz.js?v=3.2.0-p1'));
+  assert.ok(contentLoader.includes('malay-learning-support-flashcards.js?v=3.2.0-p1'));
+  assert.ok(contentLoader.includes('malay-learning-support-overrides.js?v=3.0.0-ms5'));
+  assert.ok(contentLoader.includes('malay-dictionary-manual-overrides.js?v=3.0.0-ms2'));
   assert.ok(index.includes('<script src="account-deletion.js?v=2.6.0-r4"></script>'));
   assert.match(build, /account-deletion\[\.\]js.*2\.6\.0-r5/);
   assert.ok(build.includes("(daily-learning[.]js)") && build.includes("2.8.0-r1"));
@@ -195,7 +201,7 @@ test("Lessons, Quiz and Flashcards show a five-second toast only after successfu
   assert.match(flashcards, /notifyFlashcardAllowanceExhausted/);
   assert.match(flashcards, /showSwiftDictionaryToast\(message, "warning", 5000\)/);
   assert.match(dailyLearning, /allowance\.remaining !== 0/);
-  assert.match(dailyLearning, /showSwiftDictionaryToast\(message, "warning", 5000\)/);
+  assert.match(dailyLearning, /showSwiftDictionaryToast\?\.\(message, "warning", 5000\)/);
   assert.match(dailyLearning, /request\.then = function swiftAllowanceAwareThen/);
   assert.match(dailyLearning, /const originalThen = request\.then\.bind\(request\)/);
   assert.match(dailyLearning, /if \(result\?\.error\) return/);

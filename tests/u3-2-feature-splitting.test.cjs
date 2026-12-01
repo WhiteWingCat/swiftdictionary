@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 test("the landing page loads the feature loader but not inactive feature runtimes", () => {
   const html = read("index.html");
   assert.match(html, /js\/core\/content-loader\.js\?v=3\.2\.0-p2/);
-  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.0-p4/);
+  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.1-p6/);
   assert.doesNotMatch(html, /<script[^>]+src=["']data\//i);
   assert.doesNotMatch(html, /legacy-content-bootstrap|SWIFT_LEGACY_CONTENT_DATA|content-packages-ready/);
   assert.match(read("js/core/content-loader.js"), /data\/languages\/english-dictionary\.js/);
@@ -60,7 +60,12 @@ test("Daily Learning exports activation without attaching page listeners on down
   assert.doesNotMatch(source, /window\.(?:activateDailyLearning|initialiseDailyLearning)\s*=/);
   assert.match(read("index.html"), /window\.initialiseDailyLearning\s*=\s*async/);
   assert.doesNotMatch(source, /if\s*\(location\.hash\s*===\s*["']#lessons["']\)\s*initialiseDailyLearning\s*\(/);
-  assert.match(source, /function activateDailyLearning\(\)/);
+  assert.match(source, /function activateDailyLearning\(options = \{\}\)/);
+  assert.match(source, /options\.restoreReader && readerState && readerStateUserId/);
+  assert.match(source, /reader\.hidden = false;[\s\S]{0,250}reader\.classList\.add\("open"\)/);
+  const deactivate = source.slice(source.indexOf("function deactivateDailyLearning"));
+  assert.doesNotMatch(deactivate, /readerState = null|readerStateUserId = null/);
+  assert.match(read("index.html"), /restoreReader: page === "lessons" \|\| page === "lessonDetail"/);
 });
 
 test("Flashcards and Favorite Collections expose explicit initialization", () => {

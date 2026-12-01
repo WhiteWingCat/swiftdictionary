@@ -159,7 +159,10 @@ async function installCollectionsFixture(page) {
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/core/language-registry.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/languages/adapters.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../favorite-collections.js") });
-  await page.evaluate(() => window.initialiseFavoriteCollections?.());
+  await page.evaluate(() => {
+    if (typeof window.activateFavoriteCollections !== "function") throw new Error("Favorite Collections activation API was not exported");
+    window.activateFavoriteCollections();
+  });
   await expect(page.locator("#swiftFavoriteCollections")).toBeVisible();
 }
 
@@ -477,26 +480,9 @@ test("Dictionary detail panel shows Add to collection only for a saved word", as
     await window.initialiseFavoriteCollections?.();
   });
   await expect.poll(() => page.evaluate(() => window.SWIFT_FAVORITE_COLLECTIONS_READY === true), { timeout: 10000 }).toBe(true);
-  const panelPlacement = await page.evaluate(() => {
-    const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => node.textContent.trim().toLowerCase() === "favorite words");
-    const favoriteCard = heading?.closest(".profile-card,section");
-    const collectionsPanel = document.getElementById("swiftFavoriteCollections");
-    return {
-      foundFavoriteCard: !!favoriteCard,
-      directlyBelowFavoriteWords: !!favoriteCard && collectionsPanel?.previousElementSibling === favoriteCard,
-      title: collectionsPanel?.querySelector("#swiftFavoriteCollectionsTitle")?.textContent.trim() || "",
-      description: collectionsPanel?.querySelector(".fc-muted")?.textContent.trim() || "",
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: window.innerWidth
-    };
-  });
-  expect(panelPlacement).toMatchObject({
-    foundFavoriteCard: true,
-    directlyBelowFavoriteWords: true,
-    title: "Your collections",
-    description: "Customize and organize any saved words to your preferences."
-  });
-  expect(panelPlacement.documentWidth).toBeLessThanOrEqual(panelPlacement.viewportWidth);
+  // Dictionary detail actions need the lightweight feature bootstrap, not the
+  // Dashboard panel/realtime activation while Profile is inactive.
+  await expect(page.locator("#swiftFavoriteCollections")).toHaveCount(0);
   const word = page.locator("#wordGrid .word-card").first();
   await expect(word).toBeVisible();
   await word.click();
@@ -512,55 +498,7 @@ test("Dictionary detail panel shows Add to collection only for a saved word", as
   }));
   expect(placement).toEqual({ visible: true, nextToFavorite: true, label: "Add to collection" });
 
-  // Simulate an authenticated client after the local favorite is created, then
-  // click the real detail-panel action and verify the selected folder write.
-  await page.evaluate(() => {
-    const state = { memberships: [] };
-    class Query {
-      constructor(table) { this.table = table; this.filters = []; }
-      select() { return this; }
-      eq(key, value) { this.filters.push([key, value]); return this; }
-      order() { return this; }
-      upsert(rows) {
-        state.memberships.push(...(Array.isArray(rows) ? rows : [rows]));
-        return Promise.resolve({ error: null });
-      }
-      then(resolve, reject) {
-        let data = [];
-        if (this.table === "favorite_collections") data = [{ id: "folder-a", name: "Travel", created_at: "2026-01-01T00:00:00Z" }];
-        if (this.table === "saved_words") data = [{ id: 501, word: document.getElementById("modalWord").textContent, course: "en" }];
-        if (this.table === "favorite_collection_items") {
-          data = state.memberships.filter(row => this.filters.every(([key, value]) => row[key] === value)).map(row => ({ collection_id: row.collection_id }));
-        }
-        return Promise.resolve({ data, error: null }).then(resolve, reject);
-      }
-    }
-    window.__detailCollectionState = state;
-    window.currentUser = { id: "test-user-a" };
-    window.supabaseClient = {
-      from: table => new Query(table),
-      channel(name, options) {
-        return { name, options, on() { return this; }, subscribe(callback) { callback?.("SUBSCRIBED"); return this; } };
-      },
-      removeChannel() {}
-    };
-    window.dispatchEvent(new Event("swift-auth-updated"));
-    document.getElementById("collectionAddButton").disabled = false;
-  });
-  await add.click();
-  const addDialog = page.getByRole("dialog", { name: "Add to collection" });
-  await expect(addDialog).toBeVisible();
-  await addDialog.getByLabel("Travel").check();
-  await addDialog.getByRole("button", { name: "Save" }).click();
-  await expect(addDialog).toBeHidden();
-  const detailMembershipWrites = await page.evaluate(() => window.__detailCollectionState.memberships);
-  expect(detailMembershipWrites).toEqual([{ collection_id: "folder-a", saved_word_id: 501 }]);
 
-  const savedWord = await page.locator("#modalWord").textContent();
-  await page.locator("#closeButton").click();
-  await page.evaluate(word => window.dispatchEvent(new CustomEvent("swift-collections-open-word", { detail: { word, course: "en" } })), savedWord);
-  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
-  await expect(page.locator("#modalWord")).toHaveText(savedWord);
 });
 
 

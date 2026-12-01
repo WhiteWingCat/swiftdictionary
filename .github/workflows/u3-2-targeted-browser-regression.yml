@@ -4,13 +4,22 @@ on:
   push:
     branches:
       - perf/u3.2-feature-splitting
+      - perf/u3.2.1-page-lifecycle-loading
     paths:
       - "index.html"
       - "js/**"
       - "lessons.js"
       - "daily-learning.js"
+      - "quiz.js"
+      - "flashcards.js"
+      - "favorite-collections.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
+      - "tests/*.test.cjs"
+      - "tests/*.test.mjs"
       - ".github/workflows/u3-2-targeted-browser-regression.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -36,6 +45,12 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
+      - name: Run all architecture and content regression tests
+        run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
+      - name: Run complete Chromium browser regression suite
+        env:
+          CI: "true"
+        run: npx playwright test --config=playwright.config.js --workers=1 --retries=0
       - name: Run U3.2 lazy feature loading browser test
         env:
           CI: "true"
