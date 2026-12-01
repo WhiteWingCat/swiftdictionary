@@ -25,7 +25,8 @@ The loading treatment is also an architectural foundation for a future applicati
 ## 3. Current architecture findings
 
 - The application is a single-page shell. Navigation changes page visibility; page root DOM is not physically unmounted.
-- The feature loader caches successful script loads and deduplicates concurrent loads. This is intentional and should remain.\n- Cloudflare's build script also rewrites cache-busting versions in the generated Pages artifact; those overrides must stay aligned with the feature-loader registry or the deployed page can request stale versions. U3.2.1 updates the build-time overrides and regression guard.
+- The feature loader caches successful script loads and deduplicates concurrent loads. This is intentional and should remain.
+- Cloudflare's build script also rewrites cache-busting versions in the generated Pages artifact; those overrides must stay aligned with the feature-loader registry or the deployed page can request stale versions. U3.2.1 updates the build-time overrides and regression guard.
 - Physically deleting entire page roots would risk losing unfinished input, session UI and state. The initial implementation therefore keeps stable page roots and focuses on deactivating page-owned work and releasing transient DOM where safe.
 - Shared content packages and loaded feature scripts remain cached to avoid repeat downloads and unnecessary refetching.
 
@@ -47,7 +48,8 @@ The loading treatment is also an architectural foundation for a future applicati
 - Daily Learning: disconnect the page-specific Lessons MutationObserver while inactive. Hide the body-level reader while another page is active, preserve its in-memory answers/session, and restore it when Lessons/lesson detail is reactivated. Clear that reader state if the authenticated user changes. Keep the midnight allowance reset timer and global authentication/preference listeners alive.
 - Flashcards: hide page-owned modal/overlay UI while inactive. Clear the generated home subtree only when no game is active or finishing; preserve an active game and its server-authoritative timing.
 - Favorite Collections/Profile: disconnect the Dashboard MutationObserver and remove its realtime channel while Profile is inactive; clear rendered folder/card DOM and reconnect/refresh when Profile is activated. Wait for profile data to be ready before mounting the panel.
-- Shared scripts, account state, content caches and unfinished learning/game state must not be discarded merely because the user navigates away.\n- Daily Learning reader DOM and in-memory answers are hidden while another page is active, then restored on return to Lessons for the same signed-in account. A user/account change still clears the old reader state.
+- Shared scripts, account state, content caches and unfinished learning/game state must not be discarded merely because the user navigates away.
+- Daily Learning reader DOM and in-memory answers are hidden while another page is active, then restored on return to Lessons for the same signed-in account. A user/account change still clears the old reader state.
 
 ## 5. Flashcards timing constraint
 
@@ -74,7 +76,9 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Verify navigation away from Profile disconnects the realtime channel/observer and returning reconnects them.
 - Verify leaving Lessons disconnects its page observer without stopping the allowance reset timer.
 - Verify Flashcards overlay state is page-scoped and an active challenge is not silently reset.
-- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.\n- Latest targeted PR workflow `46582339320` and full architecture/browser workflow `46582339362` are running. Cloudflare build-routing guard `46582339546` has passed after correcting the build-time asset cache overrides.\n- Legacy U2.6 account-deletion static assertions were updated to reflect U3.2 lazy-loaded Flashcards and Malay language support assets.
+- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.
+- Latest targeted PR workflow `46582339320` and full architecture/browser workflow `46582339362` are running. Cloudflare build-routing guard `46582339546` has passed after correcting the build-time asset cache overrides.
+- Legacy U2.6 account-deletion static assertions were updated to reflect U3.2 lazy-loaded Flashcards and Malay language support assets.
 - Confirm no Supabase migration is added and production `main` remains unchanged.
 
 ## 8. Release boundary and current recovery point
@@ -84,7 +88,9 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
 - Full Node regression runs exposed stale asset-version/3.2.0 release-note assertions and a malformed Daily Learning lifecycle test block. The assertions were aligned with current assets/release notes and the lifecycle test was repaired.
 - Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is in progress; recheck its conclusion before treating validation as complete.
-- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Latest application branch commit: `290fcc6d6ac1dabb28a3eab8364cd0ff58cb57f6`. The user has explicitly authorized merge after successful validation.\n- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.\n- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
+- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Latest application branch commit: `290fcc6d6ac1dabb28a3eab8364cd0ff58cb57f6`. The user has explicitly authorized merge after successful validation.
+- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.
+- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
 ## 9. Deferred items
 
