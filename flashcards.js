@@ -855,6 +855,23 @@
     }
   }
 
+  async function abandonActiveGame({notice=true}={}){
+    if(!state.game||state.finishing)return false;
+    const game=state.game;
+    clearTimers();
+    state.game=null;state.finishing=true;state.ending=false;state.round=null;state.phase="idle";
+    state.roundRecorded=false;state.results=[];state.roundIndex=0;state.phaseEnds=0;state.selectedAnswerIndex=undefined;
+    render();
+    try{
+      const {error}=await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:game.id});
+      if(error)throw error;
+      if(notice)state.notice="Game left. No daily allowance was used.";
+      return true;
+    }finally{
+      state.finishing=false;
+      await loadData();
+    }
+  }
   async function saveGameResults(){
     if(!state.game||state.finishing)return;
     const game=state.game;state.game=null;state.finishing=true;render();
@@ -1122,10 +1139,7 @@
         if(state.phase==="feedback"){clearTimeout(state.phaseTimer);state.phaseTimer=null;showMemory();return;}
       }
       if(action==="leave-game"){
-        if(!state.game)return;
-        clearTimers();const id=state.game.id;state.game=null;state.finishing=true;render();
-        try{const {error}=await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:id});if(error)throw error;state.notice="Game left. No daily allowance was used.";}
-        finally{state.finishing=false;await loadData();}
+        await abandonActiveGame({notice:true});
         return;
       }
       if(action==="review-weak"){state.collectionId="all";state.weakOnly=true;state.weakKeys=new Set([value]);state.mode=value.startsWith("dict:")?"word":"definition";await startGame();return;}
@@ -1283,6 +1297,7 @@
   };
   timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();openReviewPrompt();};
   timerApi.reviewGame=async(sessionId)=>{if(!currentUser)return;if(!state.ready)await loadData();await openGameReview(sessionId);};
+  timerApi.abandonActiveGame=async({silent=false}={})=>abandonActiveGame({notice:!silent});
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
   timerApi.deactivate=()=>{
     overlayRoot.hidden=true;
