@@ -35,6 +35,9 @@ test("all browser-cached JavaScript, CSS and public content URLs are explicitly 
     "every immutable-cache asset must have a version query token; update it whenever the asset changes");
   assert.match(headers, /^\/\*\.js\n  Cache-Control: public, max-age=31536000, immutable/m);
   assert.match(headers, /^\/\*\.css\n  Cache-Control: public, max-age=31536000, immutable/m);
+  assert.match(headers, /^\/\*\.svg\n  Cache-Control: public, max-age=31536000, immutable/m);
+  assert.match(html, /href="favicon\.svg\?v=[^"]+"/);
+  assert.match(html, /url\("banner\.svg\?v=[^"]+"\)/);
   assert.doesNotMatch(headers, /^\/(?:js|data)\/\*\n\s+Cache-Control:/m,
     "the /*.js splat already covers nested JS assets; avoid overlapping Cache-Control rules");
 });
