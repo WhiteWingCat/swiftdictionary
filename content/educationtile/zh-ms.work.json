@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-1.1",
+  "content_version": "u33-et-zh-ms-work-1.2",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Working draft inventory: 96 EducationTile-original questions and 24 lesson-derived reuse candidates (six per Q/T/L/B). All entries pending human review; not approved or importable.",
+  "notes": "Working inventory contains 96 EducationTile-original questions and 24 source-attributed reuse candidates (six per Q/T/L/B). All rows remain pending review; not approved or importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -142,10 +142,10 @@
       "difficulty": "beginner",
       "topic": "汉字与词汇",
       "answer_language_code": "zh",
-      "prompt_learning": "“老师”是指教书或指导学生的人。",
-      "prompt_translation": "“老师” merujuk kepada orang yang mengajar atau membimbing pelajar.",
-      "explanation_learning": "“老师”通常指教师。",
-      "explanation_translation": "“老师” biasanya merujuk kepada seorang guru.",
+      "prompt_learning": "汉语日期通常可以用“年、月、日”表示。",
+      "prompt_translation": "Tarikh dalam bahasa Cina biasanya boleh dinyatakan menggunakan “年、月、日”.",
+      "explanation_learning": "“年、月、日”分别表示年、月和日。",
+      "explanation_translation": "“年、月、日” masing-masing bermaksud tahun, bulan dan hari.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -582,10 +582,10 @@
       "difficulty": "advanced",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：可＿性（某事能够实现或成立的程度）",
-      "prompt_translation": "Lengkapkan perkataan: 可＿性 (tahap sesuatu perkara boleh dilaksanakan atau diterima).",
-      "explanation_learning": "缺少的汉字是“行”，组成“可行性”。",
-      "explanation_translation": "Aksara yang hilang ialah “行”, lalu membentuk “可行性” (kebolehlaksanaan).",
+      "prompt_learning": "补全词语：含＿（表达不清楚、不明确）",
+      "prompt_translation": "Lengkapkan perkataan: 含＿ (penyampaian yang tidak jelas atau tidak khusus).",
+      "explanation_learning": "缺少的汉字是“糊”，组成“含糊”。",
+      "explanation_translation": "Aksara yang hilang ialah “糊”, lalu membentuk “含糊” (kabur atau tidak jelas).",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -595,7 +595,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "行"
+        "糊"
       ]
     },
     {
@@ -2648,264 +2648,6 @@
       ]
     },
     {
-      "question_id": "et-zh-ms-reuse-q-b-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "日常用餐时，把食物送入口中的动作通常用哪个动词？",
-      "prompt_translation": "Apakah kata kerja yang biasanya digunakan untuk tindakan memasukkan makanan ke dalam mulut ketika makan?",
-      "explanation_learning": "“吃”表示进食。",
-      "explanation_translation": "“吃” bermaksud makan.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-common-actions",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "吃",
-          "translation_text": "makan"
-        },
-        {
-          "id": "b",
-          "learning_text": "喝",
-          "translation_text": "minum"
-        },
-        {
-          "id": "c",
-          "learning_text": "看",
-          "translation_text": "melihat"
-        },
-        {
-          "id": "d",
-          "learning_text": "听",
-          "translation_text": "mendengar"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-zh-ms-reuse-q-b-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "口渴时，把水或其他饮料送入口中的动作通常用哪个动词？",
-      "prompt_translation": "Apakah kata kerja yang biasanya digunakan apabila memasukkan air atau minuman ke dalam mulut ketika dahaga?",
-      "explanation_learning": "“喝”用于饮用水或其他饮料。",
-      "explanation_translation": "“喝” digunakan untuk minum air atau minuman lain.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-common-actions",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "喝",
-          "translation_text": "minum"
-        },
-        {
-          "id": "b",
-          "learning_text": "吃",
-          "translation_text": "makan"
-        },
-        {
-          "id": "c",
-          "learning_text": "去",
-          "translation_text": "pergi"
-        },
-        {
-          "id": "d",
-          "learning_text": "来",
-          "translation_text": "datang"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-zh-ms-reuse-q-b-003",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "早晨第一次见面时，常用哪种问候语？",
-      "prompt_translation": "Apakah ucapan yang biasa digunakan ketika pertama kali bertemu pada waktu pagi?",
-      "explanation_learning": "“早上好”是常见的早晨问候语。",
-      "explanation_translation": "“早上好” ialah ucapan salam yang biasa digunakan pada waktu pagi.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-greetings-introductions",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "早上好",
-          "translation_text": "selamat pagi"
-        },
-        {
-          "id": "b",
-          "learning_text": "再见",
-          "translation_text": "selamat tinggal"
-        },
-        {
-          "id": "c",
-          "learning_text": "晚安",
-          "translation_text": "selamat malam"
-        },
-        {
-          "id": "d",
-          "learning_text": "谢谢",
-          "translation_text": "terima kasih"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-zh-ms-reuse-q-i-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "选择正确的量词：三___桌子。",
-      "prompt_translation": "Pilih penjodoh bilangan yang betul: 三___桌子。",
-      "explanation_learning": "“张”用于桌子等有平面的物品。",
-      "explanation_translation": "“张” digunakan untuk objek yang mempunyai permukaan rata seperti meja.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-i-measure-words",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "张",
-          "translation_text": "张"
-        },
-        {
-          "id": "b",
-          "learning_text": "只",
-          "translation_text": "只"
-        },
-        {
-          "id": "c",
-          "learning_text": "条",
-          "translation_text": "条"
-        },
-        {
-          "id": "d",
-          "learning_text": "把",
-          "translation_text": "把"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-zh-ms-reuse-q-i-002",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "哪种句型用于比较两个对象在同一性质上的程度差异？",
-      "prompt_translation": "Pola ayat manakah digunakan untuk membandingkan tahap sifat yang sama antara dua objek?",
-      "explanation_learning": "“A比B + 形容词”用于比较两者的程度。",
-      "explanation_translation": "“A比B + kata adjektif” digunakan untuk membandingkan tahap antara dua perkara.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-i-comparisons",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "A比B + 形容词",
-          "translation_text": "A lebih ... daripada B"
-        },
-        {
-          "id": "b",
-          "learning_text": "A跟B一样 + 形容词",
-          "translation_text": "A sama ... dengan B"
-        },
-        {
-          "id": "c",
-          "learning_text": "A没有B + 名词",
-          "translation_text": "A tidak mempunyai B"
-        },
-        {
-          "id": "d",
-          "learning_text": "A在B + 形容词",
-          "translation_text": "A berada di B"
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
-      "question_id": "et-zh-ms-reuse-q-a-001",
-      "revision": 1,
-      "question_type": "Q",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "下面哪句话使用“把”字句来说明如何处理一个物品？",
-      "prompt_translation": "Ayat manakah menggunakan struktur “把” untuk menerangkan tindakan terhadap sesuatu objek?",
-      "explanation_learning": "“把”字句把受处置的对象提前，并说明对它采取的动作。",
-      "explanation_translation": "Struktur “把” mendahulukan objek yang dikenakan tindakan dan menerangkan tindakan terhadapnya.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-a-complex-sentences",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "options": [
-        {
-          "id": "a",
-          "learning_text": "请把门关上",
-          "translation_text": "Sila tutup pintu."
-        },
-        {
-          "id": "b",
-          "learning_text": "门在这里",
-          "translation_text": "Pintu berada di sini."
-        },
-        {
-          "id": "c",
-          "learning_text": "我看见门",
-          "translation_text": "Saya nampak pintu."
-        },
-        {
-          "id": "d",
-          "learning_text": "门很大",
-          "translation_text": "Pintu itu besar."
-        }
-      ],
-      "correct_option_id": "a"
-    },
-    {
       "question_id": "et-zh-ms-reuse-t-b-001",
       "revision": 1,
       "question_type": "T",
@@ -2917,7 +2659,7 @@
       "explanation_learning": "This is the basic function of Hanyu Pinyin.",
       "explanation_translation": "Inilah fungsi asas Hanyu Pinyin.",
       "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-pinyin-foundations",
+      "source_question_id": "zh-b-numbers-dates-time",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3158,7 +2900,7 @@
       "explanation_learning": "“不如” completes the pattern “与其……不如……”.",
       "explanation_translation": "“不如” melengkapkan struktur “与其……不如……”.",
       "source_kind": "lesson_reuse",
-      "source_question_id": "zh-a-connectors",
+      "source_question_id": "zh-a-nuanced-vocabulary",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3170,18 +2912,61 @@
       ]
     },
     {
-      "question_id": "et-zh-ms-reuse-b-b-001",
+      "question_id": "et-zh-ms-quiz-q-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "日常用餐时，把食物送入口中的动作通常用哪个动词？",
+      "prompt_translation": "Apakah kata kerja yang biasanya digunakan untuk tindakan memasukkan makanan ke dalam mulut ketika makan?",
+      "explanation_learning": "“吃”表示进食。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-01",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "吃",
+          "translation_text": "makan"
+        },
+        {
+          "id": "o2",
+          "learning_text": "喝",
+          "translation_text": "minum"
+        },
+        {
+          "id": "o3",
+          "learning_text": "看",
+          "translation_text": "melihat"
+        },
+        {
+          "id": "o4",
+          "learning_text": "听",
+          "translation_text": "mendengar"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“吃” bermaksud makan."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-001",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "早晨见面时，可以说“{{blank}}”。",
-      "prompt_translation": "Apabila bertemu pada waktu pagi, kita boleh berkata “{{blank}}”.",
-      "explanation_learning": "“早上好” is a common morning greeting.",
-      "explanation_translation": "“早上好” ialah ucapan selamat pagi yang biasa.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-greetings-introductions",
+      "prompt_learning": "在走廊不小心撞到同学时，应马上说“{{blank}}。”",
+      "prompt_translation": "Apabila terlanggar rakan secara tidak sengaja di koridor, kita patut segera berkata “{{blank}}。”",
+      "explanation_learning": "“对不起”是常见的道歉表达。",
+      "explanation_translation": "“对不起” ialah ungkapan permohonan maaf yang biasa.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3189,22 +2974,65 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "早上好"
+        "对不起"
       ]
     },
     {
-      "question_id": "et-zh-ms-reuse-b-b-002",
+      "question_id": "et-zh-ms-quiz-q-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "口渴时，把水或其他饮料送入口中的动作通常用哪个动词？",
+      "prompt_translation": "Apakah kata kerja yang biasanya digunakan apabila memasukkan air atau minuman ke dalam mulut ketika dahaga?",
+      "explanation_learning": "“喝”用于饮用水或其他饮料。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-02",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "喝",
+          "translation_text": "minum"
+        },
+        {
+          "id": "o2",
+          "learning_text": "吃",
+          "translation_text": "makan"
+        },
+        {
+          "id": "o3",
+          "learning_text": "去",
+          "translation_text": "pergi"
+        },
+        {
+          "id": "o4",
+          "learning_text": "来",
+          "translation_text": "datang"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“喝” digunakan untuk minum air atau minuman lain."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-002",
       "revision": 1,
       "question_type": "B",
       "difficulty": "beginner",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "口渴时，我们应该喝{{blank}}。",
-      "prompt_translation": "Apabila dahaga, kita patut minum {{blank}}.",
-      "explanation_learning": "“水” completes the common phrase “喝水”.",
-      "explanation_translation": "“水” melengkapkan frasa biasa “喝水” (minum air).",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-b-common-actions",
+      "prompt_learning": "听到朋友考上大学，你可以说：“真替你感到高{{blank}}！”",
+      "prompt_translation": "Apabila mendengar rakan berjaya memasuki universiti, kita boleh berkata: “真替你感到高{{blank}}！”",
+      "explanation_learning": "“高兴”表示心情愉快。",
+      "explanation_translation": "“高兴” bermaksud berasa gembira.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3212,22 +3040,197 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "水"
+        "兴"
       ]
     },
     {
-      "question_id": "et-zh-ms-reuse-b-i-001",
+      "question_id": "et-zh-ms-quiz-q-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "从当前位置前往另一个地点，通常用哪个动词？",
+      "prompt_translation": "Kata kerja manakah yang biasanya digunakan untuk bergerak dari tempat sekarang ke lokasi lain?",
+      "explanation_learning": "“去”表示从当前位置前往别处。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-03",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "去",
+          "translation_text": "pergi"
+        },
+        {
+          "id": "o2",
+          "learning_text": "来",
+          "translation_text": "datang"
+        },
+        {
+          "id": "o3",
+          "learning_text": "看",
+          "translation_text": "melihat"
+        },
+        {
+          "id": "o4",
+          "learning_text": "说",
+          "translation_text": "bercakap"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“去” bermaksud pergi dari tempat sekarang ke tempat lain."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "介绍家乡时，可以说：“我{{blank}}马来西亚。”",
+      "prompt_translation": "Semasa memperkenalkan kampung halaman, seseorang boleh berkata: “我{{blank}}马来西亚。”",
+      "explanation_learning": "“来自”表示来源或出身地。",
+      "explanation_translation": "“来自” menunjukkan asal atau tempat seseorang berasal.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "来自"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-quiz-q-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者正在饮用水？",
+      "prompt_translation": "Ayat manakah menunjukkan penutur sedang minum air?",
+      "explanation_learning": "“我喝水”是表达饮水的自然句子。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-04",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我喝水",
+          "translation_text": "Saya minum air"
+        },
+        {
+          "id": "o2",
+          "learning_text": "我吃水",
+          "translation_text": "Saya makan air"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我看水",
+          "translation_text": "Saya melihat air"
+        },
+        {
+          "id": "o4",
+          "learning_text": "我去水",
+          "translation_text": "Saya pergi air"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“我喝水” ialah ayat semula jadi untuk menyatakan perbuatan minum air."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "“你{{blank}}？”是询问近况的常见问候。",
+      "prompt_translation": "“你{{blank}}？” ialah sapaan biasa untuk bertanya khabar seseorang.",
+      "explanation_learning": "“你好吗？”是询问对方近况的常见问候。",
+      "explanation_translation": "“你好吗？” ialah sapaan biasa untuk bertanya keadaan seseorang.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "好吗"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-quiz-q-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种句型用于比较两个对象在同一性质上的程度差异？",
+      "prompt_translation": "Pola ayat manakah membandingkan tahap sifat yang sama antara dua objek?",
+      "explanation_learning": "A比B + 形容词用于比较两者的程度。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-comparisons-01",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "A比B + 形容词",
+          "translation_text": "A lebih ... daripada B"
+        },
+        {
+          "id": "o2",
+          "learning_text": "A跟B一样 + 形容词",
+          "translation_text": "A sama ... dengan B"
+        },
+        {
+          "id": "o3",
+          "learning_text": "A没有B + 名词",
+          "translation_text": "A tidak mempunyai B"
+        },
+        {
+          "id": "o4",
+          "learning_text": "A在B + 形容词",
+          "translation_text": "A berada di B"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“A比B + kata adjektif” digunakan untuk membandingkan tahap antara dua perkara."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-005",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "我{{blank}}早上去公园跑步。",
-      "prompt_translation": "Saya pergi berjoging di taman pada waktu pagi {{blank}}.",
-      "explanation_learning": "“每天” indicates that the action happens every day.",
-      "explanation_translation": "“每天” menunjukkan tindakan berlaku setiap hari.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-i-time-expressions",
+      "prompt_learning": "这家店买了三{{blank}}新桌子。",
+      "prompt_translation": "Kedai ini membeli tiga buah meja baharu: 这家店买了三{{blank}}新桌子。",
+      "explanation_learning": "“张”可用于桌子等有平面或张面的物品。",
+      "explanation_translation": "“张” boleh digunakan sebagai penjodoh bilangan untuk meja dan objek berpermukaan rata.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-001",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3235,22 +3238,65 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "每天"
+        "张"
       ]
     },
     {
-      "question_id": "et-zh-ms-reuse-b-i-002",
+      "question_id": "et-zh-ms-quiz-q-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Approved Quiz source reuse",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者的身高超过另一个人？",
+      "prompt_translation": "Ayat manakah membandingkan ketinggian penutur dengan orang lain dan menyatakan penutur lebih tinggi?",
+      "explanation_learning": "“我比他高”表示说话者比对方高。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-comparisons-02",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我比他高",
+          "translation_text": "Saya lebih tinggi daripadanya"
+        },
+        {
+          "id": "o2",
+          "learning_text": "我跟他一样高",
+          "translation_text": "Saya sama tinggi dengannya"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我没有他高",
+          "translation_text": "Saya tidak setinggi dia"
+        },
+        {
+          "id": "o4",
+          "learning_text": "他比我高",
+          "translation_text": "Dia lebih tinggi daripada saya"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "“我比他高” bermaksud penutur lebih tinggi daripada orang itu."
+    },
+    {
+      "question_id": "et-zh-ms-quiz-b-006",
       "revision": 1,
       "question_type": "B",
       "difficulty": "intermediate",
-      "topic": "Lesson-derived practice",
+      "topic": "Approved Quiz source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "我去过北京，{{blank}}我没有去过上海。",
-      "prompt_translation": "Saya pernah ke Beijing, tetapi {{blank}} belum pernah ke Shanghai.",
-      "explanation_learning": "“但是” introduces a contrast between the two experiences.",
-      "explanation_translation": "“但是” memperkenalkan pertentangan antara dua pengalaman.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-i-grammar-particles",
+      "prompt_learning": "老师给每位学生发了一{{blank}}练习纸。",
+      "prompt_translation": "Guru memberikan sekeping kertas latihan kepada setiap pelajar: 老师给每位学生发了一{{blank}}练习纸。",
+      "explanation_learning": "“张”可用于纸张等薄而平的物品。",
+      "explanation_translation": "“张” boleh digunakan untuk kertas dan objek nipis serta rata.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-002",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3258,53 +3304,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "但是"
-      ]
-    },
-    {
-      "question_id": "et-zh-ms-reuse-b-a-001",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "无论遇到什么困难，我们{{blank}}应该保持冷静。",
-      "prompt_translation": "Walau apa pun kesukaran yang dihadapi, kita {{blank}} harus kekal tenang.",
-      "explanation_learning": "“都” completes the pattern “无论……都……”.",
-      "explanation_translation": "“都” melengkapkan struktur “无论……都……”.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-a-complex-sentences",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "都"
-      ]
-    },
-    {
-      "question_id": "et-zh-ms-reuse-b-a-002",
-      "revision": 1,
-      "question_type": "B",
-      "difficulty": "advanced",
-      "topic": "Lesson-derived practice",
-      "answer_language_code": "zh",
-      "prompt_learning": "他做事认真负责，从不半途而{{blank}}。",
-      "prompt_translation": "Dia bekerja dengan bersungguh-sungguh dan bertanggungjawab, tidak pernah berhenti separuh jalan.",
-      "explanation_learning": "“废” completes the idiom “半途而废”, meaning to give up halfway.",
-      "explanation_translation": "“废” melengkapkan simpulan bahasa “半途而废”, yang bermaksud berputus asa di tengah jalan.",
-      "source_kind": "lesson_reuse",
-      "source_question_id": "zh-a-idioms-proverbs",
-      "source_revision": 1,
-      "review": {
-        "status": "pending",
-        "reviewer_id": null,
-        "reviewed_at": null
-      },
-      "accepted_answers": [
-        "废"
+        "张"
       ]
     }
   ]
