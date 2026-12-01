@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "status": "work_in_progress",
+  "content_version": "u33-et-zh-ms-work-0.1",
+  "learning_language_code": "zh",
+  "translation_language_code": "ms",
+  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "questions": [
+    {
+      "question_id": "et-zh-ms-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“书”通常指什么？",
+      "prompt_translation": "Apakah maksud perkataan “书” dalam penggunaan biasa?",
+      "explanation_learning": "“书”指供阅读的书籍。",
+      "explanation_translation": "“书” merujuk kepada bahan bacaan atau buku.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "书籍",
+          "translation_text": "buku"
+        },
+        {
+          "id": "b",
+          "learning_text": "桌子",
+          "translation_text": "meja"
+        },
+        {
+          "id": "c",
+          "learning_text": "雨伞",
+          "translation_text": "payung"
+        },
+        {
+          "id": "d",
+          "learning_text": "钥匙",
+          "translation_text": "kunci"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择最适合填入句子的关联词：虽然下雨，___他还是准时到了。",
+      "prompt_translation": "Pilih kata hubung yang paling sesuai: Walaupun hujan, ___ dia tetap tiba tepat pada waktunya.",
+      "explanation_learning": "“但是”表示转折，与前面的“虽然”呼应。",
+      "explanation_translation": "“但是” menunjukkan pertentangan dan sepadan dengan “虽然”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "因为",
+          "translation_text": "kerana"
+        },
+        {
+          "id": "b",
+          "learning_text": "所以",
+          "translation_text": "oleh itu"
+        },
+        {
+          "id": "c",
+          "learning_text": "但是",
+          "translation_text": "tetapi"
+        },
+        {
+          "id": "d",
+          "learning_text": "如果",
+          "translation_text": "jika"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“他对这个问题的解释十分含糊。”句中的“含糊”最接近哪一个意思？",
+      "prompt_translation": "Dalam ayat “他对这个问题的解释十分含糊”, apakah maksud “含糊” yang paling hampir?",
+      "explanation_learning": "“含糊”表示表达不清楚、不明确。",
+      "explanation_translation": "“含糊” bermaksud penyampaian yang tidak jelas atau tidak khusus.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "明确",
+          "translation_text": "jelas"
+        },
+        {
+          "id": "b",
+          "learning_text": "模糊",
+          "translation_text": "kabur"
+        },
+        {
+          "id": "c",
+          "learning_text": "详细",
+          "translation_text": "terperinci"
+        },
+        {
+          "id": "d",
+          "learning_text": "准确",
+          "translation_text": "tepat"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "汉字与词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“老师”是指教书或指导学生的人。",
+      "prompt_translation": "“老师” merujuk kepada orang yang mengajar atau membimbing pelajar.",
+      "explanation_learning": "“老师”通常指教师。",
+      "explanation_translation": "“老师” biasanya merujuk kepada seorang guru.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“因为……所以……”可以用来表达原因和结果。",
+      "prompt_translation": "Struktur “因为……所以……” boleh digunakan untuk menyatakan sebab dan akibat.",
+      "explanation_learning": "“因为”引出原因，“所以”引出结果。",
+      "explanation_translation": "“因为” memperkenalkan sebab, manakala “所以” memperkenalkan hasil.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“几乎”表示某件事肯定已经发生。",
+      "prompt_translation": "“几乎” bermaksud sesuatu perkara semestinya sudah berlaku.",
+      "explanation_learning": "“几乎”表示接近某种程度，但不保证事情已经发生。",
+      "explanation_translation": "“几乎” bermaksud hampir mencapai sesuatu keadaan, bukan memastikan perkara itu telah berlaku.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：学＿（在学校接受知识）",
+      "prompt_translation": "Lengkapkan perkataan: 学＿ (menerima ilmu di sekolah).",
+      "explanation_learning": "缺少的汉字是“习”，组成“学习”。",
+      "explanation_translation": "Aksara yang hilang ialah “习”, lalu membentuk “学习” (belajar).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "习"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：环＿（指周围的情况或条件）",
+      "prompt_translation": "Lengkapkan perkataan: 环＿ (keadaan atau syarat di sekeliling).",
+      "explanation_learning": "缺少的汉字是“境”，组成“环境”。",
+      "explanation_translation": "Aksara yang hilang ialah “境”, lalu membentuk “环境” (persekitaran).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "境"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：措＿（安排、处理事情的方法）",
+      "prompt_translation": "Lengkapkan perkataan: 措＿ (cara mengatur atau menangani sesuatu perkara).",
+      "explanation_learning": "缺少的汉字是“施”，组成“措施”。",
+      "explanation_translation": "Aksara yang hilang ialah “施”, lalu membentuk “措施” (langkah atau tindakan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "施"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天早上喝一杯{{blank}}。",
+      "prompt_translation": "Setiap pagi saya minum secawan {{blank}}.",
+      "explanation_learning": "“牛奶”可以自然地填入句子，表示 minum susu.",
+      "explanation_translation": "“牛奶” sesuai mengisi ayat ini dan bermaksud susu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "牛奶"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他已经做完作业，{{blank}}可以出去玩了。",
+      "prompt_translation": "Dia sudah menyiapkan kerja sekolah, {{blank}} boleh keluar bermain.",
+      "explanation_learning": "“因此”表示前面的事情带来后面的结果。",
+      "explanation_translation": "“因此” menunjukkan bahawa perkara sebelumnya membawa kepada hasil yang berikutnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "因此",
+        "所以"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "面对复杂的问题，我们应该先收集资料，再进行全面的{{blank}}。",
+      "prompt_translation": "Apabila menghadapi masalah yang rumit, kita patut mengumpulkan maklumat dahulu sebelum membuat {{blank}} yang menyeluruh.",
+      "explanation_learning": "“分析”指把问题分解并仔细研究各个部分。",
+      "explanation_translation": "“分析” bermaksud memecahkan sesuatu isu dan meneliti setiap bahagiannya dengan teliti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "分析"
+      ]
+    }
+  ]
+}
