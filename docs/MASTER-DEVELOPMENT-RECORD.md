@@ -6796,3 +6796,16 @@ Detailed deployment, staging data, isolation and owner-validation checklist: doc
 - No staging data was modified by QA. No production database, `main`, production Pages deployment or Cloudflare project settings were changed. PR #29 remains draft.
 
 Detailed evidence and exact recovery point: `docs/conversation-archive/2026-12-01-u3-3-phase4-qa-findings.md`.
+
+
+## 29. U3.3 Phase 4 restore-metadata bug fixed — 2026-12-01
+
+- Fixed the confirmed refresh/resume defect in `private.get_my_active_educationtile_game_impl()`: the nested open-question payload now includes `question_id`, `explanation_learning` and `explanation_translation`. Existing prompts, hints, translation and sanitized Q option payload remain unchanged. Correct-answer fields (`correct_option_id`, `expected_boolean`, `accepted_answers`) remain excluded.
+- Migration is committed on `u3.3-phase-4-content-pipeline` as `supabase/migrations/20261201135025_u33_phase4_restore_preview_feedback_metadata.sql`; applied only to staging project `ivatvkfrtifgfheeaelj`. Staging migration ledger confirms version `20261201135025`, name `u33_phase4_restore_preview_feedback_metadata`.
+- Extended `supabase/tests/educationtile_rpc_integration_transactional.sql` to simulate restoration after presenting an open question, verify ID and both explanations survive, and assert correct-answer keys are not exposed. Updated the readiness assertion to match Phase 4 preview wording.
+- Executed the full authenticated RPC integration SQL suite against staging inside its transaction; result: `PASS: EducationTile authenticated RPC integration suite (all data rolled back)`. The suite verifies the restored metadata and all existing game lifecycle, answer idempotency, replacement, no-repeat, win/loss, allowance, account-isolation and review invariants. Test data rolled back.
+- Post-migration verification: all three required fields present in function definition; anon and authenticated cannot execute the private implementation directly; authenticated can execute the public RPC wrapper. Staging inventory remains 720 preview/pending and zero approved. Security advisor findings are pre-existing private-schema RLS-without-policy informational notices, the age-confirmation SECURITY DEFINER warning and leaked-password-protection warning (owner previously declined the latter); no new finding was introduced by this fix.
+- Feature branch head after the fix: `0d76531cb0a4069aa9b6374ac5c61340903218ae`. PR #29 remains open/draft. No production database, `main`, production Pages deployment or Cloudflare settings changed.
+- The current tool connection did not expose a live Cloudflare deployment status or a direct authenticated browser. The existing branch preview URL is expected to refresh through Pages' branch build, but a new deployment and live browser refresh/resume must be confirmed before claiming the preview has the fix. CI has not yet been verified for this new head.
+
+Detailed evidence: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-metadata-fix.md`.
