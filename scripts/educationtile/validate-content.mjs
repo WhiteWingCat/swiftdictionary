@@ -22,6 +22,15 @@ const sourceIds = new Set();
 const requireText = (v, where, max = 2000) => {
   if (typeof v !== "string" || !v.trim() || v.length > max) errors.push(where + " must be a non-empty string (max " + max + ")");
 };
+const answerAppearsInPrompt = (answer, prompt, language) => {
+  const visiblePrompt = String(prompt ?? "").replace(/\{\{blank\}\}/g, " ").replace(/[＿_]/g, " ");
+  if (language === "zh") return visiblePrompt.includes(answer);
+  const escaped = String(answer).replace(/[.*+?^${}()|[\]\\]/g, "\\const requireText = (v, where, max = 2000) => {
+  if (typeof v !== "string" || !v.trim() || v.length > max) errors.push(where + " must be a non-empty string (max " + max + ")");
+};
+");
+  return new RegExp("(^|[^\\p{L}\\p{N}])" + escaped + "(?=$|[^\\p{L}\\p{N}])", "iu").test(visiblePrompt);
+};
 if (pack.schema_version !== 1) errors.push("schema_version must be 1");
 if (pack.status !== "draft") errors.push("pack.status must remain draft");
 if (!allowedLanguages.has(pack.learning_language_code)) errors.push("unsupported learning_language_code");
@@ -85,6 +94,11 @@ for (const [index, q] of questions.entries()) {
     if (q.options != null || q.correct_option_id != null || q.expected_boolean != null) errors.push(at + " L/B has incompatible answer fields");
     if (q.question_type === "L" && !q.prompt_learning.includes("＿") && !q.prompt_learning.includes("_")) errors.push(at + " L prompt must visibly mark its missing letter(s)");
     if (q.question_type === "B" && !q.prompt_learning.includes("{{blank}}")) errors.push(at + " B prompt must contain {{blank}}");
+    if (q.question_type === "L" || q.question_type === "B") {
+      for (const answer of q.accepted_answers ?? []) {
+        if (answerAppearsInPrompt(answer, q.prompt_learning, pack.learning_language_code)) errors.push(at + " accepted answer is exposed elsewhere in prompt_learning");
+      }
+    }
   }
 }
 const original = sources.educationtile_original;
