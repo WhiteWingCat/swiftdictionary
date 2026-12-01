@@ -43,11 +43,14 @@ async function loadHub({resumeActive=true}={}){
   const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);
   if(activeUserId()!==accountId)return;
   state.overview=o||{};state.recent=r?.items||o?.recent||[];
-  const active=resumeActive?await call("get_my_active_educationtile_game"):null;
+  const active=await call("get_my_active_educationtile_game");
   if(activeUserId()!==accountId)return;
-  if(active){enterActiveSession(active);}
-  else{
-   if(resumeActive){state.session=null;state.question=null;state.feedback=null;}
+  if(active){
+   if(state.session?.session_id!==active.session_id)state.pendingReplacementKey=null;
+   if(resumeActive)enterActiveSession(active);
+   else{state.session=active;state.question=null;state.feedback=null;state.view="hub";renderHub();}
+  }else{
+   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKey=null;
    state.view="hub";renderHub();
   }
  }catch(e){
