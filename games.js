@@ -27,17 +27,17 @@ if(!document.getElementById("u33-games-styles")){const st=document.createElement
 let hub=document.getElementById("gamesHub");if(!hub){hub=document.createElement("div");hub.id="gamesHub";app.parentNode.insertBefore(hub,app);}
 let back=document.getElementById("flashcardsBackToGames");if(!back){back=document.createElement("button");back.id="flashcardsBackToGames";back.type="button";back.className="secondary-button";back.textContent="← Back to Games";back.hidden=true;app.parentNode.insertBefore(back,app);}
 const originalInitialise=window.initialiseFlashcards, originalActivate=window.SwiftDictionaryFlashcards?.activate;
-async function showFlashcards(){state.view="flashcards";hub.hidden=true;app.hidden=false;back.hidden=false;const h=$("#flashcardsHeading");if(h)h.textContent="Flashcards";await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();}
-function showHub(){state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;renderHub();}
+async function showFlashcards(){state.view="flashcards";hub.hidden=true;app.hidden=false;back.hidden=false;const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=false;const h=$("#flashcardsHeading");if(h)h.textContent="Flashcards";await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();}
+function showHub(){state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 back.addEventListener("click",showHub);
 async function loadHub(){
  if(!(typeof currentUser!=="undefined"?currentUser:window.currentUser)){state.overview=null;state.recent=[];renderHub();return;}
  state.busy=true;renderHub();
- try{const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);state.overview=o||{};state.recent=r?.items||o?.recent||[];const active=await call("get_my_active_educationtile_game");if(active){state.session=active;state.view="educationtile";const open=active.tiles?.find(t=>t.state==="question_open");if(open){state.activePosition=open.position;state.question=await call("present_my_educationtile_question",{p_session_id:active.session_id,p_position:open.position});}renderGame();}else showHub();}
+ try{const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);state.overview=o||{};state.recent=r?.items||o?.recent||[];const active=await call("get_my_active_educationtile_game");if(active){state.session=active;state.view="educationtile";const open=active.tiles?.find(t=>t.state==="question_open");if(open){state.activePosition=open.position;state.question={...(open.question||{}),attempt_token:open.attempt_token,position:open.position};}renderGame();}else showHub();}
  catch(e){state.notice=e.message||"Games could not be loaded.";showHub();}finally{state.busy=false;}
 }
 function renderHub(){
- if(state.view!=="hub")return;
+ if(state.view!=="hub")return;hub.hidden=false;app.hidden=true;back.hidden=true;
  const a=state.overview?.allowance||{},used=Number(a.used_count??a.used??0),limit=Number(a.daily_limit??3),remaining=Number(a.remaining??Math.max(0,limit-used));
  hub.innerHTML='<section class="games-hero"><div><p class="eyebrow">YOUR GAME SPACE</p><h2>Games</h2><p>Build vocabulary through focused recall and interactive challenges.</p></div><div class="games-allowance">Daily Games: '+esc(used)+' / '+esc(limit)+' · '+esc(remaining)+' remaining</div></section>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
