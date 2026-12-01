@@ -443,6 +443,7 @@
       const readiness=tables.educationtile_readiness||{};
       if(readiness.available!==true||args.p_mode!=="endless"&&readiness.difficulty_ready?.[args.p_mode]!==true)return {data:null,error:error("EducationTile content is not ready for this course and difficulty.","P0001")};
       const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
+      (tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="in_progress").forEach(row=>row.status="abandoned");
       const mode=args.p_mode,target=mode==="beginner"?10:mode==="intermediate"?15:mode==="advanced"?20:100;
       const session={session_id:"mock-educationtile-"+(++sequence),user_id:user.id,mode,target_rounds:target,successful_rounds:0,mistake_count:0,learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh",status:"active",started_at:now(),tiles:["Q","T","L","B","R","Q","T","L","B"].map((tile_type,index)=>({position:index+1,tile_type,state:"available"}))};
       (tables.educationtile_sessions||=[]).push(session);persist(db);return {data:clone(session),error:null};
@@ -642,6 +643,7 @@
       const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard");
       const used=usageRows(db).find(row=>row.activity_type==="flashcard")?.used_count||0;
       if(!limit?.is_enabled||used>=limit.daily_limit)return {data:null,error:error("Daily Flashcard game allowance exhausted.","P0001")};
+      (tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="active").forEach(row=>row.status="abandoned");
       (tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="in_progress").forEach(row=>row.status="abandoned");
       const row={id:"mock-flash-session-"+(++sequence),user_id:user.id,mode,difficulty,duration_seconds:duration,status:"in_progress",started_at:now(),completed_at:null,learning_language_code:learningLanguage,translation_language_code:translationLanguage};
       tables.flashcard_sessions.push(row);persist(db);return {data:{session_id:row.id,started_at:row.started_at,duration_seconds:duration,learning_language_code:learningLanguage,translation_language_code:translationLanguage},error:null};
@@ -845,6 +847,7 @@
     seedEducationTileReadiness,
     seedQuizHistory,
     getPreferences:()=>clone(state().tables.user_preferences||[]),
+    getSessionStatuses:()=>({flashcards:(state().tables.flashcard_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.id,status:row.status})),educationtile:(state().tables.educationtile_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.session_id,status:row.status}))}),
     getClient:()=>client
   });
 
