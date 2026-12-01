@@ -1,0 +1,179 @@
+# Update 3.3 — EducationTile Plan
+
+**Date:** 2026-12-01  
+**Status:** Product direction and first-pass interaction/layout plan finalized by owner. Planning only; implementation, staging preview, database changes, merge and production deployment are not authorized by this record.
+
+## 1. Release placement and identity
+
+- U3.2 is the performance and page-lifecycle update.
+- U3.3 is the Games experience update.
+- The new game name is **EducationTile** (owner-selected).
+- The existing Flashcards destination becomes **Games**; Flashcards remains available as an activity within Games.
+- EducationTile is a separate game within Games.
+- The name is approved as the product direction, not as a claim of trademark/domain uniqueness or legal clearance. Conduct appropriate name/trademark review before public release.
+- EducationTile is inspired by the risk/reveal mechanic of a minefield-style tile game. Use original visual identity, code, artwork, sounds and presentation; do not copy another game's branding or protected expression.
+
+## 2. Core board and tile model
+
+- A new game begins with a centered board containing **nine square tiles**, arranged in a 3 × 3 grid.
+- Tile positions remain stable during a game. A correctly answered tile is replaced in its existing position.
+- Each unopened tile displays one label:
+  - **Q — Multiple Choice:** one correct answer among four options.
+  - **T — True / False:** choose whether a statement is true or false.
+  - **L — Missing Letter:** complete a word by supplying its missing letter(s); a definition may be supplied as a hint.
+  - **B — Sentence Blank:** supply the missing word to complete a sentence.
+  - **R — Random:** when the R tile is selected, randomly choose one of Q, T, L or B and present that question type. The tile itself still represents one question attempt and one board position.
+- Question content must match the selected learning course and translation settings and follow that language's content and validation rules.
+
+## 3. Answer outcomes and board state
+
+### Correct answer
+- The question panel changes to a green success state and gives a light bounce animation.
+- The selected board tile changes to green.
+- The question panel then fades out; the board returns to its initial centered position (desktop and mobile return animations are specified below).
+- Once the board is back in its resting position, the successful tile remains visibly green for **five seconds**.
+- After the five-second confirmation, the same board position receives a brand-new tile with a newly randomised label (Q/T/L/B/R).
+- A correct answer counts as one successful round.
+
+### Incorrect answer
+- The question panel changes to a red error state and gives a light shake animation.
+- The selected tile changes to red and remains red/locked for the rest of the game.
+- A red tile cannot be selected again and is never replaced.
+- An incorrect answer does not count as a successful round.
+- The fifth red tile immediately ends the game in defeat.
+
+### Input and transition integrity
+- Disable duplicate submissions immediately after the first answer is accepted.
+- Animation callbacks must not submit, settle allowance, increment rounds or mutate a tile more than once.
+- Respect reduced-motion preferences; feedback must remain understandable without animation.
+- A viewport resize during a session must reflow the active board/question layout without resetting the game or changing its state.
+
+## 4. Responsive layout and interaction choreography
+
+The experience should fit within one viewport without page scrolling wherever practical. If question content exceeds the available threshold, scrolling is permitted inside the question panel; avoid forcing the entire game page to scroll.
+
+### Desktop / window layout
+1. Initial state: the nine-tile board is centered on screen.
+2. When a tile is selected, the board slides from the center to the **left** side.
+3. The board retains its original tile dimensions; do not shrink it to make room.
+4. A wide, horizontal question panel fades in and slides **rightward from behind the board**, occupying the available space to the right.
+5. On answer submission, show the green bounce or red shake feedback in the question panel.
+6. The question panel fades out; the board slides back to its centered resting position.
+7. For a correct answer, the green tile remains visible for five seconds after the board returns, then is replaced in place. For an incorrect answer, the red tile remains locked.
+
+### Mobile layout
+1. Initial state: the nine-tile board is centered in the available game area.
+2. When a tile is selected, the board slides **upward**.
+3. The board retains its original tile dimensions; do not shrink it to make room.
+4. A question panel fades in and slides **downward from behind the board**, using the remaining vertical space.
+5. On answer submission, show the green bounce or red shake feedback in the question panel.
+6. The question panel fades out; the board returns to its centered resting position.
+7. For a correct answer, the green tile remains visible for five seconds after the board returns, then is replaced in place. For an incorrect answer, the red tile remains locked.
+
+### Responsive breakpoint behaviour
+- Choose the layout based on available viewport dimensions rather than device identity alone. Narrow desktop windows and landscape tablets may need the mobile/stacked arrangement if the horizontal composition does not fit.
+- Keep all nine tiles visible and usable without scrolling under normal supported viewport sizes.
+- Preserve touch target size, readable question text, keyboard navigation and visible focus.
+- If the question itself is unusually long, make only the question content region scrollable.
+
+## 5. Game completion and results
+
+- Beginner: win after **10** successful rounds.
+- Intermediate: win after **15** successful rounds.
+- Advanced: win after **20** successful rounds.
+- Endless (EducationTile exclusive): no ordinary target; continue up to **100** successful rounds. Reaching 100 is a victory.
+- In every mode, reaching five red tiles is a defeat, including Endless.
+- No time limit.
+- When a win or loss occurs:
+  1. Prevent further tile/question interaction and finish any state update safely.
+  2. Blur the game screen and display **“Game Over!”** briefly as a transition overlay.
+  3. Transition to a result prompt showing the completed session outcome and summary.
+  4. After the result prompt is dismissed/continued, return to the Games landing page. Do not add a mandatory retry step.
+- This owner-approved result prompt supersedes the older preliminary note that the game should return directly to Games immediately after win/loss without an intervening result view.
+- Save the completed game so it can be reviewed later through **Recent Games** in Games and **Daily History** in Dashboard.
+
+## 6. Games page, allowance and historical data
+
+- Rename the main navigation/page destination from Flashcards to **Games**.
+- Retain the existing Flashcards activity and its established behaviour/data.
+- Add EducationTile as a separate activity.
+- Flashcards, EducationTile and future Games activities share one daily Games allowance.
+- A completed EducationTile win or loss consumes one Games allowance use.
+- Abandoning before a terminal outcome consumes no allowance; do not reserve/charge at game start.
+- Settlement must be server-side and idempotent. UI transitions, retries, refreshes or repeated completion requests must never charge twice.
+- Preserve the existing configured numeric Free/Premium quota values unless separately approved. Inspect the actual production schema, allowance limits, ledger and migration history before designing changes; do not assume historical values are current.
+- Preserve historical Flashcards progress, game history and allowance records with a compatible mapping.
+- Reset behaviour follows the existing effective user timezone/local-midnight policy.
+
+## 7. Recent Games and Dashboard Daily History
+
+Completed EducationTile sessions should appear in:
+- **Games → Recent Games**
+- **Dashboard → Daily History**
+
+The exact card/table presentation remains to be designed, but the history should at minimum identify EducationTile, difficulty/mode, completion timestamp and win/loss outcome. Proposed additional session summary fields are successful rounds, red tiles/mistakes, total questions attempted and elapsed duration. Avoid storing raw answers unless a demonstrated feature need requires them; minimise account-linked activity data.
+
+## 8. Question uniqueness and content selection
+
+- A question must not repeat within one game.
+- Once presented, its stable question identity is considered used whether answered correctly or incorrectly.
+- Enforce uniqueness across Q, T, L, B and R outcomes, including all replacement tiles. An R tile's resolved question is the question that becomes used.
+- Track presented question IDs for the active session.
+- If the eligible pool is exhausted or cannot provide a valid unique question, handle this explicitly and safely; never silently repeat a question. Exact fallback/end-session behaviour remains an open design decision.
+- Difficulty affects question complexity as well as the success target.
+- Existing language/course selector changes must refresh the game content correctly without stale labels, prompts, questions or feedback.
+
+## 9. Architecture, performance and implementation workstreams
+
+- EducationTile must be a separate on-demand Games feature module, not part of the initial Dictionary load.
+- Load only the selected learning-language package and data required by the active game.
+- Reuse U3.2 page activation/deactivation and accessible route loading behaviour. Clean up game-only listeners, observers, timers and generated DOM when leaving the activity, while preserving only state that is explicitly designed to persist.
+- Audit current Flashcards routes, data, allowance enforcement, progress and history before changing Games navigation.
+- Define the Games landing page and backwards-compatible route handling.
+- Design a language-aware source/validator for Q/T/L/B question types and the R resolver.
+- Define deterministic session state, stable tile positions, question-ID exclusion, round/mistake counters, transitions and terminal-state guards.
+- Inspect live Supabase schema/RLS/RPC/migrations and current allowance configuration before proposing any database work.
+- Determine whether session state is persisted/resumable after refresh or treated as abandonment; no persistence policy is approved yet.
+- Add Recent Games and Daily History support with minimal necessary data.
+- Validate desktop/window/mobile, keyboard/touch/accessibility/reduced-motion, all supported courses/translations, account switching/isolation, no-repeat behaviour, insufficient-pool handling, allowance idempotency, history, and existing Flashcards/Quiz/Lessons/Dashboard regressions.
+- Measure feature cold/warm load and runtime performance in line with the standing U3.2 performance requirements.
+
+## 10. Legal, privacy, accessibility and content review
+
+Before implementation/release, include Malaysia-specific and general international legal-risk review, including PDPA where applicable, cross-border data handling, intended 16+ audience safeguards, retention/transparency for game history and allowance records, and content licensing/provenance. This is a planning requirement, not legal advice or legal clearance. Review name/trademark availability for EducationTile before public release. Keep all visual assets, UI, code and game identity original. Support keyboard use, screen readers, clear non-colour-only state cues, adequate contrast, reduced motion and touch-friendly controls.
+
+## 11. Confirmed owner decisions
+
+- U3.3 is the EducationTile/Games update following U3.2 performance.
+- The selected game name is **EducationTile**.
+- The five tile labels are Q, T, L, B and R; R resolves to one randomly selected Q/T/L/B question type when opened.
+- The game starts with nine square tiles in a centered 3 × 3 board.
+- Desktop: board slides left without shrinking; horizontal question panel fades/slides right from behind it.
+- Mobile: board slides up without shrinking; question panel fades/slides down from behind it.
+- The board returns to its original position after each question panel fades out.
+- Correct: green bounce feedback in the question panel; tile becomes green for five seconds after board return, then is replaced in place.
+- Incorrect: red shake feedback; tile becomes red and stays locked.
+- Fit the game into one viewport wherever practical; only long question content may require internal question-panel scrolling.
+- Win targets are 10/15/20 successful rounds for Beginner/Intermediate/Advanced; Endless reaches victory at 100; five red tiles means defeat in all modes.
+- No timer.
+- Terminal sequence: blur game screen, briefly show “Game Over!”, then show a result prompt, then return to Games.
+- Completed sessions are reviewable in Games Recent Games and Dashboard Daily History.
+- Shared Games allowance rules from the prior Games concept remain in effect.
+
+## 12. Open decisions for later design
+
+1. Exact distribution/weighting of Q/T/L/B labels; whether labels are uniform or balanced.
+2. Whether the R resolver samples uniformly or uses balancing to ensure question-type variety.
+3. Exact question complexity/content standards and eligible pools per difficulty and language.
+4. Behaviour when a unique eligible question cannot be supplied (pause, early terminal state, or another explicit safe fallback).
+5. Session persistence after refresh/device interruption and how interrupted games are classified.
+6. Exact result prompt layout, result metrics, and whether the user must tap Continue or the prompt auto-returns after a short display.
+7. Exact Recent Games and Daily History presentation and retention.
+8. Exact horizontal/vertical dimensions, breakpoints, spacing, motion durations and easing; implementation should derive these from real viewport testing.
+9. Migration/ledger compatibility strategy after inspecting current production database state.
+
+## 13. Authorization and recovery boundary
+
+This is the finalized first-pass product/layout plan. It records decisions and acceptance expectations but **does not authorize implementation, a staging preview, production database changes, merge or deployment**. Those steps require their own explicit approval and the standing release gates.
+
+No application code, Supabase project, production data, Cloudflare Pages configuration or production branch was changed while preparing this plan. Documentation changes belong only on `docs/master-development-record`.
