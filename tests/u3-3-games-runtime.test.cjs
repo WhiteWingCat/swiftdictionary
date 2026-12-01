@@ -6,6 +6,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
+const readinessMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
 const readinessMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
@@ -109,4 +110,16 @@ test("The latest applied staging readiness migration is tracked", () => {
   assert.match(mock, /seedEducationTileReadiness/);
   assert.match(mock, /present_my_educationtile_question/);
   assert.match(mock, /replace_my_educationtile_tile/);
+});
+
+test("Games overview exposes only per-type readiness counts for the selected language pair", () => {
+  assert.match(readinessMigration, /'educationtile'/);
+  assert.match(readinessMigration, /'available'/);
+  assert.match(readinessMigration, /'difficulty_ready'/);
+  assert.match(readinessMigration, /count\(distinct question_id\)/i);
+  assert.match(readinessMigration, /question_type in \('Q','T','L','B'\)/i);
+  assert.doesNotMatch(readinessMigration, /correct_option_id|accepted_answers|expected_boolean/);
+  assert.match(games, /educationtileReady=mode=>/);
+  assert.match(games, /swift-course-preferences-updated/);
+  assert.match(games, /swiftdictionary:course-changed/);
 });
