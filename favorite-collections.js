@@ -860,8 +860,11 @@
     collectionsPageActive = true;
     dashboardObserver?.observe(document.body, { childList:true, subtree:true });
     bindSync();
-    if (panel) refresh();
-    else mount();
+    if (!panel?.isConnected) {
+      panel = document.getElementById("swiftFavoriteCollections");
+      if (!panel) mount();
+      else refresh();
+    } else refresh();
   }
 
   function boot() {
