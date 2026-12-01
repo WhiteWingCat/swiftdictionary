@@ -755,7 +755,7 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 - Corrected an ambiguous English future-conditional item by adding “tomorrow”; narrowed a passive-voice True/False statement to the standard be-passive construction; corrected a Chinese missing-character pattern; clarified a Malay formal-pronoun multiple-choice item; fixed metadata and prompt-marker issues exposed by running the validator against every committed pack.
 - Added language-aware answer-leak detection for L/B prompts (whole-token matching for alphabetic languages and exact character matching for Chinese). The workflow now validates every committed `.draft.json` pack, not only synthetic fixtures.
 - Difficulty distribution is now enforced at 10 Beginner / 10 Intermediate / 10 Advanced per type. Existing packs were rebalanced to meet this rule.
-- Latest Actions run [46636920985](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46636920985) passed all eight validator tests, validated all three committed draft packs, and completed the per-pack inventory and cross-pack audit.
+- Latest Actions run [46637132042](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46637132042) passed all eight validator tests, validated all three committed draft packs, and completed the per-pack inventory and cross-pack audit after the authoring README was updated with the new checks.
 
 
 ### Next Phase 4 work
@@ -772,4 +772,4 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 3. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
 4. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
 
-**Recovery point:** `u3.3-phase-4-content-pipeline` at `602afc35b181f7a29c39130e85e8aa708e1c3fa1`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
+**Recovery point:** `u3.3-phase-4-content-pipeline` at `2568cae93fa07895fc7307cacacadfdb3d74bd60`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
