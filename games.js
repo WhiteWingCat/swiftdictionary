@@ -14,7 +14,7 @@ const styles=[
 ".games-hero,.games-card,.games-recent{border:1px solid #34445e;border-radius:18px;background:linear-gradient(145deg,#1c2636,#151d2a);box-shadow:0 12px 26px #0003}",
 ".games-hero{padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.games-hero h2{margin:0 0 6px}.games-hero p{margin:0;color:#b8c5d8}",
 ".games-allowance{padding:10px 14px;border:1px solid #536987;border-radius:13px;background:#24344b;color:#e8f0ff;font-weight:750}",
-".games-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.games-card{padding:20px;display:grid;gap:12px;align-content:start}.games-card h3{margin:0}.games-card p{margin:0;color:#b8c5d8;line-height:1.5}.games-card button,.games-action{border:1px solid #6885ae;border-radius:12px;padding:11px 15px;background:#315783;color:white;font:inherit;font-weight:750;cursor:pointer}.games-card button:disabled{opacity:.55;cursor:not-allowed}",
+".games-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.games-card{padding:20px;display:grid;gap:12px;align-content:start}.games-card h3{margin:0}.games-card p{margin:0;color:#b8c5d8;line-height:1.5}.games-card button,.games-action{border:1px solid #6885ae;border-radius:12px;padding:11px 15px;background:#315783;color:white;font:inherit;font-weight:750;cursor:pointer}.games-card button:disabled{opacity:.55;cursor:not-allowed}#gamesHub select{background:#172335;color:#f4f7ff;border:1px solid #536987;border-radius:10px;padding:10px;font:inherit}",
 ".games-recent{padding:18px}.games-recent h3{margin:0 0 12px}.games-recent-list{display:grid;gap:9px}.games-recent-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #34445e;border-radius:12px;background:#121b29}.games-recent-row small{display:block;color:#aab8cc;margin-top:4px}",
 ".educationtile-shell{display:grid;gap:16px;min-height:min(720px,calc(100dvh - 210px))}.educationtile-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.educationtile-toolbar button{border:1px solid #526783;border-radius:10px;padding:9px 13px;background:#24334a;color:#e9f1ff;font:inherit;cursor:pointer}.educationtile-status{color:#b8c5d8}",
 ".educationtile-layout{width:min(100%,900px);display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:22px;align-items:center}.educationtile-board-wrap{display:grid;place-items:center;min-height:360px;overflow:hidden}.educationtile-board{display:grid;grid-template-columns:repeat(3,minmax(76px,1fr));gap:10px;width:100%;max-width:420px;aspect-ratio:1}",
@@ -52,7 +52,7 @@ async function startGame(mode){
  if(state.busy)return;state.busy=true;state.notice="";renderHub();
  try{state.session=await call("start_my_educationtile_game",{p_mode:mode});state.mode=mode;state.view="educationtile";renderGame();}
  catch(e){state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();}
- finally{state.busy=false;}
+ finally{state.busy=false;if(state.session)renderGame();}
 }
 function renderGame(){
  const s=state.session;if(!s)return;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
@@ -97,7 +97,7 @@ async function submitAnswer(){
   renderGame();
   if(result.status==="won"||result.status==="lost"){await terminal(result.status);return;}
   if(result.is_correct){await delay(5200);const replacement=await call("replace_my_educationtile_tile",{p_session_id:state.session.session_id,p_position:state.activePosition});Object.assign(tile,replacement);renderGame();}
- }catch(e){state.notice=e.message||"Your answer could not be submitted.";renderGame();}finally{state.busy=false;}
+ }catch(e){state.notice=e.message||"Your answer could not be submitted.";renderGame();}finally{state.busy=false;if(state.session)renderGame();}
 }
 async function terminal(status){
  state.busy=true;renderGame();const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="status"><p class="eyebrow">EDUCATIONTILE</p><h2>Game Over!</h2><p>'+(status==="won"?"You won the game.":"The board has reached five mistakes.")+'</p></section>';document.body.append(overlay);await delay(1100);
