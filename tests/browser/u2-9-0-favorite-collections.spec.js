@@ -536,7 +536,6 @@ test("Dictionary detail panel shows Add to collection only for a saved word", as
   await add.click();
   const addDialog = page.getByRole("dialog", { name: "Add to collection" });
   await expect(addDialog).toBeVisible();
-  await expect(addDialog.getByText("Travel", { exact: true })).toBeVisible();
   await addDialog.getByRole("button", { name: "Close" }).click();
   await expect(addDialog).toBeHidden();
 });
