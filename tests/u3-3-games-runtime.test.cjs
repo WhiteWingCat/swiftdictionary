@@ -29,6 +29,9 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /REPLACEMENT_VISIBLE_MS=5800/);
   assert.match(games, /void resumePendingReplacement\(state\.session,tile,accountId\)/);
+  assert.match(games, /pendingReplacementKeys:new Set\(\)/);
+  assert.match(games, /pendingReplacementKeys\.has\(key\)/);
+  assert.doesNotMatch(games, /pendingReplacementKey=null/);
   assert.match(games, /focusTarget:null/);
   assert.match(games, /educationtile-question" role="status" tabindex="-1"/);
   assert.match(games, /e\.key==="Enter"/);
