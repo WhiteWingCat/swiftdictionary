@@ -39,7 +39,7 @@ async function openMockFlashcards(page) {
   await page.locator("#learningIntroDismiss").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator("#flashcardsHeading")).toHaveText("Flashcards");
+  await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   const flashHelp=page.locator(".flash-banner .learning-help-button");
   await expect(flashHelp).toBeVisible();
   await expect(flashHelp).toHaveCSS("position","static");
