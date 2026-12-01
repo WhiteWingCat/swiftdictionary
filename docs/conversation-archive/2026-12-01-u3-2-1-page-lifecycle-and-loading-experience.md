@@ -73,10 +73,11 @@ A real pause/resume feature requires a coordinated backend migration/RPC change,
 - No paid service or recurring infrastructure was added.
 - Full page-root DOM unmounting remains deferred where it could discard active user state; stable shell nodes remain hidden and reusable.
 
-## Recovery point / next steps
+## Merge and post-merge release record
 
-1. Finalize and squash-merge PR #28 after confirming its head remains `3316d69caca53e95ce8b0792ae879de8c685d6ef`.
-2. Do not apply a Supabase migration; none is included or required.
-3. After merge, independently verify the Cloudflare Pages production deployment and update README/What's New release metadata and cache keys.
-4. Keep obsolete eager-loading static assertions and the isolated local Supabase port collision documented as CI debt; do not change application behavior to satisfy stale checks.
-5. Keep true Flashcards pause/resume deferred pending a separately approved backend migration.
+- PR #28 was squash-merged to production `main` as commit `aa17d09c8fcf0fdac492246420460b5a8120efda`.
+- README and What's New were updated for version 3.2.1. Release manifest and loader cache keys were bumped; the latest `main` commit is `ec494254927e9e38b67e8981d8717364b6ec2e13`.
+- The Cloudflare Pages deployment for the final `main` head is pending independent verification. Do not claim production deployment until that run succeeds.
+- No Supabase migration was included or required. Do not modify production Supabase for this release.
+- Keep obsolete eager-loading static assertions and the isolated local Supabase port collision documented as CI debt; do not change application behavior to satisfy stale checks.
+- Keep true Flashcards pause/resume deferred pending a separately approved backend migration.
