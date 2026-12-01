@@ -446,8 +446,11 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
     const board=await page.locator(".educationtile-board").boundingBox();
     return Math.abs(board.width-boardBefore.width);
   }).toBeLessThan(2);
+  await expect.poll(async()=>{
+    const board=await page.locator(".educationtile-board").boundingBox();
+    const question=await page.locator(".educationtile-question").boundingBox();
+    return question.x-(board.x+board.width);
+  }).toBeGreaterThan(0);
   const boardAfter=await page.locator(".educationtile-board").boundingBox();
-  const question=await page.locator(".educationtile-question").boundingBox();
-  expect(question.x).toBeGreaterThan(boardAfter.x+boardAfter.width);
   expect(Math.abs(boardAfter.width-boardBefore.width)).toBeLessThan(2);
 });
