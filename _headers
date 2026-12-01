@@ -15,6 +15,6 @@
 
 # Supabase client configuration is generated per Pages environment and is
 # intentionally unversioned. Never cache it in a browser.
- /supabase-config.js
+/supabase-config.js
   ! Cache-Control
   Cache-Control: no-store
