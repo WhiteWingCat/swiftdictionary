@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.7",
+  "content_version": "u33-et-zh-ms-work-0.8",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Eighth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -2315,6 +2315,336 @@
       },
       "accepted_answers": [
         "谨慎"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“铅笔”通常用来做什么？",
+      "prompt_translation": "Apakah kegunaan biasa “铅笔”?",
+      "explanation_learning": "铅笔是一种常见的书写工具。",
+      "explanation_translation": "Pensel ialah alat tulis yang biasa digunakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "写字",
+          "translation_text": "menulis"
+        },
+        {
+          "id": "b",
+          "learning_text": "切菜",
+          "translation_text": "memotong sayur"
+        },
+        {
+          "id": "c",
+          "learning_text": "煮水",
+          "translation_text": "mendidihkan air"
+        },
+        {
+          "id": "d",
+          "learning_text": "量体温",
+          "translation_text": "mengukur suhu badan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择最恰当的关联词：他准备充分，___顺利通过了考试。",
+      "prompt_translation": "Pilih kata penghubung yang paling sesuai: 他准备充分，___顺利通过了考试。",
+      "explanation_learning": "“因此” connects the preparation with its result.",
+      "explanation_translation": "“因此” menghubungkan persediaan dengan hasilnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "因此",
+          "translation_text": "oleh itu"
+        },
+        {
+          "id": "b",
+          "learning_text": "尽管",
+          "translation_text": "walaupun"
+        },
+        {
+          "id": "c",
+          "learning_text": "否则",
+          "translation_text": "jika tidak"
+        },
+        {
+          "id": "d",
+          "learning_text": "除非",
+          "translation_text": "melainkan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这项决定具有深远的影响。”这里的“深远”最接近什么含义？",
+      "prompt_translation": "Apakah maksud “深远” yang paling hampir dalam ayat ini?",
+      "explanation_learning": "“深远”表示影响范围广、持续时间长或意义重大。",
+      "explanation_translation": "“深远” bermaksud mempunyai kesan yang luas, berpanjangan atau penting.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "影响广泛而长久",
+          "translation_text": "kesan yang luas dan berpanjangan"
+        },
+        {
+          "id": "b",
+          "learning_text": "发生得很突然",
+          "translation_text": "berlaku secara tiba-tiba"
+        },
+        {
+          "id": "c",
+          "learning_text": "范围非常狭窄",
+          "translation_text": "skop yang sangat sempit"
+        },
+        {
+          "id": "d",
+          "learning_text": "没有任何意义",
+          "translation_text": "tidak mempunyai sebarang makna"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“桌子”是一种家具。",
+      "prompt_translation": "“桌子” ialah sejenis perabot.",
+      "explanation_learning": "桌子 is a table, a type of furniture.",
+      "explanation_translation": "桌子 bermaksud meja, sejenis perabot.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“既然……就……”可以用来表达根据已知事实得出的结果。",
+      "prompt_translation": "Struktur “既然……就……” boleh digunakan untuk menyatakan hasil berdasarkan fakta yang telah diketahui.",
+      "explanation_learning": "“既然” introduces an accepted fact and “就” introduces the resulting action or conclusion.",
+      "explanation_translation": "“既然” memperkenalkan fakta yang diterima dan “就” memperkenalkan tindakan atau kesimpulan hasilnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“无论”通常需要与“都”或“也”等词语搭配来表达不受条件影响的结果。",
+      "prompt_translation": "“无论” biasanya perlu digandingkan dengan perkataan seperti “都” atau “也” untuk menyatakan hasil yang tidak dipengaruhi syarat.",
+      "explanation_learning": "The correlative structure commonly uses “无论……都/也……”.",
+      "explanation_translation": "Struktur berpasangan yang lazim ialah “无论……都/也……”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-l-b-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：水＿（用来喝的液体）",
+      "prompt_translation": "Lengkapkan perkataan: 水＿ (cecair untuk diminum).",
+      "explanation_learning": "缺少的汉字是“杯”，组成“水杯”。",
+      "explanation_translation": "Aksara yang hilang ialah “杯”, lalu membentuk “水杯” (cawan air).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "杯"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：认＿（承认并接受事实）",
+      "prompt_translation": "Lengkapkan perkataan: 认＿ (mengakui dan menerima fakta).",
+      "explanation_learning": "缺少的汉字是“可”，组成“认可”。",
+      "explanation_translation": "Aksara yang hilang ialah “可”, lalu membentuk “认可” (mengiktiraf).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "可"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可持＿发展（能够长期维持的发展方式）",
+      "prompt_translation": "Lengkapkan perkataan: 可持＿发展 (cara pembangunan yang boleh dikekalkan untuk jangka panjang).",
+      "explanation_learning": "缺少的汉字是“续”，组成“可持续发展”。",
+      "explanation_translation": "Aksara yang hilang ialah “续”, lalu membentuk “可持续发展” (pembangunan mampan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "续"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "天气冷的时候，我会穿上{{blank}}。",
+      "prompt_translation": "Apabila cuaca sejuk, saya akan memakai {{blank}}.",
+      "explanation_learning": "“外套” is a coat or jacket worn over other clothes.",
+      "explanation_translation": "“外套” ialah kot atau jaket yang dipakai di luar pakaian lain.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "外套"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这本书内容丰富，{{blank}}适合初学者阅读。",
+      "prompt_translation": "Kandungan buku ini kaya, {{blank}} sesuai dibaca oleh pemula.",
+      "explanation_learning": "“而且” adds another related point to the description.",
+      "explanation_translation": "“而且” menambahkan satu lagi perkara yang berkaitan dalam penerangan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "而且"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "在分析复杂现象时，研究者应避免过度{{blank}}单一因素的作用。",
+      "prompt_translation": "Semasa menganalisis fenomena yang rumit, penyelidik harus mengelakkan daripada terlalu {{blank}} peranan satu faktor sahaja.",
+      "explanation_learning": "“强调” means to give special importance or attention to something.",
+      "explanation_translation": "“强调” bermaksud memberikan penekanan atau perhatian khusus kepada sesuatu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "强调"
       ]
     }
   ]
