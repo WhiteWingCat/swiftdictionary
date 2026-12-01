@@ -864,22 +864,22 @@
         {
           "id": "a",
           "learning_text": "a",
-          "translation_text": "一只"
+          "translation_text": "a singular countable noun beginning with a consonant sound"
         },
         {
           "id": "b",
           "learning_text": "an",
-          "translation_text": "一只"
+          "translation_text": "a singular countable noun beginning with a vowel sound"
         },
         {
           "id": "c",
           "learning_text": "the",
-          "translation_text": "那只"
+          "translation_text": "a specific cat already known to the listener"
         },
         {
           "id": "d",
           "learning_text": "no article",
-          "translation_text": "不需要冠词"
+          "translation_text": "no article before this singular countable noun"
         }
       ],
       "correct_option_id": "a"
@@ -907,22 +907,22 @@
         {
           "id": "a",
           "learning_text": "Two child are playing.",
-          "translation_text": "两个孩子正在玩。"
+          "translation_text": "two children are playing (incorrect singular noun form)"
         },
         {
           "id": "b",
           "learning_text": "Two children are playing.",
-          "translation_text": "两个孩子正在玩。"
+          "translation_text": "two children are playing"
         },
         {
           "id": "c",
           "learning_text": "Two childs are playing.",
-          "translation_text": "两个孩子正在玩。"
+          "translation_text": "two children are playing (incorrect plural form: childs)"
         },
         {
           "id": "d",
           "learning_text": "Two childrens are playing.",
-          "translation_text": "两个孩子正在玩。"
+          "translation_text": "two children are playing (incorrect plural form: childrens)"
         }
       ],
       "correct_option_id": "b"
@@ -1122,22 +1122,22 @@
         {
           "id": "a",
           "learning_text": "short",
-          "translation_text": "短"
+          "translation_text": "short"
         },
         {
           "id": "b",
           "learning_text": "shorter",
-          "translation_text": "更短"
+          "translation_text": "shorter"
         },
         {
           "id": "c",
           "learning_text": "shortest",
-          "translation_text": "最短"
+          "translation_text": "shortest"
         },
         {
           "id": "d",
           "learning_text": "more short",
-          "translation_text": "更短"
+          "translation_text": "more short (non-standard comparative form)"
         }
       ],
       "correct_option_id": "b"
@@ -1165,22 +1165,22 @@
         {
           "id": "a",
           "learning_text": "We visit the museum yesterday.",
-          "translation_text": "我们昨天参观博物馆。"
+          "translation_text": "we visit the museum yesterday (incorrect tense)"
         },
         {
           "id": "b",
           "learning_text": "We visited the museum yesterday.",
-          "translation_text": "我们昨天参观了博物馆。"
+          "translation_text": "we visited the museum yesterday"
         },
         {
           "id": "c",
           "learning_text": "We visiting the museum yesterday.",
-          "translation_text": "我们昨天正在参观博物馆。"
+          "translation_text": "we were visiting the museum yesterday"
         },
         {
           "id": "d",
           "learning_text": "We visits the museum yesterday.",
-          "translation_text": "我们昨天参观博物馆。"
+          "translation_text": "we visits the museum yesterday (incorrect subject–verb agreement)"
         }
       ],
       "correct_option_id": "b"
@@ -1251,22 +1251,22 @@
         {
           "id": "a",
           "learning_text": "I use to walk here as a child.",
-          "translation_text": "我小时候常走这里。"
+          "translation_text": "I walk here as a child (incorrect form after used to)"
         },
         {
           "id": "b",
           "learning_text": "I used to walk here as a child.",
-          "translation_text": "我小时候常走这里。"
+          "translation_text": "I used to walk here as a child"
         },
         {
           "id": "c",
           "learning_text": "I am used walk here as a child.",
-          "translation_text": "我小时候常走这里。"
+          "translation_text": "I am used to walk here as a child (incorrect verb form)"
         },
         {
           "id": "d",
           "learning_text": "I used walking here as a child.",
-          "translation_text": "我小时候常走这里。"
+          "translation_text": "I used walking here as a child (incorrect construction)"
         }
       ],
       "correct_option_id": "b"
@@ -1423,22 +1423,22 @@
         {
           "id": "a",
           "learning_text": "Neither of the answers are correct.",
-          "translation_text": "两个答案都不正确。"
+          "translation_text": "neither of the answers are correct (non-standard agreement here)"
         },
         {
           "id": "b",
           "learning_text": "Neither of the answers is correct.",
-          "translation_text": "两个答案都不正确。"
+          "translation_text": "neither of the answers is correct"
         },
         {
           "id": "c",
           "learning_text": "Neither answers is correct.",
-          "translation_text": "两个答案都不正确。"
+          "translation_text": "neither answers is correct (missing of)"
         },
         {
           "id": "d",
           "learning_text": "Neither of answers are correct.",
-          "translation_text": "两个答案都不正确。"
+          "translation_text": "neither of answers are correct (missing article/incorrect agreement)"
         }
       ],
       "correct_option_id": "b"
@@ -1509,22 +1509,22 @@
         {
           "id": "a",
           "learning_text": "We recommend that he attends.",
-          "translation_text": "我们建议他出席。"
+          "translation_text": "we recommend that he attends (non-subjunctive form)"
         },
         {
           "id": "b",
           "learning_text": "We recommend that he attend.",
-          "translation_text": "我们建议他出席。"
+          "translation_text": "we recommend that he attend"
         },
         {
           "id": "c",
           "learning_text": "We recommend that he attending.",
-          "translation_text": "我们建议他出席。"
+          "translation_text": "we recommend that he attending (incorrect verb form)"
         },
         {
           "id": "d",
           "learning_text": "We recommend that he attended.",
-          "translation_text": "我们建议他出席。"
+          "translation_text": "we recommend that he attended (incorrect tense/form)"
         }
       ],
       "correct_option_id": "b"
