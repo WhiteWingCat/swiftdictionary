@@ -667,6 +667,7 @@ test("page loading overlay blocks navigation and page interaction until the requ
   await expect.poll(() => quizRequestStarted, { timeout:10000 }).toBe(true);
   await expect(page.locator("#swiftPageLoading")).toBeVisible({timeout:5000});
   await expect(page.locator("#swiftPageLoading [role='status'][aria-live='polite']")).toBeVisible();
+  await expect(page.locator("#swiftPageLoadingTitle")).toContainText("Loading Quiz");
   await expect.poll(() => page.locator("#swiftPageLoading").evaluate(element => getComputedStyle(element).backdropFilter)).toContain("blur");
   await expect.poll(() => page.locator("main").evaluate(element => element.inert)).toBe(true);
   await expect.poll(() => page.locator("body > header").evaluate(element => element.inert)).toBe(true);
