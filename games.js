@@ -218,7 +218,19 @@ async function openReview(id,fromDashboard=false){
 }
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){const api=window.SwiftDictionaryFlashcards;api.activate=()=>{if(state.view==="flashcards")originalActivate?.();else showHub();};api.openEducationTileReview=openReview;}
-window.SwiftDictionaryGames=Object.freeze({refresh:loadHub,reviewEducationTile:openReview});
+window.SwiftDictionaryGames=Object.freeze({
+ refresh:loadHub,
+ refreshForPreferences:async()=>{
+  if(state.view==="flashcards"){
+   await originalInitialise?.();
+   originalActivate?.();
+   return;
+  }
+  if(state.view==="educationtile")return;
+  await loadHub({resumeActive:false});
+ },
+ reviewEducationTile:openReview
+});
 window.addEventListener("swift-auth-updated",()=>{
  state.session=null;state.question=null;state.feedback=null;state.review=null;state.overview=null;state.recent=[];
  state.notice="";state.busy=false;state.view="hub";state.activePosition=null;state.pendingReplacementKey=null;state.focusQuestionOnRender=false;
