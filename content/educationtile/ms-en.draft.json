@@ -495,17 +495,17 @@
         {
           "id": "b",
           "learning_text": "Sekolah pihak Isnin mesyuarat akan mengadakan.",
-          "translation_text": "Incorrect word order."
+          "translation_text": "School side Monday meeting will hold (incorrect word order)."
         },
         {
           "id": "c",
           "learning_text": "Mesyuarat akan pihak sekolah hari Isnin mengadakan.",
-          "translation_text": "Incorrect word order."
+          "translation_text": "Meeting will the school on Monday hold (incorrect word order)."
         },
         {
           "id": "d",
           "learning_text": "Pada Isnin mesyuarat sekolah pihak mengadakan akan.",
-          "translation_text": "Incorrect word order."
+          "translation_text": "On Monday meeting the school will hold (incorrect word order)."
         }
       ],
       "correct_option_id": "a"
@@ -1368,12 +1368,12 @@
         {
           "id": "a",
           "learning_text": "ialah",
-          "translation_text": "is"
+          "translation_text": "is (not used before an adjective phrase here)"
         },
         {
           "id": "b",
           "learning_text": "adalah",
-          "translation_text": "is"
+          "translation_text": "is (correct before an adjective phrase)"
         },
         {
           "id": "c",
