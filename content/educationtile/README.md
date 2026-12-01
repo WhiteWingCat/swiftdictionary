@@ -20,7 +20,7 @@ The owner-approved source mix is measured across the eligible inventory: 80% new
 
 - **Q:** exactly four distinct options and exactly one correct option ID.
 - **T:** one unambiguous factual or grammatical statement with a Boolean truth key.
-- **L:** a word with one or more deliberately removed letters; the prompt must specify the answer language and preserve enough context to identify the target unambiguously.
+- **L:** a word with one or more deliberately removed letters in alphabetic scripts (English/Malay), or one or more deliberately removed Han characters in the Chinese course. The prompt must identify the target script/language and preserve enough context to identify the answer unambiguously. Chinese L answers are Simplified Chinese characters, never pinyin substitutions.
 - **B:** a natural sentence with one missing word or phrase. Store the canonical answer and reviewed acceptable variants.
 
 ## Pack format
@@ -47,7 +47,7 @@ Answer keys are included only in the private draft authoring files. Do not place
 - Never pad counts with duplicates, weak paraphrases, unreviewed machine translation or low-quality generated questions.
 - Q distractors must be plausible but clearly wrong in context; the correct answer must be unique.
 - T statements must test a single proposition and avoid subjective, time-sensitive or context-dependent claims.
-- L must not have several equally valid missing-letter completions. Avoid ambiguous short words and irregular spelling unless the target is taught.
+- L must not have several equally valid completions. For English/Malay, remove letters from the written word; for Chinese, remove one or more Han characters from a taught word or phrase. Avoid ambiguous short forms and do not use pinyin as a substitute for Chinese characters.
 - B must have one defensible answer; include variants only when grammatically and semantically equivalent.
 - Avoid cultural stereotypes, political persuasion, sensitive personal data, copyrighted exercises and third-party copied text.
 - Keep difficulty progression meaningful: Beginner is concrete and common; Intermediate combines rules/context; Advanced tests nuance, register, complex forms or close semantic distinctions.
