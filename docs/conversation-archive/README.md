@@ -402,3 +402,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-01 — U3.3 Phase 4 QA findings
 
 - [Phase 4 QA findings](2026-12-01-u3-3-phase4-qa-findings.md) — one confirmed active-session restore defect affecting preview question IDs and resumed-question explanations; 720-row staging data integrity, provenance and RPC permission checks passed; documents the distinction between local mocked Playwright CI and unverified live authenticated staging gameplay.
+
+
+## 2026-12-01 — U3.3 Phase 4 restore-metadata fix
+
+- [Restore metadata bug fix](2026-12-01-u3-3-phase4-restore-metadata-fix.md) — adds question ID and explanations to the active-game restore payload without exposing answer keys; staging-only migration, transactional RPC integration pass and remaining Pages/live-browser verification boundary.
