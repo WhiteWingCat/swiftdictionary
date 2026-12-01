@@ -177,3 +177,35 @@ Before implementation/release, include Malaysia-specific and general internation
 This is the finalized first-pass product/layout plan. It records decisions and acceptance expectations but **does not authorize implementation, a staging preview, production database changes, merge or deployment**. Those steps require their own explicit approval and the standing release gates.
 
 No application code, Supabase project, production data, Cloudflare Pages configuration or production branch was changed while preparing this plan. Documentation changes belong only on `docs/master-development-record`.
+
+
+## 14. EducationTile question-bank volume and originality (owner decision, 2026-12-01)
+
+### Minimum content pool
+- Each of the four concrete question types **Q, T, L and B** must have at least **30 eligible questions per existing course** before that course is considered ready for EducationTile.
+- Apply this minimum independently to every currently supported course (currently English, Simplified Chinese and Malay). This is a per-type, per-course minimum, not 30 questions shared across all languages.
+- This establishes a minimum of 120 questions per course across Q/T/L/B, and 360 minimum across the three currently existing courses. R is a selector/resolver, not a fifth question-content type or separate question pool.
+- Do not treat the minimum as a target ceiling. Larger pools are preferred to support long-term variety, difficulty bands and reduced repetition.
+- Every question must be tagged with course/language, type, difficulty/eligibility, stable question ID, provenance, validation status and any required accepted-answer variants.
+
+### Source mix and originality target
+- Target composition for questions served by EducationTile: **80% newly created specifically for EducationTile and 20% reused from existing Lessons and Quiz content**.
+- Calculate the ratio across the eligible/served EducationTile question inventory and selection over a representative sample, not as a forced exact ratio in every short individual game.
+- Newly created means original EducationTile content that is not copied or lightly reworded from existing Lessons/Quiz items. It must be reviewed and validated for linguistic correctness, answer uniqueness, distractor quality, ambiguity, course alignment and difficulty before release.
+- Reused content may be sourced from existing Lessons and Quiz banks, but must be selected sparingly and tracked by stable source identity. Avoid repeatedly surfacing the same reused question across multiple SwiftDictionary features or EducationTile sessions.
+- Use selection rotation, exposure tracking and per-session no-repeat IDs to reduce repeated exposure. Prioritize unused/least-recently-served eligible items. Define cross-feature/user exposure limits during architecture work after inspecting available data and storage costs.
+- Preserve the existing no-repeat-within-one-game rule across all types, R resolutions and replacement tiles. A question counts as used as soon as it is presented, whether answered correctly or incorrectly.
+
+### Generation and quality safeguards
+- "Newly generated" refers to content authored through a controlled content-generation and review pipeline, then stored as versioned EducationTile content. Do not rely on unconstrained live AI generation at tile-selection time.
+- No question enters the playable pool until it passes deterministic answer validation and appropriate language/content review. For L and B, store canonical expected answers and explicitly reviewed acceptable variants; for Q, validate exactly one correct option; for T, validate the statement and truth value.
+- If the 80/20 target cannot be met for a course/type/difficulty without repeating questions or lowering quality, prefer a smaller safe eligible pool or explicitly report the pool gap. Never pad the pool with duplicates, weak paraphrases or unreviewed generated content.
+- Content-generation tooling, review workflow, source-attribution fields, exposure policy and content QA automation remain architecture/content work items.
+
+### Readiness gate
+- A course is not EducationTile-ready until each Q/T/L/B pool meets the 30-question minimum and the questions pass language-specific QA.
+- Report the count of original and reused items separately by course, type and difficulty. Demonstrate the 80/20 target at the overall EducationTile inventory/serving level and document any justified temporary variance.
+- This owner decision supplements the earlier uniqueness, difficulty, language-awareness and quality requirements; it does not relax them.
+
+
+**Question-bank update:** The owner subsequently approved the per-course Q/T/L/B minimum and 80/20 original/reused target in Section 14. These supersede any earlier assumptions about relying primarily on existing Lessons/Quiz content.
