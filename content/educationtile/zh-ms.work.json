@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.1",
+  "content_version": "u33-et-zh-ms-work-0.2",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -335,6 +335,336 @@
       },
       "accepted_answers": [
         "分析"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“医生”通常在哪里工作？",
+      "prompt_translation": "Di manakah seorang “医生” biasanya bekerja?",
+      "explanation_learning": "“医生”是为病人诊断和治疗的人，通常在医院或诊所工作。",
+      "explanation_translation": "“医生” ialah orang yang mendiagnosis dan merawat pesakit, biasanya di hospital atau klinik.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "医院",
+          "translation_text": "hospital"
+        },
+        {
+          "id": "b",
+          "learning_text": "车站",
+          "translation_text": "stesen"
+        },
+        {
+          "id": "c",
+          "learning_text": "图书馆",
+          "translation_text": "perpustakaan"
+        },
+        {
+          "id": "d",
+          "learning_text": "电影院",
+          "translation_text": "pawagam"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的量词：一___建议。",
+      "prompt_translation": "Pilih penjodoh bilangan yang betul: 一___建议。",
+      "explanation_learning": "“条”常与“建议”搭配，表示一项建议。",
+      "explanation_translation": "“条” boleh digunakan bersama “建议” untuk merujuk satu cadangan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "张",
+          "translation_text": "张"
+        },
+        {
+          "id": "b",
+          "learning_text": "条",
+          "translation_text": "条"
+        },
+        {
+          "id": "c",
+          "learning_text": "把",
+          "translation_text": "把"
+        },
+        {
+          "id": "d",
+          "learning_text": "只",
+          "translation_text": "只"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这项措施旨在缓解交通拥堵。”句中的“旨在”是什么意思？",
+      "prompt_translation": "Apakah maksud “旨在” dalam ayat ini: “这项措施旨在缓解交通拥堵”？",
+      "explanation_learning": "“旨在”表示某项行动的主要目的或意图。",
+      "explanation_translation": "“旨在” merujuk kepada tujuan atau niat utama sesuatu tindakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "偶然造成",
+          "translation_text": "berlaku secara kebetulan"
+        },
+        {
+          "id": "b",
+          "learning_text": "主要目的在于",
+          "translation_text": "bertujuan terutamanya untuk"
+        },
+        {
+          "id": "c",
+          "learning_text": "已经完成",
+          "translation_text": "telah diselesaikan"
+        },
+        {
+          "id": "d",
+          "learning_text": "完全避免",
+          "translation_text": "mengelakkan sepenuhnya"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“星期一”是一周中的一天。",
+      "prompt_translation": "“星期一” ialah salah satu hari dalam seminggu.",
+      "explanation_learning": "“星期一”表示 Monday。",
+      "explanation_translation": "“星期一” bermaksud hari Isnin.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "在句子“我把书放在桌子上”中，“把”字结构强调对宾语进行处置。",
+      "prompt_translation": "Dalam ayat “我把书放在桌子上”, struktur “把” menekankan tindakan yang dikenakan pada objek.",
+      "explanation_learning": "“把”字句通常把受事宾语提前，并说明对它采取的动作或处置。",
+      "explanation_translation": "Ayat berstruktur “把” biasanya mendahulukan objek yang dikenakan tindakan, kemudian menerangkan tindakan terhadapnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不但……而且……”通常用于表达递进关系。",
+      "prompt_translation": "Struktur “不但……而且……” biasanya digunakan untuk menyatakan hubungan tambahan yang semakin kuat.",
+      "explanation_learning": "“不但……而且……” adds a further, often stronger point.",
+      "explanation_translation": "Struktur ini menambah satu lagi perkara yang biasanya lebih kuat atau penting.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：朋＿（关系亲近的人）",
+      "prompt_translation": "Lengkapkan perkataan: 朋＿ (orang yang mempunyai hubungan rapat).",
+      "explanation_learning": "缺少的汉字是“友”，组成“朋友”。",
+      "explanation_translation": "Aksara yang hilang ialah “友”, lalu membentuk “朋友” (kawan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "友"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：准＿（按照规定或标准）",
+      "prompt_translation": "Lengkapkan perkataan: 准＿ (mengikut peraturan atau piawaian).",
+      "explanation_learning": "缺少的汉字是“确”，组成“准确”。",
+      "explanation_translation": "Aksara yang hilang ialah “确”, lalu membentuk “准确” (tepat).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "确"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可＿性（某事能够实现或成立的程度）",
+      "prompt_translation": "Lengkapkan perkataan: 可＿性 (tahap sesuatu perkara boleh dilaksanakan atau diterima).",
+      "explanation_learning": "缺少的汉字是“行”，组成“可行性”。",
+      "explanation_translation": "Aksara yang hilang ialah “行”, lalu membentuk “可行性” (kebolehlaksanaan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "行"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "天气很热，请喝一些{{blank}}。",
+      "prompt_translation": "Cuaca sangat panas. Sila minum sedikit {{blank}}.",
+      "explanation_learning": "“水”是解渴的常见饮品。",
+      "explanation_translation": "“水” ialah minuman biasa untuk menghilangkan dahaga.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "水"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "只要认真练习，{{blank}}能逐渐提高汉语水平。",
+      "prompt_translation": "Asalkan berlatih dengan bersungguh-sungguh, {{blank}} dapat meningkatkan penguasaan bahasa Cina secara beransur-ansur.",
+      "explanation_learning": "“就”与“只要”搭配，表示条件成立便会出现结果。",
+      "explanation_translation": "“就” bergandingan dengan “只要” untuk menunjukkan hasil apabila syarat dipenuhi.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "就"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "为了避免误解，报告中的数据必须经过仔细{{blank}}。",
+      "prompt_translation": "Untuk mengelakkan salah faham, data dalam laporan mesti melalui {{blank}} yang teliti.",
+      "explanation_learning": "“核实”表示检查并确认信息是否准确。",
+      "explanation_translation": "“核实” bermaksud menyemak dan mengesahkan ketepatan maklumat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "核实"
       ]
     }
   ]
