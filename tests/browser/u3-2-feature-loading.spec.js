@@ -676,7 +676,7 @@ test("page loading overlay blocks navigation and page interaction until the requ
   await expect(page.locator("#quizPage")).toBeVisible();
 });
 
-test("leaving Flashcards hides its page-owned overlay without discarding its in-memory session", async ({ page }) => {
+test("leaving Flashcards releases generated home DOM and restores the page overlay on return", async ({ page }) => {
   await installReleaseAndIntroDismissal(page);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
@@ -690,6 +690,7 @@ test("leaving Flashcards hides its page-owned overlay without discarding its in-
   await page.locator('[data-page="flashcards"]').click();
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
   await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBeGreaterThan(0);
   await page.evaluate(() => {
     const overlay = document.getElementById("flashOverlayRoot");
     if (overlay) overlay.hidden = false;
@@ -697,7 +698,31 @@ test("leaving Flashcards hides its page-owned overlay without discarding its in-
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#flashcardsPage")).toBeHidden();
   await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
+  await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBe(0);
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBeGreaterThan(0);
   await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(false);
+});
+
+test("leaving Lessons releases generated lesson cards and rebuilds them on return", async ({ page }) => {
+  await installReleaseAndIntroDismissal(page);
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#lessonsPage")).toBeHidden();
+  await expect.poll(() => page.locator("#lessonCards").evaluate(element => element.childElementCount)).toBe(0);
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
 });
