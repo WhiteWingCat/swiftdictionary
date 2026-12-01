@@ -1284,6 +1284,8 @@
   timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();openReviewPrompt();};
   timerApi.reviewGame=async(sessionId)=>{if(!currentUser)return;if(!state.ready)await loadData();await openGameReview(sessionId);};
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
+  timerApi.deactivate=()=>{overlayRoot.hidden=true;};
+  timerApi.activate=()=>{overlayRoot.hidden=false;};
   window.addEventListener("swiftdictionary:content-package-ready",event=>{
     const detail=event.detail||{};
     if(detail.languageCode==="ms"&&detail.feature==="dictionary")malayGlossLookupCache=null;
