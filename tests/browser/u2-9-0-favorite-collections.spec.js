@@ -536,7 +536,9 @@ test("Dictionary detail panel shows Add to collection only for a saved word", as
   await add.click();
   const addDialog = page.getByRole("dialog", { name: "Add to collection" });
   await expect(addDialog).toBeVisible();
-  await addDialog.getByLabel("Travel").check();
+  const travelCheckbox = addDialog.locator('input[type="checkbox"]').first();
+  await travelCheckbox.check();
+  await expect(travelCheckbox).toBeChecked();
   await addDialog.getByRole("button", { name: "Save" }).click();
   await expect(addDialog).toBeHidden();
   const detailMembershipWrites = await page.evaluate(() => window.__detailCollectionState.memberships);
