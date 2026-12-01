@@ -32,12 +32,14 @@ async function openMockFlashcards(page) {
   await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined)).toBe(true);
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
   const intro=page.locator("#learningIntroBackdrop");
   await expect(intro).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Flashcards|欢迎使用闪卡)$/);
   await page.locator("#learningIntroDismiss").click();
   await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator("#flashcardsHeading")).toHaveCount(0);
+  await expect(page.locator("#flashcardsHeading")).toHaveText("Flashcards");
   const flashHelp=page.locator(".flash-banner .learning-help-button");
   await expect(flashHelp).toBeVisible();
   await expect(flashHelp).toHaveCSS("position","static");
