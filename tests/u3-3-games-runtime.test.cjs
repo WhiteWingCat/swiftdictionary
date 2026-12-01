@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
@@ -45,4 +46,14 @@ test("EducationTile recent results are integrated into Dashboard Daily History",
 test("shared Games allowance is reflected in Dashboard progress and allowance cards", () => {
   assert.match(html, /activity_type:"games",used_count:Number\(flashcardAllowanceQ\.data\.used_count\)/);
   assert.match(html, /games:maximum=>"Complete "\+maximum\+" Flashcards or EducationTile games today\."/);
+});
+
+test("inline application scripts remain syntactically valid", () => {
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+  assert.ok(scripts.length > 0, "expected inline application scripts");
+  scripts.forEach((source, index) => {
+    assert.doesNotThrow(() => new vm.Script(source, { filename: "index-inline-" + index + ".js" }));
+  });
 });
