@@ -51,3 +51,54 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.locator('[data-page="flashcards"]').click();
   await expect.poll(()=>requested.filter(path=>path.endsWith("/games.js")).length).toBe(1);
 });
+
+
+test("EducationTile remains gated until approved inventory is ready and Recent Games is account-scoped", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
+  await expect(page.locator("#gamesHub")).toContainText("being prepared for this language pair");
+
+  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileHistory({
+    rows:[{
+      session_id:"mock-educationtile-user-a",
+      mode:"beginner",
+      rounds:3,
+      mistake_count:1,
+      status:"won",
+      completed_at:new Date().toISOString()
+    }]
+  }));
+  await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
+
+  await page.locator("#swiftMockUser").selectOption("mock-user-b");
+  await expect.poll(()=>page.locator(".games-recent-row").count()).toBe(0);
+  await expect(page.locator("#gamesHub")).toContainText("Completed games will appear here.");
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
+});
