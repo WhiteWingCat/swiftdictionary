@@ -1,3 +1,17 @@
+# SwiftDictionary Update 3.2.0 — Performance and Scalability
+
+> **Release candidate:** Update 3.2.0 is prepared on `perf/u3.2-feature-splitting`. The owner has approved merging after final PR validation. U3.2 keeps production `main` and Live Supabase unchanged until the PR is merged. No Supabase migration is required.
+
+- Splits feature runtimes so Lessons, Daily Learning, Quiz, Flashcards and other non-default experiences load when needed instead of being eagerly initialized on the Dictionary path.
+- Loads language/content packages on demand for the active course and feature, preserving English, Simplified Chinese and Malaysian Standard Malay behaviour.
+- Adds an indexed Dictionary search path and keeps dictionary lookup free and unlimited.
+- Applies differentiated Cloudflare Pages caching: HTML revalidates, versioned public assets/content are immutable, and generated Supabase configuration is `no-store`.
+- Reduces the measured preview cold resource transfer from about 1.81 MB / 57 requests at the U3.2 production baseline to about 376 KB / 23 resources in the synthetic preview capture. Warm reload transfer was about 909 bytes.
+- Full regression passed: 204 Node tests, 118 Chromium browser tests and 10 repeated Flashcards smoke tests. Runtime/layout diagnostics completed successfully.
+- These are controlled synthetic lab measurements, not real-user performance guarantees. See the U3.2 Master Development Record and performance plan for test conditions and limitations.
+
+---
+
 ## Production build hygiene (2026-11-29)
 
 - The production Cloudflare Pages artifact excludes development/test tooling, authoring and draft content, internal documentation, migration sources and test fixtures. These remain in the Git repository for maintenance, CI and future approved work.
