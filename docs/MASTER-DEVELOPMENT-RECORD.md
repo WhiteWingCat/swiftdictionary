@@ -6584,7 +6584,7 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Added keyboard dialog focus handling for abandonment, result and review dialogs: initial focus, Tab/Shift+Tab containment, Escape dismissal where safe and focus return.
 - Updated Dashboard allowance copy to refer to the shared Games allowance.
 - Expanded the mock adapter to represent completed wins/losses in Recent Games and calculate one shared Games allowance use per terminal EducationTile session. This is test-only behaviour, not a database change.
-- Expanded static and Playwright tests to cover board-only start, unchanged mobile board dimensions, the five-mistake loss/result/review/allowance path and ten-round victory/result/allowance path.
+- Expanded static and Playwright tests to cover board-only start, unchanged mobile board dimensions, the five-mistake loss/result/review/allowance path, ten-round victory/result/allowance path, and abandonment-dialog keyboard behaviour including Escape and focus containment. Browser coverage also verifies that switching to Flashcards abandons EducationTile without charging.
 - Changed the Phase 3 workflow concurrency policy to avoid cancelling a longer regression run when another commit is pushed.
 
 **Verification:** The initial CI run 46601746425 passed its initial syntax/static checks and signed-out Games hub smoke test. Expanded runs 46605332814 and 46607460547 were cancelled before the full workflow completed. The latest authored test changes therefore do not yet have a complete successful CI run. Do not report the full Flashcards regression or full gameplay browser suite as passed.
@@ -6593,6 +6593,6 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 
 **Remaining:** Complete one full CI run; browser-test reciprocal Flashcards/EducationTile switching, Dashboard review, account switching/sign-out/history deletion/account deletion, responsive layout, overflow, live announcements and reduced motion; perform authenticated staging JWT/API testing only if a safe synthetic sign-in path is available. Phase 4 reviewed content is still outstanding.
 
-**Latest frontend branch commit:** `1122b00b92bdd713b77dd229098b812c28f04da0`.
+**Latest frontend branch commit:** `57bc3a6f1c0bbd1f381fc1c6bbaf36bddf9c6b33`.
 
 **Authorization:** Phase 3 implementation is approved. Staging preview, Production migration, main merge and deployment remain separate approval gates.
