@@ -363,3 +363,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 
 - [2026-12-01 — U3.2 release preparation and standing performance rules](2026-12-01-u3-2-release-preparation-and-standing-performance-rules.md) — records the owner's approval to merge U3.2, the new highest-priority MDR reading order, reusable performance requirements for Japanese/Korean/Wordmine and later expansions, final runtime/layout diagnostics, full test evidence and the frontend-only/no-Supabase-migration release boundary.
+
+
+- [2026-12-01 — U3.3 Phase 2 backend foundation](2026-12-01-u3-3-phase-2-backend-foundation.md) — records owner approval for staging-only database work, schema and shared Games allowance implementation, authenticated EducationTile RPC contracts, security/index checks, migration-ledger reconciliation and outstanding authenticated integration tests.
