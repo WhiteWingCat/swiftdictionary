@@ -147,9 +147,9 @@ test("An open EducationTile question remains resumable after returning to the Ga
 
 
 test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
-  assert.match(games, /state\\.question\\?questionMarkup\\(state\\.question\\):''/);
-  assert.match(games, /@keyframes educationtile-in-mobile\\{from\\{opacity:0;transform:translateY\\(-12px\\)\\}to\\{opacity:1;transform:translateY\\(0\\)\\}\\}/);
-  assert.match(games, /educationtile-question\\{animation:educationtile-in-mobile/);
+  assert.match(games, /state\.question\?questionMarkup\(state\.question\):''/);
+  assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-12px\)\}to\{opacity:1;transform:translateY\(0\)\}\}/);
+  assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
 });
 
 test("EducationTile difficulty selection is custom UI and the board reflows smoothly", () => {
