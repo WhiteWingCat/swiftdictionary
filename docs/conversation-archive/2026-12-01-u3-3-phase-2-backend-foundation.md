@@ -14,7 +14,7 @@ The owner explicitly approved Phase 2 database work on SwiftDictionary Indie Sta
 - Production project: pzymiesazmpyvnfvsbsc.
 - Before implementation, staging had 105 migration entries and Production had 122.
 - The ledgers are not identical: many logically equivalent migrations have different timestamps, and staging contains additional QA/testing entries. The implementation was based on actual schema/function/constraint inspection, not on replaying migrations by count.
-- Staging now has 115 migration entries after ten successful Phase 2 migrations. Production remains at 122 entries, latest 20261129112340.
+- Staging now has 117 migration entries after twelve successful Phase 2 migrations. Production remains at 122 entries, latest 20261129112340.
 - One first migration attempt failed because learning_plan_limits_activity_type_check did not yet allow games; its transaction rolled back. The corrected migration expanded the constraint and succeeded.
 
 ## Backend objects added on staging
@@ -87,6 +87,16 @@ Public wrappers are invoker functions with authenticated-only execute grants. Pr
 ## Recovery point
 
 - Continue on u3.3-phase-2-backend-foundation, based on main 3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed.
-- Staging project ivatvkfrtifgfheeaelj contains the ten successful Phase 2 migrations.
+- Staging project ivatvkfrtifgfheeaelj contains the twelve successful Phase 2 migrations.
 - Production project pzymiesazmpyvnfvsbsc remains unchanged at 122 migrations.
 - Next: capture the exact migration sources and SQL tests, then run authenticated staging integration tests. Do not begin a staging preview until the feature implementation is working. Do not modify Production or merge without separate explicit approval.
+
+
+## Follow-up hardening
+
+- Added reciprocal session-start triggers so a new Flashcards game abandons any active EducationTile session and a new EducationTile game abandons any active Flashcards session. These are uncharged abandonments and enforce one active game across the shared Games page.
+- Added a server guard against opening a second EducationTile question while another is already open.
+- Source preference is now sampled per question (80% EducationTile-original / 20% reused where both pools are eligible), targeting long-run composition without forcing a fixed ratio in each short game.
+- Added supabase/tests/educationtile_backend_foundation.sql to the feature branch. Its read-only structural/security assertions passed on staging.
+- Staging migration ledger now has 117 entries after twelve successful Phase 2 migrations. Production remains at 122 entries, unchanged.
+- Exact migration source capture and authenticated RPC integration tests remain open.
