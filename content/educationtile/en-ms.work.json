@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.6",
+  "content_version": "u33-et-en-ms-work-0.7",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -1985,6 +1985,336 @@
       },
       "accepted_answers": [
         "conclusive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: A bird has two ___.",
+      "prompt_translation": "Pilih perkataan yang betul: A bird has two ___.",
+      "explanation_learning": "Birds have two wings.",
+      "explanation_translation": "Burung mempunyai dua sayap.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "wings",
+          "translation_text": "sayap"
+        },
+        {
+          "id": "b",
+          "learning_text": "tails",
+          "translation_text": "ekor"
+        },
+        {
+          "id": "c",
+          "learning_text": "beaks",
+          "translation_text": "paruh"
+        },
+        {
+          "id": "d",
+          "learning_text": "feet",
+          "translation_text": "kaki"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct sentence.",
+      "prompt_translation": "Pilih ayat yang betul.",
+      "explanation_learning": "“Information” is an uncountable noun and does not normally take a plural “-s”.",
+      "explanation_translation": "“Information” ialah kata nama tidak boleh dihitung dan biasanya tidak menerima akhiran jamak “-s”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "These informations are useful.",
+          "translation_text": "Maklumat ini berguna."
+        },
+        {
+          "id": "b",
+          "learning_text": "This information is useful.",
+          "translation_text": "Maklumat ini berguna."
+        },
+        {
+          "id": "c",
+          "learning_text": "This informations are useful.",
+          "translation_text": "Maklumat ini berguna."
+        },
+        {
+          "id": "d",
+          "learning_text": "These information is useful.",
+          "translation_text": "Maklumat ini berguna."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word describes a person who carefully avoids taking risks?",
+      "prompt_translation": "Perkataan manakah menerangkan seseorang yang berhati-hati dan mengelakkan risiko?",
+      "explanation_learning": "“Cautious” means careful to avoid danger or mistakes.",
+      "explanation_translation": "“Cautious” bermaksud berhati-hati untuk mengelakkan bahaya atau kesilapan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "reckless",
+          "translation_text": "melulu"
+        },
+        {
+          "id": "b",
+          "learning_text": "cautious",
+          "translation_text": "berhati-hati"
+        },
+        {
+          "id": "c",
+          "learning_text": "indifferent",
+          "translation_text": "tidak peduli"
+        },
+        {
+          "id": "d",
+          "learning_text": "impulsive",
+          "translation_text": "terburu-buru"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Mouse” has the irregular plural form “mice”.",
+      "prompt_translation": "“Mouse” mempunyai bentuk jamak tidak sekata “mice”.",
+      "explanation_learning": "“Mice” is the established plural of “mouse”.",
+      "explanation_translation": "“Mice” ialah bentuk jamak standard bagi “mouse”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "“Although” and “but” are normally used together in the same simple clause to express contrast.",
+      "prompt_translation": "“Although” dan “but” biasanya digunakan bersama dalam klausa mudah yang sama untuk menunjukkan pertentangan.",
+      "explanation_learning": "Standard English generally uses “although” without “but” in the same clause: “Although it rained, we went out”.",
+      "explanation_translation": "Bahasa Inggeris standard biasanya menggunakan “although” tanpa “but” dalam klausa yang sama.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-t-a-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The phrase “were it not for” is a formal conditional expression meaning “if it were not for”.",
+      "prompt_translation": "Frasa “were it not for” ialah ungkapan bersyarat formal yang bermaksud “if it were not for”.",
+      "explanation_learning": "It introduces a hypothetical condition and uses subject–auxiliary inversion.",
+      "explanation_translation": "Frasa ini memperkenalkan syarat andaian dan menggunakan penyongsangan subjek-kata bantu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: do＿r (an opening used to enter a room).",
+      "prompt_translation": "Lengkapkan perkataan: do＿r (bukaan untuk memasuki bilik).",
+      "explanation_learning": "The missing letter is “o”, forming “door”.",
+      "explanation_translation": "Huruf yang hilang ialah “o”, lalu membentuk “door” (pintu).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "door"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: imme＿iate (happening without delay).",
+      "prompt_translation": "Lengkapkan perkataan: imme＿iate (berlaku tanpa berlengah).",
+      "explanation_learning": "The missing letter is “d”, forming “immediate”.",
+      "explanation_translation": "Huruf yang hilang ialah “d”, lalu membentuk “immediate” (serta-merta).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immediate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: in＿erpretation (an explanation of the meaning of something).",
+      "prompt_translation": "Lengkapkan perkataan: in＿erpretation (penjelasan tentang maksud sesuatu).",
+      "explanation_learning": "The missing letter is “t”, forming “interpretation”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “interpretation” (tafsiran).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "interpretation"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The sun rises in the {{blank}}.",
+      "prompt_translation": "Matahari terbit di sebelah {{blank}}.",
+      "explanation_learning": "“East” is the direction where the sun appears to rise.",
+      "explanation_translation": "“East” ialah arah matahari kelihatan terbit (timur).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "east"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The room was too small {{blank}} accommodate all the guests.",
+      "prompt_translation": "Bilik itu terlalu kecil untuk {{blank}} menempatkan semua tetamu.",
+      "explanation_learning": "The pattern “too + adjective + to-infinitive” expresses an excessive degree that prevents an action.",
+      "explanation_translation": "Pola “too + adjective + to-infinitive” menyatakan tahap berlebihan yang menghalang sesuatu tindakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The author uses several examples to {{blank}} the difference between correlation and causation.",
+      "prompt_translation": "Penulis menggunakan beberapa contoh untuk {{blank}} perbezaan antara korelasi dengan sebab-akibat.",
+      "explanation_learning": "“Illustrate” means to explain or make something clear by using examples.",
+      "explanation_translation": "“Illustrate” bermaksud menjelaskan sesuatu dengan menggunakan contoh.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "illustrate"
       ]
     }
   ]
