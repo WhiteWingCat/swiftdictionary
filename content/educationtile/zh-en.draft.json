@@ -1705,7 +1705,7 @@
       "difficulty": "intermediate",
       "topic": "现代汉语词汇与语法",
       "answer_language_code": "zh",
-      "prompt_learning": "他已经在这家公司工作{{blank}}三年了。",
+      "prompt_learning": "他已经在这家公司工作{{blank}}三年。",
       "prompt_translation": "He has worked at this company {{blank}} three years.",
       "explanation_learning": "句末“了”可表示状态持续至今；时间长度由“三年”说明。",
       "explanation_translation": "Final 了 can mark a state continuing to the present; 三年 gives the duration.",
