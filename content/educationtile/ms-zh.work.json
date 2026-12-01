@@ -72,22 +72,22 @@
         {
           "id": "a",
           "learning_text": "Dia berminat kepada bidang seni.",
-          "translation_text": "他对艺术领域感兴趣。"
+          "translation_text": "他对艺术领域感兴趣（使用“kepada”）。"
         },
         {
           "id": "b",
           "learning_text": "Dia berminat terhadap bidang seni.",
-          "translation_text": "他对艺术领域感兴趣。"
+          "translation_text": "他对艺术领域感兴趣（使用“terhadap”）。"
         },
         {
           "id": "c",
           "learning_text": "Dia berminat di bidang seni.",
-          "translation_text": "他对艺术领域感兴趣。"
+          "translation_text": "他对艺术领域感兴趣（使用“di”）。"
         },
         {
           "id": "d",
           "learning_text": "Dia berminat dari bidang seni.",
-          "translation_text": "他对艺术领域感兴趣。"
+          "translation_text": "他对艺术领域感兴趣（使用“dari”）。"
         }
       ],
       "correct_option_id": "b"
@@ -402,22 +402,22 @@
         {
           "id": "a",
           "learning_text": "Pihak sekolah memperbaharui peraturan itu.",
-          "translation_text": "学校更新了那项规则。"
+          "translation_text": "学校更新了那项规定。"
         },
         {
           "id": "b",
           "learning_text": "Pihak sekolah memperbaharu peraturan itu.",
-          "translation_text": "学校更新了那项规则。"
+          "translation_text": "学校更新规定了那项（词形不正确）。"
         },
         {
           "id": "c",
           "learning_text": "Pihak sekolah memperbaharuan peraturan itu.",
-          "translation_text": "学校更新了那项规则。"
+          "translation_text": "学校对规定进行了更新（词形不正确）。"
         },
         {
           "id": "d",
           "learning_text": "Pihak sekolah memperbaharuikan peraturan itu.",
-          "translation_text": "学校更新了那项规则。"
+          "translation_text": "学校更新了规定的内容（词形不正确）。"
         }
       ],
       "correct_option_id": "a"
@@ -737,17 +737,17 @@
         {
           "id": "b",
           "learning_text": "Beberapa murid-murid menyertai pertandingan itu.",
-          "translation_text": "几名学生参加了比赛。"
+          "translation_text": "几名学生们参加了比赛。"
         },
         {
           "id": "c",
           "learning_text": "Beberapa orang murid-murid menyertai pertandingan itu.",
-          "translation_text": "几名学生参加了比赛。"
+          "translation_text": "几位学生们参加了比赛。"
         },
         {
           "id": "d",
           "learning_text": "Beberapa-orang murid menyertai pertandingan itu.",
-          "translation_text": "几名学生参加了比赛。"
+          "translation_text": "几-名学生参加了比赛。"
         }
       ],
       "correct_option_id": "a"
@@ -1062,7 +1062,7 @@
         {
           "id": "a",
           "learning_text": "Sebiji pensel",
-          "translation_text": "一支铅笔"
+          "translation_text": "一粒铅笔"
         },
         {
           "id": "b",
@@ -1072,12 +1072,12 @@
         {
           "id": "c",
           "learning_text": "Sehelai pensel",
-          "translation_text": "一支铅笔"
+          "translation_text": "一张铅笔"
         },
         {
           "id": "d",
           "learning_text": "Seekor pensel",
-          "translation_text": "一支铅笔"
+          "translation_text": "一只铅笔"
         }
       ],
       "correct_option_id": "b"
@@ -1392,22 +1392,22 @@
         {
           "id": "a",
           "learning_text": "Dia bukan seorang doktor.",
-          "translation_text": "他不是医生。"
+          "translation_text": "他不是一名医生。"
         },
         {
           "id": "b",
           "learning_text": "Dia tidak seorang doktor.",
-          "translation_text": "他不是医生。"
+          "translation_text": "他不一名医生（不自然的否定形式）。"
         },
         {
           "id": "c",
           "learning_text": "Dia bukan tidur sekarang.",
-          "translation_text": "他现在不是在睡觉。"
+          "translation_text": "他不是正在睡觉（与原句结构不符）。"
         },
         {
           "id": "d",
           "learning_text": "Dia tidak seorang guru itu.",
-          "translation_text": "他不是那位老师。"
+          "translation_text": "他不是那位老师（否定结构不自然）。"
         }
       ],
       "correct_option_id": "a"
@@ -2057,17 +2057,17 @@
         {
           "id": "b",
           "learning_text": "Pemandangan itu cantik sangat sekali.",
-          "translation_text": "那里的景色非常美丽。"
+          "translation_text": "那里的景色美丽得非常（语序不自然）。"
         },
         {
           "id": "c",
           "learning_text": "Pemandangan itu sekali sangat cantik.",
-          "translation_text": "那里的景色非常美丽。"
+          "translation_text": "那里的景色非常地美丽（结构不自然）。"
         },
         {
           "id": "d",
           "learning_text": "Pemandangan itu amat sangat sekali cantik.",
-          "translation_text": "那里的景色非常美丽。"
+          "translation_text": "那里的景色极其非常美丽（程度词重复）。"
         }
       ],
       "correct_option_id": "a"
@@ -2387,17 +2387,17 @@
         {
           "id": "b",
           "learning_text": "Adik sedang tidur buku.",
-          "translation_text": "弟弟正在睡觉书。"
+          "translation_text": "弟弟正在睡觉书（宾语搭配错误）。"
         },
         {
           "id": "c",
           "learning_text": "Adik sedang tidurkan.",
-          "translation_text": "弟弟正在睡觉。"
+          "translation_text": "弟弟正在睡觉了（动词形式不合适）。"
         },
         {
           "id": "d",
           "learning_text": "Adik sedang menidur katil.",
-          "translation_text": "弟弟正在睡觉床。"
+          "translation_text": "弟弟正在睡觉床（动词搭配错误）。"
         }
       ],
       "correct_option_id": "a"
@@ -2561,10 +2561,10 @@
       "difficulty": "advanced",
       "topic": "Perbendaharaan kata",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: ketidak＿pastian (keadaan yang tidak pasti).",
-      "prompt_translation": "补全单词：ketidak＿pastian（不确定的状态）。",
-      "explanation_learning": "Huruf yang hilang ialah “p”, membentuk “ketidakpastian”.",
-      "explanation_translation": "缺少的字母是“p”，组成“ketidakpastian”（不确定性）。",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿adilan (keadaan yang tidak adil).",
+      "prompt_translation": "补全单词：ketidak＿adilan（不公平的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “ketidakadilan”.",
+      "explanation_translation": "缺少的字母是“k”，组成“ketidakadilan”（不公正）。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -2574,7 +2574,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "ketidakpastian"
+        "ketidakadilan"
       ]
     },
     {
@@ -2848,10 +2848,10 @@
       "difficulty": "intermediate",
       "topic": "Lesson-derived practice",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan bentuk gandaan: buku-＿uku.",
-      "prompt_translation": "补全重叠形式：buku-＿uku。",
-      "explanation_learning": "The missing letter is “b”, forming “buku-buku”.",
-      "explanation_translation": "缺少的字母是“b”，组成“buku-buku”（书籍）。",
+      "prompt_learning": "Lengkapkan bentuk gandaan: bu＿u-bu＿u.",
+      "prompt_translation": "补全重叠形式：bu＿u-bu＿u。",
+      "explanation_learning": "Huruf “k” digugurkan daripada kedua-dua bahagian; bentuk lengkapnya ialah “buku-buku”.",
+      "explanation_translation": "两个部分都省略了字母“k”；完整形式是“buku-buku”（书籍）。",
       "source_kind": "lesson_reuse",
       "source_question_id": "ms-i-kata-ganda",
       "source_revision": 1,
@@ -2861,7 +2861,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "buku"
+        "buku-buku"
       ]
     },
     {
