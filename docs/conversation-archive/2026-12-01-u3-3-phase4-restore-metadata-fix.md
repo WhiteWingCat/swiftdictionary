@@ -30,3 +30,8 @@ The Cloudflare Pages preview URL is unchanged: https://u3-3-phase-4-content-pipe
 ## Safety
 
 No production DB, `main`, production Pages deployment or Cloudflare settings changed. PR #29 remains draft. The 720 preview questions remain pending and unapproved.
+
+
+## Deployment confirmation
+
+After the fix commits, Cloudflare Pages check run 142689654707 reported `Deployed successfully` for commit `0d76531cb0a4069aa9b6374ac5c61340903218ae`. Immutable preview URL: https://f5100a55.swiftdictionary.pages.dev. Branch preview URL: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. Thus the code fix is deployed to the staging preview; live authenticated browser testing of refresh/resume remains an owner validation step.
