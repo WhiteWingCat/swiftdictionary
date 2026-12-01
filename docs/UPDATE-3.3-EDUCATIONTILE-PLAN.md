@@ -587,12 +587,14 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 
 ### Expanded verification coverage authored
 - Static runtime assertions now check the board-only start state, mobile panel animation and dialog keyboard-focus handling.
-- Playwright Games tests now assert that no question panel appears before selection and that the mobile board retains its dimensions when a question opens.
+- Playwright Games tests now assert that no question panel appears before selection, that the mobile board retains its dimensions when a question opens, and that the desktop board shifts left into the two-column layout without shrinking.
+- Added a sign-out/account-switch browser test: signing out clears local EducationTile state; a second mock account cannot see or resume the first account's active session; the owner can sign back in and resume it.
 - The simulated five-mistake path now checks the Game Over/result prompt, keyboard focus/activation, completed Recent Games entry and one-time shared Games allowance settlement.
 - Added a simulated ten-round victory path that checks the victory summary, completed Recent Games entry and shared Games allowance settlement.
 - Added an abandonment-dialog browser test for initial focus, Shift+Tab/Tab containment, Escape cancellation, uncharged confirmation and automatic abandonment when switching to Flashcards.
 - Added a reciprocal Flashcards browser regression: start Flashcards, switch to EducationTile, verify the Flashcards session and local timer are abandoned, then switch back and verify EducationTile is abandoned without charging either game.
 - The workflow concurrency setting is now `cancel-in-progress: false` so subsequent branch pushes do not cancel the longer frontend regression run. It also runs syntax checks for games.js, flashcards.js and mock-testing.js.
+- The current test inventory includes seven Games hub/browser scenarios and 41 existing Flashcards browser scenarios (including the new reciprocal switching test). The latest edited JavaScript and test sources passed an isolated syntax-parse check, but this does not replace a full CI run.
 
 ### Verification status and boundaries
 - The earlier CI run 46601746425 passed the initial syntax/static checks and signed-out Games hub smoke test; it did not exercise the full newly expanded gameplay suite.
@@ -610,6 +612,6 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Validate authenticated staging JWT/API behaviour with a synthetic account and temporary test content if a safe staging sign-in path is available. Keep all fixtures synthetic and remove them after testing. The current connector does not provide a dedicated Auth-user/token administration action, so do not claim this validation has been completed.
 - Keep EducationTile start disabled for every language pair/difficulty until the real approved question bank satisfies the owner-approved content gate. Phase 4 content authoring/review remains a separate phase.
 
-**Latest frontend branch commit recorded in this checkpoint:** `acefc4b1a1c57e9f91591c7f02a672b83c8bf7fc`.
+**Latest frontend branch commit recorded in this checkpoint:** `4fa4bf09802c260ac109d8d0584bf36db07afd04`.
 
 **Authorization boundary:** Phase 3 implementation is approved. This does not authorize a staging preview, Production migration, main merge or deployment. Obtain separate approval before any of those release actions.
