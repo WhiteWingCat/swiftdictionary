@@ -1,22 +1,23 @@
 {
-  "currentVersion": "3.2.0",
-  "title": "SwiftDictionary Update 3.2.0",
+  "currentVersion": "3.2.1",
+  "title": "SwiftDictionary Update 3.2.1",
   "releasedAt": "2026-12-01",
-  "intro": "Update 3.2.0 makes SwiftDictionary's Dictionary-first experience lighter and loads learning features and language content only when needed.",
+  "intro": "Update 3.2.1 makes page transitions clearer and manages inactive feature pages more carefully while preserving unfinished learning and game activity.",
   "sections": {
     "added": [
-      "Learning features now load when you open them, reducing the work required when you first visit Dictionary.",
-      "Language and learning-content packages load on demand for the selected course and active feature.",
-      "Dictionary search uses an indexed search path while remaining free and unlimited."
+      "A full-screen loading indicator now appears over a blurred screen when a section needs time to prepare.",
+      "Loading messages are available in English, Simplified Chinese and Malay.",
+      "Page lifecycle handling releases safe temporary page content and suspends inactive page-specific background work."
     ],
     "changed": [
-      "Public versioned assets and language content use long-lived immutable caching; HTML revalidates for updates.",
-      "Generated Supabase configuration is served with no-store caching and remains environment-specific.",
-      "Feature and language switching reuses already-loaded assets during the current browser session."
+      "Page controls are temporarily disabled while the destination's required content is loading, preventing accidental interaction with an unready section.",
+      "The loading overlay waits briefly before appearing so quick, cached transitions remain smooth.",
+      "Previously loaded shared feature scripts remain reusable when switching between sections."
     ],
     "fixed": [
-      "Prevents inactive feature engines and unrelated language datasets from being downloaded as part of the initial Dictionary experience.",
-      "Improves initial page stability by separating feature-specific runtime loading from the shared application shell."
+      "Returning to Lessons restores an unfinished Daily Learning reader and its answers for the same signed-in account.",
+      "Inactive Dashboard observers and realtime updates are suspended and reconnected when Dashboard is opened again.",
+      "Inactive Lessons, Quiz and Flashcards pages release generated interface content when it is safe to rebuild."
     ],
     "removed": []
   }
