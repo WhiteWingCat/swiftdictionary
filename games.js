@@ -84,7 +84,7 @@ async function resumePendingReplacement(session,tile,accountId){
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
  }catch(e){
-  if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";renderGame();}
+  if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}
  }finally{if(state.pendingReplacementKey===key){state.pendingReplacementKey=null;if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
 }
 function renderHub(){
@@ -119,7 +119,7 @@ async function startGame(mode){
  }catch(e){
   if(activeUserId()!==accountId)return;
   state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();
- }finally{if(activeUserId()===accountId){state.busy=false;if(state.session)renderGame();else renderHub();}}
+ }finally{if(activeUserId()===accountId){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
 }
 function renderGame(){
  const s=state.session;if(!s)return;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
@@ -171,7 +171,7 @@ async function present(position){
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(position));
   if(tile){tile.state="question_open";tile.attempt_token=q.attempt_token;tile.question={...q};}
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId)state.notice=e.message||"Question could not be loaded.";}
- finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;renderGame();}}
+ finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
 }
 async function submitAnswer(){
  if(state.busy||!state.question||!state.session)return;
@@ -191,15 +191,15 @@ async function submitAnswer(){
   await delay(650);state.question=null;state.feedback=null;if(state.view==="educationtile"&&!page.hidden)renderGame();
   if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
   if(result.is_correct)await resumePendingReplacement(state.session,tile,accountId);
- }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";renderGame();}}
- finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.session)renderGame();}}
+ }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
+ finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
 }
 async function terminal(status){
  const accountId=activeUserId(),sessionId=state.session?.session_id;
  state.busy=true;renderGame();const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="status"><p class="eyebrow">EDUCATIONTILE</p><h2>Game Over!</h2><p>'+(status==="won"?"You won the game.":"The board has reached five mistakes.")+'</p></section>';document.body.append(overlay);await delay(1100);
- if(activeUserId()!==accountId||state.session?.session_id!==sessionId){overlay.remove();return;}
+ if(activeUserId()!==accountId||state.session?.session_id!==sessionId||page.hidden||state.view!=="educationtile"){overlay.remove();return;}
  try{state.review=await call("get_my_educationtile_game_review",{p_session_id:sessionId});}catch(e){if(activeUserId()===accountId)state.notice=e.message||"Result details could not be loaded.";}
- if(activeUserId()!==accountId||state.session?.session_id!==sessionId){overlay.remove();return;}
+ if(activeUserId()!==accountId||state.session?.session_id!==sessionId||page.hidden||state.view!=="educationtile"){overlay.remove();return;}
  overlay.remove();state.busy=false;showResult(status);
 }
 function showResult(status){
@@ -207,7 +207,7 @@ function showResult(status){
 }
 async function openReview(id){
  const accountId=activeUserId();
- try{const r=await call("get_my_educationtile_game_review",{p_session_id:id});if(activeUserId()!==accountId)return;const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);overlay.querySelector("[data-close]").addEventListener("click",()=>overlay.remove());}
+ try{const r=await call("get_my_educationtile_game_review",{p_session_id:id});if(activeUserId()!==accountId||page.hidden)return;const overlay=document.createElement("div");overlay.className="educationtile-overlay";overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true"><button type="button" class="games-action" data-close>Close</button><p class="eyebrow">EDUCATIONTILE REVIEW</p><h2>'+(r.status==="won"?"Victory":"Defeat")+' · '+esc(modeLabel(r.mode))+'</h2><p>'+esc(r.successful_rounds)+' rounds · '+esc(r.mistake_count)+' mistakes</p><div>'+(r.questions||[]).map((q,i)=>'<article style="padding:10px 0;border-top:1px solid #45536a"><strong>'+(i+1)+'. '+esc(q.prompt)+'</strong><p>'+(q.is_correct?"✓ Correct":"✕ Incorrect")+' · '+esc(q.correct_answer||"")+'</p>'+(q.explanation?'<small>'+esc(q.explanation)+'</small>':'')+'</article>').join("")+'</div></section>';document.body.append(overlay);overlay.querySelector("[data-close]").addEventListener("click",()=>overlay.remove());}
  catch(e){state.notice=e.message||"Review could not be loaded.";renderHub();}
 }
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
