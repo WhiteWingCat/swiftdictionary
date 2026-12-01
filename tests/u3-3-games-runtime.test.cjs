@@ -9,6 +9,9 @@ const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
+const previewSchemaMigration = fs.readFileSync("supabase/migrations/20261201090000_u33_phase4_staging_preview_content_bank.sql", "utf8");
+const previewMetadataMigration = fs.readFileSync("supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql", "utf8");
+const stagingPreviewSeed = fs.readFileSync("ops/staging/educationtile-preview-seed.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
@@ -115,6 +118,15 @@ test("Games enables a clearly labelled pending-review staging preview without ap
   assert.match(readinessOverviewMigration, /'difficulty_ready'/);
   assert.match(readinessOverviewMigration, /set search_path to ''/i);
   assert.match(readinessInitialMigration, /create or replace function private\.get_my_games_overview_impl/);
+  assert.match(previewSchemaMigration, /source_revision integer/);
+  assert.match(previewSchemaMigration, /status in \\('draft','preview','approved','retired'\\)/);
+  assert.match(previewSchemaMigration, /review_status text not null default 'pending'/);
+  assert.match(previewSchemaMigration, /status in \\('approved','preview'\\)/);
+  assert.doesNotMatch(previewSchemaMigration, /insert into private\\.educationtile_question_bank/i);
+  assert.match(stagingPreviewSeed, /MANUAL STAGING-ONLY SEED/);
+  assert.match(stagingPreviewSeed, /status='preview'/);
+  assert.match(stagingPreviewSeed, /review_status='pending'/);
+  assert.match(previewMetadataMigration, /preview_question_count/);
 });
 
 test("Games clears account-scoped state and ignores stale account responses", () => {
