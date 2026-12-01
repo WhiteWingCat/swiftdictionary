@@ -159,7 +159,7 @@ async function installCollectionsFixture(page) {
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/core/language-registry.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/languages/adapters.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../favorite-collections.js") });
-  await page.evaluate(() => window.initialiseFavoriteCollections?.());
+  await page.evaluate(() => window.activateFavoriteCollections?.());
   await expect(page.locator("#swiftFavoriteCollections")).toBeVisible();
 }
 
@@ -477,26 +477,9 @@ test("Dictionary detail panel shows Add to collection only for a saved word", as
     await window.initialiseFavoriteCollections?.();
   });
   await expect.poll(() => page.evaluate(() => window.SWIFT_FAVORITE_COLLECTIONS_READY === true), { timeout: 10000 }).toBe(true);
-  const panelPlacement = await page.evaluate(() => {
-    const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => node.textContent.trim().toLowerCase() === "favorite words");
-    const favoriteCard = heading?.closest(".profile-card,section");
-    const collectionsPanel = document.getElementById("swiftFavoriteCollections");
-    return {
-      foundFavoriteCard: !!favoriteCard,
-      directlyBelowFavoriteWords: !!favoriteCard && collectionsPanel?.previousElementSibling === favoriteCard,
-      title: collectionsPanel?.querySelector("#swiftFavoriteCollectionsTitle")?.textContent.trim() || "",
-      description: collectionsPanel?.querySelector(".fc-muted")?.textContent.trim() || "",
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: window.innerWidth
-    };
-  });
-  expect(panelPlacement).toMatchObject({
-    foundFavoriteCard: true,
-    directlyBelowFavoriteWords: true,
-    title: "Your collections",
-    description: "Customize and organize any saved words to your preferences."
-  });
-  expect(panelPlacement.documentWidth).toBeLessThanOrEqual(panelPlacement.viewportWidth);
+  // Dictionary detail actions need the lightweight feature bootstrap, not the
+  // Dashboard panel/realtime activation while Profile is inactive.
+  await expect(page.locator("#swiftFavoriteCollections")).toHaveCount(0);
   const word = page.locator("#wordGrid .word-card").first();
   await expect(word).toBeVisible();
   await word.click();
