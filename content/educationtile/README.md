@@ -37,7 +37,7 @@ Answer keys are included only in the private draft authoring files. Do not place
 
 1. Author independently for each learning language. Translation text must be written for the selected support language, not copied from machine-translated support overlays.
 2. Select reused items from the existing approved Quiz/Lessons inventory only after source prompt, revision, language, difficulty and answer are checked. Keep source provenance.
-3. Run `node scripts/educationtile/validate-content.mjs <pack.json>`. The validator checks at least 10 questions per difficulty band for every type and flags visible answers in L/B prompts (whole-token matching for English/Malay; exact character matching for Chinese).
+3. Run `node scripts/educationtile/validate-content.mjs <pack.json>`. The validator checks at least 10 questions per difficulty band for every type, confirms answer-language metadata matches the learning course, rejects duplicate accepted answers after Unicode normalization, and flags visible answers in L/B prompts (whole-token matching for English/Malay; exact character matching for Chinese).
 4. Run the six-pair inventory report and verify the 80/20 split, type counts, difficulty coverage, source IDs and duplicate scans.
 5. Review prompts, distractors, canonical answers, variants, translations and explanations. Chinese prompts/options must be checked for Simplified Chinese and pinyin leakage; Malay must be Malaysian Standard Malay, not Indonesian.
 6. Keep everything in draft status until an explicit content approval/release gate. Phase 4 authoring does not authorize Supabase imports, staging approval, preview, Production writes or deployment.
