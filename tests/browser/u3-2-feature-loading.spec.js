@@ -145,6 +145,15 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect.poll(() => featureRequestCount("lessons-ui.css")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("lessons"))).toBe(true);
   await expect.poll(() => page.evaluate(() => Boolean(window.SwiftDictionaryLessons?.initialise))).toBe(true);
+  const lessonRuntimeState = await page.evaluate(() => ({
+    activeCourse: window.SWIFT_ACTIVE_COURSE,
+    sourceLessons: window.SWIFT_ENGLISH_LESSONS?.beginner?.length || 0,
+    packageLessons: window.SWIFT_CONTENT_PACKAGES?.get("en")?.lessons?.permanent?.length || 0,
+    packageBeginnerLessons: window.SWIFT_CONTENT_PACKAGES?.get("en")?.lessons?.permanent?.filter(item => item.difficulty === "beginner").length || 0,
+    renderedCards: document.querySelectorAll("#lessonCards .lesson-card").length,
+    summary: document.getElementById("lessonDifficultySummary")?.textContent || ""
+  }));
+  console.log("U3.2 Lessons lazy-load state:", JSON.stringify(lessonRuntimeState));
   await expect.poll(() => page.locator("#lessonCards .lesson-card").count()).toBeGreaterThan(0);
   await expect.poll(() => featureRequestCount("daily-learning.js")).toBe(1);
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
