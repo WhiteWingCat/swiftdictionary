@@ -1,9 +1,9 @@
 # Update 3.2.1 — Page Lifecycle and Loading Experience
 
-**Status:** In progress — implementation and regression validation underway  
+**Status:** Implementation complete; latest targeted PR regression validation in progress  
 **Application branch:** `perf/u3.2.1-page-lifecycle-loading`  
 **Production base:** `main` at `75197ee8d07057e46db1a7d5d80843cedde6fb02`  
-**Owner approval:** Owner approved proceeding with page lifecycle improvements and a full-screen content-loading experience. This is not approval to merge or deploy to production.
+**Owner approval:** Owner approved proceeding with page lifecycle improvements and a full-screen content-loading experience. The user has explicitly authorized merging the completed and validated work to `main`. Production deployment must still be independently verified after merge; no Supabase production operation is authorized or required.
 
 ## 1. Objective
 
@@ -46,7 +46,7 @@ The loading treatment is also an architectural foundation for a future applicati
 - Lessons/Daily Learning: disconnect the page-specific Lessons MutationObserver while inactive. Keep the midnight allowance reset timer and global authentication/preference listeners alive because they serve application-wide state.
 - Flashcards: hide page-owned modal/overlay UI while the page is inactive. Retain the active game state and existing server-authoritative timing.
 - Favorite Collections/Profile: disconnect the Dashboard MutationObserver and remove the page's realtime channel while Profile is inactive; reconnect and refresh when Profile is activated.
-- Shared scripts, account state, content caches and unfinished learning/game state must not be discarded merely because the user navigates away.
+- Shared scripts, account state, content caches and unfinished learning/game state must not be discarded merely because the user navigates away.\n- Daily Learning reader DOM and in-memory answers are hidden while another page is active, then restored on return to Lessons for the same signed-in account. A user/account change still clears the old reader state.
 
 ## 5. Flashcards timing constraint
 
@@ -70,7 +70,7 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Verify navigation away from Profile disconnects the realtime channel/observer and returning reconnects them.
 - Verify leaving Lessons disconnects its page observer without stopping the allowance reset timer.
 - Verify Flashcards overlay state is page-scoped and an active challenge is not silently reset.
-- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.
+- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.\n- Targeted PR workflow `46581807813` is currently in progress on PR #28; wait for the final conclusion and inspect any failures before merge.
 - Confirm no Supabase migration is added and production `main` remains unchanged.
 
 ## 8. Release boundary and current recovery point
@@ -79,7 +79,7 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Current implementation includes the route loading overlay, immediate interaction lock, delayed visual presentation, lifecycle cleanup for Quiz, Daily Learning, Flashcards and Favorite Collections, and asset cache-key updates.
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
 - Latest CI run and commit state must be rechecked before treating validation as complete.
-- No pull request, merge, production Pages deployment or Supabase production operation is authorized by this plan. Obtain explicit owner approval after validation.
+- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. The user has explicitly authorized merge after successful validation.\n- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.\n- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
 ## 9. Deferred items
 
