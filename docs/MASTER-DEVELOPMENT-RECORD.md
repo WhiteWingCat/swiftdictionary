@@ -6809,3 +6809,6 @@ Detailed evidence and exact recovery point: `docs/conversation-archive/2026-12-0
 - The current tool connection did not expose a live Cloudflare deployment status or a direct authenticated browser. The existing branch preview URL is expected to refresh through Pages' branch build, but a new deployment and live browser refresh/resume must be confirmed before claiming the preview has the fix. CI has not yet been verified for this new head.
 
 Detailed evidence: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-metadata-fix.md`.
+
+
+**Deployment follow-up:** Cloudflare Pages check run 142689654707 completed successfully for feature head `0d76531cb0a4069aa9b6374ac5c61340903218ae`; immutable preview is https://f5100a55.swiftdictionary.pages.dev and branch preview is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. This confirms the fixed frontend build is deployed to staging preview. It does not replace owner-led live browser testing.
