@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.6",
+  "content_version": "u33-et-zh-ms-work-0.7",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -1985,6 +1985,336 @@
       },
       "accepted_answers": [
         "应对"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“厨房”通常是家里做什么的地方？",
+      "prompt_translation": "“厨房”通常是家里做什么的地方？",
+      "explanation_learning": "厨房是准备和烹饪食物的地方。",
+      "explanation_translation": "Dapur ialah tempat menyediakan dan memasak makanan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "做饭",
+          "translation_text": "memasak"
+        },
+        {
+          "id": "b",
+          "learning_text": "睡觉",
+          "translation_text": "tidur"
+        },
+        {
+          "id": "c",
+          "learning_text": "洗车",
+          "translation_text": "mencuci kereta"
+        },
+        {
+          "id": "d",
+          "learning_text": "看病",
+          "translation_text": "mendapatkan rawatan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择最合适的副词：他___没有忘记我们的约定。",
+      "prompt_translation": "Pilih kata adverba yang paling sesuai: 他___没有忘记我们的约定。",
+      "explanation_learning": "“果然” indicates that the outcome matches an expectation.",
+      "explanation_translation": "“果然” menunjukkan hasil yang sepadan dengan jangkaan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "果然",
+          "translation_text": "ternyata"
+        },
+        {
+          "id": "b",
+          "learning_text": "偶尔",
+          "translation_text": "sekali-sekala"
+        },
+        {
+          "id": "c",
+          "learning_text": "仍然",
+          "translation_text": "masih"
+        },
+        {
+          "id": "d",
+          "learning_text": "突然",
+          "translation_text": "tiba-tiba"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这项结论并非毫无根据。”这里的“并非”起什么作用？",
+      "prompt_translation": "Apakah fungsi “并非” dalam ayat ini?",
+      "explanation_learning": "“并非”用于否定某种判断，语气比简单的“不”更强调。",
+      "explanation_translation": "“并非” digunakan untuk menafikan sesuatu penilaian dengan penegasan yang lebih kuat berbanding “不”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "加强否定",
+          "translation_text": "menguatkan penafian"
+        },
+        {
+          "id": "b",
+          "learning_text": "表示假设",
+          "translation_text": "menyatakan andaian"
+        },
+        {
+          "id": "c",
+          "learning_text": "表示原因",
+          "translation_text": "menyatakan sebab"
+        },
+        {
+          "id": "d",
+          "learning_text": "表示选择",
+          "translation_text": "menyatakan pilihan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“自行车”是一种交通工具。",
+      "prompt_translation": "“自行车” ialah sejenis pengangkutan.",
+      "explanation_learning": "自行车 is a bicycle, a form of transport.",
+      "explanation_translation": "自行车 ialah basikal, sejenis pengangkutan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不管……都……”可以表示在不同条件下结果不变。",
+      "prompt_translation": "Struktur “不管……都……” boleh menunjukkan hasil yang tidak berubah dalam pelbagai keadaan.",
+      "explanation_learning": "It expresses that the outcome remains the same regardless of the condition.",
+      "explanation_translation": "Struktur ini menunjukkan hasil yang sama tanpa mengira syarat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“即使……也……”只能用于描述已经发生的事实，不能表达假设。",
+      "prompt_translation": "“即使……也……” hanya boleh digunakan untuk menerangkan fakta yang telah berlaku dan tidak boleh menyatakan andaian.",
+      "explanation_learning": "This structure commonly introduces a hypothetical or concessive condition.",
+      "explanation_translation": "Struktur ini lazimnya memperkenalkan syarat andaian atau konsesi.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：火＿（用来烧水或做饭的能源）",
+      "prompt_translation": "Lengkapkan perkataan: 火＿ (sumber tenaga untuk memasak atau mendidihkan air).",
+      "explanation_learning": "缺少的汉字是“炉”，组成“火炉”。",
+      "explanation_translation": "Aksara yang hilang ialah “炉”, lalu membentuk “火炉” (dapur api).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "炉"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：优＿（质量或条件比一般水平好）",
+      "prompt_translation": "Lengkapkan perkataan: 优＿ (mutu atau keadaan yang lebih baik daripada biasa).",
+      "explanation_learning": "缺少的汉字是“秀”，组成“优秀”。",
+      "explanation_translation": "Aksara yang hilang ialah “秀”, lalu membentuk “优秀” (cemerlang).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "秀"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可＿性（能够被复制或再现的性质）",
+      "prompt_translation": "Lengkapkan perkataan: 可＿性 (sifat sesuatu yang boleh disalin atau dihasilkan semula).",
+      "explanation_learning": "缺少的汉字是“重复”中的“重”不合词形；“可重复性”缺少“重”，提示应为“可＿复性”。",
+      "explanation_translation": "Perkataan yang dimaksudkan ialah “可重复性”; aksara yang hilang ialah “重”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "重"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "我用手机给朋友打{{blank}}。",
+      "prompt_translation": "Saya menggunakan telefon untuk membuat {{blank}} kepada kawan.",
+      "explanation_learning": "“电话” forms the common phrase “打电话”.",
+      "explanation_translation": "“电话” membentuk frasa biasa “打电话” (membuat panggilan telefon).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "电话"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他认真检查了文件，{{blank}}发现了一个错误。",
+      "prompt_translation": "Dia menyemak dokumen dengan teliti dan {{blank}} menemui satu kesilapan.",
+      "explanation_learning": "“结果” introduces the outcome of the preceding action.",
+      "explanation_translation": "“结果” memperkenalkan hasil daripada tindakan sebelumnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "结果"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "在缺乏可靠数据的情况下，任何判断都应保持{{blank}}。",
+      "prompt_translation": "Tanpa data yang boleh dipercayai, sebarang penilaian harus kekal {{blank}}.",
+      "explanation_learning": "“谨慎” means careful and avoiding unnecessary risk.",
+      "explanation_translation": "“谨慎” bermaksud berhati-hati dan mengelakkan risiko yang tidak perlu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "谨慎"
       ]
     }
   ]
