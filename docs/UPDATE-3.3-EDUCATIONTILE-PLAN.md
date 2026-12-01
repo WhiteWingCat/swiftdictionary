@@ -464,7 +464,7 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 
 ### Reconciliation and verification
 - Initial ledger comparison showed staging at 105 entries and Production at 122; version timestamps and staging-only QA entries differ. No blind migration replay or ledger reset was performed.
-- Ten successful staging migrations are now recorded, bringing staging to 115 entries. One initial migration attempt failed on the existing plan-limit activity-type check; it rolled back, and the corrected migration succeeded.
+- Twelve successful staging migrations are now recorded, bringing staging to 117 entries. One initial migration attempt failed on the existing plan-limit activity-type check; it rolled back, and the corrected migration succeeded.
 - Verified all six EducationTile tables have RLS enabled and no direct SELECT privilege for anon/authenticated. Verified public wrappers are invoker functions with authenticated-only execute; internal functions use fixed empty search paths and explicit authenticated ownership checks. Verified all EducationTile foreign keys are indexed.
 - Supabase advisors show expected INFO findings for private tables with RLS but no policies plus unrelated/pre-existing warnings; no EducationTile unindexed FK remains.
 - Production remains at 122 migrations, latest 20261129112340, unchanged.
@@ -477,3 +477,11 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Phase 3 frontend and Phase 4 reviewed multilingual content are not complete; no staging preview is authorized or claimed.
 
 **Phase 2 checkpoint archive:** docs/conversation-archive/2026-12-01-u3-3-phase-2-backend-foundation.md.
+
+
+### Phase 2 follow-up — concurrency and selection hardening (2026-12-01)
+- Enforced one active game session per account across Flashcards and EducationTile using reciprocal session-start triggers. Switching activity abandons the prior session without charging.
+- Prevented multiple simultaneous open EducationTile questions in one session.
+- Changed the 80/20 source preference to a per-question weighted preference so the target is measured over many serves, not forced exactly inside every short game.
+- Added the read-only staging assertion script at supabase/tests/educationtile_backend_foundation.sql; it passed.
+- Staging migration ledger is now 117 entries, with 12 successful U3.3 Phase 2 migrations. Production remains at 122 and untouched.
