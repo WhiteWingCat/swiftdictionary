@@ -25,7 +25,7 @@ The loading treatment is also an architectural foundation for a future applicati
 ## 3. Current architecture findings
 
 - The application is a single-page shell. Navigation changes page visibility; page root DOM is not physically unmounted.
-- The feature loader caches successful script loads and deduplicates concurrent loads. This is intentional and should remain.
+- The feature loader caches successful script loads and deduplicates concurrent loads. This is intentional and should remain.\n- Cloudflare's build script also rewrites cache-busting versions in the generated Pages artifact; those overrides must stay aligned with the feature-loader registry or the deployed page can request stale versions. U3.2.1 updates the build-time overrides and regression guard.
 - Physically deleting entire page roots would risk losing unfinished input, session UI and state. The initial implementation therefore keeps stable page roots and focuses on deactivating page-owned work and releasing transient DOM where safe.
 - Shared content packages and loaded feature scripts remain cached to avoid repeat downloads and unnecessary refetching.
 
@@ -74,17 +74,17 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Verify navigation away from Profile disconnects the realtime channel/observer and returning reconnects them.
 - Verify leaving Lessons disconnects its page observer without stopping the allowance reset timer.
 - Verify Flashcards overlay state is page-scoped and an active challenge is not silently reset.
-- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.\n- Targeted PR workflow `46581807813` is currently in progress on PR #28; wait for the final conclusion and inspect any failures before merge.
+- Run targeted browser regressions plus the existing Malay Daily Learning, Chinese Lessons, allowance and account-related compatibility tests.\n- Latest targeted PR workflow `46582339320` and full architecture/browser workflow `46582339362` are running. Cloudflare build-routing guard `46582339546` has passed after correcting the build-time asset cache overrides.\n- Legacy U2.6 account-deletion static assertions were updated to reflect U3.2 lazy-loaded Flashcards and Malay language support assets.
 - Confirm no Supabase migration is added and production `main` remains unchanged.
 
 ## 8. Release boundary and current recovery point
 
 - Application branch: `perf/u3.2.1-page-lifecycle-loading`.
-- Current implementation includes the route loading overlay, immediate interaction lock, delayed visual presentation, lifecycle cleanup for Quiz, Daily Learning, Flashcards and Favorite Collections, and asset cache-key updates.
+- Current implementation includes the route loading overlay, immediate interaction lock, delayed visual presentation, lifecycle cleanup for Quiz, Daily Learning, Flashcards and Favorite Collections, Daily Learning reader state restoration, cache-key updates in both the feature registry and Cloudflare build script, and updated regression assertions.
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
 - Full Node regression runs exposed stale asset-version/3.2.0 release-note assertions and a malformed Daily Learning lifecycle test block. The assertions were aligned with current assets/release notes and the lifecycle test was repaired.
 - Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is in progress; recheck its conclusion before treating validation as complete.
-- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. The user has explicitly authorized merge after successful validation.\n- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.\n- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
+- PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. Latest application branch commit: `290fcc6d6ac1dabb28a3eab8364cd0ff58cb57f6`. The user has explicitly authorized merge after successful validation.\n- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.\n- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
 ## 9. Deferred items
 
