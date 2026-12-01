@@ -159,7 +159,10 @@ async function installCollectionsFixture(page) {
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/core/language-registry.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../js/languages/adapters.js") });
   await page.addScriptTag({ path: require("path").resolve(__dirname, "../../favorite-collections.js") });
-  await page.evaluate(() => window.activateFavoriteCollections?.());
+  await page.evaluate(() => {
+    if (typeof window.activateFavoriteCollections !== "function") throw new Error("Favorite Collections activation API was not exported");
+    window.activateFavoriteCollections();
+  });
   await expect(page.locator("#swiftFavoriteCollections")).toBeVisible();
 }
 
