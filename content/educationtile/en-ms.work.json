@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.5",
+  "content_version": "u33-et-en-ms-work-0.6",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -1655,6 +1655,336 @@
       },
       "accepted_answers": [
         "compelling"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: The opposite of “hot” is ___.",
+      "prompt_translation": "Pilih perkataan yang betul: Lawan bagi “hot” ialah ___.",
+      "explanation_learning": "“Cold” is the opposite of “hot”.",
+      "explanation_translation": "“Cold” ialah lawan kata bagi “hot” (panas).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "warm",
+          "translation_text": "suam"
+        },
+        {
+          "id": "b",
+          "learning_text": "cold",
+          "translation_text": "sejuk"
+        },
+        {
+          "id": "c",
+          "learning_text": "dry",
+          "translation_text": "kering"
+        },
+        {
+          "id": "d",
+          "learning_text": "bright",
+          "translation_text": "terang"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: If she had left earlier, she ___ the bus.",
+      "prompt_translation": "Pilih bentuk yang betul: If she had left earlier, she ___ the bus.",
+      "explanation_learning": "The third conditional uses “would have” + past participle for the imagined result.",
+      "explanation_translation": "Third conditional menggunakan “would have” + past participle untuk hasil andaian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "would catch",
+          "translation_text": "akan menaiki"
+        },
+        {
+          "id": "b",
+          "learning_text": "will catch",
+          "translation_text": "akan menaiki"
+        },
+        {
+          "id": "c",
+          "learning_text": "would have caught",
+          "translation_text": "sepatutnya telah menaiki"
+        },
+        {
+          "id": "d",
+          "learning_text": "had caught",
+          "translation_text": "telah menaiki"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-q-a-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means a subtle difference in meaning, expression or feeling?",
+      "prompt_translation": "Perkataan manakah bermaksud perbezaan halus dari segi makna, ungkapan atau perasaan?",
+      "explanation_learning": "“Nuance” refers to a subtle distinction or variation.",
+      "explanation_translation": "“Nuance” merujuk kepada perbezaan atau variasi yang halus.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "nuance",
+          "translation_text": "nuansa"
+        },
+        {
+          "id": "b",
+          "learning_text": "obstacle",
+          "translation_text": "halangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "sequence",
+          "translation_text": "urutan"
+        },
+        {
+          "id": "d",
+          "learning_text": "surplus",
+          "translation_text": "lebihan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“An” is used before a vowel sound, as in “an orange”.",
+      "prompt_translation": "“An” digunakan sebelum bunyi vokal, seperti dalam “an orange”.",
+      "explanation_learning": "The choice depends on the initial sound, not simply the first written letter.",
+      "explanation_translation": "Pemilihan bergantung pada bunyi awal, bukan semata-mata huruf pertama yang ditulis.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “I used to walk to school” describes a past habit that is no longer usual.",
+      "prompt_translation": "Ayat “I used to walk to school” menerangkan tabiat lampau yang biasanya tidak lagi dilakukan.",
+      "explanation_learning": "“Used to” commonly describes past habits or states that have changed.",
+      "explanation_translation": "“Used to” lazimnya menerangkan tabiat atau keadaan lampau yang telah berubah.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal writing, a sentence may begin with a concessive phrase such as “Notwithstanding the difficulties”.",
+      "prompt_translation": "Dalam penulisan formal, ayat boleh dimulakan dengan frasa konsesi seperti “Notwithstanding the difficulties”.",
+      "explanation_learning": "“Notwithstanding” is a formal preposition meaning despite or in spite of.",
+      "explanation_translation": "“Notwithstanding” ialah kata sendi formal yang bermaksud walaupun atau sungguhpun.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: sch＿ol (a place for learning).",
+      "prompt_translation": "Lengkapkan perkataan: sch＿ol (tempat untuk belajar).",
+      "explanation_learning": "The missing letter is “o”, forming “school”.",
+      "explanation_translation": "Huruf yang hilang ialah “o”, lalu membentuk “school” (sekolah).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "school"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: envi＿onment (the natural world around us).",
+      "prompt_translation": "Lengkapkan perkataan: envi＿onment (alam semula jadi di sekeliling kita).",
+      "explanation_learning": "The missing letter is “r”, forming “environment”.",
+      "explanation_translation": "Huruf yang hilang ialah “r”, lalu membentuk “environment” (alam sekitar).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "environment"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: un＿quivocally (in a way that leaves no doubt).",
+      "prompt_translation": "Lengkapkan perkataan: un＿quivocally (dengan cara yang tidak menimbulkan keraguan).",
+      "explanation_learning": "The missing letter is “e”, forming “unequivocally”.",
+      "explanation_translation": "Huruf yang hilang ialah “e”, lalu membentuk “unequivocally” (tanpa keraguan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "unequivocally"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Please wash your hands before you {{blank}}.",
+      "prompt_translation": "Sila basuh tangan sebelum anda {{blank}}.",
+      "explanation_learning": "“Eat” completes the common instruction about hygiene before a meal.",
+      "explanation_translation": "“Eat” melengkapkan arahan kebersihan yang biasa sebelum makan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "eat"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The instructions were so clear that everyone understood them {{blank}}.",
+      "prompt_translation": "Arahan itu begitu jelas sehingga semua orang memahaminya dengan {{blank}}.",
+      "explanation_learning": "“Immediately” means without delay and fits the adverbial position.",
+      "explanation_translation": "“Immediately” bermaksud tanpa berlengah dan sesuai pada kedudukan kata adverba.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immediately"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The researcher cautioned that the findings were preliminary and should not be treated as {{blank}} evidence.",
+      "prompt_translation": "Penyelidik mengingatkan bahawa dapatan itu masih awal dan tidak patut dianggap sebagai bukti yang {{blank}}.",
+      "explanation_learning": "“Conclusive” means settling an issue decisively.",
+      "explanation_translation": "“Conclusive” bermaksud muktamad dan menyelesaikan sesuatu persoalan secara tuntas.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "conclusive"
       ]
     }
   ]
