@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.3",
+  "content_version": "u33-et-ms-zh-work-0.4",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -994,6 +994,336 @@
       },
       "accepted_answers": [
         "objektif"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “hujan”?",
+      "prompt_translation": "“hujan”是什么意思？",
+      "explanation_learning": "Hujan ialah air yang turun dari awan.",
+      "explanation_translation": "Hujan是从云中降下的水。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Air yang turun dari awan",
+          "translation_text": "从云中降下的水"
+        },
+        {
+          "id": "b",
+          "learning_text": "Angin yang bertiup",
+          "translation_text": "吹动的风"
+        },
+        {
+          "id": "c",
+          "learning_text": "Cahaya daripada matahari",
+          "translation_text": "太阳发出的光"
+        },
+        {
+          "id": "d",
+          "learning_text": "Ais yang terapung",
+          "translation_text": "漂浮的冰"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan penjodoh bilangan dengan betul.",
+      "prompt_translation": "选择正确使用量词的马来语句子。",
+      "explanation_learning": "“Sebatang pensel” menggunakan penjodoh bilangan yang sesuai untuk objek panjang dan kecil.",
+      "explanation_translation": "“Sebatang pensel”使用适合细长物体的量词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sebiji pensel",
+          "translation_text": "一支铅笔"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sebatang pensel",
+          "translation_text": "一支铅笔"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sehelai pensel",
+          "translation_text": "一支铅笔"
+        },
+        {
+          "id": "d",
+          "learning_text": "Seekor pensel",
+          "translation_text": "一支铅笔"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “implikasi” dalam perbincangan sesuatu dasar?",
+      "prompt_translation": "在讨论一项政策时，“implikasi”是什么意思？",
+      "explanation_learning": "“Implikasi” ialah kesan atau akibat yang mungkin timbul daripada sesuatu tindakan atau keputusan.",
+      "explanation_translation": "“Implikasi”指某项行动或决定可能产生的影响或后果。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kesan atau akibat",
+          "translation_text": "影响或后果"
+        },
+        {
+          "id": "b",
+          "learning_text": "Syarat permulaan",
+          "translation_text": "起始条件"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tujuan asal sahaja",
+          "translation_text": "仅指原本目的"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pendapat peribadi",
+          "translation_text": "个人意见"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Merah” ialah nama bagi satu warna.",
+      "prompt_translation": "“Merah”是一种颜色的名称。",
+      "explanation_learning": "Merah is the Malay word for red.",
+      "explanation_translation": "Merah是马来语中“红色”的意思。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata ganda penuh boleh dibentuk dengan mengulang seluruh kata dasar, seperti “buku-buku”.",
+      "prompt_translation": "完全重叠词可以通过重复整个词根构成，例如“buku-buku”。",
+      "explanation_learning": "The entire base word is repeated in a full reduplication.",
+      "explanation_translation": "完全重叠形式会重复整个词根。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata majmuk mantap seperti “kerjasama” lazimnya ditulis sebagai dua perkataan yang terpisah.",
+      "prompt_translation": "固定复合词如“kerjasama”通常分成两个词书写。",
+      "explanation_learning": "“Kerjasama” is one of the established compound forms written as a single word.",
+      "explanation_translation": "“Kerjasama”属于已固定并连写的复合词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: na＿i (makanan ruji yang biasa dimakan).",
+      "prompt_translation": "补全单词：na＿i（常见的主食）。",
+      "explanation_learning": "Huruf yang hilang ialah “s”, membentuk “nasi”.",
+      "explanation_translation": "缺少的字母是“s”，组成“nasi”（米饭）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "nasi"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: per＿ubungan (hal yang berkaitan dengan hubungan antara pihak).",
+      "prompt_translation": "补全单词：per＿ubungan（与各方之间关系有关的事物）。",
+      "explanation_learning": "Huruf yang hilang ialah “h”, membentuk “perhubungan”.",
+      "explanation_translation": "缺少的字母是“h”，组成“perhubungan”（关系或沟通）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "perhubungan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿adilan (keadaan yang tidak adil).",
+      "prompt_translation": "补全单词：ketidak＿adilan（不公平的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “ketidakadilan”.",
+      "explanation_translation": "缺少的字母是“k”，组成“ketidakadilan”（不公正）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakadilan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Adik memakai kasut sebelum keluar dari {{blank}}.",
+      "prompt_translation": "弟弟出门前穿上鞋子，然后离开{{blank}}。",
+      "explanation_learning": "“Rumah” completes the common phrase “keluar dari rumah”.",
+      "explanation_translation": "“Rumah”可组成常见短语“keluar dari rumah”（离开家）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rumah"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Buku itu bukan sahaja menarik, malah {{blank}} untuk rujukan pelajar.",
+      "prompt_translation": "这本书不仅有趣，而且对学生来说也很{{blank}}。",
+      "explanation_learning": "“Berguna” means useful and fits the meaning of the sentence.",
+      "explanation_translation": "“Berguna”表示有用，符合句意。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berguna"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Penulis perlu mengemukakan hujah yang {{blank}} supaya pendiriannya dapat dipertahankan.",
+      "prompt_translation": "作者必须提出{{blank}}的论据，才能维护自己的立场。",
+      "explanation_learning": "“Munasabah” means reasonable and supported by sound judgement.",
+      "explanation_translation": "“Munasabah”指合理且有充分判断依据。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "munasabah"
       ]
     }
   ]
