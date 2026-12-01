@@ -386,4 +386,14 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
   await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
   await expect(page.locator(".games-recent-row")).toHaveCount(0);
   await expect(page.locator('#gamesHub [data-action="flashcards"]')).toBeFocused();
+
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+  await page.locator("[data-exit]").click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Start EducationTile");
+  await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
 });
