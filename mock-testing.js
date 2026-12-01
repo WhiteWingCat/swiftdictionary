@@ -424,7 +424,10 @@
       const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard")?.daily_limit||0;
       const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
       const readiness=tables.educationtile_readiness||{available:false,question_counts:{},difficulty_ready:{}};
-      return {data:{allowance:{plan,daily_limit:limit,used_count:0,remaining:limit},recent:[],educationtile:{...clone(readiness),available:readiness.available===true,question_counts:clone(readiness.question_counts||{}),difficulty_ready:clone(readiness.difficulty_ready||{}),learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh"}},error:null};
+      const completedEducation=(tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&["won","lost"].includes(row.status)).length;
+      const completedFlashcards=(tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="completed").length;
+      const used=completedEducation+completedFlashcards;
+      return {data:{allowance:{plan,daily_limit:limit,used_count:used,remaining:Math.max(0,limit-used)},recent:[],educationtile:{...clone(readiness),available:readiness.available===true,question_counts:clone(readiness.question_counts||{}),difficulty_ready:clone(readiness.difficulty_ready||{}),learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh"}},error:null};
     }
     if (name==="get_my_games_recent") {
       const education=(tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&["won","lost","completed"].includes(row.status)).map(row=>({...clone(row),game:"educationtile",rounds:row.rounds??row.successful_rounds??0,incorrect_count:row.incorrect_count??row.mistake_count??0}));
@@ -463,8 +466,11 @@
       const correct=question.question_type==="Q"?answer.option_id==="a":question.question_type==="T"?answer.value===true:question.question_type==="L"?answer.text==="好":answer.text==="word";
       if(correct)session.successful_rounds+=1;else session.mistake_count+=1;
       tile.state=correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=now();delete tile.question;delete tile.attempt_token;
-      session.current_question=null;persist(db);
-      return {data:{is_correct:correct,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,status:"active",explanation:"Mock answer feedback."},error:null};
+      session.current_question=null;
+      const status=session.successful_rounds>=session.target_rounds?"won":session.mistake_count>=5?"lost":"active";
+      if(status!=="active"){session.status=status;session.completed_at=now();session.ended_at=session.completed_at;}
+      persist(db);
+      return {data:{is_correct:correct,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,status,explanation:"Mock answer feedback."},error:null};
     }
     if (name==="replace_my_educationtile_tile") {
       const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
