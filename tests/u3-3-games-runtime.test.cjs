@@ -20,7 +20,7 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p4"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p5"\]\)/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -50,7 +50,7 @@ test("EducationTile uses only the authenticated RPC surface", () => {
 
 test("Switching from an active EducationTile session to Flashcards abandons without charging", () => {
   assert.match(games, /call\("abandon_my_educationtile_game",\{p_session_id:active\.session_id\}\)/);
-  assert.match(games, /state\.pendingReplacementKey=null/);
+  assert.match(games, /state\.pendingReplacementKeys\.clear\(\)/);
 });
 
 test("Starting EducationTile abandons and clears an active Flashcards client session", () => {
