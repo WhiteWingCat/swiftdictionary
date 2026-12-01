@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.2",
+  "content_version": "u33-et-zh-ms-work-0.3",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
+  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -665,6 +665,336 @@
       },
       "accepted_answers": [
         "核实"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“雨伞”主要用来做什么？",
+      "prompt_translation": "Apakah kegunaan utama “雨伞”?",
+      "explanation_learning": "雨伞可以帮助人们遮雨。",
+      "explanation_translation": "Payung digunakan untuk melindungi seseorang daripada hujan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "遮雨",
+          "translation_text": "melindungi daripada hujan"
+        },
+        {
+          "id": "b",
+          "learning_text": "写字",
+          "translation_text": "menulis"
+        },
+        {
+          "id": "c",
+          "learning_text": "煮饭",
+          "translation_text": "memasak nasi"
+        },
+        {
+          "id": "d",
+          "learning_text": "剪纸",
+          "translation_text": "memotong kertas"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的句子。",
+      "prompt_translation": "Pilih ayat yang betul.",
+      "explanation_learning": "“除了……以外，还……”可以表示在已有内容之外增加另一项。",
+      "explanation_translation": "Struktur “除了……以外，还……” menambah satu perkara selain perkara yang telah disebut.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "除了咖啡以外，我还喜欢茶。",
+          "translation_text": "Selain kopi, saya juga suka teh."
+        },
+        {
+          "id": "b",
+          "learning_text": "除了咖啡以外，我还喜欢了茶。",
+          "translation_text": "Selain kopi, saya juga suka teh."
+        },
+        {
+          "id": "c",
+          "learning_text": "除了咖啡以外，我喜欢还茶。",
+          "translation_text": "Selain kopi, saya juga suka teh."
+        },
+        {
+          "id": "d",
+          "learning_text": "除了咖啡以外，还我喜欢茶。",
+          "translation_text": "Selain kopi, saya juga suka teh."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这项研究的结果具有重要的启示。”这里的“启示”最接近什么含义？",
+      "prompt_translation": "Apakah maksud “启示” yang paling hampir dalam ayat ini?",
+      "explanation_learning": "“启示”指从某件事中得到的启发或值得借鉴的认识。",
+      "explanation_translation": "“启示” merujuk kepada pemahaman atau pengajaran yang diperoleh daripada sesuatu perkara.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "启发和教益",
+          "translation_text": "ilham dan pengajaran"
+        },
+        {
+          "id": "b",
+          "learning_text": "具体费用",
+          "translation_text": "kos tertentu"
+        },
+        {
+          "id": "c",
+          "learning_text": "偶然事件",
+          "translation_text": "peristiwa kebetulan"
+        },
+        {
+          "id": "d",
+          "learning_text": "最终期限",
+          "translation_text": "tarikh akhir"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“猫”是一种动物。",
+      "prompt_translation": "“猫” ialah sejenis haiwan.",
+      "explanation_learning": "“猫” means cat and refers to an animal.",
+      "explanation_translation": "“猫” bermaksud kucing, iaitu haiwan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一边……一边……”可以表示两个动作同时进行。",
+      "prompt_translation": "Struktur “一边……一边……” boleh menunjukkan dua tindakan berlaku serentak.",
+      "explanation_learning": "For example, “她一边听音乐，一边做作业” describes simultaneous actions.",
+      "explanation_translation": "Contohnya, “她一边听音乐，一边做作业” menerangkan dua tindakan yang berlaku serentak.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“未必”表示某件事一定不会发生。",
+      "prompt_translation": "“未必” bermaksud sesuatu perkara pasti tidak akan berlaku.",
+      "explanation_learning": "“未必” means “not necessarily”; it does not mean “definitely will not”.",
+      "explanation_translation": "“未必” bermaksud “tidak semestinya”, bukannya “pasti tidak akan berlaku”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：电＿（用来照明的设备）",
+      "prompt_translation": "Lengkapkan perkataan: 电＿ (peralatan yang digunakan untuk pencahayaan).",
+      "explanation_learning": "缺少的汉字是“灯”，组成“电灯”。",
+      "explanation_translation": "Aksara yang hilang ialah “灯”, lalu membentuk “电灯” (lampu elektrik).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "灯"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：经＿（亲身经历或体验）",
+      "prompt_translation": "Lengkapkan perkataan: 经＿ (mengalami atau merasai sendiri).",
+      "explanation_learning": "缺少的汉字是“历”，组成“经历”。",
+      "explanation_translation": "Aksara yang hilang ialah “历”, lalu membentuk “经历” (pengalaman).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "历"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可＿（值得珍惜或重视）",
+      "prompt_translation": "Lengkapkan perkataan: 可＿ (wajar dihargai atau diberikan perhatian).",
+      "explanation_learning": "缺少的汉字是“贵”，组成“可贵”。",
+      "explanation_translation": "Aksara yang hilang ialah “贵”, lalu membentuk “可贵” (berharga atau patut dihargai).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "贵"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "我用笔写{{blank}}。",
+      "prompt_translation": "Saya menggunakan pen untuk menulis {{blank}}.",
+      "explanation_learning": "“字”表示书写的文字。",
+      "explanation_translation": "“字” merujuk kepada aksara atau tulisan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "字"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他不但会说英语，{{blank}}会说马来语。",
+      "prompt_translation": "Dia bukan sahaja boleh bertutur dalam bahasa Inggeris, {{blank}} juga boleh bertutur dalam bahasa Melayu.",
+      "explanation_learning": "“而且”与“不但”搭配，补充递进的信息。",
+      "explanation_translation": "“而且” bergandingan dengan “不但” untuk menambah maklumat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "而且"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "在作出结论之前，研究人员必须排除其他可能的{{blank}}。",
+      "prompt_translation": "Sebelum membuat kesimpulan, penyelidik mesti menolak {{blank}} lain yang mungkin.",
+      "explanation_learning": "“解释”在这里指对现象或结果的说明。",
+      "explanation_translation": "“解释” dalam konteks ini bermaksud penjelasan bagi sesuatu fenomena atau hasil.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "解释"
       ]
     }
   ]
