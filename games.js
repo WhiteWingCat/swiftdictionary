@@ -152,6 +152,11 @@ async function startGame(mode){
  if(!accountId||!educationtileReady(mode)){state.notice="EducationTile is not ready for this course, translation and difficulty yet.";renderHub();return;}
  state.busy=true;state.notice="";renderHub();
  try{
+  const flashcardsApi=window.SwiftDictionaryFlashcards;
+  if(flashcardsApi?.abandonActiveGame){
+   await flashcardsApi.abandonActiveGame({silent:true});
+   flashcardsApi.deactivate?.();
+  }
   const session=await call("start_my_educationtile_game",{p_mode:mode});
   if(activeUserId()!==accountId)return;
   state.session=session;state.mode=mode;state.view="educationtile";renderGame();
