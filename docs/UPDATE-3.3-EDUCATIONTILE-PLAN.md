@@ -752,8 +752,10 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 
 - Added `scripts/educationtile/audit-cross-pack.mjs` and included it in the focused Actions workflow. It reports expected directional pairs, missing packs, per-pack type/difficulty coverage, source mix and any reused source identities shared across language pairs.
 - The current audit reports 3/6 packs present, 360 draft questions, three structural-ready pairs and no reused source identities shared across the current pairs. Missing pairs are en→ms, zh→ms and ms→zh.
-- Corrected an ambiguous English future-conditional item by adding “tomorrow”; narrowed a passive-voice True/False statement to the standard be-passive construction; corrected a Chinese missing-character pattern; and clarified a Malay formal-pronoun multiple-choice item.
-- Latest Actions run [46635671031](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46635671031) passed all six validator tests, the per-pack inventory report and the cross-pack audit.
+- Corrected an ambiguous English future-conditional item by adding “tomorrow”; narrowed a passive-voice True/False statement to the standard be-passive construction; corrected a Chinese missing-character pattern; clarified a Malay formal-pronoun multiple-choice item; fixed metadata and prompt-marker issues exposed by running the validator against every committed pack.
+- Added language-aware answer-leak detection for L/B prompts (whole-token matching for alphabetic languages and exact character matching for Chinese). The workflow now validates every committed `.draft.json` pack, not only synthetic fixtures.
+- Difficulty distribution is now enforced at 10 Beginner / 10 Intermediate / 10 Advanced per type. Existing packs were rebalanced to meet this rule.
+- Latest Actions run [46636920985](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46636920985) passed all eight validator tests, validated all three committed draft packs, and completed the per-pack inventory and cross-pack audit.
 
 
 ### Next Phase 4 work
@@ -770,4 +772,4 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 3. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
 4. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
 
-**Recovery point:** `u3.3-phase-4-content-pipeline` at `282ba51600955e1ef7e6d2269ee7c8f8db58793c`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
+**Recovery point:** `u3.3-phase-4-content-pipeline` at `602afc35b181f7a29c39130e85e8aa708e1c3fa1`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
