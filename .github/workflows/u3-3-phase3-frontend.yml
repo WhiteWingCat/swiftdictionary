@@ -1,0 +1,30 @@
+name: SwiftDictionary U3.3 Phase 3 Frontend Validation
+
+on:
+  push:
+    branches:
+      - u3.3-phase-3-frontend
+    paths:
+      - "index.html"
+      - "games.js"
+      - "js/core/feature-loader.js"
+      - "tests/u3-3-games-runtime.test.cjs"
+      - ".github/workflows/u3-3-phase3-frontend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-static-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check EducationTile runtime syntax
+        run: node --check games.js
+      - name: Check Games integration contracts
+        run: node --test tests/u3-3-games-runtime.test.cjs
