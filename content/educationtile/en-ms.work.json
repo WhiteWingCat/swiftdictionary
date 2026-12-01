@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.4",
+  "content_version": "u33-et-en-ms-work-0.5",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -1325,6 +1325,336 @@
       },
       "accepted_answers": [
         "coherent"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: We ___ football after school.",
+      "prompt_translation": "Pilih perkataan yang betul: We ___ football after school.",
+      "explanation_learning": "Use “play” with the sport “football”.",
+      "explanation_translation": "Gunakan “play” dengan nama sukan “football”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "play",
+          "translation_text": "bermain"
+        },
+        {
+          "id": "b",
+          "learning_text": "plays",
+          "translation_text": "bermain"
+        },
+        {
+          "id": "c",
+          "learning_text": "playing",
+          "translation_text": "bermain"
+        },
+        {
+          "id": "d",
+          "learning_text": "played",
+          "translation_text": "bermain"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct sentence.",
+      "prompt_translation": "Pilih ayat yang betul.",
+      "explanation_learning": "“Fewer” is used with countable plural nouns such as “mistakes”.",
+      "explanation_translation": "“Fewer” digunakan dengan kata nama jamak yang boleh dihitung seperti “mistakes”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "There are less mistakes today.",
+          "translation_text": "Terdapat kurang kesilapan hari ini."
+        },
+        {
+          "id": "b",
+          "learning_text": "There are fewer mistakes today.",
+          "translation_text": "Terdapat kurang kesilapan hari ini."
+        },
+        {
+          "id": "c",
+          "learning_text": "There is fewer mistakes today.",
+          "translation_text": "Terdapat kurang kesilapan hari ini."
+        },
+        {
+          "id": "d",
+          "learning_text": "There are fewest mistake today.",
+          "translation_text": "Terdapat kurang kesilapan hari ini."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means “to deliberately make something seem less important than it is”?",
+      "prompt_translation": "Perkataan manakah bermaksud “sengaja menjadikan sesuatu kelihatan kurang penting daripada keadaan sebenar”?",
+      "explanation_learning": "“Understate” means to present something as less significant or serious than it is.",
+      "explanation_translation": "“Understate” bermaksud menggambarkan sesuatu sebagai kurang penting atau serius daripada keadaan sebenar.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "exaggerate",
+          "translation_text": "membesar-besarkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "understate",
+          "translation_text": "memperkecilkan"
+        },
+        {
+          "id": "c",
+          "learning_text": "reiterate",
+          "translation_text": "mengulangi"
+        },
+        {
+          "id": "d",
+          "learning_text": "anticipate",
+          "translation_text": "menjangkakan"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Went” is the past tense of “go”.",
+      "prompt_translation": "“Went” ialah bentuk past tense bagi “go”.",
+      "explanation_learning": "“Go” has the irregular past-tense form “went”.",
+      "explanation_translation": "“Go” mempunyai bentuk past tense tidak sekata, iaitu “went”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In “The book that I borrowed is useful”, the clause “that I borrowed” identifies which book is meant.",
+      "prompt_translation": "Dalam “The book that I borrowed is useful”, klausa “that I borrowed” mengenal pasti buku yang dimaksudkan.",
+      "explanation_learning": "The relative clause is defining because it specifies the book.",
+      "explanation_translation": "Klausa relatif itu bersifat defining kerana menentukan buku yang dimaksudkan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “data” must always take a plural verb in every variety and context of modern English.",
+      "prompt_translation": "Perkataan “data” mesti sentiasa menggunakan kata kerja jamak dalam semua variasi dan konteks bahasa Inggeris moden.",
+      "explanation_learning": "“Data” is traditionally plural in formal scientific usage, but singular mass-noun agreement is also established in general modern usage.",
+      "explanation_translation": "“Data” secara tradisional berbentuk jamak dalam penggunaan saintifik formal, tetapi persetujuan tunggal sebagai kata nama massa juga diterima dalam penggunaan moden umum.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: bre＿d (a food made from flour).",
+      "prompt_translation": "Lengkapkan perkataan: bre＿d (makanan yang dibuat daripada tepung).",
+      "explanation_learning": "The missing letter is “a”, forming “bread”.",
+      "explanation_translation": "Huruf yang hilang ialah “a”, lalu membentuk “bread” (roti).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bread"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: nece＿sary (needed or required).",
+      "prompt_translation": "Lengkapkan perkataan: nece＿sary (diperlukan atau diwajibkan).",
+      "explanation_learning": "The missing letter is “s”, forming “necessary”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “necessary” (perlu).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "necessary"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: indis＿ensable (absolutely necessary).",
+      "prompt_translation": "Lengkapkan perkataan: indis＿ensable (amat diperlukan).",
+      "explanation_learning": "The missing letter is “p”, forming “indispensable”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “indispensable” (sangat diperlukan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "indispensable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "A place where people can see films is a {{blank}}.",
+      "prompt_translation": "Tempat orang menonton filem ialah sebuah {{blank}}.",
+      "explanation_learning": "“Cinema” names a place where films are shown.",
+      "explanation_translation": "“Cinema” ialah tempat filem ditayangkan (pawagam).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "cinema"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Neither the teacher nor the students {{blank}} aware of the schedule change.",
+      "prompt_translation": "Guru mahupun para pelajar tidak {{blank}} tentang perubahan jadual itu.",
+      "explanation_learning": "With “neither…nor”, the verb commonly agrees with the nearer subject; “students” is plural, so use “are”.",
+      "explanation_translation": "Dengan “neither…nor”, kata kerja lazimnya sepadan dengan subjek yang terdekat; “students” ialah jamak, maka gunakan “are”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "are"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The new evidence was considered {{blank}} because it directly challenged the earlier explanation.",
+      "prompt_translation": "Bukti baharu itu dianggap {{blank}} kerana secara langsung mencabar penjelasan terdahulu.",
+      "explanation_learning": "“Compelling” means convincing and powerful enough to demand attention.",
+      "explanation_translation": "“Compelling” bermaksud meyakinkan dan cukup kuat untuk diberikan perhatian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "compelling"
       ]
     }
   ]
