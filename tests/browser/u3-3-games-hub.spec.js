@@ -45,7 +45,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeHidden();
-  await expect(page.locator("#flashcardsHeading")).toHaveText("Games");
+  await expect(page.locator("#gamesHub h2")).toHaveText("Games");
   await expect.poll(()=>page.evaluate(()=>document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
   await page.locator('[data-page="dictionary"]').click();
   await page.locator('[data-page="flashcards"]').click();
