@@ -14,6 +14,8 @@ on:
       - "flashcards.js"
       - "favorite-collections.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
+      - "tests/*.test.cjs"
+      - "tests/*.test.mjs"
       - ".github/workflows/u3-2-targeted-browser-regression.yml"
   workflow_dispatch:
 
