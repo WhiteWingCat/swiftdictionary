@@ -6,6 +6,8 @@ const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
+const readinessMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
+const mock = fs.readFileSync("mock-testing.js", "utf8");
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
   assert.match(html, /data-page="flashcards"[^>]*>[\s\S]*?<span>Games<\/span>/);
@@ -64,4 +66,29 @@ test("Delete Learning History includes EducationTile sessions and exposure", () 
   assert.match(historyMigration, /delete from private\.educationtile_sessions where user_id=v_user/i);
   assert.match(historyMigration, /Recent authentication required to delete learning history/);
   assert.match(html, /Games history \(Flashcards and EducationTile\)/);
+});
+
+
+test("Games gates EducationTile until the selected language pair and difficulty have approved inventory", () => {
+  assert.match(games, /educationtileReady=mode=>/);
+  assert.match(games, /difficulty_ready/);
+  assert.match(games, /EducationTile is being prepared for this language pair/);
+  assert.match(games, /Coming soon/);
+  assert.match(readinessMigration, /'minimum_per_type',30/);
+  assert.match(readinessMigration, /'difficulty_ready'/);
+  assert.match(readinessMigration, /set search_path to ''/i);
+});
+
+test("Games clears account-scoped state and ignores stale account responses", () => {
+  assert.match(games, /swift-auth-updated/);
+  assert.match(games, /activeUserId\(\)!==accountId/);
+  assert.match(games, /state\.recent=\[\]/);
+  assert.match(mock, /get_my_games_overview/);
+  assert.match(mock, /seedEducationTileHistory/);
+});
+
+test("EducationTile resumes the five-second replacement after a refresh", () => {
+  assert.match(games, /resumePendingReplacement/);
+  assert.match(games, /tile\.answered_at/);
+  assert.match(games, /replace_my_educationtile_tile/);
 });
