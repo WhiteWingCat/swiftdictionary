@@ -665,7 +665,7 @@ The seven Games browser scenarios include lazy loading and signed-out gating, re
 - The real approved EducationTile question bank remains empty. The backend readiness gate requires at least 30 approved questions per Q/T/L/B type for each selected course/translation pair and selected difficulty. Do not seed unreviewed content or bypass this gate.
 - Authenticated browser gameplay with a real staging JWT/PostgREST session was not performed. The current connected Supabase tools do not provide a safe Auth-user/token administration path, and a staging preview is not authorized. Do not claim this validation passed. Carry it into Phase 5 after a safe synthetic sign-in route and the preview approval are available.
 - Manual screen-reader/device acceptance remains a Phase 5 release-validation task; automated keyboard, focus and reduced-motion checks passed.
-- Production Supabase, Production data, `main`, Cloudflare Pages configuration and deployment remain untouched. No staging preview was created.
+- No main-branch write was made during Phase 3 closeout. Current `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no U3.3 application runtime change. The confirmed deployed Pages application remains U3.2.1 commit `ec494254927e9e38b67e8981d8717364b6ec2e13`. Production Supabase/data, Cloudflare Pages configuration and deployment remain untouched. No staging preview was created.
 
 ### Phase 3 exit and next phase
 
