@@ -25,8 +25,10 @@ const requireText = (v, where, max = 2000) => {
 const answerAppearsInPrompt = (answer, prompt, language) => {
   const visiblePrompt = String(prompt ?? "").replace(/\{\{blank\}\}/g, " ").replace(/[＿_]/g, " ");
   if (language === "zh") return visiblePrompt.includes(answer);
-  const escaped = String(answer).replace(/[.*+?^${}()|[\]\\]/g, "\\const requireText = (v, where, max = 2000) => {
-  if (typeof v !== "string" || !v.trim() || v.length > max) errors.push(where + " must be a non-empty string (max " + max + ")");
+  const tokens = visiblePrompt.toLocaleLowerCase().split(/[^a-z0-9]+/i).filter(Boolean);
+  const expected = String(answer).toLocaleLowerCase().split(/[^a-z0-9]+/i).filter(Boolean);
+  if (!expected.length) return false;
+  return tokens.some((_, index) => expected.every((token, offset) => tokens[index + offset] === token));
 };
 ");
   return new RegExp("(^|[^\\p{L}\\p{N}])" + escaped + "(?=$|[^\\p{L}\\p{N}])", "iu").test(visiblePrompt);
