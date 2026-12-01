@@ -64,3 +64,7 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese course completion stores progress separately from English" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run English permanent lesson expansion regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "English permanent lesson expansion adds three aligned lessons across all difficulties" --config=playwright.config.js --workers=1 --retries=0
