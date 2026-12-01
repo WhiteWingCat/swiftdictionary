@@ -183,7 +183,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
-  console.log("U3.3 gameplay: Q question rendered");
+  const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
+  expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
+  console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   console.log("U3.3 gameplay: Q focus verified");
   await page.locator("[data-exit]").click();
