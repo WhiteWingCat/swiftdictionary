@@ -28,7 +28,7 @@ let hub=document.getElementById("gamesHub");if(!hub){hub=document.createElement(
 let back=document.getElementById("flashcardsBackToGames");if(!back){back=document.createElement("button");back.id="flashcardsBackToGames";back.type="button";back.className="secondary-button";back.textContent="← Back to Games";back.hidden=true;app.parentNode.insertBefore(back,app);}
 const originalInitialise=window.initialiseFlashcards, originalActivate=window.SwiftDictionaryFlashcards?.activate;
 async function showFlashcards(){state.view="flashcards";hub.hidden=true;app.hidden=false;back.hidden=false;const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=false;const h=$("#flashcardsHeading");if(h)h.textContent="Flashcards";await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();}
-function showHub(){state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
+function showHub(){state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 back.addEventListener("click",showHub);
 async function loadHub(){
  if(!(typeof currentUser!=="undefined"?currentUser:window.currentUser)){state.overview=null;state.recent=[];renderHub();return;}
