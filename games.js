@@ -217,7 +217,7 @@ async function openReview(id,fromDashboard=false){
  catch(e){if(fromDashboard)throw e;state.notice=e.message||"Review could not be loaded.";renderHub();}
 }
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
-if(window.SwiftDictionaryFlashcards){const api=window.SwiftDictionaryFlashcards;api.activate=()=>{if(state.view==="flashcards")originalActivate?.();else showHub();};api.openEducationTileReview=openReview;}
+if(window.SwiftDictionaryFlashcards){const api=window.SwiftDictionaryFlashcards;api.activate=()=>originalActivate?.();api.openEducationTileReview=openReview;}
 window.SwiftDictionaryGames=Object.freeze({
  refresh:loadHub,
  refreshForPreferences:async()=>{
