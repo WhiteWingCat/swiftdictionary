@@ -22,7 +22,7 @@
 
 **Current production baseline:** `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no application runtime change. The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` remains the confirmed deployed application commit for Cloudflare Pages project `swiftdictionary`. No U3.3 frontend runtime has been merged to `main` or deployed by this work.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. Phase 4 content work is underway on `u3.3-phase-4-content-pipeline`, created from `502138ddaa49cab18e5835584cdac817297b9f80`. It currently contains draft-pack authoring rules/schema, validator, inventory report, tests and a CI workflow; content authoring/review and CI verification are still outstanding. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 22 and `docs/conversation-archive/2026-12-01-u3-3-phase-4-content-pipeline-kickoff.md`.
+**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. Phase 4 content work is underway on `u3.3-phase-4-content-pipeline`, created from `502138ddaa49cab18e5835584cdac817297b9f80`. The latest feature commit is `f1ec0a6fd4d117b5dafcce125f8c3ce0279d2052`; validator CI run 46631395087 passed 5/5 tests. Content authoring/review remains outstanding. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 22 and `docs/conversation-archive/2026-12-01-u3-3-phase-4-content-pipeline-kickoff.md`.
 
 **U3.3 authorization boundary:** Phase 2 database work remains staging-only and Phase 3 frontend implementation/automated regression is complete. The real approved EducationTile question bank is still empty, so the UI remains gated by the per-course/type readiness rule. Real staging JWT/API gameplay and manual assistive-technology acceptance are Phase 5 release-validation items; no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production database/data, `main`, Cloudflare Pages and deployment remain untouched. Phase 4 content, Phase 5 validation, Production migration, merge and deployment remain separate gates.
 
@@ -6672,8 +6672,8 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - Existing Quiz banks do not directly provide T or L. Reused Q/B items require per-question review, exact source ID/revision, and independently authored support-language renderings where needed.
 - Staging EducationTile bank read-only count: 0 total, 0 approved, 0 draft. Production has no EducationTile question-bank table; U3.3 Phase 2 schema is staging-only.
 - No Supabase writes, migrations, imports, seeds, Production changes, main changes, previews or deployments were made.
-- Validator tests and workflow have not yet completed CI. No draft content pack is committed yet.
+- The first CI run failed because the synthetic fixture had a 70/30 source split; the fixture was corrected to 96 original / 24 reused. Follow-up CI run 46631395087 passed all five tests, and the inventory report confirmed that no draft packs exist yet. No content packs have been authored/committed at this checkpoint.
 
 **Next:** verify the CI, author original Q/T/L/B content independently for en/zh/ms, map 20% reuse with provenance, validate all six language pairs and review all prompts/answers/translations before requesting separate staging-import approval.
 
-**Recovery point:** continue from `u3.3-phase-4-content-pipeline`. Phase 4 remains open; do not claim readiness or proceed to Phase 5.
+**Recovery point:** continue from `u3.3-phase-4-content-pipeline` at `f1ec0a6fd4d117b5dafcce125f8c3ce0279d2052`. Phase 4 remains open; do not claim readiness or proceed to Phase 5.
