@@ -17,6 +17,9 @@ on:
       - "tests/*.test.cjs"
       - "tests/*.test.mjs"
       - ".github/workflows/u3-2-targeted-browser-regression.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
