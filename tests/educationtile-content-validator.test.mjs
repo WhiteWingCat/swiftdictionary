@@ -14,7 +14,7 @@ function makePack() {
     for (const difficulty of ["beginner", "intermediate", "advanced"]) {
       for (let n = 0; n < 10; n++) {
         const index = questions.length + 1;
-        const reused = (type === "Q" || type === "B") && n < 6;
+        const reused = (type === "Q" || type === "B") && n < 4;
         const q = {
           question_id: "test-" + type + "-" + difficulty + "-" + n,
           revision: 1,
