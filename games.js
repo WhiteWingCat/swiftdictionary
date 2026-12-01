@@ -31,8 +31,8 @@ let back=document.getElementById("flashcardsBackToGames");if(!back){back=documen
 const originalInitialise=window.initialiseFlashcards, originalActivate=window.SwiftDictionaryFlashcards?.activate, originalDeactivate=window.SwiftDictionaryFlashcards?.deactivate;
 async function showFlashcards(){if(window.SWIFT_LANGUAGE_REGISTRY?.supports(typeof course!=="undefined"?course:"en","flashcards")===false){state.notice="Flashcards are not available for this learning course yet.";showHub();return;}state.view="flashcards";hub.hidden=true;app.hidden=false;back.hidden=false;const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;const h=$("#flashcardsHeading");if(h)h.textContent="Flashcards";await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();}
 function showHub(){originalDeactivate?.();state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
-back.addEventListener("click",showHub);
-async function loadHub(){
+back.addEventListener("click",()=>{showHub();void loadHub({resumeActive:false});});
+async function loadHub({resumeActive=true}={}){
  const accountId=activeUserId();
  if(!accountId){
   state.overview=null;state.recent=[];state.session=null;state.question=null;state.feedback=null;
@@ -43,7 +43,7 @@ async function loadHub(){
   const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);
   if(activeUserId()!==accountId)return;
   state.overview=o||{};state.recent=r?.items||o?.recent||[];
-  const active=await call("get_my_active_educationtile_game");
+  const active=resumeActive?await call("get_my_active_educationtile_game"):null;
   if(activeUserId()!==accountId)return;
   if(active){
    state.session=active;state.view="educationtile";
@@ -52,7 +52,8 @@ async function loadHub(){
    else{state.question=null;const pending=active.tiles?.find(t=>t.state==="correct_waiting_replacement");if(pending)void resumePendingReplacement(active,pending,accountId);}
    renderGame();
   }else{
-   state.session=null;state.question=null;state.feedback=null;state.view="hub";renderHub();
+   if(resumeActive){state.session=null;state.question=null;state.feedback=null;}
+   state.view="hub";renderHub();
   }
  }catch(e){
   if(activeUserId()!==accountId)return;
@@ -82,10 +83,10 @@ function renderHub(){
  const a=state.overview?.allowance||{},used=Number(a.used_count??a.used??0),limit=Number(a.daily_limit??3),remaining=Number(a.remaining??Math.max(0,limit-used));
  const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!!state.session||(signedIn&&ready&&remaining>0);
  const readiness=state.overview?.educationtile||{};
- const readinessMessage=readiness.available===true
+ const readinessMessage=!signedIn?"Sign in to use Games and save your progress.":readiness.available===true
   ? (ready?"":"This difficulty is not ready for this language pair yet. Choose another difficulty when it becomes available.")
   : "EducationTile is being prepared for this language pair. It will become playable after the reviewed Q, T, L and B question bank is ready.";
- hub.innerHTML='<section class="games-hero"><div><p class="eyebrow">YOUR GAME SPACE</p><h2>Games</h2><p>Build vocabulary through focused recall and interactive challenges.</p></div><div class="games-allowance">Daily Games: '+esc(used)+' / '+esc(limit)+' · '+esc(remaining)+' remaining</div></section>'+
+ hub.innerHTML='<section class="games-hero"><div><p class="eyebrow">YOUR GAME SPACE</p><h2>Games</h2><p>Build vocabulary through focused recall and interactive challenges.</p></div><div class="games-allowance">'+(signedIn?'Daily Games: '+esc(used)+' / '+esc(limit)+' · '+esc(remaining)+' remaining':'Sign in to play Games')+'</div></section>'+
  (state.busy?'<p role="status">Loading your Games…</p>':'')+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<section class="games-activity-grid" aria-label="Available games"><article class="games-card"><div aria-hidden="true" style="font-size:2rem">🗂️</div><h3>Flashcards</h3><p>Practise word, definition, translation and sentence recall using your selected course.</p><button type="button" data-action="flashcards" '+(window.SWIFT_LANGUAGE_REGISTRY?.supports(typeof course!=="undefined"?course:"en","flashcards")===false?'disabled':'')+'>Play Flashcards</button></article>'+
@@ -214,7 +215,10 @@ window.addEventListener("swift-auth-updated",()=>{
  if(!page.hidden)void loadHub();else renderHub();
 });
 window.addEventListener("swiftdictionary:course-changed",()=>{
- if(state.view==="hub"&&!page.hidden)void loadHub();
+ if(state.view==="hub"&&!page.hidden)void loadHub({resumeActive:false});
+});
+window.addEventListener("swift-course-preferences-updated",()=>{
+ if(state.view==="hub"&&!page.hidden)void loadHub({resumeActive:false});
 });
 if(activeUserId())void loadHub();else renderHub();
 })();
