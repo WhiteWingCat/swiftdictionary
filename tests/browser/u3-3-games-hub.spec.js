@@ -302,7 +302,8 @@ test("EducationTile victory displays the result and settles the shared Games all
       await page.clock.fastForward(6000);
       await expect(page.locator('[data-position="1"]')).toHaveAttribute("data-state","available");
     }else{
-      await page.clock.fastForward(2000);
+      await page.clock.fastForward(700);
+      await page.clock.fastForward(1200);
     }
   }
 
