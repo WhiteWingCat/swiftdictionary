@@ -42,7 +42,7 @@ On `u3.3-phase-4-content-pipeline`:
 - `tests/educationtile-content-validator.test.mjs` — five Node built-in test scenarios covering valid 120-item 80/20 inventory and common invalid cases.
 - `.github/workflows/educationtile-content-validation.yml` — focused Actions workflow for validator tests and inventory reporting.
 
-The validator tests and workflow have been authored but are not yet CI-verified. No content packs have been authored/committed at this checkpoint.
+The first CI run (46631011303) failed because the synthetic test fixture accidentally represented 70% original / 30% reused. The fixture was corrected to 96 original / 24 reused; follow-up [CI run 46631395087](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46631395087) passed all five tests and the inventory-report step. The report confirms no draft packs exist yet. No content packs have been authored/committed at this checkpoint.
 
 ## Next work
 
