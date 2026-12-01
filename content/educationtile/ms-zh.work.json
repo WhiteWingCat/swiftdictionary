@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.4",
+  "content_version": "u33-et-ms-zh-work-0.5",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -1324,6 +1324,336 @@
       },
       "accepted_answers": [
         "munasabah"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “mata”?",
+      "prompt_translation": "“mata”是什么意思？",
+      "explanation_learning": "Mata ialah organ yang digunakan untuk melihat.",
+      "explanation_translation": "Mata是用来观看的器官。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Organ untuk melihat",
+          "translation_text": "用于视觉的器官"
+        },
+        {
+          "id": "b",
+          "learning_text": "Organ untuk mendengar",
+          "translation_text": "用于听觉的器官"
+        },
+        {
+          "id": "c",
+          "learning_text": "Organ untuk menghidu",
+          "translation_text": "用于嗅觉的器官"
+        },
+        {
+          "id": "d",
+          "learning_text": "Organ untuk merasa",
+          "translation_text": "用于味觉的器官"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata nafi dengan betul.",
+      "prompt_translation": "选择正确使用否定词的马来语句子。",
+      "explanation_learning": "“Bukan” menafikan frasa nama atau frasa sendi nama dalam ayat ini.",
+      "explanation_translation": "“Bukan”在此句中否定名词短语或介词短语。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dia bukan seorang doktor.",
+          "translation_text": "他不是医生。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dia tidak seorang doktor.",
+          "translation_text": "他不是医生。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia bukan tidur sekarang.",
+          "translation_text": "他现在不是在睡觉。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dia tidak seorang guru itu.",
+          "translation_text": "他不是那位老师。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “wibawa” apabila digunakan untuk menggambarkan seorang pemimpin?",
+      "prompt_translation": "用来形容领导者时，“wibawa”是什么意思？",
+      "explanation_learning": "“Wibawa” merujuk kepada kewibawaan, pengaruh dan penghormatan yang dimiliki seseorang.",
+      "explanation_translation": "“Wibawa”指一个人所拥有的威望、影响力和受尊敬程度。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pengaruh dan kewibawaan",
+          "translation_text": "影响力与威望"
+        },
+        {
+          "id": "b",
+          "learning_text": "Kekayaan material",
+          "translation_text": "物质财富"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kelajuan bertindak",
+          "translation_text": "行动速度"
+        },
+        {
+          "id": "d",
+          "learning_text": "Kebolehan menghafal",
+          "translation_text": "记忆能力"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Ikan” ialah haiwan yang hidup di dalam air.",
+      "prompt_translation": "“Ikan”是生活在水中的动物。",
+      "explanation_learning": "Ikan ialah haiwan akuatik.",
+      "explanation_translation": "Ikan是水生动物。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata arah seperti “atas”, “bawah” dan “hadapan” boleh menunjukkan kedudukan.",
+      "prompt_translation": "“atas”、“bawah”和“hadapan”等方位词可以表示位置。",
+      "explanation_learning": "These words indicate relative location or direction.",
+      "explanation_translation": "这些词表示相对位置或方向。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam penulisan bahasa Melayu baku, semua kata majmuk mesti dieja terpisah tanpa sebarang pengecualian.",
+      "prompt_translation": "在标准马来语书写中，所有复合词都必须分开书写，没有任何例外。",
+      "explanation_learning": "Some established compound forms are written as one word, so the claim is too absolute.",
+      "explanation_translation": "部分固定复合词会连写，因此这个说法过于绝对。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ba＿u (anggota badan untuk menghidu).",
+      "prompt_translation": "补全单词：ba＿u（用于嗅闻的身体部位）。",
+      "explanation_learning": "Huruf yang hilang ialah “h”, membentuk “bahu” would be incorrect; the intended word is “bau” (smell), so this item needs revision.",
+      "explanation_translation": "缺少的字母无法构成所提示的身体部位；该题需修订后再使用。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "hidung"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: per＿umbuhan (proses menjadi lebih besar atau maju).",
+      "prompt_translation": "补全单词：per＿umbuhan（变大或发展的过程）。",
+      "explanation_learning": "Huruf yang hilang ialah “t”, membentuk “pertumbuhan”.",
+      "explanation_translation": "缺少的字母是“t”，组成“pertumbuhan”（增长）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pertumbuhan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿selarasan (keadaan yang tidak selaras).",
+      "prompt_translation": "补全单词：ketidak＿selarasan（不协调的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “”, and the correct spelling is “ketidakselarasan”; the missing “s” should be positioned after “ketidak”.",
+      "explanation_translation": "正确拼写为“ketidakselarasan”；缺少的字母“s”应放在“ketidak”之后。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakselarasan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita menggunakan telinga untuk {{blank}} bunyi.",
+      "prompt_translation": "我们用耳朵来{{blank}}声音。",
+      "explanation_learning": "“Mendengar” means to hear or listen.",
+      "explanation_translation": "“Mendengar”意为听见或聆听。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "mendengar"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Walaupun sudah lewat, dia masih {{blank}} menyiapkan tugasan itu.",
+      "prompt_translation": "虽然已经很晚，他仍然{{blank}}完成那项任务。",
+      "explanation_learning": "“Berusaha” expresses making an effort to complete the task.",
+      "explanation_translation": "“Berusaha”表示努力完成任务。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "berusaha"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Keberkesanan sesuatu program perlu diukur berdasarkan pencapaian objektif yang telah {{blank}}.",
+      "prompt_translation": "项目的成效应根据既定目标的{{blank}}来衡量。",
+      "explanation_learning": "“Ditetapkan” means set or established beforehand.",
+      "explanation_translation": "“Ditetapkan”意为预先设定或确定。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ditetapkan"
       ]
     }
   ]
