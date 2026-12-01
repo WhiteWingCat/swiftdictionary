@@ -476,7 +476,7 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Completed the targeted Production-versus-staging function, trigger, privilege, plan-limit and constraint diff. Production's allowance helper and daily-limit trigger differ from staging; a future Production migration must merge the Games bucket logic while preserving Production's lesson-only testing exemption. No Production migration has been applied.
 - Phase 3 frontend and Phase 4 reviewed multilingual content are not complete; no staging preview is authorized or claimed.
 
-**Phase 2 checkpoint archive:** docs/conversation-archive/2026-12-01-u3-3-phase-2-backend-foundation.md.
+**Phase 2 completion archive:** docs/conversation-archive/2026-12-01-u3-3-phase-2-completion.md. The earlier backend-foundation archive remains as the chronological implementation checkpoint.
 
 
 ### Phase 2 follow-up — concurrency and selection hardening (2026-12-01)
