@@ -913,6 +913,7 @@
     panel?.querySelectorAll(".fc-folder-card").forEach(node => node.classList.remove("is-drop-before","is-drop-after"));
     panel?.querySelectorAll(".fc-menu").forEach(node => { node.hidden = true; });
     panel?.querySelectorAll("[data-fc-menu-toggle]").forEach(node => node.setAttribute("aria-expanded","false"));
+    panel?.querySelector(".fc-list")?.replaceChildren();
   };
   window.initialiseFavoriteCollections = boot;
   window.activateFavoriteCollections = activateFavoriteCollections;
