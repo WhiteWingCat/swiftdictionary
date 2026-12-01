@@ -8,10 +8,12 @@ on:
     paths:
       - "index.html"
       - "games.js"
+      - "build.sh"
       - "flashcards.js"
       - "mock-testing.js"
       - "js/core/feature-loader.js"
       - "tests/u3-3-games-runtime.test.cjs"
+      - "tests/cloudflare-build-routing.sh"
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
       - "tests/browser/update-2-5-0-flashcards.spec.js"
@@ -44,6 +46,8 @@ jobs:
         run: node --check flashcards.js
       - name: Check mock adapter syntax
         run: node --check mock-testing.js
+      - name: Verify staging/production Pages routing and artifact pruning
+        run: bash tests/cloudflare-build-routing.sh
       - name: Check Games integration contracts
         run: node --test tests/u3-3-games-runtime.test.cjs
       - name: Install Playwright and Chromium
