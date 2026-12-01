@@ -77,7 +77,7 @@ A real pause/resume feature requires a coordinated backend migration/RPC change,
 
 - PR #28 was squash-merged to production `main` as commit `aa17d09c8fcf0fdac492246420460b5a8120efda`.
 - README and What's New were updated for version 3.2.1. Release manifest and loader cache keys were bumped; the latest `main` commit is `ec494254927e9e38b67e8981d8717364b6ec2e13`.
-- The Cloudflare Pages deployment for the final `main` head is pending independent verification. Do not claim production deployment until that run succeeds.
+- Cloudflare Pages check for the final application/release-loader commit `ec494254927e9e38b67e8981d8717364b6ec2e13` completed successfully for production project `swiftdictionary`; U3.2.1 application deployment is confirmed. README was then updated with the deployment result in doc-only commit `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`, which triggered another Pages build.
 - No Supabase migration was included or required. Do not modify production Supabase for this release.
 - Keep obsolete eager-loading static assertions and the isolated local Supabase port collision documented as CI debt; do not change application behavior to satisfy stale checks.
 - Keep true Flashcards pause/resume deferred pending a separately approved backend migration.
