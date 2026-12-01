@@ -6454,3 +6454,13 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Full product/layout acceptance and remaining open decisions are recorded in `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md`; this session is archived at `docs/conversation-archive/2026-12-01-u3-3-educationtile-name-and-layout-plan.md`.
 - The plan reconciles the older U3.2 Wordmine concept: EducationTile supersedes the name, R is added, and the result prompt supersedes direct return without a result view. Unchanged rules (no repeats, 10/15/20 targets, Endless 100, five-red loss, shared Games allowance and no charge for abandonment) remain in force.
 - Planning is finalized only. No U3.3 implementation branch, application source, Supabase, production data, Cloudflare configuration, main branch or deployment was changed. Implementation/staging/migration/release require separate explicit authorization.
+
+
+## 2026-12-01 — U3.3 EducationTile question-bank volume and originality requirements
+
+- Owner set a minimum of 30 reviewed eligible questions for each Q/T/L/B type in each existing course (English, Simplified Chinese and Malay): 120 per course, 360 total minimum across current courses. R is a resolver, not a separate content bank.
+- Owner prefers an 80% newly created specifically for EducationTile / 20% reused from Lessons and Quiz mix, measured across the eligible/served inventory and representative selection rather than forced per short session.
+- Newly authored content must be stored and reviewed through a controlled pipeline, with deterministic answer validation and language QA; no unconstrained live generation on tile selection.
+- Reused questions require stable provenance and exposure tracking/rotation to minimise repetition across features and sessions. Preserve no-repeat within a game.
+- A course/type below minimum or quality bar is not ready; never pad with duplicates, weak paraphrases or unreviewed questions. Full requirements: `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 14 and `docs/conversation-archive/2026-12-01-u3-3-educationtile-question-bank-requirements.md`.
+- This is a planning/content requirement only; no app, database, production, main or deployment changes were made.
