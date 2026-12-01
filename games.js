@@ -57,12 +57,13 @@ async function startGame(mode){
 function renderGame(){
  const s=state.session;if(!s)return;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
  const tiles=s.tiles||[];
- hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong>'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><button type="button" data-exit>← Games</button></header>'+
+ hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong>'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
  (state.question?questionMarkup(state.question):'<section class="educationtile-question"><h3>Select a tile</h3><p class="educationtile-status">Choose an available Q, T, L, B or R tile. R selects a question type for you.</p></section>')+
  '</div></div></section>';
- hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.session=null;state.question=null;state.view="hub";loadHub();});
+ hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;state.session=null;loadHub();});
+ hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
  hub.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>present(Number(b.dataset.position))));
  bindQuestion();
 }
@@ -79,6 +80,16 @@ function bindQuestion(){
  hub.querySelectorAll("[data-bool]").forEach(b=>b.addEventListener("click",()=>{state.answerBoolean=b.dataset.bool==="true";renderGame();}));
  $("#educationtileTextAnswer",hub)?.addEventListener("input",e=>state.answerText=e.target.value);
  hub.querySelector("[data-submit]")?.addEventListener("click",submitAnswer);
+}
+function confirmAbandon(){
+ const overlay=document.createElement("div");overlay.className="educationtile-overlay";
+ overlay.innerHTML='<section class="educationtile-dialog" role="dialog" aria-modal="true" aria-labelledby="educationtileAbandonTitle"><h2 id="educationtileAbandonTitle">Abandon this game?</h2><p>Your current board progress will be lost. This will not use a Games allowance.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="games-action" data-cancel>Keep playing</button><button type="button" class="games-action" data-confirm>Abandon game</button></div></section>';
+ document.body.append(overlay);overlay.querySelector("[data-cancel]").addEventListener("click",()=>overlay.remove());
+ overlay.querySelector("[data-confirm]").addEventListener("click",async()=>{
+  const button=overlay.querySelector("[data-confirm]");button.disabled=true;
+  try{await call("abandon_my_educationtile_game",{p_session_id:state.session.session_id});overlay.remove();state.session=null;state.question=null;state.feedback=null;state.view="hub";await loadHub();}
+  catch(e){overlay.querySelector("p").textContent=e.message||"The game could not be abandoned.";button.disabled=false;}
+ });
 }
 async function present(position){
  if(state.busy||state.question)return;state.busy=true;state.activePosition=position;renderGame();
