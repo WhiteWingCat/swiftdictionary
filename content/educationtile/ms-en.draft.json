@@ -1309,10 +1309,10 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Pilih ayat yang menggunakan kata ganti nama diri dengan tepat.",
-      "prompt_translation": "Choose the sentence that uses the personal pronoun correctly.",
-      "explanation_learning": "Mereka merujuk kepada pihak ketiga yang lebih daripada seorang.",
-      "explanation_translation": "Mereka refers to more than one third party.",
+      "prompt_learning": "Pilih ayat yang menggunakan kata ganti nama diri ketiga jamak dengan betul dalam bahasa Melayu baku.",
+      "prompt_translation": "Choose the sentence that correctly uses a third-person plural pronoun in standard Malay.",
+      "explanation_learning": "Mereka ialah kata ganti nama diri ketiga jamak yang baku; bentuk dia orang bersifat percakapan dan mereka-mereka tidak diperlukan untuk menandakan jamak.",
+      "explanation_translation": "Mereka is the standard third-person plural pronoun; dia orang is colloquial and mereka-mereka is an unnecessary reduplicated form.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -1329,18 +1329,18 @@
         },
         {
           "id": "b",
-          "learning_text": "Kami akan menghadiri mesyuarat itu bersama kamu semua tanpa mereka.",
-          "translation_text": "We will attend that meeting with all of you without them."
+          "learning_text": "Dia orang akan menghadiri mesyuarat itu.",
+          "translation_text": "They will attend the meeting (non-standard colloquial pronoun form)."
         },
         {
           "id": "c",
-          "learning_text": "Dia orang akan hadir.",
-          "translation_text": "They person will attend."
+          "learning_text": "Mereka akan menghadiri mesyuarat itu, tetapi mereka tidak akan hadir.",
+          "translation_text": "They will attend the meeting, but they will not attend (contradictory meaning)."
         },
         {
           "id": "d",
-          "learning_text": "Kita semua hadir tanpa saya dan kamu.",
-          "translation_text": "We all attend without me and you."
+          "learning_text": "Mereka-mereka akan menghadiri mesyuarat itu.",
+          "translation_text": "They-they will attend the meeting (unnecessary reduplication)."
         }
       ],
       "correct_option_id": "a"
