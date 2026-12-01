@@ -1709,7 +1709,17 @@
 
   let dailyLearningActivated = false;
   let dailyPageObserver = null;
-  function activateDailyLearning() {
+  function activateDailyLearning(options = {}) {
+    if (options.restoreReader && readerState && readerStateUserId === (currentUser?.id || null)) {
+      const reader = byId("dailyActivityReader");
+      if (reader) {
+        reader.hidden = false;
+        reader.classList.remove("closing");
+        reader.classList.add("open");
+        reader.setAttribute("aria-hidden","false");
+        document.body.style.overflow = "hidden";
+      }
+    }
     if (!dailyLearningActivated) {
       dailyLearningActivated = true;
       bindPreferenceControls();
@@ -1750,6 +1760,10 @@
   function deactivateDailyLearning() {
     dailyPageObserver?.disconnect();
     dailyPageObserver = null;
+    // Suspend the reader visually while another page is active, but retain
+    // its DOM and in-memory answers so returning to Lessons can resume exactly
+    // where the learner left off. Authentication changes still clear this
+    // state through the existing auth-update handler.
     const reader = byId("dailyActivityReader");
     if (reader && !reader.hidden) {
       reader.hidden = true;
