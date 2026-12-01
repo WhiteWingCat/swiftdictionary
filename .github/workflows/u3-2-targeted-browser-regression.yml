@@ -40,6 +40,12 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
+      - name: Run all architecture and content regression tests
+        run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
+      - name: Run complete Chromium browser regression suite
+        env:
+          CI: "true"
+        run: npx playwright test --config=playwright.config.js --workers=1 --retries=0
       - name: Run U3.2 lazy feature loading browser test
         env:
           CI: "true"
