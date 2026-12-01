@@ -327,7 +327,7 @@ async function capture(browser, profile) {
     await openPage("dictionary");
 
     // Repeat the feature and course-switch cycle to reveal retained heap or DOM growth.
-    for (let cycle = 2; cycle <= 4; cycle++) {
+    for (let cycle = 2; cycle <= 5; cycle++) {
       await openPage("lessons");
       await openPage("quiz");
       await openPage("flashcards");
