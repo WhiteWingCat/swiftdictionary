@@ -12,7 +12,7 @@ const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"A
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const styles=[
-"#gamesHub{display:grid;gap:18px}",
+"#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}",
 ".games-hero,.games-card,.games-recent{border:1px solid #34445e;border-radius:18px;background:linear-gradient(145deg,#1c2636,#151d2a);box-shadow:0 12px 26px #0003}",
 ".games-hero{padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.games-hero h2{margin:0 0 6px}.games-hero p{margin:0;color:#b8c5d8}",
 ".games-allowance{padding:10px 14px;border:1px solid #536987;border-radius:13px;background:#24344b;color:#e8f0ff;font-weight:750}",
