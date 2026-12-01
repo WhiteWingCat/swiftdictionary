@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.5",
+  "content_version": "u33-et-ms-zh-work-0.6",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -1654,6 +1654,336 @@
       },
       "accepted_answers": [
         "ditetapkan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “sekolah”?",
+      "prompt_translation": "“sekolah”是什么意思？",
+      "explanation_learning": "Sekolah ialah tempat murid belajar dan guru mengajar.",
+      "explanation_translation": "Sekolah是学生学习、教师教学的地方。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tempat belajar",
+          "translation_text": "学习的地方"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tempat membeli-belah",
+          "translation_text": "购物的地方"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tempat merawat pesakit",
+          "translation_text": "治疗病人的地方"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tempat menyimpan wang",
+          "translation_text": "存钱的地方"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata hubung pancangan keterangan dengan betul.",
+      "prompt_translation": "选择正确使用说明性从属连词的马来语句子。",
+      "explanation_learning": "“Apabila” introduces the time when an action occurs.",
+      "explanation_translation": "“Apabila”引出某个动作发生的时间。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Apabila hujan berhenti, kami akan keluar.",
+          "translation_text": "雨停后，我们就会出去。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Apabila hujan berhenti kerana kami akan keluar.",
+          "translation_text": "雨停后，因为我们会出去。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Apabila hujan berhenti tetapi kami akan keluar.",
+          "translation_text": "雨停后，但是我们会出去。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Apabila hujan berhenti atau kami akan keluar.",
+          "translation_text": "雨停后，或者我们会出去。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “konsensus” dalam perbincangan kumpulan?",
+      "prompt_translation": "在小组讨论中，“konsensus”是什么意思？",
+      "explanation_learning": "“Konsensus” ialah persetujuan umum yang dicapai oleh sekumpulan orang.",
+      "explanation_translation": "“Konsensus”指一群人达成的普遍共识。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Persetujuan umum",
+          "translation_text": "普遍共识"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pertelingkahan terbuka",
+          "translation_text": "公开争执"
+        },
+        {
+          "id": "c",
+          "learning_text": "Arahan sepihak",
+          "translation_text": "单方面指示"
+        },
+        {
+          "id": "d",
+          "learning_text": "Keputusan sementara individu",
+          "translation_text": "个人临时决定"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Bulan” boleh merujuk kepada satelit semula jadi bumi.",
+      "prompt_translation": "“Bulan”可以指地球的天然卫星。",
+      "explanation_learning": "Dalam konteks astronomi, bulan ialah satelit semula jadi bumi.",
+      "explanation_translation": "在天文学语境中，月球是地球的天然卫星。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata tugas “sedang” boleh menunjukkan perbuatan yang sedang berlangsung.",
+      "prompt_translation": "功能词“sedang”可以表示正在进行的动作。",
+      "explanation_learning": "“Sedang membaca” indicates an action in progress.",
+      "explanation_translation": "“Sedang membaca”表示正在阅读。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata “daripada” digunakan untuk menyatakan tempat asal pergerakan seperti “datang daripada sekolah” dalam semua konteks.",
+      "prompt_translation": "“daripada”在所有语境中都用于表示移动的地点来源，例如“datang daripada sekolah”。",
+      "explanation_learning": "For physical place of origin, “dari” is generally used; “daripada” is used for sources such as people, materials, comparisons and abstract origins.",
+      "explanation_translation": "表示实际地点来源通常用“dari”；“daripada”用于人、材料、比较及抽象来源等。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: pa＿i (waktu sebelum tengah hari).",
+      "prompt_translation": "补全单词：pa＿i（中午之前的时段）。",
+      "explanation_learning": "Huruf yang hilang ialah “g”, membentuk “pagi”.",
+      "explanation_translation": "缺少的字母是“g”，组成“pagi”（早上）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pagi"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: per＿embangan (proses menjadi lebih maju).",
+      "prompt_translation": "补全单词：per＿embangan（变得更进步的过程）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “perkembangan”.",
+      "explanation_translation": "缺少的字母是“k”，组成“perkembangan”（发展）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "perkembangan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿stabilan (keadaan yang tidak stabil).",
+      "prompt_translation": "补全单词：ketidak＿stabilan（不稳定的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “ketidakstabilan”.",
+      "explanation_translation": "缺少的字母是“k”，组成“ketidakstabilan”（不稳定）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakstabilan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita melihat menggunakan {{blank}}.",
+      "prompt_translation": "我们用{{blank}}来看东西。",
+      "explanation_learning": "“Mata” is the organ used for sight.",
+      "explanation_translation": "“Mata”是用于视觉的器官。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "mata"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia belajar bersungguh-sungguh {{blank}} ingin memperoleh keputusan yang baik.",
+      "prompt_translation": "他努力学习，因为他希望取得好成绩。",
+      "explanation_learning": "“Kerana” introduces the reason for studying hard.",
+      "explanation_translation": "“Kerana”引出努力学习的原因。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Laporan itu disediakan secara {{blank}} dengan merujuk sumber yang boleh disahkan.",
+      "prompt_translation": "该报告通过参考可核实的来源，以{{blank}}的方式编写。",
+      "explanation_learning": "“Sistematik” means carried out according to an organized method.",
+      "explanation_translation": "“Sistematik”指按照有条理的方法进行。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sistematik"
       ]
     }
   ]
