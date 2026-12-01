@@ -54,6 +54,6 @@ test("README preserves the 3.0.1 Malay release history after the 3.2.0 What's Ne
   assert.match(readme, /favorite words/);
   assert.match(readme, /permanent lessons/);
   const latest = JSON.stringify(release.sections).toLowerCase();
-  assert.match(latest, /simplified chinese/);
-  assert.match(latest, /submitted typed answer/);
+  assert.match(latest, /load on demand/);
+  assert.match(latest, /indexed search/);
 });
