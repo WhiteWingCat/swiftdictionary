@@ -102,3 +102,90 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator("#gamesHub")).toContainText("Completed games will appear here.");
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
 });
+
+
+test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.locator('[data-position="1"]').click();
+  await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
+  await expect(page.locator('[data-option="a"]')).toBeFocused();
+  await page.locator('[data-option="a"]').click();
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect.poll(()=>page.locator('[data-position="1"]').getAttribute("data-state"),{timeout:10000}).toBe("available");
+  await expect(page.locator('[data-position="1"]')).toHaveText("R");
+
+  await page.locator('[data-position="2"]').click();
+  await expect(page.locator('[data-bool="true"]')).toBeVisible();
+  await expect(page.locator('[data-bool="false"]')).toBeVisible();
+  await page.locator('[data-bool="false"]').click();
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
+
+  await page.locator('[data-position="3"]').click();
+  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing character or letter");
+  await page.locator("#educationtileTextAnswer").fill("错");
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-state","incorrect_locked");
+
+  await page.locator('[data-position="4"]').click();
+  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing word");
+  await page.locator("#educationtileTextAnswer").fill("incorrect");
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="4"]')).toHaveAttribute("data-state","incorrect_locked");
+
+  await page.locator('[data-position="5"]').click();
+  await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence.");
+  await page.locator("#educationtileTextAnswer").fill("incorrect");
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="5"]')).toHaveAttribute("data-state","incorrect_locked");
+  await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
+
+  await page.locator("[data-abandon]").click();
+  await expect(page.locator(".educationtile-overlay")).toBeVisible();
+  await page.locator("[data-confirm]").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toContainText("Completed games will appear here.");
+  await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
+});
