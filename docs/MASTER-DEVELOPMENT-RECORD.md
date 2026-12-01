@@ -18,13 +18,13 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — U3.3 Phase 0 and Phase 1 are complete; Phase 2 backend foundation is in progress on staging only. Twelve successful staging migrations now establish the private EducationTile schema, shared Games allowance compatibility, question/session RPCs, validation and recent-game review. Production remains untouched; Phase 3 frontend runtime and Phase 4 content pipeline remain ahead.
+**Last consolidated:** 2026-12-01 — U3.3 Phase 0 and Phase 1 are complete. Phase 2 staging backend foundation and database-level integration/concurrency verification are complete. Staging has twelve successful U3.3 migrations (117 total); Production remains untouched at 122. Phase 3 frontend runtime and Phase 4 reviewed content remain ahead.
 
 **Current production baseline:** `main` HEAD at `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to Cloudflare Pages project `swiftdictionary`. No U3.3 changes exist.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is underway on `u3.3-phase-2-backend-foundation`; staging has the initial private question/session schema, shared Games allowance bucket, server-authoritative session/question/answer/replace/abandon/review RPCs, per-user exposure tracking, and completed-game history. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Sections 15–17 and the Phase 2 archive.
+**Current work:** Update 3.3 — EducationTile. Phase 0, Phase 1 and Phase 2 staging backend foundation are complete. The feature branch `u3.3-phase-2-backend-foundation` contains the staging schema snapshot and transactional integration tests. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Sections 15–18 and `docs/conversation-archive/2026-12-01-u3-3-phase-2-completion.md`.
 
-**U3.3 authorization boundary:** The owner explicitly approved Phase 2 staging-only database implementation on 2026-12-01. Staging database writes are authorized and have been applied; Production database, Production data, main, Cloudflare Pages and deployment remain untouched. Phase 3 frontend work, content release, live Production migration, merge and deployment remain separate gates.
+**U3.3 authorization boundary:** The owner explicitly approved Phase 2 staging-only database implementation on 2026-12-01; that phase is now complete on staging. Production database/data, main, Cloudflare Pages and deployment remain untouched. Phase 3 frontend work, Phase 4 content release, live Production migration, merge and deployment remain separate approval gates.
 
 
 ## 1. Project identity and goals
@@ -6516,3 +6516,18 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Adjusted source selection to sample the 80% original / 20% reused preference per question presentation when both source kinds are available. This targets the long-run mix without forcing an exact ratio in every short session.
 - Added read-only SQL structural/security assertions at supabase/tests/educationtile_backend_foundation.sql to the feature branch; the assertions passed on staging.
 - Staging now has 117 migration entries (12 successful Phase 2 migrations); Production remains unchanged at 122. The exact staging migration sources still need to be captured/committed before Phase 2 can be considered complete.
+
+
+## 2026-12-01 — U3.3 Phase 2 completion
+
+- Completed staging-only backend implementation and database-level verification. Twelve successful U3.3 migrations; staging ledger 117, Production ledger 122 and unchanged.
+- Added a consolidated staging schema snapshot to `supabase/staging-only/20261201_u33_educationtile_phase2_schema_snapshot.sql`. It captures six private tables, 22 functions, 19 indexes, 46 constraints and four related triggers. This is a catalog reconstruction, not the exact original twelve migration scripts; the Supabase migration ledger stores version/name metadata only. The snapshot is staging-only and must not be applied to Production.
+- Committed tests: `supabase/tests/educationtile_backend_foundation.sql`, `educationtile_rpc_integration_transactional.sql`, `educationtile_shared_active_game_guard.sql`, `educationtile_language_pair_readiness.sql` and `educationtile_games_allowance_compatibility.sql`.
+- All test suites passed. Temporary test users, question fixtures and sessions were rolled back or explicitly cleaned. No approved question-bank content was seeded.
+- Tested Q/T/L/B, R resolution, answer validation, duplicate replay, stale token rejection, no-repeat, exposure tracking, replacement wait, win/loss, exactly-once settlement, uncharged abandonment, technical-stop, history/review ownership, all six en/zh/ms language pairs, shared allowance notification payload and exhausted quota.
+- Concurrent database test: two concurrent same-token submissions produced one attempt and one successful round; two concurrent starts left exactly one active session and abandoned earlier active sessions. Synthetic data was removed after verification.
+- Shared allowance compatibility verified: Free 3/day, Premium 10/day; legacy Flashcards allowance response and Games overview report the same shared Games usage.
+- Production-versus-staging diff completed. Production helper still reads the legacy Flashcards bucket and Production daily-limit trigger charges by source activity type. Staging maps Flashcards/EducationTile to Games. The staging trigger also has a QA-only lesson+quiz exemption, whereas Production retains lesson-only exemption. A future Production migration must merge the Games mapping without copying staging QA logic. No Production migration was applied.
+- Supabase advisors show expected private-schema RLS-without-policy INFO findings, plus pre-existing warnings for leaked-password protection (owner previously elected to skip) and `public.confirm_my_age_eligibility()`. No new U3.3 security warning was identified. Unused-index INFO findings are expected before real EducationTile content/session traffic and are not grounds to remove indexes.
+- Phase 3 frontend/runtime, real API/browser validation, Phase 4 reviewed content, staging preview, Production migration, main merge and deployment remain outstanding and separately gated.
+- Recovery: feature branch `u3.3-phase-2-backend-foundation`; staging project `ivatvkfrtifgfheeaelj`; Production project `pzymiesazmpyvnfvsbsc` untouched. Next project work is Phase 3 only after owner authorization.
