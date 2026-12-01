@@ -1217,6 +1217,28 @@ test("Malay Daily Discovery uses only the 93 approved dictionary-derived catalog
   expect(start.args.p_source).toBe("daily");
 });
 
+
+test("Malay Daily Learning late course switch restores Topics, Applications and Discovery", async ({ page }) => {
+  await installDailyLearningMock(page,"late-malay-daily-user","free","en","en");
+  await page.goto("/");
+  await page.locator('[data-page="lessons"]').click();
+  await waitForDailyLearning(page);
+  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4);
+
+  // The runtime is already active in English when Malay assets arrive.
+  await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.topics?.length || 0)).toBeGreaterThanOrEqual(60);
+  await expect.poll(() => page.evaluate(() => window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.applications?.length || 0)).toBeGreaterThanOrEqual(60);
+  await expect.poll(() => page.evaluate(() => window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.discovery?.length || 0)).toBe(93);
+
+  await expect(page.locator("#dailyActivityGrid [data-daily-tab]")).toHaveCount(4);
+  await expect(page.locator("#dailyLearningStatus")).not.toContainText("Daily Learning could not load");
+  for (const activity of ["daily_topic","daily_application","daily_discovery"]) {
+    await page.locator(`[data-daily-tab="${activity}"]`).click();
+    await expect(page.locator(`#dailyActivityGrid [data-start-daily="${activity}"]`).first()).toBeVisible();
+  }
+});
 test("Daily Discovery uses dictionary layout and the approved global catalogue metadata", async ({ page }) => {
   await installDailyLearningMock(page, "daily-discovery-layout-user");
   await page.goto("/");
