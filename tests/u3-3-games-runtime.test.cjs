@@ -44,6 +44,9 @@ test("EducationTile recent results are integrated into Dashboard Daily History",
   assert.match(html, /get_my_games_recent",\{p_limit:100\}/);
   assert.match(html, /educationtileRows:gamesRecentQ\.error/);
   assert.match(html, /data-dashboard-educationtile-review/);
+  assert.match(html, /reviewEducationTile\?\.\(sessionId,true\)/);
+  assert.match(html, /beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"/);
+  assert.match(games, /openReview\(id,fromDashboard=false\)/);
   assert.match(html, /renderGroup\("educationtile","EducationTile"/);
 });
 
