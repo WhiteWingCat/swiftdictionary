@@ -2386,7 +2386,7 @@
     }
     function activatePage(page) {
       if (page === "lessons" || page === "lessonDetail" || page === "preferences") {
-        window.SwiftDictionaryDailyLearning?.activate?.();
+        window.SwiftDictionaryDailyLearning?.activate?.({ restoreReader: page === "lessons" || page === "lessonDetail" });
       }
       if (page === "flashcards") window.SwiftDictionaryFlashcards?.activate?.();
     }
