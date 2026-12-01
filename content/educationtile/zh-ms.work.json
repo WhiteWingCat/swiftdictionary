@@ -738,17 +738,17 @@
         {
           "id": "b",
           "learning_text": "除了咖啡以外，我还喜欢了茶。",
-          "translation_text": "Selain kopi, saya juga suka teh."
+          "translation_text": "Selain kopi, saya juga telah suka teh (susunan tidak gramatis)."
         },
         {
           "id": "c",
           "learning_text": "除了咖啡以外，我喜欢还茶。",
-          "translation_text": "Selain kopi, saya juga suka teh."
+          "translation_text": "Selain kopi, saya suka juga teh (susunan kata yang janggal)."
         },
         {
           "id": "d",
           "learning_text": "除了咖啡以外，还我喜欢茶。",
-          "translation_text": "Selain kopi, saya juga suka teh."
+          "translation_text": "Selain kopi, juga saya suka teh (susunan kata yang salah)."
         }
       ],
       "correct_option_id": "a"
@@ -889,8 +889,8 @@
       "difficulty": "intermediate",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：经＿（亲身经历或体验）",
-      "prompt_translation": "Lengkapkan perkataan: 经＿ (mengalami atau merasai sendiri).",
+      "prompt_learning": "完成词语：经＿（亲身体验过的事情）",
+      "prompt_translation": "Lengkapkan perkataan: 经＿ (perkara yang dialami sendiri).",
       "explanation_learning": "缺少的汉字是“历”，组成“经历”。",
       "explanation_translation": "Aksara yang hilang ialah “历”, lalu membentuk “经历” (pengalaman).",
       "source_kind": "educationtile_original",
@@ -1879,8 +1879,8 @@
       "difficulty": "intermediate",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：安＿（没有危险或威胁）",
-      "prompt_translation": "Lengkapkan perkataan: 安＿ (tiada bahaya atau ancaman).",
+      "prompt_learning": "完成词语：安＿（没有危险）",
+      "prompt_translation": "Lengkapkan perkataan: 安＿ (tiada bahaya).",
       "explanation_learning": "缺少的汉字是“全”，组成“安全”。",
       "explanation_translation": "Aksara yang hilang ialah “全”, lalu membentuk “安全” (selamat).",
       "source_kind": "educationtile_original",
@@ -1902,8 +1902,8 @@
       "difficulty": "advanced",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：可接＿性（能够被接受或认可的程度）",
-      "prompt_translation": "Lengkapkan perkataan: 可接＿性 (tahap sesuatu perkara boleh diterima atau diiktiraf).",
+      "prompt_learning": "完成词语：可接＿性（某事能够被认可的程度）",
+      "prompt_translation": "Lengkapkan perkataan: 可接＿性 (tahap sesuatu perkara boleh diterima).",
       "explanation_learning": "缺少的汉字是“受”，组成“可接受性”。",
       "explanation_translation": "Aksara yang hilang ialah “受”, lalu membentuk “可接受性” (kebolehterimaan).",
       "source_kind": "educationtile_original",
@@ -2232,8 +2232,8 @@
       "difficulty": "advanced",
       "topic": "常用词语",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：可重＿性（能够被复制或再现的性质）",
-      "prompt_translation": "Lengkapkan perkataan: 可重＿性 (sifat sesuatu yang boleh disalin atau dihasilkan semula).",
+      "prompt_learning": "完成词语：可重＿性（能够再次进行或实现的性质）",
+      "prompt_translation": "Lengkapkan perkataan: 可重＿性 (sifat sesuatu yang boleh dilakukan atau dicapai semula).",
       "explanation_learning": "缺少的汉字是“复”，组成“可重复性”。",
       "explanation_translation": "Aksara yang hilang ialah “复”, lalu membentuk “可重复性” (kebolehulangan).",
       "source_kind": "educationtile_original",
@@ -2780,8 +2780,8 @@
       "difficulty": "beginner",
       "topic": "Lesson-derived practice",
       "answer_language_code": "zh",
-      "prompt_learning": "补全词语：拼＿（汉语拼音的两个字）",
-      "prompt_translation": "Lengkapkan perkataan: 拼＿ (dua aksara dalam istilah Hanyu Pinyin).",
+      "prompt_learning": "完成词语：拼＿（用拉丁字母标记汉语读音的系统）",
+      "prompt_translation": "Lengkapkan perkataan: 拼＿ (sistem yang menggunakan huruf Latin untuk menandakan sebutan bahasa Cina).",
       "explanation_learning": "缺少的汉字是“音”，组成“拼音”。",
       "explanation_translation": "Aksara yang hilang ialah “音”, lalu membentuk “拼音” (pinyin).",
       "source_kind": "lesson_reuse",
@@ -2849,8 +2849,8 @@
       "difficulty": "intermediate",
       "topic": "Lesson-derived practice",
       "answer_language_code": "zh",
-      "prompt_learning": "补全比较句：我比他＿（身高超过对方）",
-      "prompt_translation": "Lengkapkan ayat perbandingan: 我比他＿ (lebih tinggi daripada orang itu).",
+      "prompt_learning": "完成比较句：我比他＿（表示身高超过对方）",
+      "prompt_translation": "Lengkapkan ayat perbandingan: 我比他＿ (menunjukkan ketinggian penutur melebihi orang lain).",
       "explanation_learning": "缺少的汉字是“高”，组成“我比他高”。",
       "explanation_translation": "Aksara yang hilang ialah “高”, lalu membentuk “我比他高” (saya lebih tinggi daripadanya).",
       "source_kind": "lesson_reuse",
