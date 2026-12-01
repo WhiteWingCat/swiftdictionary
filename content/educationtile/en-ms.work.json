@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.1",
+  "content_version": "u33-et-en-ms-work-0.2",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -334,6 +334,336 @@
       },
       "accepted_answers": [
         "comprehensive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: There ___ two apples on the table.",
+      "prompt_translation": "Pilih perkataan yang betul: There ___ two apples on the table.",
+      "explanation_learning": "Use “are” with the plural noun “apples”.",
+      "explanation_translation": "Gunakan “are” dengan kata nama jamak “apples”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "is",
+          "translation_text": "ialah"
+        },
+        {
+          "id": "b",
+          "learning_text": "are",
+          "translation_text": "ialah"
+        },
+        {
+          "id": "c",
+          "learning_text": "was",
+          "translation_text": "ialah"
+        },
+        {
+          "id": "d",
+          "learning_text": "be",
+          "translation_text": "ialah"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best connector: We left early ___ we would not miss the train.",
+      "prompt_translation": "Pilih kata penghubung yang paling sesuai: We left early ___ we would not miss the train.",
+      "explanation_learning": "“So that” introduces the purpose of leaving early.",
+      "explanation_translation": "“So that” memperkenalkan tujuan kami bertolak awal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "although",
+          "translation_text": "walaupun"
+        },
+        {
+          "id": "b",
+          "learning_text": "unless",
+          "translation_text": "melainkan"
+        },
+        {
+          "id": "c",
+          "learning_text": "so that",
+          "translation_text": "supaya"
+        },
+        {
+          "id": "d",
+          "learning_text": "whereas",
+          "translation_text": "manakala"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-q-a-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which adjective best describes a conclusion reached after careful thought and evidence?",
+      "prompt_translation": "Kata adjektif manakah paling tepat untuk menerangkan kesimpulan yang dibuat selepas pertimbangan teliti dan bukti?",
+      "explanation_learning": "“Reasoned” describes a conclusion supported by logical thought and evidence.",
+      "explanation_translation": "“Reasoned” menerangkan kesimpulan yang disokong oleh pemikiran logik dan bukti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "arbitrary",
+          "translation_text": "sewenang-wenangnya"
+        },
+        {
+          "id": "b",
+          "learning_text": "reasoned",
+          "translation_text": "berdasarkan pertimbangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "incidental",
+          "translation_text": "tidak disengajakan"
+        },
+        {
+          "id": "d",
+          "learning_text": "superficial",
+          "translation_text": "cetek"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “quickly” is an adverb.",
+      "prompt_translation": "Perkataan “quickly” ialah kata adverba.",
+      "explanation_learning": "“Quickly” describes how an action is performed.",
+      "explanation_translation": "“Quickly” menerangkan cara sesuatu tindakan dilakukan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In the sentence “She has been waiting for an hour”, the present perfect continuous emphasizes an activity continuing over a period of time.",
+      "prompt_translation": "Dalam ayat “She has been waiting for an hour”, present perfect continuous menekankan aktiviti yang berterusan dalam suatu tempoh.",
+      "explanation_learning": "The tense highlights the duration of an activity that began earlier and is still relevant now.",
+      "explanation_translation": "Kala ini menekankan tempoh aktiviti yang bermula lebih awal dan masih berkaitan dengan masa sekarang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "A defining relative clause normally requires commas to separate it from the noun it identifies.",
+      "prompt_translation": "Defining relative clause biasanya perlu dipisahkan daripada kata nama yang diterangkannya dengan tanda koma.",
+      "explanation_learning": "Defining relative clauses identify the noun and are not normally set off by commas.",
+      "explanation_translation": "Defining relative clause mengenal pasti kata nama dan biasanya tidak dipisahkan dengan tanda koma.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: win＿ow (a glass opening in a wall).",
+      "prompt_translation": "Lengkapkan perkataan: win＿ow (bukaan berdinding kaca).",
+      "explanation_learning": "The missing letter is “d”, forming “window”.",
+      "explanation_translation": "Huruf yang hilang ialah “d”, lalu membentuk “window” (tingkap).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "window"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: con＿enient (easy to use or suitable).",
+      "prompt_translation": "Lengkapkan perkataan: con＿enient (mudah digunakan atau sesuai).",
+      "explanation_learning": "The missing letter is “v”, forming “convenient”.",
+      "explanation_translation": "Huruf yang hilang ialah “v”, lalu membentuk “convenient” (mudah dan sesuai).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "convenient"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: irre＿utable (impossible to deny or disprove).",
+      "prompt_translation": "Lengkapkan perkataan: irre＿utable (mustahil dinafikan atau disangkal).",
+      "explanation_learning": "The missing letter is “f”, forming “irrefutable”.",
+      "explanation_translation": "Huruf yang hilang ialah “f”, lalu membentuk “irrefutable” (tidak dapat disangkal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "irrefutable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The opposite of “empty” is {{blank}}.",
+      "prompt_translation": "Lawan bagi “empty” ialah {{blank}}.",
+      "explanation_learning": "“Full” is the common opposite of “empty”.",
+      "explanation_translation": "“Full” ialah lawan kata biasa bagi “empty” (kosong).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "full"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "By the time we arrived, the film {{blank}} already started.",
+      "prompt_translation": "Apabila kami tiba, filem itu sudah pun {{blank}}.",
+      "explanation_learning": "The past perfect “had started” shows that the film began before we arrived.",
+      "explanation_translation": "Past perfect “had started” menunjukkan filem bermula sebelum kami tiba.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The committee postponed its decision until it could obtain a more {{blank}} account of the incident.",
+      "prompt_translation": "Jawatankuasa itu menangguhkan keputusan sehingga memperoleh laporan kejadian yang lebih {{blank}}.",
+      "explanation_learning": "“Reliable” means dependable and worthy of trust.",
+      "explanation_translation": "“Reliable” bermaksud boleh dipercayai dan mempunyai asas yang kukuh.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
       ]
     }
   ]
