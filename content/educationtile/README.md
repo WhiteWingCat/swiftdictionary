@@ -12,7 +12,7 @@ Supported learning courses and support-language pairs:
 | Simplified Chinese (`zh`) | English (`en`), Malay (`ms`) |
 | Malaysian Standard Malay (`ms`) | English (`en`), Simplified Chinese (`zh`) |
 
-Each of the six directional pairs needs at least 30 unique, approved questions in each concrete type Q, T, L and B. R is a runtime resolver and has no independent bank. The minimum is 120 per pair and 720 across all six pairs.
+Each of the six directional pairs needs at least 30 unique draft questions in each concrete type Q, T, L and B. R is a runtime resolver and has no independent bank. The structural minimum is 120 per pair and 720 across all six pairs. Meeting the structural minimum does not mean the questions are approved.
 
 The owner-approved source mix is measured across the eligible inventory: 80% newly authored specifically for EducationTile and 20% reused from existing Lessons/Quiz content. For a 120-item minimum pack this is 96 original and 24 reused. Do not classify a copied or lightly reworded existing prompt as original.
 
@@ -32,6 +32,24 @@ Each pack is a JSON object with:
 - `review.status` remains `pending` until language and answer review is complete. A generated draft is never approved automatically.
 
 Answer keys are included only in the private draft authoring files. Do not place these files in public runtime bundles, public schemas, browser fixtures or published JSON assets.
+
+## Current inventory checkpoint (2026-12-01)
+
+All six directional draft packs are now present:
+
+| Pair | Total | Q | T | L | B | Original | Reused |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English → Chinese | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| Chinese → English | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| Malay → English | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| English → Malay | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| Chinese → Malay | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| Malay → Chinese | 120 | 30 | 30 | 30 | 30 | 96 | 24 |
+| **Total** | **720** | **180** | **180** | **180** | **180** | **576** | **144** |
+
+Every pack has 10 questions per difficulty band for each type and an 80/20 original/reuse mix. The cross-pack audit reports no reused source identities shared between directional packs. CI run `46644841084` passed the validator, all six pack checks, inventory reporting and the cross-pack audit.
+
+**Important:** all 720 questions remain draft-only with `review.status: pending`. Human review of language, answer keys, distractors and teaching value, followed by explicit release approval, is still required. No staging import, Supabase write, production change, `main` merge or deployment is authorized by this checkpoint.
 
 ## Workflow
 
