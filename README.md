@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2.0 — Performance and Scalability
 
-> **Release candidate:** Update 3.2.0 is prepared on `perf/u3.2-feature-splitting`. The owner has approved merging after final PR validation. U3.2 keeps production `main` and Live Supabase unchanged until the PR is merged. No Supabase migration is required.
+> **Current production release (2026-12-01):** Update 3.2.0 was squash-merged to `main` as commit `70d0a0c42a85f7356beade86329c23db9c399386` via [PR #27](https://github.com/WhiteWingCat/swiftdictionary/pull/27). The merge-triggered Cloudflare Pages production deployment check is pending independent confirmation. No Supabase migration was required.
 
 - Splits feature runtimes so Lessons, Daily Learning, Quiz, Flashcards and other non-default experiences load when needed instead of being eagerly initialized on the Dictionary path.
 - Loads language/content packages on demand for the active course and feature, preserving English, Simplified Chinese and Malaysian Standard Malay behaviour.
@@ -271,6 +271,8 @@ SwiftDictionary is intended as a free personal learning project for a global aud
 This README is a product and engineering summary, not a legal compliance certification. Formal Malaysia PDPA and general international legal/privacy review remain outstanding; no statement here should be interpreted as legal clearance.
 
 ## Release history
+
+- **SwiftDictionary Update 3.2.0:** Adds feature-level and language/content lazy loading, indexed Dictionary search, differentiated cache policy and runtime/memory performance safeguards. Full regression: 204 Node, 118 Chromium and 10 Flashcards smoke tests passed. Squash-merged to `main` as `70d0a0c42a85f7356beade86329c23db9c399386`; no Live Supabase migration required.
 
 - **SwiftDictionary Update 2.9.1:** Restores Dashboard Your Collections on Cloudflare Pages by loading the versioned Collections module explicitly from index.html. Merged and deployed successfully on 2026-11-26; no database migration required.
 - **SwiftDictionary Update 2.9.0:** Expands the English dictionary to 1,316 headwords, adds ten topic filters, Dashboard Your Collections with persistent ordering and drag/keyboard reordering, expands English Lessons to 20, adds 25 English multiword Flashcards, and introduces a visual-only future Premium information page. Eight Live Supabase migrations applied and verified; merged to main on 2026-11-26. The 30 additional Quiz questions remain draft-only.
