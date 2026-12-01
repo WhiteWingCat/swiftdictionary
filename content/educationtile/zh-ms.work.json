@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.3",
+  "content_version": "u33-et-zh-ms-work-0.4",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Fourth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -995,6 +995,336 @@
       },
       "accepted_answers": [
         "解释"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“星期日”通常是星期中的哪一天？",
+      "prompt_translation": "“星期日”通常是一周中的哪一天？",
+      "explanation_learning": "“星期日”表示 Sunday，通常是一周的最后一天或休息日。",
+      "explanation_translation": "“星期日”是星期天，通常是一周的最后一天或休息日。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "星期一",
+          "translation_text": "Isnin"
+        },
+        {
+          "id": "b",
+          "learning_text": "星期三",
+          "translation_text": "Rabu"
+        },
+        {
+          "id": "c",
+          "learning_text": "星期日",
+          "translation_text": "Ahad"
+        },
+        {
+          "id": "d",
+          "learning_text": "星期五",
+          "translation_text": "Jumaat"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择最自然的表达：他把房间打扫得很___。",
+      "prompt_translation": "Pilih ungkapan yang paling semula jadi: 他把房间打扫得很___。",
+      "explanation_learning": "“干净”描述打扫后的整洁状态。",
+      "explanation_translation": "“干净” menerangkan keadaan bersih selepas dikemas.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "干净",
+          "translation_text": "bersih"
+        },
+        {
+          "id": "b",
+          "learning_text": "清楚",
+          "translation_text": "jelas"
+        },
+        {
+          "id": "c",
+          "learning_text": "方便",
+          "translation_text": "mudah"
+        },
+        {
+          "id": "d",
+          "learning_text": "热闹",
+          "translation_text": "meriah"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这项政策的实施需要各部门通力合作。”这里的“通力合作”是什么意思？",
+      "prompt_translation": "Apakah maksud “通力合作” dalam ayat ini?",
+      "explanation_learning": "“通力合作”强调各方共同努力、密切配合。",
+      "explanation_translation": "“通力合作” menekankan usaha bersama dan kerjasama rapat antara semua pihak.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "各自行动",
+          "translation_text": "bertindak secara berasingan"
+        },
+        {
+          "id": "b",
+          "learning_text": "共同努力合作",
+          "translation_text": "bekerjasama dengan bersungguh-sungguh"
+        },
+        {
+          "id": "c",
+          "learning_text": "暂时停止",
+          "translation_text": "berhenti buat sementara"
+        },
+        {
+          "id": "d",
+          "learning_text": "互相批评",
+          "translation_text": "saling mengkritik"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“早上”是一天开始的时段。",
+      "prompt_translation": "“早上” ialah waktu permulaan hari.",
+      "explanation_learning": "“早上” refers to the morning.",
+      "explanation_translation": "“早上” bermaksud waktu pagi.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“如果……就……”常用于表达条件与结果的关系。",
+      "prompt_translation": "Struktur “如果……就……” lazim digunakan untuk menyatakan hubungan syarat dan hasil.",
+      "explanation_learning": "“如果” introduces a condition and “就” introduces its consequence.",
+      "explanation_translation": "“如果” memperkenalkan syarat dan “就” memperkenalkan akibatnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“他被老师表扬了”是典型的“把”字句。",
+      "prompt_translation": "Ayat “他被老师表扬了” ialah ayat “把” yang tipikal.",
+      "explanation_learning": "The sentence uses the passive marker “被”, not the disposal construction “把”.",
+      "explanation_translation": "Ayat ini menggunakan penanda pasif “被”, bukannya struktur “把”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：学＿（学校里的学习者）",
+      "prompt_translation": "Lengkapkan perkataan: 学＿ (orang yang belajar di sekolah).",
+      "explanation_learning": "缺少的汉字是“生”，组成“学生”。",
+      "explanation_translation": "Aksara yang hilang ialah “生”, lalu membentuk “学生” (pelajar).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "生"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：态＿（对事物的看法和行为倾向）",
+      "prompt_translation": "Lengkapkan perkataan: 态＿ (pandangan dan kecenderungan tingkah laku terhadap sesuatu).",
+      "explanation_learning": "缺少的汉字是“度”，组成“态度”。",
+      "explanation_translation": "Aksara yang hilang ialah “度”, lalu membentuk “态度” (sikap).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "度"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可持＿（能够长期维持）",
+      "prompt_translation": "Lengkapkan perkataan: 可持＿ (boleh dikekalkan untuk jangka masa panjang).",
+      "explanation_learning": "缺少的汉字是“续”，组成“可持续”。",
+      "explanation_translation": "Aksara yang hilang ialah “续”, lalu membentuk “可持续” (mampan atau lestari).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "续"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "晚上睡觉前，我会刷{{blank}}。",
+      "prompt_translation": "Sebelum tidur pada waktu malam, saya akan memberus {{blank}}.",
+      "explanation_learning": "“牙”与“刷”组成常见搭配“刷牙”。",
+      "explanation_translation": "“牙” bergandingan dengan “刷” untuk membentuk ungkapan biasa “刷牙” (memberus gigi).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "牙"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "虽然任务很困难，大家{{blank}}没有放弃。",
+      "prompt_translation": "Walaupun tugasan itu sukar, semua orang {{blank}} tidak berputus asa.",
+      "explanation_learning": "“却”表示结果与预期相反。",
+      "explanation_translation": "“却” menunjukkan hasil yang bertentangan dengan jangkaan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "却"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "为了提高效率，团队重新安排了工作流程，并明确划分每个人的{{blank}}。",
+      "prompt_translation": "Untuk meningkatkan kecekapan, pasukan itu menyusun semula aliran kerja dan menjelaskan {{blank}} setiap orang.",
+      "explanation_learning": "“职责”指一个人应承担的工作和责任。",
+      "explanation_translation": "“职责” merujuk kepada tugas dan tanggungjawab yang perlu dipikul seseorang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "职责"
       ]
     }
   ]
