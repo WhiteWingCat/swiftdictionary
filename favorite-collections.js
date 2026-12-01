@@ -874,7 +874,6 @@
     bindFolderDragListeners();
     client = getClient();
     activeUser = getUser() || null;
-    mount();
     dashboardObserver = new MutationObserver(() => {
       // Dashboard panels can be rendered after the initial profile mount.
       // Re-scan disclosures on DOM insertions so dynamically-created Favorite
