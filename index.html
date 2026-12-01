@@ -2380,7 +2380,7 @@
       if (featurePage === "lessons" || featurePage === "lessonDetail" || featurePage === "preferences") {
         window.SwiftDictionaryDailyLearning?.deactivate?.({ nextPage });
       }
-      if (featurePage === "flashcards") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
+      if (featurePage === "flashcards" || featurePage === "profile") window.SwiftDictionaryFlashcards?.deactivate?.({ nextPage });
       if (featurePage === "profile") window.deactivateFavoriteCollections?.({ nextPage });
     }
     function activatePage(page) {
