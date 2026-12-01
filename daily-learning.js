@@ -451,7 +451,11 @@
     if(!malayContent)return;
     const discovery=buildMalayDailyDiscoveryPool();
     malayContent.discovery=discovery;
-    if(window.SWIFT_DAILY_LEARNING_CONTENT?.ms){
+    if(window.SWIFT_DAILY_LEARNING_CONTENT){
+      // The Daily Learning runtime may have started before Malay assets were
+      // requested. Replace the entire placeholder reference, not only Discovery,
+      // so Topics and Applications become available after the late package load.
+      window.SWIFT_DAILY_LEARNING_CONTENT.ms=malayContent;
       window.SWIFT_DAILY_LEARNING_CONTENT.ms.discovery=discovery;
     }
     const currentPackage=window.SWIFT_CONTENT_PACKAGES?.get("ms");
