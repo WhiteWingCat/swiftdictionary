@@ -21,6 +21,8 @@ The owner explicitly authorized Phase 3. Work is limited to the dedicated fronte
 - Added a custom confirmation before explicit abandonment; abandonment uses the uncharged server RPC.
 - Returning to the Games hub preserves the active EducationTile session for resumption.
 - Added EducationTile completed entries and review actions to Dashboard Daily History.
+- Updated the Games learning introduction and EducationTile FAQs in English, Simplified Chinese and Malay.
+- Extended Delete Learning History on staging with migration 20261201080854_u33_phase3_educationtile_history_deletion. It deletes EducationTile sessions and per-user question exposure while preserving recent-authentication checks; session-owned attempts, tiles and question-use rows cascade. Updated the UI deletion copy accordingly.
 - Updated Dashboard allowance/progress presentation to recognise the shared Games quota bucket.
 
 ## Files and CI
@@ -33,8 +35,13 @@ The owner explicitly authorized Phase 3. Work is limited to the dedicated fronte
 
 The static test suite checks Games labels, on-demand feature loading, the authenticated RPC contract, answer-token use, Dashboard integration and shared Games allowance presentation. It also compiles inline application scripts for syntax validation.
 
-Latest successful CI run recorded at checkpoint:
+Latest successful CI run recorded earlier:
 https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425
+
+Latest expanded browser regression run:
+https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46605332814
+
+At the time of this archive update, Games hub and U3.2 lifecycle browser tests passed; the full Flashcards browser regression was still running.
 
 The workflow validates games.js syntax and static integration contracts, parses inline application scripts, and runs a Playwright smoke test confirming on-demand Games hub loading, signed-out EducationTile gating, hidden Flashcards app while the hub is active, and no duplicate games.js load after repeated navigation. It does not establish authenticated JWT/API behaviour or real EducationTile gameplay.
 
@@ -51,7 +58,7 @@ The workflow validates games.js syntax and static integration contracts, parses 
 
 ## Current branch and safety state
 
-Frontend branch head at the latest browser smoke-test checkpoint: 71bf5bbce526ea3e04ca600de758c55222a8c72e. Check the live branch head before continuing.
+Frontend branch head at the latest browser smoke-test checkpoint: 267fbba6ec22543f317fc736526da77bfbc67e71. Check the live branch head before continuing.
 
 - Phase 2 staging schema and migrations are unchanged.
 - Production Supabase remains untouched.
