@@ -6573,3 +6573,26 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 **Latest tested frontend checkpoint:** 959bed7680d3675b9f1d69a003c806f7ba666fc7. CI run 46607460547 has passed JavaScript syntax and static integration checks; Games hub browser smoke test is in progress and U3.2/Flashcards browser regressions are queued.
 
 **Authorization boundary:** The owner authorized Phase 3 implementation. This does not authorize a staging preview, Production changes, main merge or deployment. Keep working on u3.3-phase-3-frontend; obtain separate approval before any later release gate.
+
+
+## U3.3 Phase 3 frontend QA follow-up — 2026-12-01
+
+**Status:** Phase 3 implementation remains in progress on `u3.3-phase-3-frontend`. This follow-up improves gameplay layout, mobile motion, keyboard dialog behaviour and browser coverage. It does not create a staging preview or authorize release.
+
+- Corrected the initial EducationTile state to show only the centered 3 × 3 board; the question panel is rendered only after a tile is selected.
+- Added a mobile downward entrance for the question panel while retaining the board's dimensions. Reduced-motion handling remains in place.
+- Added keyboard dialog focus handling for abandonment, result and review dialogs: initial focus, Tab/Shift+Tab containment, Escape dismissal where safe and focus return.
+- Updated Dashboard allowance copy to refer to the shared Games allowance.
+- Expanded the mock adapter to represent completed wins/losses in Recent Games and calculate one shared Games allowance use per terminal EducationTile session. This is test-only behaviour, not a database change.
+- Expanded static and Playwright tests to cover board-only start, unchanged mobile board dimensions, the five-mistake loss/result/review/allowance path and ten-round victory/result/allowance path.
+- Changed the Phase 3 workflow concurrency policy to avoid cancelling a longer regression run when another commit is pushed.
+
+**Verification:** The initial CI run 46601746425 passed its initial syntax/static checks and signed-out Games hub smoke test. Expanded runs 46605332814 and 46607460547 were cancelled before the full workflow completed. The latest authored test changes therefore do not yet have a complete successful CI run. Do not report the full Flashcards regression or full gameplay browser suite as passed.
+
+**Environment:** Staging remains at 120 migration entries (latest 20261201082220); this follow-up added no migrations or staging data. The approved EducationTile question bank remains empty. Production remains at 122 migrations (latest 20261129112340), untouched. Main, Cloudflare Pages and deployment remain untouched. No staging preview exists.
+
+**Remaining:** Complete one full CI run; browser-test reciprocal Flashcards/EducationTile switching, Dashboard review, account switching/sign-out/history deletion/account deletion, responsive layout, overflow, live announcements and reduced motion; perform authenticated staging JWT/API testing only if a safe synthetic sign-in path is available. Phase 4 reviewed content is still outstanding.
+
+**Latest frontend branch commit:** `1122b00b92bdd713b77dd229098b812c28f04da0`.
+
+**Authorization:** Phase 3 implementation is approved. Staging preview, Production migration, main merge and deployment remain separate approval gates.
