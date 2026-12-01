@@ -145,3 +145,21 @@ test("rejects an imbalanced difficulty distribution", () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /Q has fewer than 10 beginner questions/);
 });
+
+
+test("rejects answer-language metadata that differs from the learning course", () => {
+  const pack = makePack();
+  pack.questions[0].answer_language_code = "zh";
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /answer_language_code must match the pack learning language/);
+});
+
+test("rejects duplicate accepted answers after Unicode normalization", () => {
+  const pack = makePack();
+  const question = pack.questions.find(q => q.question_type === "B");
+  question.accepted_answers = ["café", "cafe\\u0301"];
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /accepted_answers must be unique after normalization/);
+});
