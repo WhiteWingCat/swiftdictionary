@@ -38,6 +38,15 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator("#flashcardsHeading")).toHaveText("Games");
   await expect.poll(()=>requested.filter(path=>path.endsWith("/games.js")).length).toBe(1);
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+  await expect(page.locator("#flashcardsHeading")).toHaveText("Flashcards");
+  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeHidden();
+  await expect(page.locator("#flashcardsHeading")).toHaveText("Games");
+  await expect.poll(()=>page.evaluate(()=>document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
   await page.locator('[data-page="dictionary"]').click();
   await page.locator('[data-page="flashcards"]').click();
   await expect.poll(()=>requested.filter(path=>path.endsWith("/games.js")).length).toBe(1);
