@@ -68,3 +68,11 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "English permanent lesson expansion adds three aligned lessons across all difficulties" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run Free and Premium Daily Learning card allowance regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily activity tabs show one Free card or three Premium cards with row actions" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run globally consistent Daily Discovery allowance regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Discovery shows one Free entry and three identical Premium entries globally" --config=playwright.config.js --workers=1 --retries=0
