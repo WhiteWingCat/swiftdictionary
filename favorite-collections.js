@@ -887,5 +887,12 @@
     bindSync();
   }
 
+  window.deactivateFavoriteCollections = () => {
+    if (activePointerDrag?.card) activePointerDrag.card.classList.remove("is-dragging");
+    activePointerDrag = null;
+    panel?.querySelectorAll(".fc-folder-card").forEach(node => node.classList.remove("is-drop-before","is-drop-after"));
+    panel?.querySelectorAll(".fc-menu").forEach(node => { node.hidden = true; });
+    panel?.querySelectorAll("[data-fc-menu-toggle]").forEach(node => node.setAttribute("aria-expanded","false"));
+  };
   window.initialiseFavoriteCollections = boot;
 })();
