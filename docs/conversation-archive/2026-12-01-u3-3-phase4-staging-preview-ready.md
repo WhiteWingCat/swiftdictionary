@@ -34,7 +34,7 @@ Human linguistic review is not a prerequisite for the staging preview. All six d
 ## Validation status
 
 - The six-pack structural/content validation workflow previously passed (run `46645132124` / `46644841084`).
-- Frontend run `46656328619` completed successfully, including the Flashcards regression. Follow-up run `46656722173` adds Pages routing/artifact-pruning validation and has passed JavaScript syntax, Pages routing/pruning, static Games integration tests, Games hub browser smoke and U3.2 feature lifecycle regression; its existing Flashcards browser regression is currently running.
+- Six-pack content validation passed (run `46645132124`). Full Phase 3/4 frontend validation passed (run `46656722173`): EducationTile/Games/Flashcards syntax, staging/production Pages routing and artifact pruning, static Games contracts, Games hub browser smoke, U3.2 page-lifecycle regression and existing Flashcards browser regression. Real authenticated staging gameplay and owner review remain outstanding.
 - Cloudflare Pages confirmed successful preview deployment. The browser-based workflow uses mocks; real authenticated staging sign-in/gameplay and owner device/language review still need to be performed on the preview URL.
 
 ## Next
