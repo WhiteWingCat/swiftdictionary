@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.1",
+  "content_version": "u33-et-ms-zh-work-0.2",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -334,6 +334,336 @@
       },
       "accepted_answers": [
         "kukuh"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “perpustakaan”?",
+      "prompt_translation": "“perpustakaan”是什么意思？",
+      "explanation_learning": "Perpustakaan ialah tempat buku disimpan dan boleh dibaca atau dipinjam.",
+      "explanation_translation": "Perpustakaan是存放书籍、供人阅读或借阅的地方。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tempat membaca dan meminjam buku",
+          "translation_text": "阅读和借阅书籍的地方"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tempat membeli ubat",
+          "translation_text": "买药的地方"
+        },
+        {
+          "id": "c",
+          "learning_text": "Tempat menonton wayang",
+          "translation_text": "看电影的地方"
+        },
+        {
+          "id": "d",
+          "learning_text": "Tempat membaiki kereta",
+          "translation_text": "修理汽车的地方"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan imbuhan apitan dengan betul.",
+      "prompt_translation": "选择正确使用环缀词缀的马来语句子。",
+      "explanation_learning": "“Memperbaharui” ialah bentuk yang betul untuk maksud menjadikan sesuatu baharu semula.",
+      "explanation_translation": "“Memperbaharui”是表达使某事物重新变新的正确形式。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pihak sekolah memperbaharui peraturan itu.",
+          "translation_text": "学校更新了那项规则。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pihak sekolah memperbaharu peraturan itu.",
+          "translation_text": "学校更新了那项规则。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pihak sekolah memperbaharuan peraturan itu.",
+          "translation_text": "学校更新了那项规则。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pihak sekolah memperbaharuikan peraturan itu.",
+          "translation_text": "学校更新了那项规则。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “prasyarat” dalam konteks sesuatu permohonan?",
+      "prompt_translation": "在申请事项的语境中，“prasyarat”是什么意思？",
+      "explanation_learning": "“Prasyarat” ialah syarat yang mesti dipenuhi terlebih dahulu.",
+      "explanation_translation": "“Prasyarat”指必须预先满足的条件。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Syarat tambahan yang tidak wajib",
+          "translation_text": "非强制的附加条件"
+        },
+        {
+          "id": "b",
+          "learning_text": "Syarat yang perlu dipenuhi terlebih dahulu",
+          "translation_text": "必须先满足的条件"
+        },
+        {
+          "id": "c",
+          "learning_text": "Keputusan selepas permohonan",
+          "translation_text": "申请后的决定"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bukti bahawa permohonan ditolak",
+          "translation_text": "申请被拒的证明"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Panas” ialah lawan kata bagi “sejuk”.",
+      "prompt_translation": "“Panas”是“sejuk”的反义词。",
+      "explanation_learning": "Kedua-dua perkataan ini menerangkan suhu yang bertentangan.",
+      "explanation_translation": "这两个词描述相反的温度状态。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata hubung “kerana” boleh digunakan untuk memperkenalkan sebab.",
+      "prompt_translation": "连词“kerana”可以用来引出原因。",
+      "explanation_learning": "“Kerana” menghubungkan sesuatu perbuatan atau keadaan dengan sebabnya.",
+      "explanation_translation": "“Kerana”把某个行为或情况与其原因连接起来。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam bahasa Melayu baku, kata “di” yang menunjukkan tempat mesti dirapatkan dengan kata nama selepasnya.",
+      "prompt_translation": "在标准马来语中，表示地点的“di”必须与后面的名词连写。",
+      "explanation_learning": "Kata sendi nama “di” ditulis terpisah, contohnya “di sekolah”; imbuhan awalan “di-” pula dirapatkan.",
+      "explanation_translation": "介词“di”应分开书写，如“di sekolah”；前缀“di-”则与动词连写。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: bu＿u (bahan untuk dibaca).",
+      "prompt_translation": "补全单词：bu＿u（供人阅读的材料）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “buku”.",
+      "explanation_translation": "缺少的字母是“k”，组成“buku”（书）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "buku"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ke＿putusan (hasil daripada sesuatu pertimbangan).",
+      "prompt_translation": "补全单词：ke＿putusan（经过考虑后作出的结果）。",
+      "explanation_learning": "Huruf yang hilang ialah “p”, membentuk “keputusan”.",
+      "explanation_translation": "缺少的字母是“p”，组成“keputusan”（决定）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keputusan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: keber＿kesanan (keupayaan menghasilkan kesan yang diingini).",
+      "prompt_translation": "补全单词：keber＿kesanan（产生预期效果的能力）。",
+      "explanation_learning": "Huruf yang hilang ialah “h”, membentuk “keberkesanan”.",
+      "explanation_translation": "缺少的字母是“h”，组成“keberkesanan”（成效）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keberkesanan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ayah membaca {{blank}} setiap pagi untuk mengetahui berita terkini.",
+      "prompt_translation": "爸爸每天早上阅读{{blank}}以了解最新消息。",
+      "explanation_learning": "“Akhbar” ialah bahan bacaan yang memuatkan berita.",
+      "explanation_translation": "“Akhbar”是刊载新闻的读物。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "akhbar"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Mereka tetap hadir ke latihan {{blank}} hujan turun dengan lebat.",
+      "prompt_translation": "尽管下着大雨，他们仍然出席训练。",
+      "explanation_learning": "“Walaupun” memperkenalkan keadaan yang berlawanan dengan tindakan dalam klausa utama.",
+      "explanation_translation": "“Walaupun”引出与主句行为相反的情况。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "walaupun"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pihak berkuasa menjalankan siasatan secara {{blank}} bagi memastikan semua bukti dinilai dengan adil.",
+      "prompt_translation": "当局以{{blank}}的方式展开调查，以确保所有证据都得到公平评估。",
+      "explanation_learning": "“Menyeluruh” bermaksud meliputi semua bahagian atau aspek yang berkaitan.",
+      "explanation_translation": "“Menyeluruh”指涵盖所有相关部分或方面。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "menyeluruh"
       ]
     }
   ]
