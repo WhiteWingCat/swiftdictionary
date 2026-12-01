@@ -1151,3 +1151,39 @@ test("Chinese Sentence Recall blanks every repeated character and keeps choices 
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator(".flash-banner")).toBeVisible();
 });
+
+
+test("Switching between Flashcards and EducationTile abandons both active games without charging",async({page})=>{
+  await openMockFlashcards(page);
+  await beginRecall(page,"word","beginner","all",60);
+  let statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
+  expect(statuses.flashcards.at(-1)?.status).toBe("in_progress");
+
+  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+
+  statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
+  expect(statuses.flashcards.at(-1)?.status).toBe("abandoned");
+  expect(statuses.educationtile.at(-1)?.status).toBe("active");
+
+  await page.locator("[data-exit]").click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator(".flash-game")).toHaveCount(0);
+
+  statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
+  expect(statuses.educationtile.at(-1)?.status).toBe("abandoned");
+
+  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
+});
