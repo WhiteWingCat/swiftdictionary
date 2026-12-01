@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "work_in_progress",
+  "content_version": "u33-et-ms-zh-work-0.1",
+  "learning_language_code": "ms",
+  "translation_language_code": "zh",
+  "notes": "Initial 12-question authoring batch (3 each Q/T/L/B; one per difficulty band). This is a working file, not a complete pack. All rows are EducationTile-original and pending human language/answer review. Do not import or treat as approved content.",
+  "questions": [
+    {
+      "question_id": "et-ms-zh-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “jiran”?",
+      "prompt_translation": "“jiran”这个词是什么意思？",
+      "explanation_learning": "“Jiran” ialah orang yang tinggal berdekatan dengan rumah kita.",
+      "explanation_translation": "“Jiran”指住在我们家附近的人。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Orang yang tinggal berdekatan",
+          "translation_text": "住在附近的人"
+        },
+        {
+          "id": "b",
+          "learning_text": "Orang yang mengajar di sekolah",
+          "translation_text": "在学校教书的人"
+        },
+        {
+          "id": "c",
+          "learning_text": "Orang yang menjual makanan",
+          "translation_text": "卖食物的人"
+        },
+        {
+          "id": "d",
+          "learning_text": "Orang yang merawat pesakit",
+          "translation_text": "照顾病人的人"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata sendi nama dengan betul.",
+      "prompt_translation": "选择介词使用正确的马来语句子。",
+      "explanation_learning": "Frasa yang betul ialah “berminat terhadap sesuatu” dalam konteks ini.",
+      "explanation_translation": "在这个语境中，正确搭配是“berminat terhadap sesuatu”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Dia berminat kepada bidang seni.",
+          "translation_text": "他对艺术领域感兴趣。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Dia berminat terhadap bidang seni.",
+          "translation_text": "他对艺术领域感兴趣。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Dia berminat di bidang seni.",
+          "translation_text": "他对艺术领域感兴趣。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Dia berminat dari bidang seni.",
+          "translation_text": "他对艺术领域感兴趣。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih perkataan yang paling hampir maksudnya dengan “lestari”.",
+      "prompt_translation": "选择与“lestari”意思最接近的词语。",
+      "explanation_learning": "“Lestari” merujuk kepada sesuatu yang kekal terpelihara atau berterusan tanpa menjejaskan keupayaan masa hadapan.",
+      "explanation_translation": "“Lestari”指能够持续维持、不损害未来条件的事物。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sementara",
+          "translation_text": "暂时的"
+        },
+        {
+          "id": "b",
+          "learning_text": "Mampan",
+          "translation_text": "可持续的"
+        },
+        {
+          "id": "c",
+          "learning_text": "Rapuh",
+          "translation_text": "脆弱的"
+        },
+        {
+          "id": "d",
+          "learning_text": "Terhad",
+          "translation_text": "有限的"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Buku” ialah bahan yang mengandungi tulisan atau gambar untuk dibaca.",
+      "prompt_translation": "“Buku”是包含文字或图画、供人阅读的材料。",
+      "explanation_learning": "Pernyataan ini menerangkan maksud umum perkataan “buku”.",
+      "explanation_translation": "这句话说明了“buku”（书）的一般含义。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata adjektif boleh digunakan untuk menerangkan sifat atau keadaan sesuatu benda.",
+      "prompt_translation": "形容词可以用来描述事物的性质或状态。",
+      "explanation_learning": "Kata adjektif menerangkan sifat seperti warna, ukuran dan perasaan.",
+      "explanation_translation": "形容词可以描述颜色、大小和感受等性质。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dalam ayat pasif diri pertama, kata kerja berawalan “di-” sentiasa menjadi bentuk yang paling sesuai.",
+      "prompt_translation": "在第一人称被动句中，带有“di-”前缀的动词总是最合适的形式。",
+      "explanation_learning": "Bentuk pasif diri pertama lazimnya menggunakan kata ganti nama diri di hadapan kata kerja dasar, contohnya “Buku itu saya baca”.",
+      "explanation_translation": "第一人称被动结构通常把人称代词放在动词原形前，例如“Buku itu saya baca”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: se＿olah (tempat murid belajar).",
+      "prompt_translation": "补全单词：se＿olah（学生学习的地方）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “sekolah”.",
+      "explanation_translation": "缺少的字母是“k”，组成“sekolah”（学校）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sekolah"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: mas＿arakat (sekumpulan orang yang hidup bersama).",
+      "prompt_translation": "补全单词：mas＿arakat（一群共同生活的人）。",
+      "explanation_learning": "Huruf yang hilang ialah “y”, membentuk “masyarakat”.",
+      "explanation_translation": "缺少的字母是“y”，组成“masyarakat”（社会）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "masyarakat"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: tang＿ungjawab (kewajipan yang perlu dilaksanakan).",
+      "prompt_translation": "补全单词：tang＿ungjawab（必须履行的义务）。",
+      "explanation_learning": "Huruf yang hilang ialah “g”, membentuk “tanggungjawab”.",
+      "explanation_translation": "缺少的字母是“g”，组成“tanggungjawab”（责任）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tanggungjawab"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Ibu membeli sayur-sayuran di {{blank}}.",
+      "prompt_translation": "妈妈在{{blank}}买蔬菜。",
+      "explanation_learning": "“Pasar” ialah tempat orang membeli barangan keperluan harian.",
+      "explanation_translation": "“Pasar”是人们购买日常用品的地方。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pasar"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Walaupun hujan lebat, mereka {{blank}} meneruskan perjalanan.",
+      "prompt_translation": "尽管下着大雨，他们仍然{{blank}}继续行程。",
+      "explanation_learning": "“Tetap” menunjukkan bahawa sesuatu tindakan diteruskan walaupun terdapat halangan.",
+      "explanation_translation": "“Tetap”表示即使遇到阻碍，某个行动仍然继续。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "tetap"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Keputusan itu dibuat berdasarkan bukti yang {{blank}} dan bukannya andaian semata-mata.",
+      "prompt_translation": "这项决定是根据{{blank}}的证据作出的，而不是单凭假设。",
+      "explanation_learning": "“Kukuh” bermaksud kuat dan meyakinkan dari segi sokongan atau asas.",
+      "explanation_translation": "“Kukuh”表示在依据或支持方面坚实、可靠。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kukuh"
+      ]
+    }
+  ]
+}
