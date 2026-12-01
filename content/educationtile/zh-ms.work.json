@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-zh-ms-work-0.5",
+  "content_version": "u33-et-zh-ms-work-0.6",
   "learning_language_code": "zh",
   "translation_language_code": "ms",
-  "notes": "Fifth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-zh-ms-q-b-001",
@@ -1655,6 +1655,336 @@
       },
       "accepted_answers": [
         "后果"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-q-b-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“老师”通常做什么工作？",
+      "prompt_translation": "Apakah pekerjaan yang biasanya dilakukan oleh “老师”?",
+      "explanation_learning": "老师的工作是教导学生。",
+      "explanation_translation": "Tugas guru ialah mengajar pelajar.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "教学生",
+          "translation_text": "mengajar pelajar"
+        },
+        {
+          "id": "b",
+          "learning_text": "修理汽车",
+          "translation_text": "membaiki kereta"
+        },
+        {
+          "id": "c",
+          "learning_text": "种植蔬菜",
+          "translation_text": "menanam sayur"
+        },
+        {
+          "id": "d",
+          "learning_text": "驾驶飞机",
+          "translation_text": "memandu kapal terbang"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-q-i-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的结果补语：他终于听___了老师的解释。",
+      "prompt_translation": "Pilih pelengkap hasil yang betul: 他终于听___了老师的解释。",
+      "explanation_learning": "“懂”表示听后理解了内容。",
+      "explanation_translation": "“懂” menunjukkan bahawa kandungan difahami selepas mendengarnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "见",
+          "translation_text": "见"
+        },
+        {
+          "id": "b",
+          "learning_text": "懂",
+          "translation_text": "懂"
+        },
+        {
+          "id": "c",
+          "learning_text": "到",
+          "translation_text": "到"
+        },
+        {
+          "id": "d",
+          "learning_text": "完",
+          "translation_text": "完"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-zh-ms-q-a-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这个方案具有可操作性。”这里的“可操作性”指什么？",
+      "prompt_translation": "Apakah maksud “可操作性” dalam ayat ini?",
+      "explanation_learning": "“可操作性”指方案在实际条件下能够实施的程度。",
+      "explanation_translation": "“可操作性”指一项方案在实际条件下可执行的程度。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "实际执行的可能性",
+          "translation_text": "kebolehlaksanaan dalam keadaan sebenar"
+        },
+        {
+          "id": "b",
+          "learning_text": "理论上的美观程度",
+          "translation_text": "keindahan teori"
+        },
+        {
+          "id": "c",
+          "learning_text": "文件的长度",
+          "translation_text": "panjang dokumen"
+        },
+        {
+          "id": "d",
+          "learning_text": "参与者的人数",
+          "translation_text": "bilangan peserta"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-ms-t-b-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "“牛奶”是一种饮料。",
+      "prompt_translation": "“牛奶” ialah sejenis minuman.",
+      "explanation_learning": "牛奶 is milk, commonly consumed as a drink.",
+      "explanation_translation": "牛奶 ialah susu yang lazim diminum.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-i-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“越来越”可以用来表示某种变化持续发展。",
+      "prompt_translation": "“越来越” boleh digunakan untuk menunjukkan perubahan yang berterusan.",
+      "explanation_learning": "For example, “天气越来越冷” means the weather is becoming colder and colder.",
+      "explanation_translation": "Contohnya, “天气越来越冷” bermaksud cuaca semakin sejuk.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-ms-t-a-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "“未免”在所有句子中都表示强烈赞同。",
+      "prompt_translation": "“未免”在所有句子中都表示强烈赞同。",
+      "explanation_learning": "“未免” often expresses that something is excessive or hard to avoid, not strong agreement.",
+      "explanation_translation": "“未免” sering menyatakan sesuatu yang keterlaluan atau sukar dielakkan, bukannya persetujuan kuat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-ms-l-b-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "常用汉字",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：大＿（与小相反）",
+      "prompt_translation": "Lengkapkan perkataan: 大＿ (lawan bagi kecil).",
+      "explanation_learning": "缺少的汉字是“小”，组成“大/小”对义词组；此题应以单词“大人”或“大门”改写。",
+      "explanation_translation": "Aksara yang hilang tidak menghasilkan satu perkataan tunggal yang sesuai; item ini perlu diganti sebelum digunakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "小"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-i-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：安＿（没有危险或威胁）",
+      "prompt_translation": "Lengkapkan perkataan: 安＿ (tiada bahaya atau ancaman).",
+      "explanation_learning": "缺少的汉字是“全”，组成“安全”。",
+      "explanation_translation": "Aksara yang hilang ialah “全”, lalu membentuk “安全” (selamat).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "全"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-l-a-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "常用词语",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全词语：可＿性（能够被接受或认可的程度）",
+      "prompt_translation": "Lengkapkan perkataan: 可＿性 (tahap sesuatu perkara boleh diterima atau diiktiraf).",
+      "explanation_learning": "缺少的汉字是“接受”中的“接”不适用；正确词语是“可接受性”，缺少“接”后应为“可＿受性”。",
+      "explanation_translation": "Perkataan yang dimaksudkan ialah “可接受性”; aksara yang hilang ialah “接”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "接"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把门{{blank}}。",
+      "prompt_translation": "Sila {{blank}} pintu itu.",
+      "explanation_learning": "“关上” means to close or shut the door.",
+      "explanation_translation": "“关上” bermaksud menutup pintu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "关上"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-i-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "汉语语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他一到家，{{blank}}开始准备晚饭。",
+      "prompt_translation": "Sebaik sahaja dia tiba di rumah, dia terus mula menyediakan makan malam.",
+      "explanation_learning": "“就” links the first event with the immediate following action.",
+      "explanation_translation": "“就” menghubungkan peristiwa pertama dengan tindakan yang berlaku serta-merta selepasnya.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "就"
+      ]
+    },
+    {
+      "question_id": "et-zh-ms-b-a-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "汉语词义",
+      "answer_language_code": "zh",
+      "prompt_learning": "面对突发情况，负责人必须迅速作出{{blank}}，以减少损失。",
+      "prompt_translation": "Apabila berdepan keadaan yang tidak dijangka, pihak bertanggungjawab mesti membuat {{blank}} dengan segera untuk mengurangkan kerugian.",
+      "explanation_learning": "“应对” means to respond to or deal with a situation.",
+      "explanation_translation": "“应对” bermaksud bertindak balas atau menangani sesuatu keadaan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "应对"
       ]
     }
   ]
