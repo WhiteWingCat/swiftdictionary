@@ -110,3 +110,21 @@ test("rejects duplicate support-language distractor translations", () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /support-language option texts must be four distinct/);
 });
+
+test("rejects a visible answer elsewhere in a blank prompt", () => {
+  const pack = makePack();
+  const question = pack.questions.find(q => q.question_type === "B");
+  question.prompt_learning = "Choose the {{blank}} item.";
+  question.accepted_answers = ["the"];
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /accepted answer is exposed elsewhere/);
+});
+
+test("does not treat an answer as leaked inside a longer word", () => {
+  const pack = makePack();
+  const question = pack.questions.find(q => q.question_type === "B");
+  question.prompt_learning = "After “goes”, the base form is {{blank}}.";
+  question.accepted_answers = ["go"];
+  assert.deepEqual(run(pack), { ok: true });
+});
