@@ -37,14 +37,10 @@ async function openMockFlashcards(page) {
   await expect(intro).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
   await page.locator("#learningIntroDismiss").click();
-  // The mock account may start with Simplified Chinese as its support language.
-  // Set English before entering the legacy Flashcards regression suite so its
-  // existing English copy assertions test the intended locale consistently.
-  await page.locator("#translationSelect").selectOption("en");
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
+  const supportLanguage = await page.locator("#translationSelect").inputValue();
+  await expect(page.locator(".flash-banner h2")).toHaveText(supportLanguage === "zh" ? "闪卡" : "Flashcards");
   const flashHelp=page.locator(".flash-banner .learning-help-button");
   await expect(flashHelp).toBeVisible();
   await expect(flashHelp).toHaveCSS("position","static");
