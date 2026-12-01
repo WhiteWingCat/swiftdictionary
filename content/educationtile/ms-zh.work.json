@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.6",
+  "content_version": "u33-et-ms-zh-work-0.7",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Sixth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Seventh authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -1984,6 +1984,336 @@
       },
       "accepted_answers": [
         "sistematik"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “makanan”?",
+      "prompt_translation": "“makanan”是什么意思？",
+      "explanation_learning": "Makanan ialah sesuatu yang dimakan untuk mengenyangkan atau membekalkan tenaga.",
+      "explanation_translation": "Makanan是供人食用、填饱肚子或提供能量的东西。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Sesuatu untuk dimakan",
+          "translation_text": "供食用的东西"
+        },
+        {
+          "id": "b",
+          "learning_text": "Sesuatu untuk dipakai",
+          "translation_text": "供穿戴的东西"
+        },
+        {
+          "id": "c",
+          "learning_text": "Sesuatu untuk dibaca",
+          "translation_text": "供阅读的东西"
+        },
+        {
+          "id": "d",
+          "learning_text": "Sesuatu untuk didengar",
+          "translation_text": "供聆听的东西"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata penguat dengan betul.",
+      "prompt_translation": "选择正确使用程度副词的马来语句子。",
+      "explanation_learning": "“Sangat” hadir sebelum kata adjektif “cantik” untuk menguatkan maksudnya.",
+      "explanation_translation": "“Sangat”放在形容词“cantik”之前以加强语气。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Pemandangan itu sangat cantik.",
+          "translation_text": "那里的景色非常美丽。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Pemandangan itu cantik sangat sekali.",
+          "translation_text": "那里的景色非常美丽。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Pemandangan itu sekali sangat cantik.",
+          "translation_text": "那里的景色非常美丽。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pemandangan itu amat sangat sekali cantik.",
+          "translation_text": "那里的景色非常美丽。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “paradigma” dalam perbincangan ilmu?",
+      "prompt_translation": "在学术讨论中，“paradigma”是什么意思？",
+      "explanation_learning": "“Paradigma” ialah kerangka pemikiran atau model yang membentuk cara sesuatu bidang memahami isu.",
+      "explanation_translation": "“Paradigma”指塑造某个领域理解问题方式的思维框架或模式。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kerangka pemikiran atau model",
+          "translation_text": "思维框架或模式"
+        },
+        {
+          "id": "b",
+          "learning_text": "Senarai tugasan harian",
+          "translation_text": "每日任务清单"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kesilapan tatabahasa",
+          "translation_text": "语法错误"
+        },
+        {
+          "id": "d",
+          "learning_text": "Peralatan makmal",
+          "translation_text": "实验室设备"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Pisang” ialah sejenis buah.",
+      "prompt_translation": "“Pisang”是一种水果。",
+      "explanation_learning": "Pisang ialah buah yang biasa dimakan.",
+      "explanation_translation": "Pisang是一种常见的水果。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata sendi nama “kepada” boleh digunakan untuk menunjukkan sasaran penerima, seperti “memberikan hadiah kepada adik”.",
+      "prompt_translation": "介词“kepada”可以表示接受者，例如“memberikan hadiah kepada adik”。",
+      "explanation_learning": "“Kepada” marks the recipient of the gift.",
+      "explanation_translation": "“Kepada”标示礼物的接受者。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata “antara” dalam ungkapan “antara kedua-dua pilihan” semestinya perlu diikuti kata sendi “dengan”.",
+      "prompt_translation": "在短语“antara kedua-dua pilihan”中，“antara”后面必定要接介词“dengan”。",
+      "explanation_learning": "“Antara” can be used with a plural noun phrase without “dengan”; “antara A dengan B” is another construction.",
+      "explanation_translation": "“Antara”后可直接接复数名词短语而不加“dengan”；“antara A dengan B”则是另一种结构。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-ms-zh-l-b-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: bu＿ah (makanan manis yang tumbuh pada pokok).",
+      "prompt_translation": "补全单词：bu＿ah（长在树上、味道通常甜的食物）。",
+      "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “buah”.",
+      "explanation_translation": "缺少的字母是“k”，组成“buah”（水果）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "buah"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: per＿aturan (panduan yang mesti dipatuhi).",
+      "prompt_translation": "补全单词：per＿aturan（必须遵守的准则）。",
+      "explanation_learning": "Huruf yang hilang ialah “a”, membentuk “peraturan”.",
+      "explanation_translation": "缺少的字母是“a”，组成“peraturan”（规则）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "peraturan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿upayaan (keadaan tidak berupaya melakukan sesuatu).",
+      "prompt_translation": "补全单词：ketidak＿upayaan（无法完成某事的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “m”, membentuk “ketidakmampuan” would be a different word; the target “ketidakupayaan” has no missing letter at this position. Revise to “ketidakup＿yaan” with “a” missing.",
+      "explanation_translation": "目标词“ketidakupayaan”应在“ketidakup＿yaan”中补入“a”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakupayaan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kita menggunakan payung apabila {{blank}}.",
+      "prompt_translation": "下雨时我们会使用雨伞。",
+      "explanation_learning": "“Hujan” completes the sentence about when an umbrella is used.",
+      "explanation_translation": "“Hujan”补全了使用雨伞的情境。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "hujan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia meminta maaf {{blank}} terlambat menghadiri mesyuarat.",
+      "prompt_translation": "他因为迟到参加会议而道歉。",
+      "explanation_learning": "“Kerana” introduces the reason for the apology.",
+      "explanation_translation": "“Kerana”引出道歉的原因。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Sebelum diterbitkan, manuskrip itu melalui proses penyuntingan yang {{blank}} untuk memastikan ketepatan bahasa dan fakta.",
+      "prompt_translation": "出版前，手稿经过{{blank}}的编辑过程，以确保语言和事实准确。",
+      "explanation_learning": "“Rapi” means neat, careful and thorough in execution.",
+      "explanation_translation": "“Rapi”指执行细致、认真且周全。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rapi"
       ]
     }
   ]
