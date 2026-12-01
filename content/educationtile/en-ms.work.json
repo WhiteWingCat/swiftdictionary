@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-en-ms-work-0.9",
+  "content_version": "u33-et-en-ms-work-1.0",
   "learning_language_code": "en",
   "translation_language_code": "ms",
-  "notes": "Ninth authoring batch added. Working inventory only; all entries pending human review and not importable.",
+  "notes": "Tenth batch: 24 lesson-derived reuse candidates (six per Q/T/L/B). All remain pending human review; working inventory only.",
   "questions": [
     {
       "question_id": "et-en-ms-q-b-001",
@@ -2909,6 +2909,666 @@
       },
       "accepted_answers": [
         "irreconcilable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct collocation: ___ a mistake.",
+      "prompt_translation": "Pilih kolokasi yang betul: ___ a mistake.",
+      "explanation_learning": "The established collocation is “make a mistake”.",
+      "explanation_translation": "Kolokasi yang betul ialah “make a mistake” (melakukan kesilapan).",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-verb-combinations",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "b",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "c",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "mempunyai"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct article: She bought ___ umbrella.",
+      "prompt_translation": "Pilih artikel yang betul: She bought ___ umbrella.",
+      "explanation_learning": "Use “an” before the vowel sound at the beginning of “umbrella”.",
+      "explanation_translation": "Gunakan “an” sebelum bunyi vokal pada awal perkataan “umbrella”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-articles",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "satu"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "satu"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "itu"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct plural: one child, two ___.",
+      "prompt_translation": "Pilih bentuk jamak yang betul: one child, two ___.",
+      "explanation_learning": "“Children” is the irregular plural form of “child”.",
+      "explanation_translation": "“Children” ialah bentuk jamak tidak sekata bagi “child”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-countable-nouns",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "childs",
+          "translation_text": "kanak-kanak"
+        },
+        {
+          "id": "b",
+          "learning_text": "childes",
+          "translation_text": "kanak-kanak"
+        },
+        {
+          "id": "c",
+          "learning_text": "children",
+          "translation_text": "kanak-kanak"
+        },
+        {
+          "id": "d",
+          "learning_text": "childrens",
+          "translation_text": "kanak-kanak"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct completion: If I had more time, I ___ another language.",
+      "prompt_translation": "Pilih pelengkap yang betul: If I had more time, I ___ another language.",
+      "explanation_learning": "The second conditional uses “would” plus the base verb for the imagined result.",
+      "explanation_translation": "Second conditional menggunakan “would” diikuti kata kerja dasar untuk hasil andaian.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-conditionals",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "learn",
+          "translation_text": "belajar"
+        },
+        {
+          "id": "b",
+          "learning_text": "will learn",
+          "translation_text": "akan belajar"
+        },
+        {
+          "id": "c",
+          "learning_text": "would learn",
+          "translation_text": "akan belajar"
+        },
+        {
+          "id": "d",
+          "learning_text": "learned",
+          "translation_text": "telah belajar"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: She has ___ here since 2021.",
+      "prompt_translation": "Pilih bentuk yang betul: She has ___ here since 2021.",
+      "explanation_learning": "The present perfect uses the past participle after “has”.",
+      "explanation_translation": "Present perfect menggunakan past participle selepas “has”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-perfect",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "work",
+          "translation_text": "bekerja"
+        },
+        {
+          "id": "b",
+          "learning_text": "worked",
+          "translation_text": "bekerja"
+        },
+        {
+          "id": "c",
+          "learning_text": "working",
+          "translation_text": "sedang bekerja"
+        },
+        {
+          "id": "d",
+          "learning_text": "works",
+          "translation_text": "bekerja"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-reuse-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Which verb presents a claim cautiously rather than as proven?",
+      "prompt_translation": "Kata kerja manakah menyampaikan dakwaan secara berhati-hati dan bukannya sebagai fakta terbukti?",
+      "explanation_learning": "“Suggest” signals a cautious interpretation rather than certainty.",
+      "explanation_translation": "“Suggest” menandakan tafsiran berhati-hati dan bukannya kepastian.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-hedging",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "prove",
+          "translation_text": "membuktikan"
+        },
+        {
+          "id": "b",
+          "learning_text": "guarantee",
+          "translation_text": "menjamin"
+        },
+        {
+          "id": "c",
+          "learning_text": "suggest",
+          "translation_text": "mencadangkan"
+        },
+        {
+          "id": "d",
+          "learning_text": "establish",
+          "translation_text": "menetapkan"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "A basic English statement commonly places the subject before the verb.",
+      "prompt_translation": "Pernyataan asas bahasa Inggeris lazimnya meletakkan subjek sebelum kata kerja.",
+      "explanation_learning": "The usual basic order is subject + verb, often followed by an object.",
+      "explanation_translation": "Susunan asas yang lazim ialah subjek + kata kerja, selalunya diikuti objek.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-sentence",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "In the present simple, “she” usually takes a verb ending in -s.",
+      "prompt_translation": "Dalam present simple, “she” biasanya menggunakan kata kerja yang berakhiran -s.",
+      "explanation_learning": "Third-person singular subjects take the -s form in affirmative present-simple clauses.",
+      "explanation_translation": "Subjek orang ketiga tunggal menggunakan bentuk kata kerja berakhiran -s dalam ayat present simple afirmatif.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-present",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "A phrasal verb combines a verb with one or more particles to create a meaning.",
+      "prompt_translation": "Phrasal verb menggabungkan kata kerja dengan satu atau lebih partikel untuk membentuk makna.",
+      "explanation_learning": "The particle can change or extend the meaning of the verb.",
+      "explanation_translation": "Partikel boleh mengubah atau meluaskan makna kata kerja.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-phrasal",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Words in the same word family can share a root but have different grammatical functions.",
+      "prompt_translation": "Perkataan dalam keluarga kata yang sama boleh berkongsi kata dasar tetapi mempunyai fungsi tatabahasa yang berbeza.",
+      "explanation_learning": "For example, “decide”, “decision” and “decisive” share a related root.",
+      "explanation_translation": "Contohnya, “decide”, “decision” dan “decisive” berkongsi kata dasar yang berkaitan.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-word-families",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Formal conditional inversion can omit “if”, as in “Had I known”.",
+      "prompt_translation": "Penyongsangan conditional formal boleh menggugurkan “if”, seperti dalam “Had I known”.",
+      "explanation_learning": "The auxiliary is placed before the subject in this formal conditional pattern.",
+      "explanation_translation": "Kata bantu diletakkan sebelum subjek dalam pola conditional formal ini.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-inversion",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Reported speech always keeps every tense unchanged, regardless of the reporting context.",
+      "prompt_translation": "Reported speech sentiasa mengekalkan semua kala tanpa perubahan, tanpa mengira konteks pelaporan.",
+      "explanation_learning": "Tense backshift is common when the reporting verb is in the past, though context can affect it.",
+      "explanation_translation": "Perubahan kala ke bentuk lampau lazim berlaku apabila kata kerja pelapor berbentuk lampau, walaupun konteks boleh mempengaruhinya.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-reported-speech",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the article: ___ apple a day.",
+      "prompt_translation": "Lengkapkan artikel: ___ apple a day.",
+      "explanation_learning": "The missing article is “an”, used before the vowel sound in “apple”.",
+      "explanation_translation": "Artikel yang hilang ialah “an”, digunakan sebelum bunyi vokal dalam “apple”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-articles",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "an"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the plural: one box, two bo＿es.",
+      "prompt_translation": "Lengkapkan bentuk jamak: one box, two bo＿es.",
+      "explanation_learning": "The missing letter is “x”, forming “boxes”.",
+      "explanation_translation": "Huruf yang hilang ialah “x”, lalu membentuk “boxes”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-countable-nouns",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "boxes"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the past participle: write → wri＿ten.",
+      "prompt_translation": "Lengkapkan past participle: write → wri＿ten.",
+      "explanation_learning": "The missing letter is “t”, forming “written”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “written”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-perfect",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "written"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the verb form: If she studied, she would pa＿s.",
+      "prompt_translation": "Lengkapkan bentuk kata kerja: If she studied, she would pa＿s.",
+      "explanation_learning": "The missing letter is “s”, forming “pass”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “pass”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-conditionals",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pass"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the idiom: to play devil’s ad＿ocate.",
+      "prompt_translation": "Lengkapkan simpulan bahasa: to play devil’s ad＿ocate.",
+      "explanation_learning": "The missing letter is “v”, forming “advocate”.",
+      "explanation_translation": "Huruf yang hilang ialah “v”, lalu membentuk “advocate”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-idioms",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "advocate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: im＿licit (suggested but not directly stated).",
+      "prompt_translation": "Lengkapkan perkataan: im＿licit (disiratkan tetapi tidak dinyatakan secara langsung).",
+      "explanation_learning": "The missing letter is “p”, forming “implicit”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “implicit”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-near-synonyms",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "implicit"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "The natural phrase for resting briefly is to {{blank}} a break.",
+      "prompt_translation": "Frasa yang sesuai untuk berehat sebentar ialah {{blank}} a break.",
+      "explanation_learning": "The lesson teaches the collocation “take a break”.",
+      "explanation_translation": "Pelajaran ini mengajar kolokasi “take a break” (berehat sebentar).",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-verb-combinations",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "take"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "She {{blank}} to school every weekday.",
+      "prompt_translation": "Dia {{blank}} ke sekolah setiap hari bekerja.",
+      "explanation_learning": "The present-simple form for “she” is “goes”.",
+      "explanation_translation": "Bentuk present simple bagi “she” ialah “goes”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-present",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "goes"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "We need to {{blank}} a decision before Friday.",
+      "prompt_translation": "Kita perlu {{blank}} keputusan sebelum hari Jumaat.",
+      "explanation_learning": "The established collocation is “make a decision”.",
+      "explanation_translation": "Kolokasi yang betul ialah “make a decision” (membuat keputusan).",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-collocations",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "make"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Please {{blank}} the form before submitting it.",
+      "prompt_translation": "Sila {{blank}} borang itu sebelum menghantarnya.",
+      "explanation_learning": "“Fill in” means to complete the information on a form.",
+      "explanation_translation": "“Fill in” bermaksud melengkapkan maklumat dalam borang.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-phrasal",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "fill in"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "The available evidence appears to {{blank}} the possibility of a link, but does not prove it.",
+      "prompt_translation": "Bukti yang ada kelihatan {{blank}} kemungkinan wujudnya kaitan, tetapi tidak membuktikannya.",
+      "explanation_learning": "“Suggest” expresses a cautious inference.",
+      "explanation_translation": "“Suggest” menyatakan inferens secara berhati-hati.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-hedging",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "suggest"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "If she had accepted the offer, she {{blank}} working here now.",
+      "prompt_translation": "Jika dia menerima tawaran itu dahulu, dia {{blank}} bekerja di sini sekarang.",
+      "explanation_learning": "A mixed conditional links a past condition with a present result: “would be”.",
+      "explanation_translation": "Mixed conditional menghubungkan syarat lampau dengan hasil masa kini: “would be”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-mixed-conditionals",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "would be"
       ]
     }
   ]
