@@ -71,7 +71,7 @@ async function loadHub({resumeActive=true}={}){
  const accountId=activeUserId();
  if(!accountId){
   state.overview=null;state.recent=[];state.session=null;state.question=null;state.feedback=null;
-  state.busy=false;state.notice="";state.view="hub";state.pendingReplacementKey=null;renderHub();return;
+  state.busy=false;state.notice="";state.view="hub";state.pendingReplacementKeys.clear();renderHub();return;
  }
  state.busy=true;state.notice="";renderHub();
  try{
@@ -81,11 +81,11 @@ async function loadHub({resumeActive=true}={}){
   const active=await call("get_my_active_educationtile_game");
   if(activeUserId()!==accountId)return;
   if(active){
-   if(state.session?.session_id!==active.session_id)state.pendingReplacementKey=null;
+   if(state.session?.session_id!==active.session_id)state.pendingReplacementKeys.clear();
    if(resumeActive)enterActiveSession(active);
    else{state.session=active;state.question=null;state.feedback=null;state.view="hub";renderHub();}
   }else{
-   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKey=null;
+   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();
    state.view="hub";renderHub();
   }
  }catch(e){
@@ -286,7 +286,7 @@ window.SwiftDictionaryGames=Object.freeze({
 });
 window.addEventListener("swift-auth-updated",()=>{
  state.session=null;state.question=null;state.feedback=null;state.review=null;state.overview=null;state.recent=[];
- state.notice="";state.busy=false;state.view="hub";state.activePosition=null;state.pendingReplacementKey=null;state.focusQuestionOnRender=false;
+ state.notice="";state.busy=false;state.view="hub";state.activePosition=null;state.pendingReplacementKeys.clear();state.focusQuestionOnRender=false;
  document.querySelectorAll(".educationtile-overlay").forEach(overlay=>overlay.remove());
  if(!page.hidden)void loadHub();else renderHub();
 });
