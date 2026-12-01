@@ -56,6 +56,7 @@ for (const [index, q] of questions.entries()) {
   requireText(q.explanation_learning, at + ".explanation_learning");
   requireText(q.explanation_translation, at + ".explanation_translation");
   if (!allowedLanguages.has(q.answer_language_code)) errors.push(at + ".answer_language_code is invalid");
+  else if (q.answer_language_code !== pack.learning_language_code) errors.push(at + ".answer_language_code must match the pack learning language");
   if (q.source_kind === "educationtile_original") {
     if (q.source_question_id != null || q.source_revision != null) errors.push(at + " original content cannot claim a source question");
   } else {
@@ -90,6 +91,10 @@ for (const [index, q] of questions.entries()) {
     if (q.options != null || q.correct_option_id != null || q.accepted_answers != null) errors.push(at + " T has incompatible answer fields");
   } else if (q.question_type === "L" || q.question_type === "B") {
     if (!Array.isArray(q.accepted_answers) || !q.accepted_answers.length || q.accepted_answers.some(x => typeof x !== "string" || !x.trim())) errors.push(at + " L/B requires non-empty accepted_answers");
+    else {
+      const normalizedAnswers = q.accepted_answers.map(x => x.normalize("NFKC").toLocaleLowerCase().trim());
+      if (new Set(normalizedAnswers).size !== normalizedAnswers.length) errors.push(at + " L/B accepted_answers must be unique after normalization");
+    }
     if (q.options != null || q.correct_option_id != null || q.expected_boolean != null) errors.push(at + " L/B has incompatible answer fields");
     if (q.question_type === "L" && !q.prompt_learning.includes("＿") && !q.prompt_learning.includes("_")) errors.push(at + " L prompt must visibly mark its missing letter(s)");
     if (q.question_type === "B" && !q.prompt_learning.includes("{{blank}}")) errors.push(at + " B prompt must contain {{blank}}");
