@@ -82,6 +82,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
+  await page.locator('[data-mode="intermediate"]').click();
+  await expect(page.locator('[data-mode="intermediate"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator("#gamesHub")).toContainText("being prepared for this language pair");
 
   await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileHistory({
@@ -151,6 +154,13 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
   await page.locator('#gamesHub [data-action="educationtile"]').click();
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  const desktopBoard=await page.locator(".educationtile-board").boundingBox();
+  expect(desktopBoard.width).toBeLessThanOrEqual(420);
+  expect(Math.abs(desktopBoard.width-desktopBoard.height)).toBeLessThan(2);
+  await page.setViewportSize({width:390,height:844});
+  const mobileBoard=await page.locator(".educationtile-board").boundingBox();
+  expect(mobileBoard.width).toBeLessThanOrEqual(360);
+  expect(Math.abs(mobileBoard.width-mobileBoard.height)).toBeLessThan(2);
 
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.locator('[data-position="1"]').click();
