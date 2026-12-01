@@ -1,6 +1,20 @@
+# SwiftDictionary Update 3.2.1 — Page Lifecycle and Loading Experience
+
+> **Current production release (2026-12-01):** Update 3.2.1 was squash-merged to `main` as commit `aa17d09c8fcf0fdac492246420460b5a8120efda` via [PR #28](https://github.com/WhiteWingCat/swiftdictionary/pull/28). The merge-triggered Cloudflare Pages production deployment must be independently confirmed. No Supabase migration was required.
+
+- Adds an accessible full-screen loading treatment with a blurred background, spinner and localized English, Simplified Chinese and Malay status text.
+- Blocks page and navigation interaction while destination feature assets/content are pending, but avoids flashing the overlay during fast or cached transitions.
+- Adds page activation/deactivation lifecycle hooks for Lessons, Quiz, Daily Learning, Flashcards and Dashboard/Favorite Collections.
+- Releases safe generated page DOM and suspends inactive observers/realtime subscriptions while preserving unfinished lessons, Quiz sessions, Daily Learning reader answers and active game state.
+- Keeps shared feature scripts and content caches reusable. Flashcards' server-authoritative countdown is not paused by browser-only logic.
+- Validation passed: targeted current-head architecture/content and Chromium regression, full architecture/browser suite, repeated Flashcards smoke tests, and Cloudflare build-routing guard. Older pre-U3.2 static workflow assumptions and a disposable local Supabase port collision remain recorded as CI debt; see the U3.2.1 plan/archive on the MDR branch.
+- Frontend-only release. No Supabase migration or production database operation was required.
+
+---
+
 # SwiftDictionary Update 3.2.0 — Performance and Scalability
 
-> **Current production release (2026-12-01):** Update 3.2.0 was squash-merged to `main` as commit `70d0a0c42a85f7356beade86329c23db9c399386` via [PR #27](https://github.com/WhiteWingCat/swiftdictionary/pull/27). The merge-triggered Cloudflare Pages production deployment check is pending independent confirmation. No Supabase migration was required.
+> **Release:** Update 3.2.0 was squash-merged to `main` as commit `70d0a0c42a85f7356beade86329c23db9c399386` via [PR #27](https://github.com/WhiteWingCat/swiftdictionary/pull/27). No Supabase migration was required.
 
 - Splits feature runtimes so Lessons, Daily Learning, Quiz, Flashcards and other non-default experiences load when needed instead of being eagerly initialized on the Dictionary path.
 - Loads language/content packages on demand for the active course and feature, preserving English, Simplified Chinese and Malaysian Standard Malay behaviour.
