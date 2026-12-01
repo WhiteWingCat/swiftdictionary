@@ -327,17 +327,17 @@
         {
           "id": "o2",
           "learning_text": "我跑步每天早上。",
-          "translation_text": "Unnatural Chinese word order."
+          "translation_text": "Every day I run morning (incorrect word order)."
         },
         {
           "id": "o3",
           "learning_text": "每天我跑步早上。",
-          "translation_text": "Unnatural Chinese word order."
+          "translation_text": "Every day I run in the morning (time phrase placed unnaturally)."
         },
         {
           "id": "o4",
           "learning_text": "我早上跑步每天。",
-          "translation_text": "Unnatural Chinese word order."
+          "translation_text": "I morning run every day (incorrect word order)."
         }
       ],
       "correct_option_id": "o1"
