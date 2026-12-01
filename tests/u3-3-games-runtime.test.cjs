@@ -120,9 +120,9 @@ test("Games enables a clearly labelled pending-review staging preview without ap
   assert.match(readinessOverviewMigration, /set search_path to ''/i);
   assert.match(readinessInitialMigration, /create or replace function private\.get_my_games_overview_impl/);
   assert.match(previewSchemaMigration, /source_revision integer/);
-  assert.match(previewSchemaMigration, /status in \\('draft','preview','approved','retired'\\)/);
+  assert.ok(previewSchemaMigration.includes("check (status in ('draft','preview','approved','retired'))"));
   assert.match(previewSchemaMigration, /review_status text not null default 'pending'/);
-  assert.match(previewSchemaMigration, /status in \\('approved','preview'\\)/);
+  assert.ok(previewSchemaMigration.includes("status in (''approved'',''preview'')"));
   assert.doesNotMatch(previewSchemaMigration, /insert into private\\.educationtile_question_bank/i);
   assert.match(stagingPreviewSeed, /MANUAL STAGING-ONLY SEED/);
   assert.match(stagingPreviewSeed, /status='preview'/);
