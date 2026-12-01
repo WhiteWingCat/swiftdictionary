@@ -859,7 +859,7 @@
     if(!state.game||state.finishing)return false;
     const game=state.game;
     clearTimers();
-    state.game=null;state.finishing=true;state.ending=false;state.round=null;state.phase="idle";
+    state.game=null;state.finishing=true;state.ending=false;state.round=null;state.phase="idle";state.notice="";
     state.roundRecorded=false;state.results=[];state.roundIndex=0;state.phaseEnds=0;state.selectedAnswerIndex=undefined;
     render();
     try{
