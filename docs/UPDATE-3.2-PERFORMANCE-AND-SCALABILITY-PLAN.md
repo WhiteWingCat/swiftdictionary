@@ -593,6 +593,6 @@ The hosted Dashboard section measurements were skipped because the disposable mo
 - Application branch: `perf/u3.2-feature-splitting`; latest source commit at diagnostic completion: `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`.
 - The branch is 362 commits ahead and 0 behind current `main`; use a squash merge to keep production history concise.
 
-**Owner approval:** 2026-12-01 — owner requested that the new performance safeguards be added to the standing development rules, made the highest-priority MDR reading, and approved preparing/merging U3.2 to `main`. Proceed with PR validation and squash merge. Do not apply any Supabase migration for this frontend-only update.
+**Owner approval and merge:** 2026-12-01 — owner requested that the new performance safeguards be added to the standing development rules, made the highest-priority MDR reading, and approved merging U3.2 to `main`. PR #27 was squash-merged as `70d0a0c42a85f7356beade86329c23db9c399386`. The merge-triggered Cloudflare Pages production deployment check is pending independent confirmation. No Supabase migration was applied or required.
 
-**Recovery point:** application branch `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`; docs branch `docs/master-development-record`; production baseline remains `fc542722c57678d5df5bde26c96713a4fdce29e1` until the PR merge.
+**Recovery point:** production `main` at `70d0a0c42a85f7356beade86329c23db9c399386`; original application branch `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`; docs branch `docs/master-development-record`.
