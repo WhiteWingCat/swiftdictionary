@@ -60,13 +60,12 @@ test("Daily Learning exports activation without attaching page listeners on down
   assert.doesNotMatch(source, /window\.(?:activateDailyLearning|initialiseDailyLearning)\s*=/);
   assert.match(read("index.html"), /window\.initialiseDailyLearning\s*=\s*async/);
   assert.doesNotMatch(source, /if\s*\(location\.hash\s*===\s*["']#lessons["']\)\s*initialiseDailyLearning\s*\(/);
-  assert.match(source, /function activateDailyLearning\(\)/);
-  assert.match(source, /location\.hash === "#lessons" && readerState && readerStateUserId/);
-  assert.match(source, /reader\.hidden = true;[\s\S]{0,250}reader\.setAttribute\("aria-hidden","true"\)/);
+  assert.match(source, /function activateDailyLearning\(options = \{\}\)/);
+  assert.match(source, /options\.restoreReader && readerState && readerStateUserId/);
+  assert.match(source, /reader\.hidden = false;[\s\S]{0,250}reader\.classList\.add\("open"\)/);
   const deactivate = source.slice(source.indexOf("function deactivateDailyLearning"));
   assert.doesNotMatch(deactivate, /readerState = null|readerStateUserId = null/);
-  assert.match(read("index.html"), /window\.SwiftDictionaryDailyLearning\?\.activate/);});
-
+  assert.match(read("index.html"), /restoreReader: page === "lessons" \|\| page === "lessonDetail"/);
 test("Flashcards and Favorite Collections expose explicit initialization", () => {
   const flashcards = read("flashcards.js");
   const collections = read("favorite-collections.js");
