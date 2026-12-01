@@ -60,12 +60,12 @@ These measurements are synthetic lab results, not real-user telemetry. They supp
 
 - README and the versioned What's New manifest are updated to describe Update 3.2.0.
 - No Supabase migration files changed; no production database action is required.
-- No production main merge or Cloudflare Pages production deployment has occurred until the reviewed PR is merged.
-- Owner has approved the squash merge. After merging, verify the merge-triggered Cloudflare Pages production check before declaring deployment complete.
+- PR #27 was squash-merged to `main` as `70d0a0c42a85f7356beade86329c23db9c399386`.
+- The merge-triggered Cloudflare Pages production deployment check is pending independent confirmation. Verify it before declaring deployment complete.
 - Do not modify Cloudflare Pages settings, production Supabase or production data as part of this release.
 
 ## Recovery point
 
 - Application branch: `perf/u3.2-feature-splitting` at `0dc6e80d2ac4f0d64fbe2ddf77feb8706d996709`.
 - Documentation branch: `docs/master-development-record`.
-- Production baseline: `main` at `fc542722c57678d5df5bde26c96713a4fdce29e1`.
+- Production main after merge: `70d0a0c42a85f7356beade86329c23db9c399386`.
