@@ -40,3 +40,7 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/u3-2-feature-loading.spec.js --config=playwright.config.js --workers=1 --retries=0 --repeat-each=3
+      - name: Run signed-in Malay Daily Learning compatibility regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs" --config=playwright.config.js --workers=1 --retries=0
