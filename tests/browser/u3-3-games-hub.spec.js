@@ -502,8 +502,8 @@ test("Signing out clears EducationTile client state and the owner can resume wit
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.activeUser())).toBe(null);
 
   await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser("mock-user-b"));
-  await expect(page.locator("#gamesHub")).toContainText("Sign in to play Games");
   await expect(page.locator(".educationtile-board")).toHaveCount(0);
+  await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Start EducationTile");
 
   await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser("mock-user-a"));
   await expect(page.locator(".educationtile-board")).toBeVisible();
