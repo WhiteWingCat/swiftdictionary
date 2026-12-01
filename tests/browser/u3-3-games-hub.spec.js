@@ -202,6 +202,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
   await expect(page.locator(".educationtile-question")).toBeFocused();
   await expect(page.locator("#gamesHub")).not.toHaveClass(/has-question/);
+  await expect(page.locator('[data-position="2"]')).toBeEnabled();
   const boardReturnedAt=Date.now();
   await expect.poll(()=>page.locator('[data-position="1"]').getAttribute("data-state"),{timeout:10000}).toBe("available");
   expect(Date.now()-boardReturnedAt).toBeGreaterThanOrEqual(4900);
