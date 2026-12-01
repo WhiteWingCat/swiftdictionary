@@ -6580,11 +6580,12 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 **Status:** Phase 3 implementation remains in progress on `u3.3-phase-3-frontend`. This follow-up improves gameplay layout, mobile motion, keyboard dialog behaviour and browser coverage. It does not create a staging preview or authorize release.
 
 - Corrected the initial EducationTile state to show only the centered 3 × 3 board; the question panel is rendered only after a tile is selected.
-- Added a mobile downward entrance for the question panel while retaining the board's dimensions. Reduced-motion handling remains in place.
+- Added a mobile downward entrance for the question panel while retaining the board's dimensions. Reduced-motion handling remains in place. Long question panels now scroll within a bounded viewport, long prompts/answers wrap safely, and round/mistake counters are polite live regions.
 - Added keyboard dialog focus handling for abandonment, result and review dialogs: initial focus, Tab/Shift+Tab containment, Escape dismissal where safe and focus return.
 - Updated Dashboard allowance copy to refer to the shared Games allowance.
 - Expanded the mock adapter to represent completed wins/losses in Recent Games and calculate one shared Games allowance use per terminal EducationTile session. This is test-only behaviour, not a database change.
-- Expanded static and Playwright tests to cover board-only start, unchanged mobile board dimensions, the five-mistake loss/result/review/allowance path, ten-round victory/result/allowance path, and abandonment-dialog keyboard behaviour including Escape and focus containment. Browser coverage also verifies that switching to Flashcards abandons EducationTile without charging.
+- Switching from EducationTile to Flashcards calls the uncharged EducationTile abandonment RPC. Switching from an active Flashcards game to EducationTile now uses a new Flashcards API to stop timers, clear local state and call the uncharged Flashcards abandonment RPC before starting EducationTile.
+- Expanded static and Playwright tests to cover board-only start, unchanged mobile board dimensions, bounded question overflow/live announcements, the five-mistake loss/result/review/allowance path, ten-round victory/result/allowance path, and abandonment-dialog keyboard behaviour. Browser tests now cover both directions of Flashcards/EducationTile switching and uncharged abandonment.
 - Changed the Phase 3 workflow concurrency policy to avoid cancelling a longer regression run when another commit is pushed.
 
 **Verification:** The initial CI run 46601746425 passed its initial syntax/static checks and signed-out Games hub smoke test. Expanded runs 46605332814 and 46607460547 were cancelled before the full workflow completed. The latest authored test changes therefore do not yet have a complete successful CI run. Do not report the full Flashcards regression or full gameplay browser suite as passed.
@@ -6593,6 +6594,6 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 
 **Remaining:** Complete one full CI run; browser-test reciprocal Flashcards/EducationTile switching, Dashboard review, account switching/sign-out/history deletion/account deletion, responsive layout, overflow, live announcements and reduced motion; perform authenticated staging JWT/API testing only if a safe synthetic sign-in path is available. Phase 4 reviewed content is still outstanding.
 
-**Latest frontend branch commit:** `220078f47450b5d07d7ef1c60f690dc93a0d4554`.
+**Latest frontend branch commit:** `59e8a1cae4c418d03e57b1b8717e9f9776c7b2e2`.
 
 **Authorization:** Phase 3 implementation is approved. Staging preview, Production migration, main merge and deployment remain separate approval gates.
