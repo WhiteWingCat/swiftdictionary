@@ -30,7 +30,7 @@
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
-      scripts: Object.freeze(["favorite-collections.js?v=3.2.1-p1"])
+      scripts: Object.freeze(["favorite-collections.js?v=3.2.1-p2"])
     }),
     strokeOrder: Object.freeze({
       scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"])
