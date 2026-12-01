@@ -97,7 +97,16 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
 
+  await page.locator('[data-page="profile"]').click();
+  await page.locator('[data-dashboard-tab="history"]').click();
+  await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Beginner");
+  await page.locator('[data-dashboard-educationtile-review]').click();
+  await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
+  await page.locator(".educationtile-overlay [data-close]").click();
+
   await page.locator("#swiftMockUser").selectOption("mock-user-b");
+  await page.locator('[data-page="flashcards"]').click();
   await expect.poll(()=>page.locator(".games-recent-row").count()).toBe(0);
   await expect(page.locator("#gamesHub")).toContainText("Completed games will appear here.");
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
