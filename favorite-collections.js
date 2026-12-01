@@ -856,7 +856,7 @@
   }
 
   function activateFavoriteCollections() {
-    if (!booted) { boot(); return; }
+    if (!booted) boot();
     collectionsPageActive = true;
     dashboardObserver?.observe(document.body, { childList:true, subtree:true });
     bindSync();
@@ -868,9 +868,9 @@
   }
 
   function boot() {
-    if (booted) { activateFavoriteCollections(); return; }
+    if (booted) return;
     booted = true;
-    collectionsPageActive = true;
+    collectionsPageActive = false;
     bindFolderDragListeners();
     client = getClient();
     activeUser = getUser() || null;
@@ -883,7 +883,6 @@
       if (!panel) mount();
       else if (!panel.isConnected) { panel = null; mount(); }
     });
-    dashboardObserver.observe(document.body, { childList:true, subtree:true });
     window.addEventListener("swift-auth-updated", syncAuth);
     document.addEventListener("visibilitychange", () => { if (collectionsPageActive && !document.hidden) refresh(); });
     window.addEventListener("focus", () => { if (collectionsPageActive) refresh(); });
@@ -901,7 +900,6 @@
         if (collectionsPageActive) bindSync();
       });
     }
-    bindSync();
   }
 
   window.deactivateFavoriteCollections = () => {
