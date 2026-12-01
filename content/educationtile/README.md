@@ -1,0 +1,54 @@
+# EducationTile content authoring and review
+
+This directory holds **draft-only** EducationTile question packs. It is not runtime content and must never be loaded by the public website directly.
+
+## Required coverage
+
+Supported learning courses and support-language pairs:
+
+| Learning course | Support languages |
+|---|---|
+| English (`en`) | Simplified Chinese (`zh`), Malay (`ms`) |
+| Simplified Chinese (`zh`) | English (`en`), Malay (`ms`) |
+| Malaysian Standard Malay (`ms`) | English (`en`), Simplified Chinese (`zh`) |
+
+Each of the six directional pairs needs at least 30 unique, approved questions in each concrete type Q, T, L and B. R is a runtime resolver and has no independent bank. The minimum is 120 per pair and 720 across all six pairs.
+
+The owner-approved source mix is measured across the eligible inventory: 80% newly authored specifically for EducationTile and 20% reused from existing Lessons/Quiz content. For a 120-item minimum pack this is 96 original and 24 reused. Do not classify a copied or lightly reworded existing prompt as original.
+
+## Question types
+
+- **Q:** exactly four distinct options and exactly one correct option ID.
+- **T:** one unambiguous factual or grammatical statement with a Boolean truth key.
+- **L:** a word with one or more deliberately removed letters; the prompt must specify the answer language and preserve enough context to identify the target unambiguously.
+- **B:** a natural sentence with one missing word or phrase. Store the canonical answer and reviewed acceptable variants.
+
+## Pack format
+
+Each pack is a JSON object with:
+- `schema_version: 1`, `status: "draft"`, `content_version`, learning and translation language codes.
+- `questions[]`: stable question ID, revision, Q/T/L/B type, difficulty, topic, learning and support-language prompts/hints/explanations, answer-language code, typed answer fields, provenance and review state.
+- `source_kind` is `educationtile_original`, `lesson_reuse` or `quiz_reuse`. Reused rows must include the exact source question/lesson ID and revision.
+- `review.status` remains `pending` until language and answer review is complete. A generated draft is never approved automatically.
+
+Answer keys are included only in the private draft authoring files. Do not place these files in public runtime bundles, public schemas, browser fixtures or published JSON assets.
+
+## Workflow
+
+1. Author independently for each learning language. Translation text must be written for the selected support language, not copied from machine-translated support overlays.
+2. Select reused items from the existing approved Quiz/Lessons inventory only after source prompt, revision, language, difficulty and answer are checked. Keep source provenance.
+3. Run `node scripts/educationtile/validate-content.mjs <pack.json>`.
+4. Run the six-pair inventory report and verify the 80/20 split, type counts, difficulty coverage, source IDs and duplicate scans.
+5. Review prompts, distractors, canonical answers, variants, translations and explanations. Chinese prompts/options must be checked for Simplified Chinese and pinyin leakage; Malay must be Malaysian Standard Malay, not Indonesian.
+6. Keep everything in draft status until an explicit content approval/release gate. Phase 4 authoring does not authorize Supabase imports, staging approval, preview, Production writes or deployment.
+
+## Quality policy
+
+- Never pad counts with duplicates, weak paraphrases, unreviewed machine translation or low-quality generated questions.
+- Q distractors must be plausible but clearly wrong in context; the correct answer must be unique.
+- T statements must test a single proposition and avoid subjective, time-sensitive or context-dependent claims.
+- L must not have several equally valid missing-letter completions. Avoid ambiguous short words and irregular spelling unless the target is taught.
+- B must have one defensible answer; include variants only when grammatically and semantically equivalent.
+- Avoid cultural stereotypes, political persuasion, sensitive personal data, copyrighted exercises and third-party copied text.
+- Keep difficulty progression meaningful: Beginner is concrete and common; Intermediate combines rules/context; Advanced tests nuance, register, complex forms or close semantic distinctions.
+- Keep within-session no-repeat and cross-feature exposure rotation in the backend; authoring IDs/revisions must remain stable.
