@@ -838,3 +838,6 @@ The active-game restore RPC now returns `question_id`, `explanation_learning` an
 - No production changes. PR #29 remains draft. Confirm a fresh Pages branch deployment and live browser refresh/resume before treating the fix as visually verified.
 
 Detailed archive: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-metadata-fix.md`.
+
+
+**Deployment follow-up:** Cloudflare Pages successfully deployed feature head `0d76531cb0a4069aa9b6374ac5c61340903218ae`. Immutable preview: https://f5100a55.swiftdictionary.pages.dev; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. Owner should now verify refresh/resume in the deployed preview; no direct authenticated browser QA was performed by this tool session.
