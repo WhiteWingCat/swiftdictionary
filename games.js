@@ -155,6 +155,7 @@ async function startGame(mode){
   const flashcardsApi=window.SwiftDictionaryFlashcards;
   if(flashcardsApi?.abandonActiveGame){
    await flashcardsApi.abandonActiveGame({silent:true});
+   if(activeUserId()!==accountId)return;
    flashcardsApi.deactivate?.();
   }
   const session=await call("start_my_educationtile_game",{p_mode:mode});
