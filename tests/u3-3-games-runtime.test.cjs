@@ -7,6 +7,7 @@ const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
+const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
@@ -91,4 +92,21 @@ test("EducationTile resumes the five-second replacement after a refresh", () => 
   assert.match(games, /resumePendingReplacement/);
   assert.match(games, /tile\.answered_at/);
   assert.match(games, /replace_my_educationtile_tile/);
+});
+
+
+test("Question focus and reduced-motion preferences are respected", () => {
+  assert.match(games, /focusQuestionOnRender/);
+  assert.match(games, /\[data-option\], \[data-bool\], #educationtileTextAnswer/);
+  assert.match(games, /educationtile-feedback\{animation:none!important/);
+  assert.match(games, /prefers-reduced-motion:reduce/);
+});
+
+test("The latest applied staging readiness migration is tracked", () => {
+  assert.match(readinessOverviewMigration, /v_difficulty_ready/);
+  assert.match(readinessOverviewMigration, /'endless'/);
+  assert.match(readinessOverviewMigration, /set search_path to ''/i);
+  assert.match(mock, /seedEducationTileReadiness/);
+  assert.match(mock, /present_my_educationtile_question/);
+  assert.match(mock, /replace_my_educationtile_tile/);
 });
