@@ -12,6 +12,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /*.css
   Cache-Control: public, max-age=31536000, immutable
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
 
 # Supabase client configuration is generated per Pages environment and is
 # intentionally unversioned. Never cache it in a browser.
