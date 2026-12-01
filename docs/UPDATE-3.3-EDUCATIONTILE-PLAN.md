@@ -758,7 +758,7 @@ This is structural readiness only. It does not establish linguistic/pedagogical 
 - Latest Actions run [46637132042](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46637132042) passed all eight validator tests, validated all three committed draft packs, and completed the per-pack inventory and cross-pack audit after the authoring README was updated with the new checks.
 
 
-### Next Phase 4 work
+### Validator hardening continuation (2026-12-01)\n\n- Added answer-language consistency and Unicode-normalized accepted-answer uniqueness checks, with regression tests and authoring README updates. These latest changes are committed but a fresh CI result has not yet been confirmed.\n- This is tooling progress only; the remaining en→ms, zh→ms and ms→zh packs are still outstanding.\n\n### Next Phase 4 work
 
 1. Produce the remaining three directional packs: English→Malay, Chinese→Malay and Malay→Chinese, preserving independent learning-language content and separately authored support-language renderings.
 2. Complete a question-by-question language, answer, distractor and teaching-value review for all six packs.
