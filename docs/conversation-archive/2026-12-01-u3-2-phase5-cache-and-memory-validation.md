@@ -95,3 +95,19 @@ The architecture/content suite passed 204 tests in [run 46566916463](https://git
 The validation workflow was expanded to run the complete Playwright browser suite (rather than only the repeated Flashcards smoke test), followed by the ten-repeat Flashcards smoke test. Latest full validation run: [46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737). Both Node and Chromium jobs were still in progress when this archive update was made.
 
 No production main, production Supabase, production data or Cloudflare Pages settings have been changed.
+
+
+## Phase 6 final full regression result
+
+The expanded validation workflow completed successfully in [Actions run 46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737), branch revision `99922bdf90031576119901113a81ede2dacc52c5`:
+
+- Node architecture/content/security/Quiz regression: **204 passed, 0 failed, 0 skipped**.
+- Complete Playwright Chromium browser regression: **118 passed, 0 failed**.
+- Repeated Flashcards home styling smoke: **10 passed, 0 failed**.
+- The informational dictionary-search benchmark also completed with result parity for all benchmarked English, Chinese and Malay queries and catalogue scale factors.
+
+The workflow was deliberately expanded so future U3.2 validation executes the complete browser suite instead of only the Flashcards styling smoke. Phase 6 is complete.
+
+## Phase 7 release preparation
+
+The isolated feature branch is ready for final source/configuration review and owner review. No changes have been merged to production `main`, deployed to the production Cloudflare Pages project, or applied to production Supabase. README and What's New will be updated for the actual release. Do not merge, deploy or apply migrations without explicit approval.
