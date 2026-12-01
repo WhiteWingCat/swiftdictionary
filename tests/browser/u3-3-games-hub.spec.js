@@ -97,7 +97,8 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
 
-  await page.locator('[data-page="profile"]').click();
+  await page.locator("#accountButton").click();
+  await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Beginner");
