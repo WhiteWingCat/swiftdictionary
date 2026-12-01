@@ -72,10 +72,10 @@ async function resumePendingReplacement(session,tile,accountId){
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
-  Object.assign(tile,replacement);if(state.view==="educationtile")renderGame();else if(state.view==="hub")renderHub();
+  Object.assign(tile,replacement);state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
  }catch(e){
   if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";renderGame();}
- }finally{if(state.pendingReplacementKey===key)state.pendingReplacementKey=null;}
+ }finally{if(state.pendingReplacementKey===key){state.pendingReplacementKey=null;if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
 }
 function renderHub(){
  if(state.view!=="hub")return;hub.hidden=false;app.hidden=true;back.hidden=true;
@@ -116,7 +116,7 @@ function renderGame(){
  const tiles=s.tiles||[];hub.classList.toggle("has-question",!!state.question);
  hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong>'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
- '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
+ '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.pendingReplacementKey?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
  (state.question?questionMarkup(state.question):'<section class="educationtile-question" aria-live="polite"><h3>Select a tile</h3><p class="educationtile-status">Choose an available Q, T, L, B or R tile. R selects a question type for you.</p></section>')+
  '</div></div></section>';
  hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;renderHub();});
