@@ -57,7 +57,7 @@ cp "$ROOT/ARPHICPL.TXT" "$TMP/ARPHICPL.TXT"
 cp "$ROOT/THIRD_PARTY_NOTICES.md" "$TMP/THIRD_PARTY_NOTICES.md"
 cp "$ROOT/SUPABASE-MIGRATION-2.2.0.sql" "$TMP/SUPABASE-MIGRATION-2.2.0.sql"
 cp "$ROOT/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql" "$TMP/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql"
-mkdir -p "$TMP/.github/workflows" "$TMP/content/quiz" "$TMP/docs" "$TMP/scripts" "$TMP/supabase/migrations" "$TMP/tests" "$TMP/ops/staging"
+mkdir -p "$TMP/.github/workflows" "$TMP/content/quiz" "$TMP/docs" "$TMP/scripts" "$TMP/supabase/migrations" "$TMP/tests" "$TMP/ops/staging" "$TMP/content/educationtile"
 printf "fixture" > "$TMP/.github/workflows/example.yml"
 printf "fixture" > "$TMP/content/quiz/example.json"
 printf "fixture" > "$TMP/docs/example.md"
@@ -65,6 +65,7 @@ printf "fixture" > "$TMP/scripts/example.sh"
 printf "fixture" > "$TMP/supabase/migrations/example.sql"
 printf "fixture" > "$TMP/tests/example.test.js"
 printf "staging seed fixture" > "$TMP/ops/staging/example.sql"
+printf "unreviewed answer key fixture" > "$TMP/content/educationtile/example.draft.json"
 cd "$TMP"
 cp build.sh build-test.sh
 
@@ -101,6 +102,7 @@ test -f mock-testing.js
 grep -q 'mock-testing.js' index.html
 test -d content && test -d tests && test -d scripts && test -d supabase && test -d docs && test -d .github
 if [[ -e ops ]]; then echo "ERROR: preview artifact still contains internal staging operations" >&2; exit 1; fi
+if [[ -e content/educationtile ]]; then echo "ERROR: preview artifact exposes draft question answer keys" >&2; exit 1; fi
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
