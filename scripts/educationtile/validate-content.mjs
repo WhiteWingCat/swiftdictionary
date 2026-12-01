@@ -67,8 +67,10 @@ for (const [index, q] of questions.entries()) {
     else {
       const optionIds = q.options.map(o => o.id);
       const optionTexts = q.options.map(o => String(o?.learning_text ?? "").normalize("NFKC").toLocaleLowerCase().trim());
+      const translatedOptionTexts = q.options.map(o => String(o?.translation_text ?? "").normalize("NFKC").toLocaleLowerCase().trim());
       if (optionIds.some(x => typeof x !== "string" || !x.trim()) || new Set(optionIds).size !== 4) errors.push(at + " Q option IDs must be four unique strings");
       if (optionTexts.some(x => !x) || new Set(optionTexts).size !== 4) errors.push(at + " Q learning option texts must be four distinct non-empty strings");
+      if (translatedOptionTexts.some(x => !x) || new Set(translatedOptionTexts).size !== 4) errors.push(at + " Q support-language option texts must be four distinct non-empty strings");
       if (!optionIds.includes(q.correct_option_id)) errors.push(at + " Q correct_option_id must match one option");
       for (const [oi, option] of q.options.entries()) {
         requireText(option.translation_text, at + ".options[" + oi + "].translation_text");
