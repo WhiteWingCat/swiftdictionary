@@ -53,6 +53,7 @@ test("Switching from an active EducationTile session to Flashcards abandons with
 test("Starting EducationTile abandons and clears an active Flashcards client session", () => {
   assert.match(flashcards, /async function abandonActiveGame\(\{notice=true\}=\{\}\)/);
   assert.match(flashcards, /timerApi\.abandonActiveGame=async/);
+  assert.match(flashcards, /state\.phase="idle";state\.notice=""/);
   assert.match(games, /flashcardsApi\.abandonActiveGame\(\{silent:true\}\)/);
   assert.match(games, /flashcardsApi\.deactivate\?\.\(\)/);
   assert.match(mock, /getSessionStatuses/);
