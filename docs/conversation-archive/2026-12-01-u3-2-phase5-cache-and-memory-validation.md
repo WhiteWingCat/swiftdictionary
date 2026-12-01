@@ -68,3 +68,30 @@ Heap rises as additional language/translation/feature packages are first loaded,
 Phase 3 language/content lazy loading and Phase 4 dictionary indexing remain isolated on the feature branch and have passed the focused browser and architecture/content gates above. Phase 5 cache policy is implemented and verified on the branch preview; the five-cycle memory review found no need for data eviction. The 12-run Lighthouse comparison for the marker `u3.2-phase5-cache-mem-validation-02` is running separately and will be appended to the performance plan when complete.
 
 No changes were made to production `main`, production Supabase, production data or Cloudflare Pages project settings. The branch preview uses the staging Supabase configuration.
+
+
+## Final 12-run Lighthouse comparison
+
+The Phase 5 preview comparison completed in [Actions run 46565981857](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46565981857), on build marker `u3.2-phase5-cache-mem-validation-03`, with 12 cold runs each for mobile and desktop using Lighthouse 12.8.2 / HeadlessChrome 158.
+
+| Metric | Mobile p50 / p75 | Desktop p50 / p75 |
+|---|---:|---:|
+| Performance score | 97 / 97 | 99 / 100 |
+| First Contentful Paint | 1,698 / 1,721 ms | 646 / 709 ms |
+| Largest Contentful Paint | 2,465 / 2,520 ms | 734 / 1,004 ms |
+| Speed Index | 1,698 / 1,721 ms | 646 / 709 ms |
+| Total Blocking Time | 0 / 6 ms | 0 / 0 ms |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Time to Interactive | 2,508 / 2,687 ms | 734 / 1,004 ms |
+| Total byte weight | 478,703 / 478,842 bytes | 478,672 / 478,696 bytes |
+| Network requests | 25 / 25 | 25 / 25 |
+
+Compared with the Phase 0 production baseline, initial byte weight is approximately 73.5% lower and request count 56.1% lower. Median LCP improved approximately 51.9% on mobile and 56.4% on desktop. This is a synthetic preview lab comparison, not a field-user guarantee.
+
+## Phase 6 full regression gate
+
+The architecture/content suite passed 204 tests in [run 46566916463](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566916463). The targeted browser tests passed for late Malay Daily Learning course switching, Daily Application rendering/submission, Chinese Lessons and course-separated progress, English permanent lesson expansion, Free/Premium Daily Learning allowances and global Discovery allowances.
+
+The validation workflow was expanded to run the complete Playwright browser suite (rather than only the repeated Flashcards smoke test), followed by the ten-repeat Flashcards smoke test. Latest full validation run: [46570918737](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46570918737). Both Node and Chromium jobs were still in progress when this archive update was made.
+
+No production main, production Supabase, production data or Cloudflare Pages settings have been changed.
