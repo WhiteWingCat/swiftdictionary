@@ -397,3 +397,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-01 — U3.3 staging preview ready
 
 - [Staging preview ready](2026-12-01-u3-3-staging-preview-ready.md) — deployed Cloudflare Pages branch preview, successful full regression, staging inventory and preview-isolation checks, plus owner review checklist. PR #29 remains draft; Production and `main` untouched.
+
+
+## 2026-12-01 — U3.3 Phase 4 QA findings
+
+- [Phase 4 QA findings](2026-12-01-u3-3-phase4-qa-findings.md) — one confirmed active-session restore defect affecting preview question IDs and resumed-question explanations; 720-row staging data integrity, provenance and RPC permission checks passed; documents the distinction between local mocked Playwright CI and unverified live authenticated staging gameplay.
