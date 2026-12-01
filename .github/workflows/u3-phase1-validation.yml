@@ -135,9 +135,9 @@ jobs:
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
 
   age-gate-browser:
-    name: Chromium Flashcards home styling regression
+    name: Full Chromium browser and Flashcards regression
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -150,6 +150,10 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install chromium
+      - name: Run the complete Chromium browser regression suite
+        env:
+          CI: "true"
+        run: npx playwright test --config=playwright.config.js --workers=1 --retries=0
       - name: Repeat the Flashcards home styling regression ten times
         env:
           CI: "true"
