@@ -4,7 +4,7 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
@@ -20,7 +20,7 @@ const styles=[
 ".educationtile-layout{width:min(100%,900px);display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:22px;align-items:center}.educationtile-board-wrap{display:grid;place-items:center;min-height:360px;overflow:hidden}.educationtile-board{display:grid;grid-template-columns:repeat(3,minmax(76px,1fr));gap:10px;width:100%;max-width:420px;aspect-ratio:1}",
 ".educationtile-tile{display:grid;place-items:center;min-width:0;border:1px solid #526a8b;border-radius:15px;background:linear-gradient(145deg,#294363,#1d2d44);color:#f3f7ff;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:850;box-shadow:0 7px 0 #101b2a,0 12px 20px #0003;cursor:pointer}.educationtile-tile:focus-visible{outline:3px solid #b8d3ff;outline-offset:3px}.educationtile-tile:disabled{cursor:default;opacity:.9}.educationtile-tile[data-state=correct_waiting_replacement]{background:#246b4b;border-color:#65c99a}.educationtile-tile[data-state=incorrect_locked]{background:#743442;border-color:#df7785}",
 ".educationtile-question{min-width:0;padding:24px;border:1px solid #405779;border-radius:18px;background:linear-gradient(145deg,#202d40,#151f2e);box-shadow:0 16px 30px #0004;animation:educationtile-in .24s ease both}.educationtile-question h3{margin:0 0 10px}.educationtile-prompt{font-size:1.12rem;line-height:1.65;white-space:pre-wrap}.educationtile-hint{margin-top:10px;color:#b8c8dd}.educationtile-answer{display:grid;gap:9px;margin-top:18px}.educationtile-answer button,.educationtile-answer input{width:100%;border:1px solid #536987;border-radius:11px;padding:12px;background:#172335;color:#f4f7ff;font:inherit;text-align:left}.educationtile-answer button[aria-pressed=true]{border-color:#9dc2ff;background:#294466}",
-".educationtile-overlay{position:fixed;inset:0;z-index:10090;display:grid;place-items:center;padding:20px;background:#080d16c9;backdrop-filter:blur(9px)}.educationtile-dialog{width:min(480px,100%);padding:25px;border:1px solid #526783;border-radius:20px;background:#1b2636;color:#f4f7ff;box-shadow:0 25px 60px #0008}.educationtile-dialog h2{margin-top:0}.educationtile-dialog p{color:#c0ccdc;line-height:1.55}",
+".educationtile-feedback{margin-top:14px;padding:12px;border-radius:12px;font-weight:800}.educationtile-feedback.correct{background:#173e30;color:#a9edc7;border:1px solid #4d9c77;animation:educationtile-bounce .35s ease}.educationtile-feedback.incorrect{background:#4b202a;color:#ffc1ca;border:1px solid #a64f60;animation:educationtile-shake .3s ease}@keyframes educationtile-bounce{50%{transform:scale(1.025)}}@keyframes educationtile-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.educationtile-overlay{position:fixed;inset:0;z-index:10090;display:grid;place-items:center;padding:20px;background:#080d16c9;backdrop-filter:blur(9px)}.educationtile-dialog{width:min(480px,100%);padding:25px;border:1px solid #526783;border-radius:20px;background:#1b2636;color:#f4f7ff;box-shadow:0 25px 60px #0008}.educationtile-dialog h2{margin-top:0}.educationtile-dialog p{color:#c0ccdc;line-height:1.55}",
 "@keyframes educationtile-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}@media(max-width:760px){.games-activity-grid{grid-template-columns:1fr}.educationtile-layout{grid-template-columns:minmax(0,1fr);gap:14px}.educationtile-board-wrap{min-height:0}.educationtile-board{width:min(100%,360px)}.educationtile-question{max-height:42dvh;overflow:auto}.educationtile-shell{min-height:0}}@media(prefers-reduced-motion:reduce){.educationtile-tile,.educationtile-question{animation:none!important;transition:none!important}}"
 ].join("");
 if(!document.getElementById("u33-games-styles")){const st=document.createElement("style");st.id="u33-games-styles";st.textContent=styles;document.head.append(st);}
@@ -67,6 +67,7 @@ function renderGame(){
  bindQuestion();
 }
 function questionMarkup(q){
+ if(state.feedback)return '<section class="educationtile-question" role="status"><div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'">'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</div>'+(state.feedback.explanation?'<p class="educationtile-hint">'+esc(state.feedback.explanation)+'</p>':"")+"</section>";
  let controls="";
  if(q.question_type==="Q")controls=(q.options||[]).map(o=>'<button type="button" data-option="'+esc(o.id)+'" aria-pressed="'+(state.answerChoice===o.id)+'">'+esc(o.text)+'</button>').join("");
  else if(q.question_type==="T")controls='<button type="button" data-bool="true" aria-pressed="'+(state.answerBoolean===true)+'">True</button><button type="button" data-bool="false" aria-pressed="'+(state.answerBoolean===false)+'">False</button>';
@@ -92,11 +93,12 @@ async function submitAnswer(){
  state.busy=true;renderGame();
  try{
   const result=await call("submit_my_educationtile_answer",{p_session_id:state.session.session_id,p_position:state.activePosition,p_attempt_token:q.attempt_token,p_answer:answer});
-  state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.question=null;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
+  state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));if(tile)tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";
-  renderGame();
+  state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};renderGame();
+  await delay(650);state.question=null;state.feedback=null;renderGame();
   if(result.status==="won"||result.status==="lost"){await terminal(result.status);return;}
-  if(result.is_correct){await delay(5200);const replacement=await call("replace_my_educationtile_tile",{p_session_id:state.session.session_id,p_position:state.activePosition});Object.assign(tile,replacement);renderGame();}
+  if(result.is_correct){await delay(5100);const replacement=await call("replace_my_educationtile_tile",{p_session_id:state.session.session_id,p_position:state.activePosition});Object.assign(tile,replacement);renderGame();}
  }catch(e){state.notice=e.message||"Your answer could not be submitted.";renderGame();}finally{state.busy=false;if(state.session)renderGame();}
 }
 async function terminal(status){
