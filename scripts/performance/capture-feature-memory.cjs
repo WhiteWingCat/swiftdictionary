@@ -402,6 +402,32 @@ async function capture(browser, profile) {
           await page.locator("#accountButton").click({ timeout:5000 });
           await page.locator("#menuProfile").click({ timeout:5000 });
         }, "#profilePage:not([hidden])", "collections");
+
+        // Measure each Dashboard section independently, then revisit them to distinguish
+        // first-render cost from warm in-session tab switching.
+        const dashboardTabs = ["favourites", "progress", "history", "analytics"];
+        for (const tab of dashboardTabs) {
+          const panelId = {
+            favourites:"dashboardTabFavourites",
+            progress:"dashboardTabProgress",
+            history:"dashboardTabHistory",
+            analytics:"dashboardTabAnalytics"
+          }[tab];
+          await snapshot("dashboard-first-open-" + tab, async () => {
+            await page.locator('[data-dashboard-tab="' + tab + '"]').click({ timeout:5000 });
+          }, "#" + panelId + ":not([hidden])");
+        }
+        for (const tab of ["history", "progress", "favourites", "analytics"]) {
+          const panelId = {
+            favourites:"dashboardTabFavourites",
+            progress:"dashboardTabProgress",
+            history:"dashboardTabHistory",
+            analytics:"dashboardTabAnalytics"
+          }[tab];
+          await snapshot("dashboard-warm-visit-" + tab, async () => {
+            await page.locator('[data-dashboard-tab="' + tab + '"]').click({ timeout:5000 });
+          }, "#" + panelId + ":not([hidden])");
+        }
       } else {
         steps.push({ name:"open-profile-collections", skipped:"Disposable mock account is unavailable on this Pages preview; local browser regression covers this route." });
       }
