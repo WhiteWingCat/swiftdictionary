@@ -716,12 +716,22 @@ Branch: `u3.3-phase-4-content-pipeline`, created from Phase 3 recovery commit `5
 
 The first CI run (46631011303) correctly failed because the synthetic test fixture accidentally represented 70% original / 30% reused instead of 80/20. The fixture was corrected to four reused Q and four reused B items per difficulty (24 reused / 96 original overall). The follow-up run [46631395087](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46631395087) passed all five validator tests and the inventory-report step. The report correctly states that no EducationTile draft packs exist yet. No content is approved, no bank readiness gate is satisfied, and no staging/Production content import is authorized.
 
+### Phase 4 continuation — first complete draft pack (2026-12-01)
+
+The first full-size pack has now been authored at `content/educationtile/en-zh.draft.json` on `u3.3-phase-4-content-pipeline`.
+
+- 120 total questions: Q 30, T 30, L 30, B 30.
+- 96 EducationTile-original questions and 24 Quiz-reuse candidates (12 Q and 12 B), exactly 80/20.
+- Reused Quiz candidates retain exact source question IDs and revisions verified against the read-only Production bank. All rows remain `review.status=pending`.
+- Difficulty coverage is balanced across Beginner, Intermediate and Advanced for every type.
+- Focused Actions run [46633411655](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46633411655) passed all five validator tests. The inventory report independently confirmed `en→zh`, 120 total, 30 of each type, 96 original / 24 reused, 80% original and `ready_minimum=true`.
+- This is structural readiness only. It does not establish linguistic/pedagogical approval; the pack remains draft-only and is not imported into staging or exposed to users.
+
 ### Next Phase 4 work
 
-1. Run and correct the content-validator CI.
-2. Author independent original Q/T/L/B inventories for English, Chinese and Malaysian Standard Malay, with support-language renderings for both directional pairs.
-3. Select and map the 20% reuse items from approved Quiz/Lessons with exact provenance; inspect all items rather than treating aggregate counts as approval.
-4. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
-5. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
+1. Author independent original Q/T/L/B content for Chinese and Malaysian Standard Malay, and prepare the second support-language pack for each learning course.
+2. Select and map the 20% reuse items from approved Quiz/Lessons with exact provenance; inspect all items rather than treating aggregate counts as approval.
+3. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
+4. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
 
-**Recovery point:** `u3.3-phase-4-content-pipeline` at `f1ec0a6fd4d117b5dafcce125f8c3ce0279d2052`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
+**Recovery point:** `u3.3-phase-4-content-pipeline` at `d2c7744e60193bae6c4f8506bd6b02404c8e4635`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
