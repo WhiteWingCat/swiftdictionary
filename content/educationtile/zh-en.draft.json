@@ -15,7 +15,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "日常用餐时，把食物送入口中的动作通常用哪个动词？",
       "prompt_translation": "Which verb describes taking food into your mouth during a meal?",
-      "explanation_learning": "吃 means to eat.",
+      "explanation_learning": "“吃”表示进食。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-b-common-actions-01",
       "source_revision": 2,
@@ -46,7 +46,8 @@
           "translation_text": "To listen"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "吃 means to eat."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-b-common-actions-02",
@@ -57,7 +58,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "口渴时，把水或其他饮料送入口中的动作通常用哪个动词？",
       "prompt_translation": "Which verb describes taking water or another beverage into your mouth?",
-      "explanation_learning": "喝 is used for drinking water or other beverages.",
+      "explanation_learning": "“喝”用于饮用水或其他饮料。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-b-common-actions-02",
       "source_revision": 2,
@@ -88,7 +89,8 @@
           "translation_text": "To come"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "喝 is used for drinking water or other beverages."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-b-common-actions-03",
@@ -99,7 +101,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "从当前位置前往另一个地点，通常用哪个动词？",
       "prompt_translation": "Which verb describes moving from your current place to another location?",
-      "explanation_learning": "去 means to go from the current location to another place.",
+      "explanation_learning": "“去”表示从当前位置前往别处。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-b-common-actions-03",
       "source_revision": 2,
@@ -130,7 +132,8 @@
           "translation_text": "To speak"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "去 means to go from the current location to another place."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-b-common-actions-04",
@@ -141,7 +144,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪句话表示说话者正在饮用水？",
       "prompt_translation": "Which sentence describes the speaker drinking water?",
-      "explanation_learning": "我喝水 is the natural sentence for saying “I drink water”.",
+      "explanation_learning": "“我喝水”是表达饮水的自然句子。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-b-common-actions-04",
       "source_revision": 3,
@@ -172,7 +175,8 @@
           "translation_text": "I go water"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "我喝水 is the natural sentence for saying “I drink water”."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-i-comparisons-01",
@@ -183,7 +187,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪种句型用于比较两个对象在同一性质上的程度差异？",
       "prompt_translation": "Which sentence pattern compares the degree of the same quality between two subjects?",
-      "explanation_learning": "A比B + adjective compares the degree of a quality between two subjects.",
+      "explanation_learning": "A比B + 形容词用于比较两者的程度。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-i-comparisons-01",
       "source_revision": 2,
@@ -214,7 +218,8 @@
           "translation_text": "A is at B"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "A比B + adjective compares the degree of a quality between two subjects."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-i-comparisons-02",
@@ -225,7 +230,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪句话表示说话者的身高超过另一个人？",
       "prompt_translation": "Which sentence compares the speaker's height with another person's and places the speaker higher?",
-      "explanation_learning": "我比他高 means the speaker is taller than the other person.",
+      "explanation_learning": "“我比他高”表示说话者比对方高。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-i-comparisons-02",
       "source_revision": 3,
@@ -256,7 +261,8 @@
           "translation_text": "He is taller than me"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "我比他高 means the speaker is taller than the other person."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-extra-01",
@@ -267,7 +273,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪个助词可用于说明说话者具备某项亲身经历？",
       "prompt_translation": "Which particle indicates that someone has had a particular experience?",
-      "explanation_learning": "The particle 过 can indicate a past experience.",
+      "explanation_learning": "助词“过”可表示曾经有过某种经历。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-extra-01",
       "source_revision": 3,
@@ -298,7 +304,8 @@
           "translation_text": "links a modifier to a noun"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "The particle 过 can indicate a past experience."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-extra-02",
@@ -309,7 +316,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪句话描述说话者每天早晨进行的运动习惯？",
       "prompt_translation": "Which sentence describes a speaker's regular morning exercise routine?",
-      "explanation_learning": "Time expressions commonly appear before the verb phrase; 我每天早上跑步 has natural word order.",
+      "explanation_learning": "时间表达通常放在动词短语之前；“我每天早上跑步”语序自然。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-extra-02",
       "source_revision": 3,
@@ -340,7 +347,8 @@
           "translation_text": "I morning run every day (incorrect word order)."
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "Time expressions commonly appear before the verb phrase; 我每天早上跑步 has natural word order."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-01",
@@ -351,7 +359,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "下面哪句话使用“把”字句来说明如何处理一个物品？",
       "prompt_translation": "Which sentence uses 把 to show how an object is handled?",
-      "explanation_learning": "A 把 construction places the affected object before the verb and describes the action performed on it.",
+      "explanation_learning": "“把”字句把受处置的对象提前，并说明对它采取的动作。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-a-complex-sentences-01",
       "source_revision": 1,
@@ -382,7 +390,8 @@
           "translation_text": "The door is big"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "A 把 construction places the affected object before the verb and describes the action performed on it."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-02",
@@ -393,7 +402,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "“被”字句中的“被”主要起什么作用？",
       "prompt_translation": "What is the main function of 被 in a 被 sentence?",
-      "explanation_learning": "被 commonly introduces the agent or forms a passive construction.",
+      "explanation_learning": "“被”常用于引出施事者或构成被动表达。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-a-complex-sentences-02",
       "source_revision": 1,
@@ -424,7 +433,8 @@
           "translation_text": "To mark a comparison"
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "被 commonly introduces the agent or forms a passive construction."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-03",
@@ -435,7 +445,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪种句型表达一个必要条件与其后果之间的关系？",
       "prompt_translation": "Which pattern means “Only if... can...”? ",
-      "explanation_learning": "只有……才…… expresses that the condition in the first part is necessary for the result.",
+      "explanation_learning": "“只有……才……”表示后项成立需要满足前项条件。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-a-complex-sentences-03",
       "source_revision": 3,
@@ -466,7 +476,8 @@
           "translation_text": "Although... however..."
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "只有……才…… expresses that the condition in the first part is necessary for the result."
     },
     {
       "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-04",
@@ -477,7 +488,7 @@
       "answer_language_code": "zh",
       "prompt_learning": "哪种句型表示“不论条件如何，结果都不变”？",
       "prompt_translation": "Which pattern means “No matter what the conditions are, the result still holds”?",
-      "explanation_learning": "无论……都…… means the result remains the same regardless of the conditions.",
+      "explanation_learning": "“无论……都……”表示在不同条件下结果保持不变。",
       "source_kind": "quiz_reuse",
       "source_question_id": "zh-en-a-complex-sentences-04",
       "source_revision": 1,
@@ -508,7 +519,8 @@
           "translation_text": "Not only... but also..."
         }
       ],
-      "correct_option_id": "o1"
+      "correct_option_id": "o1",
+      "explanation_translation": "无论……都…… means the result remains the same regardless of the conditions."
     },
     {
       "question_id": "et-zh-en-reuse-u31-zh-beg-001",
