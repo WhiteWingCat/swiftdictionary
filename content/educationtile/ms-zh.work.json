@@ -264,7 +264,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "bagaimanapun"
+        "tanggungjawab"
       ]
     },
     {
@@ -571,7 +571,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "buku-buku"
+        "keputusan"
       ]
     },
     {
@@ -594,7 +594,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "kredibiliti"
+        "keberkesanan"
       ]
     },
     {
@@ -2515,8 +2515,8 @@
       "difficulty": "beginner",
       "topic": "Kosa kata harian",
       "answer_language_code": "ms",
-      "prompt_learning": "Lengkapkan perkataan: ka＿ak (anggota badan untuk berjalan).",
-      "prompt_translation": "补全单词：ka＿ak（用于行走的身体部位）。",
+      "prompt_learning": "Lengkapkan perkataan: ka＿i (anggota badan untuk berjalan).",
+      "prompt_translation": "补全单词：ka＿i（用于行走的身体部位）。",
       "explanation_learning": "Huruf yang hilang ialah “k”, membentuk “kaki”.",
       "explanation_translation": "缺少的字母是“k”，组成“kaki”（脚）。",
       "source_kind": "educationtile_original",
@@ -2884,7 +2884,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "a"
+        "bagaimanapun"
       ]
     },
     {
@@ -2907,7 +2907,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        "i"
+        "kredibiliti"
       ]
     },
     {
