@@ -796,6 +796,6 @@ Exact audit, security observations and next steps: docs/conversation-archive/202
 - The runtime accepts preview rows through the authenticated start/present/submit/overview RPCs. The Games UI clearly labels preview content, shows the selected pair's draft inventory count and displays question IDs for feedback.
 - Draft answer-key JSON and manual staging SQL seed are removed from Pages preview artifacts by `build.sh`; non-main Pages branches are pinned to staging.
 - Cloudflare Pages branch preview is deployed: [U3.3 Phase 4 staging preview](https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev). Draft PR [#29](https://github.com/WhiteWingCat/swiftdictionary/pull/29) remains unmerged.
-- No Production DB, `main` or production deployment changes. Full automated frontend regression and real authenticated staging gameplay still need final confirmation.
+- No Production DB, `main` or production deployment changes. Full automated Phase 3/4 frontend regression passed (run `46656722173`); real authenticated staging gameplay and owner review remain outstanding.
 
 Owner review should now be performed in the preview, using visible question IDs to report individual content issues. Phase 4 must not be marked fully complete or content promoted until feedback and explicit approval are recorded.
