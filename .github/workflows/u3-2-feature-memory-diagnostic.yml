@@ -8,8 +8,6 @@ on:
       - index.html
       - _headers
       - build.sh
-      - _headers
-      - build.sh
       - .github/workflows/u3-2-feature-memory-diagnostic.yml
       - scripts/performance/capture-feature-memory.cjs
       - scripts/performance/capture-layout-shifts.cjs
