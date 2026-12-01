@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - u3.3-phase-3-frontend
+      - u3.3-phase-4-content-pipeline
     paths:
       - "index.html"
       - "games.js"
@@ -14,6 +15,8 @@ on:
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/u3-2-feature-loading.spec.js"
       - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "supabase/migrations/20261201090000_u33_phase4_staging_preview_content_bank.sql"
+      - "supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql"
       - ".github/workflows/u3-3-phase3-frontend.yml"
   workflow_dispatch:
 
