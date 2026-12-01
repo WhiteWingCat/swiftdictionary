@@ -38,6 +38,11 @@ The static test suite checks Games labels, on-demand feature loading, the authen
 Latest successful CI run recorded earlier:
 https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601746425
 
+Latest expanded CI run:
+https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46607460547
+
+At this archive update, JavaScript syntax and static integration checks have passed; Games hub browser smoke is running, with U3.2 lifecycle and Flashcards regressions queued.
+
 Latest expanded browser regression run:
 https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46605332814
 
@@ -58,7 +63,7 @@ The workflow validates games.js syntax and static integration contracts, parses 
 
 ## Current branch and safety state
 
-Frontend branch head at the latest browser smoke-test checkpoint: 267fbba6ec22543f317fc736526da77bfbc67e71. Check the live branch head before continuing.
+Frontend branch head at the latest CI checkpoint: 959bed7680d3675b9f1d69a003c806f7ba666fc7. Check the live branch head before continuing.
 
 - Phase 2 staging schema and migrations are unchanged.
 - Production Supabase remains untouched.
