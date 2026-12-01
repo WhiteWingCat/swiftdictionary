@@ -1,5 +1,23 @@
 const { test, expect } = require("@playwright/test");
 
+async function installReleaseAndIntroDismissal(page) {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+}
+
 
 test("Dictionary shell and auth are available while content packages finish loading", async ({ page }) => {
   await page.setViewportSize({width:1350,height:940});
@@ -623,6 +641,7 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
 
 
 test("page loading overlay blocks navigation and page interaction until the requested feature is ready", async ({ page }) => {
+  await installReleaseAndIntroDismissal(page);
   let releaseQuiz;
   let quizRequestStarted = false;
   const quizGate = new Promise(resolve => { releaseQuiz = resolve; });
@@ -658,6 +677,7 @@ test("page loading overlay blocks navigation and page interaction until the requ
 });
 
 test("leaving Flashcards hides its page-owned overlay without discarding its in-memory session", async ({ page }) => {
+  await installReleaseAndIntroDismissal(page);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
     body:'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
