@@ -181,6 +181,59 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   expect(featureRequestCount("quiz-typing-practice.js")).toBe(1);
 });
 
+test("Malay Daily Discovery rebuilds when Malay content is loaded after the Daily Learning runtime", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await expect(page.locator(".word-card").first()).toBeVisible();
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+
+  // Load the Daily Learning runtime in English first. Malay dictionary and
+  // Daily Learning assets must not be needed until the learner switches.
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("dailyLearning"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.SWIFT_MALAY_DAILY_LEARNING || null)).toBeNull();
+
+  await page.locator("#courseSelect").selectOption("ms");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("ms");
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryContentLoader?.isLoaded("ms","dictionary","zh"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.SwiftDictionaryContentLoader?.isLoaded("ms","dailyLearning","zh"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.SWIFT_MALAY_DAILY_LEARNING?.discovery?.length || 0)).toBeGreaterThanOrEqual(80);
+
+  const state = await page.evaluate(() => ({
+    dictionaryWords:window.SWIFT_MALAY_DICTIONARY?.length || 0,
+    sourceDiscovery:window.SWIFT_MALAY_DAILY_LEARNING?.discovery?.length || 0,
+    packageDiscovery:window.SWIFT_CONTENT_PACKAGES?.get("ms")?.dailyLearning?.discovery?.length || 0
+  }));
+  console.log("U3.2 late Malay Daily Learning state:", JSON.stringify(state));
+  expect(state.dictionaryWords).toBeGreaterThan(0);
+  expect(state.sourceDiscovery).toBeGreaterThanOrEqual(80);
+  expect(state.packageDiscovery).toBe(state.sourceDiscovery);
+});
+
 test("Hanzi Writer is requested only when a Chinese word detail opens", async ({ page }) => {
   await page.addInitScript(() => {
     const dismissRelease = () => {
