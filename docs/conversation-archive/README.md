@@ -380,3 +380,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-01 — U3.3 Phase 4 cross-pack audit and content QA](2026-12-01-u3-3-phase-4-cross-pack-audit.md) — records the six-pair inventory audit, current 3/6 coverage, question-level ambiguity corrections, duplicate translated-distractor validation and passing CI run 46635671031.
 
 - [2026-12-01 — U3.3 Phase 4 full-pack validation checkpoint](2026-12-01-u3-3-phase-4-full-pack-validation.md) — records actual-pack CI validation, eight validator tests, L/B answer-leak detection, balanced difficulty distribution, and current 3/6 pair coverage.
+
+- [2026-12-01 — U3.3 Phase 4 validator hardening continuation](2026-12-01-u3-3-phase-4-validator-hardening.md) — records answer-language consistency checks, Unicode-normalized accepted-answer uniqueness, regression coverage and the explicit unverified-CI/remaining-content boundary.
