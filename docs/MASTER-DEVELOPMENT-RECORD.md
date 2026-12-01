@@ -18,13 +18,13 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — Update 3.1 remains owner-confirmed complete. Update 3.2.1 is confirmed deployed to Cloudflare Pages. U3.3 Phase 0 read-only codebase/content/database assessment is complete; Phase 1 architecture/implementation planning is the next step. No U3.3 implementation, staging write/preview, migration, production change, merge or deployment has been authorized.
+**Last consolidated:** 2026-12-01 — U3.3 Phase 0 assessment and Phase 1 technical architecture are complete. Phase 2 backend foundation is the next planned workstream; Phase 3 frontend runtime follows the frozen contracts. No U3.3 application implementation, migration, staging write/preview, Production change, merge or deployment has been performed.
 
 **Current production baseline:** `main` HEAD at `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to Cloudflare Pages project `swiftdictionary`. No U3.3 changes exist.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0 is complete: read-only review of the current app shell, U3.2 feature loader/page lifecycle, Flashcards and Quiz backends, approved question inventory, and Production/staging Supabase schema/migration ledgers. Recommended Phase 1 architecture is recorded in `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md`. No implementation branch or app/database changes were made.
+**Current work:** Update 3.3 — EducationTile. Phase 0 read-only assessment and Phase 1 technical architecture are complete. Phase 1 defines server-authoritative game/session/question ownership, the private question-bank model, logical authenticated RPCs, compatibility-safe shared Games allowance, client lifecycle/animation contracts, and test/security requirements. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Sections 15–16.
 
-**U3.3 authorization boundary:** Phase 0 read-only assessment only. Phase 1 implementation, staging writes/previews, Supabase migrations, Production changes, main merge and deployment remain separate approval gates.
+**U3.3 authorization boundary:** Phase 1 architecture/design only. No app code, schema, database data, staging preview, Production config, main branch, merge or deployment was changed. Phase 2 staging database implementation and Phase 3 frontend implementation remain to be carried out in their respective approved workstreams. Production changes, main merge and deployment remain separate explicit approval gates.
 
 
 ## 1. Project identity and goals
@@ -6476,3 +6476,17 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 - Production migration ledger reports 122 entries; staging reports 105 and is not a migration-identical mirror. Reconcile actual ledgers/schema before preparing or applying any migration.
 - No implementation branch, application code, SQL schema/data, Cloudflare configuration, main branch, staging write, production change or deployment was changed. Phase 1 implementation and all staging/production/release operations remain separate authorization gates.
 - Full audit and recovery details: `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 15 and `docs/conversation-archive/2026-12-01-u3-3-phase-0-codebase-database-audit.md`.
+
+
+## 2026-12-01 — U3.3 Phase 1 technical architecture
+
+- Completed the technical architecture blueprint for EducationTile after Phase 0 assessment.
+- Defined phased delivery: Phase 0 assessment (complete); Phase 1 architecture (complete); Phase 2 backend foundation; Phase 3 frontend runtime; Phase 4 reviewed multilingual content; Phase 5 full regression/release readiness; Phase 6 release.
+- Defined the SPA integration boundary: reuse the U3.2 feature loader, route loading overlay and page lifecycle; add a lazy EducationTile feature and a Games landing page while keeping Flashcards as a separate activity.
+- Defined server-authoritative session and tile state machines, terminal outcomes, per-tile replacement after five seconds of green feedback, no-repeat question identity/revision tracking, R resolution and safe content-pool exhaustion.
+- Defined private bank provenance/review/evaluation fields and sanitized question responses. Q/T/L/B answer checking remains deterministic and server-side; Chinese L uses missing-character presentation while retaining the shared internal L type.
+- Defined logical authenticated RPC responsibilities for Games overview, start, question presentation, answer submission, tile replacement, abandonment and owner-scoped history/review. Final SQL signatures remain Phase 2 work.
+- Defined shared Games allowance compatibility: retain Free 3/Premium 10, source-specific history events, count Flashcards plus EducationTile under one Games policy, do not charge start/abandonment/technical stops, settle terminal win/loss exactly once, and preserve current-day usage/history.
+- Defined responsive UI sequencing, navigation/resume, accessibility, reduced motion, data minimization, account deletion and Malaysia PDPA/security requirements.
+- No application code, migration, staging or production database write, preview, branch, main update, merge or deployment was made during Phase 1. Next work is Phase 2 backend foundation after migration-ledger/schema reconciliation, with staging as a separate operational gate.
+- Full blueprint: `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 16 and `docs/conversation-archive/2026-12-01-u3-3-phase-1-technical-architecture.md`.
