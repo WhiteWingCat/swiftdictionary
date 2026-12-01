@@ -6751,3 +6751,18 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - No staging preview, Production change, main merge/write, Cloudflare Pages configuration change or deployment occurred.
 
 **Next:** complete human review; prepare and apply the provenance-preserving schema migration to staging only; import only explicitly approved rows after approval; then obtain staging-preview authorization and complete Phase 5 validation. See docs/conversation-archive/2026-12-01-u3-3-staging-preview-readiness-preflight.md.
+
+
+## 27. U3.3 Phase 4 staging preview deployed — 2026-12-01
+
+**Phase 3: COMPLETE. Phase 4: 720-question authoring COMPLETE; playable staging preview DEPLOYED; human review remains open.**
+
+- Human review is no longer treated as a prerequisite for preview. All six packs are imported into the isolated staging Supabase project as playable `status='preview'` content, while all rows remain `review_status='pending'` and `approved_at IS NULL` (720 preview, 0 approved).
+- Added `source_revision`, `topic_label`, `review_status`, `review_notes`, stable topic-ID mapping and preview status support. Start, present, submit and Games overview RPCs accept preview rows without changing answer evaluation or exposing answer keys to the client.
+- Games hub now shows a staging-preview/pending-review badge, per-pair question count and visible preview question IDs for actionable feedback.
+- The manual seed is outside `supabase/migrations` at `ops/staging/educationtile-preview-seed.sql`; the Phase 4 migration is schema/RPC only. `build.sh` pins all non-main Pages branches to staging and strips `ops` plus `content/educationtile` draft answer-key JSON from Pages artifacts.
+- Created draft PR [#29](https://github.com/WhiteWingCat/swiftdictionary/pull/29), not merged. Cloudflare Pages confirmed successful branch preview at [https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev](https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev), latest confirmed build commit `eabf2602415a9e2ddf12fa51673e49814467bd90` (check `142675206681`). Preview build uses staging Supabase project `ivatvkfrtifgfheeaelj`.
+- No Production database changes, main merge, production deployment or Cloudflare Pages configuration changes occurred.
+- Six-pack validation previously passed. Latest frontend CI had passed syntax/static contracts, Games hub smoke and U3.2 lifecycle tests; Flashcards browser regression was still running and a follow-up run queued at archive time. Real authenticated staging gameplay and owner review remain outstanding.
+
+See `docs/conversation-archive/2026-12-01-u3-3-phase4-staging-preview-ready.md` for detailed state, links and next steps.
