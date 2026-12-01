@@ -37,6 +37,8 @@ jobs:
         run: node --check games.js
       - name: Check Flashcards runtime syntax
         run: node --check flashcards.js
+      - name: Check mock adapter syntax
+        run: node --check mock-testing.js
       - name: Check Games integration contracts
         run: node --test tests/u3-3-games-runtime.test.cjs
       - name: Install Playwright and Chromium
