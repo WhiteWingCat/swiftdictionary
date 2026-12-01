@@ -19,7 +19,7 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand after the existing Flashcards runtime", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p3"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p4"\]\)/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
 });
 
