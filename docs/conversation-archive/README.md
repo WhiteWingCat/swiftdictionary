@@ -376,3 +376,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-01 — U3.3 Phase 4 content pipeline kickoff](2026-12-01-u3-3-phase-4-content-pipeline-kickoff.md) — records the owner-approved six-pair 720-question minimum and 80/20 source mix, read-only Production Quiz inventory, empty staging EducationTile bank, new draft-pack schema/validator/inventory tooling and the no-import/no-release boundary.
 
 - [2026-12-01 — U3.3 Phase 4 three full-size draft packs](2026-12-01-u3-3-phase-4-three-draft-packs.md) — records the first 360 draft questions across English→Chinese, Chinese→English and Malay→English; exact 80/20 source mix; script-aware Chinese missing-character items; duplicate translated-distractor QA; and passing six-test CI. All content remains pending review and unimported.
+
+- [2026-12-01 — U3.3 Phase 4 cross-pack audit and content QA](2026-12-01-u3-3-phase-4-cross-pack-audit.md) — records the six-pair inventory audit, current 3/6 coverage, question-level ambiguity corrections, duplicate translated-distractor validation and passing CI run 46635671031.
