@@ -266,6 +266,21 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
 
 test("EducationTile victory displays the result and settles the shared Games allowance once", async ({ page }) => {
   test.setTimeout(120000);
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
   await page.route("**/supabase-config.js",route=>route.fulfill({
     status:200,contentType:"application/javascript",
     body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
