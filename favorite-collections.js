@@ -3,7 +3,7 @@
  */
 (() => {
   "use strict";
-  if (window.SWIFT_FAVORITE_COLLECTIONS_READY) return;
+  if (window.SWIFT_FAVORITE_COLLECTIONS_READY && typeof window.activateFavoriteCollections === "function") return;
   window.SWIFT_FAVORITE_COLLECTIONS_READY = true;
   const COLLECTIONS = "favorite_collections";
   const ITEMS = "favorite_collection_items";
