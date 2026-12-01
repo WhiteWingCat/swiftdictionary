@@ -18,11 +18,11 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-01 — U3.3 Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend implementation/automated regression are complete. Staging has 120 migration entries (latest `20261201082220`); Production remains at 122 (latest `20261129112340`) and untouched. Phase 4 reviewed content and Phase 5 release validation remain ahead.
+**Last consolidated:** 2026-12-01 — U3.3 Phase 0–3 are complete. Phase 4 has started on `u3.3-phase-4-content-pipeline`: draft-only authoring schema, structural validator, inventory report, validator tests and a focused CI workflow are authored. The read-only Production Quiz source inventory is documented; staging EducationTile bank remains empty. No content is approved/imported, and Phase 5 release validation remains ahead.
 
 **Current production baseline:** `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no application runtime change. The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` remains the confirmed deployed application commit for Cloudflare Pages project `swiftdictionary`. No U3.3 frontend runtime has been merged to `main` or deployed by this work.
 
-**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. The frontend feature branch `u3.3-phase-3-frontend` is at `502138ddaa49cab18e5835584cdac817297b9f80`; its latest complete CI run 46628187789 passed 19 static/runtime tests, seven Games browser scenarios, 15 U3.2 lifecycle scenarios and 41 Flashcards regression scenarios. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 21 and `docs/conversation-archive/2026-12-01-u3-3-phase-3-completion.md`.
+**Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. Phase 4 content work is underway on `u3.3-phase-4-content-pipeline`, created from `502138ddaa49cab18e5835584cdac817297b9f80`. It currently contains draft-pack authoring rules/schema, validator, inventory report, tests and a CI workflow; content authoring/review and CI verification are still outstanding. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 22 and `docs/conversation-archive/2026-12-01-u3-3-phase-4-content-pipeline-kickoff.md`.
 
 **U3.3 authorization boundary:** Phase 2 database work remains staging-only and Phase 3 frontend implementation/automated regression is complete. The real approved EducationTile question bank is still empty, so the UI remains gated by the per-course/type readiness rule. Real staging JWT/API gameplay and manual assistive-technology acceptance are Phase 5 release-validation items; no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production database/data, `main`, Cloudflare Pages and deployment remain untouched. Phase 4 content, Phase 5 validation, Production migration, merge and deployment remain separate gates.
 
@@ -6658,3 +6658,22 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - Recovery point: `u3.3-phase-3-frontend` at `502138ddaa49cab18e5835584cdac817297b9f80`.
 
 **Authorization:** Phase 3 implementation is closed. This does not authorize Phase 4 content release, staging preview, Production migration, `main` merge or deployment.
+
+
+## 22. U3.3 Phase 4 content pipeline kickoff — 2026-12-01
+
+**Status: IN PROGRESS.** Phase 4 tooling and source inventory only; no question pack has been approved or imported.
+
+- Phase 4 branch: `u3.3-phase-4-content-pipeline`, based on Phase 3 recovery commit `502138ddaa49cab18e5835584cdac817297b9f80`.
+- Added `content/educationtile/README.md`, `content/educationtile/content-pack.schema.json`, `scripts/educationtile/validate-content.mjs`, `scripts/educationtile/report-inventory.mjs`, `tests/educationtile-content-validator.test.mjs` and `.github/workflows/educationtile-content-validation.yml`.
+- Validator checks the six supported directional language pairs, Q/T/L/B types, difficulty coverage, stable IDs/revisions, exact reuse provenance, answer structure, draft-only review state, duplicate prompt scan, minimum 30 per type and 80/20 source mix.
+- Owner target remains 120 questions per language pair (30 each Q/T/L/B), 720 total minimum across six pairs, with 80% original EducationTile content and 20% reused Lessons/Quiz content.
+- Read-only Production Quiz inventory: en→zh 114 knowledge / 63 fill_blank; en→ms 0 / 63; zh→en 128 / 63; zh→ms 0 / 63; ms→en 120 / 63; ms→zh 120 / 63. en→zh additionally has 70 Chinese-translation and 15 word-definition items; zh→en has 17 Chinese-translation items. Raw totals are candidate inventory only, not reuse approvals.
+- Existing Quiz banks do not directly provide T or L. Reused Q/B items require per-question review, exact source ID/revision, and independently authored support-language renderings where needed.
+- Staging EducationTile bank read-only count: 0 total, 0 approved, 0 draft. Production has no EducationTile question-bank table; U3.3 Phase 2 schema is staging-only.
+- No Supabase writes, migrations, imports, seeds, Production changes, main changes, previews or deployments were made.
+- Validator tests and workflow have not yet completed CI. No draft content pack is committed yet.
+
+**Next:** verify the CI, author original Q/T/L/B content independently for en/zh/ms, map 20% reuse with provenance, validate all six language pairs and review all prompts/answers/translations before requesting separate staging-import approval.
+
+**Recovery point:** continue from `u3.3-phase-4-content-pipeline`. Phase 4 remains open; do not claim readiness or proceed to Phase 5.
