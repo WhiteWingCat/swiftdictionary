@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "work_in_progress",
-  "content_version": "u33-et-ms-zh-work-0.2",
+  "content_version": "u33-et-ms-zh-work-0.3",
   "learning_language_code": "ms",
   "translation_language_code": "zh",
-  "notes": "Second authoring batch added. Working inventory only; questions remain pending human language/answer review. Not complete, approved, or importable.",
+  "notes": "Third authoring batch added. Working inventory only; all entries pending human review and not importable.",
   "questions": [
     {
       "question_id": "et-ms-zh-q-b-001",
@@ -664,6 +664,336 @@
       },
       "accepted_answers": [
         "menyeluruh"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud perkataan “kerusi”?",
+      "prompt_translation": "“kerusi”是什么意思？",
+      "explanation_learning": "Kerusi ialah perabot yang digunakan untuk duduk.",
+      "explanation_translation": "Kerusi是供人坐的家具。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Tempat duduk",
+          "translation_text": "座位"
+        },
+        {
+          "id": "b",
+          "learning_text": "Tempat tidur",
+          "translation_text": "睡觉的地方"
+        },
+        {
+          "id": "c",
+          "learning_text": "Alat memasak",
+          "translation_text": "烹饪工具"
+        },
+        {
+          "id": "d",
+          "learning_text": "Bekas air",
+          "translation_text": "装水的容器"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-i-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Pilih ayat yang menggunakan kata bilangan dengan betul.",
+      "prompt_translation": "选择正确使用数量词的马来语句子。",
+      "explanation_learning": "“Beberapa orang” ialah bentuk yang sesuai untuk merujuk bilangan orang yang tidak dinyatakan secara tepat.",
+      "explanation_translation": "“Beberapa orang”适合用来表示数量不确切的人。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Beberapa orang murid menyertai pertandingan itu.",
+          "translation_text": "几名学生参加了比赛。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Beberapa murid-murid menyertai pertandingan itu.",
+          "translation_text": "几名学生参加了比赛。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Beberapa orang murid-murid menyertai pertandingan itu.",
+          "translation_text": "几名学生参加了比赛。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Beberapa-orang murid menyertai pertandingan itu.",
+          "translation_text": "几名学生参加了比赛。"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-ms-zh-q-a-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Apakah maksud “ketelusan” dalam urusan pentadbiran?",
+      "prompt_translation": "在行政事务中，“ketelusan”是什么意思？",
+      "explanation_learning": "“Ketelusan” merujuk kepada keadaan yang jelas, terbuka dan tidak menyembunyikan maklumat penting.",
+      "explanation_translation": "“Ketelusan”指清晰、公开且不隐瞒重要信息的状态。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Kerahsiaan sepenuhnya",
+          "translation_text": "完全保密"
+        },
+        {
+          "id": "b",
+          "learning_text": "Keterbukaan dan kejelasan",
+          "translation_text": "公开与透明"
+        },
+        {
+          "id": "c",
+          "learning_text": "Kelewatan tindakan",
+          "translation_text": "行动延误"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pertukaran pendapat",
+          "translation_text": "意见交换"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-ms-zh-t-b-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "“Pagi” ialah waktu selepas malam dan sebelum tengah hari.",
+      "prompt_translation": "“Pagi”是夜晚之后、中午之前的时段。",
+      "explanation_learning": "Pagi merujuk kepada bahagian awal hari.",
+      "explanation_translation": "“Pagi”指一天开始的时段。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-i-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata kerja transitif memerlukan objek untuk melengkapkan maksudnya dalam penggunaan biasa.",
+      "prompt_translation": "及物动词在一般用法中需要宾语来补足意思。",
+      "explanation_learning": "For example, “membaca buku” has the object “buku”.",
+      "explanation_translation": "例如，“membaca buku”中的“buku”就是宾语。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-t-a-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Kata pemeri “ialah” lazimnya hadir sebelum frasa nama, manakala “adalah” lazimnya hadir sebelum frasa adjektif atau frasa sendi nama.",
+      "prompt_translation": "判断词“ialah”通常用于名词短语之前，而“adalah”通常用于形容词短语或介词短语之前。",
+      "explanation_learning": "This is the standard distinction in formal Malay usage.",
+      "explanation_translation": "这是标准马来语正式用法中的常见区别。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-ms-zh-l-b-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ai＿ (cecair yang diminum).",
+      "prompt_translation": "补全单词：ai＿（供人饮用的液体）。",
+      "explanation_learning": "Huruf yang hilang ialah “r”, membentuk “air”.",
+      "explanation_translation": "缺少的字母是“r”，组成“air”（水）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "air"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-i-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ke＿adilan (keadaan yang saksama).",
+      "prompt_translation": "补全单词：ke＿adilan（公平的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “a”, membentuk “keadilan”.",
+      "explanation_translation": "缺少的字母是“a”，组成“keadilan”（公正）。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "keadilan"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-l-a-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Lengkapkan perkataan: ketidak＿pastian (keadaan yang tidak pasti).",
+      "prompt_translation": "补全单词：ketidak＿pastian（不确定的状态）。",
+      "explanation_learning": "Huruf yang hilang ialah “”, but this word is formed as “ketidakpastian”; the blank is a separator position, not a missing letter.",
+      "explanation_translation": "该词正确拼写为“ketidakpastian”；此处应补入字母“p”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ketidakpastian"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Kosa kata harian",
+      "answer_language_code": "ms",
+      "prompt_learning": "Burung boleh terbang menggunakan {{blank}}.",
+      "prompt_translation": "鸟儿可以用{{blank}}飞翔。",
+      "explanation_learning": "“Sayap” ialah anggota badan burung yang digunakan untuk terbang.",
+      "explanation_translation": "“Sayap”是鸟类用来飞行的身体部位。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sayap"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-i-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Tatabahasa Melayu",
+      "answer_language_code": "ms",
+      "prompt_learning": "Dia tidak hadir ke sekolah {{blank}} demam.",
+      "prompt_translation": "他因为发烧而没有去学校。",
+      "explanation_learning": "“Kerana” memperkenalkan sebab ketidakhadiran.",
+      "explanation_translation": "“Kerana”引出缺席的原因。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kerana"
+      ]
+    },
+    {
+      "question_id": "et-ms-zh-b-a-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Perbendaharaan kata",
+      "answer_language_code": "ms",
+      "prompt_learning": "Cadangan itu perlu dinilai secara {{blank}} sebelum keputusan muktamad dibuat.",
+      "prompt_translation": "在作出最终决定之前，必须{{blank}}地评估该建议。",
+      "explanation_learning": "“Objektif” means based on facts rather than personal feelings or bias.",
+      "explanation_translation": "“Objektif”指依据事实而非个人情绪或偏见。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "objektif"
       ]
     }
   ]
