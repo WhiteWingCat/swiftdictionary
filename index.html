@@ -2441,6 +2441,7 @@
         try {
           await window.SwiftDictionaryFeatureLoader.load(feature);
           if (version !== pageNavigationVersion || document.getElementById(pageIds[page])?.hidden) return;
+          if (feature === "flashcards") window.SwiftDictionaryFlashcards?.activate?.();
           clearFeatureLoadError(page,feature);
           await action();
         } catch (error) {
