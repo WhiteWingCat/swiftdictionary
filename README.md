@@ -1,6 +1,6 @@
 # SwiftDictionary Update 3.2.1 — Page Lifecycle and Loading Experience
 
-> **Current production release (2026-12-01):** Update 3.2.1 was squash-merged to `main` as commit `aa17d09c8fcf0fdac492246420460b5a8120efda` via [PR #28](https://github.com/WhiteWingCat/swiftdictionary/pull/28). The merge-triggered Cloudflare Pages production deployment must be independently confirmed. No Supabase migration was required.
+> **Current production release (2026-12-01):** Update 3.2.1 was squash-merged to `main` as commit `aa17d09c8fcf0fdac492246420460b5a8120efda` via [PR #28](https://github.com/WhiteWingCat/swiftdictionary/pull/28). The merge-triggered Cloudflare Pages production deployment succeeded for the final application/release-loader commit `ec494254927e9e38b67e8981d8717364b6ec2e13` (project `swiftdictionary`). No Supabase migration was required.
 
 - Adds an accessible full-screen loading treatment with a blurred background, spinner and localized English, Simplified Chinese and Malay status text.
 - Blocks page and navigation interaction while destination feature assets/content are pending, but avoids flashing the overlay during fast or cached transitions.
