@@ -5,6 +5,7 @@ const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
+const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
@@ -47,6 +48,14 @@ test("EducationTile uses only the authenticated RPC surface", () => {
 test("Switching from an active EducationTile session to Flashcards abandons without charging", () => {
   assert.match(games, /call\("abandon_my_educationtile_game",\{p_session_id:active\.session_id\}\)/);
   assert.match(games, /state\.pendingReplacementKey=null/);
+});
+
+test("Starting EducationTile abandons and clears an active Flashcards client session", () => {
+  assert.match(flashcards, /async function abandonActiveGame\(\{notice=true\}=\{\}\)/);
+  assert.match(flashcards, /timerApi\.abandonActiveGame=async/);
+  assert.match(games, /flashcardsApi\.abandonActiveGame\(\{silent:true\}\)/);
+  assert.match(games, /flashcardsApi\.deactivate\?\.\(\)/);
+  assert.match(mock, /getSessionStatuses/);
 });
 
 test("EducationTile answer flow sends an opaque attempt token and server-evaluated answer", () => {
