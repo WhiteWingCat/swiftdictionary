@@ -456,3 +456,40 @@ The precomputed dictionary search index and its compatibility fallback have now 
 **Phase 4 decision:** use the precomputed in-memory sorted index at current and projected catalogue sizes. Do not add trigram posting maps or network sharding now: the measured 20× simulation remained below roughly 3 ms/query for the selected approach, while the alternatives add memory/request complexity without a demonstrated current need. Phase 4 is complete on the isolated branch.
 
 **Next:** Phase 5 — differentiate cache policy by asset/data class and profile long-session memory, duplicate structures, listeners and course/feature switching. No cache headers, Cloudflare Pages settings, production files or production services have been changed as part of this validation.
+
+
+## 20. Phase 5 cache policy and memory diagnostics (2026-12-01)
+
+Phase 5 has now moved from proposal to isolated-preview validation. The full archive and run evidence are in `docs/conversation-archive/2026-12-01-u3-2-phase5-cache-and-memory-validation.md`.
+
+### Regression gate
+- U3.2 feature-loading browser suite: 12 tests repeated three times, **36 passed / 0 failed** in [run 46566890555](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566890555).
+- Late Malay switch test: after Daily Learning is loaded in English and the learner switches to Malay, the runtime reports 650 Malay dictionary entries and 93 source / 93 merged Malay Discovery records. This verifies the late dictionary and Daily Learning package-ready sequence.
+- Architecture/content/Quiz typing/security regression: **204 passed / 0 failed** in [run 46566916463](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566916463).
+- Static cache-policy tests cover HTML revalidation, no-store Supabase configuration, explicit version tokens, and non-overlapping header patterns.
+
+### Cache policy
+The branch `_headers` now specifies:
+- HTML routes: `no-cache, must-revalidate`.
+- Versioned JS/CSS/SVG assets, including nested `/js` and `/data` assets: `public, max-age=31536000, immutable`.
+- Generated `supabase-config.js`: `no-store`.
+
+Removed overlapping `/js/*` and `/data/*` rules because Cloudflare Pages `/*.js` already matches nested paths; overlapping Cache-Control rules can concatenate duplicate directives. The hero banner SVG is now versioned and SVG assets use the immutable policy.
+
+Preview verification [run 46566903361](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566903361), artifact [15448996492](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46566903361/artifacts/15448996492), confirmed root HTML revalidation, immutable JS/CSS/language data/SVG, and Supabase config no-store. Sampled assets returned ETags and Brotli. After SVG caching, the warm diagnostic recorded 909 bytes of transfer and 24 response events, all 200; the earlier one-off banner 304 disappeared.
+
+### Memory and runtime profile
+Same Chromium 141 desktop/mobile diagnostics were run against production and the isolated preview:
+- Cold preview transfer ~376 KB versus production ~1.56 MB.
+- Decoded resource bodies ~1.66 MB versus production ~7.69 MB.
+- Post-GC cold JS heap ~4.2 MB versus production ~9.7 MB.
+- Preview starts with 23 resource entries versus production 55.
+- Preview cold startup had one long task per profile (about 161 ms desktop / 61 ms mobile), versus 3 / 5 production tasks in the same diagnostic.
+
+The preview was profiled through five feature/course-switch cycles. After cycle five, post-GC heap was ~11.79 MB desktop and ~11.78 MB mobile; after opening Chinese stroke order it was ~11.94 / ~11.86 MB. DOM nodes stayed around 2,205, and no new network transfer occurred in cycle five. There were no browser console/page errors. Heap growth reflects first-use loading of feature/language packages and stabilises; no evidence justifies aggressive package eviction. Retain loaded content to support fast warm course switching.
+
+First feature activation is slower by design because code/content is deferred until first use (constrained-mobile first Lessons ~2.03 s, Quiz ~466 ms, Flashcards ~383 ms); warm repeat feature navigation is generally ~85–165 ms. This is the trade-off for much faster Dictionary startup and a smaller initial payload.
+
+**Phase 5 decision:** cache policy and long-session memory review are complete on the isolated branch; do not add memory eviction without a new measured retention problem. The 12-run Lighthouse preview comparison for build marker `u3.2-phase5-cache-mem-validation-02` is still pending its final artifact analysis at this checkpoint. Phase 6 full before/after feature/account regression is the next planned stage once that comparison is recorded.
+
+No production main, production Supabase, production data, or Cloudflare dashboard cache settings have been changed.
