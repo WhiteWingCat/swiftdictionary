@@ -727,6 +727,34 @@ The first full-size pack has now been authored at `content/educationtile/en-zh.d
 - Focused Actions run [46633411655](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46633411655) passed all five validator tests. The inventory report independently confirmed `en→zh`, 120 total, 30 of each type, 96 original / 24 reused, 80% original and `ready_minimum=true`.
 - This is structural readiness only. It does not establish linguistic/pedagogical approval; the pack remains draft-only and is not imported into staging or exposed to users.
 
+### Phase 4 continuation — three full-size draft packs (2026-12-01)
+
+The feature branch now contains three complete 120-question draft packs:
+
+| Pack | Q | T | L | B | Total | Original | Quiz reuse |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English→Chinese | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| Chinese→English | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| Malay→English | 30 | 30 | 30 | 30 | 120 | 96 | 24 |
+| **Total** | **90** | **90** | **90** | **90** | **360** | **288** | **72** |
+
+- Files: `content/educationtile/en-zh.draft.json`, `zh-en.draft.json` and `ms-en.draft.json`.
+- Every pack meets the structural 30-per-type minimum and exact 80/20 source split. All reused rows preserve approved Quiz source IDs and revisions.
+- Each type has 10 Beginner, 10 Intermediate and 10 Advanced items, balanced across the pack.
+- Every question remains pending review. The packs are draft-only; no staging import or runtime activation has occurred.
+- Added Chinese script-aware L authoring: Chinese L questions remove Simplified Chinese Han characters and accept Han-character answers, rather than incorrectly testing alphabetic spelling or pinyin.
+- Quality review identified that distinct English answer options sometimes collapsed to identical Chinese/Malay support translations. Those translations were clarified, and the validator now rejects duplicate support-language option strings for Q questions.
+- CI run [46635029016](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46635029016) passed the six validator tests and the inventory-report step. The report confirmed all three packs at 120 / 30 per type / 96 original / 24 reused / 80% original.
+
+This is structural readiness only. It does not establish linguistic/pedagogical approval or authorize staging import.
+
+### Next Phase 4 work
+
+1. Produce the remaining three directional packs: English→Malay, Chinese→Malay and Malay→Chinese, preserving independent learning-language content and separately authored support-language renderings.
+2. Complete a question-by-question language, answer, distractor and teaching-value review for all six packs.
+3. Run cross-pack duplicate and source-exposure analysis; keep reused source material at the approved 20% share.
+4. Report all six pairs by type, difficulty and provenance. Only after review should a separate explicit approval be requested for staging import. Keep Production untouched.
+
 ### Next Phase 4 work
 
 1. Author independent original Q/T/L/B content for Chinese and Malaysian Standard Malay, and prepare the second support-language pack for each learning course.
@@ -734,4 +762,4 @@ The first full-size pack has now been authored at `content/educationtile/en-zh.d
 3. Complete linguistic, pedagogical, answer/distractor and cross-feature repetition review, then report per-pair/type/difficulty counts and 80/20 ratio.
 4. Only after the full inventory passes review should a separate explicit approval be requested for staging import. Keep Production untouched.
 
-**Recovery point:** `u3.3-phase-4-content-pipeline` at `d2c7744e60193bae6c4f8506bd6b02404c8e4635`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
+**Recovery point:** `u3.3-phase-4-content-pipeline` at `8b1290390a814f21d59e2054e7ffd3767346b7e6`. Phase 4 remains in progress; no Phase 4 exit or Phase 5 start is claimed.
