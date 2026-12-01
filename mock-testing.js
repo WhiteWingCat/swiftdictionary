@@ -62,7 +62,7 @@
       learning_page_introduction_preferences:[],
       user_age_verifications:[{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}],
       quiz_sessions:[],
-      flashcard_collections:[],flashcard_cards:[],flashcard_mastery:[],flashcard_sessions:[],flashcard_review_items:[],flashcard_allowance_events:[]
+      flashcard_collections:[],flashcard_cards:[],flashcard_mastery:[],flashcard_sessions:[],flashcard_review_items:[],flashcard_allowance_events:[],educationtile_sessions:[]
     };
   }
   function loadState(user) {
@@ -73,6 +73,7 @@
         if (parsed && parsed.tables) {
           // Keep the mock entitlement fixture aligned with the fixed Test User A/B plan assignment.
           parsed.tables.user_age_verifications ||= [{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}];
+          parsed.tables.educationtile_sessions ||= [];
           parsed.tables.user_entitlements = [{user_id:user.id,plan_code:user.plan || "free",status:"active",valid_from:null,valid_until:null}];
           parsed.tables.learning_plan_limits = planLimits(user.plan || "free");
           return parsed;
@@ -418,6 +419,20 @@
   }
   async function mockRpc(name,args) {
     const db=state(), tables=db.tables, user=activeUser;
+    if (name==="get_my_games_overview") {
+      const plan=(tables.user_entitlements||[]).find(row=>row.user_id===user.id)?.plan_code||"free";
+      const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard")?.daily_limit||0;
+      const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
+      return {data:{allowance:{plan,daily_limit:limit,used_count:0,remaining:limit},recent:[],educationtile:{available:false,minimum_per_type:30,question_counts:{},difficulty_ready:{},learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh"}},error:null};
+    }
+    if (name==="get_my_games_recent") {
+      const education=(tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&row.status!=="abandoned").map(row=>({...clone(row),game:"educationtile",rounds:row.rounds??row.successful_rounds??0,incorrect_count:row.incorrect_count??row.mistake_count??0}));
+      const flashcards=(tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="completed").map(row=>({...clone(row),game:"flashcards",rounds:row.rounds??row.words_seen??0}));
+      const items=[...education,...flashcards].sort((a,b)=>String(b.completed_at||b.started_at||"").localeCompare(String(a.completed_at||a.started_at||""))).slice(0,Math.max(0,Number(args.p_limit)||10));
+      return {data:{items},error:null};
+    }
+    if (name==="get_my_active_educationtile_game") return {data:null,error:null};
+    if (name==="start_my_educationtile_game") return {data:null,error:error("EducationTile content is not ready for this course and translation.","P0001")};
     if (name==="get_my_quiz_availability") {
       const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
       const learningLanguageCode=preference.learning_language==="zh"?"zh":"en";
@@ -746,6 +761,11 @@
     db.tables.quiz_sessions = history.map(row => ({...clone(row),user_id:userId}));
     persist(db);
   }
+  function seedEducationTileHistory({rows = []} = {}) {
+    const db=state(), userId=activeUser?.id;
+    db.tables.educationtile_sessions=(rows||[]).map(row=>({...clone(row),user_id:userId,game:"educationtile"}));
+    persist(db);
+  }
   function seedFlashcardData({reviewItems = [], history = []} = {}) {
     const db = state();
     const userId = activeUser?.id;
@@ -761,6 +781,7 @@
     reset:resetMockStore,
     selectionGeneration,
     seedFlashcardData,
+    seedEducationTileHistory,
     seedQuizHistory,
     getPreferences:()=>clone(state().tables.user_preferences||[]),
     getClient:()=>client
