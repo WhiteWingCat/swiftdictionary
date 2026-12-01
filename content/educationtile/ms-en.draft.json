@@ -15,7 +15,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Anda tiba di kelas pada pukul 8.00 pagi. Apakah sapaan yang paling sesuai?",
       "prompt_translation": "You arrive in class at 8:00 a.m. Which greeting is most appropriate?",
-      "explanation_learning": "Selamat pagi is used in the morning.",
+      "explanation_learning": "“Selamat pagi” digunakan pada waktu pagi.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b001",
       "source_revision": 1,
@@ -46,7 +46,8 @@
           "translation_text": "You're welcome"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Selamat pagi is used in the morning."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b002",
@@ -57,7 +58,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Seseorang mengucapkan “Terima kasih” selepas anda membantunya. Apakah jawapan yang sesuai?",
       "prompt_translation": "Someone says “Terima kasih” after you help them. What is an appropriate reply?",
-      "explanation_learning": "Sama-sama is a common response to Terima kasih.",
+      "explanation_learning": "“Sama-sama” ialah jawapan lazim kepada ucapan terima kasih.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b002",
       "source_revision": 1,
@@ -88,7 +89,8 @@
           "translation_text": "Forgive me"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Sama-sama is a common response to Terima kasih."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b003",
@@ -99,7 +101,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Pilih ayat yang menyatakan tempat tinggal seseorang sekarang.",
       "prompt_translation": "Choose the sentence that states where someone currently lives.",
-      "explanation_learning": "Tinggal di states where someone lives.",
+      "explanation_learning": "“Tinggal di” menyatakan tempat seseorang menetap.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b003",
       "source_revision": 1,
@@ -130,7 +132,8 @@
           "translation_text": "I like Ipoh."
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Tinggal di states where someone lives."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b004",
@@ -141,7 +144,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Dalam ayat “Murid itu membaca buku”, frasa manakah menjadi subjek?",
       "prompt_translation": "In “Murid itu membaca buku”, which phrase is the subject?",
-      "explanation_learning": "Murid itu is the subject performing the action of reading.",
+      "explanation_learning": "“Murid itu” ialah subjek yang melakukan perbuatan membaca.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b004",
       "source_revision": 1,
@@ -172,7 +175,8 @@
           "translation_text": "reads a book"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Murid itu is the subject performing the action of reading."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b006",
@@ -183,7 +187,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Pilih kata kerja berawalan meN- yang terbentuk dengan betul daripada kata dasar “tulis”.",
       "prompt_translation": "Choose the correctly formed meN- verb derived from “tulis”.",
-      "explanation_learning": "The root tulis takes the meN- prefix to form menulis.",
+      "explanation_learning": "Kata dasar tulis menerima awalan meN- menjadi menulis.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b006",
       "source_revision": 1,
@@ -214,7 +218,8 @@
           "translation_text": "incorrect consonant pattern"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "The root tulis takes the meN- prefix to form menulis."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b007",
@@ -225,7 +230,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Pilih penjodoh bilangan yang sesuai: “seekor ___”.",
       "prompt_translation": "Choose the suitable classifier phrase: “seekor ___”.",
-      "explanation_learning": "The classifier ekor is used for animals such as cats.",
+      "explanation_learning": "Penjodoh bilangan ekor digunakan untuk haiwan seperti kucing.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b007",
       "source_revision": 1,
@@ -256,7 +261,8 @@
           "translation_text": "table"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "The classifier ekor is used for animals such as cats."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b008",
@@ -267,7 +273,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Apakah fungsi kata ganda “buku-buku” dalam ayat biasa?",
       "prompt_translation": "What does the reduplicated form “buku-buku” usually indicate?",
-      "explanation_learning": "Full noun reduplication commonly indicates plurality or multiple items.",
+      "explanation_learning": "Penggandaan penuh kata nama lazimnya menunjukkan bilangan jamak atau pelbagai.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b008",
       "source_revision": 1,
@@ -298,7 +304,8 @@
           "translation_text": "The teacher's book"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Full noun reduplication commonly indicates plurality or multiple items."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b009",
@@ -309,7 +316,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Lengkapkan ayat dengan bentuk kata kerja yang tepat: “Kakak ___ surat itu.” (tulis)",
       "prompt_translation": "Complete the sentence with the correct verb form: “Kakak ___ surat itu.” (write)",
-      "explanation_learning": "Kakak menulis surat itu is the correct active sentence.",
+      "explanation_learning": "Kakak menulis surat itu ialah ayat aktif yang betul.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b009",
       "source_revision": 1,
@@ -340,7 +347,8 @@
           "translation_text": "written accidentally"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Kakak menulis surat itu is the correct active sentence."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b005",
@@ -351,7 +359,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Apakah tindakan paling wajar apabila dua sumber memberikan angka yang berbeza tentang perkara yang sama?",
       "prompt_translation": "What is the most appropriate action when two sources give different figures about the same issue?",
-      "explanation_learning": "Differences should be investigated by checking the method, date and original source.",
+      "explanation_learning": "Perbezaan perlu disiasat dengan menyemak kaedah, tarikh dan sumber asal.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b005",
       "source_revision": 1,
@@ -382,7 +390,8 @@
           "translation_text": "Combine the figures without checking."
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Differences should be investigated by checking the method, date and original source."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b010",
@@ -393,7 +402,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Anda menulis e-mel rasmi kepada pihak pentadbiran. Pilih pembuka permintaan yang paling sesuai.",
       "prompt_translation": "You are writing a formal email to an administrative office. Choose the most suitable request opening.",
-      "explanation_learning": "Saya ingin memohon… is a polite and suitable formal request.",
+      "explanation_learning": "Ungkapan “Saya ingin memohon…” sesuai untuk permintaan rasmi yang sopan.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b010",
       "source_revision": 1,
@@ -424,7 +433,8 @@
           "translation_text": "I want to know that thing."
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Saya ingin memohon… is a polite and suitable formal request."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b011",
@@ -435,7 +445,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Pilih penanda wacana yang paling tepat untuk menunjukkan pertentangan: “Cadangan itu menjimatkan kos. ___, pelaksanaannya memerlukan masa.”",
       "prompt_translation": "Choose the best discourse marker to show contrast: “The proposal saves costs. ___, its implementation takes time.”",
-      "explanation_learning": "Walau bagaimanapun signals contrast with the preceding idea.",
+      "explanation_learning": "Walau bagaimanapun menandakan pertentangan dengan idea sebelumnya.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b011",
       "source_revision": 1,
@@ -466,7 +476,8 @@
           "translation_text": "For example"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "Walau bagaimanapun signals contrast with the preceding idea."
     },
     {
       "question_id": "et-ms-en-reuse-quiz-ms-en-b012",
@@ -477,7 +488,7 @@
       "answer_language_code": "ms",
       "prompt_learning": "Pilih ayat yang paling jelas dan gramatis untuk laporan rasmi.",
       "prompt_translation": "Choose the clearest and most grammatical sentence for a formal report.",
-      "explanation_learning": "This sentence uses clear and grammatical word order.",
+      "explanation_learning": "Ayat ini menggunakan susunan kata yang jelas dan gramatis.",
       "source_kind": "quiz_reuse",
       "source_question_id": "quiz-ms-en-b012",
       "source_revision": 1,
@@ -508,7 +519,8 @@
           "translation_text": "On Monday meeting the school will hold (incorrect word order)."
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "explanation_translation": "This sentence uses clear and grammatical word order."
     },
     {
       "question_id": "et-ms-en-reuse-u31-ms-beg-001",
@@ -1567,8 +1579,8 @@
       "difficulty": "beginner",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Setiap pagi, Farah ___ sarapan sebelum pergi bekerja.",
-      "prompt_translation": "Every morning, Farah ___ breakfast before going to work.",
+      "prompt_learning": "Setiap pagi, Farah {{blank}} sarapan sebelum pergi bekerja.",
+      "prompt_translation": "Every morning, Farah {{blank}} breakfast before going to work.",
       "explanation_learning": "Menyediakan sarapan ialah ungkapan yang sesuai untuk membuat persediaan makanan.",
       "explanation_translation": "Menyediakan sarapan means to prepare breakfast.",
       "source_kind": "educationtile_original",
@@ -1590,8 +1602,8 @@
       "difficulty": "beginner",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Murid-murid beratur ___ memasuki dewan.",
-      "prompt_translation": "The pupils line up ___ entering the hall.",
+      "prompt_learning": "Murid-murid beratur {{blank}} memasuki dewan.",
+      "prompt_translation": "The pupils line up {{blank}} entering the hall.",
       "explanation_learning": "Sebelum menunjukkan bahawa satu perbuatan berlaku lebih awal.",
       "explanation_translation": "Sebelum indicates that one action happens earlier.",
       "source_kind": "educationtile_original",
@@ -1613,8 +1625,8 @@
       "difficulty": "beginner",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Buku itu terletak ___ rak yang berwarna biru.",
-      "prompt_translation": "The book is located ___ the blue shelf.",
+      "prompt_learning": "Buku itu terletak {{blank}} rak yang berwarna biru.",
+      "prompt_translation": "The book is located {{blank}} the blue shelf.",
       "explanation_learning": "Di digunakan untuk menunjukkan tempat atau kedudukan.",
       "explanation_translation": "Di is used to indicate a place or location.",
       "source_kind": "educationtile_original",
@@ -1636,8 +1648,8 @@
       "difficulty": "beginner",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Kami akan bertolak ___ pukul lapan pagi.",
-      "prompt_translation": "We will depart ___ eight in the morning.",
+      "prompt_learning": "Kami akan bertolak {{blank}} pukul lapan pagi.",
+      "prompt_translation": "We will depart {{blank}} eight in the morning.",
       "explanation_learning": "Pada digunakan untuk menunjukkan masa tertentu.",
       "explanation_translation": "Pada is used to indicate a specific time.",
       "source_kind": "educationtile_original",
@@ -1659,8 +1671,8 @@
       "difficulty": "beginner",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Adik menangis kerana lututnya ___ selepas terjatuh.",
-      "prompt_translation": "The younger sibling cried because their knee ___ after falling.",
+      "prompt_learning": "Adik menangis kerana lututnya {{blank}} selepas terjatuh.",
+      "prompt_translation": "The younger sibling cried because their knee {{blank}} after falling.",
       "explanation_learning": "Sakit menerangkan keadaan yang dialami pada lutut.",
       "explanation_translation": "Sakit describes the painful condition of the knee.",
       "source_kind": "educationtile_original",
@@ -1682,8 +1694,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Walaupun hujan lebat, mereka tetap ___ ke sekolah.",
-      "prompt_translation": "Although it rained heavily, they still ___ to school.",
+      "prompt_learning": "Walaupun hujan lebat, mereka tetap {{blank}} ke sekolah.",
+      "prompt_translation": "Although it rained heavily, they still {{blank}} to school.",
       "explanation_learning": "Tetap menunjukkan tindakan diteruskan walaupun terdapat halangan.",
       "explanation_translation": "Tetap shows that an action continues despite an obstacle.",
       "source_kind": "educationtile_original",
@@ -1705,8 +1717,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Permohonan itu perlu dihantar ___ hari Jumaat.",
-      "prompt_translation": "The application must be submitted ___ Friday.",
+      "prompt_learning": "Permohonan itu perlu dihantar {{blank}} hari Jumaat.",
+      "prompt_translation": "The application must be submitted {{blank}} Friday.",
       "explanation_learning": "Sebelum menetapkan had masa yang lebih awal daripada hari Jumaat.",
       "explanation_translation": "Sebelum sets a time limit earlier than Friday.",
       "source_kind": "educationtile_original",
@@ -1728,8 +1740,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Dia tidak hadir ke latihan ___ mengalami demam.",
-      "prompt_translation": "He did not attend training ___ he had a fever.",
+      "prompt_learning": "Dia tidak hadir ke latihan {{blank}} mengalami demam.",
+      "prompt_translation": "He did not attend training {{blank}} he had a fever.",
       "explanation_learning": "Kerana memperkenalkan sebab ketidakhadiran.",
       "explanation_translation": "Kerana introduces the reason for the absence.",
       "source_kind": "educationtile_original",
@@ -1751,8 +1763,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Pihak sekolah akan mengumumkan keputusan ___ semua calon selesai ditemu duga.",
-      "prompt_translation": "The school will announce the results ___ all candidates have been interviewed.",
+      "prompt_learning": "Pihak sekolah akan mengumumkan keputusan {{blank}} semua calon selesai ditemu duga.",
+      "prompt_translation": "The school will announce the results {{blank}} all candidates have been interviewed.",
       "explanation_learning": "Selepas menunjukkan sesuatu tindakan berlaku kemudian.",
       "explanation_translation": "Selepas indicates that an action happens later.",
       "source_kind": "educationtile_original",
@@ -1774,8 +1786,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Kita perlu menyemak fakta ___ membuat kesimpulan.",
-      "prompt_translation": "We should check the facts ___ drawing a conclusion.",
+      "prompt_learning": "Kita perlu menyemak fakta {{blank}} membuat kesimpulan.",
+      "prompt_translation": "We should check the facts {{blank}} drawing a conclusion.",
       "explanation_learning": "Semakan fakta perlu dilakukan terlebih dahulu.",
       "explanation_translation": "Fact-checking should be done first.",
       "source_kind": "educationtile_original",
@@ -1797,8 +1809,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Bukan sahaja ketua pasukan hadir, ___ semua ahli turut serta.",
-      "prompt_translation": "Not only did the team leader attend, ___ all members also took part.",
+      "prompt_learning": "Bukan sahaja ketua pasukan hadir, {{blank}} semua ahli turut serta.",
+      "prompt_translation": "Not only did the team leader attend, {{blank}} all members also took part.",
       "explanation_learning": "Malah menambah maklumat yang menguatkan kenyataan sebelumnya.",
       "explanation_translation": "Malah adds information that reinforces the previous statement.",
       "source_kind": "educationtile_original",
@@ -1820,8 +1832,8 @@
       "difficulty": "intermediate",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Jika semua pihak bekerjasama, masalah itu dapat ___ dengan lebih cepat.",
-      "prompt_translation": "If all parties cooperate, the problem can be ___ more quickly.",
+      "prompt_learning": "Jika semua pihak bekerjasama, masalah itu dapat {{blank}} dengan lebih cepat.",
+      "prompt_translation": "If all parties cooperate, the problem can be {{blank}} more quickly.",
       "explanation_learning": "Diselesaikan ialah bentuk pasif bagi menyatakan masalah berjaya diatasi.",
       "explanation_translation": "Diselesaikan is the passive form meaning that a problem is resolved.",
       "source_kind": "educationtile_original",
@@ -1843,8 +1855,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Cadangan itu wajar dipertimbangkan, ___ kos pelaksanaannya masih belum dipastikan.",
-      "prompt_translation": "The proposal deserves consideration, ___ its implementation cost has not yet been confirmed.",
+      "prompt_learning": "Cadangan itu wajar dipertimbangkan, {{blank}} kos pelaksanaannya masih belum dipastikan.",
+      "prompt_translation": "The proposal deserves consideration, {{blank}} its implementation cost has not yet been confirmed.",
       "explanation_learning": "Walaupun memperkenalkan klausa yang menunjukkan konsesi.",
       "explanation_translation": "Walaupun introduces a concessive clause.",
       "source_kind": "educationtile_original",
@@ -1866,8 +1878,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Keputusan tersebut dibuat berdasarkan bukti yang telah ___ secara menyeluruh.",
-      "prompt_translation": "The decision was made based on evidence that had been thoroughly ___.",
+      "prompt_learning": "Keputusan tersebut dibuat berdasarkan bukti yang telah {{blank}} secara menyeluruh.",
+      "prompt_translation": "The decision was made based on evidence that had been thoroughly {{blank}}.",
       "explanation_learning": "Dinilai ialah kata kerja pasif yang sesuai dengan bukti.",
       "explanation_translation": "Dinilai is the appropriate passive verb for evidence.",
       "source_kind": "educationtile_original",
@@ -1889,8 +1901,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Pihak pengurusan akan meneliti aduan itu dengan ___ sebelum memberikan maklum balas.",
-      "prompt_translation": "Management will examine the complaint ___ before responding.",
+      "prompt_learning": "Pihak pengurusan akan meneliti aduan itu dengan {{blank}} sebelum memberikan maklum balas.",
+      "prompt_translation": "Management will examine the complaint {{blank}} before responding.",
       "explanation_learning": "Dengan teliti ialah frasa adverba yang menunjukkan cara pemeriksaan.",
       "explanation_translation": "Dengan teliti is an adverbial phrase describing how the review is conducted.",
       "source_kind": "educationtile_original",
@@ -1912,8 +1924,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Walau bagaimanapun, dapatan awal itu belum cukup kukuh untuk ___ kesimpulan muktamad.",
-      "prompt_translation": "However, the preliminary findings are not strong enough to ___ a final conclusion.",
+      "prompt_learning": "Walau bagaimanapun, dapatan awal itu belum cukup kukuh untuk {{blank}} kesimpulan muktamad.",
+      "prompt_translation": "However, the preliminary findings are not strong enough to {{blank}} a final conclusion.",
       "explanation_learning": "Membuat kesimpulan ialah padanan kata kerja yang lazim.",
       "explanation_translation": "Membuat kesimpulan is the standard collocation for drawing a conclusion.",
       "source_kind": "educationtile_original",
@@ -1935,8 +1947,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Sekiranya maklumat tambahan diterima, laporan itu akan ___ semula.",
-      "prompt_translation": "If additional information is received, the report will be ___ again.",
+      "prompt_learning": "Sekiranya maklumat tambahan diterima, laporan itu akan {{blank}} semula.",
+      "prompt_translation": "If additional information is received, the report will be {{blank}} again.",
       "explanation_learning": "Dikemas kini ialah bentuk pasif yang bermaksud diperbaharui.",
       "explanation_translation": "Dikemas kini means updated or revised.",
       "source_kind": "educationtile_original",
@@ -1958,8 +1970,8 @@
       "difficulty": "advanced",
       "topic": "Bahasa Melayu standard: tatabahasa dan penggunaan",
       "answer_language_code": "ms",
-      "prompt_learning": "Penyelidik perlu membezakan antara hubungan dan sebab-akibat supaya tafsiran tidak menjadi ___.",
-      "prompt_translation": "Researchers must distinguish correlation from causation so that the interpretation does not become ___.",
+      "prompt_learning": "Penyelidik perlu membezakan antara hubungan dan sebab-akibat supaya tafsiran tidak menjadi {{blank}}.",
+      "prompt_translation": "Researchers must distinguish correlation from causation so that the interpretation does not become {{blank}}.",
       "explanation_learning": "Mengelirukan bermaksud menyebabkan salah faham atau tafsiran yang tidak tepat.",
       "explanation_translation": "Mengelirukan means misleading or causing misunderstanding.",
       "source_kind": "educationtile_original",
