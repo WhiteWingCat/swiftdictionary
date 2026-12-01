@@ -4,13 +4,14 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKey:null,focusQuestionOnRender:false};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKey:null,focusQuestionOnRender:false,focusTarget:null};
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const modeLabel=v=>({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"}[v]||v);
 const call=async(name,args={})=>{const client=typeof supabaseClient!=="undefined"?supabaseClient:window.supabaseClient;if(!client)throw new Error("Please sign in to use Games.");const {data,error}=await client.rpc(name,args);if(error)throw error;return data;};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const REPLACEMENT_VISIBLE_MS=5800;
 const styles=[
 "#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}",
 ".games-hero,.games-card,.games-recent{border:1px solid #34445e;border-radius:18px;background:linear-gradient(145deg,#1c2636,#151d2a);box-shadow:0 12px 26px #0003}",
@@ -81,11 +82,11 @@ async function resumePendingReplacement(session,tile,accountId){
  const answeredAt=Date.parse(tile.answered_at||"");
  const elapsed=Number.isFinite(answeredAt)?Math.max(0,Date.now()-answeredAt):0;
  try{
-  await delay(Math.max(0,5100-elapsed));
+  await delay(Math.max(0,REPLACEMENT_VISIBLE_MS-elapsed));
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
-  Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKey=null;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
+  Object.assign(tile,replacement);delete tile.question;delete tile.attempt_token;delete tile.answered_at;state.pendingReplacementKey=null;state.focusTarget={type:"tile",position:tile.position};if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();
  }catch(e){
   if(activeUserId()===accountId&&state.session?.session_id===session.session_id){state.notice=e.message||"The completed tile could not be replaced yet.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}
  }finally{if(state.pendingReplacementKey===key){state.pendingReplacementKey=null;if(activeUserId()===accountId&&state.session?.session_id===session.session_id&&state.view==="educationtile"&&!page.hidden)renderGame();}}
@@ -137,10 +138,10 @@ function renderGame(){
  hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
  hub.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>present(Number(b.dataset.position))));
  bindQuestion();
- if(state.focusQuestionOnRender){state.focusQuestionOnRender=false;hub.querySelector("[data-option], [data-bool], #educationtileTextAnswer")?.focus({preventScroll:true});}
+ if(state.focusQuestionOnRender){state.focusQuestionOnRender=false;state.focusTarget=null;hub.querySelector("[data-option], [data-bool], #educationtileTextAnswer")?.focus({preventScroll:true});}else if(state.focusTarget){const target=state.focusTarget;state.focusTarget=null;let node=null;if(target.type==="question")node=hub.querySelector(".educationtile-question");else if(target.type==="option")node=hub.querySelector(`[data-option="${target.id}"]`);else if(target.type==="bool")node=hub.querySelector(`[data-bool="${target.value}"]`);else if(target.type==="tile")node=hub.querySelector(`[data-position="${target.position}"]`);else if(target.type==="firstTile")node=hub.querySelector("[data-position]:not(:disabled)");if(!node)node=hub.querySelector("[data-position]:not(:disabled)")||hub.querySelector("[data-exit]");node?.focus({preventScroll:true});}
 }
 function questionMarkup(q){
- if(state.feedback)return '<section class="educationtile-question" role="status"><div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'">'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</div>'+(state.feedback.explanation?'<p class="educationtile-hint">'+esc(state.feedback.explanation)+'</p>':"")+"</section>";
+ if(state.feedback)return '<section class="educationtile-question" role="status" tabindex="-1"><div class="educationtile-feedback '+(state.feedback.is_correct?"correct":"incorrect")+'">'+(state.feedback.is_correct?"✓ Correct!":"✕ Not quite.")+'</div>'+(state.feedback.explanation?'<p class="educationtile-hint">'+esc(state.feedback.explanation)+'</p>':"")+"</section>";
  let controls="";
  if(q.question_type==="Q")controls=(q.options||[]).map(o=>'<button type="button" data-option="'+esc(o.id)+'" aria-pressed="'+(state.answerChoice===o.id)+'">'+esc(o.text)+'</button>').join("");
  else if(q.question_type==="T")controls='<button type="button" data-bool="true" aria-pressed="'+(state.answerBoolean===true)+'">True</button><button type="button" data-bool="false" aria-pressed="'+(state.answerBoolean===false)+'">False</button>';
@@ -148,9 +149,9 @@ function questionMarkup(q){
  return '<section class="educationtile-question" aria-live="polite"><p class="eyebrow">'+esc({Q:"MULTIPLE CHOICE",T:"TRUE OR FALSE",L:state.session.learning_language_code==="zh"?"MISSING CHARACTER":"MISSING LETTER",B:"SENTENCE BLANK"}[q.question_type])+'</p><h3 class="educationtile-prompt">'+esc(q.prompt||q.translation_prompt||"")+'</h3>'+(q.hint||q.translation_hint?'<p class="educationtile-hint">'+esc(q.hint||q.translation_hint)+'</p>':'')+'<div class="educationtile-answer">'+controls+'<button type="button" class="games-action" data-submit '+(state.busy?'disabled':'')+'>Submit answer</button></div></section>';
 }
 function bindQuestion(){
- hub.querySelectorAll("[data-option]").forEach(b=>b.addEventListener("click",()=>{state.answerChoice=b.dataset.option;renderGame();}));
- hub.querySelectorAll("[data-bool]").forEach(b=>b.addEventListener("click",()=>{state.answerBoolean=b.dataset.bool==="true";renderGame();}));
- $("#educationtileTextAnswer",hub)?.addEventListener("input",e=>state.answerText=e.target.value);
+ hub.querySelectorAll("[data-option]").forEach(b=>b.addEventListener("click",()=>{state.answerChoice=b.dataset.option;state.focusTarget={type:"option",id:b.dataset.option};renderGame();}));
+ hub.querySelectorAll("[data-bool]").forEach(b=>b.addEventListener("click",()=>{state.answerBoolean=b.dataset.bool==="true";state.focusTarget={type:"bool",value:b.dataset.bool};renderGame();}));
+ $("#educationtileTextAnswer",hub)?.addEventListener("input",e=>state.answerText=e.target.value);$("#educationtileTextAnswer",hub)?.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submitAnswer();}});
  hub.querySelector("[data-submit]")?.addEventListener("click",submitAnswer);
 }
 function confirmAbandon(){
@@ -166,7 +167,7 @@ function confirmAbandon(){
 async function present(position){
  if(state.busy||state.question||!state.session)return;
  const accountId=activeUserId(),sessionId=state.session.session_id;
- state.busy=true;state.activePosition=position;renderGame();
+ state.busy=true;state.activePosition=position;state.focusTarget={type:"question"};renderGame();
  try{
   const q=await call("present_my_educationtile_question",{p_session_id:sessionId,p_position:position});
   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
@@ -184,15 +185,15 @@ async function submitAnswer(){
  if(q.question_type==="Q"){if(!state.answerChoice){state.notice="Choose an answer first.";renderGame();return;}answer={option_id:state.answerChoice};}
  else if(q.question_type==="T"){if(state.answerBoolean===null){state.notice="Choose True or False first.";renderGame();return;}answer={value:state.answerBoolean};}
  else{if(!state.answerText.trim()){state.notice="Enter an answer first.";renderGame();return;}answer={text:state.answerText.trim()};}
- state.busy=true;renderGame();
+ state.busy=true;state.focusTarget={type:"question"};renderGame();
  try{
   const result=await call("submit_my_educationtile_answer",{p_session_id:sessionId,p_position:state.activePosition,p_attempt_token:q.attempt_token,p_answer:answer});
   if(activeUserId()!==accountId||state.session?.session_id!==sessionId)return;
   state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));
   if(tile){tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=result.is_correct?new Date().toISOString():null;delete tile.question;delete tile.attempt_token;}
-  state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};renderGame();
-  await delay(650);state.question=null;state.feedback=null;if(state.view==="educationtile"&&!page.hidden)renderGame();
+  state.feedback={is_correct:result.is_correct,explanation:q.explanation||q.translation_explanation||""};state.focusTarget={type:"question"};renderGame();
+  await delay(650);state.question=null;state.feedback=null;state.focusTarget={type:"firstTile"};if(state.view==="educationtile"&&!page.hidden)renderGame();
   if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
   if(result.is_correct)await resumePendingReplacement(state.session,tile,accountId);
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
