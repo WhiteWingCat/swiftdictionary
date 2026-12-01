@@ -1,0 +1,42 @@
+name: SwiftDictionary U3.2 Targeted Browser Regression
+
+on:
+  push:
+    branches:
+      - perf/u3.2-feature-splitting
+    paths:
+      - "index.html"
+      - "js/**"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "tests/browser/u3-2-feature-loading.spec.js"
+      - ".github/workflows/u3-2-targeted-browser-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-2-targeted-browser-regression
+  cancel-in-progress: true
+
+jobs:
+  targeted-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run U3.2 lazy feature loading browser test
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-2-feature-loading.spec.js --grep "inactive feature runtimes stay off the cold Dictionary path and load once on demand" --config=playwright.config.js --workers=1 --retries=0
