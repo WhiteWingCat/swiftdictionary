@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging and has passed structural, transactional RPC, allowance, language-pair and concurrency checks. Production remains untouched. Phase 3 frontend runtime and Phase 4 reviewed content remain outstanding; no staging preview, merge or deployment has been authorized.
+**Status:** Phase 0 assessment and Phase 1 architecture are complete. Phase 2 backend foundation is complete on SwiftDictionary Indie Staging. Phase 3 frontend implementation is underway on u3.3-phase-3-frontend: Games navigation/hub, EducationTile RPC client, session resume/abandonment, mixed Recent Games and Dashboard Daily History integration are implemented; static CI checks pass. Browser/API end-to-end validation and Phase 4 reviewed content remain outstanding. Production, main, staging preview and deployment remain untouched.
 
 ## 1. Release placement and identity
 
@@ -519,3 +519,44 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Phase 3 frontend/runtime implementation and real client/API/browser testing.
 - Phase 4 reviewed multilingual question-bank production and release. Real approved content must satisfy at least 30 unique questions per Q/T/L/B type for each selected course/translation pair, with content for the selected difficulty.
 - No staging preview, Production migration, main merge or deployment has occurred. Each remains a separate approval gate.
+
+
+## 19. Phase 3 frontend implementation checkpoint (2026-12-01)
+
+**Status: IN PROGRESS — first frontend integration slice committed on a dedicated feature branch.** This is not a staging preview or a completed user-testable release.
+
+### Branch and boundaries
+- Phase 3 branch: u3.3-phase-3-frontend, created from u3.3-phase-2-backend-foundation.
+- Phase 2 staging database remains the only U3.3 database implementation. No new Phase 3 migration or database write was required.
+- Production Supabase, main, Cloudflare Pages and deployment remain untouched.
+- The real approved EducationTile question bank remains empty. The Phase 2 server readiness gate still requires at least 30 approved questions per Q/T/L/B type for each course/translation pair. Therefore a working visual shell does not mean the game can yet start with real content.
+
+### Implemented frontend slice
+- Renamed the existing Flashcards navigation destination to **Games** in English, Simplified Chinese and Malay; the internal route remains backwards-compatible as #flashcards.
+- Added an on-demand Games client runtime loaded after the existing Flashcards runtime through the U3.2 feature loader.
+- Added a Games landing view with Flashcards and EducationTile activity entry points, shared Games allowance summary and mixed Recent Games listing.
+- Preserved the existing Flashcards implementation as an activity within Games; added a return-to-Games affordance and retained the old route.
+- Added EducationTile client calls to the Phase 2 authenticated RPC surface: start, active-session recovery, question presentation, answer submission, replacement, explicit abandonment, completed review and mixed recent history.
+- Q/T/L/B answer payloads are sent to the server with the opaque attempt token. The browser does not receive or calculate answer keys/correctness. R resolution remains server-side.
+- Added the 3 × 3 board, question panel, answer controls, green/red tile states, feedback, result transition, result summary and completed-session review.
+- Correct-tile replacement waits for the server's five-second gate; explicit abandonment calls the uncharged server RPC. Returning to the Games hub preserves the active session for resumption.
+- Added EducationTile entries to Dashboard Daily History and a matching review action. Dashboard allowance/progress presentation now recognises the shared Games bucket instead of presenting Flashcards as a separate daily quota.
+
+### Verification completed
+- Added tests/u3-3-games-runtime.test.cjs covering navigation labels, on-demand loading, authenticated RPC use, answer-token contract, Dashboard history integration and shared Games allowance display.
+- Added CI workflow .github/workflows/u3-3-phase3-frontend.yml.
+- Latest successful workflow run: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46601234565, including node --check games.js, Games integration assertions and JavaScript syntax parsing of inline application scripts.
+- Earlier run 46600759277 failed during the initial test-authoring iteration; corrected test assertions passed in subsequent runs. The latest run is the authoritative result.
+- These are static/syntax/integration-contract checks, **not** browser interaction, real JWT/API or real-question gameplay tests.
+
+### Remaining Phase 3 work
+- Run browser-level tests for Games navigation, Flashcards preservation, education tile selection, answer states, session recovery, explicit abandonment, review flows, Dashboard Daily History and responsive/reduced-motion behaviour.
+- Validate against real staging JWT/API calls using synthetic test accounts and temporary approved content fixtures, without adding real learner content or modifying Production.
+- Complete desktop/mobile animation choreography and accessibility review, including focus return, live announcements, keyboard operation, reduced motion and panel overflow.
+- Verify Flashcards-to-EducationTile switching and the reciprocal shared active-game guard from the browser, including timer/lifecycle cleanup.
+- Verify account switching, sign-out, history deletion and account deletion behaviour for EducationTile-owned records.
+- Confirm mixed Recent Games actions and Dashboard review routes for both Flashcards and EducationTile.
+- Continue with Phase 4 content authoring/review only after frontend integration is sufficiently stable; the empty approved content pool remains a hard playability gate.
+- No staging preview, Production migration, merge or deployment is authorized by this checkpoint.
+
+**Phase 3 implementation branch head at checkpoint:** 7d3182a8b553657ee0f1b487c2abacd98a254413. Later commits should be checked before continuing.
