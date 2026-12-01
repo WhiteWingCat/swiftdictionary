@@ -433,3 +433,47 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - [ ] Owner review of any newly surfaced gameplay/content decision, if required, before it becomes a release blocker.
 
 **Phase 1 completion boundary:** The technical architecture is documented and ready to guide Phase 2 backend foundation and Phase 3 frontend runtime. This does not authorize Production changes, live migrations, merge or deployment. Staging schema writes/previews are to be performed only in the corresponding implementation phase and kept separate from Production.
+
+
+## 17. Phase 2 backend implementation checkpoint (2026-12-01)
+
+**Status: In progress — staging schema and initial RPC foundation applied; runtime verification remains open.**
+
+### Owner authorization and environment boundary
+- Owner approved Phase 2 database implementation on the staging project only.
+- Staging project: ivatvkfrtifgfheeaelj (SwiftDictionary Indie Staging).
+- Production project: pzymiesazmpyvnfvsbsc remains untouched.
+- A focused feature branch u3.3-phase-2-backend-foundation was created from current production main; no application code has yet been committed to it.
+
+### Staging database work completed
+- Added six private tables for versioned Q/T/L/B questions, game sessions, nine board tiles, per-session no-repeat question usage, answer attempts and per-user question exposure.
+- Enabled RLS and revoked direct anon/authenticated table access. Answer keys and accepted typed variants remain in the private question bank.
+- Added authenticated RPCs for Games overview/recent activity, EducationTile start, active-session retrieval, question presentation, answer submission, same-position tile replacement, abandonment and completed-session review.
+- Server validates mode, selected course/translation, minimum content inventory, fixed-mode question eligibility, question identity/revision uniqueness, attempt tokens, Q/T/L/B answers, five-mistake defeat and 10/15/20/100 success targets.
+- R resolves to Q/T/L/B server-side. Question selection tracks per-user exposure and prefers least-served questions; source-mix preference steers served content toward the 80/20 target when eligible inventory exists.
+- Question-pool exhaustion transitions to a technical stop without a completion event or allowance charge.
+- Correct tile replacement is rejected until at least five seconds after its accepted answer.
+- Recent Games is restricted to completed Flashcards sessions and EducationTile wins/losses; EducationTile review is owner-scoped.
+
+### Shared Games allowance
+- Added games plan-limit rows copied from existing flashcard values: Free 3 and Premium 10.
+- Expanded the private allowance ledger and activity-log type constraints.
+- Flashcards and EducationTile completion events retain their original source activity labels but both settle into games.
+- Existing current-window Flashcards ledger usage was copied to games; the legacy flashcard row and all historical activity records were retained.
+- Flashcards allowance reads now resolve to the shared Games bucket through the common usage helper. Existing flashcard plan-limit rows remain for compatibility.
+
+### Reconciliation and verification
+- Initial ledger comparison showed staging at 105 entries and Production at 122; version timestamps and staging-only QA entries differ. No blind migration replay or ledger reset was performed.
+- Ten successful staging migrations are now recorded, bringing staging to 115 entries. One initial migration attempt failed on the existing plan-limit activity-type check; it rolled back, and the corrected migration succeeded.
+- Verified all six EducationTile tables have RLS enabled and no direct SELECT privilege for anon/authenticated. Verified public wrappers are invoker functions with authenticated-only execute; internal functions use fixed empty search paths and explicit authenticated ownership checks. Verified all EducationTile foreign keys are indexed.
+- Supabase advisors show expected INFO findings for private tables with RLS but no policies plus unrelated/pre-existing warnings; no EducationTile unindexed FK remains.
+- Production remains at 122 migrations, latest 20261129112340, unchanged.
+
+### Remaining Phase 2 work
+- Add and commit the exact staging SQL migration sources and focused SQL assertions to the feature branch; keep staging-only differences clearly separated from any future Production migration.
+- Validate all RPCs using an authenticated staging test account and approved fixtures, including replay, stale token, ownership isolation, simultaneous completion, allowance exhaustion, abandonment and technical-stop paths.
+- Confirm the shared allowance notification payload and current-day legacy Flashcards usage are reflected correctly through the client-facing allowance API.
+- Finish a Production-versus-staging function/privilege diff before preparing any Production migration. Production migration remains a later separately approved gate.
+- Phase 3 frontend and Phase 4 reviewed multilingual content are not complete; no staging preview is authorized or claimed.
+
+**Phase 2 checkpoint archive:** docs/conversation-archive/2026-12-01-u3-3-phase-2-backend-foundation.md.
