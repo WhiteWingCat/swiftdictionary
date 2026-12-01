@@ -55,6 +55,7 @@ test("Starting EducationTile abandons and clears an active Flashcards client ses
   assert.match(flashcards, /timerApi\.abandonActiveGame=async/);
   assert.match(flashcards, /state\.phase="idle";state\.notice=""/);
   assert.match(games, /flashcardsApi\.abandonActiveGame\(\{silent:true\}\)/);
+  assert.match(games, /if\(activeUserId\(\)!==accountId\)return/);
   assert.match(games, /flashcardsApi\.deactivate\?\.\(\)/);
   assert.match(mock, /getSessionStatuses/);
 });
