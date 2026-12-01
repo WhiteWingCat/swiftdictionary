@@ -745,7 +745,7 @@
       <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span>Dictionary</span></button>
       <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span>Lessons</span></button>
       <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span>Quiz</span></button>
-      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🗂️</span><span>Flashcards</span></button>
+      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span>Games</span></button>
     </nav>
   </header>
 
@@ -861,7 +861,7 @@
       </section>
     </section>
     <section id="flashcardsPage" class="page-panel" hidden aria-labelledby="flashcardsHeading">
-      <div class="learning-page-heading"><div><h1 id="flashcardsHeading">Flashcards</h1><p class="page-intro">Review vocabulary with focused recall practice.</p></div><button type="button" class="learning-help-button" data-learning-help="flashcards" aria-label="Flashcards introduction and FAQs" title="Introduction and FAQs">?</button></div>
+      <div class="learning-page-heading"><div><h1 id="flashcardsHeading">Games</h1><p class="page-intro">Choose a game and build your language skills through focused practice.</p></div><button type="button" class="learning-help-button" data-learning-help="flashcards" aria-label="Flashcards introduction and FAQs" title="Introduction and FAQs">?</button></div>
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
@@ -2309,9 +2309,9 @@
     function pageLoadingCopy(page) {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
       const pageNames = {
-        en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Flashcards", profile:"Dashboard", preferences:"Preferences" },
-        zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"闪卡", profile:"个人中心", preferences:"偏好设置" },
-        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Kad imbas", profile:"Papan pemuka", preferences:"Tetapan" }
+        en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Games", profile:"Dashboard", preferences:"Preferences" },
+        zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"游戏", profile:"个人中心", preferences:"偏好设置" },
+        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" }
       };
       const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : "content");
       return language === "zh"
