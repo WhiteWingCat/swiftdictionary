@@ -152,6 +152,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
     question_counts:{Q:30,T:30,L:30,B:30},
     difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
   }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
   await page.locator('#gamesHub [data-action="educationtile"]').click();
@@ -167,15 +168,21 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
 
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.locator('[data-position="1"]').click();
+  console.log("U3.3 gameplay: opened Q tile");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
+  console.log("U3.3 gameplay: Q question rendered");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
+  console.log("U3.3 gameplay: Q focus verified");
   await page.locator("[data-exit]").click();
+  console.log("U3.3 gameplay: exited to hub");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Resume EducationTile");
   await page.locator('#gamesHub [data-action="educationtile"]').click();
+  console.log("U3.3 gameplay: resumed session");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   await page.locator('[data-option="a"]').click();
+  console.log("U3.3 gameplay: selected Q answer");
   await page.locator("[data-submit]").click();
   console.log("U3.3 gameplay: Q answer submitted");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
