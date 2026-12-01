@@ -42,15 +42,19 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#flashcardsApp")).toBeVisible();
   await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator("#gamesHub")).toBeHidden();
   // A course/support-language refresh must not reset the Flashcards subview to Games.
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
   await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeHidden();
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeHidden();
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeHidden();
   await expect(page.locator("#flashcardsApp")).toBeHidden();
   await expect(page.locator("#gamesHub h2")).toHaveText("Games");
   await expect.poll(()=>page.evaluate(()=>document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
