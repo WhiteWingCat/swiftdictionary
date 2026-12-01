@@ -44,3 +44,11 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run localized Daily Application rendering regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Application renders nested localized question and option objects as text, not object coercions" --config=playwright.config.js --workers=1 --retries=0
+      - name: Run aggregate-only Daily Application submission regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "signed-in Daily Application submits only aggregate first-try results" --config=playwright.config.js --workers=1 --retries=0
