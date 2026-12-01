@@ -826,3 +826,15 @@ Owner validation now proceeds in the deployed preview; retain PR #29 as draft un
 - No staging rows were changed and Production/main were untouched. Keep PR #29 draft.
 
 See `docs/conversation-archive/2026-12-01-u3-3-phase4-qa-findings.md`.
+
+
+## 29. Restore metadata defect fixed — 2026-12-01
+
+The active-game restore RPC now returns `question_id`, `explanation_learning` and `explanation_translation` for an open question, preserving the preview feedback reference and explanation after refresh. Correct-answer keys remain private and are not added to the payload.
+
+- Staging-only migration: `20261201135025_u33_phase4_restore_preview_feedback_metadata.sql`; ledger version/name verified on `ivatvkfrtifgfheeaelj`.
+- Transactional authenticated RPC integration test extended to assert restoration metadata and absence of answer keys. Full test suite executed against staging and passed; all fixture data rolled back.
+- Post-fix staging bank remains 720 preview/pending, zero approved. Internal private implementation remains inaccessible to anon/authenticated; authenticated access remains through the public RPC wrapper.
+- No production changes. PR #29 remains draft. Confirm a fresh Pages branch deployment and live browser refresh/resume before treating the fix as visually verified.
+
+Detailed archive: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-metadata-fix.md`.
