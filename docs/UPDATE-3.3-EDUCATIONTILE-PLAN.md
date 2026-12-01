@@ -578,15 +578,20 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 ### Follow-up fixes on `u3.3-phase-3-frontend`
 - The EducationTile game now starts with the centered 3 × 3 board only. The question panel is not rendered until a tile is selected; this removes the placeholder panel that previously appeared below the board at game start.
 - Added a mobile-specific question-panel entrance animation that moves downward from behind the board. The existing board dimensions are preserved when the question panel opens, and reduced-motion preferences still disable motion.
+- Constrained long question panels to a scrollable viewport height on desktop and mobile, added safe wrapping for long prompts/answers, and made round/mistake counters polite live regions for assistive technology.
 - Added shared dialog keyboard handling for abandonment, result and review prompts: initial focus, Tab/Shift+Tab focus containment, Escape handling where dismissal is safe, and focus restoration/return after closing.
 - Corrected Dashboard allowance helper copy to describe the shared Games allowance rather than Flashcards alone.
 - Extended the mock adapter so completed EducationTile wins/losses appear in Recent Games and consume one shared Games allowance use. This is test-only behaviour; it does not change staging or Production allowance data.
+- Switching from an active EducationTile session into Flashcards now calls the uncharged EducationTile abandonment RPC and clears pending client replacement state.
+- Switching from an active Flashcards game into EducationTile now calls a new `SwiftDictionaryFlashcards.abandonActiveGame()` API. It stops local timers, clears active client-game state, calls the uncharged Flashcards abandonment RPC and refreshes Flashcards data before EducationTile starts; the server-side reciprocal guard remains the fallback for stale clients.
 
 ### Expanded verification coverage authored
 - Static runtime assertions now check the board-only start state, mobile panel animation and dialog keyboard-focus handling.
 - Playwright Games tests now assert that no question panel appears before selection and that the mobile board retains its dimensions when a question opens.
 - The simulated five-mistake path now checks the Game Over/result prompt, keyboard focus/activation, completed Recent Games entry and one-time shared Games allowance settlement.
 - Added a simulated ten-round victory path that checks the victory summary, completed Recent Games entry and shared Games allowance settlement.
+- Added an abandonment-dialog browser test for initial focus, Shift+Tab/Tab containment, Escape cancellation, uncharged confirmation and automatic abandonment when switching to Flashcards.
+- Added a reciprocal Flashcards browser regression: start Flashcards, switch to EducationTile, verify the Flashcards session and local timer are abandoned, then switch back and verify EducationTile is abandoned without charging either game.
 - The workflow concurrency setting is now `cancel-in-progress: false` so subsequent branch pushes do not cancel the longer frontend regression run.
 
 ### Verification status and boundaries
@@ -605,6 +610,6 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Validate authenticated staging JWT/API behaviour with a synthetic account and temporary test content if a safe staging sign-in path is available. Keep all fixtures synthetic and remove them after testing. The current connector does not provide a dedicated Auth-user/token administration action, so do not claim this validation has been completed.
 - Keep EducationTile start disabled for every language pair/difficulty until the real approved question bank satisfies the owner-approved content gate. Phase 4 content authoring/review remains a separate phase.
 
-**Latest frontend branch commit recorded in this checkpoint:** `220078f47450b5d07d7ef1c60f690dc93a0d4554`.
+**Latest frontend branch commit recorded in this checkpoint:** `59e8a1cae4c418d03e57b1b8717e9f9776c7b2e2`.
 
 **Authorization boundary:** Phase 3 implementation is approved. This does not authorize a staging preview, Production migration, main merge or deployment. Obtain separate approval before any of those release actions.
