@@ -1,0 +1,3310 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u33-et-en-zh-0.1",
+  "learning_language_code": "en",
+  "translation_language_code": "zh",
+  "notes": "First EducationTile English→Chinese content authoring batch. 96 EducationTile-original items plus 24 source-attributed approved Quiz reuse candidates. Every row remains pending review; this pack is not approved for import or runtime use.",
+  "questions": [
+    {
+      "question_id": "et-en-zh-reuse-quiz-beginner-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct verb: Everyone can ___ a mistake when they are tired.",
+      "prompt_translation": "选择正确的动词：人们疲倦时都可能___错误。",
+      "explanation_learning": "The standard collocation is “make a mistake.”",
+      "explanation_translation": "标准搭配是 make a mistake，意思是“犯错误”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "做"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "拿／采取"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "犯／造成"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "有"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-beginner-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase means to stop working briefly and rest?",
+      "prompt_translation": "哪个短语表示暂时停止工作并休息？",
+      "explanation_learning": "“Take a break” is the natural expression for resting briefly.",
+      "explanation_translation": "take a break 是表示短暂休息的自然表达。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make a break",
+          "translation_text": "制作一个休息"
+        },
+        {
+          "id": "b",
+          "learning_text": "do a break",
+          "translation_text": "做一个休息"
+        },
+        {
+          "id": "c",
+          "learning_text": "take a break",
+          "translation_text": "休息一下"
+        },
+        {
+          "id": "d",
+          "learning_text": "hold a break",
+          "translation_text": "进行一次休息"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-beginner-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase is commonly used to say that you eat the morning meal?",
+      "prompt_translation": "哪个短语通常用来表示吃早饭？",
+      "explanation_learning": "“Have breakfast” is the usual expression for eating the morning meal.",
+      "explanation_translation": "have breakfast 是表示吃早餐的常用表达。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make breakfast",
+          "translation_text": "制作早餐"
+        },
+        {
+          "id": "b",
+          "learning_text": "have breakfast",
+          "translation_text": "吃早餐"
+        },
+        {
+          "id": "c",
+          "learning_text": "do breakfast",
+          "translation_text": "做早餐"
+        },
+        {
+          "id": "d",
+          "learning_text": "cook breakfast",
+          "translation_text": "烹制早餐"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-beginner-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the sentence: I ___ my homework after dinner.",
+      "prompt_translation": "完成句子：我晚饭后___作业。",
+      "explanation_learning": "The usual collocation is “do homework.”",
+      "explanation_translation": "do homework 是“做作业”的常用搭配。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make",
+          "translation_text": "制作"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "拿"
+        },
+        {
+          "id": "c",
+          "learning_text": "do",
+          "translation_text": "做"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "拥有"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-intermediate-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The new training programme should help employees ___ progress in their communication skills.",
+      "prompt_translation": "新的培训计划应该帮助员工在沟通技巧方面取得进步。",
+      "explanation_learning": "The standard collocation is “make progress.”",
+      "explanation_translation": "make progress 是“取得进步”的固定搭配。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "做"
+        },
+        {
+          "id": "b",
+          "learning_text": "take",
+          "translation_text": "拿"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "取得／制造"
+        },
+        {
+          "id": "d",
+          "learning_text": "have",
+          "translation_text": "拥有"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-intermediate-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The outdoor event was canceled because of ___ rain.",
+      "prompt_translation": "由于下大雨，户外活动被取消了。",
+      "explanation_learning": "“Heavy rain” is the natural collocation.",
+      "explanation_translation": "heavy rain 是表示“大雨”的自然搭配。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "heavy",
+          "translation_text": "大的／猛烈的"
+        },
+        {
+          "id": "b",
+          "learning_text": "powerful",
+          "translation_text": "强大的"
+        },
+        {
+          "id": "c",
+          "learning_text": "thick",
+          "translation_text": "厚的"
+        },
+        {
+          "id": "d",
+          "learning_text": "solid",
+          "translation_text": "坚固的"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-intermediate-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which verb means to complete work by the required date: ___ the deadline?",
+      "prompt_translation": "哪个动词表示在规定日期前完成工作：___ 截止日期？",
+      "explanation_learning": "“Meet a deadline” means to finish by the required time.",
+      "explanation_translation": "meet a deadline 表示在规定时间前完成任务。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "meet",
+          "translation_text": "达到／满足"
+        },
+        {
+          "id": "b",
+          "learning_text": "miss",
+          "translation_text": "错过"
+        },
+        {
+          "id": "c",
+          "learning_text": "extend",
+          "translation_text": "延长"
+        },
+        {
+          "id": "d",
+          "learning_text": "cancel",
+          "translation_text": "取消"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-intermediate-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "During the meeting, Maya ___ an important issue about customer support.",
+      "prompt_translation": "会议期间，Maya提出了一个有关客户支持的重要问题。",
+      "explanation_learning": "“Raise an issue” means to bring a matter to people's attention.",
+      "explanation_translation": "raise an issue 表示提出某个问题供大家讨论。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "raised",
+          "translation_text": "提出"
+        },
+        {
+          "id": "b",
+          "learning_text": "rose",
+          "translation_text": "上升"
+        },
+        {
+          "id": "c",
+          "learning_text": "grew",
+          "translation_text": "成长／增长"
+        },
+        {
+          "id": "d",
+          "learning_text": "lifted",
+          "translation_text": "举起"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-advanced-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which verb most appropriately hedges this claim? “The initial results ___ that the new process may reduce delays.”",
+      "prompt_translation": "哪个动词最适合用来谨慎表达这一主张？“初步结果___新流程可能减少延误。”",
+      "explanation_learning": "“Suggest” presents a cautious interpretation rather than a conclusive claim.",
+      "explanation_translation": "suggest 表示谨慎地提出可能性，不代表已经得出确定结论。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "prove",
+          "translation_text": "证明"
+        },
+        {
+          "id": "b",
+          "learning_text": "suggest",
+          "translation_text": "表明／暗示"
+        },
+        {
+          "id": "c",
+          "learning_text": "guarantee",
+          "translation_text": "保证"
+        },
+        {
+          "id": "d",
+          "learning_text": "establish",
+          "translation_text": "确立／证实"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-advanced-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the cautious statement: The difference may be ___ to variation in the sample.",
+      "prompt_translation": "补全谨慎表达：这种差异可能___样本中的变化。",
+      "explanation_learning": "“Partly attributable to” expresses a possible partial cause without overstating certainty.",
+      "explanation_translation": "partly attributable to 表示某种可能的部分原因，语气较为谨慎。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "certainly due",
+          "translation_text": "肯定由于"
+        },
+        {
+          "id": "b",
+          "learning_text": "entirely caused",
+          "translation_text": "完全由……造成"
+        },
+        {
+          "id": "c",
+          "learning_text": "partly attributable",
+          "translation_text": "部分归因于"
+        },
+        {
+          "id": "d",
+          "learning_text": "undeniably explained",
+          "translation_text": "无可否认地解释"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-advanced-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Given the limited sample size, the findings should be interpreted ___.",
+      "prompt_translation": "鉴于样本量有限，应当___地解读这些发现。",
+      "explanation_learning": "A limited sample calls for cautious interpretation.",
+      "explanation_translation": "样本量有限时，应谨慎解读研究结果。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "universally",
+          "translation_text": "普遍地"
+        },
+        {
+          "id": "b",
+          "learning_text": "cautiously",
+          "translation_text": "谨慎地"
+        },
+        {
+          "id": "c",
+          "learning_text": "conclusively",
+          "translation_text": "决定性地"
+        },
+        {
+          "id": "d",
+          "learning_text": "literally",
+          "translation_text": "按字面地"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-reuse-quiz-advanced-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The observed pattern is ___ with previous studies, although the methods differ.",
+      "prompt_translation": "观察到的模式与以往研究___，尽管研究方法有所不同。",
+      "explanation_learning": "“Consistent with” means compatible with or in agreement with earlier findings.",
+      "explanation_translation": "consistent with 表示与先前的研究结果相符。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "identical",
+          "translation_text": "完全相同"
+        },
+        {
+          "id": "b",
+          "learning_text": "conclusive",
+          "translation_text": "结论性的"
+        },
+        {
+          "id": "c",
+          "learning_text": "consistent",
+          "translation_text": "一致／相符"
+        },
+        {
+          "id": "d",
+          "learning_text": "guaranteed",
+          "translation_text": "有保证的"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-beg-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In the present simple, the third-person singular form of “travel” is {{blank}}.",
+      "prompt_translation": "英语动词“travel”在一般现在时与第三人称单数主语搭配时，形式是{{blank}}。",
+      "explanation_learning": "In the present simple, add -s to most verbs with he, she or it.",
+      "explanation_translation": "一般现在时中，he、she 或 it 作主语时，大多数动词加 -s。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "travels"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-beg-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "After the auxiliary “does”, the base form of “goes” is {{blank}}.",
+      "prompt_translation": "助动词“does”后面应使用动词原形；“goes”的原形是{{blank}}。",
+      "explanation_learning": "The auxiliary does carries the tense and the main verb stays in its base form.",
+      "explanation_translation": "助动词 does 已体现时态，因此后面的主要动词使用原形。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "go"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-beg-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The shop {{blank}} at nine every morning.",
+      "prompt_translation": "这家商店每天早上九点{{blank}}。",
+      "explanation_learning": "The singular subject “the shop” takes the -s form in the present simple.",
+      "explanation_translation": "单数主语 the shop 在一般现在时中搭配动词的 -s 形式。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "opens"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-beg-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "She usually {{blank}} tea in the evening.",
+      "prompt_translation": "她通常在晚上{{blank}}茶。",
+      "explanation_learning": "Use drinks with the third-person singular subject she.",
+      "explanation_translation": "主语 she 是第三人称单数，因此使用 drinks。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "drinks"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-int-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "By the time we arrived, the film {{blank}} already started.",
+      "prompt_translation": "我们到达时，电影已经{{blank}}了。",
+      "explanation_learning": "The past perfect marks the earlier of two past events.",
+      "explanation_translation": "过去完成时用于表示两个过去动作中较早发生的动作。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-int-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "She has worked at this company {{blank}} 2021.",
+      "prompt_translation": "她从2021年{{blank}}在这家公司工作。",
+      "explanation_learning": "Use since with the starting point of a period of time.",
+      "explanation_translation": "since 后接一段时间的起点。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "since"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-int-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "I {{blank}} never visited Penang before last year.",
+      "prompt_translation": "去年以前我从未{{blank}}过槟城。",
+      "explanation_learning": "The past perfect describes an experience before a past reference point.",
+      "explanation_translation": "过去完成时表示在过去某个时间点之前已有的经历。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-int-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "They have lived here {{blank}} five years.",
+      "prompt_translation": "他们已经在这里住了{{blank}}年。",
+      "explanation_learning": "Use for with a duration, such as five years.",
+      "explanation_translation": "for 后接持续时间，例如 five years。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "for"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-adv-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Rarely {{blank}} we see such a careful analysis of the evidence.",
+      "prompt_translation": "我们很少{{blank}}到对证据进行如此细致的分析。",
+      "explanation_learning": "A negative or limiting adverb at the beginning triggers subject–auxiliary inversion.",
+      "explanation_translation": "否定或限制性副词置于句首时，通常需要主语与助动词倒装。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "do"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-adv-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Under no circumstances {{blank}} confidential files be shared outside the team.",
+      "prompt_translation": "在任何情况下，都{{blank}}将机密文件分享给团队以外的人。",
+      "explanation_learning": "The phrase under no circumstances requires an inverted modal construction.",
+      "explanation_translation": "under no circumstances 表示强烈否定，后面使用倒装的情态动词结构。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "should"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-adv-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Only after checking every figure {{blank}} the analyst publish the report.",
+      "prompt_translation": "分析员只有核对完所有数字后才{{blank}}报告。",
+      "explanation_learning": "Only after at the beginning places emphasis on the condition and triggers inversion.",
+      "explanation_translation": "Only after 置于句首强调条件时，主句需要倒装。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "did"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-reuse-u31-en-adv-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Not until the final chapter {{blank}} the reader understand the title.",
+      "prompt_translation": "直到最后一章，读者才{{blank}}标题的含义。",
+      "explanation_learning": "Not until at the beginning triggers inversion in the main clause; the singular subject takes does.",
+      "explanation_translation": "Not until 置于句首时主句倒装；单数主语使用 does。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "does"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-q-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word completes the phrase “a ___ of water”?",
+      "prompt_translation": "哪个词可以正确补全短语“a ___ of water”？",
+      "explanation_learning": "A glass is a common container measure for water.",
+      "explanation_translation": "glass 是表示一杯水的常用量词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "glass",
+          "translation_text": "一杯"
+        },
+        {
+          "id": "b",
+          "learning_text": "slice",
+          "translation_text": "一片"
+        },
+        {
+          "id": "c",
+          "learning_text": "bunch",
+          "translation_text": "一束"
+        },
+        {
+          "id": "d",
+          "learning_text": "piece",
+          "translation_text": "一块"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct article: She adopted ___ cat from the shelter.",
+      "prompt_translation": "选择正确的冠词：她从收容所领养了___猫。",
+      "explanation_learning": "Use a before a singular countable noun beginning with a consonant sound.",
+      "explanation_translation": "单数可数名词以辅音音素开头时，通常使用 a。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "一只"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "一只"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "那只"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "不需要冠词"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses the plural form correctly?",
+      "prompt_translation": "哪一个句子正确使用了复数形式？",
+      "explanation_learning": "The plural of child is children.",
+      "explanation_translation": "child 的复数形式是 children。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Two child are playing.",
+          "translation_text": "两个孩子正在玩。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Two children are playing.",
+          "translation_text": "两个孩子正在玩。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Two childs are playing.",
+          "translation_text": "两个孩子正在玩。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Two childrens are playing.",
+          "translation_text": "两个孩子正在玩。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct preposition: The keys are ___ the table.",
+      "prompt_translation": "选择正确的介词：钥匙在桌子___。",
+      "explanation_learning": "Use on for something resting on a surface.",
+      "explanation_translation": "物品位于某个表面上时使用 on。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "on",
+          "translation_text": "上面"
+        },
+        {
+          "id": "b",
+          "learning_text": "at",
+          "translation_text": "在（地点）"
+        },
+        {
+          "id": "c",
+          "learning_text": "to",
+          "translation_text": "到"
+        },
+        {
+          "id": "d",
+          "learning_text": "from",
+          "translation_text": "来自"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word is the opposite of “borrow”?",
+      "prompt_translation": "哪个词是 borrow（借入）的反义词？",
+      "explanation_learning": "Borrow means receive temporarily; lend means give temporarily.",
+      "explanation_translation": "borrow 表示暂时借入；lend 表示暂时借出。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "lend",
+          "translation_text": "借出"
+        },
+        {
+          "id": "b",
+          "learning_text": "keep",
+          "translation_text": "保留"
+        },
+        {
+          "id": "c",
+          "learning_text": "hold",
+          "translation_text": "拿着"
+        },
+        {
+          "id": "d",
+          "learning_text": "owe",
+          "translation_text": "欠"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: They ___ football every Saturday.",
+      "prompt_translation": "选择正确的形式：他们每个星期六都___足球。",
+      "explanation_learning": "The plural subject they takes the base form play in the present simple.",
+      "explanation_translation": "复数主语 they 在一般现在时中使用动词原形 play。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "plays",
+          "translation_text": "踢（单数）"
+        },
+        {
+          "id": "b",
+          "learning_text": "play",
+          "translation_text": "踢"
+        },
+        {
+          "id": "c",
+          "learning_text": "playing",
+          "translation_text": "正在踢"
+        },
+        {
+          "id": "d",
+          "learning_text": "played",
+          "translation_text": "踢了"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase is a polite request?",
+      "prompt_translation": "哪一个短语属于礼貌请求？",
+      "explanation_learning": "Could you…? with please is a polite request form.",
+      "explanation_translation": "Could you…? 加上 please 是礼貌请求的表达方式。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Give me that.",
+          "translation_text": "把那个给我。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Could you pass that, please?",
+          "translation_text": "你可以把那个递给我吗？"
+        },
+        {
+          "id": "c",
+          "learning_text": "You must pass that.",
+          "translation_text": "你必须递那个。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Pass it now.",
+          "translation_text": "现在递过来。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct comparative: This route is ___ than the old one.",
+      "prompt_translation": "选择正确的比较级：这条路线比旧路线___。",
+      "explanation_learning": "Short forms the comparative shorter by adding -er.",
+      "explanation_translation": "short 的比较级是 shorter。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "short",
+          "translation_text": "短"
+        },
+        {
+          "id": "b",
+          "learning_text": "shorter",
+          "translation_text": "更短"
+        },
+        {
+          "id": "c",
+          "learning_text": "shortest",
+          "translation_text": "最短"
+        },
+        {
+          "id": "d",
+          "learning_text": "more short",
+          "translation_text": "更短"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence correctly reports a past event?",
+      "prompt_translation": "哪一个句子正确描述过去发生的事情？",
+      "explanation_learning": "Yesterday signals the past, so use the past form visited.",
+      "explanation_translation": "yesterday 表示过去时间，因此使用过去式 visited。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We visit the museum yesterday.",
+          "translation_text": "我们昨天参观博物馆。"
+        },
+        {
+          "id": "b",
+          "learning_text": "We visited the museum yesterday.",
+          "translation_text": "我们昨天参观了博物馆。"
+        },
+        {
+          "id": "c",
+          "learning_text": "We visiting the museum yesterday.",
+          "translation_text": "我们昨天正在参观博物馆。"
+        },
+        {
+          "id": "d",
+          "learning_text": "We visits the museum yesterday.",
+          "translation_text": "我们昨天参观博物馆。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best connector: I was tired, ___ I finished the assignment.",
+      "prompt_translation": "选择最合适的连接词：我很累，___我还是完成了作业。",
+      "explanation_learning": "But introduces a contrast between being tired and finishing the work.",
+      "explanation_translation": "but 用来表达疲倦与完成作业之间的转折。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "but",
+          "translation_text": "但是"
+        },
+        {
+          "id": "b",
+          "learning_text": "because",
+          "translation_text": "因为"
+        },
+        {
+          "id": "c",
+          "learning_text": "unless",
+          "translation_text": "除非"
+        },
+        {
+          "id": "d",
+          "learning_text": "therefore",
+          "translation_text": "因此"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses “used to” correctly?",
+      "prompt_translation": "哪一个句子正确使用 used to？",
+      "explanation_learning": "Used to + base verb describes a past habit or state that has changed.",
+      "explanation_translation": "used to + 动词原形用于描述过去的习惯或状态。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I use to walk here as a child.",
+          "translation_text": "我小时候常走这里。"
+        },
+        {
+          "id": "b",
+          "learning_text": "I used to walk here as a child.",
+          "translation_text": "我小时候常走这里。"
+        },
+        {
+          "id": "c",
+          "learning_text": "I am used walk here as a child.",
+          "translation_text": "我小时候常走这里。"
+        },
+        {
+          "id": "d",
+          "learning_text": "I used walking here as a child.",
+          "translation_text": "我小时候常走这里。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct relative pronoun: The woman ___ called you is my lecturer.",
+      "prompt_translation": "选择正确的关系代词：给你打电话的那位女士是我的讲师。",
+      "explanation_learning": "Who refers to a person acting as the subject of the relative clause.",
+      "explanation_translation": "who 指代关系从句中作主语的人。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "which",
+          "translation_text": "哪一个"
+        },
+        {
+          "id": "b",
+          "learning_text": "who",
+          "translation_text": "谁"
+        },
+        {
+          "id": "c",
+          "learning_text": "where",
+          "translation_text": "哪里"
+        },
+        {
+          "id": "d",
+          "learning_text": "whose",
+          "translation_text": "谁的"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-13",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase means “to postpone”?",
+      "prompt_translation": "哪个短语表示“延期”？",
+      "explanation_learning": "Put off means arrange something for a later time.",
+      "explanation_translation": "put off 表示把某事安排到较晚的时间。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "put off",
+          "translation_text": "推迟"
+        },
+        {
+          "id": "b",
+          "learning_text": "look after",
+          "translation_text": "照顾"
+        },
+        {
+          "id": "c",
+          "learning_text": "run into",
+          "translation_text": "偶遇"
+        },
+        {
+          "id": "d",
+          "learning_text": "carry on",
+          "translation_text": "继续"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-q-14",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct conditional: If it rains, we ___ indoors.",
+      "prompt_translation": "选择正确的条件句：如果下雨，我们就___在室内。",
+      "explanation_learning": "A likely future condition commonly uses present simple in the if-clause and will in the result.",
+      "explanation_translation": "表示可能发生的未来条件时，if 从句常用一般现在时，结果句用 will。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "stay",
+          "translation_text": "待"
+        },
+        {
+          "id": "b",
+          "learning_text": "will stay",
+          "translation_text": "将待"
+        },
+        {
+          "id": "c",
+          "learning_text": "stayed",
+          "translation_text": "待过"
+        },
+        {
+          "id": "d",
+          "learning_text": "would stayed",
+          "translation_text": "会待"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-15",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence is grammatically correct?",
+      "prompt_translation": "哪一个句子符合语法？",
+      "explanation_learning": "In formal standard English, neither is treated as singular here.",
+      "explanation_translation": "在标准正式英语中，此处 neither 通常按单数处理。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Neither of the answers are correct.",
+          "translation_text": "两个答案都不正确。"
+        },
+        {
+          "id": "b",
+          "learning_text": "Neither of the answers is correct.",
+          "translation_text": "两个答案都不正确。"
+        },
+        {
+          "id": "c",
+          "learning_text": "Neither answers is correct.",
+          "translation_text": "两个答案都不正确。"
+        },
+        {
+          "id": "d",
+          "learning_text": "Neither of answers are correct.",
+          "translation_text": "两个答案都不正确。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-16",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the most precise word: The report was ___, so the team could act without delay.",
+      "prompt_translation": "选择最准确的词：报告内容___，因此团队能够立即采取行动。",
+      "explanation_learning": "Concise means brief while still giving the necessary information.",
+      "explanation_translation": "concise 表示简明扼要，同时保留必要信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ambiguous",
+          "translation_text": "含糊的"
+        },
+        {
+          "id": "b",
+          "learning_text": "concise",
+          "translation_text": "简明的"
+        },
+        {
+          "id": "c",
+          "learning_text": "irrelevant",
+          "translation_text": "无关的"
+        },
+        {
+          "id": "d",
+          "learning_text": "redundant",
+          "translation_text": "多余的"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-17",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence correctly uses the subjunctive after a formal recommendation?",
+      "prompt_translation": "哪一个句子在正式建议后正确使用虚拟语气？",
+      "explanation_learning": "The mandative subjunctive uses the base verb after recommend that.",
+      "explanation_translation": "recommend that 后的要求或建议从句可使用动词原形。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We recommend that he attends.",
+          "translation_text": "我们建议他出席。"
+        },
+        {
+          "id": "b",
+          "learning_text": "We recommend that he attend.",
+          "translation_text": "我们建议他出席。"
+        },
+        {
+          "id": "c",
+          "learning_text": "We recommend that he attending.",
+          "translation_text": "我们建议他出席。"
+        },
+        {
+          "id": "d",
+          "learning_text": "We recommend that he attended.",
+          "translation_text": "我们建议他出席。"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-zh-q-18",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best transition to show a limitation: The method is efficient; ___, it requires specialist equipment.",
+      "prompt_translation": "选择最合适的转折衔接词：该方法效率高；___，它需要专用设备。",
+      "explanation_learning": "Nevertheless signals a contrast or limitation.",
+      "explanation_translation": "nevertheless 表示转折或限制。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "nevertheless",
+          "translation_text": "尽管如此"
+        },
+        {
+          "id": "b",
+          "learning_text": "for example",
+          "translation_text": "例如"
+        },
+        {
+          "id": "c",
+          "learning_text": "similarly",
+          "translation_text": "同样地"
+        },
+        {
+          "id": "d",
+          "learning_text": "as a result",
+          "translation_text": "因此"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-zh-b-01",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "until 表示某个动作持续到一个时间点。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "We waited at the station {{blank}} the train arrived.",
+      "prompt_translation": "我们在车站等到火车{{blank}}。",
+      "explanation_learning": "Use until for an action that continues up to a point in time.",
+      "explanation_translation": "Use until for an action that continues up to a point in time.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "until"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-02",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "物品放在某个表面上时使用 on。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Please put the books {{blank}} the shelf.",
+      "prompt_translation": "请把书放在架子{{blank}}。",
+      "explanation_learning": "Use on when an object rests on a surface.",
+      "explanation_translation": "Use on when an object rests on a surface.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "on"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-03",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "interested 后面接介词 in。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "My brother is interested {{blank}} learning Japanese.",
+      "prompt_translation": "我哥哥对学习日语{{blank}}兴趣。",
+      "explanation_learning": "The adjective interested is followed by in.",
+      "explanation_translation": "The adjective interested is followed by in.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "in"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-04",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "复数名词 messages 搭配 are。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "There {{blank}} two messages in your inbox.",
+      "prompt_translation": "你的收件箱里{{blank}}两条信息。",
+      "explanation_learning": "Use are with the plural noun messages.",
+      "explanation_translation": "Use are with the plural noun messages.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "are"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-05",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "具体钟点前使用 at。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The meeting starts {{blank}} 9.30 a.m.",
+      "prompt_translation": "会议于上午九点半{{blank}}开始。",
+      "explanation_learning": "Use at for a precise clock time.",
+      "explanation_translation": "Use at for a precise clock time.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "at"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-06",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "since 引出一段时间的起点。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "She has lived in Johor Bahru {{blank}} 2020.",
+      "prompt_translation": "她从2020年{{blank}}住在新山。",
+      "explanation_learning": "Since introduces the starting point of a period.",
+      "explanation_translation": "Since introduces the starting point of a period.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "since"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-07",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "manage 后接带 to 的不定式。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Although the task was difficult, they managed {{blank}} finish it.",
+      "prompt_translation": "虽然任务很困难，他们还是设法{{blank}}完成。",
+      "explanation_learning": "Manage is followed by a to-infinitive.",
+      "explanation_translation": "Manage is followed by a to-infinitive.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-08",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "by 表示截止期限，即不迟于星期五。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The manager asked us to submit the form {{blank}} Friday.",
+      "prompt_translation": "经理要求我们最迟在星期五{{blank}}交表格。",
+      "explanation_learning": "By gives a deadline: no later than Friday.",
+      "explanation_translation": "By gives a deadline: no later than Friday.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "by"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-09",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "第二条件句的 if 从句使用过去式形式。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "If I {{blank}} more time, I would revise the final section.",
+      "prompt_translation": "如果我有更多时间，我就会修改最后一部分。",
+      "explanation_learning": "The second conditional uses a past form in the if-clause.",
+      "explanation_translation": "The second conditional uses a past form in the if-clause.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-10",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "which 可引导补充说明事物的非限定性关系从句。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The article, {{blank}} was published yesterday, explains the new policy.",
+      "prompt_translation": "这篇昨天发表的文章解释了新政策。",
+      "explanation_learning": "Which introduces a non-defining relative clause about a thing.",
+      "explanation_translation": "Which introduces a non-defining relative clause about a thing.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "which"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-11",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "support 表示为结论提供证据。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The evidence was not strong enough to {{blank}} the conclusion.",
+      "prompt_translation": "证据不足以{{blank}}这个结论。",
+      "explanation_learning": "Support means provide evidence for a conclusion.",
+      "explanation_translation": "Support means provide evidence for a conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "support"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-12",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "before 表示完成时间早于截止日期。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The team completed the review {{blank}} the agreed deadline.",
+      "prompt_translation": "团队在约定的截止日期{{blank}}完成了审查。",
+      "explanation_learning": "Before indicates that completion happened earlier than the deadline.",
+      "explanation_translation": "Before indicates that completion happened earlier than the deadline.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "before"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-13",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "倒装的第三条件句描述与实际不同的过去结果。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Had the warning been clearer, fewer users {{blank}} made the same mistake.",
+      "prompt_translation": "如果警告更清楚，犯同样错误的用户就会更少。",
+      "explanation_learning": "This inverted third conditional describes a different past result.",
+      "explanation_translation": "This inverted third conditional describes a different past result.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "would have"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-14",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "provided that 引出条件；主语 costs 是复数，搭配 remain。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The proposal is viable, provided that the costs {{blank}} within the approved budget.",
+      "prompt_translation": "只要成本{{blank}}在批准的预算内，这项提案就是可行的。",
+      "explanation_learning": "Provided that introduces a condition; remain agrees with the plural subject costs.",
+      "explanation_translation": "Provided that introduces a condition; remain agrees with the plural subject costs.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "remain"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-15",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "固定搭配是 no sooner…than。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "No sooner had the discussion begun {{blank}} the fire alarm sounded.",
+      "prompt_translation": "讨论刚开始，火警就响了。",
+      "explanation_learning": "The fixed correlative structure is no sooner…than.",
+      "explanation_translation": "The fixed correlative structure is no sooner…than.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "than"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-16",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "until 表示暂定状态可能改变之前的时间范围。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The findings should be treated as provisional {{blank}} further evidence becomes available.",
+      "prompt_translation": "在获得更多证据{{blank}}，这些发现应被视为暂定。",
+      "explanation_learning": "Until marks the point at which the provisional status may change.",
+      "explanation_translation": "Until marks the point at which the provisional status may change.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "until"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-17",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "not because…but because 用来对比真正的原因。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The committee postponed the vote, not because the proposal lacked merit, {{blank}} because two members were absent.",
+      "prompt_translation": "委员会推迟了投票，并非因为提案缺乏价值，{{blank}}因为有两名成员缺席。",
+      "explanation_learning": "The paired construction not because…but because contrasts the actual reason.",
+      "explanation_translation": "The paired construction not because…but because contrasts the actual reason.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "but"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-b-18",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "without 后接动名词，表示不伴随某个动作。",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The revised guidance is intended to clarify the process {{blank}} restricting reasonable flexibility.",
+      "prompt_translation": "修订后的指引旨在澄清流程，同时不{{blank}}合理的灵活性。",
+      "explanation_learning": "Without + gerund expresses the absence of an accompanying action.",
+      "explanation_translation": "Without + gerund expresses the absence of an accompanying action.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "without"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-t-01",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A complete English sentence normally needs a subject and a finite verb.",
+      "prompt_translation": "完整的英语句子通常需要主语和限定动词。",
+      "explanation_learning": "A standard independent clause normally contains a subject and a finite verb.",
+      "explanation_translation": "标准独立分句通常包含主语和限定动词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-02",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “children” is the plural form of “child”.",
+      "prompt_translation": "children 是 child 的复数形式。",
+      "explanation_learning": "Children is an irregular plural form of child.",
+      "explanation_translation": "children 是 child 的不规则复数形式。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-03",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In the present simple, “she walk” is grammatically correct.",
+      "prompt_translation": "在一般现在时中，she walk 符合语法。",
+      "explanation_learning": "A third-person singular subject normally takes walks, not walk.",
+      "explanation_translation": "第三人称单数主语通常搭配 walks，而不是 walk。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-04",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The adjective usually comes before the noun in “a quiet room”.",
+      "prompt_translation": "在 a quiet room 中，形容词通常位于名词之前。",
+      "explanation_learning": "Quiet describes room and appears before the noun.",
+      "explanation_translation": "quiet 修饰 room，并位于名词之前。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-05",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“An” is used before every word beginning with the letter h.",
+      "prompt_translation": "所有以字母 h 开头的单词前都使用 an。",
+      "explanation_learning": "Article choice depends on the initial sound, not simply the first letter.",
+      "explanation_translation": "冠词取决于开头的发音，而不只是首字母。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-06",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Went” is the past tense of “go”.",
+      "prompt_translation": "went 是 go 的过去式。",
+      "explanation_learning": "Go has the irregular past form went.",
+      "explanation_translation": "go 的不规则过去式是 went。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-07",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The preposition “at” is commonly used with exact clock times.",
+      "prompt_translation": "介词 at 通常用于具体钟点。",
+      "explanation_learning": "We say at 7.30 or at noon.",
+      "explanation_translation": "我们说 at 7.30 或 at noon。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-08",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“More easier” is the standard comparative form of “easy”.",
+      "prompt_translation": "more easier 是 easy 的标准比较级。",
+      "explanation_learning": "The standard comparative is easier; do not add more as well.",
+      "explanation_translation": "标准比较级是 easier，不需要同时加 more。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-09",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Their” and “there” have the same meaning.",
+      "prompt_translation": "their 和 there 的意思相同。",
+      "explanation_learning": "Their is possessive; there refers to a place or introduces existence.",
+      "explanation_translation": "their 表示所属；there 表示地点或用于引出存在。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-10",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A question with “does” normally uses the base form of the main verb.",
+      "prompt_translation": "使用 does 构成疑问句时，主要动词通常使用原形。",
+      "explanation_learning": "Does she work? is correct; does she works? is not.",
+      "explanation_translation": "Does she work? 正确；does she works? 不正确。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-11",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The present perfect is formed with have or has plus a past participle.",
+      "prompt_translation": "现在完成时由 have 或 has 加过去分词构成。",
+      "explanation_learning": "The structure is have/has + past participle.",
+      "explanation_translation": "结构是 have/has + 过去分词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-12",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Since” normally introduces a starting point, while “for” introduces a duration.",
+      "prompt_translation": "since 通常引出起点，而 for 引出持续时间。",
+      "explanation_learning": "Since Monday gives a starting point; for three days gives a duration.",
+      "explanation_translation": "since Monday 表示起点；for three days 表示持续时间。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-13",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A defining relative clause identifies which person or thing is meant.",
+      "prompt_translation": "限定性关系从句用于说明所指的是哪一个人或事物。",
+      "explanation_learning": "It supplies information needed to identify the noun.",
+      "explanation_translation": "它提供识别该名词所需的信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-14",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The passive voice always requires the verb “be” followed by a past participle.",
+      "prompt_translation": "被动语态总是需要 be 动词加过去分词。",
+      "explanation_learning": "A standard English passive construction uses a form of be plus a past participle.",
+      "explanation_translation": "标准英语被动结构使用 be 的某种形式加过去分词。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-15",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Although” and “but” are normally both required in the same clause pair.",
+      "prompt_translation": "同一组分句中通常必须同时使用 although 和 but。",
+      "explanation_learning": "Use although in the subordinate clause without adding but to the same construction.",
+      "explanation_translation": "使用 although 引导从句时，通常不在同一结构中再加 but。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-16",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A second conditional commonly uses a past form in the if-clause and would in the result clause.",
+      "prompt_translation": "第二条件句通常在 if 从句使用过去式，并在结果从句使用 would。",
+      "explanation_learning": "For example: If I had time, I would help.",
+      "explanation_translation": "例如：If I had time, I would help。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-17",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Fewer” is generally used with countable plural nouns.",
+      "prompt_translation": "fewer 通常用于可数名词复数。",
+      "explanation_learning": "Fewer errors and fewer people are standard examples.",
+      "explanation_translation": "fewer errors 和 fewer people 都是标准用法。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-18",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A semicolon can connect two closely related independent clauses.",
+      "prompt_translation": "分号可以连接两个关系密切的独立分句。",
+      "explanation_learning": "A semicolon can join independent clauses without a coordinating conjunction.",
+      "explanation_translation": "分号可以在没有并列连词时连接独立分句。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-19",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “advice” is normally an uncountable noun in standard English.",
+      "prompt_translation": "在标准英语中，advice 通常是不可数名词。",
+      "explanation_learning": "Use some advice or a piece of advice, not an advice.",
+      "explanation_translation": "使用 some advice 或 a piece of advice，而不是 an advice。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-20",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The past perfect can show which of two past events happened earlier.",
+      "prompt_translation": "过去完成时可以说明两个过去事件中哪一个先发生。",
+      "explanation_learning": "It often marks the earlier event relative to another past event.",
+      "explanation_translation": "它常用于标记相对于另一个过去事件更早发生的动作。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-21",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal English, “between you and I” is the standard object form.",
+      "prompt_translation": "在正式英语中，between you and I 是标准宾格形式。",
+      "explanation_learning": "The preposition takes object pronouns: between you and me.",
+      "explanation_translation": "介词后使用宾格代词：between you and me。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-22",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In “Not only did she call, but she also wrote”, the auxiliary inversion is correct.",
+      "prompt_translation": "在 Not only did she call, but she also wrote 中，助动词倒装正确。",
+      "explanation_learning": "When not only begins the clause, subject–auxiliary inversion is used.",
+      "explanation_translation": "not only 位于句首时，使用主语与助动词倒装。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-23",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A reduced relative clause can sometimes replace a full relative clause.",
+      "prompt_translation": "缩减关系从句有时可以替代完整关系从句。",
+      "explanation_learning": "The person standing there can mean the person who is standing there.",
+      "explanation_translation": "The person standing there 可以表示 the person who is standing there。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-24",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Despite” is followed directly by a finite clause introduced by a subject and verb.",
+      "prompt_translation": "despite 后面可以直接接由主语和动词构成的限定分句。",
+      "explanation_learning": "Despite is followed by a noun phrase or gerund; although introduces a clause.",
+      "explanation_translation": "despite 后接名词短语或动名词；although 引导分句。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-25",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The subjunctive base form may follow verbs such as “recommend” in formal English.",
+      "prompt_translation": "在正式英语中，recommend 等动词后可使用虚拟语气的动词原形。",
+      "explanation_learning": "We recommend that she attend is a standard mandative subjunctive pattern.",
+      "explanation_translation": "We recommend that she attend 是标准的要求／建议虚拟语气结构。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-26",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A dangling modifier can make it unclear who performs an action.",
+      "prompt_translation": "悬垂修饰语可能使动作执行者不明确。",
+      "explanation_learning": "The modifier appears not to attach logically to the intended subject.",
+      "explanation_translation": "修饰语在逻辑上似乎没有对应到预期主语。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-27",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Data” must always take a plural verb in every modern English context.",
+      "prompt_translation": "在所有现代英语语境中，data 都必须搭配复数动词。",
+      "explanation_learning": "Data is often treated as a mass singular in general usage, though plural use remains common in technical contexts.",
+      "explanation_translation": "一般用法中 data 常作集合性单数，但技术语境中复数用法仍很常见。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-zh-t-28",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A restrictive modifier normally has no commas around it.",
+      "prompt_translation": "限制性修饰语通常不需要用逗号隔开。",
+      "explanation_learning": "It identifies or limits the noun rather than adding optional information.",
+      "explanation_translation": "它用于识别或限定名词，而不是补充可省略的信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-29",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Had I known” is an inverted form equivalent to “If I had known”.",
+      "prompt_translation": "Had I known 是与 If I had known 意思相近的倒装形式。",
+      "explanation_learning": "The conditional if can be omitted when had is moved before the subject.",
+      "explanation_translation": "将 had 移到主语前时，可以省略条件连词 if。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-t-30",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A sentence can be grammatically correct but pragmatically inappropriate for a formal email.",
+      "prompt_translation": "一个句子在语法上正确，但在正式电邮中可能不合语用。",
+      "explanation_learning": "Register and politeness depend on audience and context as well as grammar.",
+      "explanation_translation": "语体和礼貌程度不仅取决于语法，也取决于对象和语境。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-zh-l-01",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: c_t (a small animal that says meow).",
+      "prompt_translation": "补全英语单词：c_t（猫）。",
+      "explanation_learning": "The completed word is “cat”.",
+      "explanation_translation": "完整单词是“cat”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "cat"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-02",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: b_ok (something you read).",
+      "prompt_translation": "补全英语单词：b_ok（书）。",
+      "explanation_learning": "The completed word is “book”.",
+      "explanation_translation": "完整单词是“book”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "book"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-03",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: w_t_r (a liquid you drink).",
+      "prompt_translation": "补全英语单词：w_t_r（水）。",
+      "explanation_learning": "The completed word is “water”.",
+      "explanation_translation": "完整单词是“water”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "water"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-04",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: t_ble (furniture with a flat top).",
+      "prompt_translation": "补全英语单词：t_ble（桌子）。",
+      "explanation_learning": "The completed word is “table”.",
+      "explanation_translation": "完整单词是“table”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "table"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-05",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: fr_end (a person you know and like).",
+      "prompt_translation": "补全英语单词：fr_end（朋友）。",
+      "explanation_learning": "The completed word is “friend”.",
+      "explanation_translation": "完整单词是“friend”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "friend"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-06",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: m_rn_ng (the early part of the day).",
+      "prompt_translation": "补全英语单词：m_rn_ng（早晨）。",
+      "explanation_learning": "The completed word is “morning”.",
+      "explanation_translation": "完整单词是“morning”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "morning"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-07",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: sch_ol (a place where students learn).",
+      "prompt_translation": "补全英语单词：sch_ol（学校）。",
+      "explanation_learning": "The completed word is “school”.",
+      "explanation_translation": "完整单词是“school”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "school"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-08",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: br_dge (a structure built over a river or road).",
+      "prompt_translation": "补全英语单词：br_dge（桥）。",
+      "explanation_learning": "The completed word is “bridge”.",
+      "explanation_translation": "完整单词是“bridge”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bridge"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-09",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: k_tchen (the room where food is prepared).",
+      "prompt_translation": "补全英语单词：k_tchen（厨房）。",
+      "explanation_learning": "The completed word is “kitchen”.",
+      "explanation_translation": "完整单词是“kitchen”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kitchen"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-10",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: b_tter (food made from cream).",
+      "prompt_translation": "补全英语单词：b_tter（黄油）。",
+      "explanation_learning": "The completed word is “butter”.",
+      "explanation_translation": "完整单词是“butter”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "butter"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-11",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: caref_l (giving attention to avoid mistakes).",
+      "prompt_translation": "补全英语单词：caref_l（仔细的）。",
+      "explanation_learning": "The completed word is “careful”.",
+      "explanation_translation": "完整单词是“careful”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "careful"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-12",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: dec_sion (a choice made after thinking).",
+      "prompt_translation": "补全英语单词：dec_sion（决定）。",
+      "explanation_learning": "The completed word is “decision”.",
+      "explanation_translation": "完整单词是“decision”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "decision"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-13",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: env_ronment (the natural world around us).",
+      "prompt_translation": "补全英语单词：env_ronment（环境）。",
+      "explanation_learning": "The completed word is “environment”.",
+      "explanation_translation": "完整单词是“environment”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "environment"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-14",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: impr_ve (to make something better).",
+      "prompt_translation": "补全英语单词：impr_ve（改善）。",
+      "explanation_learning": "The completed word is “improve”.",
+      "explanation_translation": "完整单词是“improve”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "improve"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-15",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: kn_wledge (information and understanding).",
+      "prompt_translation": "补全英语单词：kn_wledge（知识）。",
+      "explanation_learning": "The completed word is “knowledge”.",
+      "explanation_translation": "完整单词是“knowledge”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "knowledge"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-16",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: ne_essary (needed; not optional).",
+      "prompt_translation": "补全英语单词：ne_essary（必要的）。",
+      "explanation_learning": "The completed word is “necessary”.",
+      "explanation_translation": "完整单词是“necessary”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "necessary"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-17",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: opport_nity (a suitable chance to do something).",
+      "prompt_translation": "补全英语单词：opport_nity（机会）。",
+      "explanation_learning": "The completed word is “opportunity”.",
+      "explanation_translation": "完整单词是“opportunity”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "opportunity"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-18",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: reli_ble (able to be trusted).",
+      "prompt_translation": "补全英语单词：reli_ble（可靠的）。",
+      "explanation_learning": "The completed word is “reliable”.",
+      "explanation_translation": "完整单词是“reliable”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-19",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: s_ccessful (achieving a desired result).",
+      "prompt_translation": "补全英语单词：s_ccessful（成功的）。",
+      "explanation_learning": "The completed word is “successful”.",
+      "explanation_translation": "完整单词是“successful”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "successful"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-20",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: comm_nicate (to share information or ideas).",
+      "prompt_translation": "补全英语单词：comm_nicate（沟通）。",
+      "explanation_learning": "The completed word is “communicate”.",
+      "explanation_translation": "完整单词是“communicate”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "communicate"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-21",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: ambig_ous (having more than one possible meaning).",
+      "prompt_translation": "补全英语单词：ambig_ous（模棱两可的）。",
+      "explanation_learning": "The completed word is “ambiguous”.",
+      "explanation_translation": "完整单词是“ambiguous”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ambiguous"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-22",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: cons_stent (remaining the same or compatible).",
+      "prompt_translation": "补全英语单词：cons_stent（一致的）。",
+      "explanation_learning": "The completed word is “consistent”.",
+      "explanation_translation": "完整单词是“consistent”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consistent"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-23",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: conseq_ence (a result of an action or event).",
+      "prompt_translation": "补全英语单词：conseq_ence（后果）。",
+      "explanation_learning": "The completed word is “consequence”.",
+      "explanation_translation": "完整单词是“consequence”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consequence"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-24",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: dist_ng_uish (to recognise a difference).",
+      "prompt_translation": "补全英语单词：dist_ng_uish（区分）。",
+      "explanation_learning": "The completed word is “distinguish”.",
+      "explanation_translation": "完整单词是“distinguish”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "distinguish"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-25",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: entrepr_neur (a person who starts a business).",
+      "prompt_translation": "补全英语单词：entrepr_neur（企业家）。",
+      "explanation_learning": "The completed word is “entrepreneur”.",
+      "explanation_translation": "完整单词是“entrepreneur”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "entrepreneur"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-26",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: inev_table (certain to happen).",
+      "prompt_translation": "补全英语单词：inev_table（不可避免的）。",
+      "explanation_learning": "The completed word is “inevitable”.",
+      "explanation_translation": "完整单词是“inevitable”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "inevitable"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-27",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: miscon_eption (an incorrect idea or belief).",
+      "prompt_translation": "补全英语单词：miscon_eption（误解）。",
+      "explanation_learning": "The completed word is “misconception”.",
+      "explanation_translation": "完整单词是“misconception”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "misconception"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-28",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: negot_ate (to discuss terms to reach agreement).",
+      "prompt_translation": "补全英语单词：negot_ate（协商）。",
+      "explanation_learning": "The completed word is “negotiate”.",
+      "explanation_translation": "完整单词是“negotiate”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "negotiate"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-29",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: phen_menon (an observable event or fact).",
+      "prompt_translation": "补全英语单词：phen_menon（现象）。",
+      "explanation_learning": "The completed word is “phenomenon”.",
+      "explanation_translation": "完整单词是“phenomenon”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "phenomenon"
+      ]
+    },
+    {
+      "question_id": "et-en-zh-l-30",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: soph_sticated (complex and highly developed).",
+      "prompt_translation": "补全英语单词：soph_sticated（复杂精密的）。",
+      "explanation_learning": "The completed word is “sophisticated”.",
+      "explanation_translation": "完整单词是“sophisticated”。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sophisticated"
+      ]
+    }
+  ]
+}
