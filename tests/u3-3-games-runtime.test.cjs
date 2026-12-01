@@ -122,3 +122,11 @@ test("Games overview exposes only per-type readiness counts for the selected lan
   assert.match(games, /swift-course-preferences-updated/);
   assert.match(games, /swiftdictionary:course-changed/);
 });
+
+
+test("An open EducationTile question remains resumable after returning to the Games hub", () => {
+  assert.match(games, /function enterActiveSession\(active\)/);
+  assert.match(games, /tile\.question=\{\.\.\.q\}/);
+  assert.match(games, /if\(state\.session\)\{enterActiveSession\(state\.session\);return;\}/);
+  assert.match(games, /get_my_active_educationtile_game/);
+});
