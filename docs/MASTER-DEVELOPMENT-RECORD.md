@@ -20,7 +20,7 @@
 
 **Last consolidated:** 2026-12-01 — U3.3 Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend implementation/automated regression are complete. Staging has 120 migration entries (latest `20261201082220`); Production remains at 122 (latest `20261129112340`) and untouched. Phase 4 reviewed content and Phase 5 release validation remain ahead.
 
-**Current production baseline:** `main` HEAD remains `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed` (README/deployment-confirmation commit). The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` is confirmed deployed to Cloudflare Pages project `swiftdictionary`. No U3.3 application changes have been merged to `main` or deployed.
+**Current production baseline:** `main` HEAD is `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`; it contains no application runtime change. The U3.2.1 application release commit `ec494254927e9e38b67e8981d8717364b6ec2e13` remains the confirmed deployed application commit for Cloudflare Pages project `swiftdictionary`. No U3.3 frontend runtime has been merged to `main` or deployed by this work.
 
 **Current work:** Update 3.3 — EducationTile. Phase 0–3 implementation is complete. The frontend feature branch `u3.3-phase-3-frontend` is at `502138ddaa49cab18e5835584cdac817297b9f80`; its latest complete CI run 46628187789 passed 19 static/runtime tests, seven Games browser scenarios, 15 U3.2 lifecycle scenarios and 41 Flashcards regression scenarios. See `docs/UPDATE-3.3-EDUCATIONTILE-PLAN.md` Section 21 and `docs/conversation-archive/2026-12-01-u3-3-phase-3-completion.md`.
 
@@ -6636,6 +6636,8 @@ Phase 1 architecture design is complete. Phase 2 feature-level code splitting is
 The final complete run's three browser suites reported 7, 15 and 41 passing tests respectively. The static Node suite reported 19/19 passing. Earlier failed/cancelled runs are historical and not counted as passes; the final result is run 46628187789.
 
 ### Database and environment state
+
+- Repository main branch is currently at `110a13c35a3a9e5d3ba55ed5db2dd57176a8384b`, a test-only commit adding `tests/browser/u3-3-games-hub.spec.js` on top of the previous `3ca8fa0e7d9a6b2dd27d7fc64c002aa990ce59ed`. This commit is not a U3.3 application runtime merge; the U3.2.1 application release remains the deployed Pages artifact. No main-branch write was performed during Phase 3 closeout.
 
 - Staging: 120 migration entries; latest `20261201082220` (`u33_phase3_games_overview_educationtile_readiness`).
 - Production: 122 migration entries; latest `20261129112340`; unchanged.
