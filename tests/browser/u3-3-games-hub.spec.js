@@ -259,3 +259,55 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".games-recent-row")).toContainText("lost");
   await expect(page.locator("#gamesHub")).toContainText("1 / 3 · 2 remaining");
 });
+
+
+test("EducationTile victory displays the result and settles the shared Games allowance once", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+  await page.clock.install();
+
+  for(let round=0;round<10;round++){
+    await page.locator('[data-position="1"]').click();
+    if(round===0){
+      await page.locator('[data-option="a"]').click();
+    }else{
+      await page.locator("#educationtileTextAnswer").fill("word");
+    }
+    await page.locator("[data-submit]").click();
+    await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+    if(round<9){
+      await page.clock.fastForward(700);
+      await page.clock.fastForward(6000);
+      await expect(page.locator('[data-position="1"]')).toHaveAttribute("data-state","available");
+    }else{
+      await page.clock.fastForward(2000);
+    }
+  }
+
+  await expect(page.locator(".educationtile-dialog")).toContainText("Victory!");
+  await expect(page.locator(".educationtile-dialog")).toContainText("10 successful rounds");
+  await page.locator(".educationtile-dialog button").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-recent-row")).toContainText("won");
+  await expect(page.locator("#gamesHub")).toContainText("1 / 3 · 2 remaining");
+});
