@@ -39,6 +39,7 @@ The user approved development on an isolated feature branch. On 2026-12-01, the 
 - Bumped the Daily Learning and feature-loader cache versions after the final source changes.
 - Updated `build.sh` so Cloudflare Pages builds no longer rewrite the U3.2.1 feature-loader and feature-script cache keys back to obsolete U3.2.0 values. The Cloudflare build-routing guard exposed this stale build-time override; its corrected run [46582339546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582339546) passed.
 - Updated legacy U2.6 static tests to reflect U3.2 lazy loading: Flashcards and Malay language support assets are now expected in the on-demand feature/content loaders rather than eagerly in `index.html`.
+- The first full Chromium suite reached 113 passed and 8 failed; all eight failures shared one outdated U2.9 Collections fixture that called the lightweight `initialiseFavoriteCollections` boot hook while expecting the Dashboard panel to be mounted. Updated Dashboard fixtures to call `activateFavoriteCollections`, and changed the Dictionary detail test to verify lightweight boot without activating Dashboard observers/realtime resources. The rerun is in progress.
 
 ## Test history and corrections
 
