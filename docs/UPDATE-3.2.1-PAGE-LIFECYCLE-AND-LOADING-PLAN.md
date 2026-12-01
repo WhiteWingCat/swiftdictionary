@@ -42,10 +42,11 @@ The loading treatment is also an architectural foundation for a future applicati
 
 ### Page lifecycle
 
-- Quiz: clear route-specific focus styling while preserving the active quiz/session state.
-- Lessons/Daily Learning: disconnect the page-specific Lessons MutationObserver while inactive. Keep the midnight allowance reset timer and global authentication/preference listeners alive because they serve application-wide state.
-- Flashcards: hide page-owned modal/overlay UI while the page is inactive. Retain the active game state and existing server-authoritative timing.
-- Favorite Collections/Profile: disconnect the Dashboard MutationObserver and remove the page's realtime channel while Profile is inactive; reconnect and refresh when Profile is activated.
+- Lessons: clear the generated lesson-card subtree when no lesson is active; preserve the active lesson reader and its in-memory progress.
+- Quiz: clear the generated history list and history cache only when no active session or result view is open; preserve an active session/result.
+- Daily Learning: disconnect the page-specific Lessons MutationObserver while inactive. Hide the body-level reader while another page is active, preserve its in-memory answers/session, and restore it when Lessons/lesson detail is reactivated. Clear that reader state if the authenticated user changes. Keep the midnight allowance reset timer and global authentication/preference listeners alive.
+- Flashcards: hide page-owned modal/overlay UI while inactive. Clear the generated home subtree only when no game is active or finishing; preserve an active game and its server-authoritative timing.
+- Favorite Collections/Profile: disconnect the Dashboard MutationObserver and remove its realtime channel while Profile is inactive; clear rendered folder/card DOM and reconnect/refresh when Profile is activated. Wait for profile data to be ready before mounting the panel.
 - Shared scripts, account state, content caches and unfinished learning/game state must not be discarded merely because the user navigates away.\n- Daily Learning reader DOM and in-memory answers are hidden while another page is active, then restored on return to Lessons for the same signed-in account. A user/account change still clears the old reader state.
 
 ## 5. Flashcards timing constraint
@@ -65,7 +66,10 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 ## 7. Validation plan
 
 - Verify each route blocks interaction while required content is pending and becomes interactive after completion.
+- Verify the loading surface exposes a polite live status and an actual backdrop blur.
 - Verify fast/cached transitions do not flash the visual overlay.
+- Verify Lessons cards and Flashcards home DOM are released while inactive and rebuilt on return.
+- Verify Daily Learning reader state is preserved across route exit/return and cleared on account change.
 - Verify loading failures clear the overlay and retain retry UI.
 - Verify navigation away from Profile disconnects the realtime channel/observer and returning reconnects them.
 - Verify leaving Lessons disconnects its page observer without stopping the allowance reset timer.
@@ -78,7 +82,8 @@ Therefore this update does **not** pause the authoritative game timer. The chall
 - Application branch: `perf/u3.2.1-page-lifecycle-loading`.
 - Current implementation includes the route loading overlay, immediate interaction lock, delayed visual presentation, lifecycle cleanup for Quiz, Daily Learning, Flashcards and Favorite Collections, and asset cache-key updates.
 - The first targeted test run exposed test-harness issues (the What's New backdrop intercepted clicks; a generic `header` selector matched two elements). Both were corrected in the test harness; the application behaviour was not weakened to accommodate them.
-- Latest CI run and commit state must be rechecked before treating validation as complete.
+- Full Node regression runs exposed stale asset-version/3.2.0 release-note assertions and a malformed Daily Learning lifecycle test block. The assertions were aligned with current assets/release notes and the lifecycle test was repaired.
+- Latest full validation run [46582265211](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46582265211) is in progress; recheck its conclusion before treating validation as complete.
 - PR #28 is open: https://github.com/WhiteWingCat/swiftdictionary/pull/28. The user has explicitly authorized merge after successful validation.\n- No Supabase migration is included or required. Do not implement browser-only pause/resume for the server-authoritative Flashcards timer.\n- After merge, verify Cloudflare Pages deployment independently and update README/What's New on `main`.
 
 ## 9. Deferred items
