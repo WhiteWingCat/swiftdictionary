@@ -18,11 +18,12 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
   assert.match(html, /id="flashcardsHeading">Games</);
 });
 
-test("Games feature is loaded on demand and preserves subviews during preference refresh", () => {
+test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p4"\]\)/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
+  assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
 });
 
 test("EducationTile uses only the authenticated RPC surface", () => {
