@@ -583,7 +583,7 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Corrected Dashboard allowance helper copy to describe the shared Games allowance rather than Flashcards alone.
 - Extended the mock adapter so completed EducationTile wins/losses appear in Recent Games and consume one shared Games allowance use. This is test-only behaviour; it does not change staging or Production allowance data.
 - Switching from an active EducationTile session into Flashcards now calls the uncharged EducationTile abandonment RPC and clears pending client replacement state.
-- Switching from an active Flashcards game into EducationTile now calls a new `SwiftDictionaryFlashcards.abandonActiveGame()` API. It stops local timers, clears active client-game state, calls the uncharged Flashcards abandonment RPC and refreshes Flashcards data before EducationTile starts; the server-side reciprocal guard remains the fallback for stale clients.
+- Switching from an active Flashcards game into EducationTile now calls a new `SwiftDictionaryFlashcards.abandonActiveGame()` API. It stops local timers, clears active client-game state and stale notices, calls the uncharged Flashcards abandonment RPC and refreshes Flashcards data before EducationTile starts. An account-change guard prevents a delayed abandonment from starting a game for a newly signed-in account; the server-side reciprocal guard remains the fallback for stale clients.
 
 ### Expanded verification coverage authored
 - Static runtime assertions now check the board-only start state, mobile panel animation and dialog keyboard-focus handling.
@@ -592,7 +592,7 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Added a simulated ten-round victory path that checks the victory summary, completed Recent Games entry and shared Games allowance settlement.
 - Added an abandonment-dialog browser test for initial focus, Shift+Tab/Tab containment, Escape cancellation, uncharged confirmation and automatic abandonment when switching to Flashcards.
 - Added a reciprocal Flashcards browser regression: start Flashcards, switch to EducationTile, verify the Flashcards session and local timer are abandoned, then switch back and verify EducationTile is abandoned without charging either game.
-- The workflow concurrency setting is now `cancel-in-progress: false` so subsequent branch pushes do not cancel the longer frontend regression run.
+- The workflow concurrency setting is now `cancel-in-progress: false` so subsequent branch pushes do not cancel the longer frontend regression run. It also runs syntax checks for games.js, flashcards.js and mock-testing.js.
 
 ### Verification status and boundaries
 - The earlier CI run 46601746425 passed the initial syntax/static checks and signed-out Games hub smoke test; it did not exercise the full newly expanded gameplay suite.
@@ -610,6 +610,6 @@ Names above are logical API labels, not approved SQL names. Final signatures, gr
 - Validate authenticated staging JWT/API behaviour with a synthetic account and temporary test content if a safe staging sign-in path is available. Keep all fixtures synthetic and remove them after testing. The current connector does not provide a dedicated Auth-user/token administration action, so do not claim this validation has been completed.
 - Keep EducationTile start disabled for every language pair/difficulty until the real approved question bank satisfies the owner-approved content gate. Phase 4 content authoring/review remains a separate phase.
 
-**Latest frontend branch commit recorded in this checkpoint:** `59e8a1cae4c418d03e57b1b8717e9f9776c7b2e2`.
+**Latest frontend branch commit recorded in this checkpoint:** `acefc4b1a1c57e9f91591c7f02a672b83c8bf7fc`.
 
 **Authorization boundary:** Phase 3 implementation is approved. This does not authorize a staging preview, Production migration, main merge or deployment. Obtain separate approval before any of those release actions.
