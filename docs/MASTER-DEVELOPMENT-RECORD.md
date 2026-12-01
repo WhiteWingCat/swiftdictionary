@@ -6735,3 +6735,19 @@ The final complete run's three browser suites reported 7, 15 and 41 passing test
 - No Supabase writes, migrations, staging imports/previews, Production changes, `main` changes, merges or deployments occurred. No user approval for those actions is implied.
 
 **Recovery point:** feature branch `u3.3-phase-4-content-pipeline`, latest content/README commit `41371b834eef5238118647fb27f39f28968c356e`. Continue with the human language/answer/distractor/teaching-value review before any release gate.
+
+## 26. U3.3 staging-preview readiness preflight — 2026-12-01
+
+**Status: IMPLEMENTATION AND STRUCTURAL CONTENT COMPLETE; PLAYABLE STAGING PREVIEW BLOCKED BY HUMAN REVIEW AND A SMALL STAGING-SCHEMA GAP.**
+
+- Reconciled Phase 3 and Phase 4 status against the latest feature branch and archives. Phase 3 is complete at 502138ddaa49cab18e5835584cdac817297b9f80; Phase 4 has all six directional draft packs at u3.3-phase-4-content-pipeline, branch head 41371b834eef5238118647fb27f39f28968c356e.
+- Latest successful content workflow: [46644841084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46644841084), which validates all six packs, inventory and cross-pack source reuse. The subsequent branch commit is documentation-only.
+- Independently read and audited all six packs: 720 unique question IDs; 30 Q/T/L/B per pair; 10 per difficulty per type; 576 original / 144 reused; 144 distinct reused source identities; no duplicate normalized learning/support prompts within a pair; no malformed Q/T structures, missing L/B answer arrays, answer-language mismatch or non-pending review state.
+- All 720 records remain pending. Structural and deterministic validation does not establish human language, answer, distractor or teaching-value approval.
+- Read-only staging inspection confirms all six EducationTile tables exist with RLS enabled and the bank is empty (0 rows). The table includes draft/approved/retired status and approved_at, but it does not yet include source_revision, although reused pack records require exact source revision provenance. The pack topic field also requires stable topic_id mapping before import. These must be reconciled in a staging-only schema/import preparation before any content import; do not discard provenance or mark pending drafts approved.
+- Staging remains at 120 migrations, latest 20261201082220. No SQL writes, migrations or content imports were performed in this preflight.
+- Security review: private EducationTile tables have RLS enabled and no direct policies; authenticated public RPC wrappers are SECURITY INVOKER and not executable by anon. Existing age-confirmation SECURITY DEFINER function is explicitly auth.uid()-scoped. Leaked-password protection remains disabled per the owner's prior decision. Unused-index INFO findings are not treated as blockers.
+- **Playable staging preview is not yet ready.** The owner-approved content review/approval gate remains open, and the source_revision schema gap must be fixed before import. The UI must remain gated while the approved bank is empty. Real authenticated staging JWT/API gameplay and manual assistive-technology acceptance remain Phase 5 checks.
+- No staging preview, Production change, main merge/write, Cloudflare Pages configuration change or deployment occurred.
+
+**Next:** complete human review; prepare and apply the provenance-preserving schema migration to staging only; import only explicitly approved rows after approval; then obtain staging-preview authorization and complete Phase 5 validation. See docs/conversation-archive/2026-12-01-u3-3-staging-preview-readiness-preflight.md.
