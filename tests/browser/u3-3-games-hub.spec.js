@@ -245,10 +245,17 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: R answer completed");
   await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
 
-  await page.locator("[data-abandon]").click();
-  await expect(page.locator(".educationtile-overlay")).toBeVisible();
-  await page.locator("[data-confirm]").click();
+  await page.locator('[data-position="6"]').click();
+  await expect(page.locator('[data-option="a"]')).toBeVisible();
+  await page.locator('[data-option="b"]').click();
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
+  await expect(page.locator(".educationtile-dialog")).toContainText("Game Over");
+  await expect(page.locator(".educationtile-dialog")).toContainText("1 successful rounds · 5 mistakes");
+  await page.locator(".educationtile-dialog button").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator("#gamesHub")).toContainText("Completed games will appear here.");
-  await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
+  await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
+  await expect(page.locator(".games-recent-row")).toContainText("lost");
+  await expect(page.locator("#gamesHub")).toContainText("1 / 3 · 2 remaining");
 });
