@@ -2961,10 +2961,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Dalam satu tahun terdapat sepuluh tambah {{blank}} bulan.",
-      "prompt_translation": "十加二组成十二。",
-      "explanation_learning": "二",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "一年有十{{blank}}个月。",
+      "prompt_translation": "Setahun mempunyai sepuluh tambah {{blank}} bulan.",
+      "explanation_learning": "十加二组成十二。",
+      "explanation_translation": "Sepuluh ditambah dua menjadi dua belas.",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-zh-beg-005",
       "source_revision": 1,
@@ -2974,7 +2974,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "二"
       ]
     },
     {
@@ -3027,10 +3027,10 @@
       "difficulty": "beginner",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Hari selepas Isnin ialah hari {{blank}}.",
-      "prompt_translation": "按星期顺序往后数一天。",
-      "explanation_learning": "二",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "星期一的下一天是星期{{blank}}。",
+      "prompt_translation": "Hari selepas Isnin ialah hari {{blank}}.",
+      "explanation_learning": "按星期顺序往后数一天。",
+      "explanation_translation": "Ikut urutan hari dalam seminggu untuk mengira satu hari selepas Isnin.",
       "source_kind": "quiz_reuse",
       "source_question_id": "u31-zh-beg-006",
       "source_revision": 1,
@@ -3040,7 +3040,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "二"
       ]
     },
     {
@@ -3093,12 +3093,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Di pintu masuk terdapat dua buah {{blank}} basikal.",
-      "prompt_translation": "“辆”用于汽车、自行车等车辆。",
-      "explanation_learning": "辆",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "桌上放着一{{blank}}钥匙。",
+      "prompt_translation": "Di atas meja terdapat se{{blank}} kunci.",
+      "explanation_learning": "“把”可用于有把手或便于握持的物品，如钥匙。",
+      "explanation_translation": "“把” boleh digunakan untuk objek yang dipegang, termasuk kunci.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-zh-int-003",
+      "source_question_id": "u31-zh-int-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3106,7 +3106,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "把"
       ]
     },
     {
@@ -3159,12 +3159,12 @@
       "difficulty": "intermediate",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Saya ingin membeli satu {{blank}} kamus.",
-      "prompt_translation": "书籍和词典通常用“本”作量词。",
-      "explanation_learning": "本",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "我已经做{{blank}}作业，现在可以休息了。",
+      "prompt_translation": "Saya sudah {{blank}} kerja rumah, jadi sekarang boleh berehat.",
+      "explanation_learning": "“做完”表示动作已经完成。",
+      "explanation_translation": "“做完” menunjukkan bahawa sesuatu tindakan telah selesai.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-zh-int-004",
+      "source_question_id": "u31-zh-int-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3172,7 +3172,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "完"
       ]
     },
     {
@@ -3225,12 +3225,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Daripada terus mengeluh, lebih baik kita mencari {{blank}} penyelesaian secara aktif.",
-      "prompt_translation": "“解决办法”是处理问题时常用的搭配。",
-      "explanation_learning": "办法",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "由于证据不足，调查工作暂时被{{blank}}。",
+      "prompt_translation": "Oleh sebab bukti tidak mencukupi, siasatan itu buat sementara waktu telah {{blank}}.",
+      "explanation_learning": "“搁置”表示暂时停止处理某件事。",
+      "explanation_translation": "“搁置” bermaksud menghentikan atau menangguhkan sesuatu perkara buat sementara waktu.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-zh-adv-003",
+      "source_question_id": "u31-zh-adv-005",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3238,7 +3238,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "搁置"
       ]
     },
     {
@@ -3291,12 +3291,12 @@
       "difficulty": "advanced",
       "topic": "Quiz typing source reuse",
       "answer_language_code": "zh",
-      "prompt_learning": "Sebaik sahaja peraturan itu diumumkan, ia mendapat {{blank}} meluas daripada masyarakat.",
-      "prompt_translation": "“引起关注”表示受到人们注意。",
-      "explanation_learning": "关注",
-      "explanation_translation": "Penjelasan ini menerangkan sebab jawapan tersebut melengkapkan ayat.",
+      "prompt_learning": "无论结果如何，我们都应保持{{blank}}。",
+      "prompt_translation": "Walau apa pun hasilnya, kita harus kekal {{blank}}.",
+      "explanation_learning": "“保持冷静”表示控制情绪并理性应对。",
+      "explanation_translation": "“保持冷静” bermaksud mengawal emosi dan bertindak secara rasional.",
       "source_kind": "quiz_reuse",
-      "source_question_id": "u31-zh-adv-004",
+      "source_question_id": "u31-zh-adv-006",
       "source_revision": 1,
       "review": {
         "status": "pending",
@@ -3304,7 +3304,7 @@
         "reviewed_at": null
       },
       "accepted_answers": [
-        null
+        "冷静"
       ]
     }
   ]
