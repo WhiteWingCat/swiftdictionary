@@ -330,3 +330,60 @@ test("EducationTile victory displays the result and settles the shared Games all
   await expect(page.locator(".games-recent-row")).toContainText("won");
   await expect(page.locator("#gamesHub")).toContainText("1 / 3 · 2 remaining");
 });
+
+
+test("EducationTile abandonment dialog traps focus, supports Escape and does not charge Games", async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator("[data-abandon]")).toBeVisible();
+
+  await page.locator("[data-abandon]").click();
+  await expect(page.locator(".educationtile-dialog [data-cancel]")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator(".educationtile-dialog [data-confirm]")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".educationtile-dialog [data-cancel]")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".educationtile-overlay")).toHaveCount(0);
+  await expect(page.locator("[data-abandon]")).toBeFocused();
+
+  await page.locator("[data-abandon]").click();
+  await page.locator(".educationtile-dialog [data-confirm]").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
+  await expect(page.locator(".games-recent-row")).toHaveCount(0);
+  await expect(page.locator('#gamesHub [data-action="flashcards"]')).toBeFocused();
+});
