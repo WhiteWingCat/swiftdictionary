@@ -1,5 +1,4 @@
 /* SwiftDictionary U3.3 — Games hub and EducationTile client runtime. */
-// CI fixture diagnosis: preserve this runtime entrypoint while Flashcards modal tests are isolated.
 (() => {
 "use strict";
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
