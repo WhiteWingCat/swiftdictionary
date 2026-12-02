@@ -77,6 +77,14 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   expect(Math.abs(mobileCardRects[1].y-mobileCardRects[0].y)).toBeLessThan(10);
   await page.setViewportSize({width:1280,height:900});
   await expect(page.locator("#gamesHub .games-icon svg")).toHaveCount(2);
+  const flashcardsIcon=page.locator("#gamesHub .games-icon-flashcards svg");
+  const educationTileIcon=page.locator("#gamesHub .games-icon-educationtile svg");
+  await expect(flashcardsIcon).toHaveAttribute("viewBox","0 0 120 96");
+  await expect(educationTileIcon).toHaveAttribute("viewBox","0 0 120 96");
+  await page.locator("#gamesHub .games-flashcards-card").hover();
+  await expect(flashcardsIcon).not.toHaveCSS("transform","none");
+  await page.locator("#gamesHub .games-card").nth(1).hover();
+  await expect(educationTileIcon).not.toHaveCSS("transform","none");
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
   const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cardColumns).toBe(2);
