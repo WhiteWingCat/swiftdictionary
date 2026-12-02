@@ -584,7 +584,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
   await expect(page.locator(".educationtile-board-frame .educationtile-board .educationtile-tile")).toHaveCount(9);
-  const visualStyles=await page.locator("#u33-games-styles-p23").textContent();
+  const visualStyles=await page.locator("#u33-games-styles-p24").textContent();
   expect(visualStyles).toContain("@keyframes educationtile-board-enter");
   expect(visualStyles).toContain("@keyframes educationtile-in{");
   expect(visualStyles).toContain("@keyframes educationtile-out{");
