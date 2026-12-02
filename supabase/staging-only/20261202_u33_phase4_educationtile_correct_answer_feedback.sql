@@ -28,7 +28,7 @@ begin
   v_correct_answer:=case when v_q.question_type='Q' then
     (select opt->>'text' from pg_catalog.jsonb_array_elements(v_q.options) opt
      where opt->>'id'=v_q.correct_option_id limit 1)
-   when v_q.question_type='T' then case when v_q.expected_boolean then 'True' else 'False' end
+   when v_q.question_type='T' then case v_q.answer_language_code when 'zh' then case when v_q.expected_boolean then '正确' else '错误' end when 'ms' then case when v_q.expected_boolean then 'Benar' else 'Salah' end else case when v_q.expected_boolean then 'True' else 'False' end end
    else v_q.accepted_answers[1] end;
   return pg_catalog.jsonb_build_object('accepted',true,'is_correct',v_existing.is_correct,
    'position',v_existing.tile_position,'already_submitted',true,
@@ -50,7 +50,7 @@ begin
  v_correct_answer:=case when v_q.question_type='Q' then
    (select opt->>'text' from pg_catalog.jsonb_array_elements(v_q.options) opt
     where opt->>'id'=v_q.correct_option_id limit 1)
-  when v_q.question_type='T' then case when v_q.expected_boolean then 'True' else 'False' end
+  when v_q.question_type='T' then case v_q.answer_language_code when 'zh' then case when v_q.expected_boolean then '正确' else '错误' end when 'ms' then case when v_q.expected_boolean then 'Benar' else 'Salah' end else case when v_q.expected_boolean then 'True' else 'False' end end
   else v_q.accepted_answers[1] end;
  if v_type='Q' then
   if pg_catalog.jsonb_typeof(p_answer->'option_id')<>'string' then
