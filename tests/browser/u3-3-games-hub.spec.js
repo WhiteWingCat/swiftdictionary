@@ -21,6 +21,8 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await page.waitForTimeout(750);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
+  await expect(page.locator(".educationtile-board-frame")).toHaveCSS("animation-name","educationtile-board-slide-right");
+  await expect(page.locator(".educationtile-board-slide-right .educationtile-tile-motion").first()).toHaveCSS("animation-direction","reverse");
 }
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
