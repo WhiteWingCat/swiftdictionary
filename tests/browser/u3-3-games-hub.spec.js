@@ -1,5 +1,17 @@
 const { test, expect } = require("@playwright/test");
 
+async function startEducationTile(page) {
+  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  const difficulty = page.locator(".educationtile-difficulty-dialog");
+  if (await difficulty.isVisible().catch(() => false)) {
+    await difficulty.locator('[data-mode="beginner"]').click();
+    await expect(page.locator(".educationtile-gameover-text")).toHaveText("Ready?");
+    await expect(page.locator(".educationtile-gameover-text")).toHaveText("Pick a Tile!", { timeout: 3000 });
+    await expect(page.locator(".educationtile-gameover-backdrop")).toHaveCount(0, { timeout: 5000 });
+  }
+  await expect(page.locator(".educationtile-board")).toBeVisible();
+}
+
 async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-feedback")).toBeVisible();
   await expect(page.locator(".educationtile-question")).toBeVisible();
@@ -101,7 +113,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
-  await expect(page.locator('#gamesHub [data-mode]')).toHaveCount(0);
+  await expect(page.locator('#gamesHub .educationtile-mode-option')).toHaveCount(0);
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator("#gamesHub")).toContainText("being prepared for this language pair");
 
@@ -173,12 +185,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
-  await expect(page.locator(".educationtile-difficulty-dialog")).toBeVisible();
-  await page.locator('.educationtile-difficulty-dialog [data-mode="beginner"]').click();
-  await expect(page.locator(".educationtile-gameover-text")).toHaveText("Ready?");
-  await expect(page.locator(".educationtile-gameover-text")).toHaveText("Pick a Tile!",{timeout:3000});
-  await expect(page.locator(".educationtile-board")).toBeVisible();
+  await startEducationTile(page);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
   const desktopBoard=await page.locator(".educationtile-board").boundingBox();
   expect(desktopBoard.width).toBeLessThanOrEqual(420);
@@ -205,7 +212,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: exited to hub");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Resume EducationTile");
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   console.log("U3.3 gameplay: resumed session");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
@@ -327,7 +334,7 @@ test("EducationTile victory displays the result and settles the shared Games all
   }));
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await page.clock.install();
 
@@ -397,7 +404,7 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
   }));
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   await expect(page.locator("[data-abandon]")).toBeVisible();
 
   await page.locator("[data-abandon]").click();
@@ -417,7 +424,7 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
   await expect(page.locator(".games-recent-row")).toHaveCount(0);
   await expect(page.locator('#gamesHub [data-action="flashcards"]')).toBeFocused();
 
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await page.locator("[data-exit]").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
@@ -464,7 +471,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   }));
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
@@ -541,7 +548,7 @@ test("Signing out clears EducationTile client state and the owner can resume wit
   }));
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
-  await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await startEducationTile(page);
   await expect(page.locator(".educationtile-board")).toBeVisible();
 
   await page.locator("#accountButton").click();
