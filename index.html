@@ -1204,7 +1204,7 @@
       return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
     }
     function chinesePinyinInitials(item) {
-      return [...new Set(String(item.phonetic || "").split(/\s*\/\s*/).map(reading =>
+      return [...new Set(String(item.phonetic || "").split(/1s*1/\s*/).map(reading =>
         reading.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase()
       ).filter(letter => /^[A-Z]$/.test(letter)))];
     }
