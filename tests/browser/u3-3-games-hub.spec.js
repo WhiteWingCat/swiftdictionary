@@ -288,6 +288,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   await expect(page.locator('[data-option="a"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-option="a"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-option="a"]')).toHaveAttribute("data-selected","true");
+  await expect(page.locator('[data-option="a"]')).toHaveCSS("outline-style","solid");
+  await expect.poll(()=>page.locator('[data-option="a"]').evaluate(el=>getComputedStyle(el,"::after").content)).toBe('"✓"');
   await expect(page.locator('[data-option="a"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").focus();
   await page.keyboard.press("Enter");
@@ -315,6 +318,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-bool="false"]').click();
   await expect(page.locator('[data-bool="false"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-bool="false"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-bool="false"]')).toHaveAttribute("data-selected","true");
+  await expect(page.locator('[data-bool="false"]')).toHaveCSS("outline-style","solid");
+  await expect.poll(()=>page.locator('[data-bool="false"]').evaluate(el=>getComputedStyle(el,"::after").content)).toBe('"✓"');
   await expect(page.locator('[data-bool="false"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
@@ -367,6 +373,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-option="b"]').click();
   await expect(page.locator('[data-option="b"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-option="b"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-option="b"]')).toHaveAttribute("data-selected","true");
+  await expect(page.locator('[data-option="b"]')).toHaveCSS("outline-style","solid");
   await expect(page.locator('[data-option="b"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
@@ -654,7 +662,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
   await expect(page.locator(".educationtile-board-frame .educationtile-board .educationtile-tile")).toHaveCount(9);
-  const visualStyles=await page.locator("#u33-games-styles-p26").textContent();
+  const visualStyles=await page.locator("#u33-games-styles-p27").textContent();
   expect(visualStyles).toContain("@keyframes educationtile-board-enter");
   expect(visualStyles).toContain("@keyframes educationtile-in{");
   expect(visualStyles).toContain("@keyframes educationtile-out{");
@@ -671,6 +679,8 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  await expect.poll(()=>page.locator(".educationtile-tile").first().getAttribute("data-motion-played")).toBe("question-open");
+  await expect.poll(()=>page.evaluate(()=>window.__educationTileAnimationLog.filter(entry=>entry.target==="tile"&&entry.frames[0]?.transform?.includes("translateX(42px)")).length)).toBe(9);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-board-slide-left");
   await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-tile-slide");
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
@@ -763,6 +773,21 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
     body:"window.supabase = { createClient: function(){ return {}; } };"
   }));
   await page.addInitScript(() => {
+    const originalAnimate = Element.prototype.animate;
+    window.__educationTileAnimationLog = [];
+    Element.prototype.animate = function(keyframes, options) {
+      if (this.classList?.contains("educationtile-tile") || this.classList?.contains("educationtile-board-frame")) {
+        window.__educationTileAnimationLog.push({
+          target: this.classList.contains("educationtile-tile") ? "tile" : "board",
+          position: this.dataset.position || null,
+          frames: Array.from(keyframes || []).map(frame => ({...frame})),
+          options: {...(options || {})}
+        });
+      }
+      return originalAnimate.call(this,keyframes,options);
+    };
+  });
+  await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
@@ -797,6 +822,9 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   console.log("animation-regression: EducationTile started");
   await expect(page.locator(".educationtile-board-frame")).toHaveAttribute("data-motion-played","enter");
   await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.dataset.motionPlayed==="enter").length)).toBe(9);
+  await expect.poll(()=>page.evaluate(()=>window.__educationTileAnimationLog.filter(entry=>entry.target==="tile"&&entry.frames[0]?.transform?.includes("translateY(26px)")).length)).toBe(9);
+  const staggeredTileDelays=await page.evaluate(()=>window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").map(entry=>entry.options.delay));
+  expect(staggeredTileDelays).toEqual([0,70,140,210,280,350,420,490,560]);
   await page.locator('[data-position="1"]').click();
   console.log("animation-regression: tile opened");
   await expect(page.locator(".educationtile-question")).toBeVisible();
