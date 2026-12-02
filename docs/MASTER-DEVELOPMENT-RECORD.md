@@ -6812,3 +6812,8 @@ Detailed evidence: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-met
 
 
 **Deployment follow-up:** Cloudflare Pages check run 142689654707 completed successfully for feature head `0d76531cb0a4069aa9b6374ac5c61340903218ae`; immutable preview is https://f5100a55.swiftdictionary.pages.dev and branch preview is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. This confirms the fixed frontend build is deployed to staging preview. It does not replace owner-led live browser testing.
+
+
+## 30. 2026-12-02 — U3.3 Phase 4 active-game RPC permission hotfix
+
+Owner-reported staging preview error: `permission denied for function get_my_active_educationtile_game_impl` when entering Games. Root cause: the restore-metadata migration revoked EXECUTE from `authenticated`, but the public active-game wrapper is SECURITY INVOKER and therefore requires its authenticated caller to retain EXECUTE on the private implementation. Applied staging-only migration `20261202011906_u33_phase4_fix_active_game_wrapper_execute_grant`; authenticated can execute the implementation and public wrapper, while anon/PUBLIC remain denied. The private implementation retains SECURITY DEFINER, empty search_path and its `auth.uid()` ownership check; the private schema remains unexposed. Authenticated-role wrapper smoke test returned null for a user with no active session, with transaction rolled back. Matching migration committed to feature branch at `504821ef53c240cdc2566fc8cebf0667fb6c6994`. Owner browser re-entry confirmation remains outstanding. Production, main and production Pages untouched. See [2026-12-02 hotfix archive](conversation-archive/2026-12-02-u3-3-phase4-wrapper-permission-hotfix.md).
