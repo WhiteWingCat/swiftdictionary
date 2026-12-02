@@ -86,7 +86,7 @@ async function loadHub({resumeActive=true}={}){
   if(active){
    if(state.session?.session_id!==active.session_id)state.pendingReplacementKeys.clear();
    if(resumeActive)enterActiveSession(active);
-   else{state.session=active;state.question=null;state.feedback=null;state.view="hub";renderHub();}
+   else{state.session=active;state.question=null;state.feedback=null;state.questionLeaving=false;state.view="hub";renderHub();}
   }else{
    state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();
    state.view="hub";renderHub();
@@ -181,7 +181,7 @@ function renderGame(){
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div>'+
  (state.question?questionMarkup(state.question):'')+
  '</div></div></div></section>';
- hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;renderHub();});
+ hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;state.questionLeaving=false;renderHub();});
  hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
  hub.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>present(Number(b.dataset.position))));
  bindQuestion();
