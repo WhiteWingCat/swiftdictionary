@@ -518,6 +518,19 @@
       .dashboard-flashcards-active .flash-overlay-root .flash-modal{border-color:#ed9ad0!important;background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d)!important;color:#fbf7ff!important}
       @media(max-width:650px){.flash-overlay-root .flash-review-modal #flashReviewDetail{padding:8px}.flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{padding:14px}}
 `;
+    node.textContent += `
+      #flashcardsPage .flash-game{position:relative;isolation:isolate}
+      #flashcardsPage .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
+      #flashcardsPage .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
+      #flashcardsPage .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
+      #flashcardsPage .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
+      #flashcardsPage .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+      #flashcardsPage .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
+      #flashcardsPage .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
+      #flashcardsPage .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
+      #flashcardsPage .flash-leave-button:focus-visible,#flashcardsBackToGames:focus-visible{outline:3px solid #ffc0e5;outline-offset:3px}
+      #flashcardsPage .flash-review-description{margin:8px 0 0;color:#fce7f3;line-height:1.65;overflow-wrap:anywhere}
+    `;
     document.head.appendChild(node);
   }
   function shell(){
