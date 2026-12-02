@@ -62,3 +62,8 @@ The final staging Games overview payload intentionally keeps `preview_only=true`
 Post-seed staging query confirms all nine pairs have 120 rows each, 30 per Q/T/L/B, all preview/pending and no approved timestamps. For same-language rows, all 120 per pair have null translation prompt/explanation and no option translation text. The superseded Malay duplicate row count is zero.
 
 The latest application branch head after documentation updates is `768683572f384e88fc8b324258607379faafa88a`. The CI success run was on `315bbdf7870e3bf7f64b2d2c39250df11db60a5c`, which includes the final three packs, validator, schema, tests and cross-pack audit; later commits only refreshed the seed, staging response metadata and documentation. No production/main/production Pages change was made.
+
+
+## Provenance refinement
+
+The same-language packs are explicitly documented as adaptations of existing EducationTile-original material from the same learning course's cross-language packs, not 360 newly authored questions. Each item records its exact source pair and source question ID in the draft's `adapted_from` object; the staging seed mirrors this to `review_notes.adapted_from`. Post-seed query verified 120/120 provenance records for each same-language pair, with no missing source IDs. This preserves source traceability while ensuring no support-language translation is presented as native same-language text.
