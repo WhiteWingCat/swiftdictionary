@@ -27,8 +27,8 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p12",\s*"games\.js\?v=3\.3.0-p36"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p37/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p13",\s*"games\.js\?v=3\.3.0-p37"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p38/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
