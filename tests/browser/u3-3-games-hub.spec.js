@@ -685,8 +685,12 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
     new MutationObserver(removeTransientOverlays).observe(document.documentElement,{childList:true,subtree:true});
   });
   await page.goto("/?swiftMock=1");
+  console.log("animation-regression: page loaded");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  console.log("animation-regression: mock panel visible");
+  console.log("animation-regression: transient overlays removed");
   await page.locator('[data-page="flashcards"]').click();
+  console.log("animation-regression: Games page opened");
   await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
     available:true,
     question_counts:{Q:30,T:30,L:30,B:30},
@@ -694,13 +698,17 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   }));
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  console.log("animation-regression: Games refreshed");
   await startEducationTile(page);
+  console.log("animation-regression: EducationTile started");
   await page.locator('[data-position="1"]').click();
+  console.log("animation-regression: tile opened");
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
   await page.locator('[data-option="b"]').click();
   await page.locator("[data-submit]").click();
+  console.log("animation-regression: answer submitted");
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
