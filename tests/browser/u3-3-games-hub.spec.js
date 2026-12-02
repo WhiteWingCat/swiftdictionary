@@ -3,7 +3,9 @@ const { test, expect } = require("@playwright/test");
 async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-feedback")).toBeVisible();
   await expect(page.locator(".educationtile-question")).toBeVisible();
-  await page.waitForTimeout(5550);
+  await page.waitForTimeout(4800);
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  await page.waitForTimeout(750);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
 }
 
@@ -217,7 +219,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-position="2"]')).toBeEnabled();
   const boardReturnedAt=Date.now();
   await expect.poll(()=>page.locator('[data-position="1"]').getAttribute("data-state"),{timeout:10000}).toBe("available");
-  expect(Date.now()-boardReturnedAt).toBeGreaterThanOrEqual(4900);
+  expect(Date.now()-boardReturnedAt).toBeGreaterThanOrEqual(5000);
   await expect(page.locator('[data-position="1"]')).toBeFocused();
   await expect(page.locator('[data-position="1"]')).toHaveText("R");
   console.log("U3.3 gameplay: Q replacement completed");
