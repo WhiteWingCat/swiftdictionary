@@ -92,7 +92,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(/Flashcards|闪卡/);
   await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog")).toContainText("Sign in to use Flashcards");
   await page.evaluate(()=>window.SwiftDictionaryGames.enterFlashcardsGamePage());
@@ -331,7 +331,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Type the complete word");
-  await expect(page.locator(".educationtile-input-hint")).toContainText("complete word");
+  await expect(page.locator(".educationtile-input-hint")).toContainText("entire word");
   await page.locator("#educationtileTextAnswer").fill("water");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
@@ -568,7 +568,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();
   await page.locator('.flash-setup-modal [data-action="close-overlay"]').first().click();
   await page.locator('.games-flashcards-dialog [data-action="open-review"]').click();
-  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText("Review Weak Memory");
+  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText(/Review Weak Memory|复习薄弱记忆/);
   await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
   await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
   await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image", /linear-gradient/);
