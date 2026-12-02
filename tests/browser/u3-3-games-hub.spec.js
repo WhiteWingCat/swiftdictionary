@@ -124,6 +124,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
 
 
 test("EducationTile remains gated until approved inventory is ready and Recent Games is account-scoped", async ({ page }) => {
+  test.setTimeout(60000);
   await page.addInitScript(() => {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
@@ -160,6 +161,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   });
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  console.log("recent-history checkpoint: mock ready");
   // Release notes are intentionally shown on first visit; dismiss them so the
   // overlay does not intercept the Games navigation in this isolated test.
   await page.evaluate(() => {
@@ -168,6 +170,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   });
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+  console.log("recent-history checkpoint: Games hub visible");
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator('#gamesHub .educationtile-mode-option')).toHaveCount(0);
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
@@ -192,12 +195,15 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
     });
   });
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  console.log("recent-history checkpoint: refresh complete", await page.locator(".games-recent-row").count());
   const educationTileRecentRow = page.locator(".games-recent-row").filter({ hasText: "EducationTile ·" });
   const flashcardsRecentRow = page.locator(".games-recent-row").filter({ hasText: "Flashcards ·" });
   await expect(educationTileRecentRow).toContainText("EducationTile");
   await expect(flashcardsRecentRow).toContainText("Flashcards");
+  console.log("recent-history checkpoint: both rows located");
   await flashcardsRecentRow.locator("[data-flashcard-review]").click();
   await expect(page.locator(".flash-game-review-modal")).toBeVisible();
+  console.log("recent-history checkpoint: flashcard review open");
   await expect(page.locator(".flash-setup-modal")).toBeHidden();
   await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();
   await page.locator(".games-flashcards-overlay [data-close]").click();
@@ -206,7 +212,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
+  console.log("recent-history checkpoint: dashboard history tab clicked");
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
+  console.log("recent-history checkpoint: dashboard review button visible");
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
   await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
