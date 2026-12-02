@@ -806,28 +806,31 @@
     label.textContent="Terjemahan Bahasa Melayu:";
     hint.replaceChildren(label,document.createTextNode(text));
   }
-  function showMemory(){
+  async function playRoundTransition(updateRound){
+    const game=root.querySelector(".flash-game");if(!game){updateRound();return;}
+    const overlay=document.createElement("div");overlay.className="flash-round-transition";
+    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
+    const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+    try{
+      if(typeof overlay.animate==="function")await overlay.animate([{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:reduced?100:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await delay(reduced?100:240);
+      if(!state.game||state.ending)return;updateRound();
+      if(typeof overlay.animate==="function")await overlay.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:reduced?140:460,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await delay(reduced?140:460);
+    }finally{overlay.remove();}
+  }
+  async function showMemory(){
     if(!state.game)return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
-    try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
-    updateTranslationHint();
-    const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
-    if(!state.round){
-      state.phase="exhausted";state.phaseStartedAt=Date.now();state.phaseDuration=1;
-      const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}
-      if(memory){memory.classList.remove("is-blurred");memory.textContent=uiText("All unique questions completed","已完成所有不重复题目");}
-      if(overlay)overlay.hidden=true;
-      if(label)label.textContent=uiText("You have completed every unique question in this card set. Your results will appear when the challenge ends.","你已完成此卡片范围内所有不重复题目。挑战结束后将显示成绩。");
-      if(question)question.textContent="";
-      if(options)options.innerHTML="";
-      return;
-    }
-    state.roundRecorded=false;state.phase="memory";state.phaseStartedAt=Date.now();state.phaseDuration=state.memory*1000;
-    if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}
-    if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
-    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
-    if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
-    if(question)question.textContent=state.round.prompt;
-    state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+    const prepareRound=()=>{
+      try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
+      updateTranslationHint();
+      const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
+      if(!state.round){state.phase="exhausted";state.phaseStartedAt=Date.now();state.phaseDuration=1;const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}if(memory){memory.classList.remove("is-blurred");memory.textContent=uiText("All unique questions completed","已完成所有不重复题目");}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("You have completed every unique question in this card set. Your results will appear when the challenge ends.","你已完成此卡片范围内所有不重复题目。挑战结束后将显示成绩。");if(question)question.textContent="";if(options)options.innerHTML="";return;}
+      state.roundRecorded=false;state.phase="memory";state.phaseStartedAt=Date.now();state.phaseDuration=state.memory*1000;
+      if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
+      const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
+      if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
+      if(question)question.textContent=state.round.prompt;state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+    };
+    if(state.results.length>0){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
   function showAnswers(){
     if(!state.game)return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
