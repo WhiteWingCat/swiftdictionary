@@ -48,23 +48,22 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#gamesHub h2")).toHaveText("Games");
   await expect.poll(()=>requested.filter(path=>path.endsWith("/games.js")).length).toBe(1);
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
-  await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
-  await expect(page.locator("#gamesHub")).toBeHidden();
-  // A course/support-language refresh must not reset the Flashcards subview to Games.
+  await expect(page.locator("#gamesHub .games-flashcards-card")).toBeVisible();
+  await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);
+  await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
+  // Flashcards stays inside its Games panel when the support language changes.
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
-  await expect(page.locator("#gamesHub")).toBeHidden();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
-  await expect(page.locator("#gamesHub")).toBeHidden();
-  await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator("#flashcardsApp")).toBeHidden();
-  await expect(page.locator("#flashcardsApp")).toBeHidden();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeHidden();
   await expect(page.locator("#gamesHub h2")).toHaveText("Games");
   await expect.poll(()=>page.evaluate(()=>document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
   await page.locator('[data-page="dictionary"]').click();
@@ -102,8 +101,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
-  await page.locator('[data-mode="intermediate"]').click();
-  await expect(page.locator('[data-mode="intermediate"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator('#gamesHub [data-mode]')).toHaveCount(0);
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator("#gamesHub")).toContainText("being prepared for this language pair");
 
