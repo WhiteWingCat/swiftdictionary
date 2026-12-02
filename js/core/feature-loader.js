@@ -26,7 +26,7 @@
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.1-p12", "games.js?v=3.3.0-p36"]),
+      scripts: Object.freeze(["flashcards.js?v=3.2.1-p13", "games.js?v=3.3.0-p37"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
