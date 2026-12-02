@@ -118,7 +118,8 @@ const reused = sources.lesson_reuse + sources.quiz_reuse;
 const total = original + reused;
 const ratio = total ? original / total : 0;
 console.log(JSON.stringify({file, total, counts, byDifficulty, sources, originalShare: Number(ratio.toFixed(4)), reusedShare: Number((1-ratio).toFixed(4)), readinessMinimum: Object.fromEntries(Object.entries(counts).map(([k,v]) => [k,v >= 30]))}, null, 2));
-if (total && Math.abs(ratio - 0.8) > 0.005) errors.push("source mix must be 80% original / 20% reused (tolerance 0.5 percentage points)");
+if (total && !sameLanguage && Math.abs(ratio - 0.8) > 0.005) errors.push("cross-language source mix must be 80% original / 20% reused (tolerance 0.5 percentage points)");
+if (sameLanguage && (reused !== 0 || original !== total)) errors.push("same-language native packs must contain only EducationTile-native items and no Quiz/Lesson reuse");
 for (const type of ["Q", "T", "L", "B"]) {
   if (counts[type] < 30) errors.push(type + " has fewer than 30 questions");
   for (const difficulty of ["beginner", "intermediate", "advanced"]) {
