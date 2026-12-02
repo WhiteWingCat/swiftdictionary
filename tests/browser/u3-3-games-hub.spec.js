@@ -1,4 +1,11 @@
-const { test, expect } = require("@playwright/test");\n\nasync function waitForAnswerReveal(page) {\n  await expect(page.locator(".educationtile-feedback")).toBeVisible();\n  await expect(page.locator(".educationtile-question")).toBeVisible();\n  await page.waitForTimeout(5550);\n  await expect(page.locator(".educationtile-question")).toHaveCount(0);\n}
+const { test, expect } = require("@playwright/test");
+
+async function waitForAnswerReveal(page) {
+  await expect(page.locator(".educationtile-feedback")).toBeVisible();
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  await page.waitForTimeout(5550);
+  await expect(page.locator(".educationtile-question")).toHaveCount(0);
+}
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
   await page.addInitScript(() => {
@@ -204,6 +211,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: Q answer submitted by keyboard");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
   await expect(page.locator(".educationtile-question")).toBeFocused();
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  await waitForAnswerReveal(page);
   await expect(page.locator("#gamesHub")).not.toHaveClass(/has-question/);
   await expect(page.locator('[data-position="2"]')).toBeEnabled();
   const boardReturnedAt=Date.now();
@@ -218,7 +227,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-bool="false"]')).toBeVisible();
   await page.locator('[data-bool="false"]').click();
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();\n  await waitForAnswerReveal(page);
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await waitForAnswerReveal(page);
+  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: T answer completed");
 
@@ -226,7 +237,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing character or letter");
   await page.locator("#educationtileTextAnswer").fill("错");
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();\n  await waitForAnswerReveal(page);
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await waitForAnswerReveal(page);
+  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: L answer completed");
 
@@ -234,7 +247,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing word");
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();\n  await waitForAnswerReveal(page);
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await waitForAnswerReveal(page);
+  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="4"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: B answer completed");
 
@@ -242,7 +257,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence.");
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();\n  await waitForAnswerReveal(page);
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await waitForAnswerReveal(page);
+  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="5"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: R answer completed");
   await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
@@ -251,11 +268,14 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-option="a"]')).toBeVisible();
   await page.locator('[data-option="b"]').click();
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();\n  await waitForAnswerReveal(page);
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await waitForAnswerReveal(page);
+  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
-  await expect(page.locator(".educationtile-dialog")).toContainText("Game Over");
-  await expect(page.locator(".educationtile-dialog")).toContainText("1 successful rounds · 5 mistakes");
-  await expect(page.locator(".educationtile-dialog button")).toBeFocused();
+  await expect(page.locator(".educationtile-gameover-text")).toContainText("Game Over!");
+  await expect(page.locator(".educationtile-result-dialog")).toContainText("Keep learning!");
+  await expect(page.locator(".educationtile-result-dialog")).toContainText("Successful rounds");
+  await expect(page.locator(".educationtile-result-dialog [data-return-games]")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
@@ -314,12 +334,14 @@ test("EducationTile victory displays the result and settles the shared Games all
     await page.locator("[data-submit]").click();
     await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
     if(round<9){
-      await page.clock.fastForward(700);
+      await page.clock.fastForward(5200);
+      await page.clock.fastForward(600);
       await page.clock.fastForward(6000);
       await expect(page.locator('[data-position="1"]')).toHaveAttribute("data-state","available");
     }else{
-      await page.clock.fastForward(700);
-      await page.clock.fastForward(1200);
+      await page.clock.fastForward(5200);
+      await page.clock.fastForward(600);
+      await page.clock.fastForward(1600);
     }
   }
 
