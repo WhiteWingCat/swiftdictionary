@@ -49,12 +49,12 @@ async function openMockFlashcards(page) {
   await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   await expect(page.locator(".games-flashcards-dialog .flash-recall-heading h2")).toBeHidden();
-  const supportLanguage = await page.locator(".games-flashcards-dialog #translationSelect").inputValue();
+  const supportLanguage = await page.locator("#translationSelect").inputValue();
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   // Preserve the user's default locale for the initial banner assertion, then
   // switch to English for the legacy regression cases, as the pre-Games helper did.
-  await page.locator(".games-flashcards-dialog #translationSelect").selectOption("en");
-  await expect(page.locator(".games-flashcards-dialog #translationSelect")).toHaveValue("en");
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
 }
