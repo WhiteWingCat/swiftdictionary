@@ -13,6 +13,8 @@ const previewSchemaMigration = fs.readFileSync("supabase/migrations/202612010900
 const previewMetadataMigration = fs.readFileSync("supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql", "utf8");
 const stagingPreviewSeed = fs.readFileSync("ops/staging/educationtile-preview-seed.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
+const correctAnswerMigration = fs.readFileSync("supabase/staging-only/20261202_u33_phase4_educationtile_correct_answer_feedback.sql", "utf8");
+const educationTilePacks = fs.readdirSync("content/educationtile").filter(file => file.endsWith(".draft.json")).map(file => JSON.parse(fs.readFileSync("content/educationtile/" + file, "utf8")));
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
   assert.match(html, /data-page="flashcards"[^>]*>[\s\S]*?<span>Games<\/span>/);
@@ -28,7 +30,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
-  assert.match(games, /api\.activate=\(\)=>\{if\(state\.view==="flashcards"\)originalActivate\?\.\(\);else showHub\(\);\}/);
+  assert.match(games, /api\.activate=\(\)=>\{if\(state\.flashcardsExpanded\)originalActivate\?\.\(\);else void showFlashcards\(\);\}/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /REPLACEMENT_VISIBLE_MS=11520/);
@@ -43,6 +45,16 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.doesNotMatch(games, /pendingReplacementKey=null/);
   assert.match(games, /focusTarget:null/);
   assert.match(games, /educationtile-feedback-panel" role="status" aria-live="polite" tabindex="-1"/);
+  assert.match(games, /state\.feedback\.correct_answer/);
+  assert.match(games, /function openDifficultyDialog\(\)/);
+  assert.match(games, /Choose your difficulty/);
+  assert.match(games, /Ready\?/);
+  assert.match(games, /Pick a Tile!/);
+  assert.match(games, /gamesFlashcardsMount/);
+  assert.match(games, /flashcardsExpanded/);
+  assert.match(games, /#gamesHub\.has-question \.educationtile-layout\{display:flex/);
+  assert.match(games, /educationtile-feedback-answer/);
+  assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /e\.key==="Enter"/);
 });
 
@@ -142,6 +154,7 @@ test("Games clears account-scoped state and ignores stale account responses", ()
   assert.match(games, /state\.recent=\[\]/);
   assert.match(mock, /get_my_games_overview/);
   assert.match(mock, /seedEducationTileHistory/);
+  assert.match(mock, /correct_answer:question\.correct_answer/);
 });
 
 test("EducationTile resumes the five-second replacement after a refresh", () => {
@@ -205,4 +218,28 @@ test("EducationTile difficulty selection is custom UI and the board reflows smoo
   assert.match(games, /data-mode/);
   assert.match(games, /transition:grid-template-columns \.55s cubic-bezier/);
   assert.match(games, /transition:transform \.55s cubic-bezier/);
+});
+
+
+test("EducationTile wrong-answer feedback returns the server-evaluated correct answer", () => {
+  assert.match(correctAnswerMigration, /v_correct_answer/);
+  assert.match(correctAnswerMigration, /'correct_answer',v_correct_answer/);
+  assert.match(correctAnswerMigration, /already_submitted/);
+  assert.match(games, /correct_answer:result\.correct_answer/);
+  assert.match(games, /Correct answer/);
+});
+
+test("EducationTile L prompts mask multiple letters in longer words", () => {
+  const lQuestions = educationTilePacks.flatMap(pack => pack.questions.filter(question => question.question_type === "L" && (question.accepted_answers?.[0]?.length || 0) >= 5));
+  assert.ok(lQuestions.length >= 30, "expected longer-word L questions across the packs");
+  assert.ok(lQuestions.some(question => (question.prompt_learning.match(/[＿_]/g) || []).length >= 2), "longer words should contain multiple missing positions");
+  assert.ok(lQuestions.every(question => question.accepted_answers?.length), "every L prompt retains its accepted answer variants");
+});
+
+test("Games renders Flashcards inline and keeps the EducationTile difficulty chooser in a centered dialog", () => {
+  assert.match(games, /id="gamesFlashcardsMount"/);
+  assert.match(games, /class="games-activity-grid"/);
+  assert.match(games, /display:flex;align-items:stretch/);
+  assert.match(games, /educationtile-difficulty-dialog/);
+  assert.doesNotMatch(games, /data-mode="beginner"/);
 });
