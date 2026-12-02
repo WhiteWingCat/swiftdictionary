@@ -173,18 +173,27 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
   await expect(page.locator("#gamesHub")).toContainText("being prepared for this language pair");
 
-  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileHistory({
-    rows:[{
-      session_id:"mock-educationtile-user-a",
-      mode:"beginner",
-      rounds:3,
-      mistake_count:1,
-      status:"won",
-      completed_at:new Date().toISOString()
-    }]
-  }));
+  await page.evaluate(() => {
+    window.__swiftDictionaryMock.seedFlashcardData({history:[{
+      id:"mock-flashcard-history-a",mode:"word",difficulty:"beginner",status:"completed",
+      started_at:new Date().toISOString(),completed_at:new Date().toISOString(),words_seen:2,correct_count:1,incorrect_count:1,
+      review_items:[{position:1,recall_mode:"word",mode:"word",is_correct:false,prompt:"Choose the matching word",
+        card:{word:"hello"},options:[{text:"hello"},{text:"world"}],correct_option_index:0,selected_option_index:1}]
+    }]});
+    window.__swiftDictionaryMock.seedEducationTileHistory({
+      rows:[{
+        session_id:"mock-educationtile-user-a",
+        mode:"beginner",
+        rounds:3,
+        mistake_count:1,
+        status:"won",
+        completed_at:new Date().toISOString()
+      }]
+    });
+  });
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
-  await expect(page.locator(".games-recent-row")).toContainText("EducationTile");\n  await expect(page.locator(".games-recent-row")).toContainText("Flashcards");\n  await page.locator(".games-recent-row [data-flashcard-review]").click();\n  await expect(page.locator(".flash-game-review-modal")).toBeVisible();\n  await expect(page.locator(".flash-setup-modal")).toBeHidden();\n  await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();\n  await page.locator(".games-flashcards-overlay [data-close]").click();\n  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
+  await expect(page.locator(".games-recent-row")).toContainText("Flashcards");\n  await page.locator(".games-recent-row [data-flashcard-review]").click();\n  await expect(page.locator(".flash-game-review-modal")).toBeVisible();\n  await expect(page.locator(".flash-setup-modal")).toBeHidden();\n  await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();\n  await page.locator(".games-flashcards-overlay [data-close]").click();\n  await expect(page.locator("#gamesHub")).toBeVisible();
 
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
