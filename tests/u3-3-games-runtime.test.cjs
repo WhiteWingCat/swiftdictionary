@@ -73,6 +73,9 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
   assert.match(games, /if\(firstBoardForSession\|\|state\.enteringGame\)\{state\.renderedSessionId=s\.session_id;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
   assert.match(games, /function animateBoardPanel\(kind\)/);
+  assert.match(games, /frame\.dataset\.motionPlayed=kind/);
+  assert.match(games, /educationtile-board-panel-entering/);
+  assert.match(games, /educationtile-board-panel-transition/);
   assert.match(games, /function animateTileStateChanges\(previousStates\)/);
   assert.match(games, /educationtile-tile-entering/);
   assert.match(games, /educationtile-tile-exiting/);
