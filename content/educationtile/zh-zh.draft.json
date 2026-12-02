@@ -43,7 +43,11 @@
           "learning_text": "购买药物"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-01"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-02",
@@ -82,7 +86,11 @@
           "learning_text": "张"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-02"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-03",
@@ -121,7 +129,11 @@
           "learning_text": "去年"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-03"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-04",
@@ -160,7 +172,11 @@
           "learning_text": "介词"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-04"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-05",
@@ -199,7 +215,11 @@
           "learning_text": "我不需要帮助。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-05"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-06",
@@ -238,7 +258,11 @@
           "learning_text": "转折关系"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-06"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-b-001",
@@ -277,7 +301,11 @@
           "learning_text": "钥匙"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-b-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-b-002",
@@ -316,7 +344,11 @@
           "learning_text": "电影院"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-b-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-b-003",
@@ -355,7 +387,11 @@
           "learning_text": "剪纸"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-b-003"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-b-004",
@@ -394,7 +430,11 @@
           "learning_text": "星期五"
         }
       ],
-      "correct_option_id": "c"
+      "correct_option_id": "c",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-b-004"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-07",
@@ -433,7 +473,11 @@
           "learning_text": "认真"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-07"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-08",
@@ -472,7 +516,11 @@
           "learning_text": "学校每天我去。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-08"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-09",
@@ -511,7 +559,11 @@
           "learning_text": "比今天昨天冷。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-09"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-10",
@@ -550,7 +602,11 @@
           "learning_text": "如果"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-10"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-11",
@@ -589,7 +645,11 @@
           "learning_text": "桌上有文件。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-11"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-12",
@@ -628,7 +688,11 @@
           "learning_text": "命令"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-12"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-i-001",
@@ -667,7 +731,11 @@
           "learning_text": "如果"
         }
       ],
-      "correct_option_id": "c"
+      "correct_option_id": "c",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-i-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-i-002",
@@ -706,7 +774,11 @@
           "learning_text": "只"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-i-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-i-004",
@@ -745,7 +817,11 @@
           "learning_text": "热闹"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-i-004"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-i-005",
@@ -784,7 +860,11 @@
           "learning_text": "下来"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-i-005"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-13",
@@ -823,7 +903,11 @@
           "learning_text": "否则"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-13"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-14",
@@ -862,7 +946,11 @@
           "learning_text": "祈使结构"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-14"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-15",
@@ -901,7 +989,11 @@
           "learning_text": "混淆"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-15"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-16",
@@ -940,7 +1032,11 @@
           "learning_text": "我看人应该多了。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-16"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-17",
@@ -979,7 +1075,11 @@
           "learning_text": "既……又……"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-17"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-q-18",
@@ -1018,7 +1118,11 @@
           "learning_text": "因为谁来，会议所以开始。"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-q-18"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-a-001",
@@ -1057,7 +1161,11 @@
           "learning_text": "准确"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-a-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-a-002",
@@ -1096,7 +1204,11 @@
           "learning_text": "完全避免"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-a-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-a-003",
@@ -1135,7 +1247,11 @@
           "learning_text": "最终期限"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-a-003"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-q-a-004",
@@ -1174,7 +1290,11 @@
           "learning_text": "互相批评"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-q-a-004"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-01",
@@ -1195,7 +1315,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-01"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-02",
@@ -1216,7 +1340,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-02"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-03",
@@ -1237,7 +1365,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-03"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-04",
@@ -1258,7 +1390,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-04"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-05",
@@ -1279,7 +1415,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-05"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-06",
@@ -1300,7 +1440,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-06"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-07",
@@ -1321,7 +1465,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-07"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-08",
@@ -1342,7 +1490,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-08"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-09",
@@ -1363,7 +1515,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-09"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-10",
@@ -1384,7 +1540,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-10"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-11",
@@ -1405,7 +1565,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-11"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-12",
@@ -1426,7 +1590,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-12"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-13",
@@ -1447,7 +1615,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-13"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-14",
@@ -1468,7 +1640,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-14"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-15",
@@ -1489,7 +1665,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-15"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-16",
@@ -1510,7 +1690,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-16"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-17",
@@ -1531,7 +1715,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-17"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-18",
@@ -1552,7 +1740,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-18"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-19",
@@ -1573,7 +1765,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-19"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-20",
@@ -1594,7 +1790,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-20"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-21",
@@ -1615,7 +1815,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-21"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-22",
@@ -1636,7 +1840,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-22"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-23",
@@ -1657,7 +1865,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-23"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-24",
@@ -1678,7 +1890,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-24"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-25",
@@ -1699,7 +1915,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-25"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-26",
@@ -1720,7 +1940,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-26"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-27",
@@ -1741,7 +1965,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-27"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-28",
@@ -1762,7 +1990,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-28"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-29",
@@ -1783,7 +2015,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-29"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-t-30",
@@ -1804,7 +2040,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-t-30"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-01",
@@ -1827,7 +2067,11 @@
       },
       "accepted_answers": [
         "图书馆"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-01"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-02",
@@ -1850,7 +2094,11 @@
       },
       "accepted_answers": [
         "早上"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-02"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-03",
@@ -1873,7 +2121,11 @@
       },
       "accepted_answers": [
         "朋友"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-03"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-04",
@@ -1896,7 +2148,11 @@
       },
       "accepted_answers": [
         "学校"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-04"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-05",
@@ -1919,7 +2175,11 @@
       },
       "accepted_answers": [
         "水杯"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-05"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-06",
@@ -1942,7 +2202,11 @@
       },
       "accepted_answers": [
         "火车"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-06"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-07",
@@ -1965,7 +2229,11 @@
       },
       "accepted_answers": [
         "电话"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-07"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-08",
@@ -1988,7 +2256,11 @@
       },
       "accepted_answers": [
         "明天"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-08"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-09",
@@ -2011,7 +2283,11 @@
       },
       "accepted_answers": [
         "医生"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-09"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-10",
@@ -2034,7 +2310,11 @@
       },
       "accepted_answers": [
         "书架"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-10"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-11",
@@ -2057,7 +2337,11 @@
       },
       "accepted_answers": [
         "环境"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-11"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-12",
@@ -2080,7 +2364,11 @@
       },
       "accepted_answers": [
         "经验"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-12"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-13",
@@ -2103,7 +2391,11 @@
       },
       "accepted_answers": [
         "解释"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-13"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-14",
@@ -2126,7 +2418,11 @@
       },
       "accepted_answers": [
         "选择"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-14"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-15",
@@ -2149,7 +2445,11 @@
       },
       "accepted_answers": [
         "准确"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-15"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-16",
@@ -2172,7 +2472,11 @@
       },
       "accepted_answers": [
         "责任"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-16"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-17",
@@ -2195,7 +2499,11 @@
       },
       "accepted_answers": [
         "建议"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-17"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-18",
@@ -2218,7 +2526,11 @@
       },
       "accepted_answers": [
         "影响"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-18"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-19",
@@ -2241,7 +2553,11 @@
       },
       "accepted_answers": [
         "保护"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-19"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-20",
@@ -2264,7 +2580,11 @@
       },
       "accepted_answers": [
         "改善"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-20"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-21",
@@ -2287,7 +2607,11 @@
       },
       "accepted_answers": [
         "可能性"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-21"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-22",
@@ -2310,7 +2634,11 @@
       },
       "accepted_answers": [
         "复杂性"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-22"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-23",
@@ -2333,7 +2661,11 @@
       },
       "accepted_answers": [
         "必要条件"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-23"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-24",
@@ -2356,7 +2688,11 @@
       },
       "accepted_answers": [
         "相关性"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-24"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-25",
@@ -2379,7 +2715,11 @@
       },
       "accepted_answers": [
         "有效证据"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-25"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-26",
@@ -2402,7 +2742,11 @@
       },
       "accepted_answers": [
         "优化方案"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-26"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-27",
@@ -2425,7 +2769,11 @@
       },
       "accepted_answers": [
         "不可忽视因素"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-27"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-28",
@@ -2448,7 +2796,11 @@
       },
       "accepted_answers": [
         "决策依据"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-28"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-29",
@@ -2471,7 +2823,11 @@
       },
       "accepted_answers": [
         "潜在风险"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-29"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-l-30",
@@ -2494,7 +2850,11 @@
       },
       "accepted_answers": [
         "合理解释"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-l-30"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-01",
@@ -2517,7 +2877,11 @@
       },
       "accepted_answers": [
         "准时"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-01"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-02",
@@ -2540,7 +2904,11 @@
       },
       "accepted_answers": [
         "上"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-02"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-03",
@@ -2563,7 +2931,11 @@
       },
       "accepted_answers": [
         "听"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-03"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-04",
@@ -2586,7 +2958,11 @@
       },
       "accepted_answers": [
         "散"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-04"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-05",
@@ -2609,7 +2985,11 @@
       },
       "accepted_answers": [
         "暖和"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-05"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-06",
@@ -2632,7 +3012,11 @@
       },
       "accepted_answers": [
         "待"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-06"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-b-001",
@@ -2655,7 +3039,11 @@
       },
       "accepted_answers": [
         "牛奶"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-b-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-b-002",
@@ -2678,7 +3066,11 @@
       },
       "accepted_answers": [
         "水"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-b-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-b-003",
@@ -2701,7 +3093,11 @@
       },
       "accepted_answers": [
         "字"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-b-003"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-b-004",
@@ -2724,7 +3120,11 @@
       },
       "accepted_answers": [
         "牙"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-b-004"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-07",
@@ -2747,7 +3147,11 @@
       },
       "accepted_answers": [
         "了"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-07"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-08",
@@ -2770,7 +3174,11 @@
       },
       "accepted_answers": [
         "而且"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-08"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-09",
@@ -2793,7 +3201,11 @@
       },
       "accepted_answers": [
         "之前"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-09"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-10",
@@ -2816,7 +3228,11 @@
       },
       "accepted_answers": [
         "就"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-10"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-11",
@@ -2839,7 +3255,11 @@
       },
       "accepted_answers": [
         "于"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-11"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-12",
@@ -2862,7 +3282,11 @@
       },
       "accepted_answers": [
         "行动"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-12"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-i-001",
@@ -2886,7 +3310,11 @@
       "accepted_answers": [
         "因此",
         "所以"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-i-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-i-002",
@@ -2909,7 +3337,11 @@
       },
       "accepted_answers": [
         "就"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-i-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-i-003",
@@ -2932,7 +3364,11 @@
       },
       "accepted_answers": [
         "而且"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-i-003"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-i-004",
@@ -2955,7 +3391,11 @@
       },
       "accepted_answers": [
         "却"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-i-004"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-13",
@@ -2978,7 +3418,11 @@
       },
       "accepted_answers": [
         "才"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-13"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-14",
@@ -3001,7 +3445,11 @@
       },
       "accepted_answers": [
         "加以"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-14"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-15",
@@ -3024,7 +3472,11 @@
       },
       "accepted_answers": [
         "一致"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-15"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-16",
@@ -3047,7 +3499,11 @@
       },
       "accepted_answers": [
         "得出"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-16"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-17",
@@ -3070,7 +3526,11 @@
       },
       "accepted_answers": [
         "延伸"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-17"
+      }
     },
     {
       "question_id": "et-zh-zh-native-en-b-18",
@@ -3093,7 +3553,11 @@
       },
       "accepted_answers": [
         "明确"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→en",
+        "question_id": "et-zh-en-b-18"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-a-001",
@@ -3116,7 +3580,11 @@
       },
       "accepted_answers": [
         "分析"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-a-001"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-a-002",
@@ -3139,7 +3607,11 @@
       },
       "accepted_answers": [
         "核实"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-a-002"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-a-003",
@@ -3162,7 +3634,11 @@
       },
       "accepted_answers": [
         "解释"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-a-003"
+      }
     },
     {
       "question_id": "et-zh-zh-native-ms-b-a-004",
@@ -3185,7 +3661,11 @@
       },
       "accepted_answers": [
         "职责"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "zh→ms",
+        "question_id": "et-zh-ms-b-a-004"
+      }
     }
   ]
 }
