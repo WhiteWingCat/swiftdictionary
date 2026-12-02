@@ -502,7 +502,8 @@ test("120-second challenge is available and remains active after the first 60 se
   await expect(page.locator("#flashGameClock")).toHaveText("59s");
   await expect(page.locator(".flash-times-up-text")).toHaveCount(0);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-mode").first()).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
 
@@ -963,4 +964,69 @@ test("Games hub owns recent history and Flashcards does not duplicate it",async(
   await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await expect(page.locator("#gamesHub .games-recent h3")).toHaveText("Recent Games");
+});
+
+
+test("Flashcards return action restores the Games hub and refreshes completed-session allowance and history",async({page})=>{
+  await openMockFlashcards(page);
+  const before=await page.locator("#gamesHub .games-allowance").innerText();
+  await beginRecall(page,"word","beginner","all",60);
+  await page.clock.install();
+  await page.clock.fastForward(61000);
+  await expect(page.locator(".flash-times-up-text")).toBeVisible();
+  await page.clock.fastForward(2100);
+  await expect(page.locator("#flashResultTitle")).toBeVisible();
+  await page.locator('[data-action="close-result"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
+  await expect(page.locator("#gamesHub .games-recent")).toContainText("Flashcards");
+});
+
+test("Weak Memory selection always reveals the selected card description",async({page})=>{
+  await openMockFlashcards(page);
+  await page.evaluate(()=>{
+    const now=new Date().toISOString();
+    window.__swiftDictionaryMock.seedFlashcardData({
+      reviewItems:[{card_key:"dict:en:aberration",mode:"word",incorrect_count:2,last_incorrect_at:now}],
+      history:[]
+    });
+  });
+  await page.evaluate(()=>window.SwiftDictionaryFlashcards.refreshDashboardData());
+  await page.locator('[data-action="open-review"]').click();
+  await expect(page.locator(".flash-review-modal")).toBeVisible();
+  await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
+  const detail=page.locator(".flash-review-modal #flashReviewDetail");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator(".flash-review-description")).toBeVisible();
+  await expect(detail.locator(".flash-review-description span")).not.toBeEmpty();
+});
+
+test("Flashcards setup and gameplay do not render the generic banner or dark card panel",async({page})=>{
+  await openMockFlashcards(page);
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
+  await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
+  await expect(page.locator(".flash-setup-modal")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-section")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
+  await expect(page.locator(".flash-game")).toBeVisible();
+  await expect(page.locator(".flash-game")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect(page.locator("#gamesSessionLoading")).toBeHidden();
+});
+
+test("Flashcards and EducationTile show the Games session loading prompt while a session starts",async({page})=>{
+  await openMockFlashcards(page);
+  await page.evaluate(()=>{
+    const original=window.__swiftDictionaryMock.rpc;
+    window.__swiftDictionaryMock.rpc=async(name,args)=>{
+      if(name==="start_my_flashcard_game")await new Promise(resolve=>setTimeout(resolve,450));
+      return original(name,args);
+    };
+  });
+  await page.locator('[data-action="open-setup"][data-mode="word"]').click();
+  await page.locator('[data-action="begin-game"]').click();
+  await expect(page.locator("#gamesSessionLoading")).toBeVisible();
+  await expect(page.locator("#gamesSessionLoading")).toContainText("Preparing your Flashcards session");
+  await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
