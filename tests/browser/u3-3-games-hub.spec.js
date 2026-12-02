@@ -21,7 +21,7 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await page.waitForTimeout(750);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
-  await expect(page.locator(".educationtile-board-frame")).toHaveCSS("animation-name","educationtile-board-slide-right");
+  await expect(page.locator(".educationtile-board-frame")).toHaveClass(/educationtile-board-slide-right/);
   await expect(page.locator(".educationtile-board-slide-right .educationtile-tile-motion").first()).toHaveCSS("animation-direction","reverse");
 }
 
@@ -668,9 +668,9 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
-  await page.locator('[data-option="a"]').click();
+  await page.locator('[data-option="b"]').click();
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
   await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});

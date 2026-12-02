@@ -140,6 +140,7 @@ async function resumePendingReplacement(session,tile,accountId){
  const elapsed=Number.isFinite(answeredAt)?Math.max(0,Date.now()-answeredAt):0;
  try{
   await delay(Math.max(0,REPLACEMENT_VISIBLE_MS-elapsed));
+  if(!state.question)await delay(650);
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
   const replacement=await call("replace_my_educationtile_tile",{p_session_id:session.session_id,p_position:tile.position});
   if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;
@@ -342,7 +343,7 @@ async function submitAnswer(){
   if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
   if(result.is_correct)void resumePendingReplacement(state.session,tile,accountId);
  }catch(e){if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.notice=e.message||"Your answer could not be submitted.";if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
- finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
+ finally{if(activeUserId()===accountId&&state.session?.session_id===sessionId&&state.busy){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
 }
 async function terminal(status){
  const accountId=activeUserId(),sessionId=state.session?.session_id;
