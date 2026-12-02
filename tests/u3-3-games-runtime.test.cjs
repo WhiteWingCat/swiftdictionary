@@ -374,7 +374,8 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /Revisit words and expressions you missed/);
   assert.match(games, /Translation language:<\/strong>/);
   assert.match(games, /Return to Games/);
-  assert.match(flashcards, /flash-game-mode-heading/);\n  assert.match(flashcards, /closeOverlay\\(\\);\\s*overlayRoot\\.hidden=false;\\s*overlayRoot\\.innerHTML=.*Loading game review/);
+  assert.match(flashcards, /flash-game-mode-heading/);
+  assert.match(flashcards, /closeOverlay\\(\\);\\s*overlayRoot\\.hidden=false;\\s*overlayRoot\\.innerHTML=.*Loading game review/);
   assert.match(flashcards, /flash-round-transition/);
   assert.match(flashcards, /weakMemoryDescription\(card\)/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
