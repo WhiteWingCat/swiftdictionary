@@ -38,21 +38,22 @@ async function openMockFlashcards(page) {
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
   await page.locator("#learningIntroDismiss").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
-  const supportLanguage = await page.locator("#translationSelect").inputValue();
-  await expect(page.locator(".flash-banner h2")).toHaveText(supportLanguage === "zh" ? "闪卡" : "Flashcards");
-  const flashHelp=page.locator(".flash-banner .learning-help-button");
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeVisible();
+  const supportLanguage = await page.locator(".games-flashcards-dialog #translationSelect").inputValue();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(supportLanguage === "zh" ? "闪卡" : "Flashcards");
+  const flashHelp=page.locator(".games-flashcards-dialog .flash-banner .learning-help-button");
   await expect(flashHelp).toBeVisible();
   await expect(flashHelp).toHaveCSS("position","static");
-  const bannerBox=await page.locator(".flash-banner").boundingBox(),helpBox=await flashHelp.boundingBox();
+  const bannerBox=await page.locator(".games-flashcards-dialog .flash-banner").boundingBox(),helpBox=await flashHelp.boundingBox();
   expect(Math.abs((helpBox.y+helpBox.height/2)-(bannerBox.y+bannerBox.height/2))).toBeLessThanOrEqual(2);
-  await expect(page.locator(".flash-mode")).toHaveCount(4);
+  await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   // Preserve the user's default locale for the initial banner assertion, then
   // switch to English for the legacy regression cases, as the pre-Games helper did.
-  await page.locator("#translationSelect").selectOption("en");
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await page.locator(".games-flashcards-dialog #translationSelect").selectOption("en");
+  await expect(page.locator(".games-flashcards-dialog #translationSelect")).toHaveValue("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
@@ -903,7 +904,8 @@ test("Completed Flashcard games save per-card snapshots and missed answers for r
   await expect(page.locator(".flash-review-list")).toContainText("goodbye");
   await page.locator('[data-action="close-overlay"]').last().click();
 
-  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await page.locator(".games-flashcards-close").click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   const savedGameReview=page.locator('#gamesHub .games-recent-row [data-flashcard-review="'+completed.sessionId+'"]');
   await expect(savedGameReview).toBeVisible();
   await savedGameReview.click();
