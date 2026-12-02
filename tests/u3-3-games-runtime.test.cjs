@@ -133,7 +133,7 @@ test("EducationTile recent results are integrated into Dashboard Daily History",
   assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
   assert.match(html, /dashboardEducationTileGames/);
   assert.match(html, /dashboardEducationTileAccuracy/);
-  assert.match(html, /latest 50 completed EducationTile games/);
+  assert.match(html, /latest 50 completed Games sessions/);
   assert.match(recentGamesMetadataMigration, /translation_language_code/);
   assert.match(recentGamesMetadataMigration, /private\.educationtile_sessions/);
   assert.match(recentGamesMetadataMigration, /set search_path to ''/i);
