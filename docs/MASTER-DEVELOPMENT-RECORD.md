@@ -6900,3 +6900,23 @@ No new Supabase migration or data write was needed. All 1,080 staging questions 
 
 
 **Flashcards modal follow-up:** The shared Flashcards setup/review/result overlays are mounted under `document.body`, outside the Games modal. Added a modal-active body state, raised the shared overlay above the Games modal and applied the dark-purple/pink styling to those prompts and their controls. The latest successful Pages deployment is `632ba85b9b98a2b77c5739d7bd67a5722730dd17`; immutable preview https://4f2f0a39.swiftdictionary.pages.dev. Latest regression remains unverified.
+
+
+## U3.3 Phase 4 — third Games hub and EducationTile feedback pass (2026-12-02)
+
+Implemented the owner's twelve latest staging-preview requirements on `u3.3-phase-4-content-pipeline`:
+
+- Fixed Q/T selected-answer styling and normalized Q option IDs; short four-choice Q questions use a 2×2 grid.
+- L questions now accept the complete word in one input.
+- Added staggered nine-tile entrance/exit classes, green correct-pop, red incorrect-shake and replacement-pop animations, plus mobile/reduced-motion handling.
+- Flashcards and EducationTile are full-width vertical cards with titles beside their icons; Recent Games sits below them and uses a darker, less saturated ten-step pink-to-purple gradient.
+- Recent Games rows display both course and translation. Games typography is aligned with Lessons/Quiz.
+- Play Flashcards retains the requested mode-picker prompt with a visible title/description. Starting a challenge moves gameplay onto a dedicated Flashcards page. Setup and Review Weak Memory prompts have titles/descriptions; Weak Memory detail and Dashboard entry use the purple/pink theme.
+- Dashboard Analytics now includes EducationTile games, successful rounds, mistakes, accuracy, win rate and course-pair summaries, separate from chronological Daily History.
+- Added and applied `20261202091812_u33_games_recent_language_metadata` to the approved staging Supabase project `ivatvkfrtifgfheeaelj` only. It exposes course/translation codes on account-scoped completed Games history and no answer text.
+
+Cache chain: Games `3.3.0-p27`, Flashcards `3.2.1-p8`, feature-loader `3.2.1-p25`, Daily Learning stylesheet `3.1.0-p4`. The lesson-typing feature cache source was also synchronized to `3.1.0-p4` after build-routing validation exposed an old key.
+
+Current feature branch head: `bad68b05ea428940e63d885ff980de71d4388d29`. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. PR #29 remains draft/open. A browser run on the earlier implementation exposed four failures (compact-Q mock fixture, old Flashcards modal expectation, stale style-ID expectation and an entrance-animation assertion that checked after motion completed); the mock fixture, tests and motion markers have since been corrected. The latest regression run must complete green before the implementation is considered validated. Cloudflare Pages preview deployment for the current head is still to be confirmed.
+
+All 1,080 EducationTile staging preview questions remain `status='preview'`, `review_status='pending'`. No Production Supabase operation, `main` merge or Production deployment occurred. See [third Games hub feedback pass archive](conversation-archive/2026-12-02-u3-3-third-games-hub-feedback-pass.md).
