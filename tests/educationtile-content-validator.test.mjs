@@ -172,6 +172,7 @@ test("accepts native same-language packs without fabricated translation fields",
     q.source_kind = "educationtile_original";
     q.source_question_id = null;
     q.source_revision = null;
+    q.adapted_from = { pair: "en→zh", question_id: "et-en-zh-source-" + q.question_id };
     q.prompt_translation = null;
     q.explanation_translation = null;
     if (q.options) q.options = q.options.map(({ id, learning_text }) => ({ id, learning_text }));
