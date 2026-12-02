@@ -4,7 +4,7 @@ async function startEducationTile(page) {
   await page.locator('#gamesHub [data-action="educationtile"]').click();
   const difficulty = page.locator(".educationtile-difficulty-dialog");
   if (await difficulty.isVisible().catch(() => false)) {
-    await difficulty.locator('[data-mode="beginner"]').click();
+    await difficulty.locator('[data-start-mode]').click();
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Ready?");
     await expect.poll(()=>page.locator(".educationtile-announcement-text").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Pick a Tile!", { timeout: 3000 });
@@ -81,7 +81,6 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.locator("#gamesHub .games-icon-educationtile").click();
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play EducationTile");
   await page.locator(".educationtile-overlay [data-close]").click();
-  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
@@ -299,9 +298,9 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
 
   await page.locator('[data-position="3"]').click();
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
-  await expect(page.locator(".educationtile-missing-letter")).toHaveCount(2);
-  await page.locator(".educationtile-missing-letter").nth(0).fill("a");
-  await page.locator(".educationtile-missing-letter").nth(1).fill("o");
+  await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
+  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing letter(s)");
+  await page.locator("#educationtileTextAnswer").fill("ao");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await waitForAnswerReveal(page);
