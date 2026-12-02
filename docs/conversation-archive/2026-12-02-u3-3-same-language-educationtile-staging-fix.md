@@ -51,3 +51,14 @@ For each same-language pair, all 120 rows have null translation prompt/explanati
 ## Recovery point
 
 Continue on `u3.3-phase-4-content-pipeline`. Recheck the branch head and the EducationTile Content Validation Actions run before further changes. The staging bank currently contains 1,080 preview rows across nine pairs; the same-language additions remain pending review.
+
+
+## Final validation after the first staging seed
+
+The first content CI run exposed one duplicate Malay prompt shared across two difficulty bands. The Malay pack was corrected by replacing the duplicate with a distinct native Malay prompt; the staging seed was refreshed and the stale row removed. A subsequent GitHub Actions run 46791836426 completed successfully: all 14 validator tests passed, all nine packs passed, inventory reported 1,080 questions, and the cross-pack audit reported nine of nine complete pairs, no missing pairs and no shared reused source identities.
+
+The final staging Games overview payload intentionally keeps `preview_only=true` and `review_status='pending'` while setting `available=true` and `playable=true`. This lets the UI show the “STAGING PREVIEW · PENDING HUMAN REVIEW” badge and “Play Preview” action while preserving the explicit not-approved warning. The owner can test the preview, but these questions are not production-approved.
+
+Post-seed staging query confirms all nine pairs have 120 rows each, 30 per Q/T/L/B, all preview/pending and no approved timestamps. For same-language rows, all 120 per pair have null translation prompt/explanation and no option translation text. The superseded Malay duplicate row count is zero.
+
+The latest application branch head after documentation updates is `768683572f384e88fc8b324258607379faafa88a`. The CI success run was on `315bbdf7870e3bf7f64b2d2c39250df11db60a5c`, which includes the final three packs, validator, schema, tests and cross-pack audit; later commits only refreshed the seed, staging response metadata and documentation. No production/main/production Pages change was made.
