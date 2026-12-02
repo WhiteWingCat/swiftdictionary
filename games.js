@@ -302,7 +302,7 @@ function animateTileStateChanges(previousStates){
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
  for(const tile of hub.querySelectorAll(".educationtile-tile")){
   const before=previousStates.get(String(tile.dataset.position)),after=tile.dataset.state;
-  if(!before||before===after||typeof tile.animate!=="function")continue;
+  if(!before||before===after)continue;
   let frames;
   if(after==="correct_waiting_replacement"){
    tile.dataset.feedbackMotion="pop";tile.classList.add("educationtile-tile-pop");tile.addEventListener("animationend",()=>tile.classList.remove("educationtile-tile-pop"),{once:true});
@@ -331,7 +331,7 @@ function animateTileStateChanges(previousStates){
     {opacity:1,transform:"scale(1) rotate(0deg)"}
    ];
   }else continue;
-  tile.animate(frames,{duration:reduced?160:520,easing:"cubic-bezier(.2,.9,.25,1.2)",fill:"both"});
+  if(typeof tile.animate==="function")tile.animate(frames,{duration:reduced?160:520,easing:"cubic-bezier(.2,.9,.25,1.2)",fill:"both"});
  }
 }
 function renderGame(){
