@@ -607,7 +607,8 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
 
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
   await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText(/Recall|回忆/);
-  await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();\n  await expect(page.locator(".flash-setup-modal")).toHaveCSS("background-image",/linear-gradient/);
+  await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();
+  await expect(page.locator(".flash-setup-modal")).toHaveCSS("background-image",/linear-gradient/);
   await page.locator('.flash-setup-modal [data-action="close-overlay"]').first().click();
   await page.locator('.games-flashcards-dialog [data-action="open-review"]').click();
   await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText(/Review Weak Memory|复习薄弱记忆/);
