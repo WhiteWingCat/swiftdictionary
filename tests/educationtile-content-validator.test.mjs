@@ -186,3 +186,15 @@ test("rejects translated support fields in a same-language pack", () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /same-language content must not contain translation\/support-language fields/);
 });
+
+test("validates all three committed native same-language course packs", () => {
+  for (const language of ["en", "zh", "ms"]) {
+    const file = path.join(root, "content/educationtile/" + language + "-" + language + ".draft.json");
+    const pack = JSON.parse(fs.readFileSync(file, "utf8"));
+    assert.equal(pack.learning_language_code, language);
+    assert.equal(pack.translation_language_code, language);
+    assert.equal(pack.questions.length, 120);
+    assert.equal(pack.questions.every(q => q.answer_language_code === language), true);
+    assert.deepEqual(run(pack), { ok: true });
+  }
+});
