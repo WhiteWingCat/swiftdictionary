@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+// Diagnostic checkpoints temporarily isolate the shared Games-modal test fixture.
 async function openMockFlashcards(page) {
   await page.addInitScript(() => {
   const dismissReleaseNotes = () => {
