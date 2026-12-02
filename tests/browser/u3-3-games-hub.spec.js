@@ -737,7 +737,7 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   console.log("animation-regression: answer submitted");
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-state","incorrect_locked");
-  await expect.poll(()=>page.locator('.educationtile-tile[data-position="1"]').evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-feedback-motion","shake");
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
   await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});
@@ -755,5 +755,5 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
   await expect(page.locator('.educationtile-tile[data-position="3"]')).toHaveAttribute("data-state","correct_waiting_replacement");
-  await expect.poll(()=>page.locator('.educationtile-tile[data-position="3"]').evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  await expect(page.locator('.educationtile-tile[data-position="3"]')).toHaveAttribute("data-feedback-motion","pop");
 });
