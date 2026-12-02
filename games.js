@@ -71,6 +71,7 @@ if(!document.getElementById("u33-games-styles-p22")){const st=document.createEle
 let hub=document.getElementById("gamesHub");if(!hub){hub=document.createElement("div");hub.id="gamesHub";app.parentNode.insertBefore(hub,app);}
 let back=document.getElementById("flashcardsBackToGames");if(!back){back=document.createElement("button");back.id="flashcardsBackToGames";back.type="button";back.className="secondary-button";back.textContent="← Back to Games";back.hidden=true;app.parentNode.insertBefore(back,app);}
 const originalInitialise=window.initialiseFlashcards, originalActivate=window.SwiftDictionaryFlashcards?.activate, originalDeactivate=window.SwiftDictionaryFlashcards?.deactivate;
+back.addEventListener("click",async()=>{try{await window.SwiftDictionaryFlashcards?.abandonActiveGame?.({silent:true});}catch(e){state.notice=e.message||"The Flashcards game could not be left safely.";}showHub();});
 async function showFlashcards(){
  if(window.SWIFT_LANGUAGE_REGISTRY?.supports(typeof course!=="undefined"?course:"en","flashcards")===false){state.notice="Flashcards are not available for this learning course yet.";renderHub();return;}
  const active=state.session,accountId=activeUserId();
@@ -78,25 +79,23 @@ async function showFlashcards(){
   try{
    await call("abandon_my_educationtile_game",{p_session_id:active.session_id});
    if(activeUserId()!==accountId)return;
-   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();
+   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();state.renderedSessionId=null;
   }catch(e){
    if(activeUserId()!==accountId)return;
    state.notice=e.message||"The EducationTile game could not be switched safely.";
    state.view="hub";renderHub();return;
   }
  }
- const overlay=document.createElement("div");overlay.className="games-flashcards-overlay";overlay.id="gamesFlashcardsDialog";
- overlay.innerHTML='<section class="games-flashcards-dialog" role="dialog" aria-modal="true" aria-label="Flashcards"><button type="button" class="games-flashcards-close" data-close aria-label="Close Flashcards">×</button><div class="games-flashcards-dialog-content"></div></section>';
- page.append(overlay);document.body.classList.add("games-flashcards-active");
- const content=overlay.querySelector(".games-flashcards-dialog-content");
- content.appendChild(app);app.hidden=false;app.style.display="";
- state.flashcardsExpanded=false;state.flashcardsModalOpen=true;state.view="hub";
- await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();
- const close=()=>{originalDeactivate?.();state.flashcardsModalOpen=false;document.body.classList.remove("games-flashcards-active");overlay.remove();app.hidden=true;page.appendChild(app);const h=$("#flashcardsHeading");if(h)h.textContent="Games";renderHub();hub.querySelector('[data-action="flashcards"]')?.focus();};
- overlay.querySelector("[data-close]").addEventListener("click",close);
- focusDialog(overlay,close);
+ document.body.classList.remove("games-flashcards-active");
+ state.flashcardsExpanded=true;state.flashcardsModalOpen=false;state.view="flashcards";
+ hub.hidden=true;
+ if(app.parentElement!==page)page.appendChild(app);
+ app.hidden=false;app.style.display="";
+ back.hidden=false;
+ await originalInitialise?.();
+ window.SwiftDictionaryFlashcards?.activate?.();
 }
-function showHub(){originalDeactivate?.();state.flashcardsExpanded=false;state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
+function showHub(){originalDeactivate?.();document.body.classList.remove("games-flashcards-active");state.flashcardsExpanded=false;state.flashcardsModalOpen=false;state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 
 async function loadHub({resumeActive=true}={}){
  const accountId=activeUserId();
