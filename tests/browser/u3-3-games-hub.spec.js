@@ -677,6 +677,13 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
     status:200,contentType:"application/javascript",
     body:"window.supabase = { createClient: function(){ return {}; } };"
   }));
+  await page.addInitScript(() => {
+    const removeTransientOverlays = () => {
+      document.getElementById("swiftReleaseBackdrop")?.remove();
+      document.getElementById("learningIntroBackdrop")?.remove();
+    };
+    new MutationObserver(removeTransientOverlays).observe(document.documentElement,{childList:true,subtree:true});
+  });
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   await page.locator('[data-page="flashcards"]').click();
