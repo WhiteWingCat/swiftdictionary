@@ -4066,3 +4066,12 @@ Run #599 (commit `fb696be`) passed runtime syntax, Pages routing/artifact and Ga
 ### Recent Games browser-test timeout investigation — 2026-12-02
 
 Run #600 (commit `a409460`) passed syntax, Pages routing/artifact and Games integration checks. The Games hub browser suite passed 8/9 tests, including the full EducationTile Q/T/L/B/R gameplay flow and visible board/question animations. The remaining account-scoped Recent Games test timed out at 30 seconds; because that job failed, U3.2 lifecycle and existing Flashcards browser regression jobs were skipped. Added named checkpoints around mock setup, Games hub, Recent Games refresh, Flashcards review and Dashboard history, and raised this test's timeout to 60 seconds to identify the exact blocking step on the next run. Instrumentation commit: `1d7b5d5cf40350baf13bc36ef3dcb8e8f618efb8`. Preview remains withheld pending successful full browser regression and matching Pages deployment. No Production or `main` changes.
+
+
+### Recent Games mock-panel click interception fix — 2026-12-02
+
+Workflow #601 (commit `1d7b5d5`) confirmed the final Games hub test was not blocked by missing Flashcards review UI. The Review button resolved and was visible/stable, but the persistent `#swiftMockPanel` overlay (z-index 10000) intercepted Playwright pointer events. The diagnostic checkpoints isolated the exact action: clicking the Flashcards Review button in the account-scoped Recent Games fixture.
+
+Updated `tests/browser/u3-3-games-hub.spec.js` so the mock panel remains visible but has `pointer-events:none` during normal app interactions; pointer events are restored immediately before the simulated account-switch selector is used. This is a test-fixture-only correction. Fix commit: `c74d1daee81a1d037e175908c72f800cfe269fbf`.
+
+Run #601 still failed 8/9 in the Games hub suite; the other eight tests passed, including the EducationTile board/question animations. The fix has triggered a new workflow; wait for that run and downstream U3.2 lifecycle plus existing Flashcards browser regressions before marking the branch ready. No preview handover, `main` merge, Production Pages or Production Supabase change.
