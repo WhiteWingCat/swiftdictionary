@@ -432,7 +432,8 @@ test("Answer now skips memory and Next immediately begins another unique round",
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-mode").first()).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
 test("Mixed Recall starts as a mixed session and records mode-specific weak answers",async({page})=>{
