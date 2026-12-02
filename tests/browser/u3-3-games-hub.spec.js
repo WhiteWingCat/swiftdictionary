@@ -193,7 +193,13 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   });
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
-  await expect(page.locator(".games-recent-row")).toContainText("Flashcards");\n  await page.locator(".games-recent-row [data-flashcard-review]").click();\n  await expect(page.locator(".flash-game-review-modal")).toBeVisible();\n  await expect(page.locator(".flash-setup-modal")).toBeHidden();\n  await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();\n  await page.locator(".games-flashcards-overlay [data-close]").click();\n  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-recent-row")).toContainText("Flashcards");
+  await page.locator(".games-recent-row [data-flashcard-review]").click();
+  await expect(page.locator(".flash-game-review-modal")).toBeVisible();
+  await expect(page.locator(".flash-setup-modal")).toBeHidden();
+  await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();
+  await page.locator(".games-flashcards-overlay [data-close]").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
