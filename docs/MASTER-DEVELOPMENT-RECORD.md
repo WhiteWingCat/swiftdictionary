@@ -6847,3 +6847,30 @@ No changes were merged to `main`; Production Supabase, production Cloudflare Pag
 
 
 Follow-up UI regression hardening: application commit `32d32393a73024fec6901fe0f2fe7f61ea3aea59` adds explicit browser assertions for tile-frame containment, computed pink/purple gradients, required animation keyframes, and reduced-motion CSS. GitHub Actions run `46799303115` passed all three stages: Games hub browser suite (including the new visual assertions), U3.2 feature lifecycle regression and existing Flashcards browser regression. No Production/main change. Final application branch head: `32d32393a73024fec6901fe0f2fe7f61ea3aea59`.
+
+
+### U3.3 Phase 4 — final Games UI feedback and regression pass (2026-12-02)
+
+**Owner feedback follow-up completed on the staging branch.** The most important delivery defect was a stale cache key: `games.js` changed after the feature-loader URL had last been bumped, leaving browsers able to reuse the old runtime. The cache chain is now synchronized: Games runtime `3.3.0-p20`, feature-loader `3.2.1-p17`, with matching `index.html`, `build.sh`, and test assertions.
+
+Implemented and rechecked:
+- Horizontal two-card Games layout for Flashcards and EducationTile.
+- Richer layered SVG game illustrations and hover motion.
+- Nine-tile board slide-in/slide-back and question-panel fade/slide transitions. Removed the terminal re-render that interrupted the board-return animation.
+- Shared animated announcement sequence for Ready?, Pick a Tile!, and Game Over.
+- Five-second answer/explanation reveal.
+- L question support for multiple missing characters; staging catalogue has 270 L questions with one to four missing positions.
+- `{{Blank}}` normalization to `_______` in gameplay, review and result breakdown.
+- Fixed question-panel height across question types and mobile layouts.
+- Flashcards remains inline under Games; duplicate Flashcards recent-history UI removed.
+- Wider EducationTile review dialog with background document scroll locked while open.
+- Dashboard Daily History consolidates both game types under Games, displaying game, course, played date/time, difficulty and mode. EducationTile mode is shown as `9-Tile Challenge`; Flashcards displays the selected recall mode.
+- Flashcards review action supports both `session_id` and `id` identifiers.
+
+Regression suite also corrected to match the inline Games architecture: obsolete Flashcards recent-history selector/assertion removed, home-panel selector corrected, and review test now targets the exact saved session. No new Supabase migration was needed for these UI refinements.
+
+**Validation passed:** GitHub Actions run `46835151584`, commit `8b2d0eff40c9b65470a4bfd8a00534e04c7286c9`. Games hub browser regression, U3.2 feature lifecycle regression, existing Flashcards browser regression, runtime syntax, static integration contracts, Pages routing and artifact-pruning checks all passed. Cloudflare Pages deployed the same commit successfully.
+
+Preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+
+PR #29 remains draft/open. No merge to `main`, Production deployment, or Production Supabase changes. The owner must still verify authenticated staging gameplay and conduct linguistic/pedagogical review of the pending preview content.
