@@ -4092,3 +4092,15 @@ Because each file update triggered a separate workflow, run #603 (intermediate f
 - Run #603 (intermediate test-instrumentation commit): failed earlier in the Games hub suite on a timing-sensitive EducationTile question-panel height assertion (test 3). This is a separate flaky assertion; run #602 had passed the same test.
 - Runs #604 and #605 are diagnostic runs for the first existing Flashcards regression test. They include shared-fixture console/page-error logging and bounded readiness checks. The workflow is temporarily narrowed to this single test and uses a separate diagnostic concurrency group; restore the full 40-test Flashcards command, standard concurrency group and 15-minute timeout after isolating the setup issue.
 - Current branch is not ready. No staging preview handover, main merge, Production Pages or Production Supabase operation.
+
+
+### Flashcards regression root cause and corrected full-suite run — 2026-12-02
+
+The isolated diagnostic run #607 showed the shared legacy Flashcards browser fixture timed out on `.games-flashcards-dialog #translationSelect`: the translation selector remains in the global course controls, outside the relocated Games modal. After correcting that selector, run #608 advanced to the next stale assertion: `.games-flashcards-dialog #flashcardsApp` expected the app root inside a wrapper that did not match the current rendered DOM. The test now checks the global `#flashcardsApp` visibility independently, while separately asserting the Games overlay/dialog visibility.
+
+Run #609 passed:
+- Games hub browser suite: 9/9
+- U3.2 feature lifecycle browser regression: 15/15
+- Isolated Flashcards "Mode-specific schedules" test: passed
+
+Removed temporary diagnostic logging from the Flashcards test helper. Restored the complete existing Flashcards browser regression command (all 40 tests), normal 15-minute workflow timeout, and standard branch concurrency group. Full combined regression is running as workflow #611 against commit `1a501fe5f96982311d66ae755820699d638af353`. Do not mark ready until #611 succeeds and the Pages preview is confirmed for its tested commit.
