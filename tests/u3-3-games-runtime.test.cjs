@@ -53,6 +53,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /Pick a Tile!/);
   assert.match(games, /gamesFlashcardsMount/);
   assert.match(flashcards, /let mount=document\.getElementById\("flashcardsApp"\)/);
+  assert.doesNotMatch(html, /quizEl\("flashcardsApp"\)\.hidden=!flashcardsSupported/);
   assert.match(games, /flashcardsExpanded/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-layout\{display:grid/);
   assert.match(games, /educationtile-feedback-answer/);
