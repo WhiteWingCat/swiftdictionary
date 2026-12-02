@@ -271,8 +271,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p14"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p14";
+    if(document.getElementById("flashcardsStyles-p15"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p15";
     node.textContent=`
       #flashcardsPage .flash-home{display:grid;gap:20px}
       #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
@@ -533,6 +533,7 @@
     `;
     node.textContent += `
       #flashcardsPage .flash-home>.flash-banner{display:none!important}
+      #flashcardsBackToGames[hidden]{display:none!important}
       #flashcardsPage .flash-recall-heading>div:first-child{display:none!important}
       #flashcardsPage .flash-recall-heading{justify-content:flex-end!important}
     `;
@@ -1103,6 +1104,7 @@
       : '<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';
   }
   function openReviewPrompt(){
+    overlayRoot.hidden=false;
     state.reviewMode="word";state.reviewSelected=null;state.reviewListLimit=40;state.reviewNotice="";renderReviewPrompt();
   }
   function renderReviewPrompt(){
