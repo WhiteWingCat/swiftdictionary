@@ -110,8 +110,8 @@ begin
    'difficulty_ready',v_difficulty_ready,
    'question_counts',v_counts,
    'content_version',v_version,
-   'preview_only',false,
-   'review_status',null,
+   'preview_only',true,
+   'review_status','pending',
    'preview_question_count',(select pg_catalog.count(*)::integer
      from private.educationtile_question_bank p
      where p.learning_language_code=v_learning and p.translation_language_code=v_translation
