@@ -42,6 +42,7 @@ async function openMockFlashcards(page) {
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeVisible();
   const supportLanguage = await page.locator(".games-flashcards-dialog #translationSelect").inputValue();
   await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(supportLanguage === "zh" ? "闪卡" : "Flashcards");
+  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
   const flashHelp=page.locator(".games-flashcards-dialog .flash-banner .learning-help-button");
   await expect(flashHelp).toBeVisible();
   await expect(flashHelp).toHaveCSS("position","static");
@@ -81,6 +82,9 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
+    await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+    await expect(page.locator("#gamesHub")).toBeHidden();
+    await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
   } catch (error) {
     const notice = await page.locator("#flashNotice").innerText().catch(() => "");
     const setupTitle = await page.locator("#flashSetupTitle").innerText().catch(() => "");
