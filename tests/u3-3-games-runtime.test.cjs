@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
+const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
@@ -73,6 +74,14 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /frame\.animate\(\[\{transform:/);
   assert.match(games, /prefers-reduced-motion: reduce/);
   assert.match(games, /e\.key==="Enter"/);
+});
+
+test("Daily Learning drawer has explicit open/close motion independent of Supabase environment", () => {
+  assert.match(loader, /dailyLearning:[\s\S]*?lessons-ui\.css\?v=3\.1\.0-p4/);
+  assert.match(lessonsCss, /#dailyActivityReader\.open \.daily-activity-modal\{transform:translateX\(0\);opacity:1\}/);
+  assert.match(lessonsCss, /transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
+  assert.match(lessonsCss, /#dailyActivityReader\.closing \.daily-activity-modal\{transform:translateX\(-100%\);opacity:\.6\}/);
+  assert.match(lessonsCss, /prefers-reduced-motion:reduce/);
 });
 
 test("EducationTile uses only the authenticated RPC surface", () => {
