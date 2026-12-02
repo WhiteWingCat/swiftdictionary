@@ -246,7 +246,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
   await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
-  await expect(page.locator(".educationtile-hint")).toContainText("Mock answer feedback.");
+  await expect(page.locator(".educationtile-hint")).toContainText("This explanation is shown only in isolated mock mode.");
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: T answer completed");
