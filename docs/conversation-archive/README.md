@@ -449,3 +449,6 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-02 — U3.3 browser regression selector correction](2026-12-02-u3-3-browser-regression-selector-correction.md) — fixes the ambiguous Recent Games Playwright locator discovered in run #599; run #600 is pending full browser regression.
 
 - [2026-12-02 — U3.3 Recent Games browser-test timeout investigation](2026-12-02-u3-3-recent-games-timeout-investigation.md) — run #600 passed 8/9 Games hub tests; added test checkpoints and a longer diagnostic timeout before rerunning.
+
+
+- [2026-12-02 — U3.3 Recent Games mock-panel click interception fix](2026-12-02-u3-3-recent-games-mock-panel-interception-fix.md) — identifies the persistent mock-testing overlay as the pointer-event interceptor on the Flashcards Review action; adjusts the Playwright fixture to allow app clicks while retaining account-switch control. Full Games, U3.2 lifecycle and Flashcards regressions remain pending.
