@@ -2,7 +2,7 @@
 
 Date: 2026-12-02  
 Application branch: `u3.3-phase-4-content-pipeline`  
-Latest application commit at follow-up: `6e715b89ef65fa15f509a1d04bcf37f7af3d4d4d`  
+Latest application commit at follow-up: `a794a2c53c71706f7b42ed8c02424bad5d4b8391`  
 Staging project: `ivatvkfrtifgfheeaelj`  
 Production and `main`: untouched
 
@@ -45,7 +45,7 @@ The owner reported that the previous UI polish had only partially matched the re
 ## Regression and deployment status
 
 - JavaScript syntax checks, Games integration contracts and Pages routing/artifact-pruning checks passed in the latest validation runs.
-- Browser regression exposed three real test issues: the hidden Flashcards app was still visible in the collapsed hub, a test expected an obsolete mock explanation string, and one legacy test assumed the Flashcards panel was visible without expanding it. The first two implementation/test issues have been corrected; the legacy assertion has been reviewed against the new collapsed-by-default behavior.
-- Browser validation run `46805927970` completed with 4 tests passing and 3 failing; do not describe browser regression as passed. A newer run for commit `42dbd704930f8c0ab98641c64dc6add489140a97` and follow-up run for `6e715b89ef65fa15f509a1d04bcf37f7af3d4d4d` were queued/in progress at the latest check.
-- Cloudflare Pages check for latest application commit `6e715b89ef65fa15f509a1d04bcf37f7af3d4d4d` reported success and explicitly listed that SHA as deployed. Preview: https://58e7f3bf.swiftdictionary.pages.dev/ ; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+- Browser regression exposed three real test issues: the hidden Flashcards app was still visible in the collapsed hub, a test expected an obsolete mock explanation string, and one legacy test assumed the Flashcards panel was visible without expanding it. The hidden-panel display issue and stale explanation expectation were corrected. A legacy abandonment-flow test was then rewritten to verify the new inline Flashcards expand/collapse behavior rather than the removed back-navigation button.
+- Browser validation run `46805927970` completed with 4 tests passing and 3 failing; do not describe browser regression as passed. Run `46806208217` still exposed the obsolete Flashcards back-navigation assertion; it was corrected in commit `a794a2c53c71706f7b42ed8c02424bad5d4b8391`. The newest full regression run `46806347785` was in progress at archive update time; do not call browser validation green until it completes.
+- Cloudflare Pages check for latest application commit `a794a2c53c71706f7b42ed8c02424bad5d4b8391` reported success and explicitly listed that SHA as deployed. Preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
 - PR #29 remains draft/open. Do not merge or deploy to production. The owner must test the staging preview after browser regression is green.
