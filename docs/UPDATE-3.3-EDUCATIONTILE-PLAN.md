@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 has nine 120-question packs (1,080 total) loaded into the isolated staging preview; all remain `status='preview'`, `review_status='pending'` and unapproved. The owner has confirmed the staging game is playable and has supplied a second Games hub feedback pass. Latest UI refinements are implemented on `u3.3-phase-4-content-pipeline`: vertical Flashcards/EducationTile stack, Recent Games below both, modal Flashcards setup/Weak Memory, clickable How to play icons, arrow-controlled difficulty chooser, one-field L input, compact Q answer grid, ten-step Recent Games gradient and visual-only allowance styling. The runtime cache is synchronized at Games `3.3.0-p26` and feature-loader `3.2.1-p24`; Cloudflare Pages deployed application commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`. Current PR head is `0fd39be56cea9264dbab5d2062b529acca3e8175`, PR #29 draft/open. Regression source was updated, but no fresh green run was returned for the current head. Owner hard-refresh and manual preview verification remain outstanding. Phase 5 authenticated staging/accessibility checks and human linguistic/pedagogical review remain release-validation items. Production, `main` and Production Cloudflare Pages remain untouched.
+**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 has nine 120-question packs (1,080 total) loaded into the isolated staging preview; all remain `status='preview'`, `review_status='pending'` and unapproved. The owner has confirmed the staging game is playable and has supplied a second Games hub feedback pass. Latest UI refinements are implemented on `u3.3-phase-4-content-pipeline`: vertical Flashcards/EducationTile stack, Recent Games below both, modal Flashcards setup/Weak Memory, clickable How to play icons, arrow-controlled difficulty chooser, one-field L input, compact Q answer grid, ten-step Recent Games gradient, visual-only allowance styling and an animated Daily Learning activity drawer. The runtime cache is synchronized at Games `3.3.0-p26` and feature-loader `3.2.1-p24`; Cloudflare Pages deployed application commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`. Current PR head is `632ba85b9b98a2b77c5739d7bd67a5722730dd17`, PR #29 draft/open. Regression source was updated, but no fresh green run was returned for the current head. Owner hard-refresh and manual preview verification remain outstanding. Phase 5 authenticated staging/accessibility checks and human linguistic/pedagogical review remain release-validation items. Production, `main` and Production Cloudflare Pages remain untouched.
 
 ## 1. Release placement and identity
 
@@ -872,7 +872,7 @@ Frontend animation execution is independent of whether the selected Supabase pro
 
 ### Deployment, testing and remaining gates
 - Cloudflare Pages deployed application commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
-- Latest branch head at this checkpoint: `0fd39be56cea9264dbab5d2062b529acca3e8175`; PR #29 remains draft/open.
+- Latest branch head at this checkpoint: `632ba85b9b98a2b77c5739d7bd67a5722730dd17`; PR #29 remains draft/open.
 - Updated browser/runtime tests cover the new layout, modal, help dialogs, difficulty navigation, single-field L input, compact Q options and active transitions. A fresh green CI result for the current head has not been obtained; do not treat tests as passed.
 - No new Supabase migration/data write was needed. All 1,080 staging questions remain pending human review. Production and `main` are untouched.
 - Next: obtain green regression evidence, then owner hard-refresh and verify the deployed preview on desktop/mobile; continue human content review and accessibility validation before any release gate.
@@ -888,5 +888,5 @@ The Flashcards setup/review/result overlay root is shared under `document.body`,
 - Cloudflare Pages deployed commit: `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`.
 - Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
 - Immutable preview: https://56e3ca2b.swiftdictionary.pages.dev.
-- Current PR head: `0fd39be56cea9264dbab5d2062b529acca3e8175`.
+- Current PR head: `632ba85b9b98a2b77c5739d7bd67a5722730dd17`.
 - Fresh green browser/runtime CI is still outstanding.
