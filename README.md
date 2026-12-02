@@ -327,5 +327,6 @@ The latest staging-feedback pass refines the Games hub without changing its back
 - Four short Q options use a two-row/two-column arrangement; longer choices retain the full-width layout.
 - Recent Games uses a consistent ten-step pink-to-dark-purple gradient, repeated for each subsequent group of ten entries. The daily allowance display uses the same dark-purple surface and pink-outline treatment without becoming interactive.
 - EducationTile tile-set and question-panel transitions are driven explicitly through the Web Animations API, with a reduced-motion fallback. This is frontend-only and does not depend on Production Supabase.
+- The Daily Learning activity drawer now explicitly slides in/out with a 500ms panel transition alongside the backdrop fade; the existing reduced-motion override is retained. Its stylesheet is cache-busted independently of the Supabase environment.
 
 Games runtime cache revision: `3.3.0-p26`; feature-loader revision: `3.2.1-p24`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
