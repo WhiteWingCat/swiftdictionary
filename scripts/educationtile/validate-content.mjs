@@ -60,7 +60,7 @@ for (const [index, q] of questions.entries()) {
     if (!sameLanguage) requireText(q.explanation_translation, at + ".explanation_translation");
   }
   requireText(q.explanation_learning, at + ".explanation_learning");
-  requireText(q.explanation_translation, at + ".explanation_translation");
+  if (!sameLanguage) requireText(q.explanation_translation, at + ".explanation_translation");
   if (!allowedLanguages.has(q.answer_language_code)) errors.push(at + ".answer_language_code is invalid");
   else if (q.answer_language_code !== pack.learning_language_code) errors.push(at + ".answer_language_code must match the pack learning language");
   if (q.source_kind === "educationtile_original") {
