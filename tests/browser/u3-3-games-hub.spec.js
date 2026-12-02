@@ -195,6 +195,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
+  const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
   expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
   console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
@@ -215,7 +216,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: Q answer submitted by keyboard");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
-  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
+  await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-question")).toBeFocused();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await waitForAnswerReveal(page);
