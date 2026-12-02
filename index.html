@@ -706,11 +706,15 @@
 .dashboard-educationtile-pairs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .dashboard-educationtile-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #9865a8;border-radius:999px;background:linear-gradient(120deg,#48284f,#302044);color:#fce7f3;font-size:.86rem}
 .dashboard-educationtile-pair strong{color:#f9a8d4}
-.dashboard-flashcard-weak-card{border:1px solid #9865a8!important;background:linear-gradient(145deg,#30203f,#211a33)!important}
-.dashboard-flashcard-weak-card h4{color:#f9a8d4}
-.dashboard-flashcard-review-button{border:1px solid #e9a8ed!important;background:linear-gradient(115deg,#c02680,#7c3aed)!important;color:#fff!important;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0004!important}
-.dashboard-flashcard-review-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.dashboard-flashcard-review-button:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+#profilePage .dashboard-flashcard-weak-card{border:1px solid #c084fc!important;background:radial-gradient(circle at 92% 0,#f472b622,transparent 42%),linear-gradient(145deg,#39234f,#211a37)!important;box-shadow:0 10px 24px #0005,inset 0 1px #ffffff12!important}
+#profilePage .dashboard-flashcard-weak-card h4{color:#ffc0e5;font-size:1.08rem}
+#profilePage .dashboard-flashcard-weak-card .muted-note{color:#ead7f0!important}
+#profilePage .dashboard-flashcard-review-button{border:1px solid #ffc0e5!important;background:linear-gradient(115deg,#a8327e,#6738a1)!important;color:#fff!important;box-shadow:0 4px 0 #3d1c5e,0 8px 18px #0005!important}
+#profilePage .dashboard-flashcard-review-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+#profilePage .dashboard-flashcard-review-button:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+#profilePage .dashboard-educationtile-analytics{border-color:#8f65ae}
+#profilePage .dashboard-educationtile-analytics h3{color:#f9a8d4}
+#profilePage .dashboard-educationtile-analytics>p:first-of-type{max-width:760px;color:#d9c6e8}
 </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -912,7 +916,7 @@
             <div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Questions attempted</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recent accuracy</span></div>
           </div><div class="profile-card dashboard-flashcard-weak-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review Weak Memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
-          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance across your latest 50 completed Games sessions, filtered to EducationTile. This is a performance summary, not a day-by-day activity timeline.</p><div class="profile-grid">
+          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance snapshot across your 50 most recent completed Games sessions, filtered to EducationTile. Unlike Daily History, this aggregates game outcomes, accuracy and course pairs instead of listing individual activities by date.</p><div class="profile-grid">
             <div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div>
             <div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span>Successful rounds</span></div>
             <div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span>Mistakes made</span></div>
