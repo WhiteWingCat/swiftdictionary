@@ -733,7 +733,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
   const panelStylesHandle=await page.waitForFunction(()=>{
-    const nodes=[...document.querySelectorAll("#flashcardsPage #flashcardsApp.flash-home > .flash-section")];
+    const nodes=[...document.querySelectorAll("#flashcardsPage #flashcardsApp .flash-home > .flash-section")];
     if(nodes.length!==2)return false;
     const styles=nodes.map(node=>{
       const style=getComputedStyle(node);
@@ -905,8 +905,9 @@ test("Completed Flashcard games save per-card snapshots and missed answers for r
   await page.locator('[data-action="close-overlay"]').last().click();
 
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator('#gamesHub .games-recent-row [data-flashcard-review]').first()).toBeVisible();
-  await page.locator('#gamesHub .games-recent-row [data-flashcard-review]').first().click();
+  const savedGameReview=page.locator('#gamesHub .games-recent-row [data-flashcard-review="'+completed.sessionId+'"]');
+  await expect(savedGameReview).toBeVisible();
+  await savedGameReview.click();
   await expect(page.locator(".flash-game-review-modal .flash-review-card")).toHaveCount(2);
   const incorrect=page.locator(".flash-game-review-modal .flash-review-card").filter({hasText:"goodbye"});
   await expect(incorrect).toContainText("Incorrect");
