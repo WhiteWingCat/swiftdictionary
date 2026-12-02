@@ -440,3 +440,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-02 — U3.3 fourth Flashcards feedback pass](2026-12-02-u3-3-fourth-flashcards-feedback-pass.md): Weak Memory descriptions, mode-only UI, session navigation, round transitions and consolidated How to Play guidance.
 
 - [2026-12-02 — U3.3 fifth Flashcards/Games feedback pass](2026-12-02-u3-3-fifth-flashcards-games-feedback-pass.md) — Leave-game routing, Time's Up overlay, Weak Memory detail, allowance/history refresh, custom scrolling and loading prompts; CI/deployment still pending.
+
+
+## 2026-12-02 — U3.3 sixth Games feedback pass
+
+- [Sixth Games feedback pass](2026-12-02-u3-3-sixth-games-feedback-pass.md) — fixes the hidden Flashcards historical-review overlay, restores the Recall modal background with a body-level overlay selector, verifies EducationTile readiness/start RPC in staging, and adds a Games-only staging test allowance. Full latest browser CI was pending at archive time; preview not yet cleared for owner retesting.
