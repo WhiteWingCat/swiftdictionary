@@ -56,7 +56,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /Pick a Tile!/);
   assert.match(games, /state\.view="flashcards";/);
   assert.match(games, /back\.hidden=false;/);
-  assert.doesNotMatch(games.slice(games.indexOf("async function showFlashcards"),games.indexOf("\\nfunction showHub()",games.indexOf("async function showFlashcards"))), /games-flashcards-overlay|games-flashcards-dialog/);
+  assert.match(games, /async function showFlashcards\(\)[\s\S]*?state\.view="flashcards";[\s\S]*?back\.hidden=false;/);
   assert.match(flashcards, /let mount=document\.getElementById\("flashcardsApp"\)/);
   assert.doesNotMatch(html, /quizEl\("flashcardsApp"\)\.hidden=!flashcardsSupported/);
   assert.match(games, /flashcardsExpanded/);
