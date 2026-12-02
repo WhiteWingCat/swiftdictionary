@@ -229,7 +229,6 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await waitForAnswerReveal(page);
-  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: T answer completed");
 
@@ -238,7 +237,6 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("#educationtileTextAnswer").fill("错");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
-  await waitForAnswerReveal(page);
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: L answer completed");
@@ -249,7 +247,6 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await waitForAnswerReveal(page);
-  await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="4"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: B answer completed");
 
@@ -258,7 +255,6 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
-  await waitForAnswerReveal(page);
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="5"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: R answer completed");
@@ -269,7 +265,6 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-option="b"]').click();
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
-  await waitForAnswerReveal(page);
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator(".educationtile-gameover-text")).toContainText("Game Over!");
