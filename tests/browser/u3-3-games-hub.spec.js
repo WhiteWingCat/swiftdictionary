@@ -496,12 +496,12 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await page.locator("[data-exit]").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator("#gamesHub")).toBeHidden();
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
-  await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
-  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator("#flashcardsApp")).toBeHidden();
+  await page.locator(".games-flashcards-close").click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toHaveText("Play EducationTile");
   await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
 });
@@ -584,7 +584,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
   await expect(page.locator(".educationtile-board-frame .educationtile-board .educationtile-tile")).toHaveCount(9);
-  const visualStyles=await page.locator("#u33-games-styles").textContent();
+  const visualStyles=await page.locator("#u33-games-styles-p23").textContent();
   expect(visualStyles).toContain("@keyframes educationtile-board-enter");
   expect(visualStyles).toContain("@keyframes educationtile-in{");
   expect(visualStyles).toContain("@keyframes educationtile-out{");
@@ -726,7 +726,7 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await startEducationTile(page);
   console.log("animation-regression: EducationTile started");
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
-  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(9);
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.dataset.motionPlayed==="enter").length)).toBe(9);
   await page.locator('[data-position="1"]').click();
   console.log("animation-regression: tile opened");
   await expect(page.locator(".educationtile-question")).toBeVisible();
