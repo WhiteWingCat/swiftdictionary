@@ -31,7 +31,7 @@ const ANSWER_REVEAL_MS=5000;
 const QUESTION_EXIT_MS=520;
 const REPLACEMENT_VISIBLE_MS=11520;
 const styles=[
-"#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}#flashcardsApp[hidden]{display:none!important}",
+"#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}#gamesFlashcardsMount[hidden]{display:none!important}#flashcardsApp[hidden]{display:none!important}",
 ".games-hero,.games-card,.games-recent{border:1px solid #74518c;border-radius:18px;background:radial-gradient(circle at 90% 0,rgba(244,114,182,.15),transparent 40%),linear-gradient(135deg,#30213d,#211e37 60%,#292047);box-shadow:0 12px 26px #0004}",
 ".games-hero{padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.games-hero h2{margin:0 0 6px}.games-hero p{margin:0;color:#b8c5d8}",
 ".games-allowance{padding:10px 14px;border:1px solid #536987;border-radius:13px;background:#24344b;color:#e8f0ff;font-weight:750}.educationtile-preview-badge{padding:9px 11px;border:1px solid #b28b50;border-radius:10px;background:#49391f;color:#ffe0a6;font-size:.78rem;font-weight:850;letter-spacing:.04em}.educationtile-preview-question-id{margin:10px 0;color:#e7c58d;font-size:.78rem;overflow-wrap:anywhere}.educationtile-preview-question-id code{user-select:all;color:#ffe0a6}",
@@ -67,7 +67,7 @@ async function showFlashcards(){
  }
  state.flashcardsExpanded=true;state.view="hub";renderHub();
  const h=$("#flashcardsHeading");if(h)h.textContent="Flashcards";
- await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();
+ await originalInitialise?.();app.hidden=false;app.style.display="";const inlineMount=hub.querySelector("#gamesFlashcardsMount");if(inlineMount)inlineMount.hidden=false;window.SwiftDictionaryFlashcards?.activate?.();
 }
 function showHub(){originalDeactivate?.();state.flashcardsExpanded=false;state.view="hub";hub.hidden=false;app.hidden=true;back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 
@@ -152,7 +152,7 @@ function renderHub(){
  '<article class="games-card"><div aria-hidden="true" style="font-size:2rem">🟦</div><h3>EducationTile</h3>'+(previewOnly?'<p class="educationtile-preview-badge" role="status">STAGING PREVIEW · PENDING HUMAN REVIEW</p>':'')+'<p>Reveal question tiles, build successful rounds and avoid five mistakes. No timer.</p><button type="button" data-action="educationtile" '+(!canStart?'disabled':'')+'>'+(state.session?'Resume EducationTile':ready?(previewOnly?'Play Preview':'Play EducationTile'):'Coming soon')+'</button>'+(readinessMessage?'<p class="educationtile-status" role="status">'+esc(readinessMessage)+'</p>':'')+'</article></section>'+
  '<section class="games-recent"><h3>Recent Games</h3><div class="games-recent-list">'+(state.recent.length?state.recent.map(x=>'<article class="games-recent-row"><div><strong>'+(x.game==="educationtile"?"EducationTile":"Flashcards")+' · '+esc(modeLabel(x.mode))+'</strong><small>'+esc(x.completed_at||x.started_at||"")+' · '+esc(x.rounds??0)+' rounds · '+esc(x.status)+'</small></div>'+(x.game==="educationtile"?'<button type="button" class="games-action" data-review="'+esc(x.session_id)+'">Review</button>':'<button type="button" class="games-action" data-flashcard-review="'+esc(x.session_id)+'">Review</button>')+'</article>').join(""):'<p class="educationtile-status">Completed games will appear here.</p>')+'</div></section>';
  const mount=hub.querySelector("#gamesFlashcardsMount");
- if(mount){mount.appendChild(app);app.hidden=!state.flashcardsExpanded;app.style.display=state.flashcardsExpanded?"":"none";}
+ if(mount){mount.hidden=!state.flashcardsExpanded;mount.appendChild(app);app.hidden=false;app.style.display="";}
  hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",()=>{if(state.flashcardsExpanded){state.flashcardsExpanded=false;originalDeactivate?.();renderHub();}else void showFlashcards();});
  hub.querySelectorAll("[data-flashcard-review]").forEach(b=>b.addEventListener("click",async()=>{await showFlashcards();await window.SwiftDictionaryFlashcards?.reviewGame?.(b.dataset.flashcardReview);}));
  hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){enterActiveSession(state.session);return;}openDifficultyDialog();});
