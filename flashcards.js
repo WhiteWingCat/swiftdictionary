@@ -271,8 +271,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p15"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p15";
+    if(document.getElementById("flashcardsStyles-p16"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p16";
     node.textContent=`
       #flashcardsPage .flash-home{display:grid;gap:20px}
       #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
@@ -893,6 +893,7 @@
     state.starting=true;
     const startButton=$("#flashcardsApp [data-action='start-game']");
     if(startButton)startButton.disabled=true;
+    window.SwiftDictionaryGames?.showSessionLoading?.("Flashcards");
     try{
       // Resolve queued course/translation preference writes before building the
       // deck. Otherwise a rapid language switch can create a session in the new
@@ -925,12 +926,13 @@
       Object.assign(state,{memory:schedule.memory,answer:schedule.answer});
       render();tickGame();showMemory();
     }catch(error){state.deck=null;throw error;}
-    finally{state.starting=false;if(startButton?.isConnected)startButton.disabled=false;}
+    finally{state.starting=false;if(startButton?.isConnected)startButton.disabled=false;window.SwiftDictionaryGames?.hideSessionLoading?.();}
   }
   function finishGame(){
     if(!state.game||state.finishing||state.ending)return;
     state.ending=true;clearTimers();
     if(state.round&&!state.roundRecorded){pushRoundResult(false,true,null);}
+    overlayRoot.hidden=false;
     overlayRoot.innerHTML='<div class="flash-times-up-backdrop" role="status" aria-live="assertive"><div class="flash-times-up-text">'+uiText("Time's Up!","时间到！")+'</div></div>';
     setTimeout(()=>saveGameResults(),2000);
   }
@@ -1099,9 +1101,11 @@
       if(translationLanguage==="ms"&&cardLanguage!=="ms")card=addMalayFlashcardSupport([card],cardLanguage,{allowDictionaryFallback:false})[0];
       reviewDetailCache.set(cacheKey,card);
     }
+    const description=card?weakMemoryDescription(card):"";
     panel.innerHTML=card
-      ? `<div class="flash-review-detail"><h3>${escapeHtml(card.word)}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong>${escapeHtml(weakMemoryDescription(card))}</p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
+      ? `<div class="flash-review-detail" role="region" aria-label="${uiText("Selected card description","所选卡片释义")}"><h3>${escapeHtml(card.word||selected?.card_key||"")}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong><span>${escapeHtml(description||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。"))}</span></p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
       : '<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';
+    panel.hidden=false;panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";
   }
   function openReviewPrompt(){
     overlayRoot.hidden=false;
@@ -1250,7 +1254,8 @@
         if(state.phase==="feedback"){clearTimeout(state.phaseTimer);state.phaseTimer=null;showMemory();return;}
       }
       if(action==="leave-game"){
-        await abandonActiveGame({notice:true});
+        if(window.SwiftDictionaryGames?.returnToGames)await window.SwiftDictionaryGames.returnToGames();
+        else await abandonActiveGame({notice:true});
         return;
       }
       if(action==="review-weak"){state.collectionId="all";state.weakOnly=true;state.weakKeys=new Set([value]);state.mode=value.startsWith("dict:")?"word":"definition";await startGame();return;}
