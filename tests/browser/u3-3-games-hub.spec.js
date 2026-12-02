@@ -128,6 +128,12 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   }));
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  // Release notes are intentionally shown on first visit; dismiss them so the
+  // overlay does not intercept the Games navigation in this isolated test.
+  await page.evaluate(() => {
+    const release = document.getElementById("swiftReleaseBackdrop");
+    if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+  });
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeDisabled();
@@ -304,7 +310,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
+  await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","educationtile-shake");
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="5"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: R answer completed");
