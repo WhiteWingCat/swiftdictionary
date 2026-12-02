@@ -218,11 +218,12 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   }));
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
-  // Explicitly dismiss the first-visit release overlay; it can be injected
-  // after DOMContentLoaded and otherwise intercept the navigation click.
-  const releaseClose=page.locator("#swiftReleaseBackdrop .swift-release-done, #swiftReleaseBackdrop .swift-release-close").first();
-  if(await releaseClose.isVisible().catch(()=>false)) await releaseClose.click({force:true});
-  await expect(page.locator("#swiftReleaseBackdrop")).toBeHidden({timeout:3000});
+  // This test isolates the Games transitions, not the first-visit release
+  // or learning-intro overlays. Remove those transient shells deterministically.
+  await page.evaluate(() => {
+    document.getElementById("swiftReleaseBackdrop")?.remove();
+    document.getElementById("learningIntroBackdrop")?.remove();
+  });
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
