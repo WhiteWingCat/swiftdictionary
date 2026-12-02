@@ -52,4 +52,7 @@ All changes are on `u3.3-phase-4-content-pipeline`. No merge to `main`, Producti
 
 ## Follow-up visual regression coverage
 
-After the initial implementation, added explicit browser assertions in application commit `32d32393a73024fec6901fe0f2fe7f61ea3aea59` for the nine-tile frame containment, computed pink/purple gradient backgrounds, the board/question/feedback/Game Over/result keyframes, and reduced-motion CSS. The follow-up GitHub Actions run is `46799303115`: the Games hub browser suite (including these added assertions) and U3.2 feature lifecycle regression have passed; the existing Flashcards browser regression is still running at the time of this archive update. Do not mark the full regression workflow complete until the run reaches a terminal conclusion.
+After the initial implementation, added explicit browser assertions in application commit `32d32393a73024fec6901fe0f2fe7f61ea3aea59` for the nine-tile frame containment, computed pink/purple gradient backgrounds, the board/question/feedback/Game Over/result keyframes, and reduced-motion CSS. The follow-up GitHub Actions run is `46799303115`: the Games hub browser suite (including these added assertions) and U3.2 feature lifecycle regression have passed; the existing Flashcards browser regression also passed. Run `46799303115` completed successfully across all three regression stages.
+
+
+Final follow-up validation: GitHub Actions run [46799303115](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/46799303115) completed successfully. The new visual assertions passed in the Games hub browser suite, followed by successful U3.2 feature lifecycle and existing Flashcards browser regressions. Application branch head at final check: `32d32393a73024fec6901fe0f2fe7f61ea3aea59`.
