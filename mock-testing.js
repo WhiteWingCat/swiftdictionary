@@ -454,7 +454,7 @@
       if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
       const questionType=tile.tile_type==="R"?"B":tile.tile_type;
       const question={question_type:questionType,prompt:({Q:"Choose the correct answer.",T:"The sky is blue.",L:"Complete the English word: w＿t＿r (a liquid you drink).",B:"Complete the sentence: {{Blank}}."})[questionType],hint:"Mock question for frontend testing.",explanation:"This explanation is shown only in isolated mock mode.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
-      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"}];question.correct_answer=({Q:"Correct answer",T:"True",L:"water",B:"word"})[questionType];
+      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"},{id:"c",text:"Another choice"},{id:"d",text:"Final option"}];question.correct_answer=({Q:"Correct answer",T:"True",L:"water",B:"word"})[questionType];
       tile.state="question_open";tile.attempt_token=question.attempt_token;tile.question=clone(question);session.current_question=clone(question);persist(db);
       return {data:question,error:null};
     }
