@@ -1049,7 +1049,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p12"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p13"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -2936,12 +2936,13 @@
     function dashboardDailyActivityLabel(type) {
       return ({daily_topic:"Daily Topic",topic:"Daily Topic",daily_application:"Daily Application",application:"Daily Application",daily_discovery:"Daily Discovery",discovery:"Daily Discovery",daily_revision:"Daily Revision",revision:"Daily Revision"})[type] || formatTopicName(type||"Daily activity");
     }
-    function renderDashboardDailyHistory({today,timezone,lessonRows,dailyRows,quizRows,flashcardRows,educationtileRows}) {
+    function renderDashboardDailyHistory({today,timezone,lessonRows,dailyRows,quizRows,gamesRows}) {
       const host=document.getElementById("dashboardDailyHistory");if(!host)return;
       const localDate=timestamp=>timestamp?new Intl.DateTimeFormat("en-CA",{timeZone:timezone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(timestamp)):"";
       const timeLocale=translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":"en-US";
       const timeLabel=timestamp=>timestamp?new Date(timestamp).toLocaleTimeString(timeLocale,{timeZone:timezone,hour:"numeric",minute:"2-digit"}):"";
-      const groups={lessons:[],dailyLearning:[],quiz:[],flashcards:[],educationtile:[]};
+      const dateTimeLabel=timestamp=>timestamp?new Date(timestamp).toLocaleString(timeLocale,{timeZone:timezone,year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+      const groups={lessons:[],dailyLearning:[],quiz:[],games:[]};
       for(const row of lessonRows||[]){
         const completedAt=row.completed_at||row.updated_at||row.created_at||null;
         const languageCode=row.learning_language||row.language_code||"en";
@@ -2951,8 +2952,14 @@
       }
       for(const row of dailyRows||[])if(row.status==="completed"&&localDate(row.completed_at)===today)groups.dailyLearning.push({type:dashboardDailyActivityLabel(row.activity_type),title:dashboardDailyContentTitle(row),detail:(row.difficulty||"")+" · "+dashboardLanguageLabel(row.language_code),at:row.completed_at,activityType:row.activity_type,contentId:row.content_id,topicId:row.topic_id,difficulty:row.difficulty,languageCode:row.language_code,sessionId:row.id});
       for(const row of quizRows||[])if(localDate(row.completed_at)===today)groups.quiz.push({type:"Quiz",title:(quizDifficultyLabels[row.difficulty]||row.difficulty||"")+" Quiz",detail:(row.correct_count??0)+"/"+(row.question_count??0)+" correct · "+(row.percentage??0)+"%",at:row.completed_at,sessionId:row.session_id});
-      for(const row of flashcardRows||[])if(localDate(row.completed_at)===today)groups.flashcards.push({type:"Flashcards",title:modeLabelForDashboard(row.mode)+" · "+(row.difficulty||""),detail:(row.correct_count??0)+"/"+(row.words_seen??0)+" correct",at:row.completed_at,sessionId:row.id});
-      for(const row of educationtileRows||[])if(row.game==="educationtile"&&localDate(row.completed_at)===today)groups.educationtile.push({type:"EducationTile",title:modeLabelForDashboard(row.mode),detail:(row.rounds??0)+" successful rounds · "+(row.incorrect_count??0)+" mistakes",at:row.completed_at,sessionId:row.session_id,status:row.status});
+      for(const row of gamesRows||[]){
+        const at=row.started_at||row.completed_at;
+        if(!at||localDate(at)!==today)continue;
+        const game=row.game==="educationtile"?"EducationTile":"Flashcards";
+        const difficulty=modeLabelForDashboard(row.difficulty||row.mode);
+        const mode=modeLabelForDashboard(row.mode);
+        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:dashboardLanguageLabel(row.learning_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—")+" · Played: "+dateTimeLabel(at),at,sessionId:row.session_id||row.id,status:row.status});
+      }
       const renderGroup=(key,title,icon,empty)=>{
         const items=groups[key].sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0));
         const content=items.length?items.map(item=>{
@@ -2960,13 +2967,13 @@
           if(item.type==="Lesson"&&item.lessonId)action='<button type="button" class="secondary-button" data-dashboard-daily-lesson-review="'+escapeHTML(item.lessonId)+'" data-difficulty="'+escapeHTML(item.difficulty||"beginner")+'" data-language-code="'+escapeHTML(item.languageCode||"en")+'">'+escapeHTML(quizT("Review lesson","复习课程"))+'</button>';
           else if(item.activityType&&item.contentId)action='<button type="button" class="secondary-button" data-dashboard-daily-activity-review="true" data-activity-type="'+escapeHTML(item.activityType)+'" data-content-id="'+escapeHTML(item.contentId)+'" data-topic-id="'+escapeHTML(item.topicId||"")+'" data-difficulty="'+escapeHTML(item.difficulty||"")+'" data-language-code="'+escapeHTML(item.languageCode||"en")+'" data-session-id="'+escapeHTML(item.sessionId||"")+'">'+escapeHTML(quizT("Review activity","复习活动"))+'</button>';
           else if(item.type==="Quiz"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-daily-quiz-review="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review answers","查看答案"))+'</button>';
-          else if(item.type==="EducationTile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-educationtile-review="' + escapeHTML(item.sessionId) + '">Review game</button>';
-          else if(item.type==="Flashcards"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-flashcard-review-game="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review game","查看游戏"))+'</button>';
-          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+' · '+escapeHTML(timeLabel(item.at))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
+          else if(item.type==="Games"&&item.game==="educationtile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-educationtile-review="'+escapeHTML(item.sessionId)+'">Review game</button>';
+          else if(item.type==="Games"&&item.game==="flashcard"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-flashcard-review-game="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review game","查看游戏"))+'</button>';
+          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.gameName||item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+' · '+escapeHTML(timeLabel(item.at))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
         }).join(""):'<p class="muted-note dashboard-history-empty">'+empty+'</p>';
         return '<section class="dashboard-history-group dashboard-history-'+key+'"><header><span class="dashboard-history-group-icon" aria-hidden="true">'+icon+'</span><div><h4>'+title+'</h4><p>'+items.length+' '+(items.length===1?"activity":"activities")+'</p></div></header><div class="dashboard-history-group-items">'+content+'</div></section>';
       };
-      host.innerHTML=renderGroup("lessons","Lessons","▤","No completed lessons yet today.")+renderGroup("dailyLearning","Daily Learning","◷","No completed Daily Learning activities yet today.")+renderGroup("quiz","Quiz","✎","No completed Quizzes yet today.")+renderGroup("flashcards","Flashcards","▣","No completed Flashcard games yet today.")+renderGroup("educationtile","EducationTile","▦","No completed EducationTile games yet today.")+'<p class="muted-note dashboard-history-timezone">Today is calculated using '+escapeHTML(timezone)+'. Older records are retained.</p>';
+      host.innerHTML=renderGroup("lessons","Lessons","▤","No completed lessons yet today.")+renderGroup("dailyLearning","Daily Learning","◷","No completed Daily Learning activities yet today.")+renderGroup("quiz","Quiz","✎","No completed Quizzes yet today.")+renderGroup("games","Games","🎮","No games played yet today.")+'<p class="muted-note dashboard-history-timezone">Today is calculated using '+escapeHTML(timezone)+'. Older records are retained.</p>';
     }
     function modeLabelForDashboard(mode) {
       return ({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless",word:"Word Recall",definition:"Definition Recall",translation:"Translation Recall",mixed:"Mixed Recall",sentence:"Sentence Recall"})[mode]||"Flashcard game";
@@ -3169,8 +3176,7 @@
           today,timezone:tz,lessonRows:lessonProgressQ.data||[],
           dailyRows:dailyPracticeQ.data||[],
           quizRows:quizHistoryQ.error?[]:(quizHistoryQ.data||[]),
-          flashcardRows:flashcardHistory,
-          educationtileRows:gamesRecentQ.error?[]:(gamesRecentQ.data?.items||[]).filter(row=>row.game==="educationtile")
+          gamesRows:gamesRecentQ.error?[]:(gamesRecentQ.data?.items||[])
         });
         const flashcardAttempts=flashcardHistory.reduce((sum,row)=>sum+Math.max(0,Number(row.words_seen)||0),0);
         const flashcardCorrect=flashcardHistory.reduce((sum,row)=>sum+Math.max(0,Number(row.correct_count)||0),0);

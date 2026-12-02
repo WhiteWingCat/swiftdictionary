@@ -5,9 +5,10 @@ async function startEducationTile(page) {
   const difficulty = page.locator(".educationtile-difficulty-dialog");
   if (await difficulty.isVisible().catch(() => false)) {
     await difficulty.locator('[data-mode="beginner"]').click();
-    await expect(page.locator(".educationtile-gameover-text")).toHaveText("Ready?");
-    await expect(page.locator(".educationtile-gameover-text")).toHaveText("Pick a Tile!", { timeout: 3000 });
-    await expect(page.locator(".educationtile-gameover-backdrop")).toHaveCount(0, { timeout: 5000 });
+    await expect(page.locator(".educationtile-announcement-text")).toContainText("Ready?");
+    await expect(page.locator(".educationtile-announcement-text")).toHaveCSS("animation-name","flashTimeUp");
+    await expect(page.locator(".educationtile-announcement-text")).toContainText("Pick a Tile!", { timeout: 3000 });
+    await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0, { timeout: 5000 });
     await expect(page.locator("[data-position=\"1\"]")).toBeEnabled();
   }
   await expect(page.locator(".educationtile-board")).toBeVisible();
@@ -66,6 +67,10 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   await expect(page.locator("#gamesHub .games-flashcards-card")).toBeVisible();
   await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);
+  await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
+  const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  expect(cardColumns).toBe(2);
+  await expect(page.locator("#flashcardsPage .flash-home")).not.toContainText("Recent games");
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   // Flashcards stays inside its Games panel when the support language changes.
   await page.locator("#translationSelect").selectOption("zh");
@@ -138,7 +143,10 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Beginner");
   await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
+  await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("max-height","calc(100dvh - 40px)");
+  await expect(page.locator("body")).toHaveCSS("overflow","hidden");
   await page.locator(".educationtile-overlay [data-close]").click();
+  await expect(page.locator("body")).not.toHaveCSS("overflow","hidden");
 
   await page.locator("#swiftMockUser").selectOption("mock-user-b");
   await page.locator('[data-page="flashcards"]').click();
