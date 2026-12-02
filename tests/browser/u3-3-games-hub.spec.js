@@ -383,6 +383,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-option="b"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-option="b"]')).toHaveClass(/is-selected/);
   await expect(page.locator('[data-option="b"]')).toHaveAttribute("data-selected","true");
+  await page.mouse.move(0,0);
   await expect(page.locator('[data-option="b"]')).toHaveCSS("outline-style","solid");
   await expect(page.locator('[data-option="b"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").click();
