@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+// Diagnostic run: isolate the first legacy Flashcards test and expose setup readiness.
 async function openMockFlashcards(page) {
   await page.addInitScript(() => {
   const dismissReleaseNotes = () => {
