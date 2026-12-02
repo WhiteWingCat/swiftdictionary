@@ -14,7 +14,7 @@
     lessons: Object.freeze({
       styles: Object.freeze(["lessons-ui.css?v=3.1.0-p4"]),
       scripts: Object.freeze([
-        "lesson-typing-practice.js?v=3.1.0-p3",
+        "lesson-typing-practice.js?v=3.1.0-p4",
         "permanent-lesson-confirmation.js?v=2.8.0-r1",
         "lessons.js?v=3.2.1-p1",
         "lesson-topic-highlights.js?v=2.7.0-r7"
