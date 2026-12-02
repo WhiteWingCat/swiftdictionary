@@ -320,7 +320,7 @@ These are frontend-only changes on the U3.3 feature branch. No Supabase schema/d
 The latest staging-feedback pass improves EducationTile interaction, Games navigation, Flashcards presentation and Dashboard analytics:
 
 - Flashcards and EducationTile are arranged as a **vertical stack** of full-width cards, with each title beside its game illustration. Recent Games sits below both.
-- Selecting **Play Flashcards** opens an in-page Flashcards view with a dedicated Back to Games control. Choosing a recall mode still opens its setup prompt; starting the challenge runs on the page rather than inside an overlay.
+- Selecting **Play Flashcards** opens a focused mode-picker prompt containing all supported recall modes and Weak Memory, with a visible title and description. Choosing a mode opens its setup prompt; starting the challenge closes the prompts and moves gameplay onto a dedicated page with a Back to Games control.
 - Flashcards setup and Weak Memory prompts include clear titles and descriptions. The Flashcards game page, review list, review-detail description panel, result UI and Dashboard Weak Memory entry use the same dark-purple/pink Games palette.
 - Both game illustrations are keyboard-accessible help controls that open matching **How to play** dialogs.
 - EducationTile difficulty selection remains a larger, centered carousel-style prompt. Previous/next arrows change the selected difficulty; selecting the difficulty starts the game.
