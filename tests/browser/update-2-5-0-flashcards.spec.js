@@ -59,6 +59,9 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await expect(page.locator('[data-action="set-duration"][data-value="'+duration+'"]')).toHaveAttribute("aria-pressed","true");
   await page.locator('[data-action="open-setup"][data-mode="'+mode+'"]').click();
   await expect(page.locator("#flashSetupTitle")).toBeVisible();
+  await expect(page.locator("#flashSetupTitle")).toHaveText(/Recall/);
+  await expect(page.locator(".flash-setup-modal .flash-modal-description")).toBeVisible();
+  await expect(page.locator(".flash-setup-modal .flash-modal-kicker")).toHaveCount(0);
   await page.locator("#flashDifficulty").selectOption(difficulty);
   await page.locator("#flashGameCollection").selectOption(cardSet);
   // The mock RPC reads stored preferences. Poll the mock's read-only test
@@ -78,9 +81,13 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
+    await expect(page.locator("#flashGameModeTitle")).toHaveText(/Recall/);
+    await expect(page.locator(".flash-game-mode-heading p")).toBeVisible();
+    await expect(page.locator(".flash-game-page-heading")).toHaveCount(0);
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
     await expect(page.locator("#gamesHub")).toBeHidden();
     await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+    await expect(page.locator("#flashcardsBackToGames")).toHaveText("← Return to Games");
   } catch (error) {
     const notice = await page.locator("#flashNotice").innerText().catch(() => "");
     const setupTitle = await page.locator("#flashSetupTitle").innerText().catch(() => "");
@@ -757,7 +764,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator(".flash-review-item")).toHaveCount(1);
   await page.locator(".flash-review-entry").click();
   await expect(page.locator(".flash-review-description")).toBeVisible();
-  await expect(page.locator(".flash-review-description")).not.toBeEmpty();
+  await expect(page.locator(".flash-review-description")).toHaveText(/\\S/);
   await page.locator('[data-action="dismiss-review-item"]').click();
   await expect(page.locator(".flash-review-item")).toHaveCount(0);
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
