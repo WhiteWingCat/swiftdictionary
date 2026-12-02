@@ -67,6 +67,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   await expect(page.locator("#gamesHub .games-flashcards-card")).toBeVisible();
   await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);
+  await expect(page.locator("#gamesHub .games-icon svg")).toHaveCount(2);
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
   const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cardColumns).toBe(2);
@@ -294,6 +295,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
 
   await page.locator('[data-position="5"]').click();
   await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence.");
+  await expect(page.locator(".educationtile-prompt")).not.toContainText("{{blank}}");
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
@@ -310,6 +312,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator(".educationtile-gameover-text")).toContainText("Game Over!");
+  await expect(page.locator(".educationtile-announcement-text")).toHaveCSS("animation-name","flashTimeUp");
   await expect(page.locator(".educationtile-result-dialog")).toContainText("Keep learning!");
   await expect(page.locator(".educationtile-result-dialog")).toContainText("Successful rounds");
   await expect(page.locator(".educationtile-result-dialog [data-return-games]")).toBeFocused();
@@ -518,6 +521,8 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-board-slide-left");
+  await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-tile-slide");
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
   expect(questionGradient).toContain("linear-gradient");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-question-fade-in");
