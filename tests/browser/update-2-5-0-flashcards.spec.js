@@ -39,15 +39,11 @@ async function openMockFlashcards(page) {
   await page.locator("#learningIntroDismiss").click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
+  await expect(page.locator(".games-flashcards-dialog .flash-recall-heading h2")).toBeHidden();
   const supportLanguage = await page.locator(".games-flashcards-dialog #translationSelect").inputValue();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(supportLanguage === "zh" ? "闪卡" : "Flashcards");
-  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
-  const flashHelp=page.locator(".games-flashcards-dialog .flash-banner .learning-help-button");
-  await expect(flashHelp).toBeVisible();
-  await expect(flashHelp).toHaveCSS("position","static");
-  const bannerBox=await page.locator(".games-flashcards-dialog .flash-banner").boundingBox(),helpBox=await flashHelp.boundingBox();
-  expect(Math.abs((helpBox.y+helpBox.height/2)-(bannerBox.y+bannerBox.height/2))).toBeLessThanOrEqual(2);
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   // Preserve the user's default locale for the initial banner assertion, then
   // switch to English for the legacy regression cases, as the pre-Games helper did.
@@ -403,7 +399,7 @@ test("Word Recall hides answers during memory, reveals answer phase, and shows t
   await page.waitForTimeout(3100);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator(".flash-mode").first()).toBeVisible();
 });
 
 test("Answer now skips memory and Next immediately begins another unique round",async({page})=>{
@@ -422,11 +418,13 @@ test("Answer now skips memory and Next immediately begins another unique round",
   await expect(action).toHaveText("Next");
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await action.click();
+  await expect(page.locator("#flash-round-transition")).toHaveCount(0);
+  await expect(page.locator(".flash-round-transition")).toBeHidden();
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator(".flash-mode").first()).toBeVisible();
 });
 
 test("Mixed Recall starts as a mixed session and records mode-specific weak answers",async({page})=>{
@@ -482,7 +480,7 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator(".flash-result-modal .flash-stat").first()).toHaveCSS("padding-top","16px");
   await expect(page.locator('[data-action="close-result"]')).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator(".flash-mode").first()).toBeVisible();
   await expect(page.locator("#flashResultTitle")).toHaveCount(0);
 });
 
@@ -497,7 +495,7 @@ test("120-second challenge is available and remains active after the first 60 se
   await expect(page.locator("#flashGameClock")).toHaveText("59s");
   await expect(page.locator(".flash-times-up-text")).toHaveCount(0);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator(".flash-mode").first()).toBeVisible();
 });
 
 
@@ -577,7 +575,7 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   test.setTimeout(30000);
   await openMockFlashcards(page);
   await page.locator("#translationSelect").selectOption("zh");
-  await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
+  await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await beginRecall(page,"word","beginner","all",60);
   await page.waitForTimeout(5100);
@@ -586,7 +584,7 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   const options=await page.locator("#flashOptions .flash-option").allTextContents();
   expect(options.some(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
+  await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-tab").first()).toHaveText("单词回忆");
   await expect(page.locator(".flash-review-tab").nth(1)).toHaveText("释义回忆");
@@ -661,7 +659,7 @@ test("Weak Memory review keeps the list scroll position when selecting an item",
   await expect(page.locator(".flash-review-detail")).not.toContainText("Missed");
 });
 
-test("signing out restores the Flashcards banner, title and sign-in panel",async({page})=>{
+test("signing out shows the compact sign-in panel without a redundant Flashcards banner",async({page})=>{
   await openMockFlashcards(page);
   await page.evaluate(async()=>{
     const client=window.__swiftDictionaryMock.getClient();
@@ -669,8 +667,8 @@ test("signing out restores the Flashcards banner, title and sign-in panel",async
     if(result.error)throw new Error(result.error.message);
   });
   await expect(page.locator("#flashcardsPage")).toBeVisible();
-  await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".flash-mode").first()).toBeVisible();
+  await expect(page.locator(".flash-banner")).toBeHidden();
   await expect(page.locator("#flashcardsApp .learning-auth-card")).toBeVisible();
   await expect(page.locator("#flashcardsApp .learning-auth-button")).toBeVisible();
   await expect(page.locator(".flash-mode")).toHaveCount(0);
