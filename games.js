@@ -4,7 +4,7 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",flashcardsExpanded:false,flashcardsModalOpen:false,introPlaying:false,renderedSessionId:null,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",flashcardsExpanded:false,flashcardsModalOpen:false,introPlaying:false,renderedSessionId:null,boardEntrancePending:false,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/\{\{\s*blank\s*\}\}/gi,"_______").replace(/＿/g,"_______").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -67,7 +67,7 @@ async function showFlashcards(){
   try{
    await call("abandon_my_educationtile_game",{p_session_id:active.session_id});
    if(activeUserId()!==accountId)return;
-   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();state.renderedSessionId=null;
+   state.session=null;state.question=null;state.feedback=null;state.pendingReplacementKeys.clear();state.renderedSessionId=null;state.boardEntrancePending=false;
   }catch(e){
    if(activeUserId()!==accountId)return;
    state.notice=e.message||"The EducationTile game could not be switched safely.";
@@ -243,7 +243,7 @@ async function startGame(mode){
   }
   const session=await call("start_my_educationtile_game",{p_mode:mode});
   if(activeUserId()!==accountId)return;
-  state.session=session;state.mode=mode;state.enteringGame=true;state.questionLeaving=false;state.introPlaying=true;state.view="educationtile";renderGame();await playStartSequence();if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;state.introPlaying=false;state.focusTarget={type:"firstTile"};renderGame();
+  state.session=session;state.mode=mode;state.enteringGame=true;state.boardEntrancePending=true;state.questionLeaving=false;state.introPlaying=true;state.view="educationtile";renderGame();await playStartSequence();if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;state.introPlaying=false;state.focusTarget={type:"firstTile"};renderGame();
  }catch(e){
   if(activeUserId()!==accountId)return;
   state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();
@@ -353,8 +353,8 @@ function renderGame(){
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame'+(state.question&&!previousHadQuestion?' educationtile-board-slide-left':!state.question&&previousHadQuestion?' educationtile-board-slide-right':'')+'"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile'+(state.question&&!previousHadQuestion||!state.question&&previousHadQuestion?' educationtile-tile-motion':'')+'" style="--tile-index:'+t.position+'" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.introPlaying?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div></div>'+
  (state.question?questionMarkup(state.question,!previousHadQuestion):'')+
  '</div></div></section>';
- if(firstBoardForSession||state.enteringGame){state.renderedSessionId=s.session_id;animateBoardPanel("enter");animateTileSet(true);}
- else{if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);animateBoardPanel(state.question?"question-open":"question-close");animateTileSet(!!state.question);}animateTileStateChanges(previousTileStates);}
+ if((firstBoardForSession||state.enteringGame||state.boardEntrancePending)&&!state.introPlaying){state.renderedSessionId=s.session_id;state.boardEntrancePending=false;animateBoardPanel("enter");animateTileSet(true);}
+ else if(!state.introPlaying){if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);animateBoardPanel(state.question?"question-open":"question-close");animateTileSet(!!state.question);}animateTileStateChanges(previousTileStates);}
  if(state.question&&(!previousHadQuestion||state.questionLeaving))animateQuestionPanel(!state.questionLeaving);
  
  if(state.enteringGame){hub.querySelector(".educationtile-board-frame")?.addEventListener("animationend",()=>hub.classList.remove("educationtile-entering"),{once:true});state.enteringGame=false;}
