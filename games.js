@@ -31,7 +31,7 @@ const ANSWER_REVEAL_MS=5000;
 const QUESTION_EXIT_MS=520;
 const REPLACEMENT_VISIBLE_MS=11520;
 const styles=[
-"#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}",
+"#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}#flashcardsApp[hidden]{display:none!important}",
 ".games-hero,.games-card,.games-recent{border:1px solid #74518c;border-radius:18px;background:radial-gradient(circle at 90% 0,rgba(244,114,182,.15),transparent 40%),linear-gradient(135deg,#30213d,#211e37 60%,#292047);box-shadow:0 12px 26px #0004}",
 ".games-hero{padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.games-hero h2{margin:0 0 6px}.games-hero p{margin:0;color:#b8c5d8}",
 ".games-allowance{padding:10px 14px;border:1px solid #536987;border-radius:13px;background:#24344b;color:#e8f0ff;font-weight:750}.educationtile-preview-badge{padding:9px 11px;border:1px solid #b28b50;border-radius:10px;background:#49391f;color:#ffe0a6;font-size:.78rem;font-weight:850;letter-spacing:.04em}.educationtile-preview-question-id{margin:10px 0;color:#e7c58d;font-size:.78rem;overflow-wrap:anywhere}.educationtile-preview-question-id code{user-select:all;color:#ffe0a6}",
