@@ -406,7 +406,8 @@ test("Word Recall hides answers during memory, reveals answer phase, and shows t
   await page.waitForTimeout(3100);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-mode").first()).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
 test("Answer now skips memory and Next immediately begins another unique round",async({page})=>{
@@ -592,6 +593,9 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   const options=await page.locator("#flashOptions .flash-option").allTextContents();
   expect(options.some(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
   await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
   await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-tab").first()).toHaveText("单词回忆");
@@ -1031,4 +1035,22 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeVisible();
   await expect(page.locator("#gamesSessionLoading")).toContainText("Preparing your Flashcards session");
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
+});
+
+test("Automatic Flashcards round progression fades the transition in and out",async({page})=>{
+  await openMockFlashcards(page);
+  await beginRecall(page,"word","beginner","all",60,false);
+  await page.locator("#flashPhaseAction").click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await page.waitForTimeout(3050);
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible();
+  await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
+  expect(frames.some(frame=>frame.opacity===0)).toBe(true);
+  await expect(transition).toHaveCount(0,{timeout:5000});
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 });
