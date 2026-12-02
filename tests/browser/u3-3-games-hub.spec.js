@@ -149,7 +149,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Games");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Flashcards");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("EducationTile");
-  await expect(page.locator("#dashboardDailyHistory")).toContainText("English course");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Course: English");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Difficulty: Beginner");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Mode: Word Recall");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Played:");
