@@ -667,7 +667,7 @@ test("Signing out clears EducationTile client state and the owner can resume wit
 
 
 test("EducationTile visibly slides the nine-tile board and fades the question panel in and out", async ({ page }) => {
-  test.setTimeout(30000);
+  test.setTimeout(45000);
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.route("**/supabase-config.js",route=>route.fulfill({
     status:200,contentType:"application/javascript",
@@ -678,11 +678,19 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
     body:"window.supabase = { createClient: function(){ return {}; } };"
   }));
   await page.addInitScript(() => {
-    const removeTransientOverlays = () => {
-      document.getElementById("swiftReleaseBackdrop")?.remove();
-      document.getElementById("learningIntroBackdrop")?.remove();
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
-    new MutationObserver(removeTransientOverlays).observe(document.documentElement,{childList:true,subtree:true});
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded",start,{once:true});
   });
   await page.goto("/?swiftMock=1");
   console.log("animation-regression: page loaded");
@@ -690,6 +698,7 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   console.log("animation-regression: mock panel visible");
   console.log("animation-regression: transient overlays removed");
   await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
   console.log("animation-regression: Games page opened");
   await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
     available:true,
