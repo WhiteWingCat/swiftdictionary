@@ -1,0 +1,3191 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u33-et-en-en-0.1",
+  "learning_language_code": "en",
+  "translation_language_code": "en",
+  "notes": "Native en EducationTile pack for same-language en→en. Learning prompts, answers and explanations are in the learning language. Translation/support-language fields are intentionally null; no translated text is relabelled as same-language content. All items remain pending human review.",
+  "questions": [
+    {
+      "question_id": "et-en-en-native-zh-q-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word completes the phrase “a ___ of water”?",
+      "prompt_translation": null,
+      "explanation_learning": "A glass is a common container measure for water.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "glass"
+        },
+        {
+          "id": "b",
+          "learning_text": "slice"
+        },
+        {
+          "id": "c",
+          "learning_text": "bunch"
+        },
+        {
+          "id": "d",
+          "learning_text": "piece"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct article: She adopted ___ cat from the shelter.",
+      "prompt_translation": null,
+      "explanation_learning": "Use a before a singular countable noun beginning with a consonant sound.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a"
+        },
+        {
+          "id": "b",
+          "learning_text": "an"
+        },
+        {
+          "id": "c",
+          "learning_text": "the"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses the plural form correctly?",
+      "prompt_translation": null,
+      "explanation_learning": "The plural of child is children.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Two child are playing."
+        },
+        {
+          "id": "b",
+          "learning_text": "Two children are playing."
+        },
+        {
+          "id": "c",
+          "learning_text": "Two childs are playing."
+        },
+        {
+          "id": "d",
+          "learning_text": "Two childrens are playing."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct preposition: The keys are ___ the table.",
+      "prompt_translation": null,
+      "explanation_learning": "Use on for something resting on a surface.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "on"
+        },
+        {
+          "id": "b",
+          "learning_text": "at"
+        },
+        {
+          "id": "c",
+          "learning_text": "to"
+        },
+        {
+          "id": "d",
+          "learning_text": "from"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word is the opposite of “borrow”?",
+      "prompt_translation": null,
+      "explanation_learning": "Borrow means receive temporarily; lend means give temporarily.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "lend"
+        },
+        {
+          "id": "b",
+          "learning_text": "keep"
+        },
+        {
+          "id": "c",
+          "learning_text": "hold"
+        },
+        {
+          "id": "d",
+          "learning_text": "owe"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: They ___ football every Saturday.",
+      "prompt_translation": null,
+      "explanation_learning": "The plural subject they takes the base form play in the present simple.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "plays"
+        },
+        {
+          "id": "b",
+          "learning_text": "play"
+        },
+        {
+          "id": "c",
+          "learning_text": "playing"
+        },
+        {
+          "id": "d",
+          "learning_text": "played"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: I ___ breakfast at seven every morning.",
+      "prompt_translation": null,
+      "explanation_learning": "The natural collocation is “have breakfast.”",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do"
+        },
+        {
+          "id": "b",
+          "learning_text": "have"
+        },
+        {
+          "id": "c",
+          "learning_text": "make"
+        },
+        {
+          "id": "d",
+          "learning_text": "take"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: There ___ two apples on the table.",
+      "prompt_translation": null,
+      "explanation_learning": "Use “are” with the plural noun “apples”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "is"
+        },
+        {
+          "id": "b",
+          "learning_text": "are"
+        },
+        {
+          "id": "c",
+          "learning_text": "was"
+        },
+        {
+          "id": "d",
+          "learning_text": "be"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct preposition: The cat is hiding ___ the bed.",
+      "prompt_translation": null,
+      "explanation_learning": "“Under” indicates a position below the bed.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "under"
+        },
+        {
+          "id": "b",
+          "learning_text": "between"
+        },
+        {
+          "id": "c",
+          "learning_text": "across"
+        },
+        {
+          "id": "d",
+          "learning_text": "during"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-b-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: My sister ___ a blue bicycle.",
+      "prompt_translation": null,
+      "explanation_learning": "Use “has” with the third-person singular subject “my sister”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "have"
+        },
+        {
+          "id": "b",
+          "learning_text": "has"
+        },
+        {
+          "id": "c",
+          "learning_text": "having"
+        },
+        {
+          "id": "d",
+          "learning_text": "had have"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase is a polite request?",
+      "prompt_translation": null,
+      "explanation_learning": "Could you…? with please is a polite request form.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Give me that."
+        },
+        {
+          "id": "b",
+          "learning_text": "Could you pass that, please?"
+        },
+        {
+          "id": "c",
+          "learning_text": "You must pass that."
+        },
+        {
+          "id": "d",
+          "learning_text": "Pass it now."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct comparative: This route is ___ than the old one.",
+      "prompt_translation": null,
+      "explanation_learning": "Short forms the comparative shorter by adding -er.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "short"
+        },
+        {
+          "id": "b",
+          "learning_text": "shorter"
+        },
+        {
+          "id": "c",
+          "learning_text": "shortest"
+        },
+        {
+          "id": "d",
+          "learning_text": "more short"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence correctly reports a past event?",
+      "prompt_translation": null,
+      "explanation_learning": "Yesterday signals the past, so use the past form visited.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We visit the museum yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "We visited the museum yesterday."
+        },
+        {
+          "id": "c",
+          "learning_text": "We visiting the museum yesterday."
+        },
+        {
+          "id": "d",
+          "learning_text": "We visits the museum yesterday."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best connector: I was tired, ___ I finished the assignment.",
+      "prompt_translation": null,
+      "explanation_learning": "But introduces a contrast between being tired and finishing the work.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "but"
+        },
+        {
+          "id": "b",
+          "learning_text": "because"
+        },
+        {
+          "id": "c",
+          "learning_text": "unless"
+        },
+        {
+          "id": "d",
+          "learning_text": "therefore"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses “used to” correctly?",
+      "prompt_translation": null,
+      "explanation_learning": "Used to + base verb describes a past habit or state that has changed.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "I use to walk here as a child."
+        },
+        {
+          "id": "b",
+          "learning_text": "I used to walk here as a child."
+        },
+        {
+          "id": "c",
+          "learning_text": "I am used walk here as a child."
+        },
+        {
+          "id": "d",
+          "learning_text": "I used walking here as a child."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct relative pronoun: The woman ___ called you is my lecturer.",
+      "prompt_translation": null,
+      "explanation_learning": "Who refers to a person acting as the subject of the relative clause.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "which"
+        },
+        {
+          "id": "b",
+          "learning_text": "who"
+        },
+        {
+          "id": "c",
+          "learning_text": "where"
+        },
+        {
+          "id": "d",
+          "learning_text": "whose"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the sentence with the correct subject–verb agreement.",
+      "prompt_translation": null,
+      "explanation_learning": "A singular subject such as “each” takes a singular verb.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Each of the players are ready."
+        },
+        {
+          "id": "b",
+          "learning_text": "Each of the players is ready."
+        },
+        {
+          "id": "c",
+          "learning_text": "Each players is ready."
+        },
+        {
+          "id": "d",
+          "learning_text": "Each of players are ready."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best connector: We left early ___ we would not miss the train.",
+      "prompt_translation": null,
+      "explanation_learning": "“So that” introduces the purpose of leaving early.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "although"
+        },
+        {
+          "id": "b",
+          "learning_text": "unless"
+        },
+        {
+          "id": "c",
+          "learning_text": "so that"
+        },
+        {
+          "id": "d",
+          "learning_text": "whereas"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-i-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct reported speech: “I am busy,” she said.",
+      "prompt_translation": null,
+      "explanation_learning": "The present tense normally shifts back to the past in this reported statement: “was”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She said that she is busy."
+        },
+        {
+          "id": "b",
+          "learning_text": "She said that she was busy."
+        },
+        {
+          "id": "c",
+          "learning_text": "She said that I was busy."
+        },
+        {
+          "id": "d",
+          "learning_text": "She said that she has busy."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-i-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: The package ___ yesterday.",
+      "prompt_translation": null,
+      "explanation_learning": "The passive voice in the past simple is “was delivered”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "delivers"
+        },
+        {
+          "id": "b",
+          "learning_text": "was delivered"
+        },
+        {
+          "id": "c",
+          "learning_text": "has deliver"
+        },
+        {
+          "id": "d",
+          "learning_text": "is delivering"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-13",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which phrase means “to postpone”?",
+      "prompt_translation": null,
+      "explanation_learning": "Put off means arrange something for a later time.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "put off"
+        },
+        {
+          "id": "b",
+          "learning_text": "look after"
+        },
+        {
+          "id": "c",
+          "learning_text": "run into"
+        },
+        {
+          "id": "d",
+          "learning_text": "carry on"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-14",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct future conditional: If it rains tomorrow, we ___ indoors.",
+      "prompt_translation": null,
+      "explanation_learning": "A likely future condition commonly uses present simple in the if-clause and will in the result.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "stay"
+        },
+        {
+          "id": "b",
+          "learning_text": "will stay"
+        },
+        {
+          "id": "c",
+          "learning_text": "stayed"
+        },
+        {
+          "id": "d",
+          "learning_text": "would stayed"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-15",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence is grammatically correct?",
+      "prompt_translation": null,
+      "explanation_learning": "In formal standard English, neither is treated as singular here.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Neither of the answers are correct."
+        },
+        {
+          "id": "b",
+          "learning_text": "Neither of the answers is correct."
+        },
+        {
+          "id": "c",
+          "learning_text": "Neither answers is correct."
+        },
+        {
+          "id": "d",
+          "learning_text": "Neither of answers are correct."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-16",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the most precise word: The report was ___, so the team could act without delay.",
+      "prompt_translation": null,
+      "explanation_learning": "Concise means brief while still giving the necessary information.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "ambiguous"
+        },
+        {
+          "id": "b",
+          "learning_text": "concise"
+        },
+        {
+          "id": "c",
+          "learning_text": "irrelevant"
+        },
+        {
+          "id": "d",
+          "learning_text": "redundant"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-17",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence correctly uses the subjunctive after a formal recommendation?",
+      "prompt_translation": null,
+      "explanation_learning": "The mandative subjunctive uses the base verb after recommend that.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "We recommend that he attends."
+        },
+        {
+          "id": "b",
+          "learning_text": "We recommend that he attend."
+        },
+        {
+          "id": "c",
+          "learning_text": "We recommend that he attending."
+        },
+        {
+          "id": "d",
+          "learning_text": "We recommend that he attended."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-zh-q-18",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best transition to show a limitation: The method is efficient; ___, it requires specialist equipment.",
+      "prompt_translation": null,
+      "explanation_learning": "Nevertheless signals a contrast or limitation.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "nevertheless"
+        },
+        {
+          "id": "b",
+          "learning_text": "for example"
+        },
+        {
+          "id": "c",
+          "learning_text": "similarly"
+        },
+        {
+          "id": "d",
+          "learning_text": "as a result"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word most precisely means “to make something less severe”?",
+      "prompt_translation": null,
+      "explanation_learning": "“Mitigate” means to reduce the severity or harmfulness of something.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "intensify"
+        },
+        {
+          "id": "b",
+          "learning_text": "mitigate"
+        },
+        {
+          "id": "c",
+          "learning_text": "prolong"
+        },
+        {
+          "id": "d",
+          "learning_text": "speculate"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-a-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which adjective best describes a conclusion reached after careful thought and evidence?",
+      "prompt_translation": null,
+      "explanation_learning": "“Reasoned” describes a conclusion supported by logical thought and evidence.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "arbitrary"
+        },
+        {
+          "id": "b",
+          "learning_text": "reasoned"
+        },
+        {
+          "id": "c",
+          "learning_text": "incidental"
+        },
+        {
+          "id": "d",
+          "learning_text": "superficial"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-a-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which term describes a statement that appears self-contradictory but may reveal a truth?",
+      "prompt_translation": null,
+      "explanation_learning": "A paradox contains an apparent contradiction that can prompt deeper thought.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "paradox"
+        },
+        {
+          "id": "b",
+          "learning_text": "analogy"
+        },
+        {
+          "id": "c",
+          "learning_text": "anecdote"
+        },
+        {
+          "id": "d",
+          "learning_text": "euphemism"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-ms-q-a-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which noun means a careful examination of something to understand its nature or meaning?",
+      "prompt_translation": null,
+      "explanation_learning": "“Scrutiny” means close and critical examination.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "scrutiny"
+        },
+        {
+          "id": "b",
+          "learning_text": "concession"
+        },
+        {
+          "id": "c",
+          "learning_text": "detour"
+        },
+        {
+          "id": "d",
+          "learning_text": "recovery"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-01",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A complete English sentence normally needs a subject and a finite verb.",
+      "prompt_translation": null,
+      "explanation_learning": "A standard independent clause normally contains a subject and a finite verb.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-02",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “children” is the plural form of “child”.",
+      "prompt_translation": null,
+      "explanation_learning": "Children is an irregular plural form of child.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-03",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In the present simple, “she walk” is grammatically correct.",
+      "prompt_translation": null,
+      "explanation_learning": "A third-person singular subject normally takes walks, not walk.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-04",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The adjective usually comes before the noun in “a quiet room”.",
+      "prompt_translation": null,
+      "explanation_learning": "Quiet describes room and appears before the noun.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-05",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“An” is used before every word beginning with the letter h.",
+      "prompt_translation": null,
+      "explanation_learning": "Article choice depends on the initial sound, not simply the first letter.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-06",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Went” is the past tense of “go”.",
+      "prompt_translation": null,
+      "explanation_learning": "Go has the irregular past form went.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-07",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The preposition “at” is commonly used with exact clock times.",
+      "prompt_translation": null,
+      "explanation_learning": "We say at 7.30 or at noon.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-08",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“More easier” is the standard comparative form of “easy”.",
+      "prompt_translation": null,
+      "explanation_learning": "The standard comparative is easier; do not add more as well.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-09",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Their” and “there” have the same meaning.",
+      "prompt_translation": null,
+      "explanation_learning": "Their is possessive; there refers to a place or introduces existence.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-10",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A question with “does” normally uses the base form of the main verb.",
+      "prompt_translation": null,
+      "explanation_learning": "Does she work? is correct; does she works? is not.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-11",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The present perfect is formed with have or has plus a past participle.",
+      "prompt_translation": null,
+      "explanation_learning": "The structure is have/has + past participle.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-12",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Since” normally introduces a starting point, while “for” introduces a duration.",
+      "prompt_translation": null,
+      "explanation_learning": "Since Monday gives a starting point; for three days gives a duration.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-13",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A defining relative clause identifies which person or thing is meant.",
+      "prompt_translation": null,
+      "explanation_learning": "It supplies information needed to identify the noun.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-14",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A standard English be-passive construction uses a form of “be” followed by a past participle.",
+      "prompt_translation": null,
+      "explanation_learning": "For example: The report was written yesterday. English also has get-passive forms, so this statement is specifically about the standard be-passive.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-15",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Although” and “but” are normally both required in the same clause pair.",
+      "prompt_translation": null,
+      "explanation_learning": "Use although in the subordinate clause without adding but to the same construction.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-16",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A second conditional commonly uses a past form in the if-clause and would in the result clause.",
+      "prompt_translation": null,
+      "explanation_learning": "For example: If I had time, I would help.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-17",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Fewer” is generally used with countable plural nouns.",
+      "prompt_translation": null,
+      "explanation_learning": "Fewer errors and fewer people are standard examples.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-18",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A semicolon can connect two closely related independent clauses.",
+      "prompt_translation": null,
+      "explanation_learning": "A semicolon can join independent clauses without a coordinating conjunction.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-19",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “advice” is normally an uncountable noun in standard English.",
+      "prompt_translation": null,
+      "explanation_learning": "Use some advice or a piece of advice, not an advice.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-20",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The past perfect can show which of two past events happened earlier.",
+      "prompt_translation": null,
+      "explanation_learning": "It often marks the earlier event relative to another past event.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-21",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal English, “between you and I” is the standard object form.",
+      "prompt_translation": null,
+      "explanation_learning": "The preposition takes object pronouns: between you and me.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-22",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "In “Not only did she call, but she also wrote”, the auxiliary inversion is correct.",
+      "prompt_translation": null,
+      "explanation_learning": "When not only begins the clause, subject–auxiliary inversion is used.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-23",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A reduced relative clause can sometimes replace a full relative clause.",
+      "prompt_translation": null,
+      "explanation_learning": "The person standing there can mean the person who is standing there.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-24",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Despite” is followed directly by a finite clause introduced by a subject and verb.",
+      "prompt_translation": null,
+      "explanation_learning": "Despite is followed by a noun phrase or gerund; although introduces a clause.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-25",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The subjunctive base form may follow verbs such as “recommend” in formal English.",
+      "prompt_translation": null,
+      "explanation_learning": "We recommend that she attend is a standard mandative subjunctive pattern.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-26",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A dangling modifier can make it unclear who performs an action.",
+      "prompt_translation": null,
+      "explanation_learning": "The modifier appears not to attach logically to the intended subject.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-27",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Data” must always take a plural verb in every modern English context.",
+      "prompt_translation": null,
+      "explanation_learning": "Data is often treated as a mass singular in general usage, though plural use remains common in technical contexts.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-28",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A restrictive modifier normally has no commas around it.",
+      "prompt_translation": null,
+      "explanation_learning": "It identifies or limits the noun rather than adding optional information.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-29",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "“Had I known” is an inverted form equivalent to “If I had known”.",
+      "prompt_translation": null,
+      "explanation_learning": "The conditional if can be omitted when had is moved before the subject.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-t-30",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "A sentence can be grammatically correct but pragmatically inappropriate for a formal email.",
+      "prompt_translation": null,
+      "explanation_learning": "Register and politeness depend on audience and context as well as grammar.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-01",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: c_t (a small animal that says meow).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “cat”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "cat"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-02",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: b_ok (something you read).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “book”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "book"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-03",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: w_t_r (a liquid you drink).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “water”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "water"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-04",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: t_ble (furniture with a flat top).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “table”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "table"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-05",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: fr_end (a person you know and like).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “friend”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "friend"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-06",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: m_rn_ng (the early part of the day).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “morning”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "morning"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-07",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: sch_ol (a place where students learn).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “school”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "school"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-08",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: br_dge (a structure built over a river or road).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “bridge”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bridge"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-09",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: k_tchen (the room where food is prepared).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “kitchen”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "kitchen"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-10",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: b_tter (food made from cream).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “butter”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "butter"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-11",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: caref_l (giving attention to avoid mistakes).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “careful”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "careful"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-12",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: dec_sion (a choice made after thinking).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “decision”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "decision"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-13",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: env_ronment (the natural world around us).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “environment”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "environment"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-14",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: impr_ve (to make something better).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “improve”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "improve"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-15",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: kn_wledge (information and understanding).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “knowledge”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "knowledge"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-16",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: ne_essary (needed; not optional).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “necessary”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "necessary"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-17",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: opport_nity (a suitable chance to do something).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “opportunity”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "opportunity"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-18",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: reli_ble (able to be trusted).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “reliable”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-19",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: s_ccessful (achieving a desired result).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “successful”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "successful"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-20",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: comm_nicate (to share information or ideas).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “communicate”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "communicate"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-21",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: ambig_ous (having more than one possible meaning).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “ambiguous”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ambiguous"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-22",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: cons_stent (remaining the same or compatible).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “consistent”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consistent"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-23",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: conseq_ence (a result of an action or event).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “consequence”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consequence"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-24",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: dist_ng_uish (to recognise a difference).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “distinguish”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "distinguish"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-25",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: entrepr_neur (a person who starts a business).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “entrepreneur”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "entrepreneur"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-26",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: inev_table (certain to happen).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “inevitable”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "inevitable"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-27",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: miscon_eption (an incorrect idea or belief).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “misconception”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "misconception"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-28",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: negot_ate (to discuss terms to reach agreement).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “negotiate”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "negotiate"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-29",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: phen_menon (an observable event or fact).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “phenomenon”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "phenomenon"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-l-30",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the English word: soph_sticated (complex and highly developed).",
+      "prompt_translation": null,
+      "explanation_learning": "The completed word is “sophisticated”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sophisticated"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-01",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "We waited at the station {{blank}} the train arrived.",
+      "prompt_translation": null,
+      "explanation_learning": "Use until for an action that continues up to a point in time.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "until"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-02",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Please put the books {{blank}} the shelf.",
+      "prompt_translation": null,
+      "explanation_learning": "Use on when an object rests on a surface.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "on"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-03",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "My brother is interested {{blank}} learning Japanese.",
+      "prompt_translation": null,
+      "explanation_learning": "The adjective interested is followed by in.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "in"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-04",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "There {{blank}} two messages in your inbox.",
+      "prompt_translation": null,
+      "explanation_learning": "Use are with the plural noun messages.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "are"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-05",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The meeting starts {{blank}} 9.30 a.m.",
+      "prompt_translation": null,
+      "explanation_learning": "Use at for a precise clock time.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "at"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-06",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "She has lived in Johor Bahru {{blank}} 2020.",
+      "prompt_translation": null,
+      "explanation_learning": "Since introduces the starting point of a period.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "since"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Please {{blank}} the door before you leave.",
+      "prompt_translation": null,
+      "explanation_learning": "“Close the door” is the natural phrase in this context.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "close"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The opposite of “empty” is {{blank}}.",
+      "prompt_translation": null,
+      "explanation_learning": "“Full” is the common opposite of “empty”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "full"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "We use an umbrella when it {{blank}}.",
+      "prompt_translation": null,
+      "explanation_learning": "“Rains” completes the third-person singular present-tense sentence.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rains"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "A person who teaches students is a {{blank}}.",
+      "prompt_translation": null,
+      "explanation_learning": "“Teacher” is the noun for a person who teaches.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "teacher"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-07",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Although the task was difficult, they managed {{blank}} finish it.",
+      "prompt_translation": null,
+      "explanation_learning": "Manage is followed by a to-infinitive.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-08",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The manager asked us to submit the form {{blank}} Friday.",
+      "prompt_translation": null,
+      "explanation_learning": "By gives a deadline: no later than Friday.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "by"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-09",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "If I {{blank}} more time, I would revise the final section.",
+      "prompt_translation": null,
+      "explanation_learning": "The second conditional uses a past form in the if-clause.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-10",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The article, {{blank}} was published yesterday, explains the new policy.",
+      "prompt_translation": null,
+      "explanation_learning": "Which introduces a non-defining relative clause about a thing.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "which"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-11",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The evidence was not strong enough to {{blank}} the conclusion.",
+      "prompt_translation": null,
+      "explanation_learning": "Support means provide evidence for a conclusion.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "support"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-12",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The team completed the review {{blank}} the agreed deadline.",
+      "prompt_translation": null,
+      "explanation_learning": "Before indicates that completion happened earlier than the deadline.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "before"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "If I {{blank}} more time, I would join the course.",
+      "prompt_translation": null,
+      "explanation_learning": "The second conditional uses “if” + past simple (“had”) for an unreal or hypothetical situation.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The students were interested {{blank}} the science exhibition.",
+      "prompt_translation": null,
+      "explanation_learning": "The adjective “interested” is followed by the preposition “in”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "in"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-i-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The manager asked us {{blank}} the report by Friday.",
+      "prompt_translation": null,
+      "explanation_learning": "The verb “ask” can be followed by an object and a to-infinitive: “to finish”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to finish"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-i-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "You should avoid {{blank}} too much sugar if you want to reduce your intake.",
+      "prompt_translation": null,
+      "explanation_learning": "After “avoid”, use a gerund such as “consuming”.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consuming"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-13",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Had the warning been clearer, fewer users {{blank}} made the same mistake.",
+      "prompt_translation": null,
+      "explanation_learning": "This inverted third conditional describes a different past result.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "would have"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-14",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The proposal is viable, provided that the costs {{blank}} within the approved budget.",
+      "prompt_translation": null,
+      "explanation_learning": "Provided that introduces a condition; remain agrees with the plural subject costs.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "remain"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-15",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "No sooner had the discussion begun {{blank}} the fire alarm sounded.",
+      "prompt_translation": null,
+      "explanation_learning": "The fixed correlative structure is no sooner…than.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "than"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-16",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The findings should be treated as provisional {{blank}} further evidence becomes available.",
+      "prompt_translation": null,
+      "explanation_learning": "Until marks the point at which the provisional status may change.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "until"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-17",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The committee postponed the vote, not because the proposal lacked merit, {{blank}} because two members were absent.",
+      "prompt_translation": null,
+      "explanation_learning": "The paired construction not because…but because contrasts the actual reason.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "but"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-zh-b-18",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English grammar and vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The revised guidance is intended to clarify the process {{blank}} restricting reasonable flexibility.",
+      "prompt_translation": null,
+      "explanation_learning": "Without + gerund expresses the absence of an accompanying action.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "without"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The report was praised for its {{blank}} analysis, which considered every relevant factor.",
+      "prompt_translation": null,
+      "explanation_learning": "“Comprehensive” means complete and covering all or nearly all relevant aspects.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "comprehensive"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The committee postponed its decision until it could obtain a more {{blank}} account of the incident.",
+      "prompt_translation": null,
+      "explanation_learning": "“Reliable” means dependable and worthy of trust.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-a-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Although the proposal was popular, the board remained {{blank}} and requested further evidence.",
+      "prompt_translation": null,
+      "explanation_learning": "“Sceptical” means not easily convinced and requiring evidence.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sceptical",
+        "skeptical"
+      ]
+    },
+    {
+      "question_id": "et-en-en-native-ms-b-a-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The witness gave a remarkably {{blank}} description, allowing investigators to reconstruct the sequence of events.",
+      "prompt_translation": null,
+      "explanation_learning": "“Coherent” means logical, consistent and easy to understand.",
+      "explanation_translation": null,
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "coherent"
+      ]
+    }
+  ]
+}
