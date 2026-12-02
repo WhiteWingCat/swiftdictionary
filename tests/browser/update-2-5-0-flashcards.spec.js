@@ -734,7 +734,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
   const panelStylesHandle=await page.waitForFunction(()=>{
     const nodes=[...document.querySelectorAll("#flashcardsPage #flashcardsApp.flash-home > .flash-section")];
-    if(nodes.length!==3)return false;
+    if(nodes.length!==2)return false;
     const styles=nodes.map(node=>{
       const style=getComputedStyle(node);
       return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
@@ -742,7 +742,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
     return styles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")?styles:false;
   },null,{timeout:5000});
   const panelStyles=await panelStylesHandle.jsonValue();
-  expect(panelStyles).toHaveLength(3);
+  expect(panelStyles).toHaveLength(2);
   console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
   expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
   await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
@@ -904,7 +904,9 @@ test("Completed Flashcard games save per-card snapshots and missed answers for r
   await expect(page.locator(".flash-review-list")).toContainText("goodbye");
   await page.locator('[data-action="close-overlay"]').last().click();
 
-  await page.locator('[data-action="review-game"]').first().click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator('#gamesHub .games-recent-row [data-flashcard-review]').first()).toBeVisible();
+  await page.locator('#gamesHub .games-recent-row [data-flashcard-review]').first().click();
   await expect(page.locator(".flash-game-review-modal .flash-review-card")).toHaveCount(2);
   const incorrect=page.locator(".flash-game-review-modal .flash-review-card").filter({hasText:"goodbye"});
   await expect(incorrect).toContainText("Incorrect");

@@ -875,7 +875,7 @@
     const game=state.game;state.game=null;state.finishing=true;render();
     try{
       const {data,error}=await supabaseClient.rpc("complete_my_flashcard_game",{p_session_id:game.id,p_results:state.results});if(error)throw error;
-      state.lastResult=data;state.finishing=false;await loadData();
+      state.lastResult=data;state.finishing=false;await loadData();window.dispatchEvent(new CustomEvent("swift-games-history-updated",{detail:{game:"flashcard",sessionId:game.id}}));
       // The completed result/review must not depend on the optional allowance
       // reset-time lookup. A slow preferences read previously blocked the
       // result modal and made a successfully completed game appear to hang.

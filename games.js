@@ -357,6 +357,7 @@ window.addEventListener("swift-auth-updated",()=>{
  document.querySelectorAll(".educationtile-overlay").forEach(overlay=>overlay.remove());
  if(!page.hidden)void loadHub();else renderHub();
 });
+window.addEventListener("swift-games-history-updated",()=>{if(state.view==="hub"&&!page.hidden)void loadHub({resumeActive:false});});
 window.addEventListener("swiftdictionary:course-changed",()=>{
  if(state.view==="hub"&&!page.hidden)void loadHub({resumeActive:false});
 });
