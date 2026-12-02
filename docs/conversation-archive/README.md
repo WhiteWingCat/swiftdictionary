@@ -419,3 +419,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-02 — U3.3 Phase 4 staging preview playability
 
 - [Staging preview playability](2026-12-02-u3-3-phase4-preview-playability.md) — explains why the pending preview bank was gated and records the staging-only fix without approving draft content.
+
+- [EducationTile UI feedback polish (2026-12-02)](2026-12-02-u3-3-educationtile-ui-feedback-polish.md) — responsive desktop/mobile choreography, pink-to-purple gradient tile frame and panels, animated Game Over/result screen, five-second answer reveal, cache-busting and full frontend/browser regression evidence.
