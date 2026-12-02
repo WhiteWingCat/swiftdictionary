@@ -437,7 +437,7 @@
     const coming=$(".coming-card");
     if(coming)coming.hidden=true;
     root.querySelector(".learning-page-heading")?.remove();
-    let mount=$("#flashcardsApp");
+    let mount=document.getElementById("flashcardsApp");
     if(!mount){mount=document.createElement("div");mount.id="flashcardsApp";root.appendChild(mount);}
     return mount;
   }
