@@ -260,6 +260,12 @@
     if(language==="zh")return customSupport||word.definitionZh||"";
     return word.definition||"";
   }
+  function weakMemoryDescription(word){
+    const translated=String(translationFor(word)||"").trim();if(translated)return translated;
+    const learning=word.course||course||"en";
+    const candidates=learning==="zh"?[word.definitionCueZh,word.definitionZh,word.definition,word.translationEn,word.translationMs,word._custom?.back_text,word.back_text]:learning==="ms"?[word.definition,word.definitionEn,word.definitionZh,word.translationEn,word.translationZh,word._custom?.back_text,word.back_text]:[word.definition,word.definitionEn,word.translationEn,word.definitionMs,word.translationMs,word.definitionZh,word._custom?.back_text,word.back_text];
+    return candidates.map(value=>String(value||"").trim()).find(Boolean)||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。");
+  }
   function dictionaryCard(word){
     return {card_type:"dictionary",dictionary_word:word.word,front_text:word.word,back_text:word.definition,
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
