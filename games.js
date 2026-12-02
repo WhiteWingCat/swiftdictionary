@@ -290,27 +290,76 @@ function animateTileSet(entering){
  const mobile=window.matchMedia?.("(max-width: 760px)")?.matches===true;
  if(typeof Element.prototype.animate!=="function")return;
  tiles.forEach((tile,index)=>{
-  const inTransform=mobile?"translateY(22px) scale(.88)":"translateX(24px) scale(.92)";
-  const outTransform=mobile?"translateY(-14px) scale(.96)":"translateX(-12px) scale(.96)";
-  const frames=reduced
-   ? [{opacity:.72},{opacity:1}]
-   : entering
-    ? [{opacity:0,transform:inTransform},{opacity:1,transform:"translate(0,0) scale(1)"}]
-    : [{opacity:1,transform:"translate(0,0) scale(1)"},{opacity:0,transform:outTransform},{opacity:1,transform:"translate(0,0) scale(1)"}];
-  tile.animate(frames,{duration:reduced?140:420,delay:reduced?0:index*28,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
+  const from=mobile?"translateY(22px) scale(.9)":"translateX(28px) scale(.9)";
+  const to=mobile?"translateY(-12px) scale(.97)":"translateX(-16px) scale(.97)";
+  const frames=reduced?[{opacity:.72},{opacity:1}]:entering
+   ?[{opacity:0,transform:from},{opacity:1,transform:"translate(0,0) scale(1)"}]
+   :[{opacity:1,transform:"translate(0,0) scale(1)"},{opacity:0,transform:to},{opacity:1,transform:"translate(0,0) scale(1)"}];
+  tile.animate(frames,{duration:reduced?150:480,delay:reduced?0:index*34,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
  });
 }
+function animateBoardPanel(kind){
+ const frame=hub.querySelector(".educationtile-board-frame");
+ if(!frame||typeof frame.animate!=="function")return;
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+ const mobile=window.matchMedia?.("(max-width: 760px)")?.matches===true;
+ const enter=kind==="enter";
+ const from=mobile?"translateY(26px) scale(.94)":"translateX(-44px) scale(.94)";
+ const shift=mobile?"translateY(-8px) scale(.985)":"translateX(-16px) scale(.985)";
+ const frames=reduced?[{opacity:.75},{opacity:1}]:enter
+  ?[{opacity:0,transform:from,filter:"blur(4px)"},{opacity:1,transform:"translate(0,0) scale(1)",filter:"blur(0)"}]
+  :[{opacity:1,transform:"translate(0,0) scale(1)"},{opacity:1,transform:shift},{opacity:1,transform:"translate(0,0) scale(1)"}];
+ frame.animate(frames,{duration:reduced?150:enter?620:480,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
+}
+function animateTileStateChanges(previousStates){
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+ for(const tile of hub.querySelectorAll(".educationtile-tile")){
+  const before=previousStates.get(String(tile.dataset.position)),after=tile.dataset.state;
+  if(!before||before===after||typeof tile.animate!=="function")continue;
+  let frames;
+  if(after==="correct_waiting_replacement"){
+   frames=reduced?[{opacity:.8},{opacity:1}]:[
+    {transform:"scale(.88)",filter:"brightness(.9)"},
+    {transform:"scale(1.12)",filter:"brightness(1.28)",offset:.48},
+    {transform:"scale(.96)",filter:"brightness(1.08)",offset:.78},
+    {transform:"scale(1)",filter:"brightness(1)"}
+   ];
+  }else if(after==="incorrect_locked"){
+   frames=reduced?[{opacity:.8},{opacity:1}]:[
+    {transform:"translateX(0) rotate(0deg)"},
+    {transform:"translateX(-6px) rotate(-1.5deg)",offset:.2},
+    {transform:"translateX(6px) rotate(1.5deg)",offset:.4},
+    {transform:"translateX(-5px) rotate(-1deg)",offset:.6},
+    {transform:"translateX(5px) rotate(1deg)",offset:.8},
+    {transform:"translateX(0) rotate(0deg)"}
+   ];
+  }else if(before==="correct_waiting_replacement"&&after==="available"){
+   frames=reduced?[{opacity:.8},{opacity:1}]:[
+    {opacity:.35,transform:"scale(.68) rotate(-5deg)"},
+    {opacity:1,transform:"scale(1.13) rotate(2deg)",offset:.58},
+    {opacity:1,transform:"scale(.96) rotate(-.5deg)",offset:.82},
+    {opacity:1,transform:"scale(1) rotate(0deg)"}
+   ];
+  }else continue;
+  tile.animate(frames,{duration:reduced?160:520,easing:"cubic-bezier(.2,.9,.25,1.2)",fill:"both"});
+ }
+}
 function renderGame(){
- const previousBoardRect=hub.querySelector(".educationtile-board-frame")?.getBoundingClientRect();
+ const previousFrame=hub.querySelector(".educationtile-board-frame");
+ const previousBoardRect=previousFrame?.getBoundingClientRect();
+ const previousBoardExists=!!previousFrame;
  const previousHadQuestion=hub.classList.contains("has-question");
- const s=state.session;if(!s)return;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
+ const previousTileStates=new Map([...hub.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile.dataset.state]));
+ const s=state.session;if(!s)return;
+ const firstBoardForSession=!previousBoardExists||state.renderedSessionId!==s.session_id;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
  const tiles=s.tiles||[];hub.closest(".wrap")?.classList.add("educationtile-wide-wrap");hub.classList.add("educationtile-active");hub.classList.toggle("educationtile-entering",!!state.enteringGame);hub.classList.toggle("has-question",!!state.question);hub.classList.toggle("question-leaving",!!state.questionLeaving);
  hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame'+(state.question&&!previousHadQuestion?' educationtile-board-slide-left':!state.question&&previousHadQuestion?' educationtile-board-slide-right':'')+'"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile'+(state.question&&!previousHadQuestion||!state.question&&previousHadQuestion?' educationtile-tile-motion':'')+'" style="--tile-index:'+t.position+'" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.introPlaying?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div></div>'+
  (state.question?questionMarkup(state.question,!previousHadQuestion):'')+
  '</div></div></section>';
- if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);animateTileSet(!!state.question);}
+ if(firstBoardForSession){state.renderedSessionId=s.session_id;animateBoardPanel("enter");animateTileSet(true);}
+ else{if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);animateBoardPanel(state.question?"question-open":"question-close");animateTileSet(!!state.question);}animateTileStateChanges(previousTileStates);}
  if(state.question&&(!previousHadQuestion||state.questionLeaving))animateQuestionPanel(!state.questionLeaving);
  
  if(state.enteringGame){hub.querySelector(".educationtile-board-frame")?.addEventListener("animationend",()=>hub.classList.remove("educationtile-entering"),{once:true});state.enteringGame=false;}
