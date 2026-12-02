@@ -67,4 +67,4 @@ jobs:
       - name: Run existing Flashcards browser regression
         env:
           CI: "true"
-        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "Mode-specific schedules"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "Dashboard tabs|Daily History lesson|Chinese permanent lesson|Lessons and Quiz|Dashboard Flashcard statistics"
