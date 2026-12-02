@@ -4084,3 +4084,11 @@ Workflow #602 (`c74d1da`) verified the mock-panel fix: all 9 Games hub browser t
 Added temporary diagnostics to the shared `openMockFlashcards()` fixture: browser page errors and console errors are logged, mock-panel presence is recorded, and mock-panel/adapter readiness checks use six-second bounds with checkpoints. Temporarily narrowed the Flashcards workflow command to the first test (`Mode-specific schedules`) and reduced the job timeout to five minutes so the shared setup failure can be isolated quickly before restoring the full 40-test suite. The test instrumentation commit is `5674c15b76ddc9ceba86aa09dd6bf8c46c07c1b5`; the diagnostic workflow commit is `d62adae22cd80069f0226124feb55fb13c72cee8`.
 
 Because each file update triggered a separate workflow, run #603 (intermediate full-suite commit) is running and run #604 (diagnostic-only commit) is queued behind it by the branch concurrency group. Await the diagnostic run; then fix the common fixture issue, restore the full Flashcards suite and standard workflow timeout, and require all three browser suites to pass together. No staging preview handover, `main` merge or Production operation.
+
+
+### Follow-up CI checkpoint — 2026-12-02
+
+- Run #602: Games hub 9/9 passed; U3.2 lifecycle 15/15 passed; Flashcards regression did not complete before the 15-minute job timeout.
+- Run #603 (intermediate test-instrumentation commit): failed earlier in the Games hub suite on a timing-sensitive EducationTile question-panel height assertion (test 3). This is a separate flaky assertion; run #602 had passed the same test.
+- Runs #604 and #605 are diagnostic runs for the first existing Flashcards regression test. They include shared-fixture console/page-error logging and bounded readiness checks. The workflow is temporarily narrowed to this single test and uses a separate diagnostic concurrency group; restore the full 40-test Flashcards command, standard concurrency group and 15-minute timeout after isolating the setup issue.
+- Current branch is not ready. No staging preview handover, main merge, Production Pages or Production Supabase operation.
