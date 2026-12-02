@@ -939,3 +939,16 @@ Runtime caches: Games `3.3.0-p33`, Flashcards `3.2.1-p11`, feature-loader `3.2.1
 Cloudflare Pages successfully deployed commit `b005444b9168aee56df838e89c82c7414d492930`. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/; immutable preview: https://840d3820.swiftdictionary.pages.dev. The latest Playwright workflow run for the corrected browser expectations is still pending/in progress. The prior run had two test-only failures: the test expected the phrase “complete word” while the UI said “entire word”, and it expected English-only Flashcards headings while the test session's active course was Chinese. The tests have been updated to match the UI's full-word wording and accept the localized Flashcards labels. Do not claim green until the latest run completes.
 
 No new database migration was required for this correction pass. The course/translation metadata migration remains applied to staging project `ivatvkfrtifgfheeaelj` only. No Production data/schema, `main` merge or Production deployment was touched.
+
+
+## U3.3 fifth Flashcards/Games feedback pass — 2026-12-02
+
+The owner supplied nine additional staging feedback points covering Flashcards return navigation, redundant dark prompt/game surfaces, Weak Memory descriptions, the missing "Time's Up!" overlay, round transitions, completed-session allowance/history refresh, How to Play width, themed scrolling and session-loading prompts. Implementation is underway on `u3.3-phase-4-content-pipeline`, PR #29 remains draft/open.
+
+Root causes confirmed: Leave Game only abandoned the Flashcards session without leaving its modal; the Time's Up overlay was written into a hidden overlay root after setup closed; and completed-game refresh events were ignored while Games was displaying Flashcards. The latest code changes address those causes. Games now owns the return-to-hub action, refreshes allowance and Recent Games after the Flashcards dialog closes, and uses a shared loading overlay for both game types. Flashcards/How-to-Play styling and scrollbar treatment have also been adjusted.
+
+Latest code cache revisions: Flashcards `3.2.1-p16`, Games `3.3.0-p42`, feature loader `3.2.1-p42`; Games style guard `games-styles-p31`. Latest known branch head when this record was updated: `0e8bdb67f66514c71678642206e2d828f96f7da9` (subsequent commits may exist; check branch head before continuing).
+
+Verification is not complete. Syntax checks passed in recent runs, but the runtime suite previously failed on stale cache-version assertions and routing checks previously failed because the Cloudflare build script rewrote the feature-loader cache tag. Those expectations/build rewrites have since been corrected; re-check the newest workflow run. The latest Cloudflare deployment and manual authenticated gameplay are not yet verified. Do not provide a staging preview until latest deployment and required regression checks pass.
+
+No `main` merge, Production Pages deployment, Production Supabase operation or database migration. See `docs/conversation-archive/2026-12-02-u3-3-fifth-flashcards-games-feedback-pass.md`.
