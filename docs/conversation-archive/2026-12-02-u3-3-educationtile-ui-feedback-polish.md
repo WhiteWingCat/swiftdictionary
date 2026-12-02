@@ -48,3 +48,8 @@ Cloudflare Pages branch preview build was still in progress when this archive wa
 ## Safety boundary
 
 All changes are on `u3.3-phase-4-content-pipeline`. No merge to `main`, Production Supabase change, production Cloudflare Pages deployment or production setting change was made. The obsolete Workers Builds check for `swiftdictionary-testing` is unrelated to the active Cloudflare Pages deployment and remains out of operation.
+
+
+## Follow-up visual regression coverage
+
+After the initial implementation, added explicit browser assertions in application commit `32d32393a73024fec6901fe0f2fe7f61ea3aea59` for the nine-tile frame containment, computed pink/purple gradient backgrounds, the board/question/feedback/Game Over/result keyframes, and reduced-motion CSS. The follow-up GitHub Actions run is `46799303115`: the Games hub browser suite (including these added assertions) and U3.2 feature lifecycle regression have passed; the existing Flashcards browser regression is still running at the time of this archive update. Do not mark the full regression workflow complete until the run reaches a terminal conclusion.
