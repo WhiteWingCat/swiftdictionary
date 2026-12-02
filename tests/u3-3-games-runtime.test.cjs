@@ -285,13 +285,14 @@ test("EducationTile L prompts mask multiple letters in longer words", () => {
   assert.ok(lQuestions.every(question => question.accepted_answers?.length), "every L prompt retains its accepted answer variants");
 });
 
-test("Games uses a vertical activity stack, modal Flashcards and a centered difficulty carousel", () => {
-  assert.match(games, /id="gamesFlashcardsMount"/);
+test("Games uses a vertical activity stack, an in-page Flashcards view and a centered difficulty carousel", () => {
   assert.match(games, /class="games-activity-grid"/);
   assert.match(games, /grid-template-columns:minmax\(0,1fr\)!important/);
+  assert.match(games, /games-card-heading\{display:flex;align-items:center/);
+  assert.doesNotMatch(games, /id="gamesFlashcardsMount"/);
   assert.ok(games.indexOf('class="games-recent"') > games.indexOf('class="games-activity-grid"'), "Recent Games must follow both game cards");
-  assert.match(games, /games-flashcards-overlay/);
-  assert.match(games, /games-flashcards-close/);
+  assert.match(games, /state\.view="flashcards";/);
+  assert.match(games, /back\.hidden=false;/);
   assert.match(games, /function openHowToPlayDialog\(game\)/);
   assert.match(games, /educationtile-difficulty-dialog/);
   assert.match(games, /data-start-mode/);
@@ -314,10 +315,11 @@ test("U3.3 follow-up feedback requirements are represented in the client", () =>
 });
 
 
-test("L question renderer uses one text field for all missing letters and composes the full answer", () => {
-  assert.match(games, /educationtile-single-blank/);
-  assert.match(games, /completedMissingLetterAnswer\(q,state\.answerText\)/);
-  assert.doesNotMatch(games, /data-missing-letter-index/);
+test("L question renderer asks for the complete word in one input", () => {
+  assert.match(games, /educationtile-complete-word/);
+  assert.match(games, /placeholder="Type the complete word"/);
+  assert.match(games, /const submittedText=state\.answerText\.trim\(\)/);
+  assert.doesNotMatch(games, /missingLetterModel|completedMissingLetterAnswer|educationtile-single-blank|data-missing-letter-index/);
   assert.match(mock, /w＿t＿r/);
   assert.match(mock, /answer\.text==="water"/);
 });
