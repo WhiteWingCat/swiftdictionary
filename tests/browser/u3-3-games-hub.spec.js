@@ -85,6 +85,9 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play Flashcards");
   await expect(page.locator(".educationtile-overlay")).toContainText("Translation language:");
   await expect(page.locator(".educationtile-overlay")).toContainText("same course and translation language");
+  await expect(page.locator(".educationtile-overlay")).toContainText("0.2 seconds");
+  await expect(page.locator(".educationtile-overlay")).toContainText("Choose your cards");
+  await expect(page.locator(".educationtile-overlay")).toContainText("Daily Games allowance");
   await page.locator(".educationtile-overlay [data-close]").click();
   await page.locator("#gamesHub .games-icon-educationtile").click();
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play EducationTile");
