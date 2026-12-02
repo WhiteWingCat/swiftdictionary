@@ -200,7 +200,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
 
 
 test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   console.log("U3.3 gameplay: begin");
   await page.addInitScript(() => {
     const dismiss = () => {
@@ -245,6 +245,11 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
   await startEducationTile(page);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
+  await expect(page.locator(".educationtile-tile")).toHaveCount(9);
+  await expect(page.locator(".educationtile-board-frame")).toHaveAttribute("data-motion-played","enter");
+  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","enter");
+  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const desktopBoard=await page.locator(".educationtile-board").boundingBox();
   expect(desktopBoard.width).toBeLessThanOrEqual(420);
   expect(Math.abs(desktopBoard.width-desktopBoard.height)).toBeLessThan(2);
@@ -281,10 +286,15 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: selected Q answer by keyboard");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
+  await expect(page.locator('[data-option="a"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator('[data-option="a"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-option="a"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").focus();
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: Q answer submitted by keyboard");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect(page.locator('[data-position="1"]')).toHaveAttribute("data-feedback-motion","pop");
+  await expect.poll(()=>page.locator('[data-position="1"]').evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-question")).toBeFocused();
   await expect(page.locator(".educationtile-question")).toBeVisible();
@@ -293,6 +303,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-position="2"]')).toBeEnabled();
   const boardReturnedAt=Date.now();
   await expect.poll(()=>page.locator('[data-position="1"]').getAttribute("data-state"),{timeout:10000}).toBe("available");
+  await expect(page.locator('[data-position="1"]')).toHaveAttribute("data-feedback-motion","replacement-pop");
   expect(Date.now()-boardReturnedAt).toBeGreaterThanOrEqual(5000);
   await expect(page.locator('[data-position="1"]')).toBeFocused();
   await expect(page.locator('[data-position="1"]')).toHaveText("R");
@@ -302,8 +313,12 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-bool="true"]')).toBeVisible();
   await expect(page.locator('[data-bool="false"]')).toBeVisible();
   await page.locator('[data-bool="false"]').click();
+  await expect(page.locator('[data-bool="false"]')).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator('[data-bool="false"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-bool="false"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-feedback-motion","shake");
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
   await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
@@ -316,12 +331,15 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Type the complete word");
-  await page.locator("#educationtileTextAnswer").fill("ao");
+  await expect(page.locator(".educationtile-input-hint")).toContainText("complete word");
+  await page.locator("#educationtileTextAnswer").fill("water");
   await page.locator("[data-submit]").click();
-  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-feedback-motion","pop");
   await waitForAnswerReveal(page);
-  await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-state","incorrect_locked");
-  console.log("U3.3 gameplay: L answer completed");
+  await expect.poll(()=>page.locator('[data-position="3"]').getAttribute("data-state"),{timeout:15000}).toBe("available");
+  await expect(page.locator('[data-position="3"]')).toHaveAttribute("data-feedback-motion","replacement-pop");
+  console.log("U3.3 gameplay: full-word L answer accepted");
 
   await page.locator('[data-position="4"]').click();
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing word");
@@ -349,10 +367,19 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-option="b"]').click();
   await expect(page.locator('[data-option="b"]')).toHaveAttribute("aria-pressed","true");
   await expect(page.locator('[data-option="b"]')).toHaveClass(/is-selected/);
+  await expect(page.locator('[data-option="b"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-feedback-motion","shake");
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
+  await page.locator('[data-position="7"]').click();
+  await expect(page.locator('[data-bool="true"]')).toBeVisible();
+  await page.locator('[data-bool="false"]').click();
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator('[data-position="7"]')).toHaveAttribute("data-feedback-motion","shake");
+  await waitForAnswerReveal(page);
   await expect(page.locator(".educationtile-gameover-text")).toContainText("Game Over!");
   await expect.poll(()=>page.locator(".educationtile-announcement-text").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   await expect(page.locator(".educationtile-result-dialog")).toContainText("Keep learning!");
@@ -362,6 +389,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
   await expect(page.locator(".games-recent-row")).toContainText("lost");
+  await expect(page.locator(".games-recent-row")).toContainText("Course:");
+  await expect(page.locator(".games-recent-row")).toContainText("Translation:");
   await expect(page.locator("#gamesHub")).toContainText("1 / 3 · 2 remaining");
 });
 
@@ -521,7 +550,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#gamesHub")).toBeVisible();
   await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileHistory({rows:[{
     session_id:"mock-history-educationtile",mode:"beginner",rounds:3,mistake_count:1,status:"won",
-    completed_at:new Date().toISOString(),learning_language_code:"en"
+    completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"en"
   }]}));
   await page.evaluate(()=>window.__swiftDictionaryMock.seedFlashcardData({history:[{
     id:"mock-history-flashcards",mode:"word",difficulty:"beginner",status:"completed",
@@ -542,6 +571,14 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Played:");
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
   await expect(page.locator('[data-dashboard-flashcard-review-game]')).toBeVisible();
+  await page.locator('[data-dashboard-tab="analytics"]').click();
+  await expect(page.locator("#dashboardEducationTileSection")).toBeVisible();
+  await expect(page.locator("#dashboardEducationTileGames")).toHaveText("1");
+  await expect(page.locator("#dashboardEducationTileRounds")).toHaveText("3");
+  await expect(page.locator("#dashboardEducationTileMistakes")).toHaveText("1");
+  await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("75%");
+  await expect(page.locator("#dashboardEducationTileWinRate")).toHaveText("100%");
+  await expect(page.locator("#dashboardEducationTileSection")).toContainText("Unlike Daily History");
 });
 
 test("Desktop EducationTile question layout moves the unchanged board left",async({page})=>{
