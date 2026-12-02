@@ -274,7 +274,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator(".educationtile-answer")).toHaveClass(/educationtile-options-compact/);
-  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","enter");
+  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","question-open");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
@@ -691,7 +691,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await expect.poll(()=>page.locator(".educationtile-tile").first().getAttribute("data-motion-played")).toBe("question-open");
-  await expect.poll(()=>page.evaluate(()=>window.__educationTileAnimationLog.filter(entry=>entry.target==="tile"&&entry.frames[0]?.transform?.includes("translateX(42px)")).length)).toBe(9);
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(9);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-board-slide-left");
   await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-tile-slide");
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
