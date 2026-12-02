@@ -28,7 +28,7 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p16",\s*"games\.js\?v=3\.3.0-p42"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p42/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p43/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -378,7 +378,7 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /flash-round-transition/);
   assert.match(flashcards, /weakMemoryDescription\(card\)/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
-  assert.match(flashcards, /flashcardsStyles-p16/);
+  assert.match(flashcards, /flashcardsStyles-p17/);
   assert.match(flashcards, /overlayRoot\.hidden=true/);
   assert.match(flashcards, /timerApi\.deactivate=\(\)=>\{\s*closeOverlay\(\)/);
   assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
