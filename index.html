@@ -2957,8 +2957,8 @@
         if(!at||localDate(at)!==today)continue;
         const game=row.game==="educationtile"?"EducationTile":"Flashcards";
         const difficulty=modeLabelForDashboard(row.difficulty||row.mode);
-        const mode=modeLabelForDashboard(row.mode);
-        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · "+(row.game==="educationtile"?"Difficulty / mode: "+(mode||"—"):"Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—")),at,sessionId:row.session_id||row.id,status:row.status});
+        const mode=row.game==="educationtile"?"9-Tile Challenge":modeLabelForDashboard(row.mode);
+        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—"),at,sessionId:row.session_id||row.id,status:row.status});
       }
       const renderGroup=(key,title,icon,empty)=>{
         const items=groups[key].sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0));
