@@ -71,7 +71,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(firstBoardForSession\)\{state\.renderedSessionId=s\.session_id;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
+  assert.match(games, /if\(firstBoardForSession\|\|state\.enteringGame\)\{state\.renderedSessionId=s\.session_id;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
   assert.match(games, /function animateBoardPanel\(kind\)/);
   assert.match(games, /function animateTileStateChanges\(previousStates\)/);
   assert.match(games, /before==="correct_waiting_replacement"&&after==="available"/);
