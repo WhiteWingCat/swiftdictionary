@@ -135,6 +135,7 @@ test("Recall mode slot swaps between Mixed and Translation by learning course",a
   expect(translationRecallColor).toBe("rgb(189, 118, 46)");
 });
 
+// Isolated CI diagnostic for the first legacy modal interaction that timed out.
 test("Switching course remaps an open Mixed Recall setup to Translation Recall in the same slot",async({page})=>{
   await openMockFlashcards(page);
   await page.locator('#flashcardsPage .flash-mode[data-mode="mixed"]').click();
