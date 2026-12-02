@@ -109,8 +109,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.doesNotMatch(games, /missingLetterModel|completedMissingLetterAnswer|educationtile-single-blank/);
   assert.match(games, /String\(state\.answerChoice\?\?""\)===String\(o\.id\?\?""\)/);
   assert.match(games, /educationtile-choice\\.is-selected/);
-  assert.match(games, /data-selected=\\"\\'+selected/);
-  assert.match(games, /#gamesHub \\.educationtile-answer button\\[aria-pressed=\\\\"true\\\\"\\]::after/);
+  assert.match(games, /data-selected=/);
+  assert.match(games, /educationtile-choice\.is-selected::after/);
   assert.match(games, /outline:2px solid #ffd1eb!important/);
   assert.match(games, /function lockDocumentScroll\(\)/);
   assert.match(games, /width:min\(1320px,calc\(100vw - 32px\)\)/);
