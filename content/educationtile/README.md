@@ -4,13 +4,15 @@ This directory holds **draft-only** EducationTile question packs. It is not runt
 
 ## Required coverage
 
-Supported learning courses and support-language pairs:
+Supported learning courses and directional support-language pairs:
 
 | Learning course | Support languages |
 |---|---|
 | English (`en`) | Simplified Chinese (`zh`), Malay (`ms`) |
 | Simplified Chinese (`zh`) | English (`en`), Malay (`ms`) |
 | Malaysian Standard Malay (`ms`) | English (`en`), Simplified Chinese (`zh`) |
+
+Same-language selections (`en→en`, `zh→zh`, `ms→ms`) are also supported. They use separate native-content packs with prompts, options, answers and explanations in the learning language. Translation-only fields are null/omitted; translated text must never be copied into those fields and presented as native same-language content.
 
 Each of the six directional pairs needs at least 30 unique draft questions in each concrete type Q, T, L and B. R is a runtime resolver and has no independent bank. The structural minimum is 120 per pair and 720 across all six pairs. Meeting the structural minimum does not mean the questions are approved.
 
@@ -26,8 +28,9 @@ The owner-approved source mix is measured across the eligible inventory: 80% new
 ## Pack format
 
 Each pack is a JSON object with:
-- `schema_version: 1`, `status: "draft"`, `content_version`, learning and translation language codes.
-- `questions[]`: stable question ID, revision, Q/T/L/B type, difficulty, topic, learning and support-language prompts/hints/explanations, answer-language code, typed answer fields, provenance and review state.
+- `schema_version: 1`, `status: "draft"`, `content_version`, learning and translation language codes (these may be identical).
+- `questions[]`: stable question ID, revision, Q/T/L/B type, difficulty, topic, learning prompt/hint/explanation, optional support-language prompt/hint/explanation, answer-language code, typed answer fields, provenance and review state.
+- For same-language packs, support-language fields and option `translation_text` are null/omitted; learning text is rendered once. For cross-language packs, all required support-language text remains mandatory.
 - `source_kind` is `educationtile_original`, `lesson_reuse` or `quiz_reuse`. Reused rows must include the exact source question/lesson ID and revision.
 - `review.status` remains `pending` until language and answer review is complete. A generated draft is never approved automatically.
 
@@ -51,9 +54,9 @@ Every pack has 10 questions per difficulty band for each type and an 80/20 origi
 
 **Important:** all 720 questions remain draft-only with `review.status: pending`. Human review of language, answer keys, distractors and teaching value, followed by explicit release approval, is still required. No staging import, Supabase write, production change, `main` merge or deployment is authorized by this checkpoint.
 
-## Workflow
+## Same-language preview inventory (2026-12-02)\n\nThree additional native packs are present: English→English, Chinese→Chinese and Malay→Malay. Each contains 120 questions (30 Q/T/L/B; 10 per type at each difficulty band). They are native EducationTile material with no Quiz/Lesson reuse and no fabricated translation fields. All 360 items remain `draft`/`pending`; this is a structural staging-content addition, not linguistic or pedagogical approval.\n\n## Workflow
 
-1. Author independently for each learning language. Translation text must be written for the selected support language, not copied from machine-translated support overlays.
+1. Author independently for each learning language. For cross-language packs, support-language text must be written for the selected support language, not copied from machine-translated support overlays. For same-language packs, author native learning-language text and leave support-language fields empty.
 2. Select reused items from the existing approved Quiz/Lessons inventory only after source prompt, revision, language, difficulty and answer are checked. Keep source provenance.
 3. Run `node scripts/educationtile/validate-content.mjs <pack.json>`. The validator checks at least 10 questions per difficulty band for every type, confirms answer-language metadata matches the learning course, rejects duplicate accepted answers after Unicode normalization, and flags visible answers in L/B prompts (whole-token matching for English/Malay; exact character matching for Chinese).
 4. Run the six-pair inventory report and verify the 80/20 split, type counts, difficulty coverage, source IDs and duplicate scans.
