@@ -77,6 +77,13 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /frame\.dataset\.motionPlayed=kind/);
   assert.match(games, /educationtile-board-panel-entering/);
   assert.match(games, /educationtile-board-panel-transition/);
+  assert.match(games, /function playTileMotion\(element,frames,options,fallbackClass\)/);
+  assert.match(games, /tile\.animate\(frames/);
+  assert.match(games, /frame\.dataset\.motionPlayed=kind/);
+  assert.match(games, /tile\.dataset\.feedbackMotion="pop"/);
+  assert.match(games, /tile\.dataset\.feedbackMotion="shake"/);
+  assert.match(games, /educationtile-answer button\[aria-pressed/);
+  assert.match(games, /42-(i%10)\*1\.7/);
   assert.match(games, /function animateTileStateChanges\(previousStates\)/);
   assert.match(games, /educationtile-tile-entering/);
   assert.match(games, /educationtile-tile-exiting/);
@@ -102,7 +109,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /educationtile-choice\.is-selected/);
   assert.match(games, /function lockDocumentScroll\(\)/);
   assert.match(games, /width:min\(1320px,calc\(100vw - 32px\)\)/);
-  assert.match(games, /frame\.animate\(\[\{transform:/);
+  assert.match(games, /frame\.animate\(frames/);
   assert.match(games, /prefers-reduced-motion: reduce/);
   assert.match(games, /e\.key==="Enter"/);
 });
@@ -151,7 +158,7 @@ test("EducationTile recent results are integrated into Dashboard Daily History",
   assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
   assert.match(html, /dashboardEducationTileGames/);
   assert.match(html, /dashboardEducationTileAccuracy/);
-  assert.match(html, /latest 50 completed Games sessions/);
+  assert.match(html, /50 most recent completed Games sessions/);
   assert.match(recentGamesMetadataMigration, /translation_language_code/);
   assert.match(recentGamesMetadataMigration, /private\.educationtile_sessions/);
   assert.match(recentGamesMetadataMigration, /set search_path to ''/i);
@@ -360,6 +367,10 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /Revisit words and expressions you missed/);
   assert.match(flashcards, /flash-game-page-heading/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
+  assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
+  assert.match(flashcards, /flash-review-tab\[data-value=word\].*linear-gradient/);
+  assert.match(flashcards, /flash-memory\{background:radial-gradient/);
+  assert.match(html, /#profilePage \.dashboard-flashcard-review-button/);
   assert.match(flashcards, /flashcardsPage \.flash-game\{max-width:980px/);
   assert.match(html, /dashboard-flashcard-review-button/);
 });
