@@ -33,7 +33,8 @@ const answerAppearsInPrompt = (answer, prompt, language) => {
 if (pack.schema_version !== 1) errors.push("schema_version must be 1");
 if (pack.status !== "draft") errors.push("pack.status must remain draft");
 if (!allowedLanguages.has(pack.learning_language_code)) errors.push("unsupported learning_language_code");
-if (!allowedLanguages.has(pack.translation_language_code) || pack.learning_language_code === pack.translation_language_code) errors.push("translation_language_code must be a different supported language");
+if (!allowedLanguages.has(pack.translation_language_code)) errors.push("translation_language_code must be a supported language");
+const sameLanguage = pack.learning_language_code === pack.translation_language_code;
 if (typeof pack.content_version !== "string" || !pack.content_version.trim()) errors.push("content_version is required");
 if (!questions.length) errors.push("questions must be a non-empty array");
 
@@ -52,7 +53,12 @@ for (const [index, q] of questions.entries()) {
   }
   sources[q.source_kind] = (sources[q.source_kind] ?? 0) + 1;
   requireText(q.prompt_learning, at + ".prompt_learning");
-  requireText(q.prompt_translation, at + ".prompt_translation");
+  if (sameLanguage) {
+    if (q.prompt_translation != null || q.explanation_translation != null || q.hint_translation != null) errors.push(at + " same-language content must not contain translation/support-language fields");
+  } else {
+    requireText(q.prompt_translation, at + ".prompt_translation");
+    if (!sameLanguage) requireText(q.explanation_translation, at + ".explanation_translation");
+  }
   requireText(q.explanation_learning, at + ".explanation_learning");
   requireText(q.explanation_translation, at + ".explanation_translation");
   if (!allowedLanguages.has(q.answer_language_code)) errors.push(at + ".answer_language_code is invalid");
@@ -79,10 +85,12 @@ for (const [index, q] of questions.entries()) {
       const translatedOptionTexts = q.options.map(o => String(o?.translation_text ?? "").normalize("NFKC").toLocaleLowerCase().trim());
       if (optionIds.some(x => typeof x !== "string" || !x.trim()) || new Set(optionIds).size !== 4) errors.push(at + " Q option IDs must be four unique strings");
       if (optionTexts.some(x => !x) || new Set(optionTexts).size !== 4) errors.push(at + " Q learning option texts must be four distinct non-empty strings");
-      if (translatedOptionTexts.some(x => !x) || new Set(translatedOptionTexts).size !== 4) errors.push(at + " Q support-language option texts must be four distinct non-empty strings");
+      if (sameLanguage) {
+        if (q.options.some(o => o.translation_text != null)) errors.push(at + " same-language Q options must not contain translation_text");
+      } else if (translatedOptionTexts.some(x => !x) || new Set(translatedOptionTexts).size !== 4) errors.push(at + " Q support-language option texts must be four distinct non-empty strings");
       if (!optionIds.includes(q.correct_option_id)) errors.push(at + " Q correct_option_id must match one option");
       for (const [oi, option] of q.options.entries()) {
-        requireText(option.translation_text, at + ".options[" + oi + "].translation_text");
+        if (!sameLanguage) requireText(option.translation_text, at + ".options[" + oi + "].translation_text");
       }
     }
     if (q.expected_boolean != null || q.accepted_answers != null) errors.push(at + " Q must not contain T/L/B answer fields");
