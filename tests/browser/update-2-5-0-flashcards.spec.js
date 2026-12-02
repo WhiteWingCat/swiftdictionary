@@ -56,7 +56,7 @@ async function openMockFlashcards(page) {
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeVisible();
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
