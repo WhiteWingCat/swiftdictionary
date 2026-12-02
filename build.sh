@@ -27,7 +27,7 @@ if [[ -f index.html ]]; then
   sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age3#g' index.html
   sed -i -E 's#(release-notes[.]js)([?]v=[^"]*)?#\1?v=3.1.0-r2#g' index.html
   sed -i -E 's#(account-deletion[.]js)([?]v=[^"]*)?#\1?v=2.6.0-r5#g' index.html
-  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p13#g' index.html
+  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p14#g' index.html
   if [[ -f js/core/feature-loader.js ]]; then
     sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
     sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p7#g' js/core/feature-loader.js
