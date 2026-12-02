@@ -83,6 +83,8 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(educationTileIcon).toHaveAttribute("viewBox","0 0 120 96");
   await page.locator("#gamesHub .games-icon-flashcards").click();
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play Flashcards");
+  await expect(page.locator(".educationtile-overlay")).toContainText("Translation language:");
+  await expect(page.locator(".educationtile-overlay")).toContainText("same course and translation language");
   await page.locator(".educationtile-overlay [data-close]").click();
   await page.locator("#gamesHub .games-icon-educationtile").click();
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play EducationTile");
@@ -92,14 +94,18 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(/Flashcards|闪卡/);
-  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .learning-auth-card")).toBeVisible();
+
   await expect(page.locator(".games-flashcards-dialog")).toContainText("Sign in to use Flashcards");
   await page.evaluate(()=>window.SwiftDictionaryGames.enterFlashcardsGamePage());
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect(page.locator("#gamesHub")).toBeHidden();
   await expect(page.locator("#flashcardsApp")).toBeVisible();
   await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+  await expect(page.locator("#flashcardsBackToGames")).toHaveText("← Return to Games");
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeHidden();
