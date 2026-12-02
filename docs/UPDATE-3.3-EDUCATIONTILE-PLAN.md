@@ -906,3 +906,22 @@ Dashboard Analytics now has EducationTile-specific totals, accuracy, win rate an
 - All 1,080 EducationTile preview questions remain pending human review.
 
 Archive: `docs/conversation-archive/2026-12-02-u3-3-third-games-hub-feedback-pass.md`.
+
+
+### Latest owner-feedback correction pass — 2026-12-02
+
+The latest staging review identified remaining interaction and presentation gaps. Corrected them as follows:
+
+- **Q/T selection:** The later high-specificity Games button skin was overriding the selected-state background and border. Added a final ID-scoped selected-state rule so Q/T selections remain visibly pink/purple after focus moves.
+- **Tile motion:** Replaced class-only reliance with direct Web Animations API motion on the board frame and each of the nine tiles. The nine tiles enter with a staggered sequence; green correct tiles pop, red incorrect tiles shake, and a newly replaced tile pops. Reduced-motion users still receive a short opacity/scale response rather than no visible response.
+- **L answers:** Confirmed the staging question bank stores complete-word accepted answers. The single L input submits the complete trimmed word; browser coverage now tests a full-word correct response.
+- **Dashboard Analytics:** EducationTile metrics remain separate from the chronological Daily History panel and the copy now explicitly explains that distinction. Browser coverage checks completed games, successful rounds, mistakes, accuracy, win rate and course pairs.
+- **Recent Games:** The gradient is darker and less saturated; each row shows both Course and Translation.
+- **Flashcards:** Mode-picker and setup prompts retain visible localized titles/descriptions. Review Weak Memory has a visible localized title/description; its detail panel, tabs/list controls and Dashboard entry use the dark-purple/pink theme. Starting a challenge moves gameplay to a dedicated Flashcards page, with a Back to Games control and matching in-game styling.
+- **Typography:** Games hero/banner title and description sizing now matches the Lessons banner scale; card headings and supporting text use the same hierarchy.
+
+Runtime caches: Games `3.3.0-p33`, Flashcards `3.2.1-p11`, feature-loader `3.2.1-p33`, Daily Learning stylesheet `3.1.0-p4`.
+
+Cloudflare Pages successfully deployed commit `b005444b9168aee56df838e89c82c7414d492930`. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/; immutable preview: https://840d3820.swiftdictionary.pages.dev. The latest Playwright workflow run for the corrected browser expectations is still pending/in progress. The prior run had two test-only failures: the test expected the phrase “complete word” while the UI said “entire word”, and it expected English-only Flashcards headings while the test session's active course was Chinese. The tests have been updated to match the UI's full-word wording and accept the localized Flashcards labels. Do not claim green until the latest run completes.
+
+No new database migration was required for this correction pass. The course/translation metadata migration remains applied to staging project `ivatvkfrtifgfheeaelj` only. No Production data/schema, `main` merge or Production deployment was touched.
