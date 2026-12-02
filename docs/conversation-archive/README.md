@@ -42,6 +42,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 
 ## Archives
 
+- [U3.3 same-language EducationTile staging compatibility (2026-12-02)](2026-12-02-u3-3-same-language-educationtile-staging-fix.md) — adds native English→English, Chinese→Chinese and Malay→Malay preview packs; records validator/schema/audit updates, staging-only 1,080-row seed verification, pending review state and remaining authenticated gameplay checks.
+
 - [U3.2 Phase 0 measured browser baseline and lazy-loading regression checkpoint (2026-11-30)](2026-11-30-u3-2-phase-0-measured-baseline.md) — records verified production/preview Lighthouse metrics, cold/warm network and heap diagnostics, cache headers, desktop CLS, current branch regression failures and the Lessons lazy-load debugging recovery point.
 
 - [Production Supabase U2.7.0 rollout](2026-11-22-production-supabase-u2-7-0-rollout.md) — records owner approval, successful application and verification of all five U2.6.0/U2.7.0 migrations, and the owner's confirmation that English and Chinese learning content appears on the live website; U2.7.0 is marked complete.
