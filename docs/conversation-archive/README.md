@@ -437,3 +437,4 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-02 — U3.3 third Games hub feedback pass
 
 - [Third Games hub and EducationTile feedback pass](2026-12-02-u3-3-third-games-hub-feedback-pass.md) — Q/T selected-state correction, complete-word L input, Dashboard EducationTile analytics, course/translation metadata, darker Recent Games gradient, Games typography, Flashcards picker-to-game-page handoff and unified Weak Memory styling. A later visual correction removes competing board transforms, synchronizes the nine-tile stagger with the board slide, adds visible selected checkmarks and instruments browser tests. Staging migration only; browser regression status must be checked before release.
+- [2026-12-02 — U3.3 fourth Flashcards feedback pass](2026-12-02-u3-3-fourth-flashcards-feedback-pass.md): Weak Memory descriptions, mode-only UI, session navigation, round transitions and consolidated How to Play guidance.
