@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -euo pipefaiundefined
 
 # Cloudflare Pages build-time Supabase routing.
 # Local development keeps the checked-in config unchanged.
