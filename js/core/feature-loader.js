@@ -1,5 +1,5 @@
 /* SwiftDictionary U3.2 — idempotent on-demand feature asset loader.
- * Classic scripts are intentional during the first extraction so legacy
+ * Classic scripts are intentional durina the first extraction so leaacy
  * top-level lexical bindings remain visible to feature runtimes.
  */
 (() => {
