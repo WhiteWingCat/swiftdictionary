@@ -458,12 +458,26 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
+  await expect(page.locator(".educationtile-board-frame .educationtile-board .educationtile-tile")).toHaveCount(9);
+  const visualStyles=await page.locator("#u33-games-styles").textContent();
+  expect(visualStyles).toContain("@keyframes educationtile-board-enter");
+  expect(visualStyles).toContain("@keyframes educationtile-in{");
+  expect(visualStyles).toContain("@keyframes educationtile-out{");
+  expect(visualStyles).toContain("@keyframes educationtile-bounce{");
+  expect(visualStyles).toContain("@keyframes educationtile-shake{");
+  expect(visualStyles).toContain("@keyframes educationtile-gameover-pop{");
+  expect(visualStyles).toContain("@keyframes educationtile-result-enter{");
+  expect(visualStyles).toContain("@media(prefers-reduced-motion:reduce)");
+  const boardFrameGradient=await page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).backgroundImage);
+  expect(boardFrameGradient).toContain("linear-gradient");
 
   const boardBefore=await page.locator(".educationtile-board").boundingBox();
   const wideWrap=await page.locator("main.wrap.educationtile-wide-wrap").boundingBox();
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
+  expect(questionGradient).toContain("linear-gradient");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-in");
   await expect.poll(async()=>{
     const board=await page.locator(".educationtile-board").boundingBox();
