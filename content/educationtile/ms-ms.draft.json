@@ -631,15 +631,15 @@
       "correct_option_id": "a"
     },
     {
-      "question_id": "et-ms-ms-native-zh-q-i-001",
+      "question_id": "et-ms-ms-native-zh-q-i-005",
       "revision": 1,
       "question_type": "Q",
       "difficulty": "intermediate",
       "topic": "Tatabahasa Melayu",
       "answer_language_code": "ms",
-      "prompt_learning": "Pilih ayat yang menggunakan kata sendi nama dengan betul.",
+      "prompt_learning": "Pilih ayat yang menggunakan kata nafi dengan betul.",
       "prompt_translation": null,
-      "explanation_learning": "Frasa yang betul ialah “berminat terhadap sesuatu” dalam konteks ini.",
+      "explanation_learning": "“Bukan” menafikan frasa nama atau frasa sendi nama dalam ayat ini.",
       "explanation_translation": null,
       "source_kind": "educationtile_original",
       "source_question_id": null,
@@ -652,22 +652,22 @@
       "options": [
         {
           "id": "a",
-          "learning_text": "Dia berminat kepada bidang seni."
+          "learning_text": "Dia bukan seorang doktor."
         },
         {
           "id": "b",
-          "learning_text": "Dia berminat terhadap bidang seni."
+          "learning_text": "Dia tidak seorang doktor."
         },
         {
           "id": "c",
-          "learning_text": "Dia berminat di bidang seni."
+          "learning_text": "Dia bukan tidur sekarang."
         },
         {
           "id": "d",
-          "learning_text": "Dia berminat dari bidang seni."
+          "learning_text": "Dia tidak seorang guru itu."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "a"
     },
     {
       "question_id": "et-ms-ms-native-zh-q-i-002",
