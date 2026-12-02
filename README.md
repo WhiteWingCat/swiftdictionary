@@ -329,4 +329,4 @@ The latest staging-feedback pass refines the Games hub without changing its back
 - EducationTile tile-set and question-panel transitions are driven explicitly through the Web Animations API, with a reduced-motion fallback. This is frontend-only and does not depend on Production Supabase.
 - The Daily Learning activity drawer now explicitly slides in/out with a 500ms panel transition alongside the backdrop fade; the existing reduced-motion override is retained. Its stylesheet is cache-busted independently of the Supabase environment.
 
-Games runtime cache revision: `3.3.0-p26`; feature-loader revision: `3.2.1-p24`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+Games runtime cache revision: `3.3.0-p27`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p25`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
