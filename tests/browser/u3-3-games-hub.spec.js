@@ -72,6 +72,9 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await page.setViewportSize({width:390,height:844});
   const mobileCardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(mobileCardColumns).toBe(2);
+  const mobileCardRects=await page.locator("#gamesHub .games-card").evaluateAll(nodes=>nodes.map(node=>{const rect=node.getBoundingClientRect();return {x:rect.x,y:rect.y,width:rect.width};}));
+  expect(mobileCardRects[1].x).toBeGreaterThan(mobileCardRects[0].x);
+  expect(Math.abs(mobileCardRects[1].y-mobileCardRects[0].y)).toBeLessThan(10);
   await page.setViewportSize({width:1280,height:900});
   await expect(page.locator("#gamesHub .games-icon svg")).toHaveCount(2);
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
