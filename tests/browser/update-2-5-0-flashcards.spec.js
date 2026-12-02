@@ -977,6 +977,7 @@ test("Flashcards return action restores the Games hub and refreshes completed-se
   await page.clock.fastForward(2100);
   await expect(page.locator("#flashResultTitle")).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
+  await page.locator(".games-flashcards-close").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
@@ -1018,8 +1019,9 @@ test("Flashcards setup and gameplay do not render the generic banner or dark car
 test("Flashcards and EducationTile show the Games session loading prompt while a session starts",async({page})=>{
   await openMockFlashcards(page);
   await page.evaluate(()=>{
-    const original=window.__swiftDictionaryMock.rpc;
-    window.__swiftDictionaryMock.rpc=async(name,args)=>{
+    const client=window.__swiftDictionaryMock.getClient();
+    const original=client.rpc.bind(client);
+    client.rpc=async(name,args)=>{
       if(name==="start_my_flashcard_game")await new Promise(resolve=>setTimeout(resolve,450));
       return original(name,args);
     };
