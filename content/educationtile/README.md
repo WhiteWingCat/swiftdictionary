@@ -23,6 +23,8 @@ The owner-approved source mix is measured across the eligible inventory: 80% new
 - **Q:** exactly four distinct options and exactly one correct option ID.
 - **T:** one unambiguous factual or grammatical statement with a Boolean truth key.
 - **L:** a word with one or more deliberately removed letters in alphabetic scripts (English/Malay), or one or more deliberately removed Han characters in the Chinese course. The prompt must identify the target script/language and preserve enough context to identify the answer unambiguously. Chinese L answers are Simplified Chinese characters, never pinyin substitutions.
+
+For alphabetic-script L prompts, increase the number of removed positions with word length: one for 3–4 characters, two for 5–8, three for 9–10, and four for 11+. Keep the first and final characters visible and distribute missing positions across the interior. Each blank must be represented consistently in both learning-language and support-language prompts. Short single-character Chinese completion prompts remain a single missing character where the accepted answer is one character.
 - **B:** a natural sentence with one missing word or phrase. Store the canonical answer and reviewed acceptable variants.
 
 ## Pack format
