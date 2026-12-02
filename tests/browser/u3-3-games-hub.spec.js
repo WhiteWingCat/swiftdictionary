@@ -315,7 +315,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-position="3"]').click();
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
-  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing letter(s)");
+  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Type the complete word");
   await page.locator("#educationtileTextAnswer").fill("ao");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
