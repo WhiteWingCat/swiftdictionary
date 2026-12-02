@@ -897,7 +897,14 @@
             <div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span>Recent games completed</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Questions attempted</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recent accuracy</span></div>
-          </div><div class="profile-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button" data-dashboard-flashcard-review>Review weak memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
+          </div><div class="profile-card dashboard-flashcard-weak-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review weak memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
+          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance across your latest 50 completed EducationTile games. This is a performance summary, not a day-by-day activity timeline.</p><div class="profile-grid">
+            <div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span>Successful rounds</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span>Mistakes made</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileAccuracy">—</strong><span>Answer accuracy</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileWinRate">—</strong><span>Win rate</span></div>
+          </div><h4 class="review-topics-heading">Recent course pairs</h4><div id="dashboardEducationTilePairs" class="dashboard-educationtile-pairs"><p class="muted-note">EducationTile course-pair statistics will appear here.</p></div><p id="dashboardEducationTileStatus" class="muted-note">Statistics are based on your latest completed EducationTile games.</p></section>
           <section class="profile-card"><h3>Practice insights</h3>
             <div class="profile-grid">
               <div class="stat-card"><strong id="practiceAccuracy">—</strong><span>Recent practice accuracy</span></div>
@@ -2958,7 +2965,7 @@
         const game=row.game==="educationtile"?"EducationTile":"Flashcards";
         const difficulty=modeLabelForDashboard(row.difficulty||row.mode);
         const mode=row.game==="educationtile"?"9-Tile Challenge":modeLabelForDashboard(row.mode);
-        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—"),at,sessionId:row.session_id||row.id,status:row.status});
+        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · Translation: "+dashboardLanguageLabel(row.translation_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—"),at,sessionId:row.session_id||row.id,status:row.status});
       }
       const renderGroup=(key,title,icon,empty)=>{
         const items=groups[key].sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0));
@@ -3190,6 +3197,39 @@
         document.getElementById("dashboardFlashcardStatus").textContent=flashcardData
           ? "Based on your latest "+flashcardHistory.length+" completed games."
           : "Flashcard statistics will appear here when the feature is available.";
+        const recentCompletedGames=Array.isArray(gamesRecentQ.data?.items)?gamesRecentQ.data.items:[];
+        const educationTileGames=recentCompletedGames.filter(row=>row.game==="educationtile");
+        const educationTileRounds=educationTileGames.reduce((sum,row)=>sum+Math.max(0,Number(row.correct_count??row.rounds)||0),0);
+        const educationTileMistakes=educationTileGames.reduce((sum,row)=>sum+Math.max(0,Number(row.incorrect_count)||0),0);
+        const educationTileAttempts=educationTileRounds+educationTileMistakes;
+        const educationTileWins=educationTileGames.filter(row=>row.status==="won").length;
+        const educationTileAccuracy=educationTileAttempts?Math.round(educationTileRounds/educationTileAttempts*100):null;
+        const educationTileWinRate=educationTileGames.length?Math.round(educationTileWins/educationTileGames.length*100):null;
+        const setEducationTileMetric=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+        if(gamesRecentQ.error){
+          ["dashboardEducationTileGames","dashboardEducationTileRounds","dashboardEducationTileMistakes","dashboardEducationTileAccuracy","dashboardEducationTileWinRate"].forEach(id=>setEducationTileMetric(id,"—"));
+          setEducationTileMetric("dashboardEducationTileStatus","EducationTile analytics are temporarily unavailable.");
+          document.getElementById("dashboardEducationTilePairs").innerHTML='<p class="muted-note">Course-pair statistics could not be loaded.</p>';
+        }else{
+          setEducationTileMetric("dashboardEducationTileGames",educationTileGames.length);
+          setEducationTileMetric("dashboardEducationTileRounds",educationTileRounds);
+          setEducationTileMetric("dashboardEducationTileMistakes",educationTileMistakes);
+          setEducationTileMetric("dashboardEducationTileAccuracy",educationTileAccuracy===null?"—":educationTileAccuracy+"%");
+          setEducationTileMetric("dashboardEducationTileWinRate",educationTileWinRate===null?"—":educationTileWinRate+"%");
+          const educationTilePairs=new Map();
+          educationTileGames.forEach(row=>{
+            const key=(row.learning_language_code||"en")+"|"+(row.translation_language_code||"en");
+            educationTilePairs.set(key,(educationTilePairs.get(key)||0)+1);
+          });
+          const pairMarkup=[...educationTilePairs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([key,count])=>{
+            const [learning,translation]=key.split("|");
+            return '<span class="dashboard-educationtile-pair">'+escapeHTML(dashboardLanguageLabel(learning))+' → '+escapeHTML(dashboardLanguageLabel(translation))+' <strong>'+count+'</strong></span>';
+          }).join("");
+          document.getElementById("dashboardEducationTilePairs").innerHTML=pairMarkup||'<p class="muted-note">Complete an EducationTile game to build your course-pair statistics.</p>';
+          setEducationTileMetric("dashboardEducationTileStatus",educationTileGames.length
+            ?"Based on your latest "+educationTileGames.length+" completed EducationTile games (up to 50). Daily History continues to show today's chronological activity."
+            :"No completed EducationTile games yet. Your performance statistics will appear here after your first completed game.");
+        }
         // Use the existing account-scoped Quiz review RPC to calculate topic
         // accuracy and identify missed questions. No duplicate answer records are stored.
         const quizPracticeRows = [];
