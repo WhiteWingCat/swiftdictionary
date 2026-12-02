@@ -105,7 +105,7 @@
     }else if(language==="ms"){
       add((window.SWIFT_MALAY_DICTIONARY||[]).filter(item=>item?.definition));
     }else if(language==="en"){
-      add((englishSource||[]).filter(item=>item?.course==="en"));
+      add(englishSource||[]);
       const seen=new Set(index.keys());
       add((curatedEnglishPhrases||[]).filter(item=>!seen.has(String(item.word||"").trim().toLocaleLowerCase("en"))));
     }
@@ -271,8 +271,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p16"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p16";
+    if(document.getElementById("flashcardsStyles-p17"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p17";
     node.textContent=`
       #flashcardsPage .flash-home{display:grid;gap:20px}
       #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
