@@ -263,3 +263,8 @@ test("U3.3 follow-up feedback requirements are represented in the client", () =>
   assert.match(html, /gamesRows:gamesRecentQ/);
   assert.doesNotMatch(flashcards, /uiText\("Recent games"/);
 });
+
+
+test("Dashboard Games history uses the supported recent-games limit", () => {
+  assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
+});

@@ -3015,7 +3015,7 @@
           supabaseClient.rpc("get_my_quiz_availability"),
           supabaseClient.rpc("get_my_flashcard_allowance"),
           Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error})),
-          Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:100})).catch(error=>({data:null,error}))
+          Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:50})).catch(error=>({data:null,error}))
         ]);
         if (!stillSameAccount()) return;
         let profileQ=profileInitialQ;
