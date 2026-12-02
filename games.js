@@ -272,24 +272,30 @@ function animateBoardReflow(previousRect){
 function animateQuestionPanel(entering){
  const panel=hub.querySelector(".educationtile-question");if(!panel)return;
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+ const mobile=window.matchMedia?.("(max-width: 760px)")?.matches===true;
  if(typeof panel.animate!=="function")return;
+ const enterTransform=mobile?"translateY(38px) scale(.985)":"translateX(48px) scale(.985)";
+ const exitTransform=mobile?"translateY(-30px) scale(.985)":"translateX(36px) scale(.985)";
  const frames=reduced
   ? (entering?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}])
   : (entering
-    ?[{opacity:0,transform:"translateX(48px) scale(.985)",filter:"blur(5px)"},{opacity:1,transform:"translateX(0) scale(1)",filter:"blur(0)"}]
-    :[{opacity:1,transform:"translateX(0) scale(1)",filter:"blur(0)"},{opacity:0,transform:"translateX(36px) scale(.985)",filter:"blur(5px)"}]);
+    ?[{opacity:0,transform:enterTransform,filter:"blur(5px)"},{opacity:1,transform:"translate(0,0) scale(1)",filter:"blur(0)"}]
+    :[{opacity:1,transform:"translate(0,0) scale(1)",filter:"blur(0)"},{opacity:0,transform:exitTransform,filter:"blur(5px)"}]);
  panel.animate(frames,{duration:reduced?140:entering?580:480,easing:entering?"cubic-bezier(.16,1,.3,1)":"cubic-bezier(.4,0,.8,.4)",fill:"both"});
 }
 function animateTileSet(entering){
  const tiles=[...hub.querySelectorAll(".educationtile-tile")];
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+ const mobile=window.matchMedia?.("(max-width: 760px)")?.matches===true;
  if(typeof Element.prototype.animate!=="function")return;
  tiles.forEach((tile,index)=>{
+  const inTransform=mobile?"translateY(22px) scale(.88)":"translateX(24px) scale(.92)";
+  const outTransform=mobile?"translateY(-14px) scale(.96)":"translateX(-12px) scale(.96)";
   const frames=reduced
    ? [{opacity:.72},{opacity:1}]
    : entering
-    ? [{opacity:0,transform:"translateX(24px) scale(.92)"},{opacity:1,transform:"translateX(0) scale(1)"}]
-    : [{opacity:1,transform:"translateX(0) scale(1)"},{opacity:0,transform:"translateX(-12px) scale(.96)"},{opacity:1,transform:"translateX(0) scale(1)"}];
+    ? [{opacity:0,transform:inTransform},{opacity:1,transform:"translate(0,0) scale(1)"}]
+    : [{opacity:1,transform:"translate(0,0) scale(1)"},{opacity:0,transform:outTransform},{opacity:1,transform:"translate(0,0) scale(1)"}];
   tile.animate(frames,{duration:reduced?140:420,delay:reduced?0:index*28,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});
  });
 }
