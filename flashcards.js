@@ -432,6 +432,8 @@
       @media(max-width:650px){#flashcardsPage .flash-mode-grid{gap:8px}#flashcardsPage .flash-mode{padding:10px;min-height:78px}#flashcardsPage .flash-options{gap:8px}#flashcardsPage .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
     `;
     node.textContent += `
+      #flashcardsPage .flash-banner h2{font-size:clamp(1.8rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em}
+      #flashcardsPage .flash-banner p{font-size:.96rem;line-height:1.55}
       #flashcardsPage .flash-game{max-width:980px;width:min(980px,100%);margin:0 auto;border:1px solid #d78ac0;border-radius:24px;background:radial-gradient(circle at 92% 0,#f472b620,transparent 35%),linear-gradient(145deg,#352044,#1d2038 70%,#19162d);padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 20px 50px #7c3aed2e,inset 0 1px #ffffff14;color:#fbf7ff}
       #flashcardsPage .flash-game-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #d78ac055}
       #flashcardsPage .flash-game-page-heading h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.025em;color:#fff}
