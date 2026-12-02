@@ -487,6 +487,31 @@
       .flash-overlay-root .flash-review-modal .flash-modal-description{max-width:620px}
       @media(max-width:650px){#flashcardsPage .flash-game-page-heading{align-items:flex-start}.flash-overlay-root .flash-modal-heading{gap:10px}}
 `;
+    node.textContent += `
+      #flashcardsPage .flash-game{background:radial-gradient(circle at 92% 0,#f472b626,transparent 38%),linear-gradient(145deg,#39234f,#211a37 72%,#19162d);border:1px solid #ed9ad0;box-shadow:0 20px 50px #7c3aed38,inset 0 1px #ffffff16;color:#fbf7ff}
+      #flashcardsPage .flash-memory{background:radial-gradient(circle at 85% 0,#f9a8d42b,transparent 45%),linear-gradient(145deg,#4b2b60,#2a1c42 68%,#211731);border:1px solid #f0abfc;color:#fff;box-shadow:0 12px 28px #10091d88,inset 0 1px #ffffff18;text-shadow:0 2px 12px #0006}
+      #flashcardsPage .flash-memory small{color:#fbcfe8;opacity:1}
+      #flashcardsPage .flash-game-top{color:#fce7f3}
+      #flashcardsPage .flash-progress{background:#1a1228;border:1px solid #6f477f}
+      #flashcardsPage .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#c084fc,#8b5cf6)}
+      #flashcardsPage .flash-option{background:linear-gradient(130deg,#50305f,#332448);border-color:#c084fc;color:#fff}
+      #flashcardsPage .flash-option:hover:not(:disabled){background:linear-gradient(130deg,#694071,#442d60);border-color:#ffc0e5}
+      #flashcardsPage .flash-game-status{color:#f5d0fe}
+      .flash-overlay-root .flash-modal-heading h2,.flash-overlay-root .flash-review-modal h2{display:block!important;visibility:visible!important;color:#fff!important}
+      .flash-overlay-root .flash-modal-description{display:block!important;visibility:visible!important;color:#ead7f0!important;line-height:1.55}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail{padding:12px;border:1px solid #a66ab5;border-radius:18px;background:radial-gradient(circle at 90% 0,#f472b622,transparent 42%),linear-gradient(145deg,#30203f,#21182f)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff12}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{min-height:100%;padding:18px;border:1px solid #e9a8ed!important;border-radius:15px;background:radial-gradient(circle at 90% 0,#f472b626,transparent 42%),linear-gradient(145deg,#482652,#261b3d)!important;color:#fff!important;box-shadow:0 8px 20px #10091d66}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail h3{color:#ffc0e5!important;font-size:1.3rem}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail p{color:#fce7f3!important;line-height:1.65}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail>.flash-muted{padding:18px;border:1px dashed #a66ab5;border-radius:14px;background:#2b1b3d!important;color:#ead7f0!important}
+      .flash-overlay-root .flash-review-modal .flash-review-tab,.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=word],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=definition],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=mixed],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=sentence],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=translation]{border:1px solid #a66ab5!important;background:linear-gradient(145deg,#40264f,#291c3d)!important;color:#fce7f3!important;box-shadow:0 4px 0 #1b102b,0 8px 14px #0005!important}
+      .flash-overlay-root .flash-review-modal .flash-review-tab[aria-selected=true]{border-color:#ffc0e5!important;background:linear-gradient(115deg,#9d3b80,#5b348d)!important;color:#fff!important;box-shadow:0 0 0 2px #f9a8d433,0 5px 0 #1b102b!important}
+      .flash-overlay-root .flash-review-modal .flash-review-list .flash-review-entry{border:1px solid #9865a8!important;background:linear-gradient(145deg,#39234f,#251a38)!important;color:#fce7f3!important}
+      .flash-overlay-root .flash-review-modal .flash-review-list .flash-review-entry[aria-pressed=true]{border-color:#ffc0e5!important;background:linear-gradient(115deg,#71365f,#4b3478)!important;color:#fff!important}
+      .flash-overlay-root .flash-review-modal .flash-review-dismiss{border:1px solid #9865a8!important;background:linear-gradient(145deg,#40264d,#291c3d)!important;color:#fce7f3!important}
+      .dashboard-flashcards-active .flash-overlay-root .flash-modal{border-color:#ed9ad0!important;background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d)!important;color:#fbf7ff!important}
+      @media(max-width:650px){.flash-overlay-root .flash-review-modal #flashReviewDetail{padding:8px}.flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{padding:14px}}
+`;
     document.head.appendChild(node);
   }
   function shell(){
