@@ -52,3 +52,13 @@ Scope: staging-only frontend and navigation corrections; no database migration.
 - PR #29 remains draft/open.
 - No `main` merge, Production Pages deployment, Production Supabase operation or database migration.
 - Staging Supabase remains the approved project `ivatvkfrtifgfheeaelj`; no data/schema writes were required by this UI/navigation pass.
+
+
+## Follow-up verification checkpoint — 2026-12-02
+
+- Weak Memory English lookup was hardened: the English review index now includes all entries from the English dictionary source rather than requiring each record to carry `course === "en"`. This addresses a real lookup gap that could leave selected Weak Memory entries unresolved.
+- Final cache revisions: Flashcards `3.2.1-p17`, Games `3.3.0-p42`, feature loader `3.2.1-p43`; Games style guard `games-styles-p31`.
+- Latest application commit included in the verified Cloudflare Pages deployment: `267253a367880c966dcc77e9f1bde6714806ea36`.
+- Immutable Pages preview: https://d5b3bc71.swiftdictionary.pages.dev/ ; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/ . Cloudflare Pages reports successful deployment for that commit.
+- Runtime syntax, Pages routing/artifact pruning and Games integration contract checks passed on the latest full workflow attempt. Playwright browser regression remains in progress on workflow run #46884680148. Previous browser attempts found timing-sensitive EducationTile assertions (2–3px geometry variance and a pulsing selected-answer border); tests have been adjusted to tolerate those animation/subpixel effects without changing runtime behaviour. Do not report the full browser suite as green until the newest run completes.
+- The obsolete `Workers Builds: swiftdictionary-testing` check still appears in GitHub, but Cloudflare Pages is the deployment used for this preview. No Production or `main` change has occurred.
