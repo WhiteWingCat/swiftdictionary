@@ -709,7 +709,7 @@ test("leaving the Games hub hides the Flashcards overlay and restores the hub on
   await expect(page.locator("#flashcardsPage")).toBeVisible();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeHidden();
-  await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(true);
+  await expect(page.locator("#flashOverlayRoot .flash-modal-backdrop")).toHaveCount(0);
 });
 
 test("leaving Lessons releases generated lesson cards and rebuilds them on return", async ({ page }) => {
