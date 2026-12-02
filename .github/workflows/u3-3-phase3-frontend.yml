@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-3-phase3-diagnostic-${{ github.ref }}
+  group: u3-3-phase3-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -67,4 +67,4 @@ jobs:
       - name: Run existing Flashcards browser regression
         env:
           CI: "true"
-        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "Mode-specific schedules"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 
