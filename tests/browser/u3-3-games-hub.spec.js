@@ -575,10 +575,11 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   }]}));
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(/Flashcards|闪卡/);
-  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
+
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
-  await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText(/Flashcards|闪卡/);
+  await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText(/Recall|回忆/);
   await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();
   await page.locator('.flash-setup-modal [data-action="close-overlay"]').first().click();
   await page.locator('.games-flashcards-dialog [data-action="open-review"]').click();
@@ -591,7 +592,8 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
-  await expect(page.locator(".flash-game-page-heading")).toBeVisible();
+  await expect(page.locator(".flash-game-mode-heading")).toBeVisible();
+  await expect(page.locator("#flashGameModeTitle")).toHaveText(/Recall|回忆/);
   await expect(page.locator(".flash-memory")).toBeVisible();
   await expect(page.locator(".flash-game")).toHaveCSS("background-image", /linear-gradient/);
   await page.locator("#flashcardsBackToGames").click();
