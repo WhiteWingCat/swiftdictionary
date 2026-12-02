@@ -133,6 +133,11 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
       completed_at:new Date().toISOString()
     }]
   }));
+  await page.evaluate(() => window.__swiftDictionaryMock.seedFlashcardData({history:[{
+    id:"mock-flashcard-user-a",mode:"word",difficulty:"beginner",status:"completed",
+    started_at:new Date().toISOString(),completed_at:new Date().toISOString(),
+    learning_language_code:"en",words_seen:10,correct_count:8,incorrect_count:2
+  }]}));
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
 
@@ -140,7 +145,14 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
-  await expect(page.locator("#dashboardDailyHistory")).toContainText("Beginner");
+  await expect(page.locator('[data-dashboard-flashcard-review-game]')).toBeVisible();
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Games");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Flashcards");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("EducationTile");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("English course");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Difficulty: Beginner");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Mode: Word Recall");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Played:");
   await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
   await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("overflow","auto");
