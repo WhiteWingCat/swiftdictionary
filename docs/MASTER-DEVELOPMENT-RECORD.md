@@ -4111,3 +4111,12 @@ Removed temporary diagnostic logging from the Flashcards test helper. Restored t
 The first full regression run after correcting the shared language-selector and app-root checks passed all 9 Games tests, then exposed stale descendant selectors in the legacy Flashcards suite. U3.3 moves `#flashcardsApp` out of `#flashcardsPage` and into `#gamesFlashcardsDialog` while the Games modal is open. Four remaining `#flashcardsPage .flash-mode` and four `#flashcardsPage #flashcardsApp` selectors still assumed the old parent. These caused subsequent tests to wait for elements that had been moved, producing 30-second timeouts.
 
 Updated those eight test selectors to scope them to `.games-flashcards-dialog`. Also isolated the first failing modal interaction in the diagnostic workflow to verify the change. Full suite must be restored after that targeted check and pass before preview handover. Run #612 was cancelled before the Flashcards suite finished; do not treat it as a pass.
+
+
+### Flashcards regression fixture correction — 2026-12-02
+
+Run #615 confirmed Games hub 9/9 and U3.2 lifecycle 15/15, but the existing Flashcards suite failed at the legacy test "Switching course remaps an open Mixed Recall setup to Translation Recall in the same slot". The exact failure was that the test attempted to click `.flash-mode[data-mode="mixed"]` while the mock profile's inherited learning course was not guaranteed to be English. The test had relied on the initial course state, which is not deterministic in the revised Games modal setup.
+
+Updated the regression to explicitly select English before asserting and clicking Mixed Recall. Restored the full 40-test Flashcards regression command, 15-minute job timeout and standard workflow concurrency group after temporary diagnosis. Test fix commit `f35ffda2e43b5b8f081b946775e7bee44d513ef9`; workflow restoration commit `18d3b04184d0385b2f63e636b466bd5489e56f56`.
+
+Run #616 validates the focused test-fix commit; run #617 validates the restored full workflow. Require run #617 to pass all three browser suites before making a staging preview available. No main merge or Production operation.
