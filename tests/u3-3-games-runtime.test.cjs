@@ -183,7 +183,7 @@ test("EducationTile resumes the five-second replacement after a refresh", () => 
 
 test("Question focus and reduced-motion preferences are respected", () => {
   assert.match(games, /focusQuestionOnRender/);
-  assert.match(games, /\[data-option\], \[data-bool\], #educationtileTextAnswer/);
+  assert.match(games, /\[data-option\], \[data-bool\], \[data-missing-letter-index\], #educationtileTextAnswer/);
   assert.match(games, /educationtile-feedback,\.educationtile-gameover-text/);
   assert.match(games, /prefers-reduced-motion:reduce/);
 });
