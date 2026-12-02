@@ -169,6 +169,9 @@ test("accepts native same-language packs without fabricated translation fields",
   pack.translation_language_code = "en";
   pack.notes = "Native English content; no support-language translation.";
   for (const q of pack.questions) {
+    q.source_kind = "educationtile_original";
+    q.source_question_id = null;
+    q.source_revision = null;
     q.prompt_translation = null;
     q.explanation_translation = null;
     if (q.options) q.options = q.options.map(({ id, learning_text }) => ({ id, learning_text }));
