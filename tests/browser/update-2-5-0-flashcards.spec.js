@@ -51,8 +51,8 @@ async function openMockFlashcards(page) {
   // switch to English for the legacy regression cases, as the pre-Games helper did.
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(page.locator("#gamesHub")).toBeHidden();
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
@@ -1159,8 +1159,6 @@ test("Switching between Flashcards and EducationTile abandons both active games 
   let statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
   expect(statuses.flashcards.at(-1)?.status).toBe("in_progress");
 
-  await page.locator("#flashcardsBackToGames").click();
-  await expect(page.locator("#gamesHub")).toBeVisible();
   await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({
     available:true,
     question_counts:{Q:30,T:30,L:30,B:30},
@@ -1169,6 +1167,7 @@ test("Switching between Flashcards and EducationTile abandons both active games 
   await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
   await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await page.locator(".educationtile-difficulty-dialog [data-mode='beginner']").click();
   await expect(page.locator(".educationtile-board")).toBeVisible();
 
   statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
@@ -1183,7 +1182,7 @@ test("Switching between Flashcards and EducationTile abandons both active games 
   statuses=await page.evaluate(()=>window.__swiftDictionaryMock.getSessionStatuses());
   expect(statuses.educationtile.at(-1)?.status).toBe("abandoned");
 
-  await page.locator("#flashcardsBackToGames").click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#gamesHub")).toContainText("0 / 3 · 3 remaining");
 });
