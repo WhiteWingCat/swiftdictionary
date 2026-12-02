@@ -27,9 +27,14 @@ async function openMockFlashcards(page) {
   await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js", route => route.fulfill({
     status: 200, contentType: "application/javascript", body: "window.HanziWriter = function(){};"
   }));
+  page.on("pageerror", error => console.log("[flashcards-regression] pageerror:", error.message));
+  page.on("console", message => { if (message.type() === "error") console.log("[flashcards-regression] console error:", message.text()); });
   await page.goto("/?swiftMock=1");
-  await expect(page.locator("#swiftMockPanel")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined)).toBe(true);
+  console.log("[flashcards-regression] page loaded; mock panel:", await page.locator("#swiftMockPanel").count());
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({ timeout: 6000 });
+  console.log("[flashcards-regression] mock panel visible");
+  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined), { timeout: 6000 }).toBe(true);
+  console.log("[flashcards-regression] mock adapter ready");
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible();
   await expect(page.locator("#gamesHub")).toBeVisible();
