@@ -105,3 +105,15 @@ The Phase 3 Malay-only staging migration and catalogue seed were applied success
 The U3.0 feature branch is available for a draft preview handoff in [PR #20](https://github.com/WhiteWingCat/swiftdictionary/pull/20). **Do not merge this PR.** The U3.0 architecture/content regression and Cloudflare build-routing guard passed. Cloudflare Pages confirmed the successful preview at [the branch preview](https://feature-update-3-0-phase-0-a.swiftdictionary.pages.dev) (commit preview: [fc13805c](https://fc13805c.swiftdictionary.pages.dev), commit `253ee80`). Staging Google OAuth, owner browser/device acceptance and full cross-version CI remain outstanding. The previous 2026-11-17 statement that no Malay records exist is historical and has been superseded by this section.
 
 Supabase advisors were checked after the migration. Existing notices include private-schema RLS tables without client policies (informational in this private-schema design), disabled leaked-password protection, and unused-index notices. These settings were not changed by Phase 3.
+
+
+## U3.3 EducationTile same-language staging content (2026-12-02)
+
+The staging-only EducationTile preview bank now includes all nine directional language pairs:
+- English→Chinese, English→Malay, English→English
+- Chinese→English, Chinese→Malay, Chinese→Chinese
+- Malay→English, Malay→Chinese, Malay→Malay
+
+Each pair has 120 preview questions (30 each Q/T/L/B). The three same-language packs are native learning-language content; support-language prompt, hint, explanation and option-translation fields are null/omitted rather than populated with copied translations. All same-language rows remain `status='preview'`, `review_status='pending'`, with no approval timestamp. They are playable only through the staging preview contract and are not production-approved.
+
+The 1,080-row seed is `ops/staging/educationtile-preview-seed.sql`. It must only be run against `ivatvkfrtifgfheeaelj`, after the U3.3 EducationTile schema and preview migrations. Verify the nine-pair inventory and pending review status after any seed refresh. Do not run this file against Production.
