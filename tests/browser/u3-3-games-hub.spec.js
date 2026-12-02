@@ -70,7 +70,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
   const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cardColumns).toBe(2);
-  await expect(page.locator("#flashcardsPage .flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   // Flashcards stays inside its Games panel when the support language changes.
   await page.locator("#translationSelect").selectOption("zh");
@@ -508,7 +508,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-question")).toBeVisible();
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
   expect(questionGradient).toContain("linear-gradient");
-  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-in");
+  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-question-fade-in");
   await expect.poll(async()=>{
     const board=await page.locator(".educationtile-board").boundingBox();
     return Math.abs(board.width-boardBefore.width);

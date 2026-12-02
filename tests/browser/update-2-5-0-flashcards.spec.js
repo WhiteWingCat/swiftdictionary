@@ -733,7 +733,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
   const panelStylesHandle=await page.waitForFunction(()=>{
-    const nodes=[...document.querySelectorAll("#flashcardsPage .flash-home > .flash-section")];
+    const nodes=[...document.querySelectorAll("#flashcardsPage #flashcardsApp.flash-home > .flash-section")];
     if(nodes.length!==3)return false;
     const styles=nodes.map(node=>{
       const style=getComputedStyle(node);
@@ -745,7 +745,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   expect(panelStyles).toHaveLength(3);
   console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
   expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
-  await expect(page.locator("#flashcardsPage .flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await page.locator('[data-action="open-review"]').click();
   const translationTab=page.locator('.flash-review-tab[data-value="translation"]');
@@ -931,7 +931,7 @@ test("Legacy Flashcard games show recoverable missed cards as a partial review",
     });
   },{started,completed});
   await page.evaluate(()=>window.dispatchEvent(new Event("swift-auth-updated")));
-  await expect(page.locator("#flashcardsPage .flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
   await page.evaluate(()=>window.SwiftDictionaryFlashcards.reviewGame("legacy-malay-session"));
   const modal=page.locator(".flash-game-review-modal");
   await expect(modal).toBeVisible();
@@ -944,7 +944,7 @@ test("Legacy Flashcard games show recoverable missed cards as a partial review",
 });
 test("Games hub owns recent history and Flashcards does not duplicate it",async({page})=>{
   await openMockFlashcards(page);
-  await expect(page.locator("#flashcardsPage .flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await expect(page.locator("#gamesHub .games-recent h3")).toHaveText("Recent Games");
 });
