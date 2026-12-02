@@ -6844,3 +6844,6 @@ Game Over is now a full-screen animated Flashcards-style overlay rather than a p
 GitHub Actions run `46798373405` passed the EducationTile runtime syntax/integration checks, Pages routing/artifact checks, Games hub Playwright smoke suite (all six tests), U3.2 feature lifecycle regression and existing Flashcards browser regression. This was frontend-only; no Supabase migration/data write was required. Cloudflare Pages branch preview build was pending at archive time; owner must hard-refresh and review the updated preview before the UI feedback work is treated as owner-accepted.
 
 No changes were merged to `main`; Production Supabase, production Cloudflare Pages deployment and production settings remain untouched. See [EducationTile UI feedback polish archive](conversation-archive/2026-12-02-u3-3-educationtile-ui-feedback-polish.md).
+
+
+Follow-up UI regression hardening: application commit `32d32393a73024fec6901fe0f2fe7f61ea3aea59` adds explicit browser assertions for tile-frame containment, computed pink/purple gradients, required animation keyframes, and reduced-motion CSS. GitHub Actions run `46799303115` has passed the Games hub browser suite (including the new assertions) and U3.2 feature lifecycle regression; the existing Flashcards browser regression remains in progress. No Production/main change.
