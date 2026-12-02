@@ -4075,3 +4075,12 @@ Workflow #601 (commit `1d7b5d5`) confirmed the final Games hub test was not bloc
 Updated `tests/browser/u3-3-games-hub.spec.js` so the mock panel remains visible but has `pointer-events:none` during normal app interactions; pointer events are restored immediately before the simulated account-switch selector is used. This is a test-fixture-only correction. Fix commit: `c74d1daee81a1d037e175908c72f800cfe269fbf`.
 
 Run #601 still failed 8/9 in the Games hub suite; the other eight tests passed, including the EducationTile board/question animations. The fix has triggered a new workflow; wait for that run and downstream U3.2 lifecycle plus existing Flashcards browser regressions before marking the branch ready. No preview handover, `main` merge, Production Pages or Production Supabase change.
+
+
+### Existing Flashcards regression suite investigation — 2026-12-02
+
+Workflow #602 (`c74d1da`) verified the mock-panel fix: all 9 Games hub browser tests passed, and all 15 U3.2 feature lifecycle tests passed. The existing Flashcards browser suite then started but did not finish before the workflow's 15-minute job limit. The first 25 of its 40 tests each timed out at the Playwright default 30 seconds, so this is a common setup/initialization failure rather than 25 individually confirmed feature defects. The job was cancelled at the workflow timeout; no Flashcards pass is claimed.
+
+Added temporary diagnostics to the shared `openMockFlashcards()` fixture: browser page errors and console errors are logged, mock-panel presence is recorded, and mock-panel/adapter readiness checks use six-second bounds with checkpoints. Temporarily narrowed the Flashcards workflow command to the first test (`Mode-specific schedules`) and reduced the job timeout to five minutes so the shared setup failure can be isolated quickly before restoring the full 40-test suite. The test instrumentation commit is `5674c15b76ddc9ceba86aa09dd6bf8c46c07c1b5`; the diagnostic workflow commit is `d62adae22cd80069f0226124feb55fb13c72cee8`.
+
+Because each file update triggered a separate workflow, run #603 (intermediate full-suite commit) is running and run #604 (diagnostic-only commit) is queued behind it by the branch concurrency group. Await the diagnostic run; then fix the common fixture issue, restore the full Flashcards suite and standard workflow timeout, and require all three browser suites to pass together. No staging preview handover, `main` merge or Production operation.
