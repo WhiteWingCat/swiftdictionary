@@ -260,7 +260,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator(".educationtile-answer")).toHaveClass(/educationtile-options-compact/);
-  await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","enter");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
@@ -725,7 +725,7 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   console.log("animation-regression: Games refreshed");
   await startEducationTile(page);
   console.log("animation-regression: EducationTile started");
-  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  await expect(page.locator(".educationtile-board-frame")).toHaveAttribute("data-motion-played","enter");
   await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.dataset.motionPlayed==="enter").length)).toBe(9);
   await page.locator('[data-position="1"]').click();
   console.log("animation-regression: tile opened");
