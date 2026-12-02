@@ -347,7 +347,9 @@ async function submitAnswer(){
 }
 async function terminal(status){
  const accountId=activeUserId(),sessionId=state.session?.session_id;
- state.busy=true;renderGame();await playAnnouncementSequence([["Game Over!",status==="won"?"BOARD CLEARED":"FIVE MISTAKES REACHED"]],1500);
+ // Do not re-render the board here: the question-exit render has just started
+ // the board slide-back animation. The full-screen announcement blocks input.
+ state.busy=true;await playAnnouncementSequence([["Game Over!",status==="won"?"BOARD CLEARED":"FIVE MISTAKES REACHED"]],1500);
  if(activeUserId()!==accountId||state.session?.session_id!==sessionId||page.hidden||state.view!=="educationtile")return;
  try{state.review=await call("get_my_educationtile_game_review",{p_session_id:sessionId});}catch(e){if(activeUserId()===accountId)state.notice=e.message||"Result details could not be loaded.";}
  if(activeUserId()!==accountId||state.session?.session_id!==sessionId||page.hidden||state.view!=="educationtile"){overlay.remove();return;}
