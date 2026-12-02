@@ -453,12 +453,15 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
   await page.locator('#gamesHub [data-action="educationtile"]').click();
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  await expect(page.locator(".educationtile-board-frame")).toBeVisible();
+  await expect(page.locator(".educationtile-tile")).toHaveCount(9);
 
   const hubBox=await page.locator("#gamesHub").boundingBox();
   const boardBefore=await page.locator(".educationtile-board").boundingBox();
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(hubBox.x+hubBox.width/2))).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-in");
   await expect.poll(async()=>{
     const board=await page.locator(".educationtile-board").boundingBox();
     return Math.abs(board.width-boardBefore.width);
