@@ -163,3 +163,23 @@ test("rejects duplicate accepted answers after Unicode normalization", () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /accepted_answers must be unique after normalization/);
 });
+
+test("accepts native same-language packs without fabricated translation fields", () => {
+  const pack = makePack();
+  pack.translation_language_code = "en";
+  pack.notes = "Native English content; no support-language translation.";
+  for (const q of pack.questions) {
+    q.prompt_translation = null;
+    q.explanation_translation = null;
+    if (q.options) q.options = q.options.map(({ id, learning_text }) => ({ id, learning_text }));
+  }
+  assert.deepEqual(run(pack), { ok: true });
+});
+
+test("rejects translated support fields in a same-language pack", () => {
+  const pack = makePack();
+  pack.translation_language_code = "en";
+  const result = run(pack);
+  assert.equal(result.ok, false);
+  assert.match(result.output, /same-language content must not contain translation\/support-language fields/);
+});
