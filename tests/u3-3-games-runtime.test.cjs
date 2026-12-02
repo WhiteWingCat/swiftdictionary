@@ -25,8 +25,8 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3.0-p20"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2.1-p17/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3.0-p22"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2.1-p19/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -60,7 +60,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(previousHadQuestion!==!!state\.question\)animateBoardReflow\(previousBoardRect\)/);
+  assert.match(games, /if\(previousHadQuestion!==!!state\.question\)\{animateBoardReflow\(previousBoardRect\);animateTileSet\(!!state\.question\);\}/);
   assert.match(games, /function animateQuestionPanel\(entering\)/);
   assert.match(games, /panel\.animate\(frames/);
   assert.match(games, /function missingLetterModel\(q\)/);
@@ -184,7 +184,7 @@ test("EducationTile resumes the five-second replacement after a refresh", () => 
 
 test("Question focus and reduced-motion preferences are respected", () => {
   assert.match(games, /focusQuestionOnRender/);
-  assert.match(games, /\[data-option\], \[data-bool\], \[data-missing-letter-index\], #educationtileTextAnswer/);
+  assert.match(games, /\[data-option\], \[data-bool\], #educationtileTextAnswer/);
   assert.match(games, /educationtile-feedback,\.educationtile-gameover-text/);
   assert.match(games, /prefers-reduced-motion:reduce/);
 });
@@ -254,14 +254,19 @@ test("EducationTile L prompts mask multiple letters in longer words", () => {
   assert.ok(lQuestions.every(question => question.accepted_answers?.length), "every L prompt retains its accepted answer variants");
 });
 
-test("Games renders Flashcards inline and keeps the EducationTile difficulty chooser in a centered dialog", () => {
+test("Games uses a vertical activity stack, modal Flashcards and a centered difficulty carousel", () => {
   assert.match(games, /id="gamesFlashcardsMount"/);
   assert.match(games, /class="games-activity-grid"/);
-  assert.match(games, /display:flex;align-items:stretch/);
-  assert.match(games, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important;gap:10px/);
-  assert.ok(games.indexOf('class="games-recent"') < games.indexOf('class="games-activity-grid"'), "Recent Games must be a Games-level section before the game cards");
+  assert.match(games, /grid-template-columns:minmax\(0,1fr\)!important/);
+  assert.ok(games.indexOf('class="games-recent"') > games.indexOf('class="games-activity-grid"'), "Recent Games must follow both game cards");
+  assert.match(games, /games-flashcards-overlay/);
+  assert.match(games, /games-flashcards-close/);
+  assert.match(games, /function openHowToPlayDialog\(game\)/);
   assert.match(games, /educationtile-difficulty-dialog/);
-  assert.doesNotMatch(games, /data-mode="beginner"/);
+  assert.match(games, /data-start-mode/);
+  assert.match(games, /data-previous/);
+  assert.match(games, /data-next/);
+  assert.match(games, /educationtile-difficulty-cancel/);
 });
 
 
@@ -278,9 +283,10 @@ test("U3.3 follow-up feedback requirements are represented in the client", () =>
 });
 
 
-test("L question renderer supports one input per missing character and composes the full answer", () => {
-  assert.match(games, /educationtile-missing-letters/);
-  assert.match(games, /model\.blankIndexes\.indexOf\(index\)/);
+test("L question renderer uses one text field for all missing letters and composes the full answer", () => {
+  assert.match(games, /educationtile-single-blank/);
+  assert.match(games, /completedMissingLetterAnswer\(q,state\.answerText\)/);
+  assert.doesNotMatch(games, /data-missing-letter-index/);
   assert.match(mock, /w＿t＿r/);
   assert.match(mock, /answer\.text==="water"/);
 });
