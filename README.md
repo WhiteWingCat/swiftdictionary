@@ -317,16 +317,20 @@ These are frontend-only changes on the U3.3 feature branch. No Supabase schema/d
 
 ## U3.3 Games hub owner-feedback refinement
 
-The latest staging-feedback pass refines the Games hub without changing its backend or staging question data:
+The latest staging-feedback pass improves EducationTile interaction, Games navigation, Flashcards presentation and Dashboard analytics:
 
-- Flashcards and EducationTile are arranged as a **vertical stack** of full-width cards. Recent Games is placed below both.
-- The Flashcards card opens a focused modal rather than expanding inline. The modal retains all supported recall modes, duration controls and Weak Memory review, while removing the redundant banner and repeated headings. Its close control returns to Games.
+- Flashcards and EducationTile are arranged as a **vertical stack** of full-width cards, with each title beside its game illustration. Recent Games sits below both.
+- Selecting **Play Flashcards** opens an in-page Flashcards view with a dedicated Back to Games control. Choosing a recall mode still opens its setup prompt; starting the challenge runs on the page rather than inside an overlay.
+- Flashcards setup and Weak Memory prompts include clear titles and descriptions. The Flashcards game page, review list, review-detail description panel, result UI and Dashboard Weak Memory entry use the same dark-purple/pink Games palette.
 - Both game illustrations are keyboard-accessible help controls that open matching **How to play** dialogs.
-- EducationTile difficulty selection is a larger, centered carousel-style prompt. Previous/next arrows change the selected difficulty; selecting the difficulty starts the game. The title, description and Cancel control are centered with clear spacing.
-- L questions use one text field for the missing letter(s), entered in sequence, rather than one input per missing character.
-- Four short Q options use a two-row/two-column arrangement; longer choices retain the full-width layout.
-- Recent Games uses a consistent ten-step pink-to-dark-purple gradient, repeated for each subsequent group of ten entries. The daily allowance display uses the same dark-purple surface and pink-outline treatment without becoming interactive.
-- EducationTile tile-set and question-panel transitions are driven explicitly through the Web Animations API, with a reduced-motion fallback. This is frontend-only and does not depend on Production Supabase.
-- The Daily Learning activity drawer now explicitly slides in/out with a 500ms panel transition alongside the backdrop fade; the existing reduced-motion override is retained. Its stylesheet is cache-busted independently of the Supabase environment.
+- EducationTile difficulty selection remains a larger, centered carousel-style prompt. Previous/next arrows change the selected difficulty; selecting the difficulty starts the game.
+- Q and T selected answers receive a persistent selected state. L questions use one input for the **complete word**, including letters already visible in the prompt.
+- EducationTile's nine-tile board now has an explicit entrance/transition animation. Tiles pop when they turn green, shake when they turn red, and pop again when a green tile is replaced. Question-panel fades, five-second answer reveals and reduced-motion support are retained.
+- Recent Games uses a darker, muted ten-step pink-to-dark-purple gradient, repeated for each group of ten entries. Each entry identifies both the course and translation language played.
+- Dashboard Analytics now includes EducationTile completed games, successful rounds, mistakes, answer accuracy, win rate and recent course-pair breakdown. This is a performance summary over the latest 50 completed Games sessions, distinct from Daily History's chronological activity log.
+- The daily allowance display remains visual-only, with a dark-purple surface and pink outline.
 
+A staging-only Supabase migration adds the course and translation language pair to account-scoped completed Games history. It does not expose answer text or modify Production. The migration has been applied to the approved staging project only.
+
+Games runtime cache revision: `3.3.0-p27`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p25`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
 Games runtime cache revision: `3.3.0-p27`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p25`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
