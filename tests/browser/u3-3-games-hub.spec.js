@@ -460,7 +460,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
 
   const boardBefore=await page.locator(".educationtile-board").boundingBox();
-  const viewportCenter=await page.evaluate(()=>window.innerWidth/2);
+  const viewportCenter=await page.evaluate(()=>document.documentElement.clientWidth/2);
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-viewportCenter)).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
