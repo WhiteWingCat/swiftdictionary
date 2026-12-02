@@ -764,7 +764,6 @@
     const duration=state.game.durationSeconds||state.duration||60;
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
     const activeModeLabel=modeLabel(state.mode),activeDifficulty=difficultyLabel(state.difficulty);
-    const activeLearningLanguage=state.game?.learningLanguage||(typeof course!=="undefined"?course:"en");
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
     
     const translationHint=round?.mode==="sentence"&&round.translationHint?'<p id="flashTranslationHint" class="flash-translation-hint"><span>'+ (activeTranslationLanguage==="ms"?"Terjemahan Bahasa Melayu:":"中文释义：") +'</span>'+escapeHtml(round.translationHint)+'</p>':"";
@@ -817,9 +816,9 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     try{
-      if(typeof overlay.animate==="function")await overlay.animate([{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:reduced?100:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await delay(reduced?100:240);
+      if(typeof overlay.animate==="function")await overlay.animate([{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:reduced?100:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,reduced?100:240));
       if(!state.game||state.ending)return;updateRound();
-      if(typeof overlay.animate==="function")await overlay.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:reduced?140:460,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await delay(reduced?140:460);
+      if(typeof overlay.animate==="function")await overlay.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:reduced?140:460,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,reduced?140:460));
     }finally{overlay.remove();}
   }
   async function showMemory(){
@@ -1028,13 +1027,6 @@
     const modeNote=chinese&&excludeVocabulary
       ?uiText("Multi-character vocabulary cards are not included in this recall mode yet. Choose All eligible cards, Characters or Useful expressions.","多字词汇卡片目前尚未支持此回忆模式。请选择所有符合条件的卡片、汉字或常用表达。")
       :"";
-    const modeDescriptions={
-      word:uiText("Recall the word or pronunciation from the cue shown during each round.","根据每轮显示的提示回忆单词或发音。"),
-      definition:uiText("Identify the matching word from its meaning or description.","根据释义或描述找出对应词语。"),
-      translation:uiText("Recall the equivalent in your selected translation language.","回忆所选翻译语言中的对应表达。"),
-      mixed:uiText("Switch between word, meaning and sentence-based recall prompts.","交替练习单词、释义和句子回忆。"),
-      sentence:uiText("Choose the correct word to complete the sentence in context.","结合句子语境选择正确的词语完成句子。")
-    };
     overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-setup-modal" role="dialog" aria-modal="true" aria-labelledby="flashSetupTitle"><header class="flash-modal-heading"><div><h2 id="flashSetupTitle">${modeLabel(mode)}</h2><p class="flash-muted flash-modal-description">${escapeHtml(modeDescription(mode))}</p></div><button type="button" class="flash-modal-close-top" data-action="close-overlay" aria-label="Close">×</button></header><p class="flash-muted">${uiText("Memory and answer windows become shorter after every round, including incorrect answers and timeouts.","每完成一轮后，记忆和答题时间都会缩短，包括答错或超时。")}</p><div class="flash-modal-grid"><label>${uiText("Difficulty","难度")}<select id="flashDifficulty"><option value="beginner">${difficultyLabel("beginner")}</option><option value="intermediate">${difficultyLabel("intermediate")}</option><option value="advanced">${difficultyLabel("advanced")}</option></select></label><label>${uiText("Card set","卡片范围")}<select id="flashGameCollection">${sets.map(([v,l])=>`<option value="${v}" ${state.cardSet===v?"selected":""}>${l}</option>`).join("")}</select></label></div>${modeNote?`<p class="flash-muted">${modeNote}</p>`:""}<p class="flash-muted">${uiText("Beginner starts with longer memory and answer windows. Intermediate and Advanced reduce the time more quickly.","初级提供较长的记忆和答题时间；中级和高级的时间缩短速度更快。")}</p><div class="flash-modal-actions"><button class="flash-secondary" data-action="close-overlay">${uiText("Cancel","取消")}</button><button class="flash-primary" data-action="begin-game">${uiText("Begin","开始")}</button></div></section></div>`;
   }
   function openReviewPrompt(){
