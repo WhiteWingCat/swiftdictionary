@@ -315,7 +315,7 @@ if(window.SwiftDictionaryFlashcards){
 window.SwiftDictionaryGames=Object.freeze({
  refresh:loadHub,
  refreshForPreferences:async()=>{
-  if(state.view==="flashcards"){
+  if(state.flashcardsExpanded){
    await originalInitialise?.();
    originalActivate?.();
    return;
