@@ -31,3 +31,8 @@ Added temporary logging and six-second readiness bounds to the shared `openMockF
 The diagnostic isolated two stale test selectors caused by the U3.3 Games modal relocation: the translation selector remains in the global course controls, not inside the modal, and the app-root visibility assertion should not assume the old modal descendant structure. Both selectors were corrected.
 
 Run #609 passed all 9 Games hub browser tests, all 15 U3.2 lifecycle tests, and the isolated Flashcards schedule test. Temporary diagnostic logging was removed and the full 40-test Flashcards regression was restored, together with the standard 15-minute workflow timeout and concurrency group. Full combined run #611 is in progress; readiness still requires its success and a confirmed Pages preview deployment for the tested commit.
+
+
+## Follow-up: remaining legacy modal scoping selectors
+
+The first full-suite attempt after the helper fixes passed the Games suite but revealed four remaining `#flashcardsPage .flash-mode` and four `#flashcardsPage #flashcardsApp` selectors. U3.3 relocates the Flashcards app into `#gamesFlashcardsDialog` while the modal is open, so those old page-descendant selectors waited for elements that were no longer descendants. Updated all eight selectors to `.games-flashcards-dialog` scope. Run #612 was cancelled before the full Flashcards suite finished and is not a pass. The next isolated run should validate the first affected modal test before restoring the full suite.
