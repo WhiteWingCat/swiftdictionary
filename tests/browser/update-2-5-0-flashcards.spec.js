@@ -138,6 +138,10 @@ test("Recall mode slot swaps between Mixed and Translation by learning course",a
 // Isolated CI diagnostic for the first legacy modal interaction that timed out.
 test("Switching course remaps an open Mixed Recall setup to Translation Recall in the same slot",async({page})=>{
   await openMockFlashcards(page);
+  // The selected learning course can be inherited from the mock profile; this
+  // regression specifically starts in English so Mixed Recall is the expected mode.
+  await page.locator("#courseSelect").selectOption("en");
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]')).toBeVisible();
   await page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]').click();
   await expect(page.locator("#flashSetupTitle")).toHaveText("Mixed Recall");
   await page.locator("#courseSelect").selectOption("zh");
