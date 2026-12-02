@@ -432,3 +432,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-02 — U3.3 second Games hub feedback pass
 
 - [Second Games hub and EducationTile feedback pass](2026-12-02-u3-3-second-games-hub-feedback-pass.md) — records the staging-versus-Production animation diagnosis, stale runtime cache-key correction, EducationTile and Daily Learning drawer animations, vertical Games layout, modal Flashcards setup/Weak Memory, clickable help dialogs, single-field L input, compact Q grid, ten-step Recent Games gradient, visual-only allowance styling, arrow-controlled difficulty chooser, current branch/deployment commits and unverified latest regression status.
+
+
+## 2026-12-02 — U3.3 third Games hub feedback pass
+
+- [Third Games hub and EducationTile feedback pass](2026-12-02-u3-3-third-games-hub-feedback-pass.md) — Q/T selected-state correction, staggered tile entrance, correct pop/incorrect shake/replacement pop, complete-word L input, Dashboard EducationTile analytics, course/translation metadata, darker Recent Games gradient, Games typography, Flashcards picker-to-game-page handoff and unified Weak Memory styling. Staging migration only; browser regression status must be checked before release.
