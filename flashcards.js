@@ -971,7 +971,7 @@
     }catch(error){state.notice="The game result could not be saved: "+error.message;try{await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:game.id});}catch(_){}state.finishing=false;await loadData();}
   }
   function showResultPrompt(){
-    const mount=overlayRoot;if(!mount)return;
+    const mount=overlayRoot;if(!mount)return;mount.hidden=false;
     const r=state.lastResult||{},attempted=Number(r.words_seen)||state.results.length,correct=Number(r.correct_count)||state.results.filter(x=>x.correct).length,incorrect=Number(r.incorrect_count)||state.results.filter(x=>!x.correct).length,accuracy=attempted?Math.round(correct/attempted*100):0;
     mount.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="dialog" aria-modal="true" aria-labelledby="flashResultTitle"><h2 id="flashResultTitle">${uiText("Your game results","本次游戏结果")}</h2><p class="flash-muted">${uiText("Your "+state.duration+"-second Flash Recall summary.","本次"+state.duration+"秒限时回忆挑战总结。")}</p><div class="flash-accuracy-hero"><strong>${accuracy}%</strong><span>${uiText("Accuracy","正确率")}</span></div><div class="flash-stats"><div class="flash-stat"><strong>${attempted}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${correct}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${incorrect}</strong><span>${uiText("Incorrect","错误")}</span></div></div><p class="flash-muted">${uiText("Unanswered: ","未作答：")}${Number(r.unanswered_count)||0}</p><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-result"><span aria-hidden="true">×</span> ${uiText("Close","关闭")}</button></div></section></div>`;
   }
@@ -980,6 +980,7 @@
     const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(mode))mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     state.mode=mode;const overlay=overlayRoot;if(!overlay)return;
+    overlay.hidden=false;
     const chinese=isChineseLanguage(course);
     const excludeVocabulary=chinese&&(
       mode==="definition"||mode==="sentence"||
@@ -1014,6 +1015,7 @@
     overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-setup-modal" role="dialog" aria-modal="true" aria-labelledby="flashSetupTitle"><header class="flash-modal-heading"><div><p class="flash-modal-kicker">GAMES · FLASHCARDS</p><h2 id="flashSetupTitle">${uiText("Flashcards","闪卡")}</h2><p class="flash-muted flash-modal-description">${uiText("Choose your recall mode settings before starting your challenge.","开始挑战前，请设置回忆模式。")}</p></div><button type="button" class="flash-modal-close-top" data-action="close-overlay" aria-label="Close">×</button></header><h3 id="flashSetupModeTitle" class="flash-setup-mode-title">${modeLabel(mode)}</h3><p class="flash-muted flash-modal-description">${modeDescriptions[mode]||modeDescriptions.word}</p><p class="flash-muted">${uiText("Memory and answer windows become shorter after every round, including incorrect answers and timeouts.","每完成一轮后，记忆和答题时间都会缩短，包括答错或超时。")}</p><div class="flash-modal-grid"><label>${uiText("Difficulty","难度")}<select id="flashDifficulty"><option value="beginner">${difficultyLabel("beginner")}</option><option value="intermediate">${difficultyLabel("intermediate")}</option><option value="advanced">${difficultyLabel("advanced")}</option></select></label><label>${uiText("Card set","卡片范围")}<select id="flashGameCollection">${sets.map(([v,l])=>`<option value="${v}" ${state.cardSet===v?"selected":""}>${l}</option>`).join("")}</select></label></div>${modeNote?`<p class="flash-muted">${modeNote}</p>`:""}<p class="flash-muted">${uiText("Beginner starts with longer memory and answer windows. Intermediate and Advanced reduce the time more quickly.","初级提供较长的记忆和答题时间；中级和高级的时间缩短速度更快。")}</p><div class="flash-modal-actions"><button class="flash-secondary" data-action="close-overlay">${uiText("Cancel","取消")}</button><button class="flash-primary" data-action="begin-game">${uiText("Begin","开始")}</button></div></section></div>`;
   }
   function openReviewPrompt(){
+    overlayRoot.hidden=false;
     state.reviewMode="word";state.reviewSelected=null;state.reviewListLimit=40;state.reviewNotice="";renderReviewPrompt();
   }
   let reviewCustomCardsReference=null;
@@ -1179,7 +1181,7 @@
     await loadData();
   }
   function notice(message){state.notice=message;const n=$("#flashNotice");if(n)n.textContent=message;}
-  function closeOverlay(){if(overlayRoot)overlayRoot.innerHTML="";state.reviewSession=null;document.body.classList.remove("dashboard-flashcards-active");}
+  function closeOverlay(){if(overlayRoot){overlayRoot.innerHTML="";overlayRoot.hidden=true;}state.reviewSession=null;document.body.classList.remove("dashboard-flashcards-active");}
   async function handleClick(event){
     const button=event.target.closest("[data-action]");if(!button)return;
     const action=button.dataset.action,value=button.dataset.value;
@@ -1392,7 +1394,7 @@
   timerApi.abandonActiveGame=async({silent=false}={})=>abandonActiveGame({notice:!silent});
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
   timerApi.deactivate=()=>{
-    overlayRoot.hidden=true;
+    closeOverlay();
     if(!state.game&&!state.finishing)$("#flashcardsApp")?.replaceChildren();
   };
   timerApi.activate=()=>{overlayRoot.hidden=false;};
