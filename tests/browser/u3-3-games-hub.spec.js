@@ -90,11 +90,16 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog")).toContainText("Sign in to use Flashcards");
+  await page.evaluate(()=>window.SwiftDictionaryGames.enterFlashcardsGamePage());
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect(page.locator("#gamesHub")).toBeHidden();
   await expect(page.locator("#flashcardsApp")).toBeVisible();
   await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
-  await expect(page.locator("#flashcardsApp .flash-banner h2")).toHaveText("Flashcards");
-  await expect(page.locator("#flashcardsApp")).toContainText("Sign in to use Flashcards");
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeHidden();
