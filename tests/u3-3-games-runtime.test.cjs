@@ -71,7 +71,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
+  assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
   assert.match(games, /getElementById\("u33-games-styles-p29"\)/);
   assert.match(games, /st\.id="u33-games-styles-p29"/);
   assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
@@ -378,7 +378,7 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /flash-round-transition/);
   assert.match(flashcards, /weakMemoryDescription\(card\)/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
-  assert.match(flashcards, /flashcardsStyles-p13/);
+  assert.match(flashcards, /flashcardsStyles-p14/);
   assert.match(flashcards, /overlayRoot\.hidden=true/);
   assert.match(flashcards, /timerApi\.deactivate=\(\)=>\{\s*closeOverlay\(\)/);
   assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
