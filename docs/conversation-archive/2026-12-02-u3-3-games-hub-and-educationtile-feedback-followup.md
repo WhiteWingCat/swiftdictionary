@@ -1,0 +1,51 @@
+# SwiftDictionary U3.3 — Games hub and EducationTile feedback follow-up
+
+Date: 2026-12-02  
+Application branch: `u3.3-phase-4-content-pipeline`  
+Latest application commit at archive time: `e936210bf460c25a16dd4c20f11d60de385e0ee9`  
+Staging project: `ivatvkfrtifgfheeaelj`  
+Production and `main`: untouched
+
+## Owner feedback
+
+The owner reported that the previous UI polish had only partially matched the requested design, and asked for:
+1. Real animated transitions matching the earlier board/question choreography.
+2. Dark-purple Games buttons with pink outlines, dark shadows and white text.
+3. Flashcards to stay inside the Games hub, presented as a horizontal card alongside EducationTile; no separate Flashcards route from Games.
+4. Difficulty selection moved into a centered prompt after pressing Play.
+5. A matching “Ready?” then “Pick a Tile!” start overlay.
+6. Multiple missing letters for longer L questions.
+7. Consistent question-panel dimensions across EducationTile types.
+8. Correct-answer and explanation reveal after an incorrect answer.
+9. Replace all `{{Blank}}` prompt tokens with underline blanks.
+
+## Implemented on the application branch
+
+- Flashcards is mounted inside a dedicated Flashcards card within Games. It expands/collapses in place; the Games hub remains visible and the legacy Back to Games button is no longer part of the normal Games flow.
+- Flashcards and EducationTile cards use a horizontal responsive row.
+- EducationTile difficulty selection is a centered custom dialog launched from Play/Play Preview. Difficulty controls are no longer embedded in the Games card.
+- Added animated start overlay sequence “Ready?” → “Pick a Tile!” using the Game Over typography/visual treatment. Each label replays its entrance animation.
+- Applied dark-purple button surfaces, pink outlines, white text and dark drop shadows to Games actions, difficulty controls, answer controls and board tiles.
+- Added measured board reflow animation using the prior and new board positions so the board moves left as the question panel appears, and returns when the panel exits. Reduced-motion preference is respected.
+- Fixed question-panel height to a consistent desktop range and a consistent mobile range; feedback is placed within the same panel so correct-answer/explanation content does not resize it.
+- The incorrect-answer feedback panel now shows the correct answer returned by the server, followed by the explanation. The existing five-second reveal is retained.
+- Client rendering normalizes any legacy `{{Blank}}` token to `_______`, including result/review text.
+- The Games hidden-state CSS explicitly hides the inline Flashcards app when collapsed, overriding the Flashcards component's own display styles.
+- Cache revisions bumped to Games runtime p8 and feature-loader p8; Pages build routing and cache checks updated.
+- Mock adapter returns a representative correct answer for browser testing.
+
+## Content and staging database
+
+- Updated all eight EducationTile draft packs and the manual staging seed with length-scaled L masking. For alphabetic scripts: 3–4 characters hide one internal letter; 5–8 hide two; 9–10 hide three; 11+ hide four. First and last characters remain visible. One-character Chinese completion answers remain unchanged.
+- Added authoring guidance to `content/educationtile/README.md`.
+- Applied a staging-only answer-feedback migration to `ivatvkfrtifgfheeaelj`. The authenticated answer RPC now returns the server-evaluated correct answer, including idempotent replay responses. True/false answer labels are localized for English, Chinese and Malay.
+- Applied a staging-only refresh of existing preview L prompts. Verified staging inventory: 1,080 preview questions, all 1,080 still pending human review; 159 longer-word L questions have multiple missing letters; zero remaining `{{Blank}}` tokens; correct-answer and localized true/false RPC fields are installed.
+- No production Supabase migration or data operation was performed.
+
+## Regression and deployment status
+
+- JavaScript syntax checks and Pages routing/artifact-pruning checks passed on the latest completed validation attempt.
+- One earlier browser run failed because tests still expected the old Flashcards route and inline difficulty controls. The test suite was updated to reflect the new hub and difficulty/start flow.
+- A later Games browser smoke run was in progress at the latest checkpoint; it had not yet produced a final conclusion. Do not describe browser regression as passed until that run (or a newer run) completes successfully.
+- Cloudflare Pages check for latest application commit `e936210bf460c25a16dd4c20f11d60de385e0ee9` reported success. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+- PR #29 remains draft/open. Do not merge or deploy to production. The owner must test the staging preview after browser regression is green.
