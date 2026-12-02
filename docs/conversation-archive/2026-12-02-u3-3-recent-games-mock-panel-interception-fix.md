@@ -36,3 +36,10 @@ Run #609 passed all 9 Games hub browser tests, all 15 U3.2 lifecycle tests, and 
 ## Follow-up: remaining legacy modal scoping selectors
 
 The first full-suite attempt after the helper fixes passed the Games suite but revealed four remaining `#flashcardsPage .flash-mode` and four `#flashcardsPage #flashcardsApp` selectors. U3.3 relocates the Flashcards app into `#gamesFlashcardsDialog` while the modal is open, so those old page-descendant selectors waited for elements that were no longer descendants. Updated all eight selectors to `.games-flashcards-dialog` scope. Run #612 was cancelled before the full Flashcards suite finished and is not a pass. The next isolated run should validate the first affected modal test before restoring the full suite.
+
+
+## Follow-up: deterministic Mixed Recall regression start
+
+Run #615 passed all 9 Games hub tests and all 15 U3.2 lifecycle tests, then exposed one deterministic test setup issue in the existing Flashcards suite. The "Switching course remaps an open Mixed Recall setup..." test assumed the mock profile would initially be on English, but the inherited learning course can differ. The test now explicitly selects English and waits for the Mixed Recall control before clicking it.
+
+Restored the full Flashcards regression command (all 40 tests), the normal 15-minute timeout and standard branch concurrency group. Test fix: `f35ffda`; workflow restoration: `18d3b04`. Run #616 checks the focused test-fix commit; run #617 checks the complete regression pipeline. Preview remains withheld until run #617 passes.
