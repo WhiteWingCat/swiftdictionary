@@ -43,7 +43,11 @@
           "learning_text": "piece"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-01"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-02",
@@ -82,7 +86,11 @@
           "learning_text": "no article"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-02"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-03",
@@ -121,7 +129,11 @@
           "learning_text": "Two childrens are playing."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-03"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-04",
@@ -160,7 +172,11 @@
           "learning_text": "from"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-04"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-05",
@@ -199,7 +215,11 @@
           "learning_text": "owe"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-05"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-06",
@@ -238,7 +258,11 @@
           "learning_text": "played"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-06"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-b-001",
@@ -277,7 +301,11 @@
           "learning_text": "take"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-b-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-b-002",
@@ -316,7 +344,11 @@
           "learning_text": "be"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-b-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-b-003",
@@ -355,7 +387,11 @@
           "learning_text": "during"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-b-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-b-004",
@@ -394,7 +430,11 @@
           "learning_text": "had have"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-b-004"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-07",
@@ -433,7 +473,11 @@
           "learning_text": "Pass it now."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-07"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-08",
@@ -472,7 +516,11 @@
           "learning_text": "more short"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-08"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-09",
@@ -511,7 +559,11 @@
           "learning_text": "We visits the museum yesterday."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-09"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-10",
@@ -550,7 +602,11 @@
           "learning_text": "therefore"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-10"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-11",
@@ -589,7 +645,11 @@
           "learning_text": "I used walking here as a child."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-11"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-12",
@@ -628,7 +688,11 @@
           "learning_text": "whose"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-12"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-i-001",
@@ -667,7 +731,11 @@
           "learning_text": "Each of players are ready."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-i-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-i-002",
@@ -706,7 +774,11 @@
           "learning_text": "whereas"
         }
       ],
-      "correct_option_id": "c"
+      "correct_option_id": "c",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-i-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-i-003",
@@ -745,7 +817,11 @@
           "learning_text": "She said that she has busy."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-i-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-i-004",
@@ -784,7 +860,11 @@
           "learning_text": "is delivering"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-i-004"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-13",
@@ -823,7 +903,11 @@
           "learning_text": "carry on"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-13"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-14",
@@ -862,7 +946,11 @@
           "learning_text": "would stayed"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-14"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-15",
@@ -901,7 +989,11 @@
           "learning_text": "Neither of answers are correct."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-15"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-16",
@@ -940,7 +1032,11 @@
           "learning_text": "redundant"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-16"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-17",
@@ -979,7 +1075,11 @@
           "learning_text": "We recommend that he attended."
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-17"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-q-18",
@@ -1018,7 +1118,11 @@
           "learning_text": "as a result"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-q-18"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-a-001",
@@ -1057,7 +1161,11 @@
           "learning_text": "speculate"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-a-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-a-002",
@@ -1096,7 +1204,11 @@
           "learning_text": "superficial"
         }
       ],
-      "correct_option_id": "b"
+      "correct_option_id": "b",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-a-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-a-003",
@@ -1135,7 +1247,11 @@
           "learning_text": "euphemism"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-a-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-q-a-004",
@@ -1174,7 +1290,11 @@
           "learning_text": "recovery"
         }
       ],
-      "correct_option_id": "a"
+      "correct_option_id": "a",
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-q-a-004"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-01",
@@ -1195,7 +1315,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-01"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-02",
@@ -1216,7 +1340,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-02"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-03",
@@ -1237,7 +1365,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-03"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-04",
@@ -1258,7 +1390,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-04"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-05",
@@ -1279,7 +1415,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-05"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-06",
@@ -1300,7 +1440,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-06"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-07",
@@ -1321,7 +1465,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-07"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-08",
@@ -1342,7 +1490,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-08"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-09",
@@ -1363,7 +1515,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-09"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-10",
@@ -1384,7 +1540,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-10"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-11",
@@ -1405,7 +1565,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-11"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-12",
@@ -1426,7 +1590,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-12"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-13",
@@ -1447,7 +1615,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-13"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-14",
@@ -1468,7 +1640,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-14"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-15",
@@ -1489,7 +1665,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-15"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-16",
@@ -1510,7 +1690,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-16"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-17",
@@ -1531,7 +1715,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-17"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-18",
@@ -1552,7 +1740,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-18"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-19",
@@ -1573,7 +1765,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-19"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-20",
@@ -1594,7 +1790,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-20"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-21",
@@ -1615,7 +1815,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-21"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-22",
@@ -1636,7 +1840,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-22"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-23",
@@ -1657,7 +1865,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-23"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-24",
@@ -1678,7 +1890,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-24"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-25",
@@ -1699,7 +1915,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-25"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-26",
@@ -1720,7 +1940,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-26"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-27",
@@ -1741,7 +1965,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": false
+      "expected_boolean": false,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-27"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-28",
@@ -1762,7 +1990,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-28"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-29",
@@ -1783,7 +2015,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-29"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-t-30",
@@ -1804,7 +2040,11 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "expected_boolean": true
+      "expected_boolean": true,
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-t-30"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-01",
@@ -1827,7 +2067,11 @@
       },
       "accepted_answers": [
         "cat"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-01"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-02",
@@ -1850,7 +2094,11 @@
       },
       "accepted_answers": [
         "book"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-02"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-03",
@@ -1873,7 +2121,11 @@
       },
       "accepted_answers": [
         "water"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-03"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-04",
@@ -1896,7 +2148,11 @@
       },
       "accepted_answers": [
         "table"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-04"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-05",
@@ -1919,7 +2175,11 @@
       },
       "accepted_answers": [
         "friend"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-05"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-06",
@@ -1942,7 +2202,11 @@
       },
       "accepted_answers": [
         "morning"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-06"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-07",
@@ -1965,7 +2229,11 @@
       },
       "accepted_answers": [
         "school"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-07"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-08",
@@ -1988,7 +2256,11 @@
       },
       "accepted_answers": [
         "bridge"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-08"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-09",
@@ -2011,7 +2283,11 @@
       },
       "accepted_answers": [
         "kitchen"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-09"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-10",
@@ -2034,7 +2310,11 @@
       },
       "accepted_answers": [
         "butter"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-10"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-11",
@@ -2057,7 +2337,11 @@
       },
       "accepted_answers": [
         "careful"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-11"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-12",
@@ -2080,7 +2364,11 @@
       },
       "accepted_answers": [
         "decision"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-12"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-13",
@@ -2103,7 +2391,11 @@
       },
       "accepted_answers": [
         "environment"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-13"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-14",
@@ -2126,7 +2418,11 @@
       },
       "accepted_answers": [
         "improve"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-14"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-15",
@@ -2149,7 +2445,11 @@
       },
       "accepted_answers": [
         "knowledge"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-15"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-16",
@@ -2172,7 +2472,11 @@
       },
       "accepted_answers": [
         "necessary"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-16"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-17",
@@ -2195,7 +2499,11 @@
       },
       "accepted_answers": [
         "opportunity"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-17"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-18",
@@ -2218,7 +2526,11 @@
       },
       "accepted_answers": [
         "reliable"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-18"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-19",
@@ -2241,7 +2553,11 @@
       },
       "accepted_answers": [
         "successful"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-19"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-20",
@@ -2264,7 +2580,11 @@
       },
       "accepted_answers": [
         "communicate"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-20"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-21",
@@ -2287,7 +2607,11 @@
       },
       "accepted_answers": [
         "ambiguous"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-21"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-22",
@@ -2310,7 +2634,11 @@
       },
       "accepted_answers": [
         "consistent"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-22"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-23",
@@ -2333,7 +2661,11 @@
       },
       "accepted_answers": [
         "consequence"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-23"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-24",
@@ -2356,7 +2688,11 @@
       },
       "accepted_answers": [
         "distinguish"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-24"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-25",
@@ -2379,7 +2715,11 @@
       },
       "accepted_answers": [
         "entrepreneur"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-25"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-26",
@@ -2402,7 +2742,11 @@
       },
       "accepted_answers": [
         "inevitable"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-26"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-27",
@@ -2425,7 +2769,11 @@
       },
       "accepted_answers": [
         "misconception"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-27"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-28",
@@ -2448,7 +2796,11 @@
       },
       "accepted_answers": [
         "negotiate"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-28"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-29",
@@ -2471,7 +2823,11 @@
       },
       "accepted_answers": [
         "phenomenon"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-29"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-l-30",
@@ -2494,7 +2850,11 @@
       },
       "accepted_answers": [
         "sophisticated"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-l-30"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-01",
@@ -2517,7 +2877,11 @@
       },
       "accepted_answers": [
         "until"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-01"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-02",
@@ -2540,7 +2904,11 @@
       },
       "accepted_answers": [
         "on"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-02"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-03",
@@ -2563,7 +2931,11 @@
       },
       "accepted_answers": [
         "in"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-03"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-04",
@@ -2586,7 +2958,11 @@
       },
       "accepted_answers": [
         "are"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-04"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-05",
@@ -2609,7 +2985,11 @@
       },
       "accepted_answers": [
         "at"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-05"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-06",
@@ -2632,7 +3012,11 @@
       },
       "accepted_answers": [
         "since"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-06"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-b-001",
@@ -2655,7 +3039,11 @@
       },
       "accepted_answers": [
         "close"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-b-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-b-002",
@@ -2678,7 +3066,11 @@
       },
       "accepted_answers": [
         "full"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-b-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-b-003",
@@ -2701,7 +3093,11 @@
       },
       "accepted_answers": [
         "rains"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-b-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-b-004",
@@ -2724,7 +3120,11 @@
       },
       "accepted_answers": [
         "teacher"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-b-004"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-07",
@@ -2747,7 +3147,11 @@
       },
       "accepted_answers": [
         "to"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-07"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-08",
@@ -2770,7 +3174,11 @@
       },
       "accepted_answers": [
         "by"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-08"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-09",
@@ -2793,7 +3201,11 @@
       },
       "accepted_answers": [
         "had"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-09"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-10",
@@ -2816,7 +3228,11 @@
       },
       "accepted_answers": [
         "which"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-10"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-11",
@@ -2839,7 +3255,11 @@
       },
       "accepted_answers": [
         "support"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-11"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-12",
@@ -2862,7 +3282,11 @@
       },
       "accepted_answers": [
         "before"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-12"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-i-001",
@@ -2885,7 +3309,11 @@
       },
       "accepted_answers": [
         "had"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-i-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-i-002",
@@ -2908,7 +3336,11 @@
       },
       "accepted_answers": [
         "in"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-i-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-i-003",
@@ -2931,7 +3363,11 @@
       },
       "accepted_answers": [
         "to finish"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-i-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-i-004",
@@ -2954,7 +3390,11 @@
       },
       "accepted_answers": [
         "consuming"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-i-004"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-13",
@@ -2977,7 +3417,11 @@
       },
       "accepted_answers": [
         "would have"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-13"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-14",
@@ -3000,7 +3444,11 @@
       },
       "accepted_answers": [
         "remain"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-14"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-15",
@@ -3023,7 +3471,11 @@
       },
       "accepted_answers": [
         "than"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-15"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-16",
@@ -3046,7 +3498,11 @@
       },
       "accepted_answers": [
         "until"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-16"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-17",
@@ -3069,7 +3525,11 @@
       },
       "accepted_answers": [
         "but"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-17"
+      }
     },
     {
       "question_id": "et-en-en-native-zh-b-18",
@@ -3092,7 +3552,11 @@
       },
       "accepted_answers": [
         "without"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→zh",
+        "question_id": "et-en-zh-b-18"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-a-001",
@@ -3115,7 +3579,11 @@
       },
       "accepted_answers": [
         "comprehensive"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-a-001"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-a-002",
@@ -3138,7 +3606,11 @@
       },
       "accepted_answers": [
         "reliable"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-a-002"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-a-003",
@@ -3162,7 +3634,11 @@
       "accepted_answers": [
         "sceptical",
         "skeptical"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-a-003"
+      }
     },
     {
       "question_id": "et-en-en-native-ms-b-a-004",
@@ -3185,7 +3661,11 @@
       },
       "accepted_answers": [
         "coherent"
-      ]
+      ],
+      "adapted_from": {
+        "pair": "en→ms",
+        "question_id": "et-en-ms-b-a-004"
+      }
     }
   ]
 }
