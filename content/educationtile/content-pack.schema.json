@@ -187,16 +187,6 @@
                 "accepted_answers"
               ]
             }
-          },
-          {
-            "if": {
-              "properties": {
-                "learning_language_code": {
-                  "const": "same"
-                }
-              }
-            },
-            "then": {}
           }
         ]
       }
