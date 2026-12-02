@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 has nine 120-question packs (1,080 total) loaded into the isolated staging preview; all remain `status='preview'`, `review_status='pending'` and unapproved. The owner has confirmed the staging game is playable and has supplied a second Games hub feedback pass. Latest UI refinements are implemented on `u3.3-phase-4-content-pipeline`: vertical Flashcards/EducationTile stack, Recent Games below both, modal Flashcards setup/Weak Memory, clickable How to play icons, arrow-controlled difficulty chooser, one-field L input, compact Q answer grid, ten-step Recent Games gradient and visual-only allowance styling. The runtime cache is synchronized at Games `3.3.0-p23` and feature-loader `3.2.1-p20`; Cloudflare Pages deployed application commit `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`. Current PR head is `53373de75ca4cb15aacc64c20220b749c582f400`, PR #29 draft/open. Regression source was updated, but no fresh green run was returned for the current head. Owner hard-refresh and manual preview verification remain outstanding. Phase 5 authenticated staging/accessibility checks and human linguistic/pedagogical review remain release-validation items. Production, `main` and Production Cloudflare Pages remain untouched.
+**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 has nine 120-question packs (1,080 total) loaded into the isolated staging preview; all remain `status='preview'`, `review_status='pending'` and unapproved. The owner has confirmed the staging game is playable and has supplied a second Games hub feedback pass. Latest UI refinements are implemented on `u3.3-phase-4-content-pipeline`: vertical Flashcards/EducationTile stack, Recent Games below both, modal Flashcards setup/Weak Memory, clickable How to play icons, arrow-controlled difficulty chooser, one-field L input, compact Q answer grid, ten-step Recent Games gradient and visual-only allowance styling. The runtime cache is synchronized at Games `3.3.0-p23` and feature-loader `3.2.1-p21`; Cloudflare Pages deployed application commit `964d6dad79299be21304f1d61c93641eba1938a5`. Current PR head is `4f4d21d3135a5ecaa76f73c0413c59061508a6bd`, PR #29 draft/open. Regression source was updated, but no fresh green run was returned for the current head. Owner hard-refresh and manual preview verification remain outstanding. Phase 5 authenticated staging/accessibility checks and human linguistic/pedagogical review remain release-validation items. Production, `main` and Production Cloudflare Pages remain untouched.
 
 ## 1. Release placement and identity
 
@@ -871,10 +871,22 @@ Frontend animation execution is independent of whether the selected Supabase pro
 - Daily allowance is a non-interactive visual display with dark-purple fill and pink outline.
 
 ### Deployment, testing and remaining gates
-- Cloudflare Pages deployed application commit `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
-- Latest branch head at this checkpoint: `53373de75ca4cb15aacc64c20220b749c582f400`; PR #29 remains draft/open.
+- Cloudflare Pages deployed application commit `964d6dad79299be21304f1d61c93641eba1938a5`; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
+- Latest branch head at this checkpoint: `4f4d21d3135a5ecaa76f73c0413c59061508a6bd`; PR #29 remains draft/open.
 - Updated browser/runtime tests cover the new layout, modal, help dialogs, difficulty navigation, single-field L input, compact Q options and active transitions. A fresh green CI result for the current head has not been obtained; do not treat tests as passed.
 - No new Supabase migration/data write was needed. All 1,080 staging questions remain pending human review. Production and `main` are untouched.
 - Next: obtain green regression evidence, then owner hard-refresh and verify the deployed preview on desktop/mobile; continue human content review and accessibility validation before any release gate.
 
 Archive: `docs/conversation-archive/2026-12-02-u3-3-second-games-hub-feedback-pass.md`.
+
+
+### Flashcards modal prompt styling follow-up
+
+The Flashcards setup/review/result overlay root is shared under `document.body`, outside the Games modal. A final UI review identified that styling only modal descendants would not reach those prompts and could leave their z-index below the Games modal. The runtime now toggles a modal-active body class, raises the shared overlay above the Games modal and applies matching dark-purple/pink panel and button styles to setup, review and result prompts.
+
+- Runtime/loader cache: `3.3.0-p24` / `3.2.1-p21`.
+- Cloudflare Pages deployed commit: `964d6dad79299be21304f1d61c93641eba1938a5`.
+- Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
+- Immutable preview: https://c9148452.swiftdictionary.pages.dev.
+- Current PR head: `4f4d21d3135a5ecaa76f73c0413c59061508a6bd`.
+- Fresh green browser/runtime CI is still outstanding.
