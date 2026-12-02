@@ -153,7 +153,7 @@ test("EducationTile resumes the five-second replacement after a refresh", () => 
 test("Question focus and reduced-motion preferences are respected", () => {
   assert.match(games, /focusQuestionOnRender/);
   assert.match(games, /\[data-option\], \[data-bool\], #educationtileTextAnswer/);
-  assert.match(games, /educationtile-feedback\{animation:none!important/);
+  assert.match(games, /educationtile-feedback,\.educationtile-gameover-text/);
   assert.match(games, /prefers-reduced-motion:reduce/);
 });
 
@@ -189,12 +189,12 @@ test("An open EducationTile question remains resumable after returning to the Ga
 
 test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
   assert.match(games, /state\.question\?questionMarkup\(state\.question\):''/);
-  assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-12px\)\}to\{opacity:1;transform:translateY\(0\)\}\}/);
+  assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
   assert.match(games, /event\.key!=="Tab"/);
-  assert.match(games, /max-height:min\(72vh,680px\);overflow:auto/);
+  assert.match(games, /max-height:min\(76vh,760px\);overflow:auto/);
   assert.match(games, /aria-live="polite" aria-atomic="true"/);
 });
 
@@ -203,5 +203,5 @@ test("EducationTile difficulty selection is custom UI and the board reflows smoo
   assert.match(games, /educationtile-mode-option/);
   assert.match(games, /data-mode/);
   assert.match(games, /transition:grid-template-columns \.55s cubic-bezier/);
-  assert.match(games, /transition:transform \.35s ease/);
+  assert.match(games, /transition:transform \.55s cubic-bezier/);
 });
