@@ -4,7 +4,7 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",flashcardsExpanded:false,introPlaying:false,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
+const state={view:"hub",overview:null,recent:[],session:null,question:null,busy:false,notice:"",mode:"beginner",flashcardsExpanded:false,flashcardsModalOpen:false,introPlaying:false,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
 const esc=v=>String(v??"").replace(/\{\{\s*blank\s*\}\}/gi,"_______").replace(/＿/g,"_______").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -89,9 +89,9 @@ async function showFlashcards(){
  page.append(overlay);document.body.classList.add("games-flashcards-active");
  const content=overlay.querySelector(".games-flashcards-dialog-content");
  content.appendChild(app);app.hidden=false;app.style.display="";
- state.flashcardsExpanded=false;state.view="hub";
+ state.flashcardsExpanded=false;state.flashcardsModalOpen=true;state.view="hub";
  await originalInitialise?.();window.SwiftDictionaryFlashcards?.activate?.();
- const close=()=>{originalDeactivate?.();document.body.classList.remove("games-flashcards-active");overlay.remove();app.hidden=true;page.appendChild(app);const h=$("#flashcardsHeading");if(h)h.textContent="Games";renderHub();hub.querySelector('[data-action="flashcards"]')?.focus();};
+ const close=()=>{originalDeactivate?.();state.flashcardsModalOpen=false;document.body.classList.remove("games-flashcards-active");overlay.remove();app.hidden=true;page.appendChild(app);const h=$("#flashcardsHeading");if(h)h.textContent="Games";renderHub();hub.querySelector('[data-action="flashcards"]')?.focus();};
  overlay.querySelector("[data-close]").addEventListener("click",close);
  focusDialog(overlay,close);
 }
@@ -429,7 +429,7 @@ async function openReview(id,fromDashboard=false){
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){
  const api=window.SwiftDictionaryFlashcards;
- api.activate=()=>{if(state.flashcardsExpanded)originalActivate?.();};
+ api.activate=()=>{originalActivate?.();};
  const originalReviewGame=api.reviewGame;
  api.reviewGame=async(sessionId)=>{originalActivate?.();return originalReviewGame?.(sessionId);};
  const originalOpenReviewFromDashboard=api.openReviewFromDashboard;
@@ -439,7 +439,7 @@ if(window.SwiftDictionaryFlashcards){
 window.SwiftDictionaryGames=Object.freeze({
  refresh:loadHub,
  refreshForPreferences:async()=>{
-  if(state.flashcardsExpanded){
+  if(state.flashcardsModalOpen||state.flashcardsExpanded){
    await originalInitialise?.();
    originalActivate?.();
    return;
