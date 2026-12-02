@@ -24,3 +24,10 @@ No merge to `main`, Production Pages change, Production Supabase operation or Pr
 Run #602 passed all 9 Games hub browser tests and all 15 U3.2 feature lifecycle tests. The existing Flashcards suite did not complete: its first 25 of 40 tests each hit the 30-second Playwright timeout, and the 15-minute workflow job limit cancelled the run. No Flashcards regression pass is claimed.
 
 Added temporary logging and six-second readiness bounds to the shared `openMockFlashcards()` helper, and temporarily narrowed the workflow to the first Flashcards test to isolate the shared setup issue. Commits: `5674c15` (test diagnostics) and `d62adae` (workflow isolation). Runs #603 and #604 were triggered separately; #604 is queued behind #603 by branch concurrency. After diagnosis, restore the full 40-test suite and normal timeout before any readiness claim.
+
+ 
+## Flashcards regression root cause and full-suite rerun — 2026-12-02
+
+The diagnostic isolated two stale test selectors caused by the U3.3 Games modal relocation: the translation selector remains in the global course controls, not inside the modal, and the app-root visibility assertion should not assume the old modal descendant structure. Both selectors were corrected.
+
+Run #609 passed all 9 Games hub browser tests, all 15 U3.2 lifecycle tests, and the isolated Flashcards schedule test. Temporary diagnostic logging was removed and the full 40-test Flashcards regression was restored, together with the standard 15-minute workflow timeout and concurrency group. Full combined run #611 is in progress; readiness still requires its success and a confirmed Pages preview deployment for the tested commit.
