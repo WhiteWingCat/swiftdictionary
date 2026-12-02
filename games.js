@@ -29,7 +29,7 @@ function focusDialog(overlay,onEscape){
 // Feedback remains visible for five seconds, followed by a 520ms exit. Keep the correct tile green for five full seconds after the board returns.
 const ANSWER_REVEAL_MS=5000;
 const QUESTION_EXIT_MS=520;
-const REPLACEMENT_VISIBLE_MS=10670;
+const REPLACEMENT_VISIBLE_MS=11520;
 const styles=[
 "#gamesHub{display:grid;gap:18px}#gamesHub[hidden]{display:none!important}",
 ".games-hero,.games-card,.games-recent{border:1px solid #74518c;border-radius:18px;background:radial-gradient(circle at 90% 0,rgba(244,114,182,.15),transparent 40%),linear-gradient(135deg,#30213d,#211e37 60%,#292047);box-shadow:0 12px 26px #0004}",
