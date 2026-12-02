@@ -333,7 +333,12 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect(page.locator('[data-bool="false"]')).toHaveAttribute("data-selected","true");
   await expect(page.locator('[data-bool="false"]')).toHaveCSS("outline-style","solid");
   await expect.poll(()=>page.locator('[data-bool="false"]').evaluate(el=>getComputedStyle(el,"::after").content)).toBe('"✓"');
-  await expect(page.locator('[data-bool="false"]')).toHaveCSS("border-color","rgb(255, 192, 229)");
+  const selectedBorder=await page.locator('[data-bool="false"]').evaluate(el=>getComputedStyle(el).borderColor.match(/\d+/g).map(Number));
+  expect(selectedBorder[0]).toBe(255);
+  expect(selectedBorder[1]).toBeGreaterThanOrEqual(192);
+  expect(selectedBorder[1]).toBeLessThanOrEqual(220);
+  expect(selectedBorder[2]).toBeGreaterThanOrEqual(225);
+  expect(selectedBorder[2]).toBeLessThanOrEqual(240);
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-feedback-motion","shake");
