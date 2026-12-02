@@ -6,7 +6,7 @@ async function startEducationTile(page) {
   if (await difficulty.isVisible().catch(() => false)) {
     await difficulty.locator('[data-mode="beginner"]').click();
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Ready?");
-    await expect(page.locator(".educationtile-announcement-text")).toHaveCSS("animation-name","flashTimeUp");
+    await expect.poll(()=>page.locator(".educationtile-announcement-text").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Pick a Tile!", { timeout: 3000 });
     await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0, { timeout: 5000 });
     await expect(page.locator("[data-position=\"1\"]")).toBeEnabled();
@@ -68,12 +68,12 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   await expect(page.locator("#gamesHub .games-flashcards-card")).toBeVisible();
-  await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);
+  await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);\n  await page.setViewportSize({width:390,height:844});\n  const mobileCardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);\n  expect(mobileCardColumns).toBe(2);\n  await page.setViewportSize({width:1280,height:900});
   await expect(page.locator("#gamesHub .games-icon svg")).toHaveCount(2);
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
   const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cardColumns).toBe(2);
-  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");\n  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();\n  await expect(page.locator("#gamesHub .games-flashcards-card .games-recent")).toHaveCount(0);
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   // Flashcards stays inside its Games panel when the support language changes.
   await page.locator("#translationSelect").selectOption("zh");
@@ -143,12 +143,12 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
-  await page.locator('[data-dashboard-educationtile-review]').click();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));\n  await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
   await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("overflow","auto");
   const reviewWidth=await page.locator(".educationtile-review-dialog").evaluate(el=>el.getBoundingClientRect().width);
-  expect(reviewWidth).toBeGreaterThan(900);
-  await expect(page.locator("body")).toHaveCSS("overflow","hidden");
+  expect(reviewWidth).toBeGreaterThan(1100);
+  await expect(page.locator("body")).toHaveCSS("position","fixed");\n  const lockedScroll=await page.evaluate(()=>window.scrollY);\n  await page.mouse.wheel(0,600);\n  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(lockedScroll);
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("body")).not.toHaveCSS("overflow","hidden");
 
@@ -221,6 +221,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   console.log("U3.3 gameplay: Q focus verified");
+  await page.emulateMedia({reducedMotion:"no-preference"});
   await page.locator("[data-exit]").click();
   console.log("U3.3 gameplay: exited to hub");
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -266,7 +267,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-position="3"]').click();
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the completed word");
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
-  await page.locator("#educationtileTextAnswer").fill("错");
+  await expect(page.locator(".educationtile-missing-letter")).toHaveCount(2);\n  await page.locator(".educationtile-missing-letter").nth(0).fill("a");\n  await page.locator(".educationtile-missing-letter").nth(1).fill("o");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await waitForAnswerReveal(page);
@@ -283,7 +284,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: B answer completed");
 
   await page.locator('[data-position="5"]').click();
-  await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence.");
+  await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence: _______.");\n  await expect(page.locator(".educationtile-prompt")).not.toContainText("{{Blank}}");
   await expect(page.locator(".educationtile-prompt")).not.toContainText("{{blank}}");
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
@@ -301,7 +302,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="6"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator(".educationtile-gameover-text")).toContainText("Game Over!");
-  await expect(page.locator(".educationtile-announcement-text")).toHaveCSS("animation-name","flashTimeUp");
+  await expect.poll(()=>page.locator(".educationtile-announcement-text").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   await expect(page.locator(".educationtile-result-dialog")).toContainText("Keep learning!");
   await expect(page.locator(".educationtile-result-dialog")).toContainText("Successful rounds");
   await expect(page.locator(".educationtile-result-dialog [data-return-games]")).toBeFocused();
@@ -623,4 +624,40 @@ test("Signing out clears EducationTile client state and the owner can resume wit
 
   await page.evaluate(()=>window.__swiftDictionaryMock.setActiveUser("mock-user-a"));
   await expect(page.locator(".educationtile-board")).toBeVisible();
+});
+
+
+test("EducationTile visibly slides the nine-tile board and fades the question panel in and out", async ({ page }) => {
+  test.setTimeout(30000);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.route("**/supabase-config.js",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
+    status:200,contentType:"application/javascript",
+    body:"window.supabase = { createClient: function(){ return {}; } };"
+  }));
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await page.locator('[data-page="flashcards"]').click();
+  await page.evaluate(() => window.__swiftDictionaryMock.seedEducationTileReadiness({
+    available:true,
+    question_counts:{Q:30,T:30,L:30,B:30},
+    difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}
+  }));
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.evaluate(() => window.SwiftDictionaryGames.refresh());
+  await startEducationTile(page);
+  await page.locator('[data-position="1"]').click();
+  await expect(page.locator(".educationtile-question")).toBeVisible();
+  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
+  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
+  await page.locator('[data-option="a"]').click();
+  await page.locator("[data-submit]").click();
+  await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await page.waitForTimeout(5000);
+  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
+  await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});
+  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
 });

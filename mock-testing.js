@@ -453,8 +453,8 @@
       const tile=session?.tiles?.find(row=>Number(row.position)===Number(args.p_position));
       if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
       const questionType=tile.tile_type==="R"?"B":tile.tile_type;
-      const question={question_type:questionType,prompt:({Q:"Choose the correct answer.",T:"The sky is blue.",L:"Complete the missing character.",B:"Complete the sentence."})[questionType],hint:"Mock question for frontend testing.",explanation:"This explanation is shown only in isolated mock mode.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
-      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"}];question.correct_answer=({Q:"Correct answer",T:"True",L:"好",B:"word"})[questionType];
+      const question={question_type:questionType,prompt:({Q:"Choose the correct answer.",T:"The sky is blue.",L:"Complete the English word: w＿t＿r (a liquid you drink).",B:"Complete the sentence: {{Blank}}."})[questionType],hint:"Mock question for frontend testing.",explanation:"This explanation is shown only in isolated mock mode.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
+      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"}];question.correct_answer=({Q:"Correct answer",T:"True",L:"water",B:"word"})[questionType];
       tile.state="question_open";tile.attempt_token=question.attempt_token;tile.question=clone(question);session.current_question=clone(question);persist(db);
       return {data:question,error:null};
     }
@@ -464,7 +464,7 @@
       const question=tile?.question;
       if(!session||!tile||tile.state!=="question_open"||tile.attempt_token!==args.p_attempt_token)return {data:null,error:error("Mock EducationTile attempt is stale.")};
       const answer=args.p_answer||{};
-      const correct=question.question_type==="Q"?answer.option_id==="a":question.question_type==="T"?answer.value===true:question.question_type==="L"?answer.text==="好":answer.text==="word";
+      const correct=question.question_type==="Q"?answer.option_id==="a":question.question_type==="T"?answer.value===true:question.question_type==="L"?answer.text==="water":answer.text==="word";
       if(correct)session.successful_rounds+=1;else session.mistake_count+=1;
       tile.state=correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=now();delete tile.question;delete tile.attempt_token;
       session.current_question=null;

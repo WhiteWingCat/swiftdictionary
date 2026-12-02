@@ -1049,7 +1049,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p13"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p14"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -2958,7 +2958,7 @@
         const game=row.game==="educationtile"?"EducationTile":"Flashcards";
         const difficulty=modeLabelForDashboard(row.difficulty||row.mode);
         const mode=modeLabelForDashboard(row.mode);
-        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—")+" · Played: "+dateTimeLabel(at),at,sessionId:row.session_id||row.id,status:row.status});
+        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · "+(row.game==="educationtile"?"Difficulty / mode: "+(mode||"—"):"Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—")),at,sessionId:row.session_id||row.id,status:row.status});
       }
       const renderGroup=(key,title,icon,empty)=>{
         const items=groups[key].sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0));
@@ -2969,7 +2969,7 @@
           else if(item.type==="Quiz"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-daily-quiz-review="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review answers","查看答案"))+'</button>';
           else if(item.type==="Games"&&item.game==="educationtile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-educationtile-review="'+escapeHTML(item.sessionId)+'">Review game</button>';
           else if(item.type==="Games"&&item.game!=="educationtile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-flashcard-review-game="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review game","查看游戏"))+'</button>';
-          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.gameName||item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+' · '+escapeHTML(timeLabel(item.at))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
+          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.gameName||item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+(item.type==="Games"?" · Played: "+escapeHTML(dateTimeLabel(item.at)):" · "+escapeHTML(timeLabel(item.at)))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
         }).join(""):'<p class="muted-note dashboard-history-empty">'+empty+'</p>';
         return '<section class="dashboard-history-group dashboard-history-'+key+'"><header><span class="dashboard-history-group-icon" aria-hidden="true">'+icon+'</span><div><h4>'+title+'</h4><p>'+items.length+' '+(items.length===1?"activity":"activities")+'</p></div></header><div class="dashboard-history-group-items">'+content+'</div></section>';
       };
