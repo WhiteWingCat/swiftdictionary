@@ -454,7 +454,7 @@
       if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
       const questionType=tile.tile_type==="R"?"B":tile.tile_type;
       const question={question_type:questionType,prompt:({Q:"Choose the correct answer.",T:"The sky is blue.",L:"Complete the missing character.",B:"Complete the sentence."})[questionType],hint:"Mock question for frontend testing.",explanation:"This explanation is shown only in isolated mock mode.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
-      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"}];
+      if(questionType==="Q")question.options=[{id:"a",text:"Correct answer"},{id:"b",text:"Incorrect answer"}];question.correct_answer=({Q:"Correct answer",T:"True",L:"好",B:"word"})[questionType];
       tile.state="question_open";tile.attempt_token=question.attempt_token;tile.question=clone(question);session.current_question=clone(question);persist(db);
       return {data:question,error:null};
     }
@@ -471,7 +471,7 @@
       const status=session.successful_rounds>=session.target_rounds?"won":session.mistake_count>=5?"lost":"active";
       if(status!=="active"){session.status=status;session.completed_at=now();session.ended_at=session.completed_at;}
       persist(db);
-      return {data:{is_correct:correct,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,status,explanation:"Mock answer feedback."},error:null};
+      return {data:{is_correct:correct,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,status,explanation:"Mock answer feedback.",correct_answer:question.correct_answer},error:null};
     }
     if (name==="replace_my_educationtile_tile") {
       const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
