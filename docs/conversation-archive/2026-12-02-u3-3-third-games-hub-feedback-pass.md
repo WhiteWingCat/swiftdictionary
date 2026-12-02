@@ -50,9 +50,9 @@ The owner supplied twelve follow-up requirements after testing the latest U3.3 s
 
 ## Cache and testing
 
-- Games runtime: `3.3.0-p27`
-- Flashcards runtime: `3.2.1-p8`
-- Feature loader: `3.2.1-p25`
+- Games runtime: `3.3.0-p33`
+- Flashcards runtime: `3.2.1-p11`
+- Feature loader: `3.2.1-p33`
 - Daily Learning stylesheet: `3.1.0-p4`
 - The feature loader's lesson-typing cache key was also synchronized to `3.1.0-p4` after the build-routing regression exposed a stale source reference.
 - Updated Node runtime assertions, Cloudflare build-routing checks and Playwright browser coverage for selected Q/T answers, compact Q layout, complete-word L input, tile entrance/feedback markers, vertical Games cards, modal-to-page Flashcards handoff, and Dashboard analytics.
@@ -65,3 +65,20 @@ The owner supplied twelve follow-up requirements after testing the latest U3.3 s
 - No `main` merge, Production Supabase migration, or Production deployment is included.
 - All 1,080 EducationTile staging preview questions remain `status='preview'`, `review_status='pending'`.
 - Owner must verify the latest staging preview after the current Pages deployment completes, especially the Flashcards picker-to-game-page handoff and the EducationTile green/red/replacement tile motion.
+
+
+## Follow-up corrections after staging verification
+
+The owner subsequently reported that some Q/T selections still appeared unselected, the nine-tile board entrance remained invisible, and the requested green/red/replacement motion was not reliably visible. The correction pass found the concrete Q/T issue: a later `#gamesHub .educationtile-answer button` rule had higher specificity than the selected-state rule. A final ID-scoped selected selector now overrides it.
+
+Tile entrance and feedback were made deterministic through direct Web Animations API calls on the board frame and each tile, rather than depending only on CSS classes. The board and tiles carry motion markers for regression coverage. Correct feedback uses a pop/bounce, incorrect feedback uses a shake, and a replaced green tile uses a second pop. Reduced-motion mode still has a short opacity/scale response.
+
+The L question continues to use one input but explicitly accepts the complete word; the staging question bank's accepted answers were inspected and contain complete-word values. The browser test now submits a full-word correct answer. Dashboard Analytics wording now explicitly distinguishes aggregated EducationTile performance from Daily History's chronological activity list. Recent Games keeps the course/translation pair and uses a darker, less saturated ten-step gradient.
+
+Flashcards' mode picker, setup and Weak Memory prompts now have visible localized headings/descriptions. The Weak Memory detail panel, its tabs/list controls and Dashboard entry have the dark-purple/pink styling. Starting a Flashcards challenge moves the game out of the picker prompt onto the dedicated Flashcards page. The in-game memory card and controls use the Games palette. Games/Flashcards banner typography was aligned to the Lessons banner scale.
+
+The latest runtime cache chain is Games `3.3.0-p33`, Flashcards `3.2.1-p11`, feature-loader `3.2.1-p33`; Daily Learning stylesheet remains `3.1.0-p4`. The style node for Flashcards is versioned so new theme rules are not skipped if an older Flashcards style node already exists in the same page.
+
+Cloudflare Pages deployed commit `b005444b9168aee56df838e89c82c7414d492930`: branch preview https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/, immutable preview https://840d3820.swiftdictionary.pages.dev.
+
+A prior Playwright run on the pre-correction test commit had two test expectation failures: the test expected “complete word” while the interface copy says “entire word”, and the test expected English-only Flashcards headings while the test's course was Chinese. Both assertions have been corrected to check the actual full-word instruction and accept localized Flashcards labels. The latest run for the corrected tests is still in progress; no green suite is claimed yet. No new Supabase migration was required; the course/translation metadata migration remains applied to staging only. Production, `main`, and production Supabase remain untouched.
