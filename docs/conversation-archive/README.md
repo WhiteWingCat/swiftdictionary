@@ -412,3 +412,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-02 — U3.3 Phase 4 active-game permission hotfix
 
 - [Active-game RPC permission hotfix](2026-12-02-u3-3-phase4-wrapper-permission-hotfix.md) — fixes the authenticated wrapper's missing EXECUTE permission on its private implementation; records staging-only migration, privilege verification, authenticated-role smoke test and outstanding owner browser confirmation.
+
+
+## 2026-12-02 — U3.3 Phase 4 staging preview playability
+
+- [Staging preview playability](2026-12-02-u3-3-phase4-preview-playability.md) — explains why the pending preview bank was gated and records the staging-only fix without approving draft content.
