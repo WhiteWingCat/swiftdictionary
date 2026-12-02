@@ -194,6 +194,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
+  const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
   expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
   console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
@@ -214,6 +215,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.keyboard.press("Enter");
   console.log("U3.3 gameplay: Q answer submitted by keyboard");
   await expect(page.locator(".educationtile-feedback.correct")).toBeVisible();
+  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-question")).toBeFocused();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await waitForAnswerReveal(page);
@@ -232,14 +234,17 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-bool="false"]').click();
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
   await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
+  await expect(page.locator(".educationtile-hint")).toContainText("Mock answer feedback.");
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: T answer completed");
 
   await page.locator('[data-position="3"]').click();
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the completed word");
+  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
   await page.locator("#educationtileTextAnswer").fill("错");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
