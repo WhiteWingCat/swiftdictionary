@@ -271,8 +271,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p12"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p12";
+    if(document.getElementById("flashcardsStyles-p13"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p13";
     node.textContent=`
       #flashcardsPage .flash-home{display:grid;gap:20px}
       #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
