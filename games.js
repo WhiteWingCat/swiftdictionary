@@ -153,7 +153,7 @@ function renderHub(){
  '<section class="games-recent"><h3>Recent Games</h3><div class="games-recent-list">'+(state.recent.length?state.recent.map(x=>'<article class="games-recent-row"><div><strong>'+(x.game==="educationtile"?"EducationTile":"Flashcards")+' · '+esc(modeLabel(x.mode))+'</strong><small>'+esc(x.completed_at||x.started_at||"")+' · '+esc(x.rounds??0)+' rounds · '+esc(x.status)+'</small></div>'+(x.game==="educationtile"?'<button type="button" class="games-action" data-review="'+esc(x.session_id)+'">Review</button>':'<button type="button" class="games-action" data-flashcard-review="'+esc(x.session_id)+'">Review</button>')+'</article>').join(""):'<p class="educationtile-status">Completed games will appear here.</p>')+'</div></section>';
  const mount=hub.querySelector("#gamesFlashcardsMount");
  if(mount){mount.hidden=!state.flashcardsExpanded;mount.appendChild(app);app.hidden=false;app.style.display="";}
- hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",()=>{if(state.flashcardsExpanded){state.flashcardsExpanded=false;originalDeactivate?.();renderHub();}else void showFlashcards();});
+ hub.querySelector('[data-action="flashcards"]')?.addEventListener("click",()=>{if(state.flashcardsExpanded){state.flashcardsExpanded=false;originalDeactivate?.();const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";renderHub();}else void showFlashcards();});
  hub.querySelectorAll("[data-flashcard-review]").forEach(b=>b.addEventListener("click",async()=>{await showFlashcards();await window.SwiftDictionaryFlashcards?.reviewGame?.(b.dataset.flashcardReview);}));
  hub.querySelector('[data-action="educationtile"]')?.addEventListener("click",()=>{if(state.session){enterActiveSession(state.session);return;}openDifficultyDialog();});
  hub.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>openReview(b.dataset.review)));
@@ -179,7 +179,7 @@ async function startGame(mode){
  if(state.busy)return;
  const accountId=activeUserId();
  if(!accountId||!educationtileReady(mode)){state.notice="EducationTile is not ready for this course, translation and difficulty yet.";renderHub();return;}
- state.busy=true;state.notice="";renderHub();
+ state.flashcardsExpanded=false;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";state.busy=true;state.notice="";renderHub();
  try{
   const flashcardsApi=window.SwiftDictionaryFlashcards;
   if(flashcardsApi?.abandonActiveGame){
