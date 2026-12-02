@@ -87,9 +87,9 @@ Important implementation commits include:
 
 - Application branch: `u3.3-phase-4-content-pipeline`
 - PR: #29, draft/open
-- Current branch head: `53373de75ca4cb15aacc64c20220b749c582f400`
-- Latest deployed runtime commit: `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`
-- Runtime/loader cache revisions: `3.3.0-p23` / `3.2.1-p20`
+- Current branch head: `4f4d21d3135a5ecaa76f73c0413c59061508a6bd`
+- Latest deployed runtime commit: `964d6dad79299be21304f1d61c93641eba1938a5`
+- Runtime/loader cache revisions: `3.3.0-p24` / `3.2.1-p21`
 - Staging Supabase project: `ivatvkfrtifgfheeaelj`
 - Next action: obtain a fresh green regression run, then owner hard-refresh and test the deployed branch preview. Keep all changes isolated from Production and `main`.
 
