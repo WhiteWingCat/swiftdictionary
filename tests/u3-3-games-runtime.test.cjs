@@ -402,3 +402,23 @@ test("Dashboard EducationTile analytics are distinct from chronological Daily Hi
 test("Dashboard Games history uses the supported recent-games limit", () => {
   assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
 });
+
+
+test("Flashcards session fixes preserve completion feedback and return to the Games hub", () => {
+  assert.match(flashcards, /overlayRoot\.hidden=false;\s*overlayRoot\.innerHTML=.*Time's Up!/s);
+  assert.match(flashcards, /SwiftDictionaryGames\?\.returnToGames/);
+  assert.match(games, /returnToGames:async/);
+  assert.match(games, /document\.getElementById\("gamesFlashcardsDialog"\)\?\.remove\(\)/);
+  assert.match(flashcards, /swift-games-history-updated/);
+  assert.match(games, /get_my_games_recent/);
+});
+
+test("Games prompts use custom scrolling and show a loading prompt for both games", () => {
+  assert.match(games, /games-session-loading/);
+  assert.match(games, /showSessionLoading\("EducationTile"\)/);
+  assert.match(games, /Preparing your \"\+gameName\+\" session/);
+  assert.match(flashcards, /showSessionLoading\?\.\("Flashcards"\)/);
+  assert.match(games, /scrollbar-color:#bd70b8/);
+  assert.match(games, /width:min\(850px,100%\)!important/);
+  assert.match(games, /\.games-flashcards-dialog \.flash-banner\{display:none!important\}/);
+});
