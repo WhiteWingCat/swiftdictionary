@@ -257,10 +257,10 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="5"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: R answer completed");
-  await expect(page.locator(".educationtile-feedback.incorrect")).toHaveCSS("animation-name","none");
 
   await page.locator('[data-position="6"]').click();
   await expect(page.locator('[data-option="a"]')).toBeVisible();
@@ -459,9 +459,9 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   await expect(page.locator(".educationtile-board-frame")).toBeVisible();
   await expect(page.locator(".educationtile-tile")).toHaveCount(9);
 
-  const hubBox=await page.locator("#gamesHub").boundingBox();
   const boardBefore=await page.locator(".educationtile-board").boundingBox();
-  expect(Math.abs((boardBefore.x+boardBefore.width/2)-(hubBox.x+hubBox.width/2))).toBeLessThan(2);
+  const viewportCenter=await page.evaluate(()=>window.innerWidth/2);
+  expect(Math.abs((boardBefore.x+boardBefore.width/2)-viewportCenter)).toBeLessThan(2);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-in");
