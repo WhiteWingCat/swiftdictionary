@@ -447,3 +447,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [Sixth Games feedback pass](2026-12-02-u3-3-sixth-games-feedback-pass.md) — fixes the hidden Flashcards historical-review overlay, restores the Recall modal background with a body-level overlay selector, verifies EducationTile readiness/start RPC in staging, and adds a Games-only staging test allowance. Full latest browser CI was pending at archive time; preview not yet cleared for owner retesting.
 
 - [2026-12-02 — U3.3 browser regression selector correction](2026-12-02-u3-3-browser-regression-selector-correction.md) — fixes the ambiguous Recent Games Playwright locator discovered in run #599; run #600 is pending full browser regression.
+
+- [2026-12-02 — U3.3 Recent Games browser-test timeout investigation](2026-12-02-u3-3-recent-games-timeout-investigation.md) — run #600 passed 8/9 Games hub tests; added test checkpoints and a longer diagnostic timeout before rerunning.
