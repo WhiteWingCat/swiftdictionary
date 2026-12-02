@@ -172,7 +172,7 @@ async function playStartSequence(){
  const overlay=document.createElement("div");overlay.className="educationtile-gameover-backdrop";overlay.setAttribute("role","status");overlay.setAttribute("aria-live","assertive");
  const text=overlay.appendChild(document.createElement("div"));text.className="educationtile-gameover-text";
  document.body.append(overlay);
- for(const label of ["Ready?","Pick a Tile!"]){text.innerHTML=label;await delay(850);}
+ for(const label of ["Ready?","Pick a Tile!"]){text.classList.remove("educationtile-gameover-text");void text.offsetWidth;text.classList.add("educationtile-gameover-text");text.textContent=label;await delay(850);}
  overlay.remove();
 }
 async function startGame(mode){
