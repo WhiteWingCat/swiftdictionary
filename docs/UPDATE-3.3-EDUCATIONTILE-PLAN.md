@@ -1,7 +1,7 @@
 # Update 3.3 — EducationTile Plan
 
 **Date:** 2026-12-01  
-**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 content-pipeline tooling and source-inventory assessment have started on `u3.3-phase-4-content-pipeline` (current work branch; no content is approved or imported). The approved EducationTile question bank remains empty, so EducationTile stays gated. Phase 5 authenticated staging JWT/API gameplay and manual assistive-technology verification remain release-validation items: no safe synthetic sign-in/token path is available through the current tools, and no staging preview has been authorized. Production, `main`, Cloudflare Pages and deployment remain untouched.
+**Status:** Phase 0 assessment, Phase 1 architecture, Phase 2 staging backend foundation and Phase 3 frontend/runtime implementation are complete. Phase 4 has nine 120-question packs (1,080 total) loaded into the isolated staging preview; all remain `status='preview'`, `review_status='pending'` and unapproved. The owner has confirmed the staging game is playable and has supplied a second Games hub feedback pass. Latest UI refinements are implemented on `u3.3-phase-4-content-pipeline`: vertical Flashcards/EducationTile stack, Recent Games below both, modal Flashcards setup/Weak Memory, clickable How to play icons, arrow-controlled difficulty chooser, one-field L input, compact Q answer grid, ten-step Recent Games gradient and visual-only allowance styling. The runtime cache is synchronized at Games `3.3.0-p23` and feature-loader `3.2.1-p20`; Cloudflare Pages deployed application commit `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`. Current PR head is `53373de75ca4cb15aacc64c20220b749c582f400`, PR #29 draft/open. Regression source was updated, but no fresh green run was returned for the current head. Owner hard-refresh and manual preview verification remain outstanding. Phase 5 authenticated staging/accessibility checks and human linguistic/pedagogical review remain release-validation items. Production, `main` and Production Cloudflare Pages remain untouched.
 
 ## 1. Release placement and identity
 
@@ -851,3 +851,30 @@ The owner encountered `permission denied for function get_my_active_educationtil
 ## 2026-12-02 — Staging preview playable access
 
 Owner reported the Games hub still showed the language-pair preparation message. The question bank was present and complete, but overview metadata marked it preview-only/pending, which gated the staging UI despite game RPCs accepting preview rows. Applied staging-only migration `20261202013906_u33_phase4_enable_staging_preview_playability` to expose the complete preview bank as playable to the staging UI while preserving completeness checks. All question rows remain `status='preview'` and `review_status='pending'`; no content approval was performed. Matching migration committed to the Phase 4 branch. Awaiting owner confirmation after hard refresh; no production changes.
+
+
+## 28. Owner's second Games hub and EducationTile feedback pass — 2026-12-02
+
+The owner tested the latest staging preview and reported that animation still appeared absent, L questions used multiple letter inputs, Flashcards/EducationTile layout did not match the requested vertical stack, Recent Games placement and styling were wrong, Flashcards expanded inline, help illustrations were inert, and the difficulty prompt needed a larger arrow-controlled centered interaction.
+
+### Animation diagnosis and cache correction
+Frontend animation execution is independent of whether the selected Supabase project is staging or Production. The previous feature-loader URL had remained unchanged after Games runtime edits, allowing a browser to reuse a stale `games.js`. The runtime and loader cache revisions have been synchronized to `3.3.0-p23` and `3.2.1-p20`, respectively, with the application shell, Pages build script and cache assertions updated. Explicit Web Animations API calls now animate the tile set and question panel. Desktop motion remains horizontal; mobile motion is vertical. Reduced-motion settings receive a brief opacity-only transition.
+
+### Implemented UI changes
+- Flashcards and EducationTile now use a vertical full-width stack; Recent Games is below both.
+- Flashcards opens in a modal, not an expanding inline card. Supported recall modes, duration controls and Weak Memory remain accessible. Redundant banner/title/heading content is hidden and modal buttons match the dark-purple/pink design.
+- Both game illustrations are keyboard-accessible help buttons with matching How to play prompts.
+- Difficulty selection is a larger centered carousel with previous/next arrows; selecting the displayed difficulty starts the game. Headings/descriptions and Cancel are centered, with additional spacing before Cancel.
+- L questions use one text field for the missing letters in order. Server-authoritative answer evaluation is unchanged.
+- Short four-option Q questions use a two-row/two-column grid, with Submit spanning the full width. Longer options keep the one-column layout.
+- Recent Games rows use ten pink-to-dark-purple gradient steps, repeated for each subsequent group of ten.
+- Daily allowance is a non-interactive visual display with dark-purple fill and pink outline.
+
+### Deployment, testing and remaining gates
+- Cloudflare Pages deployed application commit `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
+- Latest branch head at this checkpoint: `53373de75ca4cb15aacc64c20220b749c582f400`; PR #29 remains draft/open.
+- Updated browser/runtime tests cover the new layout, modal, help dialogs, difficulty navigation, single-field L input, compact Q options and active transitions. A fresh green CI result for the current head has not been obtained; do not treat tests as passed.
+- No new Supabase migration/data write was needed. All 1,080 staging questions remain pending human review. Production and `main` are untouched.
+- Next: obtain green regression evidence, then owner hard-refresh and verify the deployed preview on desktop/mobile; continue human content review and accessibility validation before any release gate.
+
+Archive: `docs/conversation-archive/2026-12-02-u3-3-second-games-hub-feedback-pass.md`.
