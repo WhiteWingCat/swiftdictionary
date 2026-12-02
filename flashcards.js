@@ -231,6 +231,7 @@
   function collectionName(id){return state.data.collections.find(c=>c.id===id)?.name||"Collection";}
   function uiText(en,zh){return (state.game?.translationLanguage||state.reviewSession?.translation_language_code||translationLanguage)==="zh"?zh:en;}
   function modeLabel(mode){return ({word:uiText("Word Recall","单词回忆"),definition:uiText("Definition Recall","释义回忆"),translation:uiText("Translation Recall","翻译回忆"),mixed:uiText("Mixed Recall","混合回忆"),sentence:uiText("Sentence Recall","句子回忆")})[mode]||mode;}
+  function modeDescription(mode){return ({word:uiText("Recall the word, meaning or pronunciation from the cue shown in each round.","根据每轮显示的提示回忆单词、释义或发音。"),definition:uiText("Identify the matching word from its meaning or description.","根据释义或描述找出对应词语。"),translation:uiText("Recall the equivalent in your selected translation language.","回忆所选翻译语言中的对应表达。"),mixed:uiText("Switch between word, meaning and sentence-based recall prompts.","交替练习单词、释义和句子回忆。"),sentence:uiText("Choose the correct word to complete the sentence in context.","结合句子语境选择正确的词语完成句子。")})[mode]||"";}
   function difficultyLabel(level){return ({beginner:uiText("Beginner","初级"),intermediate:uiText("Intermediate","中级"),advanced:uiText("Advanced","高级")})[level]||level;}
   function learningCourseLabel(code){return ({en:uiText("English course","英语课程"),zh:uiText("Simplified Chinese course","简体中文课程"),ms:uiText("Malay course","马来语课程")})[code]||uiText("Unknown course","未知课程");}
   function cleanEnglishGloss(value){
