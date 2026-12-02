@@ -28,17 +28,27 @@ async function openMockFlashcards(page) {
     status: 200, contentType: "application/javascript", body: "window.HanziWriter = function(){};"
   }));
   await page.goto("/?swiftMock=1");
-  await expect(page.locator("#swiftMockPanel")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined)).toBe(true);
-  await page.locator('[data-page="flashcards"]').click();
-  await expect(page.locator("#flashcardsPage")).toBeVisible();
-  await expect(page.locator("#gamesHub")).toBeVisible();
+  console.log("[flashcards-fixture] loaded page");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] mock panel visible");
+  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined),{timeout:6000}).toBe(true);
+  console.log("[flashcards-fixture] mock adapter ready");
+  await page.locator('[data-page="flashcards"]').click({timeout:6000});
+  console.log("[flashcards-fixture] clicked Games navigation");
+  await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] Games page visible");
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] Games hub visible");
   const intro=page.locator("#learningIntroBackdrop");
-  await expect(intro).toBeVisible();
+  await expect(intro).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] intro visible");
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
-  await page.locator("#learningIntroDismiss").click();
-  await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await page.locator("#learningIntroDismiss").click({timeout:6000});
+  console.log("[flashcards-fixture] intro dismissed");
+  await page.locator('#gamesHub [data-action="flashcards"]').click({timeout:6000});
+  console.log("[flashcards-fixture] opened Flashcards modal");
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] Flashcards modal visible");
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
   await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
@@ -50,7 +60,8 @@ async function openMockFlashcards(page) {
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
-  await expect(page.locator("#flashcardsApp")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
+  console.log("[flashcards-fixture] Flashcards app visible");
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
