@@ -912,7 +912,7 @@
             <div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Questions attempted</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recent accuracy</span></div>
           </div><div class="profile-card dashboard-flashcard-weak-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review Weak Memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
-          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance across your latest 50 completed EducationTile games. This is a performance summary, not a day-by-day activity timeline.</p><div class="profile-grid">
+          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance across your latest 50 completed Games sessions, filtered to EducationTile. This is a performance summary, not a day-by-day activity timeline.</p><div class="profile-grid">
             <div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div>
             <div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span>Successful rounds</span></div>
             <div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span>Mistakes made</span></div>
@@ -3241,7 +3241,7 @@
           }).join("");
           document.getElementById("dashboardEducationTilePairs").innerHTML=pairMarkup||'<p class="muted-note">Complete an EducationTile game to build your course-pair statistics.</p>';
           setEducationTileMetric("dashboardEducationTileStatus",educationTileGames.length
-            ?"Based on your latest "+educationTileGames.length+" completed EducationTile games (up to 50). Daily History continues to show today's chronological activity."
+            ?"Based on "+educationTileGames.length+" EducationTile games within your latest 50 completed Games sessions. Daily History continues to show today's chronological activity."
             :"No completed EducationTile games yet. Your performance statistics will appear here after your first completed game.");
         }
         // Use the existing account-scoped Quiz review RPC to calculate topic
