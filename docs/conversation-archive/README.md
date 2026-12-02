@@ -421,3 +421,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [Staging preview playability](2026-12-02-u3-3-phase4-preview-playability.md) — explains why the pending preview bank was gated and records the staging-only fix without approving draft content.
 
 - [EducationTile UI feedback polish (2026-12-02)](2026-12-02-u3-3-educationtile-ui-feedback-polish.md) — responsive desktop/mobile choreography, pink-to-purple gradient tile frame and panels, animated Game Over/result screen, five-second answer reveal, cache-busting and full frontend/browser regression evidence.
+
+
+## 2026-12-02 — U3.3 Games hub and EducationTile feedback follow-up
+
+- [Games hub and EducationTile feedback follow-up](2026-12-02-u3-3-games-hub-and-educationtile-feedback-followup.md) — inline Flashcards hub, horizontal game cards, centered difficulty chooser, animated Ready/Pick a Tile start, dark-purple/pink button treatment, measured board transition, stable question panel, correct-answer/explanation feedback, length-scaled L prompts and staging-only database updates. Browser regression was still pending at archive time; production untouched.
