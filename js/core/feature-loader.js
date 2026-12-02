@@ -1,5 +1,5 @@
 /* SwiftDictionary U3.2 — idempotent on-demand feature asset loader.
- * Classic scripts are intentional durina the first extraction so leaacy
+ * Classic scripts are intentional during the first extraction so legacy
  * top-level lexical bindings remain visible to feature runtimes.
  */
 (() => {
@@ -26,7 +26,7 @@
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
-      scripts: Object.freeze(["flashcards.js?v=3.2.1-p13", "games.js?v=3.3.0-p37"]),
+      scripts: Object.freeze(["flashcards.js?v=3.2.1-p13", "games.js?v=3.3.0-p38"]),
       contentFeature: "flashcards"
     }),
     collections: Object.freeze({
