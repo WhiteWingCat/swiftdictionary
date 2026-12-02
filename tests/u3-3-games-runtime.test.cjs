@@ -288,7 +288,7 @@ test("L question renderer supports one input per missing character and composes 
 test("Dashboard Games history identifies game, course, difficulty or mode, and date/time", () => {
   assert.match(html, /renderGroup\("games","Games"/);
   assert.match(html, /dashboardLanguageLabel\(row\.learning_language_code\|\|"en"\)/);
-  assert.match(html, /Difficulty \/ mode:/);
+  assert.match(html, /Mode: /);
   assert.match(html, /Played: "\+escapeHTML\(dateTimeLabel\(item\.at\)\)/);
 });
 
