@@ -98,7 +98,7 @@ test("EducationTile answer flow sends an opaque attempt token and server-evaluat
 });
 
 test("EducationTile recent results are integrated into Dashboard Daily History", () => {
-  assert.match(html, /get_my_games_recent",\{p_limit:100\}/);
+  assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
   assert.match(html, /gamesRows:gamesRecentQ\.error/);
   assert.match(html, /data-dashboard-educationtile-review/);
   assert.match(html, /reviewEducationTile\?\.\(sessionId,true\)/);
