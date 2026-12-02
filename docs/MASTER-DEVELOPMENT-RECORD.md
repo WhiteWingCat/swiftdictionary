@@ -4056,3 +4056,8 @@ The Flashcards/Games feedback pass now includes the Weak Memory English-index lo
 - A newer CI run for commit 65edc1f, containing the Recent Games review and Recall-background browser regression, was queued behind the previous run. Confirm the newest run before claiming full browser validation.
 - Latest Pages preview deployment: https://d40ce6eb.swiftdictionary.pages.dev/ (branch alias https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/). Do not present it as ready for owner retesting until the latest full CI result succeeds.
 - No main merge, Production Pages deployment, Production Supabase migration or data change. See docs/conversation-archive/2026-12-02-u3-3-sixth-games-feedback-pass.md.
+
+
+### Browser regression selector correction — 2026-12-02
+
+Run #599 (commit `fb696be`) passed runtime syntax, Pages routing/artifact and Games integration checks; the Games hub browser suite executed 8 tests successfully and exposed one ambiguous test locator in the Recent Games fixture. The test queried all `.games-recent-row` elements as a single locator while asserting EducationTile/Flashcards text, causing Playwright strict-mode failure because two rows were present. Updated the fixture to locate the EducationTile and Flashcards rows separately by their row labels and scope the Flashcards review action to the Flashcards row. Fix committed as `a40946056eab7a20286b4758dbd5e4f8baaecb6e`. Workflow #600 is currently running; do not hand over the staging preview until Games hub, U3.2 lifecycle and existing Flashcards browser regressions all pass and the Pages preview is confirmed to contain the tested commit. Production and `main` remain untouched.
