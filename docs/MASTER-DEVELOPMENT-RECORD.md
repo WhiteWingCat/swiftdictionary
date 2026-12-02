@@ -6874,3 +6874,26 @@ Regression suite also corrected to match the inline Games architecture: obsolete
 Preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
 
 PR #29 remains draft/open. No merge to `main`, Production deployment, or Production Supabase changes. The owner must still verify authenticated staging gameplay and conduct linguistic/pedagogical review of the pending preview content.
+
+
+## 34. 2026-12-02 — Second Games hub and EducationTile feedback pass
+
+The owner tested the staging preview and requested a second UI pass covering animation diagnosis, one-field L answers, vertical Games layout, compact Q options, clickable How to play prompts, modal Flashcards setup, Recent Games gradient, visual-only allowance styling and an arrow-controlled centered difficulty chooser.
+
+The key animation diagnosis is that Supabase environment selection does not enable/disable frontend CSS/JavaScript animations. The previous feature-loader cache key had not been advanced after Games runtime edits, so browsers could keep using a stale `games.js`. The current cache chain is synchronized: Games runtime `3.3.0-p23`, feature-loader `3.2.1-p20`, with `index.html`, `build.sh` and routing/runtime test expectations updated. The client now invokes explicit Web Animations API transitions for the nine-tile set and question panel; desktop motion is horizontal and mobile motion vertical. Reduced-motion preferences are respected.
+
+Implemented on `u3.3-phase-4-content-pipeline`:
+- Vertical Flashcards → EducationTile card stack; Recent Games below both.
+- Flashcards modal with supported recall modes, duration controls and Weak Memory; redundant banner/title/heading hidden and controls restyled.
+- Clickable, keyboard-accessible game illustrations opening separate How to play dialogs.
+- Larger centered difficulty carousel with previous/next controls, click-to-start selected difficulty and centered, spaced Cancel.
+- One L-answer text field for all missing letters in sequence; server-authoritative evaluation is unchanged.
+- Compact four-choice Q layout uses 2×2 options, with Submit spanning the row.
+- Ten-step pink-to-dark-purple Recent Games gradient, repeated every ten rows.
+- Daily Games allowance is a non-interactive dark-purple/pink outlined display.
+
+Files changed on the feature branch: `games.js`, `js/core/feature-loader.js`, `index.html`, `build.sh`, `README.md`, `tests/browser/u3-3-games-hub.spec.js`, `tests/cloudflare-build-routing.sh`, and `tests/u3-3-games-runtime.test.cjs`.
+
+Cloudflare Pages successfully deployed application commit `244b6da95229eec29a7fbfc2aa5dc1b06bd191f2`; preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. Current PR head at archive time: `53373de75ca4cb15aacc64c20220b749c582f400`. Browser and Node regression assertions have been updated, but no fresh green GitHub Actions run was returned for this head; do not mark the latest regression pass green. The owner should hard-refresh and verify the deployed preview after the cache revision.
+
+No new Supabase migration or data write was needed. All 1,080 staging questions remain pending human review. No Production Supabase operation, `main` merge, or Production Cloudflare Pages deployment occurred. PR #29 remains draft/open. See [second Games hub feedback pass archive](conversation-archive/2026-12-02-u3-3-second-games-hub-feedback-pass.md).
