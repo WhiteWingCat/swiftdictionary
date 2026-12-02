@@ -41,18 +41,3 @@ body{margin:0;background:var(--sd-bg);color:var(--sd-text);font-family:Inter,ui-
 @media(max-width:700px){.premium-comparison-head,.premium-comparison-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.premium-comparison-head>div:first-child{display:none}.premium-comparison-row{grid-template-areas:"feature feature" "free premium"}.premium-comparison-row>div:first-child{grid-area:feature;padding-bottom:5px}.premium-comparison-row>div:nth-child(2){grid-area:free;padding-top:8px}.premium-comparison-row>div:nth-child(3){grid-area:premium;padding-top:8px}.premium-comparison-head>div:nth-child(2),.premium-comparison-head>div:nth-child(3){padding:13px 15px}.premium-comparison-row>div{padding:14px 15px}.premium-notes{grid-template-columns:1fr}}
 @media(max-width:480px){.premium-topbar{align-items:flex-start}.premium-brand{font-size:.9rem}.premium-brand-mark{width:34px;height:34px}.premium-back{padding:9px 12px;font-size:.88rem}.premium-hero{border-radius:18px}.premium-comparison-row>div:nth-child(2),.premium-comparison-row>div:nth-child(3){font-size:.9rem}.premium-value strong{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){.premium-hero{animation:none}.premium-back{transition:none}}
-
-
-/* U3.3 Games analytics and Weak Memory theme */
-.dashboard-educationtile-analytics{border:1px solid #8d5aa9;background:radial-gradient(circle at 95% 0,#e879f91c,transparent 34%),linear-gradient(145deg,#21192f,#171a2a)}
-.dashboard-educationtile-analytics h3,.dashboard-educationtile-analytics .review-topics-heading{color:#f9a8d4}
-.dashboard-educationtile-analytics .stat-card{border-color:#79518f;background:linear-gradient(145deg,#39234f,#241a38)}
-.dashboard-educationtile-analytics .stat-card strong{color:#f9a8d4}
-.dashboard-educationtile-pairs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.dashboard-educationtile-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #9865a8;border-radius:999px;background:linear-gradient(120deg,#48284f,#302044);color:#fce7f3;font-size:.86rem}
-.dashboard-educationtile-pair strong{color:#f9a8d4}
-.dashboard-flashcard-weak-card{border:1px solid #9865a8!important;background:linear-gradient(145deg,#30203f,#211a33)!important}
-.dashboard-flashcard-weak-card h4{color:#f9a8d4}
-.dashboard-flashcard-review-button{border:1px solid #e9a8ed!important;background:linear-gradient(115deg,#c02680,#7c3aed)!important;color:#fff!important;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0004!important}
-.dashboard-flashcard-review-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.dashboard-flashcard-review-button:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
