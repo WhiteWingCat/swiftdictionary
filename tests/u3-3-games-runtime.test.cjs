@@ -23,7 +23,7 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p6"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3\.0-p7"\]\)/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -36,7 +36,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /pendingReplacementKeys\.has\(key\)/);
   assert.doesNotMatch(games, /pendingReplacementKey=null/);
   assert.match(games, /focusTarget:null/);
-  assert.match(games, /educationtile-question" role="status" tabindex="-1"/);
+  assert.match(games, /educationtile-feedback-panel" role="status" aria-live="polite" tabindex="-1"/);
   assert.match(games, /e\.key==="Enter"/);
 });
 
@@ -197,6 +197,6 @@ test("EducationTile difficulty selection is custom UI and the board reflows smoo
   assert.doesNotMatch(games, /<select id="educationtileMode"/);
   assert.match(games, /educationtile-mode-option/);
   assert.match(games, /data-mode/);
-  assert.match(games, /transition:grid-template-columns \.4s ease/);
+  assert.match(games, /transition:grid-template-columns \.55s cubic-bezier/);
   assert.match(games, /transition:transform \.35s ease/);
 });
