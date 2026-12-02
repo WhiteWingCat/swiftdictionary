@@ -30,7 +30,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /api\.activate=\(\)=>\{if\(state\.view==="flashcards"\)originalActivate\?\.\(\);else showHub\(\);\}/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
-  assert.match(games, /REPLACEMENT_VISIBLE_MS=5800/);
+  assert.match(games, /REPLACEMENT_VISIBLE_MS=10670/);
   assert.match(games, /ANSWER_REVEAL_MS=5000/);
   assert.match(games, /QUESTION_EXIT_MS=520/);
   assert.match(games, /educationtile-board-frame/);
@@ -189,7 +189,7 @@ test("An open EducationTile question remains resumable after returning to the Ga
 
 test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
   assert.match(games, /state\.question\?questionMarkup\(state\.question\):''/);
-  assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(38px\)/);
+  assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
