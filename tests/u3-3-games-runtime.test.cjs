@@ -64,6 +64,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /function animateQuestionPanel\(entering\)/);
   assert.match(games, /panel\.animate\(frames/);
   assert.match(games, /function missingLetterModel\(q\)/);
+  assert.match(games, /esc\(promptText\(q\)\|\|/);
   assert.match(games, /completedMissingLetterAnswer\(q,state\.answerText\)/);
   assert.match(games, /data-missing-letter-index/);
   assert.match(games, /function lockDocumentScroll\(\)/);
@@ -113,7 +114,7 @@ test("EducationTile recent results are integrated into Dashboard Daily History",
   assert.match(html, /beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless"/);
   assert.match(games, /openReview\(id,fromDashboard=false\)/);
   assert.match(html, /renderGroup\("games","Games"/);
-  assert.match(html, /Difficulty \/ mode:/);
+  assert.match(html, /9-Tile Challenge/);
   assert.match(html, /Played: "\+escapeHTML\(dateTimeLabel\(item\.at\)\)/);
 });
 
