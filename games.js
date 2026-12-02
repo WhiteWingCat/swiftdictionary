@@ -169,8 +169,8 @@ function openDifficultyDialog(){
  focusDialog(overlay,()=>overlay.querySelector("[data-cancel]")?.click());
 }
 async function playAnnouncementSequence(items,holdMs=900){
- const overlay=document.createElement("div");overlay.className="educationtile-announcement-backdrop";overlay.setAttribute("role","status");overlay.setAttribute("aria-live","assertive");
- const text=overlay.appendChild(document.createElement("div"));text.className="educationtile-announcement-text";document.body.append(overlay);
+ const overlay=document.createElement("div");overlay.className="educationtile-announcement-backdrop educationtile-gameover-backdrop";overlay.setAttribute("role","status");overlay.setAttribute("aria-live","assertive");
+ const text=overlay.appendChild(document.createElement("div"));text.className="educationtile-announcement-text educationtile-gameover-text";document.body.append(overlay);
  for(let i=0;i<items.length;i++){
   const [label,subtitle]=items[i];text.classList.remove("is-entering","is-leaving");text.replaceChildren();
   const heading=document.createElement("span");heading.textContent=label;text.append(heading);

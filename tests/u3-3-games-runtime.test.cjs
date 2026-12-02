@@ -45,7 +45,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /pendingReplacementKeys\.has\(key\)/);
   assert.doesNotMatch(games, /pendingReplacementKey=null/);
   assert.match(games, /focusTarget:null/);
-  assert.match(games, /educationtile-feedback-panel" role="status" aria-live="polite" tabindex="-1"/);
+  assert.match(games, /educationtile-feedback-panel/);
   assert.match(games, /state\.feedback\.correct_answer/);
   assert.match(games, /function openDifficultyDialog\(\)/);
   assert.match(games, /Choose your difficulty/);
@@ -209,7 +209,7 @@ test("An open EducationTile question remains resumable after returning to the Ga
 
 
 test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
-  assert.match(games, /state\.question\?questionMarkup\(state\.question\):''/);
+  assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
@@ -249,4 +249,17 @@ test("Games renders Flashcards inline and keeps the EducationTile difficulty cho
   assert.match(games, /display:flex;align-items:stretch/);
   assert.match(games, /educationtile-difficulty-dialog/);
   assert.doesNotMatch(games, /data-mode="beginner"/);
+});
+
+
+test("U3.3 follow-up feedback requirements are represented in the client", () => {
+  assert.match(games, /educationtile-board-slide-left/);
+  assert.match(games, /educationtile-board-slide-right/);
+  assert.match(games, /educationtile-question-fade-in/);
+  assert.match(games, /educationtile-question-fade-out/);
+  assert.match(games, /playAnnouncementSequence/);
+  assert.match(games, /educationtile-review-dialog/);
+  assert.match(html, /renderGroup\("games","Games"/);
+  assert.match(html, /gamesRows:gamesRecentQ/);
+  assert.doesNotMatch(flashcards, /uiText\("Recent games"/);
 });

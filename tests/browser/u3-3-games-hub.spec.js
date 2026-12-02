@@ -143,7 +143,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Beginner");
   await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
-  await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("max-height","calc(100dvh - 40px)");
+  await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("overflow","auto");
+  const reviewWidth=await page.locator(".educationtile-review-dialog").evaluate(el=>el.getBoundingClientRect().width);
+  expect(reviewWidth).toBeGreaterThan(900);
   await expect(page.locator("body")).toHaveCSS("overflow","hidden");
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("body")).not.toHaveCSS("overflow","hidden");
