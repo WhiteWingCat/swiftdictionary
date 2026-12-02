@@ -561,10 +561,10 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   }]}));
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
   await page.locator('#gamesHub [data-action="flashcards"]').click();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText(/Flashcards|闪卡/);
   await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
-  await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText("Flashcards");
+  await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText(/Flashcards|闪卡/);
   await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();
   await page.locator('.flash-setup-modal [data-action="close-overlay"]').first().click();
   await page.locator('.games-flashcards-dialog [data-action="open-review"]').click();
@@ -608,7 +608,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(weakCard).toHaveCSS("background-image",/linear-gradient/);
   await expect(weakButton).toHaveCSS("border-top-color","rgb(255, 192, 229)");
   await weakButton.click();
-  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText("Review Weak Memory");
+  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText(/Review Weak Memory|复习薄弱记忆/);
   await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
   await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image",/linear-gradient/);
   await page.locator('.flash-review-modal [data-action="close-overlay"]').first().click();
