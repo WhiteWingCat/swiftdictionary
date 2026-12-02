@@ -7,6 +7,7 @@ const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
 // Keep this contract assertion aligned with the active Games-modal runtime cache key.
+// Dashboard regression coverage also runs against the current Flashcards modal mount.
 const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
