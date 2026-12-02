@@ -139,6 +139,25 @@
               "null"
             ],
             "maxLength": 2000
+          },
+          "adapted_from": {
+            "type": "object",
+            "required": [
+              "pair",
+              "question_id"
+            ],
+            "properties": {
+              "pair": {
+                "type": "string",
+                "pattern": "^(en|zh|ms)→(en|zh|ms)$"
+              },
+              "question_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "additionalProperties": false
           }
         },
         "allOf": [
