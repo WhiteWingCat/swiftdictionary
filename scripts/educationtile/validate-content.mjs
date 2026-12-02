@@ -64,7 +64,8 @@ for (const [index, q] of questions.entries()) {
   if (!allowedLanguages.has(q.answer_language_code)) errors.push(at + ".answer_language_code is invalid");
   else if (q.answer_language_code !== pack.learning_language_code) errors.push(at + ".answer_language_code must match the pack learning language");
   if (q.source_kind === "educationtile_original") {
-    if (q.source_question_id != null || q.source_revision != null) errors.push(at + " original content cannot claim a source question");
+    if (q.source_question_id != null || q.source_revision != null) errors.push(at + " original content cannot claim a Quiz/Lesson source question");
+    if (sameLanguage && (!q.adapted_from || typeof q.adapted_from.question_id !== "string" || !q.adapted_from.question_id.trim() || q.adapted_from.pair !== pack.learning_language_code + "→" + q.adapted_from.question_id.split("-")[2])) errors.push(at + " same-language adaptation must retain its EducationTile source pair and question ID");
   } else {
     requireText(q.source_question_id, at + ".source_question_id", 120);
     if (!Number.isInteger(q.source_revision) || q.source_revision < 1) errors.push(at + ".source_revision must be positive");
