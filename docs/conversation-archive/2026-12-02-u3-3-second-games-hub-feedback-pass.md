@@ -92,3 +92,15 @@ Important implementation commits include:
 - Runtime/loader cache revisions: `3.3.0-p23` / `3.2.1-p20`
 - Staging Supabase project: `ivatvkfrtifgfheeaelj`
 - Next action: obtain a fresh green regression run, then owner hard-refresh and test the deployed branch preview. Keep all changes isolated from Production and `main`.
+
+
+## Flashcards modal prompt styling follow-up
+
+A final interaction review found that Flashcards' setup, result and Weak Memory prompts are mounted in the shared `#flashOverlayRoot` under `document.body`, not inside the Games modal DOM. Styling only descendants of `.games-flashcards-dialog` would therefore leave those prompts in the old dark-blue theme and could place their overlay behind the Games modal. Corrected this by toggling a `games-flashcards-active` body class while the modal is open, raising the shared Flashcards overlay above the Games modal, and applying the same dark-purple/pink border, surface and button treatment to setup/review/result prompts. Closing the modal removes the body class and deactivates the Flashcards overlay.
+
+- Runtime cache now: Games `3.3.0-p24`; feature-loader `3.2.1-p21`.
+- Latest Cloudflare Pages deployment succeeded for commit `964d6dad79299be21304f1d61c93641eba1938a5`.
+- Immutable preview: https://c9148452.swiftdictionary.pages.dev
+- Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+- Current PR head: `4f4d21d3135a5ecaa76f73c0413c59061508a6bd`.
+- Latest browser/runtime regression remains unverified; no green Actions run was returned for this branch head.
