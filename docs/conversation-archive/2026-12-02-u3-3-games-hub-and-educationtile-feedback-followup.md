@@ -49,3 +49,37 @@ The owner reported that the previous UI polish had only partially matched the re
 - Browser validation run `46805927970` completed with 4 tests passing and 3 failing; do not describe browser regression as passed. Run `46806208217` still exposed the obsolete Flashcards back-navigation assertion; it was corrected in commit `a794a2c53c71706f7b42ed8c02424bad5d4b8391`. The newest full regression run `46806347785` was in progress at archive update time; do not call browser validation green until it completes.
 - Cloudflare Pages check for latest application commit `a794a2c53c71706f7b42ed8c02424bad5d4b8391` reported success and explicitly listed that SHA as deployed. Preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
 - PR #29 remains draft/open. Do not merge or deploy to production. The owner must test the staging preview after browser regression is green.
+
+
+## Owner's second feedback pass and final verification — 2026-12-02
+
+The owner reported that the latest staging preview still appeared to lack several previously requested changes. A source review found the principal delivery issue: `games.js` had been edited after its feature-loader URL was last versioned, so the deployed branch continued to request the same `games.js?v=3.3.0-p17` cache key. The runtime and feature-loader cache revisions were advanced together, and `build.sh`, `index.html`, and static routing assertions were kept in sync. Final revisions: Games runtime `p20`, feature-loader `p17`.
+
+### Implementation and corrections
+
+- Preserved the nine-tile board slide-back animation when a game ends. The terminal flow no longer performs an extra board render that removed the return-animation class immediately before the Game Over announcement.
+- Confirmed that Ready?, Pick a Tile!, and Game Over all use the same animated announcement sequence, including backdrop fade, text scale/blur entrance and exit.
+- Upgraded both Games-card illustrations to richer layered SVG artwork with gradient faces, highlights, shadows and hover motion.
+- Kept Flashcards and EducationTile in a horizontal two-card row.
+- Confirmed that Flashcards has no duplicate recent-game history panel; Games owns the recent history list.
+- Kept `{{Blank}}` normalization in gameplay and extended it to the EducationTile result breakdown/review prompt path.
+- Confirmed L prompts can contain multiple missing characters. The staging catalogue contains 270 L questions, with one to four missing positions, and the renderer creates one input per missing position.
+- Kept the question panel at a fixed size across question types and applied a fixed-height mobile panel rather than allowing content-dependent height.
+- Confirmed the EducationTile review dialog is wide and uses document scroll locking while open.
+- Consolidated Dashboard Daily History under Games. Each row identifies the game, course, played date/time, difficulty and mode. EducationTile mode is labelled `9-Tile Challenge`; Flashcards shows its recall mode. Games-history review accepts either `session_id` or `id` for Flashcards session references.
+
+### Regression corrections discovered during verification
+
+- A Game Over re-render had interrupted the board-return animation; corrected in `games.js`.
+- The result breakdown had one remaining direct `q.prompt` rendering path; changed it to use the shared placeholder-normalization helper.
+- The Flashcards history test still referenced a removed `recentGames` element and used an outdated home-panel selector; updated it to reflect the inline Games architecture.
+- The Flashcards recent-history mock rows expose `id` while production RPC rows may expose `session_id`; the Games history action now supports both, and the browser test targets the saved session specifically.
+
+### Final validation
+
+- Full frontend validation passed: GitHub Actions run `46835151584`, head `8b2d0eff40c9b65470a4bfd8a00534e04c7286c9`.
+- Passed stages: Games hub browser regression; U3.2 feature lifecycle browser regression; existing Flashcards browser regression; runtime syntax; static Games integration contracts; Pages routing and artifact-pruning checks.
+- Games browser coverage verifies board/question transitions, Ready?/Pick a Tile!/Game Over animations, horizontal responsive card layout, SVG icon hover response, fixed question-panel geometry, review-dialog width and scroll lock, placeholder normalization, and Dashboard Games history.
+- Cloudflare Pages deployed commit `8b2d0eff40c9b65470a4bfd8a00534e04c7286c9` successfully. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+- PR #29 description was refreshed; it remains draft/open. No merge to `main`, production deployment, or Production Supabase changes were made. UI refinements used the existing isolated staging project and did not require a new Supabase migration.
+- The owner still needs to verify authenticated gameplay and review the pending linguistic/pedagogical content on the staging preview.
