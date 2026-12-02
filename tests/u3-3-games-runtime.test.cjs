@@ -15,6 +15,7 @@ const previewMetadataMigration = fs.readFileSync("supabase/migrations/2026120109
 const stagingPreviewSeed = fs.readFileSync("ops/staging/educationtile-preview-seed.sql", "utf8");
 const mock = fs.readFileSync("mock-testing.js", "utf8");
 const correctAnswerMigration = fs.readFileSync("supabase/staging-only/20261202_u33_phase4_educationtile_correct_answer_feedback.sql", "utf8");
+const recentGamesMetadataMigration = fs.readFileSync("supabase/migrations/20261202100000_u33_games_recent_language_metadata.sql", "utf8");
 const educationTilePacks = fs.readdirSync("content/educationtile").filter(file => file.endsWith(".draft.json")).map(file => JSON.parse(fs.readFileSync("content/educationtile/" + file, "utf8")));
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
@@ -26,8 +27,8 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3.0-p24"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2.1-p19/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js[^"]*",\s*"games\.js\?v=3\.3.0-p27"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2.1-p25/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -53,22 +54,34 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /Choose your difficulty/);
   assert.match(games, /Ready\?/);
   assert.match(games, /Pick a Tile!/);
-  assert.match(games, /gamesFlashcardsMount/);
+  assert.match(games, /state\.view="flashcards";/);
+  assert.match(games, /back\.hidden=false;/);
+  assert.doesNotMatch(games.slice(games.indexOf("async function showFlashcards"),games.indexOf("\\nfunction showHub()",games.indexOf("async function showFlashcards"))), /games-flashcards-overlay|games-flashcards-dialog/);
   assert.match(flashcards, /let mount=document\.getElementById\("flashcardsApp"\)/);
   assert.doesNotMatch(html, /quizEl\("flashcardsApp"\)\.hidden=!flashcardsSupported/);
   assert.match(games, /flashcardsExpanded/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-layout\{display:grid/);
   assert.match(games, /educationtile-feedback-answer/);
+  assert.match(games, /games-activity-grid\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(games, /games-card-heading\{display:flex;align-items:center/);
+  assert.match(games, /Course: '\+esc\(languageLabel\(x\.learning_language_code\)\)/);
+  assert.match(games, /Translation: '\+esc\(languageLabel\(x\.translation_language_code\)\)/);
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(previousHadQuestion!==!!state\.question\)\{animateBoardReflow\(previousBoardRect\);animateTileSet\(!!state\.question\);\}/);
+  assert.match(games, /if\(firstBoardForSession\)\{state\.renderedSessionId=s\.session_id;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
+  assert.match(games, /function animateBoardPanel\(kind\)/);
+  assert.match(games, /function animateTileStateChanges\(previousStates\)/);
+  assert.match(games, /before==="correct_waiting_replacement"&&after==="available"/);
+  assert.match(games, /after==="incorrect_locked"/);
+  assert.match(games, /after==="correct_waiting_replacement"/);
   assert.match(games, /function animateQuestionPanel\(entering\)/);
   assert.match(games, /panel\.animate\(frames/);
-  assert.match(games, /function missingLetterModel\(q\)/);
-  assert.match(games, /esc\(promptText\(q\)\|\|/);
-  assert.match(games, /completedMissingLetterAnswer\(q,state\.answerText\)/);
-  assert.match(games, /educationtile-single-blank/);
+  assert.match(games, /Enter the complete word/);
+  assert.match(games, /const submittedText=state\.answerText\.trim\(\)/);
+  assert.doesNotMatch(games, /missingLetterModel|completedMissingLetterAnswer|educationtile-single-blank/);
+  assert.match(games, /String\(state\.answerChoice\?\?""\)===String\(o\.id\?\?""\)/);
+  assert.match(games, /educationtile-choice\.is-selected/);
   assert.match(games, /function lockDocumentScroll\(\)/);
   assert.match(games, /width:min\(1320px,calc\(100vw - 32px\)\)/);
   assert.match(games, /frame\.animate\(\[\{transform:/);
@@ -118,6 +131,12 @@ test("EducationTile answer flow sends an opaque attempt token and server-evaluat
 
 test("EducationTile recent results are integrated into Dashboard Daily History", () => {
   assert.match(html, /get_my_games_recent",\{p_limit:50\}/);
+  assert.match(html, /dashboardEducationTileGames/);
+  assert.match(html, /dashboardEducationTileAccuracy/);
+  assert.match(html, /latest 50 completed EducationTile games/);
+  assert.match(recentGamesMetadataMigration, /translation_language_code/);
+  assert.match(recentGamesMetadataMigration, /private\.educationtile_sessions/);
+  assert.match(recentGamesMetadataMigration, /set search_path to ''/i);
   assert.match(html, /gamesRows:gamesRecentQ\.error/);
   assert.match(html, /data-dashboard-educationtile-review/);
   assert.match(html, /reviewEducationTile\?\.\(sessionId,true\)/);
@@ -306,8 +325,33 @@ test("L question renderer uses one text field for all missing letters and compos
 test("Dashboard Games history identifies game, course, difficulty or mode, and date/time", () => {
   assert.match(html, /renderGroup\("games","Games"/);
   assert.match(html, /dashboardLanguageLabel\(row\.learning_language_code\|\|"en"\)/);
+  assert.match(html, /dashboardLanguageLabel\(row\.translation_language_code\|\|"en"\)/);
   assert.match(html, /Mode: /);
   assert.match(html, /Played: "\+escapeHTML\(dateTimeLabel\(item\.at\)\)/);
+});
+
+
+test("Flashcards setup, Weak Memory and in-page game view use the Games visual system", () => {
+  assert.match(games, /state\.view="flashcards";/);
+  assert.match(games, /back\.hidden=false;/);
+  assert.match(flashcards, /flashSetupTitle/);
+  assert.match(flashcards, /flashSetupModeTitle/);
+  assert.match(flashcards, /Review Weak Memory/);
+  assert.match(flashcards, /Revisit words and expressions you missed/);
+  assert.match(flashcards, /flash-game-page-heading/);
+  assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
+  assert.match(flashcards, /flashcardsPage \.flash-game\{max-width:980px/);
+  assert.match(html, /dashboard-flashcard-review-button/);
+});
+
+test("Dashboard EducationTile analytics are distinct from chronological Daily History", () => {
+  assert.match(html, /id="dashboardEducationTileSection"/);
+  assert.match(html, /Successful rounds/);
+  assert.match(html, /Mistakes made/);
+  assert.match(html, /Answer accuracy/);
+  assert.match(html, /Win rate/);
+  assert.match(html, /Daily History continues to show today's chronological activity/);
+  assert.match(html, /educationTileGames\.filter\(row=>row\.status==="won"\)/);
 });
 
 test("Dashboard Games history uses the supported recent-games limit", () => {
