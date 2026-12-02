@@ -124,8 +124,19 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   }));
   await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({
     status:200,contentType:"application/javascript",
-    body:"window.supabase = { createClient: function(){ return {}; } };"
+    body:"window.supabase = { createClient: function(){ return {}; } }; "
   }));
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
+    if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
+  });
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   // Release notes are intentionally shown on first visit; dismiss them so the
