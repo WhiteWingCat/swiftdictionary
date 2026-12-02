@@ -748,13 +748,11 @@
     const activeModeLabel=modeLabel(state.mode),activeDifficulty=difficultyLabel(state.difficulty);
     const activeLearningLanguage=state.game?.learningLanguage||(typeof course!=="undefined"?course:"en");
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
-    const languageNames={en:"English",zh:"Simplified Chinese",ms:"Malay"};
-    const courseName=languageNames[activeLearningLanguage]||activeLearningLanguage;
-    const translationName=languageNames[activeTranslationLanguage]||activeTranslationLanguage;
+    
     const translationHint=round?.mode==="sentence"&&round.translationHint?'<p id="flashTranslationHint" class="flash-translation-hint"><span>'+ (activeTranslationLanguage==="ms"?"Terjemahan Bahasa Melayu:":"中文释义：") +'</span>'+escapeHtml(round.translationHint)+'</p>':"";
     mount.innerHTML=`<section class="flash-game">
-      <header class="flash-game-page-heading"><div><p class="flash-game-kicker">GAMES</p><h2>Flashcards</h2><p>Strengthen your vocabulary through focused recall challenges.</p></div><span class="flash-game-language-pair">Course: ${escapeHtml(courseName)} · Translation: ${escapeHtml(translationName)}</span></header>
-      <div class="flash-game-top"><span class="flash-pill">${activeModeLabel} · ${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
+      <header class="flash-game-mode-heading"><h2 id="flashGameModeTitle">${activeModeLabel}</h2><p>${escapeHtml(modeDescription(state.mode))}</p></header>
+      <div class="flash-game-top"><span class="flash-pill">${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
       
       <div class="flash-memory" id="flashMemory">${escapeHtml(round?.memory||uiText("Get ready","准备开始"))}</div>${translationHint}
       <div id="flashMemoryOverlay" class="flash-memory-overlay" ${state.phase==="answer"?"":"hidden"}>${uiText("Pick your answers","请选择答案")}</div>
@@ -763,7 +761,7 @@
       <div class="flash-options" id="flashOptions">${(round?.options||["","","",""]).map((o,i)=>`<button class="flash-option ${state.phase==="memory"?"is-hidden":""}" data-action="answer" data-index="${i}" ${state.phase!=="answer"?"disabled":""}>${state.phase==="memory"?uiText("Hidden answer","隐藏答案"):escapeHtml(o)}</button>`).join("")}</div>
       <p id="flashPhaseLabel" class="flash-game-status">${state.phase==="memory"?uiText("Memorise the card","请记住卡片内容"):state.phase==="answer"?uiText("Pick your answers","请选择答案"):uiText("Round feedback","本轮反馈")}</p>
       <div class="flash-stats"><div class="flash-stat"><strong>${state.results.length}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>r.correct).length}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>!r.correct).length}</strong><span>${uiText("Incorrect","错误")}</span></div></div>
-      <button class="flash-secondary" data-action="leave-game">${uiText("Leave game","退出游戏")}</button>
+      <button class="flash-secondary flash-leave-button" data-action="leave-game">${uiText("Leave Flashcards","离开闪卡")}</button>
     </section>`;
   }
   function tickGame(){
