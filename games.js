@@ -316,7 +316,7 @@ async function openReview(id,fromDashboard=false){
 window.initialiseFlashcards=async()=>{showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){
  const api=window.SwiftDictionaryFlashcards;
- api.activate=()=>{if(state.flashcardsExpanded)originalActivate?.();else void showFlashcards();};
+ api.activate=()=>{if(state.flashcardsExpanded)originalActivate?.();};
  const originalReviewGame=api.reviewGame;
  api.reviewGame=async(sessionId)=>{originalActivate?.();return originalReviewGame?.(sessionId);};
  const originalOpenReviewFromDashboard=api.openReviewFromDashboard;
