@@ -161,6 +161,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   });
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  // Keep the persistent mock identity panel from intercepting real UI clicks.
+  // Re-enable it only when the test needs to switch the simulated account.
+  await page.locator("#swiftMockPanel").evaluate(panel => { panel.style.pointerEvents = "none"; });
   console.log("recent-history checkpoint: mock ready");
   // Release notes are intentionally shown on first visit; dismiss them so the
   // overlay does not intercept the Games navigation in this isolated test.
@@ -228,6 +231,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("body")).not.toHaveCSS("overflow","hidden");
 
+  await page.locator("#swiftMockPanel").evaluate(panel => { panel.style.pointerEvents = "auto"; });
   await page.locator("#swiftMockUser").selectOption("mock-user-b");
   await page.locator('[data-page="flashcards"]').click();
   await expect.poll(()=>page.locator(".games-recent-row").count()).toBe(0);
