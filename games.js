@@ -233,6 +233,7 @@ async function startGame(mode){
  if(state.busy)return;
  const accountId=activeUserId();
  if(!accountId||!educationtileReady(mode)){state.notice="EducationTile is not ready for this course, translation and difficulty yet.";renderHub();return;}
+ let renderedAfterStart=false;
  state.flashcardsExpanded=false;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";state.busy=true;state.notice="";renderHub();
  try{
   const flashcardsApi=window.SwiftDictionaryFlashcards;
@@ -243,11 +244,11 @@ async function startGame(mode){
   }
   const session=await call("start_my_educationtile_game",{p_mode:mode});
   if(activeUserId()!==accountId)return;
-  state.session=session;state.mode=mode;state.enteringGame=true;state.boardEntrancePending=true;state.questionLeaving=false;state.introPlaying=true;state.view="educationtile";renderGame();await playStartSequence();if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;state.introPlaying=false;state.focusTarget={type:"firstTile"};renderGame();
+  state.session=session;state.mode=mode;state.enteringGame=true;state.boardEntrancePending=true;state.questionLeaving=false;state.introPlaying=true;state.view="educationtile";renderGame();await playStartSequence();if(activeUserId()!==accountId||state.session?.session_id!==session.session_id)return;state.introPlaying=false;state.busy=false;state.focusTarget={type:"firstTile"};renderGame();renderedAfterStart=true;
  }catch(e){
   if(activeUserId()!==accountId)return;
   state.notice=e.message||"EducationTile could not start.";state.view="hub";renderHub();
- }finally{if(activeUserId()===accountId){state.busy=false;if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}
+ }finally{if(activeUserId()===accountId){state.busy=false;if(!renderedAfterStart){if(state.view==="educationtile"&&!page.hidden)renderGame();else if(state.view==="hub"&&!page.hidden)renderHub();}}}
 }
 function animateBoardReflow(previousRect){
  const frame=hub.querySelector(".educationtile-board-frame");if(!frame||!previousRect)return;
