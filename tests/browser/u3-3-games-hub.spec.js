@@ -192,9 +192,11 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
     });
   });
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
-  await expect(page.locator(".games-recent-row")).toContainText("EducationTile");
-  await expect(page.locator(".games-recent-row")).toContainText("Flashcards");
-  await page.locator(".games-recent-row [data-flashcard-review]").click();
+  const educationTileRecentRow = page.locator(".games-recent-row").filter({ hasText: "EducationTile ·" });
+  const flashcardsRecentRow = page.locator(".games-recent-row").filter({ hasText: "Flashcards ·" });
+  await expect(educationTileRecentRow).toContainText("EducationTile");
+  await expect(flashcardsRecentRow).toContainText("Flashcards");
+  await flashcardsRecentRow.locator("[data-flashcard-review]").click();
   await expect(page.locator(".flash-game-review-modal")).toBeVisible();
   await expect(page.locator(".flash-setup-modal")).toBeHidden();
   await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();
