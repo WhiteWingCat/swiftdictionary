@@ -174,6 +174,10 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.evaluate(() => window.SwiftDictionaryGames.refresh());
   await expect(page.locator('#gamesHub [data-action="educationtile"]')).toBeEnabled();
   await page.locator('#gamesHub [data-action="educationtile"]').click();
+  await expect(page.locator(".educationtile-difficulty-dialog")).toBeVisible();
+  await page.locator('.educationtile-difficulty-dialog [data-mode="beginner"]').click();
+  await expect(page.locator(".educationtile-gameover-text")).toHaveText("Ready?");
+  await expect(page.locator(".educationtile-gameover-text")).toHaveText("Pick a Tile!",{timeout:3000});
   await expect(page.locator(".educationtile-board")).toBeVisible();
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
   const desktopBoard=await page.locator(".educationtile-board").boundingBox();
@@ -228,12 +232,14 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator('[data-bool="false"]').click();
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
+  await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
+  await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
   await waitForAnswerReveal(page);
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-state","incorrect_locked");
   console.log("U3.3 gameplay: T answer completed");
 
   await page.locator('[data-position="3"]').click();
-  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the missing character or letter");
+  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the completed word");
   await page.locator("#educationtileTextAnswer").fill("错");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
