@@ -52,7 +52,7 @@ begin
    v_definition:=pg_catalog.replace(
     v_definition,
     'return jsonb_build_object(''plan'',v_plan,''daily_limit'',v_limit,',
-    'if private.is_games_test_exempt() then return jsonb_build_object(''plan'',v_plan,''daily_limit'',2147483647,''used_count'',v_used,''remaining'',2147483647-v_used,''staging_test_exempt'',true); end if; return jsonb_build_object(''plan'',v_plan,''daily_limit'',v_limit,'
+    'if private.is_games_test_exempt() then return jsonb_build_object(''plan'',v_plan,''daily_limit'',9999,''used_count'',v_used,''remaining'',9999-v_used,''staging_test_exempt'',true); end if; return jsonb_build_object(''plan'',v_plan,''daily_limit'',v_limit,'
    );
   elsif r.proname<>'get_my_flashcard_allowance_impl'
      and v_definition not like '%private.is_games_test_exempt()%' then
