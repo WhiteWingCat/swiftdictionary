@@ -531,6 +531,11 @@
       #flashcardsPage .flash-leave-button:focus-visible,#flashcardsBackToGames:focus-visible{outline:3px solid #ffc0e5;outline-offset:3px}
       #flashcardsPage .flash-review-description{margin:8px 0 0;color:#fce7f3;line-height:1.65;overflow-wrap:anywhere}
     `;
+    node.textContent += `
+      #flashcardsPage .flash-home>.flash-banner{display:none!important}
+      #flashcardsPage .flash-recall-heading>div:first-child{display:none!important}
+      #flashcardsPage .flash-recall-heading{justify-content:flex-end!important}
+    `;
     document.head.appendChild(node);
   }
   function shell(){
