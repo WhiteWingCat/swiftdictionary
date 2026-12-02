@@ -517,6 +517,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Course: English");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Difficulty: Beginner");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Mode: Word Recall");
+  await expect(page.locator("#dashboardDailyHistory")).toContainText("Mode: 9-Tile Challenge");
   await expect(page.locator("#dashboardDailyHistory")).toContainText("Played:");
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
   await expect(page.locator('[data-dashboard-flashcard-review-game]')).toBeVisible();
