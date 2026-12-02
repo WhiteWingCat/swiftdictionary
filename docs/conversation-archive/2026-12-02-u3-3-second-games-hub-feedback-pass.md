@@ -87,7 +87,7 @@ Important implementation commits include:
 
 - Application branch: `u3.3-phase-4-content-pipeline`
 - PR: #29, draft/open
-- Current branch head: `0fd39be56cea9264dbab5d2062b529acca3e8175`
+- Current branch head: `632ba85b9b98a2b77c5739d7bd67a5722730dd17`
 - Latest deployed runtime commit: `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`
 - Runtime/loader cache revisions: `3.3.0-p26` / `3.2.1-p24`
 - Staging Supabase project: `ivatvkfrtifgfheeaelj`
@@ -102,7 +102,7 @@ A final interaction review found that Flashcards' setup, result and Weak Memory 
 - Latest Cloudflare Pages deployment succeeded for commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`.
 - Immutable preview: https://56e3ca2b.swiftdictionary.pages.dev
 - Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
-- Current PR head: `0fd39be56cea9264dbab5d2062b529acca3e8175`.
+- Current PR head: `632ba85b9b98a2b77c5739d7bd67a5722730dd17`.
 - Latest browser/runtime regression remains unverified; no green Actions run was returned for this branch head.
 
 
@@ -110,4 +110,4 @@ A final interaction review found that Flashcards' setup, result and Weak Memory 
 
 The owner also noted that the Daily Lesson/Daily Learning panel appeared to have the same animation issue. Inspection showed that the activity backdrop faded, but the drawer panel itself had a starting `translateX(-100%)` and opacity without an explicit transition/open-state transform. Added a 500ms slide-in/slide-out transition to `.daily-activity-modal`, aligned the existing 500ms close delay, and retained the reduced-motion override. This animation is pure CSS and independent of the Supabase environment. The feature-loader stylesheet cache was bumped to `lessons-ui.css?v=3.1.0-p4`, and its application-shell cache is now `3.2.1-p24`.
 
-The latest successful Pages deployment is commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`; immutable preview https://56e3ca2b.swiftdictionary.pages.dev. The latest branch head is `0fd39be56cea9264dbab5d2062b529acca3e8175`. Regression tests include a static assertion for the Daily Learning drawer transition; a fresh green Actions run is still outstanding.
+The latest successful Pages deployment is commit `9437b43d95dd29ae824d7e1cd80327ea310bc0c0`; immutable preview https://56e3ca2b.swiftdictionary.pages.dev. The latest branch head is `632ba85b9b98a2b77c5739d7bd67a5722730dd17`. Regression tests include a static assertion for the Daily Learning drawer transition; a fresh green Actions run is still outstanding.
