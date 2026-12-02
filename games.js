@@ -99,7 +99,7 @@ async function loadHub({resumeActive=true}={}){
  try{
   const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:10})]);
   if(activeUserId()!==accountId)return;
-  state.overview=o||{};state.recent=r?.items||o?.recent||[];
+  state.overview=o||{};state.recent=(r?.items||o?.recent||[]).map(item=>({...item,game:item.game||item.game_type}));
   const active=await call("get_my_active_educationtile_game");
   if(activeUserId()!==accountId)return;
   if(active){
