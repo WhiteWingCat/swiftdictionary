@@ -3,44 +3,201 @@
   "$id": "https://swiftdictionary.pages.dev/schemas/educationtile-content-pack.schema.json",
   "title": "SwiftDictionary EducationTile Draft Content Pack",
   "type": "object",
-  "required": ["schema_version", "status", "content_version", "learning_language_code", "translation_language_code", "questions"],
+  "required": [
+    "schema_version",
+    "status",
+    "content_version",
+    "learning_language_code",
+    "translation_language_code",
+    "questions"
+  ],
   "properties": {
-    "schema_version": { "const": 1 },
-    "status": { "const": "draft" },
-    "content_version": { "type": "string", "minLength": 1 },
-    "learning_language_code": { "enum": ["en", "zh", "ms"] },
-    "translation_language_code": { "enum": ["en", "zh", "ms"] },
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "content_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "learning_language_code": {
+      "enum": [
+        "en",
+        "zh",
+        "ms"
+      ]
+    },
+    "translation_language_code": {
+      "enum": [
+        "en",
+        "zh",
+        "ms"
+      ]
+    },
     "questions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["question_id", "revision", "question_type", "difficulty", "answer_language_code", "prompt_learning", "prompt_translation", "explanation_learning", "explanation_translation", "source_kind", "review"],
+        "required": [
+          "question_id",
+          "revision",
+          "question_type",
+          "difficulty",
+          "answer_language_code",
+          "prompt_learning",
+          "explanation_learning",
+          "source_kind",
+          "review"
+        ],
         "properties": {
-          "question_id": { "type": "string", "minLength": 1, "maxLength": 120 },
-          "revision": { "type": "integer", "minimum": 1 },
-          "question_type": { "enum": ["Q", "T", "L", "B"] },
-          "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
-          "answer_language_code": { "enum": ["en", "zh", "ms"] },
-          "prompt_learning": { "type": "string", "minLength": 1, "maxLength": 2000 },
-          "prompt_translation": { "type": "string", "minLength": 1, "maxLength": 2000 },
-          "source_kind": { "enum": ["educationtile_original", "lesson_reuse", "quiz_reuse"] },
-          "source_question_id": { "type": ["string", "null"] },
-          "source_revision": { "type": ["integer", "null"], "minimum": 1 },
+          "question_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "question_type": {
+            "enum": [
+              "Q",
+              "T",
+              "L",
+              "B"
+            ]
+          },
+          "difficulty": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "answer_language_code": {
+            "enum": [
+              "en",
+              "zh",
+              "ms"
+            ]
+          },
+          "prompt_learning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "prompt_translation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "source_kind": {
+            "enum": [
+              "educationtile_original",
+              "lesson_reuse",
+              "quiz_reuse"
+            ]
+          },
+          "source_question_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
           "review": {
             "type": "object",
-            "required": ["status"],
+            "required": [
+              "status"
+            ],
             "properties": {
-              "status": { "const": "pending" },
-              "reviewer_id": { "type": "null" },
-              "reviewed_at": { "type": "null" }
+              "status": {
+                "const": "pending"
+              },
+              "reviewer_id": {
+                "type": "null"
+              },
+              "reviewed_at": {
+                "type": "null"
+              }
             },
             "additionalProperties": true
+          },
+          "explanation_translation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
           }
         },
         "allOf": [
-          { "if": { "properties": { "question_type": { "const": "Q" } } }, "then": { "required": ["options", "correct_option_id"] } },
-          { "if": { "properties": { "question_type": { "const": "T" } } }, "then": { "required": ["expected_boolean"] } },
-          { "if": { "properties": { "question_type": { "enum": ["L", "B"] } } }, "then": { "required": ["accepted_answers"] } }
+          {
+            "if": {
+              "properties": {
+                "question_type": {
+                  "const": "Q"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "options",
+                "correct_option_id"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_type": {
+                  "const": "T"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "expected_boolean"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "question_type": {
+                  "enum": [
+                    "L",
+                    "B"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "accepted_answers"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "learning_language_code": {
+                  "const": "same"
+                }
+              }
+            },
+            "then": {}
+          }
         ]
       }
     }
