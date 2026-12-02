@@ -4120,3 +4120,12 @@ Run #615 confirmed Games hub 9/9 and U3.2 lifecycle 15/15, but the existing Flas
 Updated the regression to explicitly select English before asserting and clicking Mixed Recall. Restored the full 40-test Flashcards regression command, 15-minute job timeout and standard workflow concurrency group after temporary diagnosis. Test fix commit `f35ffda2e43b5b8f081b946775e7bee44d513ef9`; workflow restoration commit `18d3b04184d0385b2f63e636b466bd5489e56f56`.
 
 Run #616 validates the focused test-fix commit; run #617 validates the restored full workflow. Require run #617 to pass all three browser suites before making a staging preview available. No main merge or Production operation.
+
+
+### Flashcards course-change while Games modal is open — 2026-12-02
+
+The focused regression showed that selecting English did not restore Mixed Recall while Flashcards was open inside the Games modal. Inspection found the runtime's `swiftdictionary:course-changed` listener returned early unless `location.hash === "#flashcards"`. In U3.3, Flashcards is mounted in `.games-flashcards-overlay` while the Games route remains active, so the listener incorrectly treated this visible modal as inactive and skipped re-rendering supported recall modes.
+
+Fixed the active-view check to accept either the legacy `#flashcards` route or a visible Games Flashcards modal. Updated the feature-loader cache key from `flashcards.js?v=3.2.1-p18` to `p19`. Runtime fix commit `bfba2c7ef57a9b5e624baa2eb60845dd97cc4519`; cache-bust commit `dd7df5ff5f693670269392ef79599989ea96fe87`.
+
+The course-change regression now forces an actual zh → en course-change event and waits for the shared active-course state before asserting Mixed Recall. The full regression workflow is restored. Await the current and queued runs; no preview handover until all suites pass.
