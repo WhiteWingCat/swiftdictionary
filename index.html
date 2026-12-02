@@ -3567,7 +3567,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
         flashUnavailable.querySelector("h2").textContent=course==="ms"?"Malay Flashcards are planned for a later phase":"Flashcards are unavailable for this language";
         flashUnavailable.querySelector("p").textContent=course==="ms"?"Malay Flashcards will be added in a later U3.0 phase. This staging build currently includes the Malay Dictionary, Lessons and Daily Learning.":"This learning language does not yet have Flashcards content.";
       }
-      quizEl("flashcardsApp").hidden=!flashcardsSupported;
+      // Games owns the embedded Flashcards panel visibility; course availability only gates its card and content notice.
       const flashComing=quizEl("flashcardsPage").querySelector(".coming-card");
       if(flashComing)flashComing.hidden=true;
     }
