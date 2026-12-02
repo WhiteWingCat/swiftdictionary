@@ -288,7 +288,7 @@ test("Dashboard Games history identifies game, course, difficulty or mode, and d
   assert.match(html, /renderGroup\("games","Games"/);
   assert.match(html, /dashboardLanguageLabel\(row\.learning_language_code\|\|"en"\)/);
   assert.match(html, /Difficulty \/ mode:/);
-  assert.match(html, /Played: "\+dateTimeLabel\(item\.at\)/);
+  assert.match(html, /Played: "\+escapeHTML\(dateTimeLabel\(item\.at\)\)/);
 });
 
 test("Dashboard Games history uses the supported recent-games limit", () => {
