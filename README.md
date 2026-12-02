@@ -332,5 +332,5 @@ The latest staging-feedback pass improves EducationTile interaction, Games navig
 
 A staging-only Supabase migration adds the course and translation language pair to account-scoped completed Games history. It does not expose answer text or modify Production. The migration has been applied to the approved staging project only.
 
-Games runtime cache revision: `3.3.0-p28`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p26`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
-Games runtime cache revision: `3.3.0-p28`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p26`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+Games runtime cache revision: `3.3.0-p29`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p27`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+Games runtime cache revision: `3.3.0-p29`; Flashcards runtime: `3.2.1-p8`; feature-loader revision: `3.2.1-p27`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
