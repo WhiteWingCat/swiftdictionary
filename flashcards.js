@@ -1088,7 +1088,7 @@
       reviewDetailCache.set(cacheKey,card);
     }
     panel.innerHTML=card
-      ? `<div class="flash-review-detail"><h3>${escapeHtml(card.word)}</h3><p>${escapeHtml(translationFor(card))}</p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
+      ? `<div class="flash-review-detail"><h3>${escapeHtml(card.word)}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong>${escapeHtml(weakMemoryDescription(card))}</p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
       : '<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';
   }
   function openReviewPrompt(){
