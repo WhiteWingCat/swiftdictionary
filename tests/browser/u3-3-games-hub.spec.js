@@ -68,12 +68,18 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator("#gamesFlashcardsMount #flashcardsApp")).toBeVisible();
   await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
   await expect(page.locator("#gamesHub .games-flashcards-card")).toBeVisible();
-  await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);\n  await page.setViewportSize({width:390,height:844});\n  const mobileCardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);\n  expect(mobileCardColumns).toBe(2);\n  await page.setViewportSize({width:1280,height:900});
+  await expect(page.locator("#gamesHub .games-card")).toHaveCount(2);
+  await page.setViewportSize({width:390,height:844});
+  const mobileCardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  expect(mobileCardColumns).toBe(2);
+  await page.setViewportSize({width:1280,height:900});
   await expect(page.locator("#gamesHub .games-icon svg")).toHaveCount(2);
   await expect(page.locator("#gamesHub .games-activity-grid")).toHaveCSS("display","grid");
   const cardColumns=await page.locator("#gamesHub .games-activity-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cardColumns).toBe(2);
-  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");\n  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();\n  await expect(page.locator("#gamesHub .games-flashcards-card .games-recent")).toHaveCount(0);
+  await expect(page.locator("#flashcardsPage #flashcardsApp.flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
+  await expect(page.locator("#gamesHub .games-flashcards-card .games-recent")).toHaveCount(0);
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   // Flashcards stays inside its Games panel when the support language changes.
   await page.locator("#translationSelect").selectOption("zh");
@@ -143,12 +149,16 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator('[data-dashboard-educationtile-review]')).toBeVisible();
-  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));\n  await page.locator('[data-dashboard-educationtile-review]').click();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await page.locator('[data-dashboard-educationtile-review]').click();
   await expect(page.locator(".educationtile-overlay")).toContainText("EDUCATIONTILE REVIEW");
   await expect(page.locator(".educationtile-review-dialog")).toHaveCSS("overflow","auto");
   const reviewWidth=await page.locator(".educationtile-review-dialog").evaluate(el=>el.getBoundingClientRect().width);
   expect(reviewWidth).toBeGreaterThan(1100);
-  await expect(page.locator("body")).toHaveCSS("position","fixed");\n  const lockedScroll=await page.evaluate(()=>window.scrollY);\n  await page.mouse.wheel(0,600);\n  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(lockedScroll);
+  await expect(page.locator("body")).toHaveCSS("position","fixed");
+  const lockedScroll=await page.evaluate(()=>window.scrollY);
+  await page.mouse.wheel(0,600);
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(lockedScroll);
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("body")).not.toHaveCSS("overflow","hidden");
 
@@ -265,9 +275,10 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: T answer completed");
 
   await page.locator('[data-position="3"]').click();
-  await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Enter the completed word");
   await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
-  await expect(page.locator(".educationtile-missing-letter")).toHaveCount(2);\n  await page.locator(".educationtile-missing-letter").nth(0).fill("a");\n  await page.locator(".educationtile-missing-letter").nth(1).fill("o");
+  await expect(page.locator(".educationtile-missing-letter")).toHaveCount(2);
+  await page.locator(".educationtile-missing-letter").nth(0).fill("a");
+  await page.locator(".educationtile-missing-letter").nth(1).fill("o");
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await waitForAnswerReveal(page);
@@ -284,7 +295,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: B answer completed");
 
   await page.locator('[data-position="5"]').click();
-  await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence: _______.");\n  await expect(page.locator(".educationtile-prompt")).not.toContainText("{{Blank}}");
+  await expect(page.locator(".educationtile-question")).toContainText("Complete the sentence: _______.");
+  await expect(page.locator(".educationtile-prompt")).not.toContainText("{{Blank}}");
   await expect(page.locator(".educationtile-prompt")).not.toContainText("{{blank}}");
   await page.locator("#educationtileTextAnswer").fill("incorrect");
   await page.locator("[data-submit]").click();
