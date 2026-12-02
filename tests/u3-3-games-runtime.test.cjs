@@ -404,6 +404,17 @@ test("Dashboard Games history uses the supported recent-games limit", () => {
 });
 
 
+test("Recent Games normalizes the database game_type field before rendering game-specific review actions", () => {
+  assert.match(games, /state\.recent=\(r\?\.items\|\|o\?\.recent\|\|\[\]\)\.map\(item=>\(\{\.\.\.item,game:item\.game\|\|item\.game_type\}\)\)/);
+  assert.match(games, /data-flashcard-review=/);
+  assert.match(games, /data-review=/);
+});
+
+test("Flashcards gameplay and recall setup retain their backgrounds when mounted inside the Games dialog", () => {
+  assert.match(games, /games-flashcards-dialog #flashcardsApp \.flash-game\{[^}]*background:radial-gradient/);
+  assert.match(games, /games-flashcards-dialog \.flash-overlay-root \.flash-modal\{background:linear-gradient\(155deg,#202a3b,#171d29 68%\)!important/);
+});
+
 test("Flashcards session fixes preserve completion feedback and return to the Games hub", () => {
   assert.match(flashcards, /overlayRoot\.hidden=false;\s*overlayRoot\.innerHTML=.*Time's Up!/s);
   assert.match(flashcards, /SwiftDictionaryGames\?\.returnToGames/);
