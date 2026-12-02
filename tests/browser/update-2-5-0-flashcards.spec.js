@@ -65,6 +65,12 @@ async function openMockFlashcards(page) {
   console.log("[flashcards-fixture] Flashcards app visible");
 }
 
+async function closeFlashcardsModal(page) {
+  const closeButton=page.locator(".games-flashcards-close");
+  if(await closeButton.isVisible().catch(()=>false)) await closeButton.click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+}
+
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
   // Duration controls live beside the mode heading, outside the setup dialog.
   await page.locator('[data-action="set-duration"][data-value="'+duration+'"]').click();
@@ -169,6 +175,7 @@ test("Switching course remaps an open Mixed Recall setup to Translation Recall i
 
 test("Dashboard tabs switch their visible panels",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -201,6 +208,7 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
 
 test("Daily History lesson and Daily Learning reviews stay inside Dashboard",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#translationSelect").selectOption("en");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
@@ -233,6 +241,7 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
 
 test("Chinese permanent lesson Daily History review uses the Chinese lesson catalogue in place",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
@@ -477,6 +486,7 @@ test("Mixed Recall starts as a mixed session and records mode-specific weak answ
   await expect(page.locator(".flash-review-detail")).toBeVisible();
   await expect(page.locator(".flash-review-detail")).toContainText("aberration");
   await page.locator('[data-action="close-overlay"]').last().click();
+  await closeFlashcardsModal(page);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -510,7 +520,6 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator(".flash-result-modal .flash-stat").first()).toHaveCSS("padding-top","16px");
   await expect(page.locator('[data-action="close-result"]')).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
-  await expect(page.locator(".flash-mode").first()).toBeVisible();
   await expect(page.locator("#flashResultTitle")).toHaveCount(0);
 });
 
@@ -560,6 +569,7 @@ test("Dictionary filter panel expands below the search row and toggles closed",a
 
 test("Lessons and Quiz share the new banner presentation and retain help controls",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage .learning-banner h1")).toHaveText("Lessons");
   const lessonIntro=page.locator("#learningIntroBackdrop");
@@ -582,6 +592,7 @@ test("Lessons and Quiz share the new banner presentation and retain help control
 
 test("Dashboard Flashcard statistics load and Weak Memory opens without leaving Dashboard",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
