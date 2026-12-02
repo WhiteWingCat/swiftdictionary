@@ -27,8 +27,8 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p11",\s*"games\.js\?v=3\.3.0-p33"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2.1-p33/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p12",\s*"games\.js\?v=3\.3.0-p34"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2.1-p34/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -367,6 +367,9 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /Revisit words and expressions you missed/);
   assert.match(flashcards, /flash-game-page-heading/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
+  assert.match(flashcards, /flashcardsStyles-p12/);
+  assert.match(flashcards, /overlayRoot\.hidden=true/);
+  assert.match(flashcards, /timerApi\.deactivate=\(\)=>\{\s*closeOverlay\(\)/);
   assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
   assert.match(flashcards, /flash-review-tab\[data-value=word\].*linear-gradient/);
   assert.match(flashcards, /flash-memory\{background:radial-gradient/);
