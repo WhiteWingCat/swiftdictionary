@@ -1358,8 +1358,11 @@
       else if(state.mode==="translation"&&supportedModes.includes("mixed"))state.mode="mixed";
       else state.mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     }
-    // Do not warm indexes or fetch account data while the Games page is inactive.
-    if(location.hash!=="#flashcards")return;
+    // The Games hub mounts the Flashcards app inside its own modal while the
+    // route remains the Games page. Treat that visible modal as an active
+    // Flashcards surface so course changes refresh its supported recall modes.
+    const flashcardsViewActive = location.hash === "#flashcards" || Boolean(document.querySelector(".games-flashcards-overlay"));
+    if(!flashcardsViewActive)return;
     warmWeakMemoryReviewIndex(course);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
