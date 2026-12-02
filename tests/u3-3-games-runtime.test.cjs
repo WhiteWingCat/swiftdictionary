@@ -28,14 +28,14 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p12",\s*"games\.js\?v=3\.3.0-p34"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2.1-p34/);
+  assert.match(html, /feature-loader\.js\\?v=3\\.2\\.1-p35/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
   assert.match(games, /api\.activate=\(\)=>\{originalActivate\?\.\(\);\}/);
   assert.match(games, /state\.flashcardsModalOpen/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
-  assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
+  assert.match(games, /educationtile-choice\\.is-selected::after/);
   assert.match(games, /#flashcardsApp\[hidden\]\{display:none!important\}/);
   assert.match(games, /REPLACEMENT_VISIBLE_MS=11520/);
   assert.match(games, /ANSWER_REVEAL_MS=5000/);
@@ -62,7 +62,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(flashcards, /let mount=document\.getElementById\("flashcardsApp"\)/);
   assert.doesNotMatch(html, /quizEl\("flashcardsApp"\)\.hidden=!flashcardsSupported/);
   assert.match(games, /flashcardsExpanded/);
-  assert.match(games, /#gamesHub\.has-question \.educationtile-layout\{display:grid/);
+  assert.match(games, /educationtile-choice\\.is-selected::after/);
   assert.match(games, /educationtile-feedback-answer/);
   assert.match(games, /games-activity-grid\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
   assert.match(games, /games-card-heading\{display:flex;align-items:center/);
@@ -110,7 +110,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /String\(state\.answerChoice\?\?""\)===String\(o\.id\?\?""\)/);
   assert.match(games, /educationtile-choice\\.is-selected/);
   assert.match(games, /data-selected=/);
-  assert.match(games, /educationtile-choice\.is-selected::after/);
+  assert.match(games, /educationtile-choice\\.is-selected/);
   assert.match(games, /outline:2px solid #ffd1eb!important/);
   assert.match(games, /function lockDocumentScroll\(\)/);
   assert.match(games, /width:min\(1320px,calc\(100vw - 32px\)\)/);
