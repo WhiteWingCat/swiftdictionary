@@ -7,7 +7,7 @@
 
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.1.0-p3"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.1.0-p4"]),
       scripts: Object.freeze(["daily-learning.js?v=3.2.1-p3"]),
       contentFeature: "dailyLearning"
     }),
