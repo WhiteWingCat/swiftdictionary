@@ -43,3 +43,10 @@ The first full-suite attempt after the helper fixes passed the Games suite but r
 Run #615 passed all 9 Games hub tests and all 15 U3.2 lifecycle tests, then exposed one deterministic test setup issue in the existing Flashcards suite. The "Switching course remaps an open Mixed Recall setup..." test assumed the mock profile would initially be on English, but the inherited learning course can differ. The test now explicitly selects English and waits for the Mixed Recall control before clicking it.
 
 Restored the full Flashcards regression command (all 40 tests), the normal 15-minute timeout and standard branch concurrency group. Test fix: `f35ffda`; workflow restoration: `18d3b04`. Run #616 checks the focused test-fix commit; run #617 checks the complete regression pipeline. Preview remains withheld until run #617 passes.
+
+ 
+## Follow-up: Flashcards course-change refresh in Games modal
+
+The failed Mixed Recall regression revealed a product-side issue, not just a fixture issue. The Flashcards course-change listener returned unless the URL hash was `#flashcards`. U3.3 keeps the Games route active and mounts Flashcards inside `.games-flashcards-overlay`, so the listener skipped the refresh even though the modal was visible.
+
+Updated the listener to treat a mounted Games Flashcards modal as an active Flashcards surface, and bumped the feature-loader cache key to `flashcards.js?v=3.2.1-p19`. Runtime fix commit `bfba2c7`; cache-bust commit `dd7df5f`. The regression test now forces a real zh → en course change before checking Mixed Recall. Full three-suite workflow is restored and pending successful completion.
