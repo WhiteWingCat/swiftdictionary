@@ -418,8 +418,8 @@ test("Answer now skips memory and Next immediately begins another unique round",
   await expect(action).toHaveText("Next");
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await action.click();
-  await expect(page.locator("#flash-round-transition")).toHaveCount(0);
-  await expect(page.locator(".flash-round-transition")).toBeHidden();
+  await expect(page.locator(".flash-round-transition")).toBeVisible();
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0,{timeout:5000});
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -755,6 +755,9 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(translationTab).toHaveCSS("background-color","rgb(189, 118, 46)");
   await translationTab.click();
   await expect(page.locator(".flash-review-item")).toHaveCount(1);
+  await page.locator(".flash-review-entry").click();
+  await expect(page.locator(".flash-review-description")).toBeVisible();
+  await expect(page.locator(".flash-review-description")).not.toBeEmpty();
   await page.locator('[data-action="dismiss-review-item"]').click();
   await expect(page.locator(".flash-review-item")).toHaveCount(0);
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
