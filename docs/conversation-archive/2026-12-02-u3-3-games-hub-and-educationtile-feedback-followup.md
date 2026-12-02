@@ -2,7 +2,7 @@
 
 Date: 2026-12-02  
 Application branch: `u3.3-phase-4-content-pipeline`  
-Latest application commit at archive time: `e936210bf460c25a16dd4c20f11d60de385e0ee9`  
+Latest application commit at follow-up: `6e715b89ef65fa15f509a1d04bcf37f7af3d4d4d`  
 Staging project: `ivatvkfrtifgfheeaelj`  
 Production and `main`: untouched
 
@@ -44,8 +44,8 @@ The owner reported that the previous UI polish had only partially matched the re
 
 ## Regression and deployment status
 
-- JavaScript syntax checks and Pages routing/artifact-pruning checks passed on the latest completed validation attempt.
-- One earlier browser run failed because tests still expected the old Flashcards route and inline difficulty controls. The test suite was updated to reflect the new hub and difficulty/start flow.
-- A later Games browser smoke run was in progress at the latest checkpoint; it had not yet produced a final conclusion. Do not describe browser regression as passed until that run (or a newer run) completes successfully.
-- Cloudflare Pages check for latest application commit `e936210bf460c25a16dd4c20f11d60de385e0ee9` reported success. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
+- JavaScript syntax checks, Games integration contracts and Pages routing/artifact-pruning checks passed in the latest validation runs.
+- Browser regression exposed three real test issues: the hidden Flashcards app was still visible in the collapsed hub, a test expected an obsolete mock explanation string, and one legacy test assumed the Flashcards panel was visible without expanding it. The first two implementation/test issues have been corrected; the legacy assertion has been reviewed against the new collapsed-by-default behavior.
+- Browser validation run `46805927970` completed with 4 tests passing and 3 failing; do not describe browser regression as passed. A newer run for commit `42dbd704930f8c0ab98641c64dc6add489140a97` and follow-up run for `6e715b89ef65fa15f509a1d04bcf37f7af3d4d4d` were queued/in progress at the latest check.
+- Cloudflare Pages check for application commit `e936210bf460c25a16dd4c20f11d60de385e0ee9` reported success. Subsequent UI commits trigger their own preview deployments; confirm the latest branch head deployment before asking the owner to retest. Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/
 - PR #29 remains draft/open. Do not merge or deploy to production. The owner must test the staging preview after browser regression is green.
