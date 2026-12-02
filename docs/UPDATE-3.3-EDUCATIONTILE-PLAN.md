@@ -890,3 +890,19 @@ The Flashcards setup/review/result overlay root is shared under `document.body`,
 - Immutable preview: https://4f2f0a39.swiftdictionary.pages.dev.
 - Current PR head: `632ba85b9b98a2b77c5739d7bd67a5722730dd17`.
 - Fresh green browser/runtime CI is still outstanding.
+
+
+### Third Games hub feedback pass — 2026-12-02
+
+Implemented the next twelve owner-requested refinements on the U3.3 feature branch: Q/T selected-state feedback, compact Q options, complete-word L input, explicit staggered board/tile entrance and exit, correct pop/incorrect shake/replacement pop, vertical game cards with inline icon/title headings, darker ten-step Recent Games gradient, course + translation metadata, Lessons/Quiz-aligned Games typography, title/description restoration in Flashcards setup and Weak Memory prompts, purple/pink Weak Memory detail/Dashboard styling, and Flashcards gameplay handoff from the picker prompt to a dedicated page.
+
+Dashboard Analytics now has EducationTile-specific totals, accuracy, win rate and course-pair breakdown. It is explicitly a performance summary over the latest 50 completed Games sessions; Daily History remains chronological. Migration `20261202091812_u33_games_recent_language_metadata` is applied to staging project `ivatvkfrtifgfheeaelj` only and extends the completed Games history with course/translation codes. No Production data or schema was touched.
+
+- Games runtime / Flashcards runtime / feature-loader: `3.3.0-p27` / `3.2.1-p8` / `3.2.1-p25`.
+- Current branch head: `bad68b05ea428940e63d885ff980de71d4388d29`.
+- Branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/.
+- PR #29 remains draft/open; no merge or Production deployment.
+- Browser tests were updated after an initial run surfaced four outdated/incorrect expectations. The latest full browser run is pending; do not call the pass complete until it is green and the owner verifies the current Pages preview.
+- All 1,080 EducationTile preview questions remain pending human review.
+
+Archive: `docs/conversation-archive/2026-12-02-u3-3-third-games-hub-feedback-pass.md`.
