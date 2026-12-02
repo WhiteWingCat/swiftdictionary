@@ -4104,3 +4104,10 @@ Run #609 passed:
 - Isolated Flashcards "Mode-specific schedules" test: passed
 
 Removed temporary diagnostic logging from the Flashcards test helper. Restored the complete existing Flashcards browser regression command (all 40 tests), normal 15-minute workflow timeout, and standard branch concurrency group. Full combined regression is running as workflow #611 against commit `1a501fe5f96982311d66ae755820699d638af353`. Do not mark ready until #611 succeeds and the Pages preview is confirmed for its tested commit.
+
+
+### Legacy Flashcards tests still scoped to the old page container — 2026-12-02
+
+The first full regression run after correcting the shared language-selector and app-root checks passed all 9 Games tests, then exposed stale descendant selectors in the legacy Flashcards suite. U3.3 moves `#flashcardsApp` out of `#flashcardsPage` and into `#gamesFlashcardsDialog` while the Games modal is open. Four remaining `#flashcardsPage .flash-mode` and four `#flashcardsPage #flashcardsApp` selectors still assumed the old parent. These caused subsequent tests to wait for elements that had been moved, producing 30-second timeouts.
+
+Updated those eight test selectors to scope them to `.games-flashcards-dialog`. Also isolated the first failing modal interaction in the diagnostic workflow to verify the change. Full suite must be restored after that targeted check and pass before preview handover. Run #612 was cancelled before the Flashcards suite finished; do not treat it as a pass.
