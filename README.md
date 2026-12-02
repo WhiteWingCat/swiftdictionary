@@ -304,3 +304,12 @@ This README is a product and engineering summary, not a legal compliance certifi
 ---
 
 *Release note: Update 2.9.1 is merged and deployed through Cloudflare Pages. Update 2.9.0's eight Live Supabase migrations are applied and verified. Cloudflare Workers Builds is retired; Cloudflare Pages is the only active deployment platform. Formal Malaysia PDPA/international legal review remains outstanding.*
+
+
+## U3.3 EducationTile presentation polish
+
+The EducationTile runtime uses the original responsive interaction choreography: the 3×3 board begins centered at its original 420px desktop size, then moves left as a wide question panel fades/slides in from behind it. On mobile, the board moves upward and the question panel enters downward. The nine tiles sit inside a dedicated pink-to-purple gradient frame. Tile hover/press, answer feedback, board entry, question entrance/exit, Game Over and result presentation use motion transitions while respecting reduced-motion preferences.
+
+After either a correct or incorrect answer, the question and explanation panel remains visible for five seconds before its exit transition. Correct tiles remain green for at least five seconds after the board has returned. Game completion uses the animated Flashcards-style Game Over treatment, followed by a detailed result summary and round-by-round answer review.
+
+These are frontend-only changes on the U3.3 feature branch. No Supabase schema/data, Production, `main`, or production deployment changes are part of this polish.
