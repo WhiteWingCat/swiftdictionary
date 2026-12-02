@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-3-phase3-${{ github.ref }}
+  group: u3-3-phase3-final-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
