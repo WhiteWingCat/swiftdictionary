@@ -83,7 +83,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /tile\.dataset\.feedbackMotion="pop"/);
   assert.match(games, /tile\.dataset\.feedbackMotion="shake"/);
   assert.match(games, /educationtile-answer button\[aria-pressed/);
-  assert.match(games, /42-(i%10)\*1\.7/);
+  assert.match(games, /42-\(i%10\)\*1\.7/);
   assert.match(games, /function animateTileStateChanges\(previousStates\)/);
   assert.match(games, /educationtile-tile-entering/);
   assert.match(games, /educationtile-tile-exiting/);
