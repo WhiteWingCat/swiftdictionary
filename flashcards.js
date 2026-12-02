@@ -431,6 +431,60 @@
       @keyframes flashSlideIn{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
       @media(max-width:650px){#flashcardsPage .flash-mode-grid{gap:8px}#flashcardsPage .flash-mode{padding:10px;min-height:78px}#flashcardsPage .flash-options{gap:8px}#flashcardsPage .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
     `;
+    node.textContent += `
+      #flashcardsPage .flash-game{max-width:980px;width:min(980px,100%);margin:0 auto;border:1px solid #d78ac0;border-radius:24px;background:radial-gradient(circle at 92% 0,#f472b620,transparent 35%),linear-gradient(145deg,#352044,#1d2038 70%,#19162d);padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 20px 50px #7c3aed2e,inset 0 1px #ffffff14;color:#fbf7ff}
+      #flashcardsPage .flash-game-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #d78ac055}
+      #flashcardsPage .flash-game-page-heading h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.025em;color:#fff}
+      #flashcardsPage .flash-game-page-heading p{margin:0;color:#e6cfe8;font-size:.96rem}
+      #flashcardsPage .flash-game-kicker{font-size:.75rem!important;font-weight:850;letter-spacing:.14em;color:#f9a8d4!important;margin-bottom:6px!important}
+      #flashcardsPage .flash-game-language-pair{font-size:.82rem;color:#f3d7ef;border:1px solid #9d5c9e;border-radius:999px;padding:8px 12px;background:#281b39}
+      #flashcardsPage .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#fce7f3;font-variant-numeric:tabular-nums}
+      #flashcardsPage .flash-pill{border-color:#bd78b5;background:linear-gradient(120deg,#4b2b57,#302044);color:#ffe4f2}
+      #flashcardsPage .flash-progress{background:#1a1228}
+      #flashcardsPage .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#a78bfa)}
+      #flashcardsPage .flash-memory{min-height:190px;background:linear-gradient(145deg,#ffe4f2,#e9d5ff);color:#352044;border:1px solid #f0abfc;border-radius:18px;box-shadow:0 10px 24px #12091f55;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800}
+      #flashcardsPage .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
+      #flashcardsPage .flash-round-gauge{background:#21142f}
+      #flashcardsPage .flash-round-gauge .memory{background:linear-gradient(90deg,#f9a8d4,#ec4899)}
+      #flashcardsPage .flash-round-gauge .answer{background:linear-gradient(90deg,#c4b5fd,#8b5cf6)}
+      #flashcardsPage .flash-phase-action{border:1px solid #f9a8d4;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0005}
+      #flashcardsPage .flash-options{gap:12px}
+      #flashcardsPage .flash-option{border:1px solid #9c6ab2;border-radius:15px;background:linear-gradient(130deg,#50305f,#332448);color:#fff;box-shadow:0 4px 0 #1d1230;transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s}
+      #flashcardsPage .flash-option:hover:not(:disabled){transform:translateY(-2px);border-color:#f9a8d4;filter:brightness(1.12);box-shadow:0 7px 0 #1d1230,0 10px 18px #0004}
+      #flashcardsPage .flash-option:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+      #flashcardsPage .flash-option.is-correct{background:linear-gradient(130deg,#176449,#14543f);border-color:#86efac}
+      #flashcardsPage .flash-option.is-wrong{background:linear-gradient(130deg,#8b315c,#5b263e);border-color:#fda4af}
+      #flashcardsPage .flash-stats .flash-stat{background:linear-gradient(145deg,#39234f,#241a38);border-color:#8451a6}
+      #flashcardsPage .flash-stats .flash-stat strong{color:#f9a8d4}
+      .flash-overlay-root .flash-modal{background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d);border:1px solid #e9a8ed;border-radius:24px;color:#fbf7ff;box-shadow:0 28px 90px #000b,inset 0 1px #ffffff16}
+      .flash-overlay-root .flash-modal h2{color:#fff;font-size:1.55rem;letter-spacing:-.025em}
+      .flash-overlay-root .flash-modal-kicker{margin:0 0 5px;color:#f9a8d4;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+      .flash-overlay-root .flash-modal-description{margin:0 0 12px;color:#ead7f0;line-height:1.55}
+      .flash-overlay-root .flash-setup-mode-title{margin:14px 0 4px;color:#f9a8d4;font-size:1.12rem}
+      .flash-overlay-root .flash-modal .flash-muted{color:#ddc9e7;line-height:1.55}
+      .flash-overlay-root .flash-modal select{background:#241832;color:#fff;border:1px solid #a66ab5}
+      .flash-overlay-root .flash-modal label{color:#f2dff1}
+      .flash-overlay-root .flash-modal-close-top{border:1px solid #e9a8ed;background:linear-gradient(145deg,#49284e,#2b1c3d);color:#fff}
+      .flash-overlay-root .flash-modal-actions button,.flash-overlay-root .flash-modal button.flash-primary{border-color:#e9a8ed;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0004}
+      .flash-overlay-root .flash-modal button.flash-secondary,.flash-overlay-root .flash-modal button.flash-close-button{border:1px solid #a66ab5;background:linear-gradient(145deg,#3b294d,#261b39);color:#fce7f3}
+      .flash-overlay-root .flash-review-tabs .flash-review-tab{border:1px solid #9865a8;background:linear-gradient(145deg,#39234f,#251a38);color:#fce7f3}
+      .flash-overlay-root .flash-review-tabs .flash-review-tab[aria-selected=true]{border-color:#f9a8d4;background:linear-gradient(115deg,#9d3b80,#5b348d);color:#fff;box-shadow:0 0 0 2px #f9a8d426}
+      .flash-overlay-root .flash-review-list button{background:linear-gradient(145deg,#39234f,#251a38);border:1px solid #79518f;color:#fce7f3}
+      .flash-overlay-root .flash-review-list .flash-review-entry[aria-pressed=true]{border-color:#f9a8d4;background:linear-gradient(115deg,#71365f,#4b3478);box-shadow:0 0 0 2px #f9a8d42b}
+      .flash-overlay-root .flash-review-item .flash-review-dismiss{background:linear-gradient(145deg,#40264d,#291c3d);border-color:#9865a8;color:#fce7f3}
+      .flash-overlay-root .flash-review-item .flash-review-dismiss:hover{background:linear-gradient(145deg,#71365f,#4b3478);border-color:#f9a8d4}
+      .flash-overlay-root .flash-review-detail{background:radial-gradient(circle at 90% 0,#f472b61c,transparent 40%),linear-gradient(145deg,#39234f,#241a38);border:1px solid #c084fc;border-radius:16px;color:#fff;box-shadow:inset 0 1px #ffffff13}
+      .flash-overlay-root .flash-review-detail h3{color:#f9a8d4}
+      .flash-overlay-root .flash-review-detail p{color:#f2dff1;line-height:1.6}
+      .flash-overlay-root .flash-review-card{background:linear-gradient(145deg,#39234f,#241a38);border-color:#9865a8;color:#fff}
+      .flash-overlay-root .flash-review-card li{background:#2d1e40;color:#fce7f3}
+      .flash-overlay-root .flash-review-card li.is-correct{background:#174c3c;outline-color:#86efac}
+      .flash-overlay-root .flash-review-card li.is-wrong{background:#5b263e;outline-color:#fda4af}
+      .flash-overlay-root .flash-review-dismiss-notice{background:#183e34;border-color:#58c994;color:#d1fae5}
+      .flash-overlay-root .flash-review-modal .flash-modal-heading{align-items:flex-start}
+      .flash-overlay-root .flash-review-modal .flash-modal-description{max-width:620px}
+      @media(max-width:650px){#flashcardsPage .flash-game-page-heading{align-items:flex-start}.flash-overlay-root .flash-modal-heading{gap:10px}}
+`;
     document.head.appendChild(node);
   }
   function shell(){
@@ -661,9 +715,14 @@
     const duration=state.game.durationSeconds||state.duration||60;
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
     const activeModeLabel=modeLabel(state.mode),activeDifficulty=difficultyLabel(state.difficulty);
+    const activeLearningLanguage=state.game?.learningLanguage||(typeof course!=="undefined"?course:"en");
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
+    const languageNames={en:"English",zh:"Simplified Chinese",ms:"Malay"};
+    const courseName=languageNames[activeLearningLanguage]||activeLearningLanguage;
+    const translationName=languageNames[activeTranslationLanguage]||activeTranslationLanguage;
     const translationHint=round?.mode==="sentence"&&round.translationHint?'<p id="flashTranslationHint" class="flash-translation-hint"><span>'+ (activeTranslationLanguage==="ms"?"Terjemahan Bahasa Melayu:":"中文释义：") +'</span>'+escapeHtml(round.translationHint)+'</p>':"";
     mount.innerHTML=`<section class="flash-game">
+      <header class="flash-game-page-heading"><div><p class="flash-game-kicker">GAMES</p><h2>Flashcards</h2><p>Strengthen your vocabulary through focused recall challenges.</p></div><span class="flash-game-language-pair">Course: ${escapeHtml(courseName)} · Translation: ${escapeHtml(translationName)}</span></header>
       <div class="flash-game-top"><span class="flash-pill">${activeModeLabel} · ${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
       
       <div class="flash-memory" id="flashMemory">${escapeHtml(round?.memory||uiText("Get ready","准备开始"))}</div>${translationHint}
