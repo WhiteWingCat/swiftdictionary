@@ -11,6 +11,8 @@ async function startEducationTile(page) {
     await difficulty.locator("[data-previous]").click();
     await expect(selected.locator("strong")).toHaveText("Beginner");
     await difficulty.locator("[data-start-mode]").click();
+    await expect(page.locator("#gamesSessionLoading")).toBeVisible();
+    await expect(page.locator("#gamesSessionLoading")).toContainText("Preparing your EducationTile session");
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Ready?");
     await expect.poll(()=>page.locator(".educationtile-announcement-text").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
     await expect(page.locator(".educationtile-announcement-text")).toContainText("Pick a Tile!", { timeout: 3000 });
@@ -18,6 +20,7 @@ async function startEducationTile(page) {
     await expect(page.locator("[data-position=\"1\"]")).toBeEnabled();
   }
   await expect(page.locator(".educationtile-board")).toBeVisible();
+  await expect(page.locator("#gamesSessionLoading")).toBeHidden();
 }
 
 async function waitForAnswerReveal(page) {
