@@ -74,6 +74,13 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /if\(firstBoardForSession\|\|state\.enteringGame\)\{state\.renderedSessionId=s\.session_id;animateBoardPanel\("enter"\);animateTileSet\(true\);\}/);
   assert.match(games, /function animateBoardPanel\(kind\)/);
   assert.match(games, /function animateTileStateChanges\(previousStates\)/);
+  assert.match(games, /educationtile-tile-entering/);
+  assert.match(games, /educationtile-tile-exiting/);
+  assert.match(games, /educationtile-tile-pop/);
+  assert.match(games, /educationtile-tile-shake/);
+  assert.match(games, /educationtile-tile-replacement-pop/);
+  assert.match(games, /tile\.dataset\.motionPlayed=entering\?"enter":"exit"/);
+  assert.match(games, /tile\.dataset\.feedbackMotion="replacement-pop"/);
   assert.match(games, /before==="correct_waiting_replacement"&&after==="available"/);
   assert.match(games, /after==="incorrect_locked"/);
   assert.match(games, /after==="correct_waiting_replacement"/);
