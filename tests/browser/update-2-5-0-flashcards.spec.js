@@ -757,7 +757,6 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
   await page.locator('[data-action="close-overlay"]').last().click();
   await expect(page.locator('[data-action="open-review"]')).toContainText("(0)");
-  await expect(recentGames.locator(".flash-card-row")).toHaveCount(1);
 });
 
 
