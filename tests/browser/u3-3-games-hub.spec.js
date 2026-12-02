@@ -340,8 +340,9 @@ test("EducationTile victory displays the result and settles the shared Games all
     }
   }
 
-  await expect(page.locator(".educationtile-dialog")).toContainText("Victory!");
-  await expect(page.locator(".educationtile-dialog")).toContainText("10 successful rounds");
+  await expect(page.locator(".educationtile-result-dialog")).toContainText("Brilliant work!");
+  await expect(page.locator(".educationtile-result-dialog")).toContainText("10");
+  await expect(page.locator(".educationtile-result-dialog")).toContainText("Successful rounds");
   await page.locator(".educationtile-result-dialog [data-return-games]").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-recent-row")).toContainText("won");
