@@ -846,3 +846,8 @@ Detailed archive: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-meta
 ## Phase 4 staging hotfix — 2026-12-02
 
 The owner encountered `permission denied for function get_my_active_educationtile_game_impl` on entering the staging Games section. The active-game public RPC is SECURITY INVOKER; revoking EXECUTE on its private implementation from `authenticated` prevented the wrapper from invoking it. Corrected staging grant via migration `20261202011906_u33_phase4_fix_active_game_wrapper_execute_grant`: EXECUTE is granted to `authenticated` only, with anon/PUBLIC still revoked. The implementation remains SECURITY DEFINER with empty search_path and checks `auth.uid()`; private schema is not Data API exposed. Authenticated-role wrapper smoke test passed (null for no active session). Matching migration is committed to the Phase 4 feature branch. Awaiting owner confirmation that refreshing the preview now opens Games; Production and main remain untouched.
+
+
+## 2026-12-02 — Staging preview playable access
+
+Owner reported the Games hub still showed the language-pair preparation message. The question bank was present and complete, but overview metadata marked it preview-only/pending, which gated the staging UI despite game RPCs accepting preview rows. Applied staging-only migration `20261202013906_u33_phase4_enable_staging_preview_playability` to expose the complete preview bank as playable to the staging UI while preserving completeness checks. All question rows remain `status='preview'` and `review_status='pending'`; no content approval was performed. Matching migration committed to the Phase 4 branch. Awaiting owner confirmation after hard refresh; no production changes.
