@@ -66,7 +66,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /function missingLetterModel\(q\)/);
   assert.match(games, /esc\(promptText\(q\)\|\|/);
   assert.match(games, /completedMissingLetterAnswer\(q,state\.answerText\)/);
-  assert.match(games, /data-missing-letter-index/);
+  assert.match(games, /educationtile-single-blank/);
   assert.match(games, /function lockDocumentScroll\(\)/);
   assert.match(games, /width:min\(1320px,calc\(100vw - 32px\)\)/);
   assert.match(games, /frame\.animate\(\[\{transform:/);
@@ -233,7 +233,9 @@ test("EducationTile starts with a centered board-only view and uses a downward m
 test("EducationTile difficulty selection is custom UI and the board reflows smoothly", () => {
   assert.doesNotMatch(games, /<select id="educationtileMode"/);
   assert.match(games, /educationtile-mode-option/);
-  assert.match(games, /data-mode/);
+  assert.match(games, /data-start-mode/);
+  assert.match(games, /data-previous/);
+  assert.match(games, /data-next/);
   assert.match(games, /transition:grid-template-columns \.55s cubic-bezier/);
   assert.match(games, /transition:transform \.55s cubic-bezier/);
 });
