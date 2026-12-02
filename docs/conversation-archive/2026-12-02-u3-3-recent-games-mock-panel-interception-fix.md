@@ -17,3 +17,10 @@ Fix commit: `c74d1daee81a1d037e175908c72f800cfe269fbf`.
 The fix is test-harness-only. A new workflow is triggered by the commit. Do not claim it is resolved until the Games hub browser suite passes and the downstream U3.2 lifecycle and existing Flashcards browser regression suites also pass. Confirm the Pages preview deployment corresponds to the validated commit before owner retesting.
 
 No merge to `main`, Production Pages change, Production Supabase operation or Production database migration was made. The staging preview remains withheld.
+
+ 
+## Follow-up: full regression and Flashcards fixture diagnosis
+
+Run #602 passed all 9 Games hub browser tests and all 15 U3.2 feature lifecycle tests. The existing Flashcards suite did not complete: its first 25 of 40 tests each hit the 30-second Playwright timeout, and the 15-minute workflow job limit cancelled the run. No Flashcards regression pass is claimed.
+
+Added temporary logging and six-second readiness bounds to the shared `openMockFlashcards()` helper, and temporarily narrowed the workflow to the first Flashcards test to isolate the shared setup issue. Commits: `5674c15` (test diagnostics) and `d62adae` (workflow isolation). Runs #603 and #604 were triggered separately; #604 is queued behind #603 by branch concurrency. After diagnosis, restore the full 40-test suite and normal timeout before any readiness claim.
