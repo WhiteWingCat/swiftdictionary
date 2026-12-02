@@ -79,6 +79,11 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /educationtile-tile-pop/);
   assert.match(games, /educationtile-tile-shake/);
   assert.match(games, /educationtile-tile-replacement-pop/);
+  assert.match(games, /@keyframes educationtile-tile-enter/);
+  assert.match(games, /@keyframes educationtile-tile-exit/);
+  assert.match(games, /@keyframes educationtile-tile-pop/);
+  assert.match(games, /@keyframes educationtile-tile-shake/);
+  assert.match(games, /@keyframes educationtile-tile-replacement-pop/);
   assert.match(games, /tile\.dataset\.motionPlayed=entering\?"enter":"exit"/);
   assert.match(games, /tile\.dataset\.feedbackMotion="replacement-pop"/);
   assert.match(games, /before==="correct_waiting_replacement"&&after==="available"/);
