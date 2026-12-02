@@ -552,12 +552,36 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
     session_id:"mock-history-educationtile",mode:"beginner",rounds:3,mistake_count:1,status:"won",
     completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"en"
   }]}));
-  await page.evaluate(()=>window.__swiftDictionaryMock.seedFlashcardData({history:[{
+  await page.evaluate(()=>window.__swiftDictionaryMock.seedFlashcardData({reviewItems:[{
+    card_key:"dict:en:hello",mode:"word",incorrect_count:1
+  }],history:[{
     id:"mock-history-flashcards",mode:"word",difficulty:"beginner",status:"completed",
     started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",
     words_seen:10,correct_count:8,incorrect_count:2
   }]}));
   await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".games-flashcards-dialog .flash-banner p")).toBeVisible();
+  await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
+  await expect(page.locator(".flash-setup-modal #flashSetupTitle")).toHaveText("Flashcards");
+  await expect(page.locator(".flash-setup-modal .flash-modal-description").first()).toBeVisible();
+  await page.locator('.flash-setup-modal [data-action="close-overlay"]').first().click();
+  await page.locator('.games-flashcards-dialog [data-action="open-review"]').click();
+  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText("Review Weak Memory");
+  await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
+  await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
+  await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image", /linear-gradient/);
+  await page.locator('.flash-review-modal [data-action="close-overlay"]').first().click();
+  await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
+  await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+  await expect(page.locator(".flash-game-page-heading")).toBeVisible();
+  await expect(page.locator(".flash-memory")).toBeVisible();
+  await expect(page.locator(".flash-game")).toHaveCSS("background-image", /linear-gradient/);
+  await page.locator("#flashcardsBackToGames").click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await page.locator('[data-dashboard-tab="history"]').click();
@@ -579,6 +603,15 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("75%");
   await expect(page.locator("#dashboardEducationTileWinRate")).toHaveText("100%");
   await expect(page.locator("#dashboardEducationTileSection")).toContainText("Unlike Daily History");
+  const weakCard=page.locator("#profilePage .dashboard-flashcard-weak-card");
+  const weakButton=page.locator("#profilePage .dashboard-flashcard-review-button");
+  await expect(weakCard).toHaveCSS("background-image",/linear-gradient/);
+  await expect(weakButton).toHaveCSS("border-top-color","rgb(255, 192, 229)");
+  await weakButton.click();
+  await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText("Review Weak Memory");
+  await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
+  await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image",/linear-gradient/);
+  await page.locator('.flash-review-modal [data-action="close-overlay"]').first().click();
 });
 
 test("Desktop EducationTile question layout moves the unchanged board left",async({page})=>{
