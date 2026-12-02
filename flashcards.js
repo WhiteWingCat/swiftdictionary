@@ -1139,6 +1139,7 @@
   async function openGameReview(sessionId){
     if(!currentUser||!sessionId)return;
     closeOverlay();
+    overlayRoot.hidden=false;
     overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal"><h2>'+uiText("Loading game review","正在加载游戏复习")+'</h2></section></div>';
     const {data,error}=await supabaseClient.rpc("get_my_flashcard_game_review",{p_session_id:sessionId});
     if(error){state.notice=uiText("Game review could not be loaded: ","无法加载游戏复习：")+error.message;closeOverlay();render();return;}
