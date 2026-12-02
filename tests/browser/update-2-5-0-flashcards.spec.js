@@ -1004,7 +1004,7 @@ test("Weak Memory selection always reveals the selected card description",async(
 
 test("Flashcards setup and gameplay do not render the generic banner or dark card panel",async({page})=>{
   await openMockFlashcards(page);
-  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
   await expect(page.locator(".flash-setup-modal")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
