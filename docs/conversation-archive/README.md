@@ -426,3 +426,9 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-02 — U3.3 Games hub and EducationTile feedback follow-up
 
 - [Games hub and EducationTile feedback follow-up](2026-12-02-u3-3-games-hub-and-educationtile-feedback-followup.md) — inline Flashcards hub, horizontal game cards, centered difficulty chooser, animated Ready/Pick a Tile start, dark-purple/pink button treatment, measured board transition, stable question panel, correct-answer/explanation feedback, length-scaled L prompts and staging-only database updates. Browser regression was still pending at archive time; production untouched.
+
+
+
+## 2026-12-02 — U3.3 second Games hub feedback pass
+
+- [Second Games hub and EducationTile feedback pass](2026-12-02-u3-3-second-games-hub-feedback-pass.md) — records the staging-versus-Production animation diagnosis, stale runtime cache-key correction, vertical Games layout, modal Flashcards setup/Weak Memory, clickable help dialogs, single-field L input, compact Q grid, ten-step Recent Games gradient, visual-only allowance styling, arrow-controlled difficulty chooser, current branch/deployment commits and unverified latest regression status.
