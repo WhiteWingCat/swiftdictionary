@@ -55,6 +55,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /#gamesHub\.has-question \.educationtile-layout\{display:grid/);
   assert.match(games, /educationtile-feedback-answer/);
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
+  assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
   assert.match(games, /frame\.animate\(\[\{transform:/);
   assert.match(games, /prefers-reduced-motion: reduce/);
