@@ -841,3 +841,8 @@ Detailed archive: `docs/conversation-archive/2026-12-01-u3-3-phase4-restore-meta
 
 
 **Deployment follow-up:** Cloudflare Pages successfully deployed feature head `0d76531cb0a4069aa9b6374ac5c61340903218ae`. Immutable preview: https://f5100a55.swiftdictionary.pages.dev; branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. Owner should now verify refresh/resume in the deployed preview; no direct authenticated browser QA was performed by this tool session.
+
+
+## Phase 4 staging hotfix — 2026-12-02
+
+The owner encountered `permission denied for function get_my_active_educationtile_game_impl` on entering the staging Games section. The active-game public RPC is SECURITY INVOKER; revoking EXECUTE on its private implementation from `authenticated` prevented the wrapper from invoking it. Corrected staging grant via migration `20261202011906_u33_phase4_fix_active_game_wrapper_execute_grant`: EXECUTE is granted to `authenticated` only, with anon/PUBLIC still revoked. The implementation remains SECURITY DEFINER with empty search_path and checks `auth.uid()`; private schema is not Data API exposed. Authenticated-role wrapper smoke test passed (null for no active session). Matching migration is committed to the Phase 4 feature branch. Awaiting owner confirmation that refreshing the preview now opens Games; Production and main remain untouched.
