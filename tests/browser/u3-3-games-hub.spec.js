@@ -8,6 +8,7 @@ async function startEducationTile(page) {
     await expect(page.locator(".educationtile-gameover-text")).toHaveText("Ready?");
     await expect(page.locator(".educationtile-gameover-text")).toHaveText("Pick a Tile!", { timeout: 3000 });
     await expect(page.locator(".educationtile-gameover-backdrop")).toHaveCount(0, { timeout: 5000 });
+    await expect(page.locator("[data-position=\"1\"]")).toBeEnabled();
   }
   await expect(page.locator(".educationtile-board")).toBeVisible();
 }
