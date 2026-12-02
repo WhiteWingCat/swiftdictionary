@@ -328,4 +328,4 @@ The latest staging-feedback pass refines the Games hub without changing its back
 - Recent Games uses a consistent ten-step pink-to-dark-purple gradient, repeated for each subsequent group of ten entries. The daily allowance display uses the same dark-purple surface and pink-outline treatment without becoming interactive.
 - EducationTile tile-set and question-panel transitions are driven explicitly through the Web Animations API, with a reduced-motion fallback. This is frontend-only and does not depend on Production Supabase.
 
-Games runtime cache revision: `3.3.0-p25`; feature-loader revision: `3.2.1-p22`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+Games runtime cache revision: `3.3.0-p26`; feature-loader revision: `3.2.1-p23`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
