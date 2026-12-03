@@ -30,11 +30,11 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p20",\s*"games\.js\?v=3\.3.0-p51"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p51/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p51/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p20",\s*"games\.js\?v=3\.3.0-p52"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p52/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p52/);
   assert.match(buildScript, /flashcards\[.\]js[\s\S]*p20/);
-  assert.match(buildScript, /games\[.\]js[\s\S]*p51/);
+  assert.match(buildScript, /games\[.\]js[\s\S]*p52/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -42,6 +42,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /state\.flashcardsModalOpen/);
   assert.match(games, /if\(!state\.flashcardsModalOpen&&!state\.flashcardsExpanded&&app\.parentElement!==page\)page\.appendChild\(app\)/);
   assert.match(games, /window\.initialiseFlashcards=async\(\)=>\{if\(state\.flashcardsModalOpen\|\|state\.flashcardsExpanded\)/);
+  assert.match(games, /back\.addEventListener\("click",\(\)=>\{void window\.SwiftDictionaryGames\?\.returnToGames\?\.\(\);\}\)/);
+  assert.doesNotMatch(games, /back\.addEventListener\("click",async\(\)=>\{try\{await window\.SwiftDictionaryFlashcards/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /#flashcardsApp\[hidden\]\{display:none!important\}/);
