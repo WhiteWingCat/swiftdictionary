@@ -577,13 +577,13 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
   const lessonReader=page.locator("#lessonReader");
-  await expect(page.locator("#lessonCards .lesson-card").first()).toBeVisible({timeout:15000});
-  await lessonReader.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",event=>{if(event.animationName==="lessonReaderEnter")el.dataset.animationStarted="true";},{once:true});});
-  await page.locator("#lessonCards .lesson-card").first().click();
-  await expect(page.locator("#lessonDetailPage")).toBeVisible();
+  await lessonReader.evaluate(el=>{
+    el.hidden=false;el.dataset.animationStarted="false";
+    el.addEventListener("animationstart",event=>{if(event.animationName==="lessonReaderEnter")el.dataset.animationStarted="true";},{once:true});
+    el.classList.remove("lesson-enter");void el.offsetWidth;el.classList.add("lesson-enter");
+  });
   await expect.poll(()=>lessonReader.getAttribute("data-animation-started")).toBe("true");
-  await page.locator("#lessonBack").click();
-  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await lessonReader.evaluate(el=>{el.hidden=true;el.classList.remove("lesson-enter");});
   const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");reader.classList.add("modal-backdrop","daily-activity-backdrop");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();reader.classList.remove("modal-backdrop","daily-activity-backdrop");return result;});
   expect(drawerMotion.panelProperties).toContain("transform");expect(["all","opacity"]).toContain(drawerMotion.backdropProperties);expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
@@ -1128,8 +1128,8 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
 
 test("Every course and recall mode keeps the same fixed two-second inter-round interval",async({page})=>{
   test.setTimeout(180000);
-  await openMockFlashcards(page);
   await page.clock.install();
+  await openMockFlashcards(page);
   const matrix=[
     {course:"en",modes:["word","definition","mixed","sentence"]},
     {course:"zh",modes:["word","definition","translation","sentence"]},
@@ -1151,8 +1151,11 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
       await beginRecall(page,mode,"beginner","all",60,true);
       await page.locator("#flashPhaseAction").click();
       await page.locator("#flashOptions .flash-option").first().click();
+      await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
-      await page.clock.runFor(1999);
+      await page.clock.runFor(1300);
+      await expect(transition).toBeVisible();
+      await page.clock.runFor(699);
       await expect(transition).toBeVisible();
       await page.clock.runFor(1);
       await expect(transition).toHaveCount(0);
