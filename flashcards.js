@@ -1293,7 +1293,7 @@
     }
   }
   function attachForms(){
-    root.addEventListener("submit",async event=>{
+    document.body.addEventListener("submit",async event=>{
       if(event.target.id==="flashCollectionForm"){
         event.preventDefault();const name=new FormData(event.target).get("name");
         try{await collectionAction("create",null,name);notice("Collection created.");}catch(error){notice(error.message);}
@@ -1304,10 +1304,10 @@
         try{await cardAction("create",{card_type:"custom",front_text:form.get("front"),back_text:form.get("back"),example_text:form.get("example"),translation_text:form.get("translation")},selected.id);notice("Custom flashcard saved.");}catch(error){notice(error.message);}
       }
     });
-    root.addEventListener("change",event=>{
+    document.body.addEventListener("change",event=>{
       if(event.target.id==="flashManageCollection"){state.collectionId=event.target.value||"all";render();}
     });
-    root.addEventListener("input",event=>{if(event.target.id==="flashDictionarySearch")renderDictionarySearch(event.target.value);});
+    document.body.addEventListener("input",event=>{if(event.target.id==="flashDictionarySearch")renderDictionarySearch(event.target.value);});
   }
   async function addDictionaryWord(wordName){
     notice("Adding dictionary word...");
@@ -1322,8 +1322,7 @@
     target.innerHTML=found.map(w=>`<button type="button" data-add-word="${escapeHtml(w.word)}"><span><strong>${escapeHtml(w.word)}</strong><br><small>${escapeHtml(w.definition)}</small></span><span>＋</span></button>`).join("")||'<p class="flash-muted">No matching words found.</p>';
     target.querySelectorAll("[data-add-word]").forEach(button=>button.addEventListener("click",()=>addDictionaryWord(button.dataset.addWord)));
   }
-  root.addEventListener("click",handleClick);
-  overlayRoot.addEventListener("click",handleClick);
+  document.body.addEventListener("click",handleClick);
   attachForms();
   document.getElementById("flashDifficulty")?.addEventListener("change",e=>state.difficulty=e.target.value);
   window.__swiftFlashcardsAuthHydration=Promise.resolve();
