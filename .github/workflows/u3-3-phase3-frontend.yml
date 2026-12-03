@@ -20,6 +20,7 @@ on:
       - "supabase/migrations/20261201090000_u33_phase4_staging_preview_content_bank.sql"
       - "supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql"
       - "supabase/migrations/20261202091812_u33_games_recent_language_metadata.sql"
+      - "supabase/migrations/20261203121000_u33_educationtile_exposure_first_rotation.sql"
       - "ops/staging/educationtile-preview-seed.sql"
       - ".github/workflows/u3-3-phase3-frontend.yml"
   workflow_dispatch:
@@ -67,4 +68,4 @@ jobs:
       - name: Run existing Flashcards browser regression
         env:
           CI: "true"
-        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=2 --retries=0
