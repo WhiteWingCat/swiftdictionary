@@ -250,6 +250,22 @@ test("Recent Games pagination exposes completed sessions beyond the first ten",a
  await expect(page.locator('[data-recent-page="previous"]')).toBeEnabled();
  await page.locator('[data-recent-page="previous"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(10);
 });
+test("Chinese EducationTile question panels show Pinyin and the selected translation",async({page})=>{
+ await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await page.locator("#courseSelect").selectOption("zh");
+ await page.locator("#translationSelect").selectOption("en");
+ await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+ await page.locator('[data-page="flashcards"]').click();
+ await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+ await startEducationTile(page);
+ await page.locator('[data-position="1"]').click();
+ await expect(page.locator(".educationtile-question")).toContainText("你吃什么？");
+ await expect(page.locator(".educationtile-pinyin")).toContainText("nǐ chī shén me");
+ await expect(page.locator(".educationtile-translation")).toContainText("What do you eat?");
+ await expect(page.locator(".educationtile-option-translation")).toContainText("eat");
+ await expect(page.locator(".educationtile-option-pinyin")).toContainText("chī");
+});
 test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
   test.setTimeout(120000);
   console.log("U3.3 gameplay: begin");
