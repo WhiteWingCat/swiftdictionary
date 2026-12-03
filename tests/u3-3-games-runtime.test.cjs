@@ -519,3 +519,21 @@ test("Staging Games QA exemption also bypasses the completion-log allowance trig
 test("Games preference refreshes do not unmount an active Flashcards dialog",()=>{
  assert.ok(games.includes('!state.flashcardsModalOpen&&!state.flashcardsExpanded'));
 });
+
+
+test("EducationTile question content uses website scrolling and preserves viewport on answer rerenders",()=>{
+ assert.match(games,/\.educationtile-question\{min-width:0;max-height:none;overflow:visible/);
+ assert.match(games,/const preserveQuestionScroll=!!\(state\.question\|\|state\.feedback\)/);
+ assert.match(games,/if\(preserveQuestionScroll\)window\.scrollTo\(preservedScrollX,preservedScrollY\)/);
+ assert.match(games,/focus\(\{preventScroll:true\}\)/);
+ assert.doesNotMatch(games,/\.educationtile-question\{[^}]*max-height:min\(76vh,760px\)[^}]*overflow:auto/);
+});
+
+test("Rapid course changes invalidate stale Games loads and block starts during refresh",()=>{
+ assert.match(games,/let hubLoadSequence=0,preferenceRevision=0,activeDifficultyOverlay=null/);
+ assert.match(games,/requestSequence!==hubLoadSequence/);
+ assert.match(games,/canStart=!state\.busy&&/);
+ assert.match(games,/activeDifficultyOverlay\)\{activeDifficultyOverlay\.remove\(\)/);
+ assert.match(games,/preferenceRevision!==startPreferenceRevision/);
+ assert.match(games,/hubLoadSequence\+\+;preferenceRevision\+\+/);
+});
