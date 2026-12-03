@@ -32,6 +32,9 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p19",\s*"games\.js\?v=3\.3.0-p49"\]\)/);
   assert.match(html, /feature-loader\.js\?v=3\.2\.1-p48/);
+  assert.match(buildScript, /feature-loader[.]js.*p48/);
+  assert.match(buildScript, /flashcards[.]js.*p19/);
+  assert.match(buildScript, /games[.]js.*p49/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -77,8 +80,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
-  assert.match(games, /getElementById\("u33-games-styles-p33"\)/);
-  assert.match(games, /st\.id="u33-games-styles-p33"/);
+  assert.match(games, /getElementById\("u33-games-styles-p34"\)/);
+  assert.match(games, /st\.id="u33-games-styles-p34"/);
   assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
