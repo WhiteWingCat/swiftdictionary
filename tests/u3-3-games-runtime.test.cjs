@@ -7,6 +7,7 @@ const buildScript = fs.readFileSync("build.sh", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
+const quiz = fs.readFileSync("quiz.js", "utf8");
 // Keep this contract assertion aligned with the active Games-modal runtime cache key.
 const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
@@ -544,4 +545,34 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
  assert.match(games,/activeDifficultyOverlay\)\{activeDifficultyOverlay\.remove\(\)/);
  assert.match(games,/preferenceRevision!==startPreferenceRevision/);
  assert.match(games,/hubLoadSequence\+\+;preferenceRevision\+\+/);
+});
+
+
+test("Flash Recall uses one fixed two-second between-round interval for every course and recall mode",()=>{
+ assert.match(flashcards,/const ROUND_GAP_MS = 2000/);
+ assert.match(flashcards,/const ROUND_TRANSITION_IN_MS = 240/);
+ assert.match(flashcards,/const ROUND_TRANSITION_OUT_MS = 460/);
+ assert.match(flashcards,/const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
+ assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
+ assert.match(flashcards,/phaseAction\.disabled=true/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_IN_MS/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
+});
+
+test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
+ assert.match(html,/@keyframes dictionaryFilterExpand/);
+ assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
+ assert.match(lessonsCss,/prefers-reduced-motion:reduce/);
+ assert.match(quiz,/function quizAnimateScreen\(element\)/);
+ assert.match(quiz,/quiz-transition-\"\+transitionDirection/);
+ assert.match(html,/@keyframes quizScreenEnter/);
+ assert.match(html,/@keyframes dashboardPanelIn/);
+ assert.match(games,/function playTileMotion\(/);
+ assert.match(games,/educationtile-tile-enter/);
+ assert.match(games,/prefers-reduced-motion:reduce/);
+ assert.match(flashcards,/overlay\.animate\(/);
+ assert.match(flashcards,/flash-round-transition/);
+ assert.match(flashcards,/prefers-reduced-motion: reduce/);
 });
