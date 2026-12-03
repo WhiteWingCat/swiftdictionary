@@ -274,16 +274,24 @@ if (!fs.existsSync(runtimePath)) {
 }
 
 const appSource = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const runtimeScriptAt = appSource.indexOf("data/english-expansion.js");
-const inlineEnglishAt = appSource.indexOf("const englishWords = window.SWIFT_ENGLISH_BASE_DICTIONARY;");
-const appendAt = appSource.indexOf("englishWords.push(...(window.SWIFT_ENGLISH_EXPANSION || []));");
-const chineseArrayAt = appSource.indexOf("const chineseWordSource = [");
-const dictionaryStateAt = appSource.indexOf("let words = course ===");
-if (runtimeScriptAt < 0 || inlineEnglishAt < 0 || runtimeScriptAt > inlineEnglishAt) {
-  errors.push("Runtime expansion script must load before the shared English Dictionary package is assigned.");
+const contentLoaderSource = fs.readFileSync(path.join(root, "js", "core", "content-loader.js"), "utf8");
+const contentLoaderScriptAt = appSource.indexOf('js/core/content-loader.js?v=3.2.0-p2');
+const featureLoaderScriptAt = appSource.indexOf('js/core/feature-loader.js?v=3.2.1-p58');
+const baseAssetAt = contentLoaderSource.indexOf('"data/languages/english-dictionary.js?v=3.0.0"');
+const expansionAssetAt = contentLoaderSource.indexOf('"data/english-expansion.js?v=2.9.0-u1"');
+const categoryAssetAt = contentLoaderSource.indexOf('"data/english-baseline-categories.js?v=2.9.0-p3"');
+const baseEntriesAt = contentLoaderSource.indexOf('...(window.SWIFT_ENGLISH_BASE_DICTIONARY || [])');
+const expansionEntriesAt = contentLoaderSource.indexOf('...(window.SWIFT_ENGLISH_EXPANSION || [])');
+const packageDictionaryAt = appSource.indexOf('if(contentPackage?.dictionary?.entries) return contentPackage.dictionary.entries.map(entry=>entry.legacySource||entry);');
+if (contentLoaderScriptAt < 0 || featureLoaderScriptAt < 0 || contentLoaderScriptAt > featureLoaderScriptAt) {
+  errors.push("The language content loader must be loaded before the on-demand feature loader.");
 }
-if (appendAt < 0 || chineseArrayAt < 0 || appendAt > chineseArrayAt || (dictionaryStateAt >= 0 && appendAt > dictionaryStateAt)) {
-  errors.push("Runtime expansion must be appended before Chinese Dictionary and dictionary state initialisation.");
+if (baseAssetAt < 0 || expansionAssetAt < 0 || categoryAssetAt < 0 ||
+    !(baseAssetAt < expansionAssetAt && expansionAssetAt < categoryAssetAt)) {
+  errors.push("The English Dictionary package must load its base, expansion and category assets in order.");
+}
+if (baseEntriesAt < 0 || expansionEntriesAt < 0 || baseEntriesAt > expansionEntriesAt || packageDictionaryAt < 0) {
+  errors.push("The English Dictionary package must combine base and expansion records before exposing the merged content package.");
 }
 
 const allSeen = new Set();
