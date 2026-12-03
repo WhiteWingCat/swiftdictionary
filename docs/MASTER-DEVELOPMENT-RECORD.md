@@ -4274,3 +4274,25 @@ Cloudflare Pages deployed the exact tested commit successfully. Immutable previe
 The completion-trigger exemption migration is recorded under `supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql` and was applied only to staging project `ivatvkfrtifgfheeaelj`. No Production Supabase operation, Production Pages deployment, `main` update or PR merge was performed. PR #29 remains open. The preview is ready for owner manual retesting, including real authenticated staging gameplay and desktop/mobile checks; mock-browser success is not a substitute for that manual acceptance.
 
 See `docs/conversation-archive/2026-12-03-u3-3-six-feedback-fixes-and-regression-pass.md`.
+
+
+## U3.3 four follow-up feedback fixes — 2026-12-03
+
+Continued on `u3.3-phase-4-content-pipeline`, PR #29. The latest feature head when this note was recorded is `a92edd50cc99d51b513b51ac93005dd54d432e3f`.
+
+Addressed the four latest staging feedback items:
+
+1. EducationTile question panels no longer have a fixed height or their own scrolling region. They grow with their content so the website document provides scrolling. Question selection/submission re-renders capture and restore the page scroll coordinates.
+2. Games hub refreshes now use request sequence IDs; stale course responses cannot overwrite the latest course state. EducationTile start is disabled during refresh, open difficulty dialogs are closed when a preference refresh begins, and a course-preference revision guard prevents an in-flight start from leaving a game active for a stale course. Loading overlays are cleared on no-account/sign-out and resolved startup paths.
+3. Staging Malay Daily Application catalogue metadata was corrected using the existing staging script `supabase/staging/phase3_malay_catalog_metadata_fix.sql`. The 30 stale topic mappings are now aligned to the runtime source. A separate staging-only correction updates the adaptive Daily Revision approval predicate to accept case-sensitive identifiers containing uppercase letters (e.g. `ms-affixes-meN`) without weakening exact ID equality.
+4. Added regression contracts for the new scroll and course-race behavior and a Playwright test for long question content, document scrolling, and viewport retention.
+
+**Staging catalogue verification:** 60/60 Malay Daily Topics, 60/60 Daily Applications, and 60/60 current-day Daily Revision candidates pass the server approval predicate. The only database touched is staging project `ivatvkfrtifgfheeaelj`. The function change is recorded in `supabase/staging-only/20261203_u33_staging_malay_daily_revision_case_sensitive_ids.sql`; the metadata alignment is recorded in `supabase/staging/phase3_malay_catalog_metadata_fix.sql`.
+
+**Automated validation status at note creation:** workflow [47078567527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47078567527) passed JavaScript syntax checks, Cloudflare Pages routing/artifact pruning and Games integration contracts. Playwright installation and the three browser suites were still in progress; this is not yet a complete regression pass. An earlier workflow caught an outdated static assertion expecting the removed internal scrollbar; the assertion was updated to match the intended document-scroll behavior.
+
+Supabase staging performance checks reported no warning findings; health checks reported no warning findings. Existing security findings were left unchanged, including leaked-password protection (previously waived by the owner) and an unrelated authenticated SECURITY DEFINER warning.
+
+No `main` merge, production Pages deployment, or production Supabase operation. Do not hand over a new staging preview until the current browser workflow passes and the exact feature-branch Pages deployment is verified. Manual authenticated staging gameplay and owner desktop/mobile acceptance remain required.
+
+See `docs/conversation-archive/2026-12-03-u3-3-four-feedback-fixes-and-regression.md`.
