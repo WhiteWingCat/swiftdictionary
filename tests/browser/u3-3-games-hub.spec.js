@@ -288,8 +288,8 @@ test("Chinese EducationTile question panels show Pinyin and the selected transla
  await expect(page.locator(".educationtile-question")).toContainText("你吃什么？");
  await expect(page.locator(".educationtile-pinyin")).toContainText("nǐ chī shén me");
  await expect(page.locator(".educationtile-translation").first()).toContainText("What do you eat?");
- await expect(page.locator(".educationtile-option-translation")).toContainText("eat");
- await expect(page.locator(".educationtile-option-pinyin")).toContainText("chī");
+ await expect(page.locator(".educationtile-option-translation").first()).toContainText("eat");
+ await expect(page.locator(".educationtile-option-pinyin").first()).toContainText("chī");
 });
 test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
   test.setTimeout(120000);
