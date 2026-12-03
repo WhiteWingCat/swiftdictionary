@@ -3,7 +3,12 @@
   "use strict";
   const root = document.getElementById("flashcardsPage");
   if (!root) return;
-  const $ = (selector, scope=root) => scope.querySelector(selector);
+  const $ = (selector, scope=null) => {
+    if(scope)return scope.querySelector(selector);
+    const app=document.getElementById("flashcardsApp");
+    if(selector==="#flashcardsApp")return app;
+    return app?.querySelector(selector)||root.querySelector(selector);
+  };
   const adapterFor = code => window.SWIFT_LANGUAGE_ADAPTERS?.get(code) || null;
   const isChineseLanguage = code => adapterFor(code)?.gridMode === "single-han";
   let overlayRoot=document.getElementById("flashOverlayRoot");
