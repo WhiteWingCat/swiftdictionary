@@ -4253,3 +4253,24 @@ The regression exposed and corrected several concrete issues rather than relaxin
 The stable branch preview alias is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. The automated workflow does not expose a Cloudflare Pages deployment SHA; do not claim exact-commit Pages deployment verification from the CI result alone. Owner hard-refresh and manual desktop/mobile preview checks remain. Real authenticated staging JWT/PostgREST gameplay and accessibility acceptance also remain outstanding; the mock-browser regression does not replace them. All EducationTile preview content remains pending human review and unapproved.
 
 No `main` merge, Production Pages deployment, Production Supabase operation or staging migration/data write was made during this continuation. PR #29 remains draft/open. See `docs/conversation-archive/2026-12-03-u3-3-regression-resume-and-flashcards-return-refresh.md`.
+
+
+## U3.3 six feedback fixes and complete regression pass — 2026-12-03
+
+Completed the six owner feedback items on `u3.3-phase-4-content-pipeline`, PR #29. Final tested feature-branch head: `6e25cca8798d9ec03b9b27b173798d6fd9a2a3a9`.
+
+Implemented:
+1. EducationTile question panels now show the selected translation for differing learning/translation languages. Chinese-course prompts also show Pinyin, generated locally from a compact, pinned pinyin-pro dictionary subset; phrase readings take precedence over character readings.
+2. Removed the black heading panel from the Word Recall setup prompt; the heading region is transparent and retains the surrounding purple modal treatment.
+3. Closing a completed Flashcards result now returns directly through the Games hub refresh flow. The stale post-result return-button path is no longer required. Failed result saves retain the session and expose a retry action rather than leaving a permanent Time's Up overlay.
+4. Applied the Games test exemption consistently to Flashcards and EducationTile completion logging in the staging-only `public.enforce_learning_daily_limit()` trigger. The approved staging test allowance remains 9,999; Production was not changed.
+5. Recent Games fetches up to 50 records and displays ten per page with working Previous/Next controls.
+6. Weak Memory resolves and loads the dictionary for the selected card's language, independently of the active learning course, and invalidates the relevant review caches on course changes. Preference refresh also keeps the Games hub/Flashcards modal mounted instead of unmounting the recall controls.
+
+**Final automated result:** workflow [47073601747](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47073601747) completed successfully. Static validation passed, including EducationTile/Flashcards/mock JavaScript syntax, Cloudflare Pages routing/artifact checks, and Games integration contracts. Browser regression passed: Games hub 11/11, U3.2 feature lifecycle 15/15, Flashcards 43/43 — 69 browser tests total.
+
+Cloudflare Pages deployed the exact tested commit successfully. Immutable preview: https://ca1c0a8a.swiftdictionary.pages.dev/ . Branch preview: https://u3-3-phase-4-pipelin.swiftdictionary.pages.dev/ . The separate legacy Workers Builds check for the retired `swiftdictionary-testing` project is not used; the active Cloudflare Pages check is green.
+
+The completion-trigger exemption migration is recorded under `supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql` and was applied only to staging project `ivatvkfrtifgfheeaelj`. No Production Supabase operation, Production Pages deployment, `main` update or PR merge was performed. PR #29 remains open. The preview is ready for owner manual retesting, including real authenticated staging gameplay and desktop/mobile checks; mock-browser success is not a substitute for that manual acceptance.
+
+See `docs/conversation-archive/2026-12-03-u3-3-six-feedback-fixes-and-regression-pass.md`.
