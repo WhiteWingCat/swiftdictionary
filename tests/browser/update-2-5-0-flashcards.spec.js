@@ -187,9 +187,11 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
   await favoriteDisclosure.locator(":scope > summary").click();
   await expect.poll(() => favoriteDisclosure.evaluate(node => node.open)).toBe(initiallyOpen);
   for(const name of ["progress","history","analytics","favourites"]){
-    await page.locator('[data-dashboard-tab="'+name+'"]').click();
     const panel="#dashboardTab"+name[0].toUpperCase()+name.slice(1);
+    await page.locator(panel).evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
+    await page.locator('[data-dashboard-tab="'+name+'"]').click();
     await expect(page.locator(panel)).toBeVisible();
+    await expect.poll(()=>page.locator(panel).getAttribute("data-animation-started")).toBe("true");
     for(const other of ["favourites","progress","history","analytics"])if(other!==name){
       const otherPanel="#dashboardTab"+other[0].toUpperCase()+other.slice(1);
       await expect(page.locator(otherPanel)).toBeHidden();
@@ -539,8 +541,10 @@ test("Dictionary filter panel expands below the search row and toggles closed",a
   await closeFlashcardsModal(page);
   await page.locator('[data-page="dictionary"]').click();
   const panel=page.locator("#dictionaryFiltersPanel"),button=page.locator("#openDictionaryFilters");
+  await panel.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
   await button.click();
   await expect(panel).toBeVisible();
+  await expect.poll(()=>panel.getAttribute("data-animation-started")).toBe("true");
   await expect(button).toHaveAttribute("aria-expanded","true");
   await expect(panel).not.toHaveAttribute("role","dialog");
   const widths=await page.evaluate(()=>({
@@ -576,8 +580,11 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   await expect(page.locator("#lessonsPage .learning-banner .page-intro")).toHaveText("通过引导式讲解、示例和简短练习提升英语能力。");
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#lessonsHeading")).toHaveText("Lessons");
+  const quizHome=page.locator("#quizHome");
+  await quizHome.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
   await page.locator('[data-page="quiz"]').click();
   await expect(page.locator("#quizPage .learning-banner h1")).toHaveText("Quiz");
+  await expect.poll(()=>quizHome.getAttribute("data-animation-started")).toBe("true");
   const quizIntro=page.locator("#learningIntroBackdrop");
   await expect(quizIntro).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Quiz|欢迎使用测验)$/);
