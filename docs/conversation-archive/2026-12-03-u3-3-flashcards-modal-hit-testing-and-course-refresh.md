@@ -15,3 +15,8 @@ Workflow #636 passed the Games hub suite and U3.2 lifecycle suite, but the full 
 
 ## Safety
 No merge to `main`, Production Pages deployment, or Production Supabase operation. Changes remain on `u3.3-phase-4-content-pipeline`.
+
+## Portal style compatibility follow-up
+After moving the modal portal to `document.body`, inspection showed the Flashcards runtime's base styles were scoped to `#flashcardsPage`. The app is now a descendant of `.games-flashcards-dialog` instead, so the style scope must include both locations. Commit `c072c7d33c42ed42d86c30ec9eb0a10ff763636a` updates the 149 page-scoped CSS selectors to use `:is(#flashcardsPage,.games-flashcards-dialog)`, preserving the same Flashcards presentation both on the legacy page and inside the Games modal.
+
+Workflow #639 is queued to validate the complete feature branch including the modal portal, selected-language course refresh and restored CSS scope. Workflow #637 is still running its earlier commit; the intermediate #638 was superseded/cancelled by the newer branch commit. No preview handover or production changes.
