@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
+const buildScript = fs.readFileSync("build.sh", "utf8");
 const loader = fs.readFileSync("js/core/feature-loader.js", "utf8");
 const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 const games = fs.readFileSync("games.js", "utf8");
