@@ -27,10 +27,10 @@ if [[ -f index.html ]]; then
   sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age3#g' index.html
   sed -i -E 's#(release-notes[.]js)([?]v=[^"]*)?#\1?v=3.1.0-r2#g' index.html
   sed -i -E 's#(account-deletion[.]js)([?]v=[^"]*)?#\1?v=2.6.0-r5#g' index.html
-  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p55#g' index.html
+  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p56#g' index.html
   if [[ -f js/core/feature-loader.js ]]; then
     sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
-    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p23#g' js/core/feature-loader.js
+    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p24#g' js/core/feature-loader.js
     sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p54#g' js/core/feature-loader.js
     sed -i -E 's#(favorite-collections[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' js/core/feature-loader.js
