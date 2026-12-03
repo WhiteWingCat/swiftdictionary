@@ -49,6 +49,7 @@ async function openMockFlashcards(page) {
   // switch to English for the legacy regression cases, as the pre-Games helper did.
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect.poll(()=>page.evaluate(()=>{const userId=window.__swiftDictionaryMock.activeUser();return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;})).toBe("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
   await page.evaluate(()=>window.SwiftDictionaryFlashcards.refreshDashboardData());
