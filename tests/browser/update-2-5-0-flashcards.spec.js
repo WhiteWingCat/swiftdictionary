@@ -51,6 +51,8 @@ async function openMockFlashcards(page) {
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
+  await page.evaluate(()=>window.SwiftDictionaryFlashcards.refreshDashboardData());
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
 }
 
 async function closeFlashcardsModal(page) {
