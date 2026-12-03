@@ -1,61 +1,34 @@
 const { test, expect } = require("@playwright/test");
 
 async function openMockFlashcards(page) {
-  await page.addInitScript(() => {
-  const dismissReleaseNotes = () => {
-    const backdrop = document.getElementById("swiftReleaseBackdrop");
-    if (backdrop && !backdrop.hidden) {
-      backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
-    }
-  };
-  const observer = new MutationObserver(dismissReleaseNotes);
-  const start = () => {
-    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    dismissReleaseNotes();
-  };
-  if (document.documentElement) start();
-  else document.addEventListener("DOMContentLoaded", start, { once: true });
-});
-  await page.route("**/supabase-config.js", route => route.fulfill({
-    status: 200, contentType: "application/javascript",
-    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
-  }));
-  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
-    status: 200, contentType: "application/javascript",
-    body: "window.supabase = { createClient: function(){ return {}; } };"
-  }));
-  await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js", route => route.fulfill({
-    status: 200, contentType: "application/javascript", body: "window.HanziWriter = function(){};"
-  }));
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined),{timeout:6000}).toBe(true);
-  await page.locator('[data-page="flashcards"]').click();
-  await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
   const intro=page.locator("#learningIntroBackdrop");
   await expect(intro).toBeVisible({timeout:6000});
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
   await page.locator("#learningIntroDismiss").click({timeout:6000});
+  // Set the helper's English translation preference before Flashcards mounts.
+  // Changing course preferences while the modal is mounted can race its
+  // content refresh and leave the old home controls temporarily unrendered.
+  const supportLanguage=await page.locator("#translationSelect").inputValue();
+  if(supportLanguage!=="en")await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect.poll(()=>page.evaluate(()=>{
+    const userId=window.__swiftDictionaryMock.activeUser();
+    return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;
+  })).toBe("en");
   await page.locator('#gamesHub [data-action="flashcards"]').click({timeout:6000});
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible({timeout:6000});
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
   await expect(page.locator(".games-flashcards-dialog [data-learning-help=\"flashcards\"]")).toHaveCount(0);
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   await expect(page.locator(".games-flashcards-dialog .flash-recall-heading h2")).toBeHidden();
-  const supportLanguage = await page.locator("#translationSelect").inputValue();
-  await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
-  // Preserve the user's default locale for the initial banner assertion, then
-  // switch to English for the legacy regression cases, as the pre-Games helper did.
-  if(supportLanguage!=="en")await page.locator("#translationSelect").selectOption("en");
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect.poll(()=>page.evaluate(()=>{const userId=window.__swiftDictionaryMock.activeUser();return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;})).toBe("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
   await page.evaluate(()=>window.SwiftDictionaryFlashcards.refreshDashboardData());
   await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
 }
-
 async function closeFlashcardsModal(page) {
   const closeButton=page.locator(".games-flashcards-close");
   if(await closeButton.isVisible().catch(()=>false)) await closeButton.click();
