@@ -1150,3 +1150,21 @@ test("Malay Weak Memory descriptions load independently of the active English or
  await expect(page.locator("#courseSelect")).toHaveValue("en");
  await expect(detail).toContainText("To eat food by putting it in the mouth");
 });
+
+test("Changing course while Flashcards is open keeps the recall controls mounted",async({page})=>{
+ await openMockFlashcards(page);
+ await page.locator("#courseSelect").selectOption("zh");
+ await expect.poll(()=>page.evaluate(()=>{
+  const userId=window.__swiftDictionaryMock.activeUser();
+  return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.learning_language;
+ })).toBe("zh");
+ await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+ await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
+ await page.locator("#courseSelect").selectOption("en");
+ await expect.poll(()=>page.evaluate(()=>{
+  const userId=window.__swiftDictionaryMock.activeUser();
+  return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.learning_language;
+ })).toBe("en");
+ await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+ await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
+});

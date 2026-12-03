@@ -84,8 +84,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
-  assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
-  assert.match(games, /st\.id="u33-games-styles-p35"/);
+  assert.match(games, /getElementById\("u33-games-styles-p36"\)/);
+  assert.match(games, /st\.id="u33-games-styles-p36"/);
   assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
@@ -514,4 +514,8 @@ test("Staging Games QA exemption also bypasses the completion-log allowance trig
  assert.match(gamesCompletionExemptionMigration,/private\.is_games_test_exempt\(\)/);
  assert.match(gamesCompletionExemptionMigration,/new\.activity_type in \('flashcard','educationtile'\)/);
  assert.match(gamesCompletionExemptionMigration,/Daily learning completion limit reached/);
+});
+
+test("Games preference refreshes do not unmount an active Flashcards dialog",()=>{
+ assert.ok(games.includes('!state.flashcardsModalOpen&&!state.flashcardsExpanded'));
 });
