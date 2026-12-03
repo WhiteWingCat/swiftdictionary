@@ -387,7 +387,7 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /flash-review-tab\[data-value=word\].*linear-gradient/);
   assert.match(flashcards, /flash-memory\{background:radial-gradient/);
   assert.match(html, /#profilePage \.dashboard-flashcard-review-button/);
-  assert.match(flashcards, /flashcardsPage \.flash-game\{max-width:980px/);
+  assert.match(flashcards, /(:is\(#flashcardsPage,\.games-flashcards-dialog\)|#flashcardsPage) \.flash-game\{max-width:980px/);
   assert.match(html, /dashboard-flashcard-review-button/);
 });
 
