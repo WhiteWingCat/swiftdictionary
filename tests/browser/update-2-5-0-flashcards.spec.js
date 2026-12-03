@@ -1020,6 +1020,15 @@ test("Flashcards return action restores the Games hub and refreshes completed-se
   await expect(page.locator(".flash-times-up-text")).toBeVisible();
   await page.clock.fastForward(2100);
   await expect(page.locator("#flashResultTitle")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>{
+    const sessions=window.__swiftDictionaryMock.getSessionStatuses().flashcards;
+    return sessions[sessions.length-1]?.status;
+  })).toBe("completed");
+  const completedUsage=await page.evaluate(async()=>{
+    const result=await window.__swiftDictionaryMock.getClient().rpc("get_my_games_overview");
+    return result.data?.allowance?.used_count;
+  });
+  expect(completedUsage).toBeGreaterThan(0);
   await page.locator('[data-action="close-result"]').click();
   await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
