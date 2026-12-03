@@ -4182,3 +4182,9 @@ Workflow #640 is queued to test this correction together with the modal portal, 
 ### Games integration contract aligned with portal CSS scope — 2026-12-03
 
 After moving Flashcards base styles to support both the legacy page and body-level modal portal, the static Games integration test still required the old literal `#flashcardsPage .flash-game` selector. Updated that assertion to accept the new `:is(#flashcardsPage,.games-flashcards-dialog) .flash-game` scope while preserving the `max-width:980px` requirement. Commit: `90a25db919587a9dbafd244cefb0415f962ac6e2`. Workflow #641 is the next full validation run. No main merge, Production Pages deployment or Production Supabase operation.
+
+
+
+### Flashcards modal backdrop hit-testing separated — 2026-12-03
+
+Workflow #641 passed the static contracts but the Games hub browser suite exposed three remaining issues after the portal move: opening Flashcard review from Recent Games did not show the review modal; the Flashcards overlay did not reliably close; and a setup prompt was not opened from the modal. The backdrop was still part of the same interactive wrapper that was sometimes reported as the click target. Reworked the modal markup to separate a full-screen backdrop child from the dialog: the wrapper itself has `pointer-events:none`, the backdrop blocks background interaction, and the dialog has its own interactive hit area above the backdrop. Commit: `df12352a1695f43114fd8a33bcbc12e7f3c41437`. Workflow #642 is validating the updated hit-testing. No main merge, Production Pages deployment or Production Supabase operation.
