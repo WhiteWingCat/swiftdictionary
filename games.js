@@ -535,7 +535,6 @@ window.SwiftDictionaryGames=Object.freeze({
   finally{showHub();await loadHub({resumeActive:false});}
  },
  enterFlashcardsGamePage:()=>{
-  if(state.flashcardsModalOpen)return;
   const overlay=document.getElementById("gamesFlashcardsDialog");
   if(overlay)overlay.remove();
   originalDeactivate?.();document.body.classList.remove("games-flashcards-active");
