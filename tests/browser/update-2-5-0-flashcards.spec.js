@@ -473,8 +473,9 @@ test("Mixed Recall starts as a mixed session and records mode-specific weak answ
   await page.locator('[data-action="review-detail"]').click();
   await expect(page.locator(".flash-review-detail")).toBeVisible();
   await expect(page.locator(".flash-review-detail")).toContainText("aberration");
-  await page.locator('[data-action="close-overlay"]').last().click();
-  await closeFlashcardsModal(page);
+  await page.locator('[data-action="close-review"]').last().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -621,7 +622,7 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-tab").first()).toHaveText("单词回忆");
   await expect(page.locator(".flash-review-tab").nth(1)).toHaveText("释义回忆");
-  await page.locator('[data-action="close-overlay"]').last().click();
+  await page.locator('[data-action="close-review"]').last().click();
   await page.locator("#translationSelect").selectOption("en");
 });
 
@@ -897,7 +898,9 @@ test("Weak Memory review indexes large Chinese and Malay card banks without bloc
     await expect(page.locator(".flash-review-item")).toHaveCount(80,{timeout:10000});
     await page.locator(".flash-review-entry").last().click();
     await expect(page.locator("#flashReviewDetail .flash-review-detail")).toBeVisible();
-    await page.locator('[data-action="close-overlay"]').first().click();
+    await page.locator('[data-action="close-review"]').first().click();
+    await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+    await expect(page.locator("#gamesHub")).toBeVisible();
   }
 });
 
@@ -944,10 +947,9 @@ test("Completed Flashcard games save per-card snapshots and missed answers for r
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-item").first()).toBeVisible();
   await expect(page.locator(".flash-review-list")).toContainText("goodbye");
-  await page.locator('[data-action="close-overlay"]').last().click();
-
-  await page.locator(".games-flashcards-close").click();
+  await page.locator('[data-action="close-review"]').last().click();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
   const savedGameReview=page.locator('#gamesHub .games-recent-row [data-flashcard-review="'+completed.sessionId+'"]');
   await expect(savedGameReview).toBeVisible();
   await savedGameReview.click();
