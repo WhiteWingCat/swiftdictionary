@@ -994,6 +994,7 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
  await page.locator('[data-page="flashcards"]').click();
+ await expect.poll(()=>page.evaluate(()=>Boolean(window.SwiftDictionaryGames))).toBe(true);
  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
  await page.setViewportSize({width:390,height:420});
  await startEducationTile(page);
