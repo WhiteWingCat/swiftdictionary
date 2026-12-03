@@ -4194,3 +4194,11 @@ Workflow #641 passed the static contracts but the Games hub browser suite expose
 ### Flashcards Weak Memory warm-up language scope corrected — 2026-12-03
 
 Further tracing of the remaining Recent Games Flashcard-review failure exposed an incorrect occurrence replacement in the selected-language refresh change: `warmWeakMemoryReviewIndex(languageCode)` had been placed in `loadData()`, where `languageCode` is out of scope, while the course-change listener still used the mutable `course`. This could throw after loading data and prevent `reviewGame()` from completing. Corrected the two call sites: `loadData()` again warms with `course`; the asynchronous course-change listener warms with its local `languageCode` snapshot. Commit: `efd4292dd8958f9504bc6adba952dea8492b8f03`. Workflow #643 validates this together with the separated modal backdrop. No main merge, Production Pages deployment or Production Supabase operation.
+
+
+
+### Setup-prompt adapter scope and mobile board geometry diagnostics — 2026-12-03
+
+A second first-occurrence replacement issue was found in `openSetupPrompt()`: it referenced the course-change listener's local `languageCode`, which is out of scope when a user opens the setup prompt. Corrected the scope: `openSetupPrompt()` uses `adapterFor(course)`, and only the course-change listener uses its local `languageCode`. Commit: `bd1784d5dc33bb19611876b8d681cd872cf24abf`.
+
+The same Games regression reported a 3.145 px mobile board-width delta after a question panel opens, exceeding the existing <2 px invariant. Added temporary before/after diagnostics for the board, frame, layout, hub and body width/transforms so the next browser run can distinguish a CSS transform from a real container reflow before changing CSS or tolerance. Commit: `70eb67d8500553cb007ad4699b9366f98a25be05`. Workflow #645 validates the latest combined state. Preview remains withheld pending full green regression and matching Pages deployment.
