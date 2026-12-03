@@ -120,7 +120,7 @@ assert(confirmation.includes('data-confirm="yes"') && confirmation.includes('dat
 assert(confirmation.includes('target.click()'));
 assert(confirmation.includes('document.querySelectorAll("#lessonCards .lesson-card")'));
 assert(confirmation.includes('card.dataset.lessonId === button.dataset.lessonId'));
-assert(html.includes('b.dataset.lessonId=x.id'),"Lesson cards need a stable ID so a confirmation can survive allowance-triggered re-renders.");
+assert(lessonsRuntime.includes('b.dataset.lessonId=x.id'),"Lesson cards need a stable ID so a confirmation can survive allowance-triggered re-renders.");
 assert(confirmation.includes(".lesson-status.completed,.lesson-status.in-progress"));
 assert(daily.includes("daily-activity-allowance-track"));
 assert(daily.includes("daily-activity-allowance-top"));
