@@ -89,6 +89,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
     await expect(page.locator(".flash-game")).toBeVisible();
     await expect(page.locator("#flashGameModeTitle")).toHaveText(/Recall/);
     await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
     await expect(page.locator(".flash-game-page-heading")).toHaveCount(0);
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
     await expect(page.locator("#gamesHub")).toBeHidden();
@@ -654,7 +655,7 @@ test("Translation changes do not reopen a previously closed Dictionary definitio
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
   await page.locator("#closeButton").click();
   await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
-  for(const target of ["lessons","quiz","flashcards"]){
+  for(const target of ["lessons","quiz","games"]){
     await page.locator('[data-page="'+target+'"]').click();
     const intro=page.locator("#learningIntroBackdrop");
     if(await intro.isVisible())await page.locator("#learningIntroDismiss").click();
