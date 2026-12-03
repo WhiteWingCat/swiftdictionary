@@ -1183,7 +1183,7 @@
     const {data,error}=await supabaseClient.rpc("get_my_flashcard_data");
     state.loading=false;
     if(error){state.notice="Flashcards could not load: "+error.message;render();return;}
-    state.data=data||{collections:[],cards:[],mastery:[],history:[],review_items:[]};reviewDetailCache.clear();state.ready=true;render();warmWeakMemoryReviewIndex(languageCode);
+    state.data=data||{collections:[],cards:[],mastery:[],history:[],review_items:[]};reviewDetailCache.clear();state.ready=true;render();warmWeakMemoryReviewIndex(course);
   }
   async function collectionAction(action,id,name){
     const {data,error}=await supabaseClient.rpc("save_my_flashcard_collection",{p_action:action,p_collection_id:id||null,p_name:name||null});
@@ -1362,7 +1362,7 @@
     // Flashcards surface so course changes refresh its supported recall modes.
     const flashcardsViewActive = location.hash === "#flashcards" || Boolean(document.querySelector(".games-flashcards-overlay"));
     if(!flashcardsViewActive)return;
-    warmWeakMemoryReviewIndex(course);
+    warmWeakMemoryReviewIndex(languageCode);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
     if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
