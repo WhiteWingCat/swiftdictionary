@@ -87,7 +87,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
-    await expect(page.locator("#flashGameModeTitle")).toHaveText(/\\S/);
+    await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
     await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
     await expect(page.locator(".flash-game-page-heading")).toHaveCount(0);
@@ -800,7 +800,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator(".flash-review-item")).toHaveCount(1);
   await page.locator(".flash-review-entry").click();
   await expect(page.locator(".flash-review-description")).toBeVisible();
-  await expect(page.locator(".flash-review-description")).toHaveText(/\\S/);
+  await expect(page.locator(".flash-review-description")).toHaveText(/\S/);
   await page.locator('[data-action="dismiss-review-item"]').click();
   await expect(page.locator(".flash-review-item")).toHaveCount(0);
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
