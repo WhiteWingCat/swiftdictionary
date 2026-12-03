@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
 FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p20'
-GAMES_SCRIPT='games.js?v=3.3.0-p50'
+GAMES_SCRIPT='games.js?v=3.3.0-p51'
 QUIZ_SCRIPT='quiz.js?v=3.2.1-p2'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
 LESSONS_SCRIPT='lessons.js?v=3.2.1-p1'
@@ -15,7 +15,7 @@ LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p50"></script>'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p51"></script>'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
