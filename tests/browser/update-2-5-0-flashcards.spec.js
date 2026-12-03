@@ -1112,6 +1112,47 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
 
+test("Every course and recall mode keeps the same fixed two-second inter-round interval",async({page})=>{
+  test.setTimeout(180000);
+  await openMockFlashcards(page);
+  await page.clock.install();
+  const matrix=[
+    {course:"en",modes:["word","definition","mixed","sentence"]},
+    {course:"zh",modes:["word","definition","translation","sentence"]},
+    {course:"ms",modes:["word","definition","mixed","sentence"]}
+  ];
+  for(let courseIndex=0;courseIndex<matrix.length;courseIndex++){
+    const {course,modes}=matrix[courseIndex];
+    if(courseIndex>0){
+      await page.locator("#courseSelect").selectOption(course);
+      await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe(course);
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+    }else{
+      await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe(course);
+    }
+    await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(modes);
+    for(let modeIndex=0;modeIndex<modes.length;modeIndex++){
+      const mode=modes[modeIndex];
+      await beginRecall(page,mode,"beginner","all",60,true);
+      await page.locator("#flashPhaseAction").click();
+      await page.locator("#flashOptions .flash-option").first().click();
+      const transition=page.locator(".flash-round-transition");
+      await page.clock.runFor(1999);
+      await expect(transition).toBeVisible();
+      await page.clock.runFor(1);
+      await expect(transition).toHaveCount(0);
+      await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
+      await page.locator('[data-action="leave-game"]').click();
+      await expect(page.locator("#gamesHub")).toBeVisible();
+      if(modeIndex<modes.length-1){
+        await page.locator('#gamesHub [data-action="flashcards"]').click();
+        await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+      }
+    }
+  }
+});
+
 test("Automatic Flashcards round progression uses a fixed two-second gap and retains its fade animation",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
