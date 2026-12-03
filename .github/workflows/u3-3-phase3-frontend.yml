@@ -21,6 +21,7 @@ on:
       - "supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql"
       - "supabase/migrations/20261202091812_u33_games_recent_language_metadata.sql"
       - "supabase/migrations/20261203045251_u33_educationtile_exposure_first_rotation.sql"
+      - "supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql"
       - "ops/staging/educationtile-preview-seed.sql"
       - ".github/workflows/u3-3-phase3-frontend.yml"
   workflow_dispatch:
