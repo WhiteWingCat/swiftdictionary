@@ -29,7 +29,7 @@ for (const selector of [
     throw new Error("Required Quiz/Dashboard styling must remain inside the main stylesheet: " + selector);
   }
 }
-if (!flashcards.includes("#flashcardsPage .flash-mode[data-mode=translation]{background:#bd762e")) {
+if (!flashcards.includes(":is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=translation]{background:#bd762e")) {
   throw new Error("Translation Recall must retain its orange visual treatment.");
 }
 
