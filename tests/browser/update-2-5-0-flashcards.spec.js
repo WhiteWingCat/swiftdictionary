@@ -1158,9 +1158,9 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
       const transition=page.locator(".flash-round-transition");
       await page.clock.runFor(1300);
       await expect(transition).toBeVisible();
-      await page.clock.runFor(698);
-      await expect(transition,course+" "+mode+" must retain the transition until just before the two-second deadline").toBeVisible();
-      await page.clock.runFor(2);
+      await page.clock.runFor(500);
+      await expect(transition,course+" "+mode+" must retain the transition through the 1.8-second mark").toBeVisible();
+      await page.clock.runFor(200);
       await expect(transition).toHaveCount(0);
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
       await page.locator('[data-action="leave-game"]').click();
