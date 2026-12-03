@@ -70,8 +70,8 @@ insert into private.educationtile_question_bank (
 )
 select 'et-exp-reuse-'||learning_language_code||'-'||translation_language_code||'-'||difficulty||'-'||lpad(rn::text,3,'0'),
  1,learning_language_code,translation_language_code,answer_language_code,'B',difficulty,
- 'et-'||learning_language_code||'-'||substr(md5(coalesce(topic_label,'Quiz review')),1,12),
- coalesce(topic_label,'Quiz review'),prompt_learning,prompt_translation,null,null,null,null,null,
+ 'et-'||learning_language_code||'-'||substr(md5('Quiz review'),1,12),
+ 'Quiz review',prompt_learning,prompt_translation,null,null,null,null,null,
  array_prepend(expected_answer,coalesce(accepted_alternatives,'{}'::text[])),
  explanation_learning,explanation_translation,'quiz_reuse',question_id,revision,
  'u33-et-'||learning_language_code||'-'||translation_language_code||'-0.3','preview',null,'pending',
