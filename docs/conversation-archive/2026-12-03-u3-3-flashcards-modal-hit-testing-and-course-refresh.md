@@ -34,3 +34,8 @@ The body-level portal and body event delegation reduced the Games hub regression
 
 ## Weak Memory warm-up call corrected
 Tracing the remaining Recent Games Flashcard-review failure exposed an incorrect occurrence replacement in the course-refresh fix: the selected `languageCode` had been applied to `loadData()`, where that variable is out of scope, while the course-change listener still used the mutable `course`. This could throw after the mock/session data loaded and prevent `reviewGame()` from completing. Commit `efd4292dd8958f9504bc6adba952dea8492b8f03` restores `warmWeakMemoryReviewIndex(course)` inside `loadData()` and uses `warmWeakMemoryReviewIndex(languageCode)` only inside the course-change listener. Workflow #643 validates this correction along with the separated modal backdrop.
+
+## Setup-prompt adapter scope corrected and mobile geometry instrumented
+The same first-occurrence replacement issue also affected `openSetupPrompt()`: it referenced the course-change handler's local `languageCode`, so opening the setup modal could throw before rendering. Commit `bd1784d5dc33bb19611876b8d681cd872cf24abf` restores `adapterFor(course)` in `openSetupPrompt()` and uses `adapterFor(languageCode)` only in the course-change listener.
+
+The latest Games run also exposed a 3.145 px mobile board-width delta when a question panel opens (the assertion requires <2 px). Added before/after measurements for the board, frame, layout, hub and body width/transform in commit `70eb67d8500553cb007ad4699b9366f98a25be05`. The next run will reveal whether this is a transform or an actual container-width change before adjusting layout or tolerance.
