@@ -17,6 +17,7 @@ const stagingPreviewSeed = fs.readFileSync("ops/staging/educationtile-preview-se
 const mock = fs.readFileSync("mock-testing.js", "utf8");
 const correctAnswerMigration = fs.readFileSync("supabase/staging-only/20261202_u33_phase4_educationtile_correct_answer_feedback.sql", "utf8");
 const recentGamesMetadataMigration = fs.readFileSync("supabase/migrations/20261202091812_u33_games_recent_language_metadata.sql", "utf8");
+const exposureRotationMigration = fs.readFileSync("supabase/migrations/20261203121000_u33_educationtile_exposure_first_rotation.sql", "utf8");
 const educationTilePacks = fs.readdirSync("content/educationtile").filter(file => file.endsWith(".draft.json")).map(file => JSON.parse(fs.readFileSync("content/educationtile/" + file, "utf8")));
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
@@ -436,4 +437,20 @@ test("Games prompts use custom scrolling and show a loading prompt for both game
   assert.match(games, /scrollbar-color:#bd70b8/);
   assert.match(games, /width:min\(850px,100%\)!important/);
   assert.match(games, /\.games-flashcards-dialog \.flash-banner\{display:none!important\}/);
+});
+
+
+test("EducationTile rotates to least-served unique questions before applying the source-mix tie-break", () => {
+  assert.match(exposureRotationMigration, /create or replace function private\\.present_my_educationtile_question_impl/i);
+  assert.match(exposureRotationMigration, /security definer/i);
+  assert.match(exposureRotationMigration, /set search_path to ''/i);
+  assert.match(exposureRotationMigration, /auth\\.uid\\(\\)/);
+  assert.match(exposureRotationMigration, /not exists\\s*\\(select 1 from private\\.educationtile_question_uses/i);
+  assert.match(exposureRotationMigration, /order by coalesce\\(e\\.served_count,0\\)/i);
+  assert.match(exposureRotationMigration, /v_preferred_source/);
+  assert.match(exposureRotationMigration, /last_served_at nulls first/i);
+  assert.match(exposureRotationMigration, /insert into private\\.educationtile_question_exposure/i);
+  assert.match(exposureRotationMigration, /on conflict\\(user_id,question_id,question_revision\\) do update/i);
+  assert.match(exposureRotationMigration, /'technical_stop','reason','question_pool_exhausted','settled',false/i);
+  assert.doesNotMatch(exposureRotationMigration, /correct_option_id|accepted_answers|expected_boolean/i);
 });
