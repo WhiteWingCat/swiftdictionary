@@ -208,8 +208,8 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(page.locator(".flash-game-review-modal")).toBeVisible();
   console.log("recent-history checkpoint: flashcard review open");
   await expect(page.locator(".flash-setup-modal")).toBeHidden();
-  await page.locator(".flash-game-review-modal [data-action=\"close-overlay\"]").first().click();
-  await page.locator(".games-flashcards-overlay [data-close]").click();
+  await page.locator(".flash-game-review-modal [data-action=\"close-review\"]").first().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect(page.locator("#gamesHub")).toBeVisible();
 
   await page.locator("#accountButton").click();
@@ -632,13 +632,16 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
   await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
   await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image", /linear-gradient/);
-  await page.locator('.flash-review-modal [data-action="close-overlay"]').first().click();
+  await page.locator('.flash-review-modal [data-action="close-review"]').first().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog")).toBeVisible();
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
   await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
-  await expect(page.locator(".flash-game-mode-heading")).toBeVisible();
-  await expect(page.locator("#flashGameModeTitle")).toHaveText(/Recall|回忆/);
+  await expect(page.locator(".flash-game-mode-heading")).toBeHidden();
   await expect(page.locator(".flash-memory")).toBeVisible();
   await expect(page.locator(".flash-game")).toHaveCSS("background-image", /linear-gradient/);
   await page.locator("#flashcardsBackToGames").click();
@@ -672,7 +675,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator(".flash-review-modal #flashReviewTitle")).toHaveText(/Review Weak Memory|复习薄弱记忆/);
   await expect(page.locator(".flash-review-modal .flash-modal-description")).toBeVisible();
   await expect(page.locator(".flash-review-modal #flashReviewDetail")).toHaveCSS("background-image",/linear-gradient/);
-  await page.locator('.flash-review-modal [data-action="close-overlay"]').first().click();
+  await page.locator('.flash-review-modal [data-action="close-review"]').first().click();
 });
 
 test("Desktop EducationTile question layout moves the unchanged board left",async({page})=>{
@@ -727,6 +730,11 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   const boardFrameGradient=await page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).backgroundImage);
   expect(boardFrameGradient).toContain("linear-gradient");
 
+  // Capture the steady-state board size, not the tail of its entrance animation.
+  await page.locator(".educationtile-board-frame").evaluate(async el=>{
+    await Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{})));
+  });
+  await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).transform)).toBe("none");
   const boardBefore=await page.locator(".educationtile-board").boundingBox();
   const wideWrap=await page.locator("main.wrap.educationtile-wide-wrap").boundingBox();
   // Allow minor Chromium subpixel/layout rounding while still requiring the board to be visually centred.
