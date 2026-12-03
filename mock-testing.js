@@ -453,7 +453,7 @@
       const tile=session?.tiles?.find(row=>Number(row.position)===Number(args.p_position));
       if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
       const questionType=tile.tile_type==="R"?"B":tile.tile_type;
-      const prompts={en:"What do you eat?",zh:"你吃什么？",ms:"Apakah yang kamu makan?"};
+      const prompts={en:"Choose the correct answer.",zh:"你吃什么？",ms:"Pilih kata kerja yang sesuai."};
       const translations={en:"What do you eat?",zh:"What do you eat?",ms:"What do you eat?"};
       const optionSets={
         en:[{id:"a",text:"eat",translation_text:"吃"},{id:"b",text:"drink",translation_text:"喝"},{id:"c",text:"look",translation_text:"看"},{id:"d",text:"listen",translation_text:"听"}],

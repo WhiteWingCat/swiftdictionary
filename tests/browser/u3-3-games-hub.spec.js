@@ -241,8 +241,20 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
 
 
 test("Recent Games pagination exposes completed sessions beyond the first ten",async({page})=>{
+ await page.addInitScript(()=>{
+ const dismiss=()=>{
+  const release=document.getElementById("swiftReleaseBackdrop");
+  if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const intro=document.getElementById("learningIntroBackdrop");
+  if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+ };
+ const observer=new MutationObserver(dismiss);
+ const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+ if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+});
  await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
  await page.evaluate(()=>{const now=Date.now();window.__swiftDictionaryMock.seedEducationTileHistory({rows:Array.from({length:15},(_,i)=>{const date=new Date(now-i*60000).toISOString();return {session_id:"mock-recent-"+i,mode:"beginner",status:"won",started_at:date,completed_at:date,successful_rounds:10,mistake_count:0,learning_language_code:"en",translation_language_code:"zh"};})});});
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
  await page.locator('[data-page="flashcards"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(10);
  await expect(page.locator(".games-recent-pagination")).toContainText("Showing 1–10 of 15");
  await page.locator('[data-recent-page="next"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(5);
@@ -251,6 +263,17 @@ test("Recent Games pagination exposes completed sessions beyond the first ten",a
  await page.locator('[data-recent-page="previous"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(10);
 });
 test("Chinese EducationTile question panels show Pinyin and the selected translation",async({page})=>{
+ await page.addInitScript(()=>{
+ const dismiss=()=>{
+  const release=document.getElementById("swiftReleaseBackdrop");
+  if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const intro=document.getElementById("learningIntroBackdrop");
+  if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+ };
+ const observer=new MutationObserver(dismiss);
+ const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+ if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+});
  await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
  await page.locator("#courseSelect").selectOption("zh");
  await page.locator("#translationSelect").selectOption("en");
