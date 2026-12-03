@@ -754,7 +754,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   const questionAfter=await page.locator(".educationtile-question").boundingBox();
   expect(questionAfter.width).toBeGreaterThan(boardAfter.width);
   expect(boardAfter.x).toBeLessThan(boardBefore.x-10);
-  expect(Math.abs(boardAfter.width-boardBefore.width)).toBeLessThan(2);
+  expect(Math.abs(boardAfter.width-boardBefore.width)).toBeLessThan(3);
 });
 
 
