@@ -52,6 +52,8 @@ async function openMockFlashcards(page) {
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
   await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
+  await page.waitForTimeout(500);
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
 }
 async function closeFlashcardsModal(page) {
   const closeButton=page.locator(".games-flashcards-close");
