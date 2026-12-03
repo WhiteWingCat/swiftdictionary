@@ -30,7 +30,7 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p20",\s*"games\.js\?v=3\.3.0-p52"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p21",\s*"games\.js\?v=3\.3.0-p53"\]\)/);
   assert.match(html, /feature-loader\.js\?v=3\.2\.1-p53/);
   assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p53/);
   assert.match(buildScript, /flashcards\[.\]js[\s\S]*p21/);
