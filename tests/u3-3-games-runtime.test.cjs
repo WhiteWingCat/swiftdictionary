@@ -510,8 +510,8 @@ test("Word Recall setup heading no longer has an opaque inner panel",()=>{
  assert.ok(flashcards.includes("background:transparent!important"));
 });
 
-\ntest("Staging Games QA exemption also bypasses the completion-log allowance trigger",()=>{
- assert.match(gamesCompletionExemptionMigration,/private\\.is_games_test_exempt\\(\\)/);
- assert.match(gamesCompletionExemptionMigration,/new\\.activity_type in \\('flashcard','educationtile'\\)/);
+test("Staging Games QA exemption also bypasses the completion-log allowance trigger",()=>{
+ assert.match(gamesCompletionExemptionMigration,/private\.is_games_test_exempt\(\)/);
+ assert.match(gamesCompletionExemptionMigration,/new\.activity_type in \('flashcard','educationtile'\)/);
  assert.match(gamesCompletionExemptionMigration,/Daily learning completion limit reached/);
 });
