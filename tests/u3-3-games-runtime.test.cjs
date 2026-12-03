@@ -32,10 +32,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p24",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p57/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p57/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p24/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p25",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p58/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p58/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p25/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p54/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
@@ -161,7 +161,7 @@ test("Switching from an active EducationTile session to Flashcards abandons with
 test("Starting EducationTile abandons and clears an active Flashcards client session", () => {
   assert.match(flashcards, /async function abandonActiveGame\(\{notice=true\}=\{\}\)/);
   assert.match(flashcards, /timerApi\.abandonActiveGame=async/);
-  assert.match(flashcards, /state\.phase="idle";state\.notice=""/);
+  assert.match(flashcards, /state\.phase="idle";state\.roundTransitionDeadline=null;state\.notice=""/);
   assert.match(games, /flashcardsApi\.abandonActiveGame\(\{silent:true\}\)/);
   assert.match(games, /if\(activeUserId\(\)!==accountId\)return/);
   assert.match(games, /flashcardsApi\.deactivate\?\.\(\)/);
