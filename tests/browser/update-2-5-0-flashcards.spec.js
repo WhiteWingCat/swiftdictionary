@@ -1119,7 +1119,8 @@ test("Transient Flashcards save failures replace Time's Up with retry controls",
  await page.locator('[data-action="close-result"]').click();await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
-\ntest("Malay Weak Memory descriptions load independently of the active English or Chinese course",async({page})=>{
+
+test("Malay Weak Memory descriptions load independently of the active English or Chinese course",async({page})=>{
  await openMockFlashcards(page);
  await page.evaluate(async()=>{
   await window.SwiftDictionaryContentLoader.ensure("ms","flashcards","en");
