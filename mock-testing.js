@@ -454,13 +454,13 @@
       if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
       const questionType=tile.tile_type==="R"?"B":tile.tile_type;
       const prompts={en:"Choose the correct answer.",zh:"你吃什么？",ms:"Pilih kata kerja yang sesuai."};
-      const translations={en:"What do you eat?",zh:"What do you eat?",ms:"What do you eat?"};
+      const translations={"en:zh":"请选择正确答案。","en:ms":"Pilih jawapan yang betul.","zh:en":"What do you eat?","zh:ms":"Apakah yang kamu makan?","ms:en":"What do you eat?","ms:zh":"你吃什么？"};
       const optionSets={
         en:[{id:"a",text:"eat",translation_text:"吃"},{id:"b",text:"drink",translation_text:"喝"},{id:"c",text:"look",translation_text:"看"},{id:"d",text:"listen",translation_text:"听"}],
         zh:[{id:"a",text:"吃",translation_text:"eat"},{id:"b",text:"喝",translation_text:"drink"},{id:"c",text:"看",translation_text:"look"},{id:"d",text:"听",translation_text:"listen"}],
         ms:[{id:"a",text:"makan",translation_text:"eat"},{id:"b",text:"minum",translation_text:"drink"},{id:"c",text:"lihat",translation_text:"look"},{id:"d",text:"dengar",translation_text:"listen"}]
       };
-      const question={question_type:questionType,prompt:questionType==="L"?"Complete the English word: w＿t＿r (a liquid you drink).":questionType==="B"?"Complete the sentence: {{Blank}}.":prompts[session.learning_language_code]||prompts.en,translation_prompt:session.translation_language_code===session.learning_language_code?"":translations[session.translation_language_code]||"What do you eat?",hint:"Mock question for frontend testing.",translation_hint:"Selected translation hint.",explanation:"This explanation is shown only in isolated mock mode.",translation_explanation:"Selected translation explanation.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
+      const question={question_type:questionType,prompt:questionType==="L"?"Complete the English word: w＿t＿r (a liquid you drink).":questionType==="B"?"Complete the sentence: {{Blank}}.":prompts[session.learning_language_code]||prompts.en,translation_prompt:session.translation_language_code===session.learning_language_code?"":translations[session.learning_language_code+":"+session.translation_language_code]||"",hint:"Mock question for frontend testing.",translation_hint:"Selected translation hint.",explanation:"This explanation is shown only in isolated mock mode.",translation_explanation:"Selected translation explanation.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
       if(questionType==="Q")question.options=clone(optionSets[session.learning_language_code]||optionSets.en);question.correct_answer=({Q:question.options?.[0]?.text||"eat",T:"True",L:"water",B:"word"})[questionType];
       tile.state="question_open";tile.attempt_token=question.attempt_token;tile.question=clone(question);session.current_question=clone(question);persist(db);
       return {data:question,error:null};

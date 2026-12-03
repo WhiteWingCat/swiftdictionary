@@ -1118,3 +1118,24 @@ test("Transient Flashcards save failures replace Time's Up with retry controls",
  await page.locator('[data-action="retry-save-results"]').click();await expect(page.locator("#flashResultTitle")).toBeVisible();
  await page.locator('[data-action="close-result"]').click();await expect(page.locator("#gamesHub")).toBeVisible();
 });
+
+\ntest("Malay Weak Memory descriptions load independently of the active English or Chinese course",async({page})=>{
+ await openMockFlashcards(page);
+ await page.evaluate(async()=>{
+  await window.SwiftDictionaryContentLoader.ensure("ms","flashcards","en");
+  const now=new Date().toISOString();
+  window.__swiftDictionaryMock.seedFlashcardData({reviewItems:[{card_key:"dict:ms:makan",mode:"word",incorrect_count:2,last_incorrect_at:now}],history:[]});
+  await window.SwiftDictionaryFlashcards.refreshDashboardData();
+ });
+ await page.locator('[data-action="open-review"]').click();
+ await expect(page.locator(".flash-review-modal")).toBeVisible();
+ await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
+ const detail=page.locator("#flashReviewDetail .flash-review-description span");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+ await page.locator("#courseSelect").selectOption("zh");
+ await expect(page.locator("#courseSelect")).toHaveValue("zh");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+ await page.locator("#courseSelect").selectOption("en");
+ await expect(page.locator("#courseSelect")).toHaveValue("en");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+});
