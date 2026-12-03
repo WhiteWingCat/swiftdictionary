@@ -46,7 +46,7 @@ async function openMockFlashcards(page) {
   await page.locator('#gamesHub [data-action="flashcards"]').click({timeout:6000});
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible({timeout:6000});
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
-  await expect(page.locator(".games-flashcards-dialog [data-learning-help="flashcards"]")).toHaveCount(0);
+  await expect(page.locator('.games-flashcards-dialog [data-learning-help="flashcards"]')).toHaveCount(0);
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   await expect(page.locator(".games-flashcards-dialog .flash-recall-heading h2")).toBeHidden();
   await expect(page.locator("#gamesHub")).toBeVisible();
