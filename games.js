@@ -4,7 +4,7 @@
 const page=document.getElementById("flashcardsPage"), app=document.getElementById("flashcardsApp");
 if(!page||!app)return;
 const $=(s,r=page)=>r.querySelector(s);
-const state={view:"hub",overview:null,recent:[],recentPage:0,session:null,question:null,busy:false,notice:"",mode:"beginner",flashcardsExpanded:false,flashcardsModalOpen:false,introPlaying:false,renderedSessionId:null,boardEntrancePending:false,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
+const state={view:"hub",overview:null,recent:[],recentPage:0,session:null,question:null,busy:false,hubRefreshing:false,notice:"",mode:"beginner",flashcardsExpanded:false,flashcardsModalOpen:false,introPlaying:false,renderedSessionId:null,boardEntrancePending:false,answerText:"",answerChoice:null,answerBoolean:null,review:null,feedback:null,pendingReplacementKeys:new Set(),focusQuestionOnRender:false,focusTarget:null,enteringGame:false};
 let hubLoadSequence=0,preferenceRevision=0,activeDifficultyOverlay=null;
 const activeUserId=()=>((typeof currentUser!=="undefined"?currentUser:window.currentUser)?.id)||null;
 const educationtileReady=mode=>{const readiness=state.overview?.educationtile;if(readiness?.available!==true)return false;return mode==="endless"||readiness?.difficulty_ready?.[mode]===true;};
@@ -115,9 +115,9 @@ async function loadHub({resumeActive=true}={}){
  if(activeDifficultyOverlay){activeDifficultyOverlay.remove();activeDifficultyOverlay=null;}
  if(!accountId){
   state.overview=null;state.recent=[];state.session=null;state.question=null;state.feedback=null;
-  state.busy=false;state.notice="";state.view="hub";state.pendingReplacementKeys.clear();hideSessionLoading();renderHub();return;
+  state.busy=false;state.hubRefreshing=false;state.notice="";state.view="hub";state.pendingReplacementKeys.clear();hideSessionLoading();renderHub();return;
  }
- state.busy=true;state.notice="";renderHub();
+ state.busy=true;state.hubRefreshing=true;state.notice="";renderHub();
  try{
   const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:50})]);
   if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
@@ -136,7 +136,7 @@ async function loadHub({resumeActive=true}={}){
   if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
   state.notice=e.message||"Games could not be loaded.";state.view="hub";renderHub();
  }finally{
-  if(activeUserId()===accountId&&requestSequence===hubLoadSequence){state.busy=false;if(state.view==="educationtile")renderGame();else renderHub();}
+  if(activeUserId()===accountId&&requestSequence===hubLoadSequence){state.hubRefreshing=false;state.busy=false;if(state.view==="educationtile")renderGame();else renderHub();}
  }
 }
 function enterActiveSession(active){
@@ -177,7 +177,7 @@ function renderHub(){
  if(!state.flashcardsModalOpen&&!state.flashcardsExpanded&&app.parentElement!==page)page.appendChild(app);
  hub.hidden=false;back.hidden=true;
  const a=state.overview?.allowance||{},used=Number(a.used_count??a.used??0),limit=Number(a.daily_limit??3),remaining=Number(a.remaining??Math.max(0,limit-used));
- const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!state.busy&&(!!state.session||(signedIn&&ready&&remaining>0));
+ const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!state.busy&&!state.hubRefreshing&&(!!state.session||(signedIn&&ready&&remaining>0));
  const readiness=state.overview?.educationtile||{};
  const previewOnly=readiness.preview_only===true;
  const previewCount=Number(readiness.preview_question_count||0);
@@ -270,7 +270,7 @@ async function playAnnouncementSequence(items,holdMs=900){
 }
 async function playStartSequence(){await playAnnouncementSequence([["Ready?",""],["Pick a Tile!",""]],850);}
 async function startGame(mode){
- if(state.busy)return;
+ if(state.busy||state.hubRefreshing)return;
  const accountId=activeUserId(),startPreferenceRevision=preferenceRevision;
  if(!accountId||!educationtileReady(mode)){state.notice="EducationTile is not ready for this course, translation and difficulty yet.";renderHub();return;}
  showSessionLoading("EducationTile");
