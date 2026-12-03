@@ -47,7 +47,7 @@ async function openMockFlashcards(page) {
   await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
   // Preserve the user's default locale for the initial banner assertion, then
   // switch to English for the legacy regression cases, as the pre-Games helper did.
-  await page.locator("#translationSelect").selectOption("en");
+  if(supportLanguage!=="en")await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#translationSelect")).toHaveValue("en");
   await expect.poll(()=>page.evaluate(()=>{const userId=window.__swiftDictionaryMock.activeUser();return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;})).toBe("en");
   await expect(page.locator("#gamesHub")).toBeVisible();
