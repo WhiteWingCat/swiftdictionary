@@ -597,7 +597,7 @@ test("Dashboard Flashcard statistics load and Weak Memory opens without leaving 
   await page.locator("#dashboardFlashcardSection [data-dashboard-flashcard-review]").click();
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect(page.locator("#flashOverlayRoot .flash-review-modal")).toBeVisible();
-  await page.locator('#flashOverlayRoot [data-action="close-overlay"]').last().click();
+  await page.locator('#flashOverlayRoot [data-action="close-review"]').last().click();
   await expect(page.locator("#flashOverlayRoot .flash-review-modal")).toHaveCount(0);
   await expect(page.locator("#profilePage")).toBeVisible();
 });
