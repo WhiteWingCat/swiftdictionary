@@ -45,3 +45,6 @@ The desktop width delta was not subpixel noise: `educationtile-board-slide-left/
 
 ## Flashcards selector helper adapted to the modal portal
 Moving `#flashcardsApp` outside `#flashcardsPage` also changes the default query scope: the original `$` helper searched only within the page, so it could no longer find the portalled app or its child controls. Commit `66d32f371e919184e2f1fa92f4a2f0886949cbab` now resolves default Flashcards selectors from the current `#flashcardsApp` first (including the app root itself), then falls back to the legacy page root; explicit scope arguments remain unchanged. Workflow #648 validates this portal-aware query behaviour with the rest of the fixes.
+
+## First full Games + U3.2 pass
+Workflow #645 (commit `70eb67d`) passed the complete 9-test Games hub browser suite and 15-test U3.2 lifecycle browser regression. This is the first green run after the modal portal, body-level event delegation, CSS scope, modal backdrop, and corrected Flashcards language-variable scopes. The full 41-test Flashcards regression is now running. Workflow #648 is queued with the additional portal-aware selector helper and board-slide scale removal.
