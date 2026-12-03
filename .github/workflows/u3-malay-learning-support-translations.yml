@@ -38,6 +38,7 @@ concurrency:
 
 jobs:
   generate:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.ref == 'feature/update-3.0-phase-0-audit' }}
     name: Generate and validate Malay lesson, Quiz and Flashcard support
     runs-on: ubuntu-latest
     timeout-minutes: 90
