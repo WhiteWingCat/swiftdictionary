@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
-set -x
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
+FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p19'
+GAMES_SCRIPT='games.js?v=3.3.0-p49'
 QUIZ_SCRIPT='quiz.js?v=3.2.1-p2'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
 LESSONS_SCRIPT='lessons.js?v=3.2.1-p1'
@@ -15,7 +16,7 @@ LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p48"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_STYLE" "$ROOT/js/core/feature-loader.js" || grep -Fq 'lessons-ui.css' "$ROOT/index.html" || grep -Fq 'premium-plan.css' "$ROOT/index.html" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
+if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$FLASHCARDS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$GAMES_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_STYLE" "$ROOT/js/core/feature-loader.js" || grep -Fq 'lessons-ui.css' "$ROOT/index.html" || grep -Fq 'premium-plan.css' "$ROOT/index.html" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
@@ -106,6 +107,8 @@ if [[ -e ops ]]; then echo "ERROR: preview artifact still contains internal stag
 if [[ -e content/educationtile ]]; then echo "ERROR: preview artifact exposes draft question answer keys" >&2; exit 1; fi
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FLASHCARDS_SCRIPT" js/core/feature-loader.js
+grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
