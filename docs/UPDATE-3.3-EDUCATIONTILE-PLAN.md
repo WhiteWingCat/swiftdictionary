@@ -957,3 +957,12 @@ No `main` merge, Production Pages deployment, Production Supabase operation or d
 ### Fifth feedback pass verification checkpoint — 2026-12-02
 
 The Flashcards/Games feedback pass now includes the Weak Memory English-index lookup hardening. Cache revisions are Flashcards `3.2.1-p17`, Games `3.3.0-p42`, feature loader `3.2.1-p43`; Games style guard `games-styles-p31`. Cloudflare Pages successfully deployed commit `267253a367880c966dcc77e9f1bde6714806ea36` to https://d5b3bc71.swiftdictionary.pages.dev/ (branch alias https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/). Syntax, routing/artifact and Games integration checks passed. Playwright browser regression is still pending on workflow #46884680148; previous runs exposed timing-sensitive EducationTile geometry/animated-border test assertions, now adjusted. Do not mark the complete browser suite as passed until the latest run completes. The obsolete Workers Builds check is separate from the active Pages deployment. Production and `main` remain untouched. See the fifth feedback archive for detailed changes.
+
+
+### Regression resume and full automated validation — 2026-12-03
+
+The latest feature-branch head `ab39dc94e9ebe2bdc0e81260ed1c08dd66b49aae` passed workflow [47051805182](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47051805182): syntax checks, Cloudflare Pages routing/artifact pruning, Games integration contracts, Games hub browser tests (9/9), U3.2 lifecycle regression (15/15), and existing Flashcards browser regression (40/40). The Flashcards return action now calls `SwiftDictionaryGames.returnToGames()` so the hub reloads shared Games allowance and Recent Games after a completed session.
+
+Final runtime cache references: Flashcards `3.2.1-p20`, Games `3.3.0-p52`, feature loader `3.2.1-p52`. The stable branch preview alias is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. The CI workflow does not report a Cloudflare Pages deployment SHA, so owner hard-refresh is still required to confirm the served branch preview. Manual authenticated staging gameplay, accessibility acceptance and human review of pending EducationTile questions remain outstanding. No main merge, Production operation or staging migration was performed during this regression continuation.
+
+Archive: `docs/conversation-archive/2026-12-03-u3-3-regression-resume-and-flashcards-return-refresh.md`.
