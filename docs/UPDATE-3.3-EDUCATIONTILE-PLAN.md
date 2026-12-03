@@ -982,3 +982,14 @@ New regression contracts and a Playwright document-scroll/viewport-retention tes
 The four follow-up feedback items are fixed on final feature head `2f18c9830c57d03e5886a62d8743792adf18c86b`. Workflow [47080263523](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47080263523) passed all checks: 44/44 Games runtime unit tests, Games hub browser 13/13, U3.2 lifecycle 15/15, Flashcards 43/43 (71 browser tests total). The Games browser suite verifies long-question document scrolling, page position retention after selecting/submitting answers, and rapid course switching followed by EducationTile startup.
 
 Final browser fixes included overriding older high-specificity CSS that still forced fixed question height/internal scrolling, and preserving an open difficulty dialog through delayed course-preference refreshes while disabling start controls until the newest refresh completes. Staging Malay approval is 60/60 Daily Topics, 60/60 Daily Applications and 60/60 Daily Revision candidates. Cloudflare Pages deployed the exact tested commit: https://dc53fe0c.swiftdictionary.pages.dev/ . PR #29 remains draft/open; no production operation or main merge. Manual authenticated staging gameplay and owner acceptance remain before merge.
+
+
+### Final polish — fixed Recall interval and animation audit — 2026-12-03
+
+Final feature head: `96b253fcf59f12bf671ab09d5f40164f50a8d586`. Workflow [47089458562](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47089458562) passed: 46/46 runtime unit tests and 71/71 browser tests (Games hub 13, U3.2 lifecycle 15, Flashcards 43). All static syntax, Pages routing/artifact and Games integration checks passed.
+
+Flash Recall now uses a shared fixed 2,000 ms interval across every course and recall mode: 1,300 ms feedback plus 240 ms entrance and 460 ms exit. Next is disabled during the interval. Reduced-motion remains opacity-only. The missing transition delay helper was added after regression caught the feedback phase failing to advance. Intro copy and cache revisions were updated.
+
+Animation checks cover Dictionary filters, Lessons/Daily Learning drawer, Quiz home/screen, Dashboard tabs, EducationTile/Games and Flashcards. Quiz home animation now reliably plays whenever that view is shown. The owner has already tested staging; no new preview was generated.
+
+PR #29 remains draft/open and unmerged. No production changes. It currently reports `mergeable_state=dirty` because the feature branch is five commits behind `main`, with overlapping changes in `tests/browser/u3-3-games-hub.spec.js` and `ops/staging/educationtile-preview-seed.sql`. Keep it draft and defer branch synchronization/final merge preparation until explicit owner approval. See `docs/conversation-archive/2026-12-03-u3-3-final-polish-two-second-recall-and-animation-audit.md`.
