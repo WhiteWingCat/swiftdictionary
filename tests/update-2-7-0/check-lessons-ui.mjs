@@ -20,7 +20,7 @@ assert(d0>=0&&d1>d0&&p0>=0&&p1>p0&&l0>=0&&l1>l0&&d0<l0);
 assert(!html.slice(d0,d1).includes("daily-preferences"));
 assert(html.slice(p0,p1).includes('id="dailyPreferencesLegend"'));
 assert(html.slice(p0,p1).includes('id="dailyPreferencesStatus"'));
-assert(html.includes('page === "preferences" && currentUser && typeof initialiseDailyLearning'));
+assert(html.includes('if (page === "preferences") {') && html.includes('requestFeatureForPage("dailyLearning","preferences"'), "Preferences must request the Daily Learning feature through the lazy feature loader.");
 assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
