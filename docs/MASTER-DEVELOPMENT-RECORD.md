@@ -4296,3 +4296,14 @@ Supabase staging performance checks reported no warning findings; health checks 
 No `main` merge, production Pages deployment, or production Supabase operation. Do not hand over a new staging preview until the current browser workflow passes and the exact feature-branch Pages deployment is verified. Manual authenticated staging gameplay and owner desktop/mobile acceptance remain required.
 
 See `docs/conversation-archive/2026-12-03-u3-3-four-feedback-fixes-and-regression.md`.
+
+
+## U3.3 four-feedback regression completed — 2026-12-03
+
+Final feature head: `2f18c9830c57d03e5886a62d8743792adf18c86b`. Workflow [47080263523](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47080263523) passed on the exact final commit: all static checks, 44/44 Games runtime unit tests, Games hub browser 13/13, U3.2 lifecycle browser 15/15, and Flashcards browser 43/43 (71 browser tests total). The Games hub browser suite specifically covers document-level question scrolling, viewport retention after answer selection/submission, and rapid course switching followed by game start. No browser suite failed or was skipped.
+
+The browser regression exposed two additional issues which were fixed before the final pass: legacy high-specificity CSS continued imposing fixed question heights/internal scrolling; and a delayed course-preference refresh could remove an already-open difficulty dialog. The final code overrides those CSS rules and retains the difficulty dialog while refresh is in flight, disabling its start controls until the newest refresh completes. Latest-request-wins sequencing plus a separate `hubRefreshing` flag protect startup from stale refresh cleanup.
+
+Staging Malay approval checks: Daily Topics 60/60, Daily Applications 60/60 and current-day Daily Revision candidates 60/60. Staging Supabase performance and health checks have no warning findings. Cloudflare Pages deployed the exact final commit successfully: immutable preview https://dc53fe0c.swiftdictionary.pages.dev/ ; branch preview https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/ .
+
+PR #29 remains draft/open. No `main` merge, Production Supabase operation or Production Pages deployment. Manual authenticated staging gameplay and owner desktop/mobile acceptance are still recommended before merge; editorial review of preview EducationTile content remains separate. See `docs/conversation-archive/2026-12-03-u3-3-four-feedback-fixes-and-regression.md`.
