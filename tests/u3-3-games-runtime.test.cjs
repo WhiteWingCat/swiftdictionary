@@ -36,6 +36,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /refreshForPreferences:async\(\)=>/);
   assert.match(games, /api\.activate=\(\)=>\{originalActivate\?\.\(\);\}/);
   assert.match(games, /state\.flashcardsModalOpen/);
+  assert.match(games, /if\(!state\.flashcardsModalOpen&&!state\.flashcardsExpanded&&app\.parentElement!==page\)page\.appendChild\(app\)/);
+  assert.match(games, /window\.initialiseFlashcards=async\(\)=>\{if\(state\.flashcardsModalOpen\|\|state\.flashcardsExpanded\)/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /#flashcardsApp\[hidden\]\{display:none!important\}/);
