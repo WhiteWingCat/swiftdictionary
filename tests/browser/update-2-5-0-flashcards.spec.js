@@ -186,6 +186,7 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
   await page.emulateMedia({ reducedMotion: "reduce" });
   await favoriteDisclosure.locator(":scope > summary").click();
   await expect.poll(() => favoriteDisclosure.evaluate(node => node.open)).toBe(initiallyOpen);
+  await page.emulateMedia({ reducedMotion:"no-preference" });
   for(const name of ["progress","history","analytics","favourites"]){
     const panel="#dashboardTab"+name[0].toUpperCase()+name.slice(1);
     await page.locator(panel).evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
