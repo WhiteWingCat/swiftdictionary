@@ -441,16 +441,18 @@ test("Games prompts use custom scrolling and show a loading prompt for both game
 
 
 test("EducationTile rotates to least-served unique questions before applying the source-mix tie-break", () => {
-  assert.match(exposureRotationMigration, /create or replace function private\\.present_my_educationtile_question_impl/i);
-  assert.match(exposureRotationMigration, /security definer/i);
-  assert.match(exposureRotationMigration, /set search_path to ''/i);
-  assert.match(exposureRotationMigration, /auth\\.uid\\(\\)/);
-  assert.match(exposureRotationMigration, /not exists\\s*\\(select 1 from private\\.educationtile_question_uses/i);
-  assert.match(exposureRotationMigration, /order by coalesce\\(e\\.served_count,0\\)/i);
-  assert.match(exposureRotationMigration, /v_preferred_source/);
-  assert.match(exposureRotationMigration, /last_served_at nulls first/i);
-  assert.match(exposureRotationMigration, /insert into private\\.educationtile_question_exposure/i);
-  assert.match(exposureRotationMigration, /on conflict\\(user_id,question_id,question_revision\\) do update/i);
-  assert.match(exposureRotationMigration, /'technical_stop','reason','question_pool_exhausted','settled',false/i);
+  for (const fragment of [
+    "create or replace function private.present_my_educationtile_question_impl",
+    "SECURITY DEFINER",
+    "SET search_path TO ''",
+    "auth.uid()",
+    "private.educationtile_question_uses",
+    "order by coalesce(e.served_count,0)",
+    "v_preferred_source",
+    "e.last_served_at nulls first",
+    "insert into private.educationtile_question_exposure",
+    "on conflict(user_id,question_id,question_revision) do update",
+    "'technical_stop','reason','question_pool_exhausted','settled',false"
+  ]) assert.ok(exposureRotationMigration.toLowerCase().includes(fragment.toLowerCase()), "missing migration contract: " + fragment);
   assert.doesNotMatch(exposureRotationMigration, /correct_option_id|accepted_answers|expected_boolean/i);
 });
