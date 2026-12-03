@@ -1102,19 +1102,27 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
 
-test("Automatic Flashcards round progression fades the transition in and out",async({page})=>{
+test("Automatic Flashcards round progression uses an exact two-second gap and retains its fade animation",async({page})=>{
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
+  const roundGapStartedAt=Date.now();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await page.waitForTimeout(3050);
+  await expect(page.locator("#flashPhaseAction")).toBeDisabled();
+  await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible();
+  await expect(transition).toBeVisible({timeout:2500});
+  const transitionStartedAt=Date.now();
+  expect(transitionStartedAt-roundGapStartedAt).toBeGreaterThanOrEqual(1000);
+  expect(transitionStartedAt-roundGapStartedAt).toBeLessThan(2500);
   await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
-  await expect(transition).toHaveCount(0,{timeout:5000});
+  await expect(transition).toHaveCount(0,{timeout:1500});
+  const nextRoundStartedAt=Date.now();
+  expect(nextRoundStartedAt-roundGapStartedAt).toBeGreaterThanOrEqual(1800);
+  expect(nextRoundStartedAt-roundGapStartedAt).toBeLessThan(3500);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
