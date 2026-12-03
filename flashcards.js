@@ -277,8 +277,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p17"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p17";
+    if(document.getElementById("flashcardsStyles-p18"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p18";
     node.textContent=`
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-home{display:grid;gap:20px}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
@@ -542,6 +542,12 @@
       #flashcardsBackToGames[hidden]{display:none!important}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading>div:first-child{display:none!important}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading{justify-content:flex-end!important}
+    `;
+    node.textContent += `
+      .flash-overlay-root .flash-setup-modal .flash-modal-heading,
+      .flash-overlay-root .flash-setup-modal .flash-modal-heading>div,
+      .games-flashcards-active .flash-overlay-root .flash-setup-modal .flash-modal-heading,
+      .games-flashcards-active .flash-overlay-root .flash-setup-modal .flash-modal-heading>div{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
     `;
     document.head.appendChild(node);
   }
@@ -993,18 +999,19 @@
     const game=state.game;state.game=null;state.finishing=true;render();
     try{
       const {data,error}=await supabaseClient.rpc("complete_my_flashcard_game",{p_session_id:game.id,p_results:state.results});if(error)throw error;
-      state.lastResult=data;state.finishing=false;await loadData();window.dispatchEvent(new CustomEvent("swift-games-history-updated",{detail:{game:"flashcard",sessionId:game.id}}));
-      // The completed result/review must not depend on the optional allowance
-      // reset-time lookup. A slow preferences read previously blocked the
-      // result modal and made a successfully completed game appear to hang.
-      showResultPrompt();
-      void notifyFlashcardAllowanceExhausted().catch(()=>{});
-    }catch(error){state.notice="The game result could not be saved: "+error.message;try{await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:game.id});}catch(_){}state.finishing=false;await loadData();}
+      state.lastResult=data;state.finishing=false;state.ending=true;await loadData();
+      window.dispatchEvent(new CustomEvent("swift-games-history-updated",{detail:{game:"flashcard",sessionId:game.id}}));
+      showResultPrompt();void notifyFlashcardAllowanceExhausted().catch(()=>{});
+    }catch(error){
+      state.game=game;state.finishing=false;state.ending=true;overlayRoot.hidden=false;
+      overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="alertdialog" aria-modal="true" aria-labelledby="flashSaveErrorTitle"><h2 id="flashSaveErrorTitle">'+uiText("Your results could not be saved","无法保存本次结果")+'</h2><p class="flash-muted">'+escapeHtml(error.message||uiText("Please retry saving this game.","请重试保存本次游戏。"))+'</p><div class="flash-modal-actions"><button class="flash-primary" data-action="retry-save-results">'+uiText("Retry saving","重试保存")+'</button><button class="flash-close-button" data-action="close-result">'+uiText("Return to Games","返回游戏")+'</button></div></section></div>';
+    }
   }
   function showResultPrompt(){
     const mount=overlayRoot;if(!mount)return;mount.hidden=false;
     const r=state.lastResult||{},attempted=Number(r.words_seen)||state.results.length,correct=Number(r.correct_count)||state.results.filter(x=>x.correct).length,incorrect=Number(r.incorrect_count)||state.results.filter(x=>!x.correct).length,accuracy=attempted?Math.round(correct/attempted*100):0;
-    mount.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="dialog" aria-modal="true" aria-labelledby="flashResultTitle"><h2 id="flashResultTitle">${uiText("Your game results","本次游戏结果")}</h2><p class="flash-muted">${uiText("Your "+state.duration+"-second Flash Recall summary.","本次"+state.duration+"秒限时回忆挑战总结。")}</p><div class="flash-accuracy-hero"><strong>${accuracy}%</strong><span>${uiText("Accuracy","正确率")}</span></div><div class="flash-stats"><div class="flash-stat"><strong>${attempted}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${correct}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${incorrect}</strong><span>${uiText("Incorrect","错误")}</span></div></div><p class="flash-muted">${uiText("Unanswered: ","未作答：")}${Number(r.unanswered_count)||0}</p><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-result"><span aria-hidden="true">×</span> ${uiText("Close","关闭")}</button></div></section></div>`;
+    const closeLabel=isGamesContext()?uiText("Return to Games","返回游戏"):uiText("Close","关闭");
+    mount.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="dialog" aria-modal="true" aria-labelledby="flashResultTitle"><h2 id="flashResultTitle">${uiText("Your game results","本次游戏结果")}</h2><p class="flash-muted">${uiText("Your "+state.duration+"-second Flash Recall summary.","本次"+state.duration+"秒限时回忆挑战总结。")}</p><div class="flash-accuracy-hero"><strong>${accuracy}%</strong><span>${uiText("Accuracy","正确率")}</span></div><div class="flash-stats"><div class="flash-stat"><strong>${attempted}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${correct}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${incorrect}</strong><span>${uiText("Incorrect","错误")}</span></div></div><p class="flash-muted">${uiText("Unanswered: ","未作答：")}${Number(r.unanswered_count)||0}</p><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-result"><span aria-hidden="true">×</span> ${closeLabel}</button></div></section></div>`;
   }
   function openSetupPrompt(mode){
     if(currentUser&&Number(state.data?.allowance?.remaining)<=0){notifyFlashcardAllowanceExhausted();return;}
@@ -1093,24 +1100,35 @@
     return reviewItemsByModeCache.get(mode)||[];
   }
   const reviewDetailCache=new Map();
-  function renderReviewDetail(){
+  let reviewDetailRequestToken=0;
+  async function renderReviewDetail(){
     const panel=overlayRoot?.querySelector("#flashReviewDetail");
     if(!panel)return;
+    const requestToken=++reviewDetailRequestToken;
     const selected=reviewItemsForMode(state.reviewMode).find(item=>item.card_key===state.reviewSelected);
-    const cacheKey=selected?String(selected.card_key)+"|"+translationLanguage:null;
-    let card=cacheKey&&reviewDetailCache.has(cacheKey)?reviewDetailCache.get(cacheKey):(selected?resolveWeakReviewCard(selected.card_key):null);
-    if(card&&cacheKey&&!reviewDetailCache.has(cacheKey)){
-      const cardLanguage=card.course||"en";
-      // Enrich only the card the learner opened, then retain it for subsequent
-      // selections. This avoids repeating translation fallback work on every
-      // visit to the same Weak Memory detail.
-      if(translationLanguage==="ms"&&cardLanguage!=="ms")card=addMalayFlashcardSupport([card],cardLanguage,{allowDictionaryFallback:false})[0];
+    if(!selected){panel.innerHTML='<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';panel.hidden=false;panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";return;}
+    const selectedKey=String(selected.card_key||"");
+    const languageMatch=selectedKey.match(/^dict:([a-z]{2,3}):/);
+    const cardLanguage=languageMatch?languageMatch[1]:(selectedKey.startsWith("dict:")?"en":course||"en");
+    const selectedTranslation=translationLanguage||"en";
+    if(languageMatch){
+      panel.innerHTML='<p class="flash-muted" role="status">'+uiText("Loading description…","正在加载释义…")+'</p>';
+      try{await window.SwiftDictionaryContentLoader?.ensure?.(cardLanguage,"flashcards",selectedTranslation);}
+      catch(error){if(requestToken===reviewDetailRequestToken&&state.reviewSelected===selectedKey)panel.innerHTML='<p class="flash-muted" role="status">'+escapeHtml(error.message||uiText("This card description could not be loaded.","无法加载此卡片释义。"))+'</p>';return;}
+      if(requestToken!==reviewDetailRequestToken||state.reviewSelected!==selectedKey||selectedTranslation!==(translationLanguage||"en"))return;
+    }
+    const cacheKey=selectedKey+"|"+selectedTranslation+"|"+cardLanguage;
+    let card=reviewDetailCache.has(cacheKey)?reviewDetailCache.get(cacheKey):resolveWeakReviewCard(selectedKey);
+    if(card&&!reviewDetailCache.has(cacheKey)){
+      const sourceLanguage=card.course||cardLanguage;
+      if(selectedTranslation==="ms"&&sourceLanguage!=="ms")card=addMalayFlashcardSupport([card],sourceLanguage,{allowDictionaryFallback:false})[0];
       reviewDetailCache.set(cacheKey,card);
     }
+    if(requestToken!==reviewDetailRequestToken||state.reviewSelected!==selectedKey)return;
     const description=card?weakMemoryDescription(card):"";
     panel.innerHTML=card
-      ? `<div class="flash-review-detail" role="region" aria-label="${uiText("Selected card description","所选卡片释义")}"><h3>${escapeHtml(card.word||selected?.card_key||"")}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong><span>${escapeHtml(description||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。"))}</span></p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
-      : '<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';
+      ? `<div class="flash-review-detail" role="region" aria-label="${uiText("Selected card description","所选卡片释义")}"><h3>${escapeHtml(card.word||selectedKey)}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong><span>${escapeHtml(description||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。"))}</span></p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
+      : '<p class="flash-muted">'+uiText("The selected card could not be found in its course dictionary.","无法在所属课程词典中找到所选卡片。")+'</p>';
     panel.hidden=false;panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";
   }
   function openReviewPrompt(){
@@ -1209,7 +1227,8 @@
     await loadData();
   }
   function notice(message){state.notice=message;const n=$("#flashNotice");if(n)n.textContent=message;}
-  function closeOverlay(){if(overlayRoot){overlayRoot.innerHTML="";overlayRoot.hidden=true;}state.reviewSession=null;document.body.classList.remove("dashboard-flashcards-active");}
+  function isGamesContext(){const back=document.getElementById("flashcardsBackToGames");return document.body.classList.contains("games-flashcards-active")||Boolean(back&&!back.hidden);}
+  function closeOverlay(){reviewDetailRequestToken++;if(overlayRoot){overlayRoot.innerHTML="";overlayRoot.hidden=true;}state.reviewSession=null;document.body.classList.remove("dashboard-flashcards-active");}
   async function handleClick(event){
     const button=event.target.closest("[data-action]");if(!button)return;
     const action=button.dataset.action,value=button.dataset.value;
@@ -1219,11 +1238,16 @@
       if(action==="set-duration"){state.duration=Number(value)===120?120:60;render();return;}
       if(action==="close-overlay"){closeOverlay();return;}
       if(action==="close-review"){
-        closeOverlay();
-        if(document.body.classList.contains("games-flashcards-active")&&window.SwiftDictionaryGames?.returnToGames){await window.SwiftDictionaryGames.returnToGames();}
+        const returnToGames=isGamesContext();closeOverlay();
+        if(returnToGames)await window.SwiftDictionaryGames?.returnToGames?.();
         return;
       }
-      if(action==="close-result"){closeOverlay();state.lastResult=null;state.results=[];render();return;}
+      if(action==="retry-save-results"){await saveGameResults();return;}
+      if(action==="close-result"){
+        const returnToGames=isGamesContext();closeOverlay();state.lastResult=null;state.results=[];state.ending=false;
+        if(returnToGames)await window.SwiftDictionaryGames?.returnToGames?.();else render();
+        return;
+      }
       if(action==="begin-game"){state.difficulty=overlayRoot.querySelector("#flashDifficulty").value;state.cardSet=overlayRoot.querySelector("#flashGameCollection").value;state.collectionId="all";state.weakOnly=false;state.weakKeys.clear();closeOverlay();await startGame();return;}
       if(action==="open-review"){openReviewPrompt();return;}
       if(action==="review-game"){await openGameReview(value);return;}
@@ -1242,7 +1266,7 @@
       if(action==="review-detail"){
         state.reviewSelected=value;
         overlayRoot.querySelectorAll(".flash-review-entry").forEach(entry=>entry.setAttribute("aria-pressed",String(entry.dataset.value===value)));
-        renderReviewDetail();
+        await renderReviewDetail();
         return;
       }
       if(action==="dismiss-review-item"){
@@ -1356,6 +1380,8 @@
       await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"flashcards",translationCode);
       flashcardSupportLookupCache.clear();
       flashcardCorrectionSetCache.clear();
+      reviewDetailCache.clear();
+      reviewDetailRequestToken++;
     } catch(error) {
       const status=byId("flashcardsStatus");
       if(status)status.textContent=error.message || "Games content could not be refreshed.";
@@ -1375,7 +1401,7 @@
     if(!flashcardsViewActive)return;
     warmWeakMemoryReviewIndex(languageCode);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
-    if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
+    if(overlayRoot.querySelector("#flashReviewTitle")){renderReviewPrompt();if(state.reviewSelected)void renderReviewDetail();}
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle")){render();openSetupPrompt(state.mode);}
     else render();
@@ -1440,6 +1466,8 @@
     if(detail.feature==="flashcards"&&detail.translationLanguageCode==="ms"){
       flashcardSupportLookupCache.clear();
       flashcardCorrectionSetCache.clear();
+      reviewDetailCache.clear();
+      reviewDetailRequestToken++;
     }
     contentStatsCache=null;
   });
@@ -1448,7 +1476,7 @@
     flashcardSupportLookupCache.clear();
     flashcardCorrectionSetCache.clear();
     contentStatsCache=null;
-    if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
+    if(overlayRoot.querySelector("#flashReviewTitle")){renderReviewPrompt();if(state.reviewSelected)void renderReviewDetail();}
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle"))openSetupPrompt(state.mode);
     else render();

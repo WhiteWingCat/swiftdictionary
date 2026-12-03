@@ -83,8 +83,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
-  assert.match(games, /getElementById\("u33-games-styles-p34"\)/);
-  assert.match(games, /st\.id="u33-games-styles-p34"/);
+  assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
+  assert.match(games, /st\.id="u33-games-styles-p35"/);
   assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
@@ -390,7 +390,7 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /flash-round-transition/);
   assert.match(flashcards, /weakMemoryDescription\(card\)/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
-  assert.match(flashcards, /flashcardsStyles-p17/);
+  assert.match(flashcards, /flashcardsStyles-p18/);
   assert.match(flashcards, /overlayRoot\.hidden=true/);
   assert.match(flashcards, /timerApi\.deactivate=\(\)=>\{\s*closeOverlay\(\)/);
   assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
@@ -470,4 +470,26 @@ test("Weak Memory indexes invalidate when language banks are populated in place"
   assert.match(flashcards, /const sourceLengths=sourceRefs\.map\(source=>Array\.isArray\(source\)\?source\.length:0\)/);
   assert.match(flashcards, /sourceLengths\.every\(\(length,index\)=>length===cached\.sourceLengths\[index\]\)/);
   assert.match(flashcards, /reviewWordIndexCache\.set\(language,\{sourceRefs,sourceLengths,index\}\)/);
+});
+
+\ntest("EducationTile renders selected translations and Chinese Pinyin",()=>{
+ assert.match(games,/questionTranslationMarkup/);assert.match(games,/educationtile-translation/);
+ assert.match(games,/questionPinyinMarkup/);assert.match(games,/SwiftDictionaryPinyin/);
+ assert.match(games,/optionTranslationMarkup/);assert.match(html,/SwiftDictionaryPinyin = Object\\.freeze/);
+ assert.match(mock,/translation_prompt/);assert.match(mock,/translation_text/);
+});
+\ntest("Recent Games supports pagination beyond ten entries",()=>{
+ assert.match(games,/p_limit:50/);assert.match(games,/games-recent-pagination/);
+ assert.match(games,/data-recent-page="previous"/);assert.match(games,/data-recent-page="next"/);
+});
+\ntest("Flashcards completion returns to Games and failed saves can be retried",()=>{
+ assert.match(flashcards,/retry-save-results/);assert.match(flashcards,/isGamesContext\\(\\)/);
+ assert.match(flashcards,/state\\.game=game;state\\.finishing=false/);assert.match(flashcards,/returnToGames/);
+});
+\ntest("Weak Memory loads the language package for the selected card",()=>{
+ assert.match(flashcards,/SwiftDictionaryContentLoader\\?\\.ensure/);
+ assert.match(flashcards,/reviewDetailRequestToken/);assert.match(flashcards,/reviewDetailCache\\.clear/);
+});
+\ntest("Word Recall setup heading no longer has an opaque inner panel",()=>{
+ assert.match(flashcards,/flash-setup-modal \\.flash-modal-heading[\\s\\S]*?background:transparent!important/);
 });

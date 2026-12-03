@@ -68,6 +68,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await expect(page.locator("#flashSetupTitle")).toHaveText(/\S/);
   await expect(page.locator(".flash-setup-modal .flash-modal-description")).toBeVisible();
   await expect(page.locator(".flash-setup-modal .flash-modal-kicker")).toHaveCount(0);
+  await expect.poll(()=>page.locator(".flash-setup-modal .flash-modal-heading").evaluate(el=>getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
   await page.locator("#flashDifficulty").selectOption(difficulty);
   await page.locator("#flashGameCollection").selectOption(cardSet);
   // The mock RPC reads stored preferences. Poll the mock's read-only test
@@ -511,6 +512,8 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator('[data-action="close-result"]')).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
   await expect(page.locator("#flashResultTitle")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
 });
 
 test("120-second challenge is available and remains active after the first 60 seconds",async({page})=>{
@@ -1103,4 +1106,14 @@ test("Automatic Flashcards round progression fades the transition in and out",as
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
+});
+
+\ntest("Transient Flashcards save failures replace Time's Up with retry controls",async({page})=>{
+ await page.clock.install();await openMockFlashcards(page);
+ await page.evaluate(()=>{const client=window.__swiftDictionaryMock.getClient(),original=client.rpc.bind(client);let failOnce=true;client.rpc=async(name,args)=>{if(name==="complete_my_flashcard_game"&&failOnce){failOnce=false;return {data:null,error:{message:"Temporary save failure"}};}return original(name,args);};});
+ await beginRecall(page,"definition","beginner","all");await page.clock.fastForward(61000);
+ await expect(page.locator(".flash-times-up-text")).toHaveText("Time's Up!");await page.clock.fastForward(2100);
+ await expect(page.locator("#flashSaveErrorTitle")).toBeVisible();await expect(page.locator(".flash-times-up-text")).toHaveCount(0);
+ await page.locator('[data-action="retry-save-results"]').click();await expect(page.locator("#flashResultTitle")).toBeVisible();
+ await page.locator('[data-action="close-result"]').click();await expect(page.locator("#gamesHub")).toBeVisible();
 });

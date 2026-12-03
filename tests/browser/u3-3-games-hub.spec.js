@@ -240,6 +240,16 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
 });
 
 
+test("Recent Games pagination exposes completed sessions beyond the first ten",async({page})=>{
+ await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await page.evaluate(()=>{const now=Date.now();window.__swiftDictionaryMock.seedEducationTileHistory({rows:Array.from({length:15},(_,i)=>{const date=new Date(now-i*60000).toISOString();return {session_id:"mock-recent-"+i,mode:"beginner",status:"won",started_at:date,completed_at:date,successful_rounds:10,mistake_count:0,learning_language_code:"en",translation_language_code:"zh"};})});});
+ await page.locator('[data-page="flashcards"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(10);
+ await expect(page.locator(".games-recent-pagination")).toContainText("Showing 1–10 of 15");
+ await page.locator('[data-recent-page="next"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(5);
+ await expect(page.locator(".games-recent-pagination")).toContainText("Showing 11–15 of 15");
+ await expect(page.locator('[data-recent-page="previous"]')).toBeEnabled();
+ await page.locator('[data-recent-page="previous"]').click();await expect(page.locator(".games-recent-row")).toHaveCount(10);
+});
 test("EducationTile renders Q, T, L, B and R questions and replaces a correct tile after five seconds", async ({ page }) => {
   test.setTimeout(120000);
   console.log("U3.3 gameplay: begin");
