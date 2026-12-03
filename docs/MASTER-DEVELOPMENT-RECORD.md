@@ -4240,3 +4240,16 @@ The user also reported repeated EducationTile questions. Staging inspection conf
 Workflow #658 passed the Games hub browser suite and U3.2 lifecycle suite; the existing Flashcards browser suite was still running at this note. Cloudflare Pages deployed latest feature commit `67935590a01d8934607a836432092ebc33b9b3a4` successfully; verified branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev. PR #29 remains draft/open. No `main` merge, production Pages deployment or production Supabase operation. Final handover remains gated on the Flashcards browser suite passing.
 
 See docs/conversation-archive/2026-12-03-u3-3-flashcards-review-ui-and-educationtile-bank-expansion.md.
+
+
+## U3.3 regression resume and full automated browser pass — 2026-12-03
+
+Resumed the Phase 4 validation on `u3.3-phase-4-content-pipeline`, PR #29. Final tested head: `ab39dc94e9ebe2bdc0e81260ed1c08dd66b49aae`.
+
+The regression exposed and corrected several concrete issues rather than relaxing the acceptance criteria: stale feature-loader cache references in the Cloudflare build contract; an early return that prevented Flashcards from handing gameplay off from its open picker modal; outdated browser-helper assumptions about the modal and English-only headings; a Chinese Weak Memory test fixture that seeded before the course bank loaded; and a Back to Games button handler that called `showHub()` directly instead of the data-refreshing `returnToGames()` flow. The final navigation fix restores both the shared daily Games allowance display and Recent Games history after a completed Flashcards session.
+
+**Final automated result:** workflow [47051805182](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47051805182) completed successfully. All static checks passed, including runtime syntax, Pages routing/artifact pruning and Games integration contracts. Browser suites passed: Games hub 9/9, U3.2 lifecycle 15/15, existing Flashcards 40/40 (64 browser tests total). Final runtime cache references: Flashcards `3.2.1-p20`, Games `3.3.0-p52`, feature loader `3.2.1-p52`.
+
+The stable branch preview alias is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. The automated workflow does not expose a Cloudflare Pages deployment SHA; do not claim exact-commit Pages deployment verification from the CI result alone. Owner hard-refresh and manual desktop/mobile preview checks remain. Real authenticated staging JWT/PostgREST gameplay and accessibility acceptance also remain outstanding; the mock-browser regression does not replace them. All EducationTile preview content remains pending human review and unapproved.
+
+No `main` merge, Production Pages deployment, Production Supabase operation or staging migration/data write was made during this continuation. PR #29 remains draft/open. See `docs/conversation-archive/2026-12-03-u3-3-regression-resume-and-flashcards-return-refresh.md`.
