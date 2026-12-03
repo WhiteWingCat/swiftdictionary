@@ -22,7 +22,7 @@
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
-      scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p2"]),
+      scripts: Object.freeze(["quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p3"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
