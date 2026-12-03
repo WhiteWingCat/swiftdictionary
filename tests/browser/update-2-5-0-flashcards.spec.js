@@ -1108,7 +1108,8 @@ test("Automatic Flashcards round progression fades the transition in and out",as
   await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
-\ntest("Transient Flashcards save failures replace Time's Up with retry controls",async({page})=>{
+
+test("Transient Flashcards save failures replace Time's Up with retry controls",async({page})=>{
  await page.clock.install();await openMockFlashcards(page);
  await page.evaluate(()=>{const client=window.__swiftDictionaryMock.getClient(),original=client.rpc.bind(client);let failOnce=true;client.rpc=async(name,args)=>{if(name==="complete_my_flashcard_game"&&failOnce){failOnce=false;return {data:null,error:{message:"Temporary save failure"}};}return original(name,args);};});
  await beginRecall(page,"definition","beginner","all");await page.clock.fastForward(61000);

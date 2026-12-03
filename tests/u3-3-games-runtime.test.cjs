@@ -472,24 +472,29 @@ test("Weak Memory indexes invalidate when language banks are populated in place"
   assert.match(flashcards, /reviewWordIndexCache\.set\(language,\{sourceRefs,sourceLengths,index\}\)/);
 });
 
-\ntest("EducationTile renders selected translations and Chinese Pinyin",()=>{
+
+test("EducationTile renders selected translations and Chinese Pinyin",()=>{
  assert.match(games,/questionTranslationMarkup/);assert.match(games,/educationtile-translation/);
  assert.match(games,/questionPinyinMarkup/);assert.match(games,/SwiftDictionaryPinyin/);
  assert.match(games,/optionTranslationMarkup/);assert.match(html,/SwiftDictionaryPinyin = Object\\.freeze/);
  assert.match(mock,/translation_prompt/);assert.match(mock,/translation_text/);
 });
-\ntest("Recent Games supports pagination beyond ten entries",()=>{
+
+test("Recent Games supports pagination beyond ten entries",()=>{
  assert.match(games,/p_limit:50/);assert.match(games,/games-recent-pagination/);
  assert.match(games,/data-recent-page="previous"/);assert.match(games,/data-recent-page="next"/);
 });
-\ntest("Flashcards completion returns to Games and failed saves can be retried",()=>{
+
+test("Flashcards completion returns to Games and failed saves can be retried",()=>{
  assert.match(flashcards,/retry-save-results/);assert.match(flashcards,/isGamesContext\\(\\)/);
  assert.match(flashcards,/state\\.game=game;state\\.finishing=false/);assert.match(flashcards,/returnToGames/);
 });
-\ntest("Weak Memory loads the language package for the selected card",()=>{
+
+test("Weak Memory loads the language package for the selected card",()=>{
  assert.match(flashcards,/SwiftDictionaryContentLoader\\?\\.ensure/);
  assert.match(flashcards,/reviewDetailRequestToken/);assert.match(flashcards,/reviewDetailCache\\.clear/);
 });
-\ntest("Word Recall setup heading no longer has an opaque inner panel",()=>{
+
+test("Word Recall setup heading no longer has an opaque inner panel",()=>{
  assert.match(flashcards,/flash-setup-modal \\.flash-modal-heading[\\s\\S]*?background:transparent!important/);
 });
