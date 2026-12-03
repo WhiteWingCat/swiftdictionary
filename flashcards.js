@@ -91,8 +91,9 @@
     const sourceRefs=language==="zh"?[bank.characters,bank.vocabulary,bank.phrases]
       :language==="ms"?[window.SWIFT_MALAY_DICTIONARY]
       :language==="en"?[englishSource,curatedEnglishPhrases]:[];
+    const sourceLengths=sourceRefs.map(source=>Array.isArray(source)?source.length:0);
     const cached=reviewWordIndexCache.get(language);
-    if(cached&&cached.sourceRefs.length===sourceRefs.length&&sourceRefs.every((source,index)=>source===cached.sourceRefs[index]))return cached.index;
+    if(cached&&cached.sourceRefs.length===sourceRefs.length&&sourceRefs.every((source,index)=>source===cached.sourceRefs[index])&&sourceLengths.every((length,index)=>length===cached.sourceLengths[index]))return cached.index;
     const index=new Map();
     // Index original source records instead of cloning the full dictionary into
     // translated game-card objects. Only the selected record is normalised.
@@ -114,7 +115,7 @@
       const seen=new Set(index.keys());
       add((curatedEnglishPhrases||[]).filter(item=>!seen.has(String(item.word||"").trim().toLocaleLowerCase("en"))));
     }
-    reviewWordIndexCache.set(language,{sourceRefs,index});
+    reviewWordIndexCache.set(language,{sourceRefs,sourceLengths,index});
     return index;
   }
   function warmWeakMemoryReviewIndex(language=course){
