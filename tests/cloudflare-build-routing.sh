@@ -16,7 +16,45 @@ LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
 FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p50"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$FLASHCARDS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$GAMES_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_STYLE" "$ROOT/js/core/feature-loader.js" || grep -Fq 'lessons-ui.css' "$ROOT/index.html" || grep -Fq 'premium-plan.css' "$ROOT/index.html" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
+failed=0
+check_file() {
+  if [[ ! -f "$ROOT/$1" ]]; then
+    echo "ERROR: required file is missing: $1" >&2
+    failed=1
+  fi
+}
+check_contains() {
+  if ! grep -Fq "$2" "$ROOT/$1"; then
+    echo "ERROR: expected '$2' in $1" >&2
+    failed=1
+  fi
+}
+check_absent() {
+  if grep -Fq "$2" "$ROOT/$1"; then
+    echo "ERROR: unexpected '$2' in $1" >&2
+    failed=1
+  fi
+}
+check_file "favorite-collections.js"
+check_file "quiz.js"
+check_file "quiz-typing-practice.js"
+check_file "js/core/feature-loader.js"
+check_contains "index.html" "$FEATURE_LOADER_TAG"
+check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
+check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$GAMES_SCRIPT"
+check_contains "js/core/feature-loader.js" "$QUIZ_SCRIPT"
+check_contains "js/core/feature-loader.js" "$QUIZ_TYPING_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSONS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_TYPING_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_CONFIRMATION_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_HIGHLIGHTS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSONS_STYLE"
+check_absent "index.html" "lessons-ui.css"
+check_absent "index.html" "premium-plan.css"
+check_contains "index.html" "initialiseFavoriteCollections"
+check_contains "quiz.js" "initialiseQuizPage"
+if (( failed )); then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
