@@ -279,8 +279,10 @@ if (!dailyStartActivitySource.includes('p_topic_id:activityType === "daily_disco
     || !dailyStartActivitySource.includes('p_difficulty:activityType === "daily_discovery" ? null')) {
   throw new Error("Global Daily Discovery sessions must use the approved null topic/difficulty catalogue metadata.");
 }
-if (!html.includes('id="lessonDetailPage"') || !html.includes('showPage("lessonDetail")')
+if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage(page')
+    || !html.includes('if (page === "lessonDetail" && !currentUser) page = "lessons";')
     || !html.includes("function refreshTranslationViews(nextLanguage)")
+    || !html.includes("window.SwiftDictionaryLessons?.refreshTranslation?.()")
     || !html.includes("window.refreshDailyLearningTranslation")) {
   throw new Error("Permanent lesson page navigation or shared translation refresh is missing.");
 }
