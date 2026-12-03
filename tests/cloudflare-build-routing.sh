@@ -15,7 +15,7 @@ LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p57"></script>'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p58"></script>'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then
