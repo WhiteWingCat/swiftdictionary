@@ -287,7 +287,7 @@ test("Chinese EducationTile question panels show Pinyin and the selected transla
  await page.locator('[data-position="1"]').click();
  await expect(page.locator(".educationtile-question")).toContainText("你吃什么？");
  await expect(page.locator(".educationtile-pinyin")).toContainText("nǐ chī shén me");
- await expect(page.locator(".educationtile-translation")).toContainText("What do you eat?");
+ await expect(page.locator(".educationtile-translation").first()).toContainText("What do you eat?");
  await expect(page.locator(".educationtile-option-translation")).toContainText("eat");
  await expect(page.locator(".educationtile-option-pinyin")).toContainText("chī");
 });
