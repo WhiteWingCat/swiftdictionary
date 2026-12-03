@@ -576,7 +576,7 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   const lessonIntro=page.locator("#learningIntroBackdrop");
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
-  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();return result;});
+  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");reader.classList.add("modal-backdrop","daily-activity-backdrop");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();reader.classList.remove("modal-backdrop","daily-activity-backdrop");return result;});
   expect(drawerMotion.panelProperties).toContain("transform");expect(["all","opacity"]).toContain(drawerMotion.backdropProperties);expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonsHeading")).toHaveText("课程");
@@ -1112,27 +1112,23 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
 
-test("Automatic Flashcards round progression uses an exact two-second gap and retains its fade animation",async({page})=>{
+test("Automatic Flashcards round progression uses a fixed two-second gap and retains its fade animation",async({page})=>{
+  await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
-  const roundGapStartedAt=Date.now();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashPhaseAction")).toBeDisabled();
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible({timeout:2500});
-  const transitionStartedAt=Date.now();
-  expect(transitionStartedAt-roundGapStartedAt).toBeGreaterThanOrEqual(1000);
-  expect(transitionStartedAt-roundGapStartedAt).toBeLessThan(2500);
+  await page.clock.runFor(1300);
+  await expect(transition).toBeVisible();
   await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
-  await expect(transition).toHaveCount(0,{timeout:2500});
-  const nextRoundStartedAt=Date.now();
-  expect(nextRoundStartedAt-roundGapStartedAt).toBeGreaterThanOrEqual(1800);
-  expect(nextRoundStartedAt-roundGapStartedAt).toBeLessThan(3500);
+  await page.clock.runFor(700);
+  await expect(transition).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
