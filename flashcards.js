@@ -274,62 +274,62 @@
     if(document.getElementById("flashcardsStyles-p17"))return;
     const node=document.createElement("style");node.id="flashcardsStyles-p17";
     node.textContent=`
-      #flashcardsPage .flash-home{display:grid;gap:20px}
-      #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
-      #flashcardsPage .flash-section h2{margin:0 0 6px}
-      #flashcardsPage .flash-muted{color:var(--muted);font-size:.9rem}
-      #flashcardsPage .flash-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-      #flashcardsPage .flash-mode,#flashcardsPage .flash-collection{border:1px solid var(--border);border-radius:12px;background:var(--panel-hover);color:var(--text);padding:13px;text-align:left}
-      #flashcardsPage .flash-mode[aria-pressed=true],#flashcardsPage .flash-collection[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
-      #flashcardsPage .flash-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-      #flashcardsPage .flash-controls select,#flashcardsPage .flash-form input,#flashcardsPage .flash-form textarea{background:#11151d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
-      #flashcardsPage .flash-primary{border:1px solid #718ac7;background:#34446b;color:white;border-radius:10px;padding:11px 17px;font-weight:700}
-      #flashcardsPage .flash-secondary{border:1px solid var(--border);background:var(--panel-hover);color:var(--text);border-radius:10px;padding:9px 13px}
-      #flashcardsPage .flash-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-top:12px}
-      #flashcardsPage .flash-collection small{display:block;color:var(--muted);margin-top:4px}
-      #flashcardsPage .flash-card-list{display:grid;gap:8px;margin-top:14px}
-      #flashcardsPage .flash-card-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel-hover)}
-      #flashcardsPage .flash-card-row strong{display:block}
-      #flashcardsPage .flash-card-row small{color:var(--muted)}
-      #flashcardsPage .flash-form{display:grid;gap:10px;margin-top:14px}
-      #flashcardsPage .flash-form label{display:grid;gap:5px;color:var(--muted);font-size:.88rem}
-      #flashcardsPage .flash-game{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,#1d2a42,#19212f 65%,#171b24);padding:clamp(18px,4vw,30px);text-align:center}
-      #flashcardsPage .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#dce6ff;font-variant-numeric:tabular-nums}
-      #flashcardsPage .flash-progress{height:8px;background:#101722;border-radius:99px;overflow:hidden;margin:15px 0 24px}
-      #flashcardsPage .flash-progress span{display:block;height:100%;background:#9eb9ff;transition:width .2s linear}
-      #flashcardsPage .flash-memory{min-height:190px;display:grid;place-items:center;padding:25px;border:1px solid #52658f;border-radius:16px;background:#dce8ff;color:#1b2945;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:750;line-height:1.3;overflow-wrap:anywhere}
-      #flashcardsPage .flash-memory small{display:block;font-size:.8rem;font-weight:650;opacity:.7}
-      #flashcardsPage .flash-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-      #flashcardsPage .flash-option{min-height:64px;border:1px solid #53617b;border-radius:12px;background:#25334d;color:#f5f7ff;padding:12px;font-weight:650}
-      #flashcardsPage .flash-option:hover{background:#314466}
-      #flashcardsPage .flash-option:disabled{opacity:.6}
-      #flashcardsPage .flash-game-status{min-height:28px;color:#dce6ff;margin:12px 0}
-      #flashcardsPage .flash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
-      #flashcardsPage .flash-stat{background:var(--panel-hover);border:1px solid var(--border);border-radius:12px;padding:12px}
-      #flashcardsPage .flash-stat strong{display:block;font-size:1.5rem;color:var(--accent)}
-      #flashcardsPage .flash-search-results{max-height:220px;overflow:auto;display:grid;gap:6px}
-      #flashcardsPage .flash-search-results button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--border);background:var(--panel-hover);color:var(--text);padding:10px;border-radius:9px}
-      @media(max-width:700px){#flashcardsPage .flash-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#flashcardsPage .flash-options{grid-template-columns:1fr}#flashcardsPage .flash-card-row{align-items:flex-start;flex-direction:column}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home{display:grid;gap:20px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section h2{margin:0 0 6px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-muted{color:var(--muted);font-size:.9rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode,:is(#flashcardsPage,.games-flashcards-dialog) .flash-collection{border:1px solid var(--border);border-radius:12px;background:var(--panel-hover);color:var(--text);padding:13px;text-align:left}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[aria-pressed=true],:is(#flashcardsPage,.games-flashcards-dialog) .flash-collection[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-controls select,:is(#flashcardsPage,.games-flashcards-dialog) .flash-form input,:is(#flashcardsPage,.games-flashcards-dialog) .flash-form textarea{background:#11151d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-primary{border:1px solid #718ac7;background:#34446b;color:white;border-radius:10px;padding:11px 17px;font-weight:700}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-secondary{border:1px solid var(--border);background:var(--panel-hover);color:var(--text);border-radius:10px;padding:9px 13px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-top:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-collection small{display:block;color:var(--muted);margin-top:4px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-list{display:grid;gap:8px;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel-hover)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row strong{display:block}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row small{color:var(--muted)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-form{display:grid;gap:10px;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-form label{display:grid;gap:5px;color:var(--muted);font-size:.88rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,#1d2a42,#19212f 65%,#171b24);padding:clamp(18px,4vw,30px);text-align:center}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#dce6ff;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{height:8px;background:#101722;border-radius:99px;overflow:hidden;margin:15px 0 24px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{display:block;height:100%;background:#9eb9ff;transition:width .2s linear}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:190px;display:grid;place-items:center;padding:25px;border:1px solid #52658f;border-radius:16px;background:#dce8ff;color:#1b2945;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory small{display:block;font-size:.8rem;font-weight:650;opacity:.7}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{min-height:64px;border:1px solid #53617b;border-radius:12px;background:#25334d;color:#f5f7ff;padding:12px;font-weight:650}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover{background:#314466}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:disabled{opacity:.6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-status{min-height:28px;color:#dce6ff;margin:12px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stat{background:var(--panel-hover);border:1px solid var(--border);border-radius:12px;padding:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stat strong{display:block;font-size:1.5rem;color:var(--accent)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-search-results{max-height:220px;overflow:auto;display:grid;gap:6px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-search-results button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--border);background:var(--panel-hover);color:var(--text);padding:10px;border-radius:9px}
+      @media(max-width:700px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#flashcardsPage,.games-flashcards-dialog) .flash-options{grid-template-columns:1fr}:is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row{align-items:flex-start;flex-direction:column}}
     `;
 
     node.textContent += `
-      #flashcardsPage .flash-banner{border:1px solid #344a68;border-radius:22px;padding:30px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004}
-      #flashcardsPage .flash-banner h2{font-size:2.2rem;margin:0 0 8px;color:#f4f8ff}
-      #flashcardsPage .flash-banner p{margin:0;color:#c4d4ea}
-      #flashcardsPage .flash-section{border-radius:18px;box-shadow:0 8px 22px #0002}
-      #flashcardsPage .flash-home > .flash-section:not(.learning-auth-card){padding:clamp(18px,2.4vw,28px);border:1px solid #394a63;border-radius:21px;background:linear-gradient(145deg,#1b2535,#19212f);box-shadow:0 8px 22px #0003}
-      #flashcardsPage .flash-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-      #flashcardsPage .flash-mode{display:flex;align-items:center;gap:12px;min-height:88px;border:0;border-radius:17px;color:#fff;padding:15px;text-align:left;font-weight:750;box-shadow:0 7px 0 #0005,0 12px 20px #0003;transition:transform .16s}
-      #flashcardsPage .flash-mode:hover{transform:translateY(-2px)}
-      #flashcardsPage .flash-mode .flash-mode-icon{font-size:1.5rem;background:#ffffff25;padding:10px;border-radius:12px}
-      #flashcardsPage .flash-mode small{display:block;color:#ffffffd9;font-weight:500;margin-top:4px}
-      #flashcardsPage .flash-mode[data-mode=word]{background:#4b91b9;box-shadow:0 7px 0 #28516b,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=definition]{background:#2865b2;box-shadow:0 7px 0 #173d70,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=translation]{background:#bd762e;box-shadow:0 7px 0 #79491e,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=mixed]{background:#b33f91;box-shadow:0 7px 0 #70275a,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=sentence]{background:#7650b8;box-shadow:0 7px 0 #493176,0 12px 20px #0003}
-      #flashcardsPage .flash-pill{display:inline-flex;border-radius:99px;padding:8px 13px;border:1px solid var(--border);background:var(--panel-hover)}
-      #flashcardsPage .flash-primary{border-radius:999px;padding:11px 22px;box-shadow:0 4px 0 #26385e}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{border:1px solid #344a68;border-radius:22px;padding:30px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner h2{font-size:2.2rem;margin:0 0 8px;color:#f4f8ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner p{margin:0;color:#c4d4ea}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border-radius:18px;box-shadow:0 8px 22px #0002}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home > .flash-section:not(.learning-auth-card){padding:clamp(18px,2.4vw,28px);border:1px solid #394a63;border-radius:21px;background:linear-gradient(145deg,#1b2535,#19212f);box-shadow:0 8px 22px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode{display:flex;align-items:center;gap:12px;min-height:88px;border:0;border-radius:17px;color:#fff;padding:15px;text-align:left;font-weight:750;box-shadow:0 7px 0 #0005,0 12px 20px #0003;transition:transform .16s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode:hover{transform:translateY(-2px)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode .flash-mode-icon{font-size:1.5rem;background:#ffffff25;padding:10px;border-radius:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode small{display:block;color:#ffffffd9;font-weight:500;margin-top:4px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=word]{background:#4b91b9;box-shadow:0 7px 0 #28516b,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=definition]{background:#2865b2;box-shadow:0 7px 0 #173d70,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=translation]{background:#bd762e;box-shadow:0 7px 0 #79491e,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=mixed]{background:#b33f91;box-shadow:0 7px 0 #70275a,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=sentence]{background:#7650b8;box-shadow:0 7px 0 #493176,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-pill{display:inline-flex;border-radius:99px;padding:8px 13px;border:1px solid var(--border);background:var(--panel-hover)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-primary{border-radius:999px;padding:11px 22px;box-shadow:0 4px 0 #26385e}
       .flash-overlay-root .flash-modal-backdrop{position:fixed;inset:0;z-index:10050;background:#050910bb;backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}
       .flash-overlay-root .flash-modal{width:min(540px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#1b202b;border:1px solid #3a4558;border-radius:22px;padding:22px;box-shadow:0 24px 70px #0009}
       .flash-overlay-root .flash-game-review-modal{width:min(900px,100%)}
@@ -348,24 +348,24 @@
       .flash-overlay-root .flash-modal-close-top{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border:1px solid #56647a;border-radius:50%;background:#263246;color:#f5f7ff;font-size:1.4rem;line-height:1;cursor:pointer}
       .flash-overlay-root .flash-history-pagination{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
       .flash-overlay-root .flash-history-pagination button{border:1px solid #53617b;border-radius:999px;padding:8px 14px;background:#25334d;color:#f5f7ff}
-      #flashcardsPage .flash-game{width:min(900px,100%);max-width:900px}
-      #flashcardsPage .flash-gauge-row{display:flex;align-items:center;gap:12px;margin:16px 0}
-      #flashcardsPage .flash-round-gauge{height:14px;background:#30394a;border-radius:99px;overflow:hidden;margin:0;display:flex;flex:1;min-width:0}
-      #flashcardsPage .flash-phase-action{flex:0 0 auto;min-width:112px;min-height:40px;border:1px solid #91b4f5;border-radius:999px;padding:8px 15px;background:linear-gradient(145deg,#4f70ad,#304c80);color:#fff;font-weight:800;box-shadow:0 3px 0 #182d51,0 6px 12px #0004}
-      #flashcardsPage .flash-phase-action[hidden]{display:none!important}
-      #flashcardsPage .flash-phase-action:focus-visible{outline:3px solid #d5e3ff;outline-offset:3px}
-      @media(max-width:420px){#flashcardsPage .flash-gauge-row{gap:8px}#flashcardsPage .flash-phase-action{min-width:92px;padding:8px 10px;font-size:.88rem}}
-      #flashcardsPage .flash-round-gauge span{height:100%;transition:width .08s linear}
-      #flashcardsPage .flash-round-gauge .memory{background:linear-gradient(90deg,#ffe27b,#f5c344)}
-      #flashcardsPage .flash-round-gauge .answer{background:linear-gradient(90deg,#ffae55,#f17b36)}
-      #flashcardsPage .flash-memory{min-height:174px;background:linear-gradient(145deg,#d8efff,#a9d8f5);color:#17344b;border:1px solid #83b9df;border-radius:18px}
-      #flashcardsPage .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
-      #flashcardsPage .flash-memory-overlay{position:relative;margin-top:-106px;min-height:88px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;text-shadow:0 2px 9px #101827;pointer-events:none;z-index:2}
-      #flashcardsPage .flash-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-      #flashcardsPage .flash-option{min-height:68px;border-radius:15px;box-shadow:0 4px 0 #182438}
-      #flashcardsPage .flash-option.is-hidden{background:#080c14;color:transparent;border-color:#080c14;box-shadow:0 4px 0 #030509}
-      #flashcardsPage .flash-option.is-correct{background:#246e4b;border-color:#57c28b;color:#fff}
-      #flashcardsPage .flash-option.is-wrong{background:#873c45;border-color:#e27c84;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{width:min(900px,100%);max-width:900px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-gauge-row{display:flex;align-items:center;gap:12px;margin:16px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge{height:14px;background:#30394a;border-radius:99px;overflow:hidden;margin:0;display:flex;flex:1;min-width:0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{flex:0 0 auto;min-width:112px;min-height:40px;border:1px solid #91b4f5;border-radius:999px;padding:8px 15px;background:linear-gradient(145deg,#4f70ad,#304c80);color:#fff;font-weight:800;box-shadow:0 3px 0 #182d51,0 6px 12px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action[hidden]{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action:focus-visible{outline:3px solid #d5e3ff;outline-offset:3px}
+      @media(max-width:420px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-gauge-row{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{min-width:92px;padding:8px 10px;font-size:.88rem}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge span{height:100%;transition:width .08s linear}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .memory{background:linear-gradient(90deg,#ffe27b,#f5c344)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .answer{background:linear-gradient(90deg,#ffae55,#f17b36)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:174px;background:linear-gradient(145deg,#d8efff,#a9d8f5);color:#17344b;border:1px solid #83b9df;border-radius:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory-overlay{position:relative;margin-top:-106px;min-height:88px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;text-shadow:0 2px 9px #101827;pointer-events:none;z-index:2}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{min-height:68px;border-radius:15px;box-shadow:0 4px 0 #182438}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-hidden{background:#080c14;color:transparent;border-color:#080c14;box-shadow:0 4px 0 #030509}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-correct{background:#246e4b;border-color:#57c28b;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-wrong{background:#873c45;border-color:#e27c84;color:#fff}
       .flash-overlay-root .flash-review-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
       .flash-overlay-root .flash-review-tab{border:1px solid #3c4960;border-radius:99px;padding:8px 14px;background:#202a3a;color:#e6edfb}
       .flash-overlay-root .flash-review-tab[aria-selected=true]{background:#344e77}
@@ -378,15 +378,15 @@
       .flash-overlay-root .flash-review-item .flash-review-dismiss:focus-visible{outline:2px solid #f3b4bb;outline-offset:2px}
       .flash-overlay-root .flash-review-dismiss-notice{margin:8px 0;padding:9px 12px;border:1px solid #4d8069;border-radius:10px;background:#173529;color:#c8f0d8;font-size:.84rem}
       .flash-overlay-root .flash-review-detail{background:#202a3a;border:1px solid #3b4a62;border-radius:14px;padding:16px;animation:flashSlideIn .22s ease-out}
-      #flashcardsPage .flash-banner{position:relative;padding-right:30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-      #flashcardsPage .flash-banner-copy{flex:1;min-width:0}
-      #flashcardsPage .flash-banner .learning-help-button{position:static;top:auto;right:auto;margin:0;flex:0 0 auto}
-      #flashcardsPage .flash-recall-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-      #flashcardsPage .flash-duration-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-      #flashcardsPage .flash-duration-label{font-size:.82rem;color:var(--muted);font-weight:750;margin-right:2px}
-      #flashcardsPage .flash-duration-pill{border:1px solid #536789;border-radius:999px;padding:8px 16px;background:linear-gradient(145deg,#202d43,#172235);color:#dce8ff;font-weight:800;box-shadow:0 3px 0 #080e19,0 6px 12px #0003;transition:transform .15s,filter .15s}
-      #flashcardsPage .flash-duration-pill:hover{transform:translateY(-1px);filter:brightness(1.15)}
-      #flashcardsPage .flash-duration-pill[aria-pressed=true]{background:linear-gradient(145deg,#526fa8,#314b79);border-color:#a9c4f5;color:#fff;box-shadow:0 3px 0 #17243c,0 7px 14px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{position:relative;padding-right:30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner-copy{flex:1;min-width:0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner .learning-help-button{position:static;top:auto;right:auto;margin:0;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-label{font-size:.82rem;color:var(--muted);font-weight:750;margin-right:2px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill{border:1px solid #536789;border-radius:999px;padding:8px 16px;background:linear-gradient(145deg,#202d43,#172235);color:#dce8ff;font-weight:800;box-shadow:0 3px 0 #080e19,0 6px 12px #0003;transition:transform .15s,filter .15s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill:hover{transform:translateY(-1px);filter:brightness(1.15)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill[aria-pressed=true]{background:linear-gradient(145deg,#526fa8,#314b79);border-color:#a9c4f5;color:#fff;box-shadow:0 3px 0 #17243c,0 7px 14px #0005}
       .flash-overlay-root .flash-modal{background:linear-gradient(155deg,#202a3b,#171d29 68%);border:1px solid #52617a;border-radius:24px;padding:26px;box-shadow:0 28px 90px #000b,inset 0 1px 0 #ffffff12}
       .flash-overlay-root .flash-modal h2{margin:0 0 10px;font-size:1.45rem;letter-spacing:-.02em;color:#f5f8ff}
       .flash-overlay-root .flash-modal .flash-muted{line-height:1.55;color:#b9c6da}
@@ -410,18 +410,18 @@
       .flash-overlay-root .flash-result-modal .flash-stat span{font-size:.95rem;color:#cbd8eb}
       .flash-overlay-root .flash-result-modal .flash-modal-actions{justify-content:center}
       .flash-overlay-root .flash-review-modal .flash-modal-actions{justify-content:flex-end}
-      @media(max-width:560px){.flash-overlay-root .flash-modal-grid{grid-template-columns:1fr}#flashcardsPage .flash-banner{padding-right:18px}.flash-overlay-root .flash-result-modal .flash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flash-overlay-root .flash-result-modal .flash-stat{min-height:82px;padding:13px 9px}}
-      #flashcardsPage .flash-translation-hint{margin:10px auto 18px;padding:9px 14px;max-width:780px;border-radius:10px;background:#263b55;color:#c9ddf5;text-align:center;font-size:.95rem}
-      #flashcardsPage .flash-translation-hint span{font-weight:800;color:#fff;margin-right:5px}
-      #flashcardsPage .flash-banner .learning-help-button{position:static;align-self:center;margin:0;flex:0 0 auto}
-      #flashcardsPage .flash-game-clock{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:8px 15px;border-radius:12px;background:#2459a6;color:#fff;font-size:1.25rem;font-weight:850;line-height:1.1;box-shadow:0 5px 0 #14366b,0 8px 16px #0005;font-variant-numeric:tabular-nums}
-      #flashcardsPage .flash-game-clock.is-warning{background:#d97706;box-shadow:0 5px 0 #92400e,0 8px 16px #0005}
-      #flashcardsPage .flash-game-clock.is-danger{background:#c83232;box-shadow:0 5px 0 #7f1d1d,0 8px 16px #0005}
+      @media(max-width:560px){.flash-overlay-root .flash-modal-grid{grid-template-columns:1fr}:is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{padding-right:18px}.flash-overlay-root .flash-result-modal .flash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flash-overlay-root .flash-result-modal .flash-stat{min-height:82px;padding:13px 9px}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-translation-hint{margin:10px auto 18px;padding:9px 14px;max-width:780px;border-radius:10px;background:#263b55;color:#c9ddf5;text-align:center;font-size:.95rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-translation-hint span{font-weight:800;color:#fff;margin-right:5px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner .learning-help-button{position:static;align-self:center;margin:0;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:8px 15px;border-radius:12px;background:#2459a6;color:#fff;font-size:1.25rem;font-weight:850;line-height:1.1;box-shadow:0 5px 0 #14366b,0 8px 16px #0005;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock.is-warning{background:#d97706;box-shadow:0 5px 0 #92400e,0 8px 16px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock.is-danger{background:#c83232;box-shadow:0 5px 0 #7f1d1d,0 8px 16px #0005}
       .flash-times-up-backdrop{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;background:#05091077;backdrop-filter:blur(9px) brightness(.55);animation:flashTimeBackdrop .25s ease-out}
       .flash-times-up-text{font-size:clamp(2.8rem,9vw,6rem);font-weight:950;letter-spacing:.04em;color:#fff;text-shadow:0 6px 0 #8b1f1f,0 12px 34px #000b;animation:flashTimeUp .6s cubic-bezier(.2,.9,.25,1.2) both}
       @keyframes flashTimeBackdrop{from{opacity:0}to{opacity:1}}
       @keyframes flashTimeUp{0%{opacity:0;transform:scale(.45) translateY(25px)}65%{opacity:1;transform:scale(1.12) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-      #flashcardsPage .flash-memory-overlay[hidden]{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory-overlay[hidden]{display:none!important}
       .flash-overlay-root .flash-review-modal{width:min(1000px,100%);height:min(700px,calc(100dvh - 32px));min-height:min(540px,calc(100dvh - 32px));display:flex;flex-direction:column}
       .flash-overlay-root .flash-review-modal .flash-review-tabs{flex-shrink:0}
       .flash-overlay-root .flash-review-modal .flash-review-layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -435,35 +435,35 @@
       .flash-overlay-root .flash-review-modal .flash-review-tab[aria-selected=true]{filter:brightness(1.18);transform:translateY(-1px)}
       @media(max-width:650px){.flash-overlay-root .flash-review-modal{min-height:min(620px,calc(100dvh - 32px));height:calc(100dvh - 32px)}.flash-overlay-root .flash-review-modal .flash-review-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}}
       @keyframes flashSlideIn{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
-      @media(max-width:650px){#flashcardsPage .flash-mode-grid{gap:8px}#flashcardsPage .flash-mode{padding:10px;min-height:78px}#flashcardsPage .flash-options{gap:8px}#flashcardsPage .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
+      @media(max-width:650px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode{padding:10px;min-height:78px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-options{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
     `;
     node.textContent += `
-      #flashcardsPage .flash-banner h2{font-size:clamp(1.8rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em}
-      #flashcardsPage .flash-banner p{font-size:.96rem;line-height:1.55}
-      #flashcardsPage .flash-game{max-width:980px;width:min(980px,100%);margin:0 auto;border:1px solid #d78ac0;border-radius:24px;background:radial-gradient(circle at 92% 0,#f472b620,transparent 35%),linear-gradient(145deg,#352044,#1d2038 70%,#19162d);padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 20px 50px #7c3aed2e,inset 0 1px #ffffff14;color:#fbf7ff}
-      #flashcardsPage .flash-game-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #d78ac055}
-      #flashcardsPage .flash-game-page-heading h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.025em;color:#fff}
-      #flashcardsPage .flash-game-page-heading p{margin:0;color:#e6cfe8;font-size:.96rem}
-      #flashcardsPage .flash-game-kicker{font-size:.75rem!important;font-weight:850;letter-spacing:.14em;color:#f9a8d4!important;margin-bottom:6px!important}
-      #flashcardsPage .flash-game-language-pair{font-size:.82rem;color:#f3d7ef;border:1px solid #9d5c9e;border-radius:999px;padding:8px 12px;background:#281b39}
-      #flashcardsPage .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#fce7f3;font-variant-numeric:tabular-nums}
-      #flashcardsPage .flash-pill{border-color:#bd78b5;background:linear-gradient(120deg,#4b2b57,#302044);color:#ffe4f2}
-      #flashcardsPage .flash-progress{background:#1a1228}
-      #flashcardsPage .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#a78bfa)}
-      #flashcardsPage .flash-memory{min-height:190px;background:linear-gradient(145deg,#ffe4f2,#e9d5ff);color:#352044;border:1px solid #f0abfc;border-radius:18px;box-shadow:0 10px 24px #12091f55;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800}
-      #flashcardsPage .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
-      #flashcardsPage .flash-round-gauge{background:#21142f}
-      #flashcardsPage .flash-round-gauge .memory{background:linear-gradient(90deg,#f9a8d4,#ec4899)}
-      #flashcardsPage .flash-round-gauge .answer{background:linear-gradient(90deg,#c4b5fd,#8b5cf6)}
-      #flashcardsPage .flash-phase-action{border:1px solid #f9a8d4;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0005}
-      #flashcardsPage .flash-options{gap:12px}
-      #flashcardsPage .flash-option{border:1px solid #9c6ab2;border-radius:15px;background:linear-gradient(130deg,#50305f,#332448);color:#fff;box-shadow:0 4px 0 #1d1230;transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s}
-      #flashcardsPage .flash-option:hover:not(:disabled){transform:translateY(-2px);border-color:#f9a8d4;filter:brightness(1.12);box-shadow:0 7px 0 #1d1230,0 10px 18px #0004}
-      #flashcardsPage .flash-option:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
-      #flashcardsPage .flash-option.is-correct{background:linear-gradient(130deg,#176449,#14543f);border-color:#86efac}
-      #flashcardsPage .flash-option.is-wrong{background:linear-gradient(130deg,#8b315c,#5b263e);border-color:#fda4af}
-      #flashcardsPage .flash-stats .flash-stat{background:linear-gradient(145deg,#39234f,#241a38);border-color:#8451a6}
-      #flashcardsPage .flash-stats .flash-stat strong{color:#f9a8d4}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner h2{font-size:clamp(1.8rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner p{font-size:.96rem;line-height:1.55}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{max-width:980px;width:min(980px,100%);margin:0 auto;border:1px solid #d78ac0;border-radius:24px;background:radial-gradient(circle at 92% 0,#f472b620,transparent 35%),linear-gradient(145deg,#352044,#1d2038 70%,#19162d);padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 20px 50px #7c3aed2e,inset 0 1px #ffffff14;color:#fbf7ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #d78ac055}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.025em;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading p{margin:0;color:#e6cfe8;font-size:.96rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-kicker{font-size:.75rem!important;font-weight:850;letter-spacing:.14em;color:#f9a8d4!important;margin-bottom:6px!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-language-pair{font-size:.82rem;color:#f3d7ef;border:1px solid #9d5c9e;border-radius:999px;padding:8px 12px;background:#281b39}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#fce7f3;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-pill{border-color:#bd78b5;background:linear-gradient(120deg,#4b2b57,#302044);color:#ffe4f2}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{background:#1a1228}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#a78bfa)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:190px;background:linear-gradient(145deg,#ffe4f2,#e9d5ff);color:#352044;border:1px solid #f0abfc;border-radius:18px;box-shadow:0 10px 24px #12091f55;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge{background:#21142f}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .memory{background:linear-gradient(90deg,#f9a8d4,#ec4899)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .answer{background:linear-gradient(90deg,#c4b5fd,#8b5cf6)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{border:1px solid #f9a8d4;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{gap:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{border:1px solid #9c6ab2;border-radius:15px;background:linear-gradient(130deg,#50305f,#332448);color:#fff;box-shadow:0 4px 0 #1d1230;transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover:not(:disabled){transform:translateY(-2px);border-color:#f9a8d4;filter:brightness(1.12);box-shadow:0 7px 0 #1d1230,0 10px 18px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-correct{background:linear-gradient(130deg,#176449,#14543f);border-color:#86efac}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-wrong{background:linear-gradient(130deg,#8b315c,#5b263e);border-color:#fda4af}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats .flash-stat{background:linear-gradient(145deg,#39234f,#241a38);border-color:#8451a6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats .flash-stat strong{color:#f9a8d4}
       .flash-overlay-root .flash-modal{background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d);border:1px solid #e9a8ed;border-radius:24px;color:#fbf7ff;box-shadow:0 28px 90px #000b,inset 0 1px #ffffff16}
       .flash-overlay-root .flash-modal h2{color:#fff;font-size:1.55rem;letter-spacing:-.025em}
       .flash-overlay-root .flash-modal-kicker{margin:0 0 5px;color:#f9a8d4;font-size:.72rem;font-weight:900;letter-spacing:.14em}
@@ -491,18 +491,18 @@
       .flash-overlay-root .flash-review-dismiss-notice{background:#183e34;border-color:#58c994;color:#d1fae5}
       .flash-overlay-root .flash-review-modal .flash-modal-heading{align-items:flex-start}
       .flash-overlay-root .flash-review-modal .flash-modal-description{max-width:620px}
-      @media(max-width:650px){#flashcardsPage .flash-game-page-heading{align-items:flex-start}.flash-overlay-root .flash-modal-heading{gap:10px}}
+      @media(max-width:650px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading{align-items:flex-start}.flash-overlay-root .flash-modal-heading{gap:10px}}
 `;
     node.textContent += `
-      #flashcardsPage .flash-game{background:radial-gradient(circle at 92% 0,#f472b626,transparent 38%),linear-gradient(145deg,#39234f,#211a37 72%,#19162d);border:1px solid #ed9ad0;box-shadow:0 20px 50px #7c3aed38,inset 0 1px #ffffff16;color:#fbf7ff}
-      #flashcardsPage .flash-memory{background:radial-gradient(circle at 85% 0,#f9a8d42b,transparent 45%),linear-gradient(145deg,#4b2b60,#2a1c42 68%,#211731);border:1px solid #f0abfc;color:#fff;box-shadow:0 12px 28px #10091d88,inset 0 1px #ffffff18;text-shadow:0 2px 12px #0006}
-      #flashcardsPage .flash-memory small{color:#fbcfe8;opacity:1}
-      #flashcardsPage .flash-game-top{color:#fce7f3}
-      #flashcardsPage .flash-progress{background:#1a1228;border:1px solid #6f477f}
-      #flashcardsPage .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#c084fc,#8b5cf6)}
-      #flashcardsPage .flash-option{background:linear-gradient(130deg,#50305f,#332448);border-color:#c084fc;color:#fff}
-      #flashcardsPage .flash-option:hover:not(:disabled){background:linear-gradient(130deg,#694071,#442d60);border-color:#ffc0e5}
-      #flashcardsPage .flash-game-status{color:#f5d0fe}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{background:radial-gradient(circle at 92% 0,#f472b626,transparent 38%),linear-gradient(145deg,#39234f,#211a37 72%,#19162d);border:1px solid #ed9ad0;box-shadow:0 20px 50px #7c3aed38,inset 0 1px #ffffff16;color:#fbf7ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{background:radial-gradient(circle at 85% 0,#f9a8d42b,transparent 45%),linear-gradient(145deg,#4b2b60,#2a1c42 68%,#211731);border:1px solid #f0abfc;color:#fff;box-shadow:0 12px 28px #10091d88,inset 0 1px #ffffff18;text-shadow:0 2px 12px #0006}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory small{color:#fbcfe8;opacity:1}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{color:#fce7f3}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{background:#1a1228;border:1px solid #6f477f}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#c084fc,#8b5cf6)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{background:linear-gradient(130deg,#50305f,#332448);border-color:#c084fc;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover:not(:disabled){background:linear-gradient(130deg,#694071,#442d60);border-color:#ffc0e5}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-status{color:#f5d0fe}
       .flash-overlay-root .flash-modal-heading h2,.flash-overlay-root .flash-review-modal h2{display:block!important;visibility:visible!important;color:#fff!important}
       .flash-overlay-root .flash-modal-description{display:block!important;visibility:visible!important;color:#ead7f0!important;line-height:1.55}
       .flash-overlay-root .flash-review-modal #flashReviewDetail{padding:12px;border:1px solid #a66ab5;border-radius:18px;background:radial-gradient(circle at 90% 0,#f472b622,transparent 42%),linear-gradient(145deg,#30203f,#21182f)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff12}
@@ -519,23 +519,23 @@
       @media(max-width:650px){.flash-overlay-root .flash-review-modal #flashReviewDetail{padding:8px}.flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{padding:14px}}
 `;
     node.textContent += `
-      #flashcardsPage .flash-game{position:relative;isolation:isolate}
-      #flashcardsPage .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
-      #flashcardsPage .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
-      #flashcardsPage .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
-      #flashcardsPage .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
-      #flashcardsPage .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
-      #flashcardsPage .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
-      #flashcardsPage .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
-      #flashcardsPage .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
-      #flashcardsPage .flash-leave-button:focus-visible,#flashcardsBackToGames:focus-visible{outline:3px solid #ffc0e5;outline-offset:3px}
-      #flashcardsPage .flash-review-description{margin:8px 0 0;color:#fce7f3;line-height:1.65;overflow-wrap:anywhere}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{position:relative;isolation:isolate}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:focus-visible,#flashcardsBackToGames:focus-visible{outline:3px solid #ffc0e5;outline-offset:3px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-review-description{margin:8px 0 0;color:#fce7f3;line-height:1.65;overflow-wrap:anywhere}
     `;
     node.textContent += `
-      #flashcardsPage .flash-home>.flash-banner{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home>.flash-banner{display:none!important}
       #flashcardsBackToGames[hidden]{display:none!important}
-      #flashcardsPage .flash-recall-heading>div:first-child{display:none!important}
-      #flashcardsPage .flash-recall-heading{justify-content:flex-end!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading>div:first-child{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading{justify-content:flex-end!important}
     `;
     document.head.appendChild(node);
   }
