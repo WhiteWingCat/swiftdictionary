@@ -4168,3 +4168,11 @@ Workflow #637 is testing the modal mount/hit-testing correction. Workflow #638 i
 The modal portal correction moves the Games Flashcards overlay to `document.body` so it is no longer nested in the Flashcards page panel's stacking context. Inspection showed the Flashcards runtime's baseline CSS was scoped to `#flashcardsPage`; after portalling the app, those selectors would no longer match. Updated the 149 scoped CSS selectors in `flashcards.js` to match either `:is(#flashcardsPage,.games-flashcards-dialog)`, preserving the same base layout and styling on both the legacy page and the Games modal. Commit: `c072c7d33c42ed42d86c30ec9eb0a10ff763636a`.
 
 Workflow #637 is still running the earlier modal-portal commit. Workflow #638 (the intermediate course-refresh-only commit) was cancelled/superseded; workflow #639 is queued and will validate the latest combined branch head, including the portal, course snapshot and CSS-scope corrections. Preview remains withheld pending all three full browser suites and exact Cloudflare Pages deployment verification. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
+
+
+
+### Flashcards portal event delegation corrected — 2026-12-03
+
+The modal portal moves `#flashcardsApp` outside `#flashcardsPage`, so the legacy Flashcards event delegation attached to the page root would no longer receive app clicks, form submissions, course/collection changes or dictionary-search input. Updated the runtime to delegate click, submit, change and input events from `document.body` instead, covering both the legacy page and the body-level Games modal without duplicate listeners. Commit: `e6d806663b5781487d6c1accb301c2be7ee42442`.
+
+Workflow #640 is queued to test this correction together with the modal portal, restored CSS scope and selected-language refresh fixes. Workflow #637 is still running an earlier intermediate commit; preview remains withheld until a complete green run and matching Cloudflare Pages deployment are verified. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
