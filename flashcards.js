@@ -1002,7 +1002,7 @@
   }
   function openSetupPrompt(mode){
     if(currentUser&&Number(state.data?.allowance?.remaining)<=0){notifyFlashcardAllowanceExhausted();return;}
-    const supportedModes=adapterFor(languageCode)?.flashcardModes||[];
+    const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(mode))mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     state.mode=mode;const overlay=overlayRoot;if(!overlay)return;
     overlay.hidden=false;
@@ -1351,7 +1351,7 @@
       return;
     }
     if(state.game)return;
-    const supportedModes=adapterFor(course)?.flashcardModes||[];
+    const supportedModes=adapterFor(languageCode)?.flashcardModes||[];
     if(!supportedModes.includes(state.mode)){
       if(state.mode==="mixed"&&supportedModes.includes("translation"))state.mode="translation";
       else if(state.mode==="translation"&&supportedModes.includes("mixed"))state.mode="mixed";
