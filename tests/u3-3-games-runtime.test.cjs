@@ -549,6 +549,7 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
 
 
 test("Flash Recall uses one fixed two-second between-round interval for every course and recall mode",()=>{
+ assert.match(flashcards,/const delay = ms => new Promise\(resolve => setTimeout\(resolve,ms\)\)/);
  assert.match(flashcards,/const ROUND_GAP_MS = 2000/);
  assert.match(flashcards,/const ROUND_TRANSITION_IN_MS = 240/);
  assert.match(flashcards,/const ROUND_TRANSITION_OUT_MS = 460/);
