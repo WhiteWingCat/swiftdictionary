@@ -75,3 +75,18 @@ Cloudflare Pages deployed the exact final head successfully. Immutable preview: 
 Staging approval verification remains 60/60 Daily Topics, 60/60 Daily Applications and 60/60 current-day Daily Revision candidates. Staging Supabase performance/health checks returned no warning findings. The only database changed is staging project `ivatvkfrtifgfheeaelj`.
 
 PR #29 remains draft/open and targets `main`. No main merge, production Supabase migration, or production Pages deployment was performed. The automated regression and exact Pages deployment are complete; owner manual authenticated staging gameplay and desktop/mobile acceptance remain recommended before merge. Human editorial review of preview EducationTile content remains separate.
+
+
+## Final polish and merge preparation — 2026-12-03
+
+Final tested code tree: `908114934f4b00053d0765ddc8d63b640a8d4c84`.
+
+Flashcards round timing now uses one absolute `ROUND_GAP_MS = 2000` deadline measured from answer submission through the next round reveal. The 1,300 ms answer feedback and transition animation share that deadline; entrance/exit waits consume only the remaining time, preventing course/mode-specific drift. New/finished sessions clear the deadline safely. The test matrix covers English (Word/Definition/Mixed/Sentence), Chinese (Word/Definition/Translation/Sentence), and Malay (Word/Definition/Mixed/Sentence).
+
+Animation regression coverage now exercises actual runtime motion for Dictionary filter expansion, Lessons reader and drawer, Quiz screen/question transitions, Dashboard tab panels, Games board/question/feedback and Flashcards round transitions. Reduced-motion handling remains supported. Flashcards asset cache revision is `3.2.1-p25`; feature-loader cache revision is `3.2.1-p58`, aligned across index.html, Pages build and routing tests.
+
+Successful workflow [47093639545](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47093639545): 46/46 runtime unit tests; 13/13 Games hub browser tests; 15/15 U3.2 lifecycle browser tests; 44/44 Flashcards browser tests — 72/72 browser tests total. All static checks passed. This run validates the code tree above.
+
+Merge preparation: feature branch `u3.3-phase-4-content-pipeline` was updated with a merge commit `982d096255885545be2ab3e461e08b9015f42998` whose parents are the tested feature head and latest `main`. This changes only the feature branch, not `main`. The branch is now zero commits behind `main`; feature versions of the Games browser suite and staging seed were retained, and three main-only conversation archives were carried forward. PR #29 remains draft/open pending owner approval. Current PR-head checks on the merge-prepared commit are pending; no claim of those checks being complete is made here.
+
+No production Supabase migration, `main` merge, or production Pages deployment has occurred. A staging preview is no longer required for this handoff.
