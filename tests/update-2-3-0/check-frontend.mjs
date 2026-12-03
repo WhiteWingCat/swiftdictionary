@@ -286,7 +286,7 @@ if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage
     || !html.includes("window.refreshDailyLearningTranslation")) {
   throw new Error("Permanent lesson page navigation or shared translation refresh is missing.");
 }
-if (!html.includes('if (typeof initialiseLessons === "function") await initialiseLessons();')
+if (!html.includes('requestFeatureForPage("lessons","lessons"') || !html.includes("window.SwiftDictionaryLessons?.initialise?.()")
     || !dailyScript.includes('dailyUi("New activity","新活动")')
     || !dailyScript.includes("const allowanceTone=remaining<=0")
     || !dailyScript.includes("const allowancePercent=")
