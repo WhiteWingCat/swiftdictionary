@@ -1013,3 +1013,34 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await expect(page.locator(".educationtile-feedback")).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(afterSelection);
 });
+
+
+test("Rapid course switching followed by EducationTile start never leaves a loading screen",async({page})=>{
+ await page.addInitScript(()=>{
+  const dismiss=()=>{
+   const release=document.getElementById("swiftReleaseBackdrop");
+   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+   const intro=document.getElementById("learningIntroBackdrop");
+   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+  };
+  const observer=new MutationObserver(dismiss);
+  const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+  if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+ });
+ await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+ await page.locator('[data-page="flashcards"]').click();
+ await expect(page.locator("#gamesHub")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>Boolean(window.SwiftDictionaryGames))).toBe(true);
+ await page.locator("#courseSelect").selectOption("zh");
+ await page.locator("#translationSelect").selectOption("en");
+ await page.locator("#courseSelect").selectOption("ms");
+ await page.locator("#translationSelect").selectOption("zh");
+ await page.locator("#courseSelect").selectOption("en");
+ await page.locator("#translationSelect").selectOption("ms");
+ await startEducationTile(page);
+ await expect(page.locator(".educationtile-board")).toBeVisible();
+ await expect(page.locator("#gamesSessionLoading")).toBeHidden();
+ await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0);
+});
