@@ -474,27 +474,37 @@ test("Weak Memory indexes invalidate when language banks are populated in place"
 
 
 test("EducationTile renders selected translations and Chinese Pinyin",()=>{
- assert.match(games,/questionTranslationMarkup/);assert.match(games,/educationtile-translation/);
- assert.match(games,/questionPinyinMarkup/);assert.match(games,/SwiftDictionaryPinyin/);
- assert.match(games,/optionTranslationMarkup/);assert.match(html,/SwiftDictionaryPinyin = Object\\.freeze/);
- assert.match(mock,/translation_prompt/);assert.match(mock,/translation_text/);
+ assert.ok(games.includes("questionTranslationMarkup"));
+ assert.ok(games.includes("educationtile-translation"));
+ assert.ok(games.includes("questionPinyinMarkup"));
+ assert.ok(games.includes("SwiftDictionaryPinyin"));
+ assert.ok(games.includes("optionTranslationMarkup"));
+ assert.ok(html.includes("SwiftDictionaryPinyin = Object.freeze"));
+ assert.ok(mock.includes("translation_prompt"));
+ assert.ok(mock.includes("translation_text"));
 });
 
 test("Recent Games supports pagination beyond ten entries",()=>{
- assert.match(games,/p_limit:50/);assert.match(games,/games-recent-pagination/);
- assert.match(games,/data-recent-page="previous"/);assert.match(games,/data-recent-page="next"/);
+ assert.ok(games.includes("p_limit:50"));
+ assert.ok(games.includes("games-recent-pagination"));
+ assert.ok(games.includes('data-recent-page="previous"'));
+ assert.ok(games.includes('data-recent-page="next"'));
 });
 
 test("Flashcards completion returns to Games and failed saves can be retried",()=>{
- assert.match(flashcards,/retry-save-results/);assert.match(flashcards,/isGamesContext\\(\\)/);
- assert.match(flashcards,/state\\.game=game;state\\.finishing=false/);assert.match(flashcards,/returnToGames/);
+ assert.ok(flashcards.includes("retry-save-results"));
+ assert.ok(flashcards.includes("isGamesContext()"));
+ assert.ok(flashcards.includes("state.game=game;state.finishing=false"));
+ assert.ok(flashcards.includes("returnToGames"));
 });
 
 test("Weak Memory loads the language package for the selected card",()=>{
- assert.match(flashcards,/SwiftDictionaryContentLoader\\?\\.ensure/);
- assert.match(flashcards,/reviewDetailRequestToken/);assert.match(flashcards,/reviewDetailCache\\.clear/);
+ assert.ok(flashcards.includes("SwiftDictionaryContentLoader?.ensure"));
+ assert.ok(flashcards.includes("reviewDetailRequestToken"));
+ assert.ok(flashcards.includes("reviewDetailCache.clear"));
 });
 
 test("Word Recall setup heading no longer has an opaque inner panel",()=>{
- assert.match(flashcards,/flash-setup-modal \\.flash-modal-heading[\\s\\S]*?background:transparent!important/);
+ assert.ok(flashcards.includes("flash-setup-modal .flash-modal-heading"));
+ assert.ok(flashcards.includes("background:transparent!important"));
 });
