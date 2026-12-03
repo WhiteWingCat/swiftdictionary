@@ -4307,3 +4307,16 @@ The browser regression exposed two additional issues which were fixed before the
 Staging Malay approval checks: Daily Topics 60/60, Daily Applications 60/60 and current-day Daily Revision candidates 60/60. Staging Supabase performance and health checks have no warning findings. Cloudflare Pages deployed the exact final commit successfully: immutable preview https://dc53fe0c.swiftdictionary.pages.dev/ ; branch preview https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/ .
 
 PR #29 remains draft/open. No `main` merge, Production Supabase operation or Production Pages deployment. Manual authenticated staging gameplay and owner desktop/mobile acceptance are still recommended before merge; editorial review of preview EducationTile content remains separate. See `docs/conversation-archive/2026-12-03-u3-3-four-feedback-fixes-and-regression.md`.
+
+
+## U3.3 final polish — fixed Recall timing and animation audit completed — 2026-12-03
+
+Final feature head: `96b253fcf59f12bf671ab09d5f40164f50a8d586`. Workflow [47089458562](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47089458562) passed on that exact head: 46/46 runtime unit tests; Games hub 13/13, U3.2 lifecycle 15/15, and Flashcards 43/43 browser tests (71/71 total). Static syntax, Pages routing/artifact pruning, and Games integration checks passed.
+
+Flash Recall now has a single shared 2,000 ms inter-round interval for every course and recall mode: 1,300 ms feedback + 240 ms entrance + 460 ms exit. The Next control is disabled during this interval and progression is automatic. Reduced-motion users retain opacity-only transitions. Browser regression found and fixed a missing delay helper that could prevent the next round from advancing. English and Chinese intro copy was updated.
+
+Animation audit/browser checks now cover Dictionary filters, Lessons/Daily Learning drawer, Quiz home/screen, Dashboard tabs, EducationTile/Games tiles, and Flashcards round transitions. Quiz home animation is now replayed consistently when the home view is shown. Cache revisions and Pages build/routing assertions were updated accordingly.
+
+The owner has already tested the staging preview; no additional preview was generated. PR #29 remains draft/open, and no main merge, production Pages deployment, or production Supabase operation occurred. **Merge preparation is not yet complete:** GitHub reports PR #29 as `dirty`; the feature branch is five commits behind `main`, with overlapping changes in `tests/browser/u3-3-games-hub.spec.js` and `ops/staging/educationtile-preview-seed.sql`. Leave the PR in draft and wait for explicit owner approval before reconciling/synchronizing the branch for merge.
+
+See `docs/conversation-archive/2026-12-03-u3-3-final-polish-two-second-recall-and-animation-audit.md`.
