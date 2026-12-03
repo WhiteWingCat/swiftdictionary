@@ -4220,3 +4220,12 @@ The body-level Games modal moves `#flashcardsApp` outside `#flashcardsPage`, so 
 ### Games and U3.2 browser suites green — 2026-12-03
 
 Workflow #645 (feature commit `70eb67d8500553cb007ad4699b9366f98a25be05`) passed the full 9-test Games hub browser suite and 15-test U3.2 feature-lifecycle regression. This is the first green result after the Games Flashcards modal portal, body-level event delegation, restored Flashcards CSS scope, separated modal backdrop, and corrected course-language variable scopes. The complete 41-test existing Flashcards browser suite is now running. Workflow #648 is queued with the portal-aware selector helper and EducationTile board slide scale removal. No preview handover until all suites and the exact Pages deployment are verified.
+
+
+### Regression queue and Flashcards suite throughput corrected — 2026-12-03
+
+The earlier 15-minute workflow had `cancel-in-progress: false`, allowing obsolete commits to occupy the same branch's regression queue, and the 41-test Flashcards browser suite ran with one worker. Updated the feature-branch workflow to cancel stale same-branch runs when a newer commit arrives, raise the job timeout to 25 minutes, and run the Flashcards browser suite with two workers (still with retries disabled). Workflow-only commit: `53050a64b4b45334a27f33a046e27f2dd2e42e81`.
+
+The underlying portal issues addressed on the feature branch include body-level event delegation, Flashcards CSS scope, backdrop/dialog hit testing, language snapshot scope and app-root selector resolution. The desktop board-width failure was traced to scale transforms in the slide keyframes and fixed by retaining translation/opacity without scaling the board. Workflow #649 is the current full validation; at this record update, syntax, routing/artifact pruning and Games integration contracts had passed and the browser suites were still running. No main merge, production Pages deployment or production Supabase operation. Preview remains withheld pending all three browser suites passing and exact-commit Cloudflare Pages preview verification.
+
+See docs/conversation-archive/2026-12-03-u3-3-regression-queue-and-flashcards-suite-fix.md.
