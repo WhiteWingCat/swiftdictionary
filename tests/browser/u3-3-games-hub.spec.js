@@ -296,6 +296,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   expect(Math.abs(desktopBoard.width-desktopBoard.height)).toBeLessThan(2);
   await page.setViewportSize({width:390,height:844});
   const mobileBoard=await page.locator(".educationtile-board").boundingBox();
+  const mobileBoardMetricsBefore=await page.locator(".educationtile-board").evaluate(el=>{const rect=node=>{const r=node.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top};};const frame=el.closest(".educationtile-board-frame"),layout=el.closest(".educationtile-layout"),hub=el.closest("#gamesHub");return {board:rect(el),frame:rect(frame),layout:rect(layout),hub:rect(hub),body:{clientWidth:document.body.clientWidth,scrollWidth:document.body.scrollWidth},frameTransform:getComputedStyle(frame).transform,layoutTransform:getComputedStyle(layout).transform};});
   console.log("U3.3 gameplay: desktop/mobile board geometry checked");
   expect(mobileBoard.width).toBeLessThanOrEqual(360);
   expect(Math.abs(mobileBoard.width-mobileBoard.height)).toBeLessThan(2);
@@ -311,6 +312,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
+  const mobileBoardMetricsAfter=await page.locator(".educationtile-board").evaluate(el=>{const rect=node=>{const r=node.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top};};const frame=el.closest(".educationtile-board-frame"),layout=el.closest(".educationtile-layout"),hub=el.closest("#gamesHub");return {board:rect(el),frame:rect(frame),layout:rect(layout),hub:rect(hub),body:{clientWidth:document.body.clientWidth,scrollWidth:document.body.scrollWidth},frameTransform:getComputedStyle(frame).transform,layoutTransform:getComputedStyle(layout).transform};});
+  console.log("U3.3 mobile board width metrics",JSON.stringify({before:mobileBoardMetricsBefore,after:mobileBoardMetricsAfter}));
   expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
   console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
