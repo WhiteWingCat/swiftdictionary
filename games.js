@@ -87,7 +87,7 @@ async function showFlashcards(){
  overlay.querySelector("[data-close]").addEventListener("click",close);
  focusDialog(overlay,close);
 }
-function showHub(){originalDeactivate?.();document.body.classList.remove("games-flashcards-active");document.getElementById("gamesFlashcardsDialog")?.remove();if(!state.flashcardsModalOpen&&!state.flashcardsExpanded&&app.parentElement!==page)page.appendChild(app);state.flashcardsExpanded=false;state.flashcardsModalOpen=false;state.view="hub";hub.hidden=false;app.hidden=true;app.style.display="";back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
+function showHub(){originalDeactivate?.();document.body.classList.remove("games-flashcards-active");document.getElementById("gamesFlashcardsDialog")?.remove();if(app.parentElement!==page)page.appendChild(app);state.flashcardsExpanded=false;state.flashcardsModalOpen=false;state.view="hub";hub.hidden=false;app.hidden=true;app.style.display="";back.hidden=true;const heading=$("#flashcardsHeading");if(heading)heading.textContent="Games";const unavailable=document.getElementById("flashcardsChineseUnavailable");if(unavailable)unavailable.hidden=true;renderHub();}
 
 async function loadHub({resumeActive=true}={}){
  const accountId=activeUserId();
@@ -152,7 +152,7 @@ function renderHub(){
  if(state.view!=="hub")return;
  hub.closest(".wrap")?.classList.remove("educationtile-wide-wrap");
  hub.classList.remove("educationtile-active","educationtile-entering","has-question","question-leaving");
- if(app.parentElement!==page)page.appendChild(app);
+ if(!state.flashcardsModalOpen&&!state.flashcardsExpanded&&app.parentElement!==page)page.appendChild(app);
  hub.hidden=false;back.hidden=true;
  const a=state.overview?.allowance||{},used=Number(a.used_count??a.used??0),limit=Number(a.daily_limit??3),remaining=Number(a.remaining??Math.max(0,limit-used));
  const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!!state.session||(signedIn&&ready&&remaining>0);
