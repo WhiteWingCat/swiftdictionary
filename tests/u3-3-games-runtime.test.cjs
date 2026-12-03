@@ -19,6 +19,7 @@ const mock = fs.readFileSync("mock-testing.js", "utf8");
 const correctAnswerMigration = fs.readFileSync("supabase/staging-only/20261202_u33_phase4_educationtile_correct_answer_feedback.sql", "utf8");
 const recentGamesMetadataMigration = fs.readFileSync("supabase/migrations/20261202091812_u33_games_recent_language_metadata.sql", "utf8");
 const exposureRotationMigration = fs.readFileSync("supabase/migrations/20261203045251_u33_educationtile_exposure_first_rotation.sql", "utf8");
+const gamesCompletionExemptionMigration = fs.readFileSync("supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql", "utf8");
 const educationTilePacks = fs.readdirSync("content/educationtile").filter(file => file.endsWith(".draft.json")).map(file => JSON.parse(fs.readFileSync("content/educationtile/" + file, "utf8")));
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
@@ -507,4 +508,10 @@ test("Weak Memory loads the language package for the selected card",()=>{
 test("Word Recall setup heading no longer has an opaque inner panel",()=>{
  assert.ok(flashcards.includes("flash-setup-modal .flash-modal-heading"));
  assert.ok(flashcards.includes("background:transparent!important"));
+});
+
+\ntest("Staging Games QA exemption also bypasses the completion-log allowance trigger",()=>{
+ assert.match(gamesCompletionExemptionMigration,/private\\.is_games_test_exempt\\(\\)/);
+ assert.match(gamesCompletionExemptionMigration,/new\\.activity_type in \\('flashcard','educationtile'\\)/);
+ assert.match(gamesCompletionExemptionMigration,/Daily learning completion limit reached/);
 });

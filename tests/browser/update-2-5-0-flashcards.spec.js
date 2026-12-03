@@ -738,6 +738,10 @@ test("Preferences deletion controls are distinct and learning history uses an in
 test("Flashcards shows a five-second toast when the daily allowance is exhausted",async({page})=>{
   await openMockFlashcards(page);
   for(let game=0;game<3;game++){
+    if(game>0){
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+    }
     await beginRecall(page,"word","beginner","all",60);
     await page.evaluate(()=>{
       window.__swiftOriginalDateNow=Date.now;
@@ -754,6 +758,8 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
   await page.locator('[data-action="close-result"]').click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
   await page.locator('[data-action="open-setup"][data-mode="word"]').click();
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
@@ -1033,8 +1039,9 @@ test("Flashcards return action restores the Games hub and refreshes completed-se
   });
   expect(completedUsage).toBeGreaterThan(0);
   await page.locator('[data-action="close-result"]').click();
-  await page.locator("#flashcardsBackToGames").click();
+  // Closing the completed result now returns directly to the Games hub.
   await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
   await expect(page.locator("#gamesHub .games-recent")).toContainText("Flashcards");
