@@ -4188,3 +4188,9 @@ After moving Flashcards base styles to support both the legacy page and body-lev
 ### Flashcards modal backdrop hit-testing separated — 2026-12-03
 
 Workflow #641 passed the static contracts but the Games hub browser suite exposed three remaining issues after the portal move: opening Flashcard review from Recent Games did not show the review modal; the Flashcards overlay did not reliably close; and a setup prompt was not opened from the modal. The backdrop was still part of the same interactive wrapper that was sometimes reported as the click target. Reworked the modal markup to separate a full-screen backdrop child from the dialog: the wrapper itself has `pointer-events:none`, the backdrop blocks background interaction, and the dialog has its own interactive hit area above the backdrop. Commit: `df12352a1695f43114fd8a33bcbc12e7f3c41437`. Workflow #642 is validating the updated hit-testing. No main merge, Production Pages deployment or Production Supabase operation.
+
+
+
+### Flashcards Weak Memory warm-up language scope corrected — 2026-12-03
+
+Further tracing of the remaining Recent Games Flashcard-review failure exposed an incorrect occurrence replacement in the selected-language refresh change: `warmWeakMemoryReviewIndex(languageCode)` had been placed in `loadData()`, where `languageCode` is out of scope, while the course-change listener still used the mutable `course`. This could throw after loading data and prevent `reviewGame()` from completing. Corrected the two call sites: `loadData()` again warms with `course`; the asynchronous course-change listener warms with its local `languageCode` snapshot. Commit: `efd4292dd8958f9504bc6adba952dea8492b8f03`. Workflow #643 validates this together with the separated modal backdrop. No main merge, Production Pages deployment or Production Supabase operation.
