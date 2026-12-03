@@ -157,6 +157,8 @@ test -f ARPHICPL.TXT
 test -f THIRD_PARTY_NOTICES.md
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FLASHCARDS_SCRIPT" js/core/feature-loader.js
+grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
