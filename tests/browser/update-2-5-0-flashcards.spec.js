@@ -435,7 +435,7 @@ test("Word Recall hides answers during memory, reveals answer phase, and shows t
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
-test("Answer now skips memory and Next immediately begins another unique round",async({page})=>{
+test("Answer now skips memory and the fixed two-second interval automatically advances to another unique round",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
@@ -448,11 +448,11 @@ test("Answer now skips memory and Next immediately begins another unique round",
   await expect(action).toBeHidden();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(action).toBeVisible();
-  await expect(action).toHaveText("Next");
+  await expect(action).toHaveText("Next round…");
+  await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await action.click();
-  await expect(page.locator(".flash-round-transition")).toBeVisible();
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0,{timeout:5000});
+  await page.clock.runFor(2000);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -576,8 +576,8 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   const lessonIntro=page.locator("#learningIntroBackdrop");
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
-  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");probe.className="modal daily-activity-modal";reader.appendChild(probe);const style=getComputedStyle(probe),result={properties:style.transitionProperty,duration:style.transitionDuration};probe.remove();return result;});
-  expect(drawerMotion.properties).toContain("transform");expect(drawerMotion.properties).toContain("opacity");expect(parseFloat(drawerMotion.duration)).toBeGreaterThan(0);
+  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();return result;});
+  expect(drawerMotion.panelProperties).toContain("transform");expect(drawerMotion.backdropProperties).toContain("opacity");expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonsHeading")).toHaveText("课程");
   await expect(page.locator("#lessonsPage .learning-banner .page-intro")).toHaveText("通过引导式讲解、示例和简短练习提升英语能力。");
@@ -1129,7 +1129,7 @@ test("Automatic Flashcards round progression uses an exact two-second gap and re
   await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
-  await expect(transition).toHaveCount(0,{timeout:1500});
+  await expect(transition).toHaveCount(0,{timeout:2500});
   const nextRoundStartedAt=Date.now();
   expect(nextRoundStartedAt-roundGapStartedAt).toBeGreaterThanOrEqual(1800);
   expect(nextRoundStartedAt-roundGapStartedAt).toBeLessThan(3500);
