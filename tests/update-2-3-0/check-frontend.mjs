@@ -312,7 +312,7 @@ if (!html.includes(".daily-activity-backdrop{background:transparent}")
 
 const dateFnStart = html.indexOf("function datePartsInZone(");
 const zoneFnStart = html.indexOf("function zonedMidnightUtc(", dateFnStart);
-const zoneFnEnd = html.indexOf("async function loadLessonAllowance", zoneFnStart);
+const zoneFnEnd = html.indexOf("async function ensureProfileRows", zoneFnStart);
 if (dateFnStart < 0 || zoneFnStart < 0 || zoneFnEnd < 0) {
   throw new Error("Timezone helper functions could not be located.");
 }
