@@ -4208,3 +4208,9 @@ The same Games regression reported a 3.145 px mobile board-width delta after a q
 ### EducationTile board slide no longer scales board — 2026-12-03
 
 The desktop board-width regression was traced to the slide animation itself: `educationtile-board-slide-left/right` keyframes scaled the board frame during horizontal movement (`.96/.97`), so the measured board width changed while the question panel was opening. Removed scale from both board-slide keyframes while retaining opacity and horizontal translation. Restored the strict desktop unchanged-board assertion to <2 px. Commits: `37c57d7e20024d5fbecd02c39e4c7511b24565c0` (CSS) and `f01a85b3e6d2b4d4f6cf15effab00a4d87bf19c0` (test threshold). The mobile geometry diagnostic remains to identify whether its 3.145 px delta has a separate cause. Workflow #647 validates this latest state.
+
+
+
+### Flashcards selector helper adapted to modal portal — 2026-12-03
+
+The body-level Games modal moves `#flashcardsApp` outside `#flashcardsPage`, so the original default `$` helper could no longer find the app or its child controls when it searched only within the page root. Updated the helper to resolve the current `#flashcardsApp` first (including the root element itself), then fall back to the legacy page root; explicit scopes are unchanged. Commit: `66d32f371e919184e2f1fa92f4a2f0886949cbab`. Workflow #648 validates this portal-aware selector behaviour.
