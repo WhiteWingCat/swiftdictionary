@@ -602,7 +602,7 @@ const runtimeContext = {
   Promise
 };
 vm.runInNewContext(dailyScript, runtimeContext, { filename: "daily-learning-runtime.js" });
-await runtimeWindow.initialiseDailyLearning();
+await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 if (!mockElements.dailyLearningStatus.textContent.includes("Asia/Kuala_Lumpur")) {
   throw new Error("Daily Learning runtime fixture failed: " + mockElements.dailyLearningStatus.textContent);
 }
