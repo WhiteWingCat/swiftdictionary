@@ -966,3 +966,12 @@ The latest feature-branch head `ab39dc94e9ebe2bdc0e81260ed1c08dd66b49aae` passed
 Final runtime cache references: Flashcards `3.2.1-p20`, Games `3.3.0-p52`, feature loader `3.2.1-p52`. The stable branch preview alias is https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/. The CI workflow does not report a Cloudflare Pages deployment SHA, so owner hard-refresh is still required to confirm the served branch preview. Manual authenticated staging gameplay, accessibility acceptance and human review of pending EducationTile questions remain outstanding. No main merge, Production operation or staging migration was performed during this regression continuation.
 
 Archive: `docs/conversation-archive/2026-12-03-u3-3-regression-resume-and-flashcards-return-refresh.md`.
+
+
+### Four follow-up feedback items — 2026-12-03
+
+The next staging feedback pass is being handled on `u3.3-phase-4-content-pipeline`, PR #29. The EducationTile question panel now uses document scrolling instead of an internal scroll container; question re-renders preserve the website scroll coordinates. Games hub loads are latest-request-wins, starts are blocked during preference refresh, and a course revision guard prevents a session started under stale preferences from being left active. Open difficulty prompts are dismissed when the selected course refreshes.
+
+Staging Malay content audit found 30 Daily Application rows whose catalogue topic mappings lagged the final runtime package. Applied the existing staging metadata correction and corrected the staging-only adaptive Daily Revision approval regex to accept case-sensitive uppercase topic IDs. Approval predicate verification: Malay Daily Topics 60/60, Daily Applications 60/60, Daily Revision candidates 60/60.
+
+New regression contracts and a Playwright document-scroll/viewport-retention test were added. Workflow [47078567527](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47078567527) passed syntax, Pages routing/artifact and Games integration checks; browser suites were pending at this checkpoint. A complete regression pass and new staging-preview handoff are still gated on all three browser suites passing and exact-commit Pages deployment verification. No production changes or main merge.
