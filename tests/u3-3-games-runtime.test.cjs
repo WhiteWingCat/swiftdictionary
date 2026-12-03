@@ -557,8 +557,12 @@ test("Flash Recall uses one fixed two-second between-round interval for every co
  assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
- assert.match(flashcards,/duration:ROUND_TRANSITION_IN_MS/);
- assert.match(flashcards,/duration:ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/state\.roundTransitionDeadline=Date\.now\(\)\+ROUND_GAP_MS/);
+ assert.match(flashcards,/const deadline=Number\.isFinite\(state\.roundTransitionDeadline\)/);
+ assert.match(flashcards,/duration:entranceDuration/);
+ assert.match(flashcards,/duration:exitDuration/);
+ assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
+ assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
 });
 
