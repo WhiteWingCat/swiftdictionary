@@ -4148,3 +4148,15 @@ The course-change regression now forces an actual zh → en course-change event 
 The remaining Games hub failure in workflow #635 was isolated to the final assertion in `Desktop EducationTile question layout moves the unchanged board left`. The test already polled for a board-width delta below 3 CSS px after the question panel opened, but its final assertion contradicted that criterion by requiring less than 2 px. Chromium measured 2.0670700073242188 px: it passed the existing <3 px stability condition but failed the stricter final check. Updated the final assertion to the same <3 px tolerance; the test still verifies that the board shifts left by more than 10 px and that the question panel is wider than the board. Feature-branch fix commit: `7d6e65d8eefd588e3697f56372f6b81958f7d7b9`.
 
 Full regression workflow #636 is running against that exact commit. Syntax, Pages routing/artifact pruning, Games integration contracts, and Playwright/Chromium installation have passed; the Games hub browser suite is in progress. U3.2 lifecycle and full existing Flashcards browser suites remain required. Staging preview remains withheld until all three suites pass and the Cloudflare Pages preview is verified against the tested commit. No main merge, Production Pages deployment, or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-regression-layout-tolerance-fix.md.
+
+
+
+### Flashcards modal hit-testing and course-refresh regression — 2026-12-03
+
+Workflow #636 passed the 9-test Games hub browser suite and 15-test U3.2 lifecycle suite, then failed the full 41-test Flashcards browser suite (12 passed, 28 failed). The earliest course-switch failure showed the English Mixed Recall mode was not present after changing the learning language. A representative interaction log then showed the Flashcards duration button was visible and stable but Playwright clicks were intercepted by the full-screen `#gamesFlashcardsDialog.games-flashcards-overlay` wrapper, causing a cascade of later Flashcards setup/gameplay timeouts.
+
+Two runtime corrections are now committed to the feature branch:
+- `0b2baa2ada0fc2b5a5d1a20ea20f2be74b608983`: mount the Flashcards modal overlay at `document.body` rather than inside the Flashcards page panel; isolate its stacking context and explicitly place the dialog above the backdrop with pointer events enabled.
+- `e1fe3c12ae90c0c4ec57e31496bc56ac0c14a9d6`: use the selected `languageCode` snapshot for both supported Flashcards mode lookup and Weak Memory index warming after the asynchronous course-content load, avoiding a stale course variable after a course switch.
+
+Workflow #637 is testing the modal mount/hit-testing correction. Workflow #638 is queued behind the branch concurrency group and includes both runtime fixes. Require the full Games, U3.2 lifecycle and Flashcards suites to pass, then verify the Cloudflare Pages preview matches the tested commit before handover. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
