@@ -567,7 +567,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
  assert.match(lessonsCss,/prefers-reduced-motion:reduce/);
  assert.match(quiz,/function quizAnimateScreen\(element\)/);
- assert.match(buildScript,/quiz\\[.\\]js[^\\n]*p3/);
+ assert.match(buildScript,/quiz[.]js[^\n]*p3/);
  assert.match(quiz,/quizAnimateScreen\(home\)/);
  assert.doesNotMatch(quiz,/if\(animate\)quizAnimateScreen\(home\)/);
  assert.match(quiz,/quiz-transition-\"\+transitionDirection/);
