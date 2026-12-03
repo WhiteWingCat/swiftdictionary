@@ -462,3 +462,9 @@ test("EducationTile rotates to least-served unique questions before applying the
   ]) assert.ok(exposureRotationMigration.toLowerCase().includes(fragment.toLowerCase()), "missing migration contract: " + fragment);
   assert.doesNotMatch(exposureRotationMigration, /correct_option_id|accepted_answers|expected_boolean/i);
 });
+
+test("Weak Memory indexes invalidate when language banks are populated in place", () => {
+  assert.match(flashcards, /const sourceLengths=sourceRefs\.map\(source=>Array\.isArray\(source\)\?source\.length:0\)/);
+  assert.match(flashcards, /sourceLengths\.every\(\(length,index\)=>length===cached\.sourceLengths\[index\]\)/);
+  assert.match(flashcards, /reviewWordIndexCache\.set\(language,\{sourceRefs,sourceLengths,index\}\)/);
+});
