@@ -280,6 +280,8 @@ test("Chinese EducationTile question panels show Pinyin and the selected transla
  await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
  await page.locator('[data-page="flashcards"]').click();
+ await expect(page.locator("#gamesHub")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>Boolean(window.SwiftDictionaryGames))).toBe(true);
  await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
  await startEducationTile(page);
  await page.locator('[data-position="1"]').click();
