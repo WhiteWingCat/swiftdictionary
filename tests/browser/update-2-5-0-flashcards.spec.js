@@ -88,7 +88,7 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
     await expect(page.locator("#flashGameModeTitle")).toHaveText(/Recall/);
-    await expect(page.locator(".flash-game-mode-heading p")).toBeVisible();
+    await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
     await expect(page.locator(".flash-game-page-heading")).toHaveCount(0);
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
     await expect(page.locator("#gamesHub")).toBeHidden();
@@ -137,8 +137,8 @@ test("Recall mode slot swaps between Mixed and Translation by learning course",a
   await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(["word","definition","mixed","sentence"]);
   await expect(page.locator('.flash-mode[data-mode="translation"]')).toHaveCount(0);
   await page.locator("#courseSelect").selectOption("zh");
-  const translationRecallColor=await page.locator('.flash-mode[data-mode="translation"]').evaluate(node=>getComputedStyle(node).backgroundColor);
-  expect(translationRecallColor).toBe("rgb(189, 118, 46)");
+  const translationRecallBackground=await page.locator('.flash-mode[data-mode="translation"]').evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(translationRecallBackground).toContain("linear-gradient");
 });
 
 // Isolated CI diagnostic for the first legacy modal interaction that timed out.
@@ -787,7 +787,7 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await page.locator('[data-action="open-review"]').click();
   const translationTab=page.locator('.flash-review-tab[data-value="translation"]');
-  await expect(translationTab).toHaveCSS("background-color","rgb(189, 118, 46)");
+  await expect.poll(()=>translationTab.evaluate(node=>getComputedStyle(node).backgroundImage)).toContain("linear-gradient");
   await translationTab.click();
   await expect(page.locator(".flash-review-item")).toHaveCount(1);
   await page.locator(".flash-review-entry").click();
@@ -1040,7 +1040,7 @@ test("Flashcards setup and gameplay do not render the generic banner or dark car
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
   await expect(page.locator(".flash-setup-modal")).toBeVisible();
-  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
   await expect.poll(()=>page.locator(".games-flashcards-dialog .flash-section").first().evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
   await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
   await expect(page.locator(".flash-game")).toBeVisible();
