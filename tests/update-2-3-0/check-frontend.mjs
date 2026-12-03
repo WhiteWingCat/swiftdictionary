@@ -2,6 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const html = fs.readFileSync("index.html", "utf8");
+const lessonsRuntime = fs.readFileSync("lessons.js", "utf8");
 const dailyScript = fs.readFileSync("daily-learning.js", "utf8");
 const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 
@@ -414,7 +415,7 @@ const required = [
   "const saved=Array.isArray(data)?data[0]:data"
 ];
 for (const fragment of required) {
-  if (!html.includes(fragment)) throw new Error(`Frontend integration check failed: missing ${fragment}`);
+  if (!(html.includes(fragment) || lessonsRuntime.includes(fragment))) throw new Error(`Frontend integration check failed: missing ${fragment}`);
 }
 for (const fragment of ["start_daily_activity_session","complete_daily_activity_session","abandon_daily_activity_session","get_my_learning_allowance_usage","daily_topic_enabled","daily_revision","revisionCandidates","learningLanguage","firstTry"]) {
   if (!dailyScript.includes(fragment)) throw new Error(`Daily Learning integration check failed: missing ${fragment}`);
