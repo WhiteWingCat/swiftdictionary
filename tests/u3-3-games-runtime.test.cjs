@@ -416,7 +416,7 @@ test("Flashcards gameplay and recall setup retain their backgrounds when mounted
   assert.match(games, /games-flashcards-dialog #flashcardsApp \.flash-game\{[^}]*background:radial-gradient/);
   assert.match(games, /games-flashcards-active \.flash-overlay-root \.flash-modal\{background:radial-gradient\(circle at 92% 0,#f472b620,transparent 36%\),linear-gradient\(145deg,#352044,#1d2038 70%,#19162d\)!important/);
   assert.match(games, /games-flashcards-dialog #flashcardsApp \.flash-home>\.flash-section\{[^}]*background:radial-gradient/);
-  assert.match(games, /games-flashcards-dialog #flashcardsApp \.flash-game-mode-heading,\.games-flashcards-dialog #flashcardsApp \.flash-banner\{display:none!important\}/);
+  assert.match(games, /:is\(#flashcardsPage,\.games-flashcards-dialog\) #flashcardsApp \.flash-game-mode-heading,:is\(#flashcardsPage,\.games-flashcards-dialog\) #flashcardsApp \.flash-banner\{display:none!important\}/);
 });
 
 test("Flashcards session fixes preserve completion feedback and return to the Games hub", () => {
