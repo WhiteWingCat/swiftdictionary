@@ -65,7 +65,7 @@ test("Learning guidance is available in English, Chinese and Malaysian Malay for
  assert.match(index,/const chineseIntroCopy=\{[\s\S]*?lessons:\{title:"欢迎使用课程学习"/);
  assert.match(index,/const malayIntroCopy=\{[\s\S]*?lessons:\{title:"Selamat Datang ke Pelajaran"/);
  assert.match(index,/quiz:\{title:"Selamat Datang ke Kuiz"/);
- assert.match(index,/flashcards:\{title:"Selamat Datang ke Kad Imbas"/);
+ assert.match(index,/flashcards:\{title:"Selamat Datang ke Permainan"/);
  assert.match(index,/translationLanguage==="ms"&&malayIntroCopy\[page\]/);
  assert.match(index,/translationLanguage==="zh"\?"常见问题":translationLanguage==="ms"\?"Soalan lazim"/);
  assert.match(index,/\["Which learning courses are available\?","Flashcards supports/);
