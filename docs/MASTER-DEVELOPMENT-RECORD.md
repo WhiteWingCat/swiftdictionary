@@ -4160,3 +4160,11 @@ Two runtime corrections are now committed to the feature branch:
 - `e1fe3c12ae90c0c4ec57e31496bc56ac0c14a9d6`: use the selected `languageCode` snapshot for both supported Flashcards mode lookup and Weak Memory index warming after the asynchronous course-content load, avoiding a stale course variable after a course switch.
 
 Workflow #637 is testing the modal mount/hit-testing correction. Workflow #638 is queued behind the branch concurrency group and includes both runtime fixes. Require the full Games, U3.2 lifecycle and Flashcards suites to pass, then verify the Cloudflare Pages preview matches the tested commit before handover. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
+
+
+
+### Flashcards modal portal style compatibility — 2026-12-03
+
+The modal portal correction moves the Games Flashcards overlay to `document.body` so it is no longer nested in the Flashcards page panel's stacking context. Inspection showed the Flashcards runtime's baseline CSS was scoped to `#flashcardsPage`; after portalling the app, those selectors would no longer match. Updated the 149 scoped CSS selectors in `flashcards.js` to match either `:is(#flashcardsPage,.games-flashcards-dialog)`, preserving the same base layout and styling on both the legacy page and the Games modal. Commit: `c072c7d33c42ed42d86c30ec9eb0a10ff763636a`.
+
+Workflow #637 is still running the earlier modal-portal commit. Workflow #638 (the intermediate course-refresh-only commit) was cancelled/superseded; workflow #639 is queued and will validate the latest combined branch head, including the portal, course snapshot and CSS-scope corrections. Preview remains withheld pending all three full browser suites and exact Cloudflare Pages deployment verification. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
