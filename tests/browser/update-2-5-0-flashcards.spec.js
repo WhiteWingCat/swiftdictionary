@@ -575,6 +575,8 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   const lessonIntro=page.locator("#learningIntroBackdrop");
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
+  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");probe.className="modal daily-activity-modal";reader.appendChild(probe);const style=getComputedStyle(probe),result={properties:style.transitionProperty,duration:style.transitionDuration};probe.remove();return result;});
+  expect(drawerMotion.properties).toContain("transform");expect(drawerMotion.properties).toContain("opacity");expect(parseFloat(drawerMotion.duration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonsHeading")).toHaveText("课程");
   await expect(page.locator("#lessonsPage .learning-banner .page-intro")).toHaveText("通过引导式讲解、示例和简短练习提升英语能力。");
