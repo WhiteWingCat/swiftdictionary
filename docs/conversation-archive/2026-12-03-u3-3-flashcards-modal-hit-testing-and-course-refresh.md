@@ -28,3 +28,6 @@ Workflow #640 is queued to validate this combined event-delegation change with t
 
 ## Static contract updated for the new portal style scope
 The next CI attempt stopped before browser tests because the Games integration contract still expected the legacy literal selector `#flashcardsPage .flash-game`. The runtime now intentionally scopes styles to both the legacy page and portal using `:is(#flashcardsPage,.games-flashcards-dialog)`. Updated the contract assertion to accept either selector while retaining the required `max-width:980px` rule. Commit `90a25db919587a9dbafd244cefb0415f962ac6e2`. Workflow #641 validates this latest state.
+
+## Backdrop and dialog hit-testing separated
+The body-level portal and body event delegation reduced the Games hub regression to three failures, two of which still showed modal actions not firing or the overlay not closing. The overlay wrapper itself was still the hit target in some click regions. Commit `df12352a1695f43114fd8a33bcbc12e7f3c41437` separates the backdrop into its own full-screen child: the wrapper is `pointer-events:none`, the backdrop is a full-screen pointer-blocking layer, and the dialog is explicitly interactive above it. This preserves modal background blocking while ensuring dialog controls receive pointer events. Workflow #642 validates this change.
