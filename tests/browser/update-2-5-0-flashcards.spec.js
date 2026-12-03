@@ -409,7 +409,7 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
   await expect(page.locator('[data-action="begin-game"]')).toBeVisible();
 });
 
-test("Word Recall hides answers during memory, reveals answer phase, and shows three-second feedback",async({page})=>{
+test("Word Recall hides answers during memory, reveals answer phase, and advances after the fixed two-second interval",async({page})=>{
   test.setTimeout(45000);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
@@ -428,7 +428,7 @@ test("Word Recall hides answers during memory, reveals answer phase, and shows t
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashMemory")).not.toHaveClass(/is-blurred/);
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
-  await page.waitForTimeout(3100);
+  await page.waitForTimeout(2100);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -577,7 +577,7 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
   const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();return result;});
-  expect(drawerMotion.panelProperties).toContain("transform");expect(drawerMotion.backdropProperties).toContain("opacity");expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
+  expect(drawerMotion.panelProperties).toContain("transform");expect(["all","opacity"]).toContain(drawerMotion.backdropProperties);expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonsHeading")).toHaveText("课程");
   await expect(page.locator("#lessonsPage .learning-banner .page-intro")).toHaveText("通过引导式讲解、示例和简短练习提升英语能力。");
