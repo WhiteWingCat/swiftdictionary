@@ -4202,3 +4202,9 @@ Further tracing of the remaining Recent Games Flashcard-review failure exposed a
 A second first-occurrence replacement issue was found in `openSetupPrompt()`: it referenced the course-change listener's local `languageCode`, which is out of scope when a user opens the setup prompt. Corrected the scope: `openSetupPrompt()` uses `adapterFor(course)`, and only the course-change listener uses its local `languageCode`. Commit: `bd1784d5dc33bb19611876b8d681cd872cf24abf`.
 
 The same Games regression reported a 3.145 px mobile board-width delta after a question panel opens, exceeding the existing <2 px invariant. Added temporary before/after diagnostics for the board, frame, layout, hub and body width/transforms so the next browser run can distinguish a CSS transform from a real container reflow before changing CSS or tolerance. Commit: `70eb67d8500553cb007ad4699b9366f98a25be05`. Workflow #645 validates the latest combined state. Preview remains withheld pending full green regression and matching Pages deployment.
+
+
+
+### EducationTile board slide no longer scales board — 2026-12-03
+
+The desktop board-width regression was traced to the slide animation itself: `educationtile-board-slide-left/right` keyframes scaled the board frame during horizontal movement (`.96/.97`), so the measured board width changed while the question panel was opening. Removed scale from both board-slide keyframes while retaining opacity and horizontal translation. Restored the strict desktop unchanged-board assertion to <2 px. Commits: `37c57d7e20024d5fbecd02c39e4c7511b24565c0` (CSS) and `f01a85b3e6d2b4d4f6cf15effab00a4d87bf19c0` (test threshold). The mobile geometry diagnostic remains to identify whether its 3.145 px delta has a separate cause. Workflow #647 validates this latest state.
