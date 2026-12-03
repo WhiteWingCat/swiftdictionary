@@ -536,6 +536,9 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
  assert.match(games,/state\.hubRefreshing=false/);
  assert.match(games,/canStart=!state\.busy&&!state\.hubRefreshing/);
  assert.match(games,/if\(state\.busy\|\|state\.hubRefreshing\)return/);
+ assert.match(games,/activeDifficultyOverlay\?\.__update\?\.\(\)/);
+ assert.match(games,/activeDifficultyOverlay\.__update=update/);
+ assert.match(games,/enabled=ready&&allowance>0&&!state\.busy&&!state\.hubRefreshing/);
  assert.match(games,/requestSequence!==hubLoadSequence/);
  assert.match(games,/canStart=!state\.busy&&/);
  assert.match(games,/activeDifficultyOverlay\)\{activeDifficultyOverlay\.remove\(\)/);
