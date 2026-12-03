@@ -2405,6 +2405,7 @@
     function deactivatePage(page, nextPage) {
       if (!page || page === nextPage) return;
       const featurePage = page === "lessonDetail" ? "lessons" : page;
+      if (featurePage === "games") window.SwiftDictionaryGames?.leaveFlashcardsModal?.();
       if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
       if (featurePage === "lessons") window.SwiftDictionaryLessons?.deactivate?.({ nextPage });
       if (featurePage === "lessons" || featurePage === "preferences") {
