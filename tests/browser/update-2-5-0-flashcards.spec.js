@@ -151,6 +151,7 @@ test("Switching course remaps an open Mixed Recall setup to Translation Recall i
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
   await page.locator("#courseSelect").selectOption("en");
   await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("en");
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toHaveCount(1);
   await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]')).toBeVisible();
   await page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]').click();
   await expect(page.locator("#flashSetupTitle")).toHaveText("Mixed Recall");
