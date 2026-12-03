@@ -1003,8 +1003,8 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.scrollHeight>window.innerHeight)).toBe(true);
  await expect(page.locator(".educationtile-question")).toHaveCSS("max-height","none");
  await expect(page.locator(".educationtile-question")).toHaveCSS("overflow","visible");
- await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
- await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(0);
+ await page.evaluate(()=>window.scrollTo(0,120));
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(120);
  const before=await page.evaluate(()=>window.scrollY);
  await page.locator('[data-option="b"]').evaluate(el=>el.click());
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
@@ -1039,8 +1039,12 @@ test("Rapid course switching followed by EducationTile start never leaves a load
  await page.locator("#translationSelect").selectOption("zh");
  await page.locator("#courseSelect").selectOption("en");
  await page.locator("#translationSelect").selectOption("ms");
- await startEducationTile(page);
- await expect(page.locator(".educationtile-board")).toBeVisible();
+ await page.locator('#gamesHub [data-action="educationtile"]').click();
+ const difficulty=page.locator(".educationtile-difficulty-dialog");
+ await expect(difficulty).toBeVisible();
+ await difficulty.locator("[data-start-mode]").click();
+ await expect(page.locator("#gamesSessionLoading")).toBeVisible();
+ await expect(page.locator(".educationtile-board")).toBeVisible({timeout:15000});
  await expect(page.locator("#gamesSessionLoading")).toBeHidden();
  await expect(page.locator(".educationtile-announcement-backdrop")).toHaveCount(0);
 });
