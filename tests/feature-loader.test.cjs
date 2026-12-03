@@ -57,13 +57,12 @@ test("feature scripts are loaded once when concurrent route requests overlap", a
   await tick();
   assert.equal(harness.ensureCalls.length, 1);
   assert.deepEqual(harness.ensureCalls[0], { languageCode:"en", feature:"flashcards", translationCode:"en" });
-  assert.equal(harness.appended.length, 1);
-  harness.appended[0].onload();
+  await finishScripts(harness, ["flashcards.js?v=3.2.1-p25", "games.js?v=3.3.0-p54"]);
   await Promise.all([first, second]);
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
   await harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   assert.equal(harness.ensureCalls.length, 2);
-  assert.equal(harness.appended.length, 1);
+  assert.equal(harness.appended.length, 2);
 });
 
 test("a failed feature script can be retried after its stylesheet has loaded", async () => {
@@ -104,7 +103,7 @@ test("feature content is requested for the selected course and translation befor
   assert.equal(harness.appended.length, 1);
   release({});
   await finishScripts(harness, [
-    "lesson-typing-practice.js?v=3.1.0-p3",
+    "lesson-typing-practice.js?v=3.1.0-p4",
     "permanent-lesson-confirmation.js?v=2.8.0-r1",
     "lessons.js?v=3.2.1-p1",
     "lesson-topic-highlights.js?v=2.7.0-r7"
@@ -123,8 +122,7 @@ test("a failed content-package request can be retried without injecting feature 
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   await tick();
-  assert.equal(harness.appended.length, 1);
-  harness.appended[0].onload();
+  await finishScripts(harness, ["flashcards.js?v=3.2.1-p25", "games.js?v=3.3.0-p54"]);
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
 });
@@ -134,7 +132,7 @@ test("repeated feature navigation ensures newly selected course content without 
   const first = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
   await finishScripts(harness, [
     "quiz-typing-practice.js?v=3.1.0-p6",
-    "quiz.js?v=3.2.1-p2"
+    "quiz.js?v=3.2.1-p3"
   ]);
   await first;
 
@@ -171,12 +169,12 @@ test("Lessons and Daily Learning share one in-flight stylesheet request", async 
   await tick();
   const styles = harness.appended.filter(asset => asset.tagName === "link");
   assert.equal(styles.length, 1);
-  assert.equal(styles[0].href, "lessons-ui.css?v=3.1.0-p3");
+  assert.equal(styles[0].href, "lessons-ui.css?v=3.1.0-p4");
   styles[0].onload();
   await tick();
   const firstScripts = harness.appended.filter(asset => asset.tagName === "script");
   assert.equal(firstScripts.length, 2);
-  const lessonTyping = firstScripts.find(asset => asset.src === "lesson-typing-practice.js?v=3.1.0-p3");
+  const lessonTyping = firstScripts.find(asset => asset.src === "lesson-typing-practice.js?v=3.1.0-p4");
   const dailyScript = firstScripts.find(asset => asset.src === "daily-learning.js?v=3.2.1-p3");
   assert.ok(lessonTyping);
   assert.ok(dailyScript);
