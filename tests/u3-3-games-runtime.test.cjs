@@ -299,7 +299,7 @@ test("EducationTile starts with a centered board-only view and uses a downward m
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
   assert.match(games, /event\.key!=="Tab"/);
-  assert.match(games, /max-height:min\(76vh,760px\);overflow:auto/);
+  assert.match(games, /\.educationtile-question\{min-width:0;max-height:none;overflow:visible/);
   assert.match(games, /aria-live="polite" aria-atomic="true"/);
 });
 
