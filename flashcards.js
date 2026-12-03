@@ -1002,7 +1002,7 @@
   }
   function openSetupPrompt(mode){
     if(currentUser&&Number(state.data?.allowance?.remaining)<=0){notifyFlashcardAllowanceExhausted();return;}
-    const supportedModes=adapterFor(course)?.flashcardModes||[];
+    const supportedModes=adapterFor(languageCode)?.flashcardModes||[];
     if(!supportedModes.includes(mode))mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     state.mode=mode;const overlay=overlayRoot;if(!overlay)return;
     overlay.hidden=false;
@@ -1183,7 +1183,7 @@
     const {data,error}=await supabaseClient.rpc("get_my_flashcard_data");
     state.loading=false;
     if(error){state.notice="Flashcards could not load: "+error.message;render();return;}
-    state.data=data||{collections:[],cards:[],mastery:[],history:[],review_items:[]};reviewDetailCache.clear();state.ready=true;render();warmWeakMemoryReviewIndex(course);
+    state.data=data||{collections:[],cards:[],mastery:[],history:[],review_items:[]};reviewDetailCache.clear();state.ready=true;render();warmWeakMemoryReviewIndex(languageCode);
   }
   async function collectionAction(action,id,name){
     const {data,error}=await supabaseClient.rpc("save_my_flashcard_collection",{p_action:action,p_collection_id:id||null,p_name:name||null});
