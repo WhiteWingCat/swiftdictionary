@@ -20,3 +20,8 @@ No merge to `main`, Production Pages deployment, or Production Supabase operatio
 After moving the modal portal to `document.body`, inspection showed the Flashcards runtime's base styles were scoped to `#flashcardsPage`. The app is now a descendant of `.games-flashcards-dialog` instead, so the style scope must include both locations. Commit `c072c7d33c42ed42d86c30ec9eb0a10ff763636a` updates the 149 page-scoped CSS selectors to use `:is(#flashcardsPage,.games-flashcards-dialog)`, preserving the same Flashcards presentation both on the legacy page and inside the Games modal.
 
 Workflow #639 is queued to validate the complete feature branch including the modal portal, selected-language course refresh and restored CSS scope. Workflow #637 is still running its earlier commit; the intermediate #638 was superseded/cancelled by the newer branch commit. No preview handover or production changes.
+
+## Modal portal event-delegation correction
+Further tracing found that Flashcards click, submit, change and input handlers were delegated from `#flashcardsPage`. Once the app is portalled into the Games modal under `document.body`, those events no longer bubble through `#flashcardsPage`; the legacy overlay-root click listener also does not cover the app's home controls. Commit `e6d806663b5781487d6c1accb301c2be7ee42442` moves Flashcards event delegation to `document.body`, so both the legacy page and modal portal receive the same interactions without duplicate root listeners.
+
+Workflow #640 is queued to validate this combined event-delegation change with the portal, CSS scope and selected-language refresh fixes.
