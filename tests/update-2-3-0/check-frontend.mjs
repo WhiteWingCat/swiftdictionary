@@ -492,10 +492,11 @@ if (!dailyScript.includes("const disabled = !!disabledReason || (exhausted && !a
     || dailyScript.includes("const practiceExamples =")) {
   throw new Error("Daily activity tabs, plan-sized rows, separate allowance meter, completed review, or example/Q&A separation regressed.");
 }
-if (!html.includes("allowanceRemaining<=0")
-    || !html.includes("get_my_learning_allowance_usage")
-    || !html.includes("if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0))")
-    || !html.includes("b.disabled=blocked")) {
+const lessonAllowanceSource=html+"\n"+lessonsRuntime+"\n"+dailyScript;
+if (!lessonAllowanceSource.includes("allowanceRemaining<=0")
+    || !lessonAllowanceSource.includes("get_my_learning_allowance_usage")
+    || !lessonAllowanceSource.includes("if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0))")
+    || !lessonAllowanceSource.includes("b.disabled=blocked")) {
   throw new Error("Permanent lesson start gating or allowance-aware review access regressed.");
 }
 
