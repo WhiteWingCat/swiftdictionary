@@ -974,3 +974,41 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await expect(page.locator('.educationtile-tile[data-position="3"]')).toHaveAttribute("data-state","correct_waiting_replacement");
   await expect(page.locator('.educationtile-tile[data-position="3"]')).toHaveAttribute("data-feedback-motion","pop");
 });
+
+
+test("EducationTile uses document scrolling and keeps the viewport position when answers rerender",async({page})=>{
+ await page.addInitScript(()=>{
+  const dismiss=()=>{
+   const release=document.getElementById("swiftReleaseBackdrop");
+   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+   const intro=document.getElementById("learningIntroBackdrop");
+   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+  };
+  const observer=new MutationObserver(dismiss);
+  const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+  if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+ });
+ await page.goto("/?swiftMock=1");await expect(page.locator("#swiftMockPanel")).toBeVisible();
+ await page.locator("#courseSelect").selectOption("zh");
+ await page.locator("#translationSelect").selectOption("en");
+ await page.evaluate(()=>window.__swiftDictionaryMock.seedEducationTileReadiness({available:true,preview_only:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}}));
+ await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+ await page.locator('[data-page="flashcards"]').click();
+ await page.evaluate(()=>window.SwiftDictionaryGames.refresh());
+ await page.setViewportSize({width:390,height:420});
+ await startEducationTile(page);
+ await page.locator('[data-position="1"]').click();
+ await expect(page.locator(".educationtile-question")).toBeVisible();
+ await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.scrollHeight>window.innerHeight)).toBe(true);
+ await expect(page.locator(".educationtile-question")).toHaveCSS("max-height","none");
+ await expect(page.locator(".educationtile-question")).toHaveCSS("overflow","visible");
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(0);
+ const before=await page.evaluate(()=>window.scrollY);
+ await page.locator('[data-option="b"]').evaluate(el=>el.click());
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
+ const afterSelection=await page.evaluate(()=>window.scrollY);
+ await page.locator("[data-submit]").evaluate(el=>el.click());
+ await expect(page.locator(".educationtile-feedback")).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(afterSelection);
+});
