@@ -53,6 +53,6 @@ test("README preserves the 3.0.1 Malay release history after the 3.2.1 What's Ne
   assert.match(readme, /update 3\.0\.1 — malay course reliability/);
   assert.match(readme, /favorite words/);
   assert.match(readme, /permanent lessons/);
-  assert.match(readme, /load on demand/);
-  assert.match(readme, /indexed search/);
+  assert.match(readme, /on demand/);
+  assert.match(readme, /indexed dictionary search/);
 });
