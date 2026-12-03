@@ -515,7 +515,7 @@ async function openReview(id,fromDashboard=false){
  }
  catch(e){if(fromDashboard)throw e;state.notice=e.message||"Review could not be loaded.";renderHub();}
 }
-window.initialiseFlashcards=async()=>{showHub();await loadHub();};
+window.initialiseFlashcards=async()=>{if(state.flashcardsModalOpen||state.flashcardsExpanded){await originalInitialise?.();originalActivate?.();return;}showHub();await loadHub();};
 if(window.SwiftDictionaryFlashcards){
  const api=window.SwiftDictionaryFlashcards;
  api.activate=()=>{originalActivate?.();};
