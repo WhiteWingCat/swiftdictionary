@@ -9,6 +9,7 @@
     if(selector==="#flashcardsApp")return app;
     return app?.querySelector(selector)||root.querySelector(selector);
   };
+  const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
   const adapterFor = code => window.SWIFT_LANGUAGE_ADAPTERS?.get(code) || null;
   const isChineseLanguage = code => adapterFor(code)?.gridMode === "single-han";
   let overlayRoot=document.getElementById("flashOverlayRoot");
