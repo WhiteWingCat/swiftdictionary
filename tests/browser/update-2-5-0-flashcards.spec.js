@@ -1194,6 +1194,38 @@ test("Automatic Flashcards round progression uses a fixed two-second gap and ret
 });
 
 
+test("Every available course and recall mode uses the same exact two-second round interval",async({page})=>{
+  await page.clock.install();
+  await openMockFlashcards(page);
+  for(const course of ["en","zh","ms"]){
+    await page.locator("#courseSelect").selectOption(course);
+    await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe(course);
+    const modes=await page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode));
+    expect(modes).toContain("word");
+    expect(modes).toContain("definition");
+    expect(modes).toContain("sentence");
+    expect(modes).toHaveLength(4);
+    for(const mode of modes){
+      await beginRecall(page,mode,"beginner","all",60,true);
+      await page.locator("#flashPhaseAction").click();
+      await expect(page.locator("#flashOptions .flash-option").first()).toBeVisible();
+      await page.locator("#flashOptions .flash-option").first().click();
+      await expect(page.locator("#flashPhaseAction")).toBeDisabled();
+      const transition=page.locator(".flash-round-transition");
+      await page.clock.runFor(1300);
+      await expect(transition).toBeVisible();
+      await page.clock.runFor(699);
+      await expect(transition).toBeVisible();
+      await page.clock.runFor(1);
+      await expect(transition).toHaveCount(0);
+      await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+      await page.locator('[data-action="leave-game"]').click();
+      await expect(page.locator("#gamesHub")).toBeVisible();
+      await expect(page.locator(".flash-game")).toHaveCount(0);
+    }
+  }
+});
+
 test("Transient Flashcards save failures replace Time's Up with retry controls",async({page})=>{
  await page.clock.install();await openMockFlashcards(page);
  await page.evaluate(()=>{const client=window.__swiftDictionaryMock.getClient(),original=client.rpc.bind(client);let failOnce=true;client.rpc=async(name,args)=>{if(name==="complete_my_flashcard_game"&&failOnce){failOnce=false;return {data:null,error:{message:"Temporary save failure"}};}return original(name,args);};});
