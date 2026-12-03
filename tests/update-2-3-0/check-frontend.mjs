@@ -624,7 +624,7 @@ mockData.daily_activity_sessions = curated.topics.map(item => item.id).map(conte
   user_id:"test-user",activity_type:"daily_topic",language_code:"en",content_id,topic_id:"test-topic",
   correct_count:null,question_count:null,completed_at:"2026-11-09T08:00:00.000Z",status:"completed"
 }));
-await runtimeWindow.initialiseDailyLearning();
+await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 const topicCard = mockElements.dailyActivityGrid.innerHTML
   .split('data-activity-card="daily_topic"')[1]?.split('data-activity-card="daily_application"')[0] || "";
 if (!topicCard.includes("Completed · replay is free") || !topicCard.includes("Review completed content")) {
