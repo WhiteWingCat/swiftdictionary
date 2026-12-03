@@ -88,10 +88,10 @@
     }
     function quizShowHome(){
       quizPageState.sessionView=false;document.body.classList.remove("quiz-focused");
-      const home=quizEl("quizHome"),animate=home.hidden;
+      const home=quizEl("quizHome");
       home.hidden=false;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;
       quizEl("quizSignedOut").hidden=true;
-      if(animate)quizAnimateScreen(home);
+      quizAnimateScreen(home);
     }
     function quizRenderAvailability(data){
       data=data&&typeof data==="object"?{...data,learning_language_code:data.learning_language_code||course}:data;
