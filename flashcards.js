@@ -999,9 +999,12 @@
     const game=state.game;state.game=null;state.finishing=true;render();
     try{
       const {data,error}=await supabaseClient.rpc("complete_my_flashcard_game",{p_session_id:game.id,p_results:state.results});if(error)throw error;
-      state.lastResult=data;state.finishing=false;state.ending=true;await loadData();
+      state.lastResult=data;state.finishing=false;state.ending=true;
+      // Result UI is authoritative; never let an optional history refresh keep Time's Up mounted.
+      showResultPrompt();
       window.dispatchEvent(new CustomEvent("swift-games-history-updated",{detail:{game:"flashcard",sessionId:game.id}}));
-      showResultPrompt();void notifyFlashcardAllowanceExhausted().catch(()=>{});
+      void loadData().catch(()=>{});
+      void notifyFlashcardAllowanceExhausted().catch(()=>{});
     }catch(error){
       state.game=game;state.finishing=false;state.ending=true;overlayRoot.hidden=false;
       overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="alertdialog" aria-modal="true" aria-labelledby="flashSaveErrorTitle"><h2 id="flashSaveErrorTitle">'+uiText("Your results could not be saved","无法保存本次结果")+'</h2><p class="flash-muted">'+escapeHtml(error.message||uiText("Please retry saving this game.","请重试保存本次游戏。"))+'</p><div class="flash-modal-actions"><button class="flash-primary" data-action="retry-save-results">'+uiText("Retry saving","重试保存")+'</button><button class="flash-close-button" data-action="close-result">'+uiText("Return to Games","返回游戏")+'</button></div></section></div>';
