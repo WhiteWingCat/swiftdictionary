@@ -106,7 +106,7 @@ new vm.Script(topicHighlights,{filename:"lesson-topic-highlights.js"});
 assert(topicHighlights.includes('["Choose a, an or the", ["a", "an", "the"]]'));
 assert(topicHighlights.includes("lesson-topic-highlight"));
 assert(topicHighlights.includes("lesson-role-neutral"));
-assert(build.includes("permanent-lesson-confirmation.js") && build.includes("lesson-topic-highlights.js"));
+assert(featureLoader.includes("permanent-lesson-confirmation.js") && featureLoader.includes("lesson-topic-highlights.js"));
 assert(startAllowanceMigration.includes("new.event_type <> 'started'"));
 assert(startAllowanceMigration.includes("lesson_progress_charge_on_first_start"));
 assert(startAllowanceMigration.includes("create or replace function private.record_lesson_start_allowance()"));
