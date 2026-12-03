@@ -527,6 +527,7 @@ if(window.SwiftDictionaryFlashcards){
 }
 window.SwiftDictionaryGames=Object.freeze({
  refresh:loadHub,
+ leaveFlashcardsModal:()=>{if(state.flashcardsModalOpen||state.flashcardsExpanded)showHub();},
  showSessionLoading,
  hideSessionLoading,
  returnToGames:async()=>{
@@ -534,6 +535,7 @@ window.SwiftDictionaryGames=Object.freeze({
   finally{showHub();await loadHub({resumeActive:false});}
  },
  enterFlashcardsGamePage:()=>{
+  if(state.flashcardsModalOpen)return;
   const overlay=document.getElementById("gamesFlashcardsDialog");
   if(overlay)overlay.remove();
   originalDeactivate?.();document.body.classList.remove("games-flashcards-active");
