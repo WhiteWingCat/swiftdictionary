@@ -60,3 +60,18 @@ Staging project: `ivatvkfrtifgfheeaelj` (`SwiftDictionary Indie Staging`).
 - Staging database changes only. Production project untouched.
 - No merge to `main`, production deployment, or production migration.
 - Do not provide a new staging preview until the latest browser workflow passes and the exact feature-branch Pages deployment is verified. Manual authenticated staging gameplay, desktop/mobile owner acceptance and EducationTile human editorial review remain separate checks.
+
+
+## Final regression result — 2026-12-03
+
+Latest feature head: `2f18c9830c57d03e5886a62d8743792adf18c86b`.
+
+The first browser attempts exposed and were fixed: an older high-specificity mobile CSS rule still forced a 560px question-panel height and internal overflow; and a delayed preference refresh could remove an already-open difficulty dialog. The final implementation overrides the legacy height/overflow rules for active question panels, preserves document scroll, and keeps the difficulty dialog mounted while a course refresh is running. Its start/difficulty controls remain disabled until the latest refresh settles. The latest-request-wins guard and independent `hubRefreshing` flag also prevent an earlier start's cleanup from clearing a newer refresh's busy state.
+
+**Final workflow:** [47080263523](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47080263523) completed successfully on the exact final head. Static checks passed (EducationTile/Flashcards/mock syntax, Pages routing and artifact pruning, Games integration contracts). Runtime unit tests: 44/44. Browser suites: Games hub 13/13 (including long-question page scrolling/viewport retention and rapid course switching/startup), U3.2 lifecycle 15/15, Flashcards 43/43 — 71 browser tests total. No failed or skipped suites.
+
+Cloudflare Pages deployed the exact final head successfully. Immutable preview: https://dc53fe0c.swiftdictionary.pages.dev/ . Stable branch preview: https://u3-3-phase-4-content-pipelin.swiftdictionary.pages.dev/ .
+
+Staging approval verification remains 60/60 Daily Topics, 60/60 Daily Applications and 60/60 current-day Daily Revision candidates. Staging Supabase performance/health checks returned no warning findings. The only database changed is staging project `ivatvkfrtifgfheeaelj`.
+
+PR #29 remains draft/open and targets `main`. No main merge, production Supabase migration, or production Pages deployment was performed. The automated regression and exact Pages deployment are complete; owner manual authenticated staging gameplay and desktop/mobile acceptance remain recommended before merge. Human editorial review of preview EducationTile content remains separate.
