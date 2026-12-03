@@ -61,7 +61,7 @@ if(!document.getElementById("u33-games-styles-p34")){const st=document.createEle
 let hub=document.getElementById("gamesHub");if(!hub){hub=document.createElement("div");hub.id="gamesHub";app.parentNode.insertBefore(hub,app);}
 let back=document.getElementById("flashcardsBackToGames");if(!back){back=document.createElement("button");back.id="flashcardsBackToGames";back.type="button";back.className="secondary-button";back.textContent="← Return to Games";back.classList.add("flash-return-games-button");back.hidden=true;app.parentNode.insertBefore(back,app);}
 const originalInitialise=window.initialiseFlashcards, originalActivate=window.SwiftDictionaryFlashcards?.activate, originalDeactivate=window.SwiftDictionaryFlashcards?.deactivate;
-back.addEventListener("click",async()=>{try{await window.SwiftDictionaryFlashcards?.abandonActiveGame?.({silent:true});}catch(e){state.notice=e.message||"The Flashcards game could not be left safely.";}showHub();});
+back.addEventListener("click",()=>{void window.SwiftDictionaryGames?.returnToGames?.();});
 async function showFlashcards(){
  if(window.SWIFT_LANGUAGE_REGISTRY?.supports(typeof course!=="undefined"?course:"en","flashcards")===false){state.notice="Flashcards are not available for this course yet.";renderHub();return;}
  const active=state.session,accountId=activeUserId();
