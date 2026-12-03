@@ -834,9 +834,11 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     try{
-      if(typeof overlay.animate==="function")await overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:ROUND_TRANSITION_IN_MS,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,ROUND_TRANSITION_IN_MS));
+      if(typeof overlay.animate==="function"){const entrance=overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:ROUND_TRANSITION_IN_MS,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});entrance.finished.catch(()=>{});}
+      await delay(ROUND_TRANSITION_IN_MS);
       if(!state.game||state.ending)return;updateRound();
-      if(typeof overlay.animate==="function")await overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:ROUND_TRANSITION_OUT_MS,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,ROUND_TRANSITION_OUT_MS));
+      if(typeof overlay.animate==="function"){const exit=overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:ROUND_TRANSITION_OUT_MS,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"});exit.finished.catch(()=>{});}
+      await delay(ROUND_TRANSITION_OUT_MS);
     }finally{overlay.remove();}
   }
   async function showMemory(){
