@@ -18,6 +18,11 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   // Mode-specific start windows and minimum caps. Both windows reduce by 0.2s per completed round.
   const REDUCTION_STEP = 0.2;
+  // Feedback plus the transition overlay form one consistent two-second round gap.
+  const ROUND_GAP_MS = 2000;
+  const ROUND_TRANSITION_IN_MS = 240;
+  const ROUND_TRANSITION_OUT_MS = 460;
+  const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS;
   const timing = {
     word:{beginner:{memory:5,answer:12,memoryFloor:3,answerFloor:9},intermediate:{memory:5,answer:10,memoryFloor:2,answerFloor:7},advanced:{memory:3,answer:9,memoryFloor:1,answerFloor:5}},
     translation:{beginner:{memory:6,answer:5,memoryFloor:4,answerFloor:3},intermediate:{memory:5,answer:4,memoryFloor:3,answerFloor:3},advanced:{memory:4,answer:4,memoryFloor:2,answerFloor:3}},
@@ -829,9 +834,9 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     try{
-      if(typeof overlay.animate==="function")await overlay.animate([{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:reduced?100:240,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,reduced?100:240));
+      if(typeof overlay.animate==="function")await overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:ROUND_TRANSITION_IN_MS,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,ROUND_TRANSITION_IN_MS));
       if(!state.game||state.ending)return;updateRound();
-      if(typeof overlay.animate==="function")await overlay.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:reduced?140:460,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,reduced?140:460));
+      if(typeof overlay.animate==="function")await overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:ROUND_TRANSITION_OUT_MS,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}).finished.catch(()=>{});else await new Promise(resolve=>setTimeout(resolve,ROUND_TRANSITION_OUT_MS));
     }finally{overlay.remove();}
   }
   async function showMemory(){
@@ -889,15 +894,15 @@
     const limits=timingFor(state.mode,state.difficulty);
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
-    state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=3000;
-    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Next","下一题");}
+    state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;
+    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
     if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;
     if(label)label.textContent=unanswered?uiText("Time expired","答题时间已结束"):correct?uiText("Correct!","回答正确！"):uiText("Not quite","再试一次");
     if(question)question.textContent=uiText("Correct answer: ","正确答案：")+state.round.correct;
     if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option ${o===state.round.correct?"is-correct":i===state.selectedAnswerIndex?"is-wrong":""}" disabled>${escapeHtml(o)}</button>`).join("");
     const stats=root.querySelectorAll(".flash-stat strong");if(stats.length===3){stats[0].textContent=state.results.length;stats[1].textContent=state.results.filter(r=>r.correct).length;stats[2].textContent=state.results.filter(r=>!r.correct).length;}
-    state.selectedAnswerIndex=undefined;state.phaseTimer=setTimeout(showMemory,3000);
+    state.selectedAnswerIndex=undefined;state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS);
   }
   async function startGame(){
     if(state.starting)return;
