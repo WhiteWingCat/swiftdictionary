@@ -794,7 +794,11 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
   await page.locator('[data-action="dismiss-review-item"]').click();
   await expect(page.locator(".flash-review-item")).toHaveCount(0);
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
-  await page.locator('[data-action="close-overlay"]').last().click();
+  await page.locator('[data-action="close-review"]').last().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog")).toBeVisible();
   await expect(page.locator('[data-action="open-review"]')).toContainText("(0)");
 });
 
@@ -1034,10 +1038,11 @@ test("Flashcards setup and gameplay do not render the generic banner or dark car
   await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
   await expect(page.locator(".flash-setup-modal")).toBeVisible();
   await expect(page.locator(".games-flashcards-dialog .flash-banner")).toHaveCount(0);
-  await expect(page.locator(".games-flashcards-dialog .flash-section")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect.poll(()=>page.locator(".games-flashcards-dialog .flash-section").first().evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
   await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
   await expect(page.locator(".flash-game")).toBeVisible();
-  await expect(page.locator(".flash-game")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await expect.poll(()=>page.locator(".flash-game").evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
+  await expect(page.locator(".flash-game-mode-heading")).toBeHidden();
   await expect(page.locator("#gamesSessionLoading")).toBeHidden();
 });
 
