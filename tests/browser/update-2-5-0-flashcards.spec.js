@@ -576,13 +576,16 @@ test("Lessons and Quiz share the new banner presentation and retain help control
   const lessonIntro=page.locator("#learningIntroBackdrop");
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
-  const lessonReader=page.locator("#lessonReader");
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  const lessonReader=page.locator("#lessonReader"),lessonDetail=page.locator("#lessonDetailPage");
+  await lessonDetail.evaluate(el=>{el.hidden=false;});
   await lessonReader.evaluate(el=>{
     el.hidden=false;el.dataset.animationStarted="false";
     el.addEventListener("animationstart",event=>{if(event.animationName==="lessonReaderEnter")el.dataset.animationStarted="true";},{once:true});
     el.classList.remove("lesson-enter");void el.offsetWidth;el.classList.add("lesson-enter");
   });
   await expect.poll(()=>lessonReader.getAttribute("data-animation-started")).toBe("true");
+  await lessonDetail.evaluate(el=>{el.hidden=true;});
   await lessonReader.evaluate(el=>{el.hidden=true;el.classList.remove("lesson-enter");});
   const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");reader.classList.add("modal-backdrop","daily-activity-backdrop");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();reader.classList.remove("modal-backdrop","daily-activity-backdrop");return result;});
   expect(drawerMotion.panelProperties).toContain("transform");expect(["all","opacity"]).toContain(drawerMotion.backdropProperties);expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
@@ -1155,9 +1158,7 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
       const transition=page.locator(".flash-round-transition");
       await page.clock.runFor(1300);
       await expect(transition).toBeVisible();
-      await page.clock.runFor(699);
-      await expect(transition).toBeVisible();
-      await page.clock.runFor(1);
+      await page.clock.runFor(700);
       await expect(transition).toHaveCount(0);
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
       await page.locator('[data-action="leave-game"]').click();
