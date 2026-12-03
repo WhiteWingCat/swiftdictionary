@@ -112,12 +112,12 @@ function showHub(){originalDeactivate?.();document.body.classList.remove("games-
 
 async function loadHub({resumeActive=true}={}){
  const requestSequence=++hubLoadSequence,accountId=activeUserId();
- if(activeDifficultyOverlay){activeDifficultyOverlay.remove();activeDifficultyOverlay=null;}
  if(!accountId){
+  if(activeDifficultyOverlay){activeDifficultyOverlay.remove();activeDifficultyOverlay=null;}
   state.overview=null;state.recent=[];state.session=null;state.question=null;state.feedback=null;
   state.busy=false;state.hubRefreshing=false;state.notice="";state.view="hub";state.pendingReplacementKeys.clear();hideSessionLoading();renderHub();return;
  }
- state.busy=true;state.hubRefreshing=true;state.notice="";renderHub();
+ state.busy=true;state.hubRefreshing=true;activeDifficultyOverlay?.__update?.();state.notice="";renderHub();
  try{
   const [o,r]=await Promise.all([call("get_my_games_overview"),call("get_my_games_recent",{p_limit:50})]);
   if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
@@ -136,7 +136,7 @@ async function loadHub({resumeActive=true}={}){
   if(activeUserId()!==accountId||requestSequence!==hubLoadSequence)return;
   state.notice=e.message||"Games could not be loaded.";state.view="hub";renderHub();
  }finally{
-  if(activeUserId()===accountId&&requestSequence===hubLoadSequence){state.hubRefreshing=false;state.busy=false;if(state.view==="educationtile")renderGame();else renderHub();}
+  if(activeUserId()===accountId&&requestSequence===hubLoadSequence){state.hubRefreshing=false;state.busy=false;activeDifficultyOverlay?.__update?.();if(state.view==="educationtile")renderGame();else renderHub();}
  }
 }
 function enterActiveSession(active){
@@ -231,20 +231,20 @@ function openDifficultyDialog(){
  const overlay=document.createElement("div");overlay.className="educationtile-overlay";
  const modes=[["beginner","Beginner","10 rounds"],["intermediate","Intermediate","15 rounds"],["advanced","Advanced","20 rounds"],["endless","Endless","Up to 100 rounds"]];
  let selectedIndex=Math.max(0,modes.findIndex(([id])=>id===state.mode));
- const allowance=Number(state.overview?.allowance?.remaining??0);
  overlay.innerHTML='<section class="educationtile-dialog educationtile-difficulty-dialog" role="dialog" aria-modal="true" aria-labelledby="educationtileDifficultyTitle"><p class="eyebrow">EDUCATIONTILE</p><h2 id="educationtileDifficultyTitle">Choose your difficulty</h2><p class="educationtile-difficulty-description">Select a challenge level. Click the difficulty to start.</p><div class="educationtile-difficulty-carousel"><button type="button" class="educationtile-difficulty-arrow" data-previous aria-label="Previous difficulty">&lt;</button><button type="button" class="educationtile-difficulty-choice" data-start-mode><strong></strong><small></small><span></span></button><button type="button" class="educationtile-difficulty-arrow" data-next aria-label="Next difficulty">&gt;</button></div><button type="button" class="games-action educationtile-difficulty-cancel" data-cancel>Cancel</button></section>';
  document.body.append(overlay);activeDifficultyOverlay=overlay;
  const choice=overlay.querySelector("[data-start-mode]"),previous=overlay.querySelector("[data-previous]"),next=overlay.querySelector("[data-next]");
  const update=()=>{
-  const [id,label,rounds]=modes[selectedIndex],ready=educationtileReady(id),enabled=ready&&allowance>0;
+  const [id,label,rounds]=modes[selectedIndex],ready=educationtileReady(id),allowance=Number(state.overview?.allowance?.remaining??0),enabled=ready&&allowance>0&&!state.busy&&!state.hubRefreshing;
   choice.querySelector("strong").textContent=label;choice.querySelector("small").textContent=rounds;
   choice.querySelector("span").textContent=!ready?"Not available for this language pair":allowance<=0?"Daily Games allowance reached":"Click to start";
   choice.disabled=!enabled;choice.setAttribute("aria-label",label+", "+rounds+(enabled?", start game":", unavailable"));
-  previous.disabled=selectedIndex===0;next.disabled=selectedIndex===modes.length-1;
+  previous.disabled=selectedIndex===0||state.busy||state.hubRefreshing;next.disabled=selectedIndex===modes.length-1||state.busy||state.hubRefreshing;
  };
+ activeDifficultyOverlay.__update=update;
  previous.addEventListener("click",()=>{if(selectedIndex>0){selectedIndex--;update();}});
  next.addEventListener("click",()=>{if(selectedIndex<modes.length-1){selectedIndex++;update();}});
- choice.addEventListener("click",()=>{if(state.busy)return;const mode=modes[selectedIndex][0];overlay.remove();activeDifficultyOverlay=null;state.mode=mode;void startGame(mode);});
+ choice.addEventListener("click",()=>{if(state.busy||state.hubRefreshing)return;const mode=modes[selectedIndex][0];overlay.remove();activeDifficultyOverlay=null;state.mode=mode;void startGame(mode);});
  overlay.querySelector("[data-cancel]").addEventListener("click",()=>{overlay.remove();activeDifficultyOverlay=null;});
  update();focusDialog(overlay,()=>overlay.querySelector("[data-cancel]")?.click());
 }
