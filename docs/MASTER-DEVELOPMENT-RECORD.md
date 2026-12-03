@@ -4176,3 +4176,9 @@ Workflow #637 is still running the earlier modal-portal commit. Workflow #638 (t
 The modal portal moves `#flashcardsApp` outside `#flashcardsPage`, so the legacy Flashcards event delegation attached to the page root would no longer receive app clicks, form submissions, course/collection changes or dictionary-search input. Updated the runtime to delegate click, submit, change and input events from `document.body` instead, covering both the legacy page and the body-level Games modal without duplicate listeners. Commit: `e6d806663b5781487d6c1accb301c2be7ee42442`.
 
 Workflow #640 is queued to test this correction together with the modal portal, restored CSS scope and selected-language refresh fixes. Workflow #637 is still running an earlier intermediate commit; preview remains withheld until a complete green run and matching Cloudflare Pages deployment are verified. No main merge, Production Pages deployment or Production Supabase operation. See docs/conversation-archive/2026-12-03-u3-3-flashcards-modal-hit-testing-and-course-refresh.md.
+
+
+
+### Games integration contract aligned with portal CSS scope — 2026-12-03
+
+After moving Flashcards base styles to support both the legacy page and body-level modal portal, the static Games integration test still required the old literal `#flashcardsPage .flash-game` selector. Updated that assertion to accept the new `:is(#flashcardsPage,.games-flashcards-dialog) .flash-game` scope while preserving the `max-width:980px` requirement. Commit: `90a25db919587a9dbafd244cefb0415f962ac6e2`. Workflow #641 is the next full validation run. No main merge, Production Pages deployment or Production Supabase operation.
