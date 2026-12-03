@@ -54,7 +54,6 @@ with candidates as (
   (('en','en'),('en','zh'),('en','ms'),('zh','en'),('zh','ms'),('ms','en'),('ms','zh'))
  and not exists(select 1 from private.educationtile_question_bank e where e.source_kind='quiz_reuse'
   and e.source_question_id=q.question_id and e.source_revision=q.revision
-  and e.learning_language_code=q.learning_language_code and e.translation_language_code=q.translation_language_code
   and coalesce(e.review_notes->>'authoring_batch','')<>'u33-et-expansion-0.3')
  and not exists(select 1 from private.educationtile_question_bank e where e.learning_language_code=q.learning_language_code
   and e.translation_language_code=q.translation_language_code and e.question_type='B' and e.difficulty=q.difficulty
