@@ -25,3 +25,6 @@ Workflow #639 is queued to validate the complete feature branch including the mo
 Further tracing found that Flashcards click, submit, change and input handlers were delegated from `#flashcardsPage`. Once the app is portalled into the Games modal under `document.body`, those events no longer bubble through `#flashcardsPage`; the legacy overlay-root click listener also does not cover the app's home controls. Commit `e6d806663b5781487d6c1accb301c2be7ee42442` moves Flashcards event delegation to `document.body`, so both the legacy page and modal portal receive the same interactions without duplicate root listeners.
 
 Workflow #640 is queued to validate this combined event-delegation change with the portal, CSS scope and selected-language refresh fixes.
+
+## Static contract updated for the new portal style scope
+The next CI attempt stopped before browser tests because the Games integration contract still expected the legacy literal selector `#flashcardsPage .flash-game`. The runtime now intentionally scopes styles to both the legacy page and portal using `:is(#flashcardsPage,.games-flashcards-dialog)`. Updated the contract assertion to accept either selector while retaining the required `max-width:980px` rule. Commit `90a25db919587a9dbafd244cefb0415f962ac6e2`. Workflow #641 validates this latest state.
