@@ -905,6 +905,10 @@ test("Weak Memory review indexes large Chinese and Malay card banks without bloc
     await page.locator('[data-action="close-review"]').first().click();
     await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
     await expect(page.locator("#gamesHub")).toBeVisible();
+    if(language==="zh"){
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+    }
   }
 });
 
@@ -1012,7 +1016,7 @@ test("Flashcards return action restores the Games hub and refreshes completed-se
   await page.clock.fastForward(2100);
   await expect(page.locator("#flashResultTitle")).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
-  await page.locator(".games-flashcards-close").click();
+  await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
