@@ -178,7 +178,8 @@ function renderHub(){
  const signedIn=!!activeUserId(),ready=educationtileReady(state.mode),canStart=!!state.session||(signedIn&&ready&&remaining>0);
  const readiness=state.overview?.educationtile||{};
  const previewOnly=readiness.preview_only===true;
- const previewCount=Number(readiness.preview_question_count||0);\n const recentPageSize=10,recentPageCount=Math.max(1,Math.ceil(state.recent.length/recentPageSize));\n state.recentPage=Math.max(0,Math.min(state.recentPage,recentPageCount-1));\n const recentVisible=state.recent.slice(state.recentPage*recentPageSize,(state.recentPage+1)*recentPageSize);
+ const previewCount=Number(readiness.preview_question_count||0);
+ const recentPageSize=10,recentPageCount=Math.max(1,Math.ceil(state.recent.length/recentPageSize));\n state.recentPage=Math.max(0,Math.min(state.recentPage,recentPageCount-1));\n const recentVisible=state.recent.slice(state.recentPage*recentPageSize,(state.recentPage+1)*recentPageSize);
  const readinessMessage=!signedIn?"Sign in to use Games and save your progress.":previewOnly
   ? ("This staging preview contains "+previewCount+" draft questions for the selected language pair. They are pending human review and are not approved for production.")
   : readiness.available===true
@@ -507,7 +508,8 @@ async function submitAnswer(){
   state.session.successful_rounds=result.successful_rounds;state.session.mistake_count=result.mistake_count;state.session.status=result.status;state.answerText="";state.answerChoice=null;state.answerBoolean=null;
   const tile=state.session.tiles.find(t=>Number(t.position)===Number(state.activePosition));
   if(tile){tile.state=result.is_correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=result.is_correct?new Date().toISOString():null;delete tile.question;delete tile.attempt_token;}
-  const correctOption=(q.options||[]).find(option=>String(option.text||"")===String(result.correct_answer||""));\n  state.feedback={is_correct:result.is_correct,correct_answer:result.correct_answer||"",correctAnswerTranslation:correctOption?.translation_text||"",explanation:q.explanation||"",translationExplanation:q.translation_explanation||""};state.focusTarget={type:"question"};renderGame();
+  const correctOption=(q.options||[]).find(option=>String(option.text||"")===String(result.correct_answer||""));
+  state.feedback={is_correct:result.is_correct,correct_answer:result.correct_answer||"",correctAnswerTranslation:correctOption?.translation_text||"",explanation:q.explanation||"",translationExplanation:q.translation_explanation||""};state.focusTarget={type:"question"};renderGame();
   await delay(ANSWER_REVEAL_MS);state.questionLeaving=true;if(state.view==="educationtile"&&!page.hidden)renderGame();await delay(QUESTION_EXIT_MS);state.questionLeaving=false;state.question=null;state.feedback=null;state.focusTarget={type:"firstTile"};if(state.view==="educationtile"&&!page.hidden)renderGame();
   if(result.status==="won"||result.status==="lost"){if(state.view==="educationtile"&&!page.hidden)await terminal(result.status);else{state.session=null;state.view="hub";state.busy=false;if(!page.hidden)void loadHub();}return;}
   if(result.is_correct)void resumePendingReplacement(state.session,tile,accountId);
