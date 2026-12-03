@@ -751,11 +751,19 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
       Date.now=window.__swiftOriginalDateNow;
       delete window.__swiftOriginalDateNow;
     });
-    if(game<2)await page.locator('[data-action="close-result"]').click();
+    if(game<2){
+      await page.locator('[data-action="close-result"]').click();
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+      await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
+    }
   }
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
   await page.locator('[data-action="close-result"]').click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
   await page.locator('[data-action="open-setup"][data-mode="word"]').click();
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
@@ -1035,7 +1043,7 @@ test("Flashcards return action restores the Games hub and refreshes completed-se
   });
   expect(completedUsage).toBeGreaterThan(0);
   await page.locator('[data-action="close-result"]').click();
-  await page.locator("#flashcardsBackToGames").click();
+  // Closing the result now returns directly to Games; the legacy page button stays hidden.
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
   await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
