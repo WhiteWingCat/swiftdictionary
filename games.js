@@ -179,7 +179,9 @@ function renderHub(){
  const readiness=state.overview?.educationtile||{};
  const previewOnly=readiness.preview_only===true;
  const previewCount=Number(readiness.preview_question_count||0);
- const recentPageSize=10,recentPageCount=Math.max(1,Math.ceil(state.recent.length/recentPageSize));\n state.recentPage=Math.max(0,Math.min(state.recentPage,recentPageCount-1));\n const recentVisible=state.recent.slice(state.recentPage*recentPageSize,(state.recentPage+1)*recentPageSize);
+ const recentPageSize=10,recentPageCount=Math.max(1,Math.ceil(state.recent.length/recentPageSize));
+ state.recentPage=Math.max(0,Math.min(state.recentPage,recentPageCount-1));
+ const recentVisible=state.recent.slice(state.recentPage*recentPageSize,(state.recentPage+1)*recentPageSize);
  const readinessMessage=!signedIn?"Sign in to use Games and save your progress.":previewOnly
   ? ("This staging preview contains "+previewCount+" draft questions for the selected language pair. They are pending human review and are not approved for production.")
   : readiness.available===true
