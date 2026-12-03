@@ -4214,3 +4214,9 @@ The desktop board-width regression was traced to the slide animation itself: `ed
 ### Flashcards selector helper adapted to modal portal — 2026-12-03
 
 The body-level Games modal moves `#flashcardsApp` outside `#flashcardsPage`, so the original default `$` helper could no longer find the app or its child controls when it searched only within the page root. Updated the helper to resolve the current `#flashcardsApp` first (including the root element itself), then fall back to the legacy page root; explicit scopes are unchanged. Commit: `66d32f371e919184e2f1fa92f4a2f0886949cbab`. Workflow #648 validates this portal-aware selector behaviour.
+
+
+
+### Games and U3.2 browser suites green — 2026-12-03
+
+Workflow #645 (feature commit `70eb67d8500553cb007ad4699b9366f98a25be05`) passed the full 9-test Games hub browser suite and 15-test U3.2 feature-lifecycle regression. This is the first green result after the Games Flashcards modal portal, body-level event delegation, restored Flashcards CSS scope, separated modal backdrop, and corrected course-language variable scopes. The complete 41-test existing Flashcards browser suite is now running. Workflow #648 is queued with the portal-aware selector helper and EducationTile board slide scale removal. No preview handover until all suites and the exact Pages deployment are verified.
