@@ -758,8 +758,8 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
       await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
     }
   }
-  await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
-  await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
+  // The allowance warning is raised when the player attempts to start another game,
+  // not merely when the third completed result is displayed.
   await page.locator('[data-action="close-result"]').click();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
