@@ -870,6 +870,15 @@
         await delay(duration);
       }
     };
+    const animateHold=async(duration)=>{
+      if(typeof overlay.animate==="function"){
+        const animation=overlay.animate([{opacity:1},{opacity:1}],{duration,easing:"linear",fill:"forwards"});
+        state.roundTransitionAnimation=animation;
+        try{await animation.finished;}catch(_){}
+        if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
+        animation.cancel();
+      }else await delay(duration);
+    };
     const entranceFrames=reduced
       ?[{opacity:0},{opacity:1}]
       :[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}];
@@ -888,7 +897,7 @@
       if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
       overlay.style.setProperty("transition","none","important");
       overlay.dataset.phase="holding";
-      await delay(holdDuration);
+      await animateHold(holdDuration);
       if(!state.game||state.ending)return;
       overlay.style.setProperty("transition",`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4), filter ${exitDuration}ms linear`,"important");
       overlay.dataset.phase="exiting";
