@@ -163,3 +163,11 @@ The owner reported that both requested animation issues remained in the c926e34 
 - Flashcards fake-clock coverage now checks transition opacity during the hold and confirms feedback remains visible until the transition finishes. Static runtime checks were updated to assert the sequential timing implementation.
 
 Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pages preview: https://d12f5f17.swiftdictionary.pages.dev/ (branch preview: https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Cloudflare build-routing guard and architecture/content static checks passed. Full Chromium and targeted browser workflows are still running at the time of this note. No merge, Production Supabase operation, or Production Pages deployment has occurred.
+
+
+## U3.3.1 verification hardening after owner follow-up — 2026-12-04
+
+- Replaced the flaky Flashcards transition-removal MutationObserver measurement with a timestamp recorded on the actual .flash-round-transition node and a direct wait for that node to detach. This makes the browser test measure the real 2,000 ms transition lifetime instead of depending on observer bookkeeping during modal DOM updates.
+- Bumped the lazy-loaded Flashcards runtime cache revision to 3.2.1-p35 in js/core/feature-loader.js and build.sh, and aligned the associated static regression expectations. This prevents clients from retaining the previous runtime after the transition implementation changed.
+- Strengthened the desktop EducationTile close regression to sample the board and all nine original tile nodes on every animation frame from feedback through question-panel removal. Added the same continuous frame sampling to the narrow mobile viewport test. Every sample checks node identity, visible non-zero geometry, and effective opacity above 0.9.
+- Feature head at this documentation update: 6c98772cc711c277e51d1026d39a4de05831212f. Cloudflare build-routing guard passed. The new Flashcards Chromium and targeted/full browser runs are still in progress; no cross-device pass is claimed until their results are inspected. PR #30 remains draft/open and unmerged; Production Supabase, main, and Production Pages remain untouched.
