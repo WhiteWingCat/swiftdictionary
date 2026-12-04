@@ -29,3 +29,12 @@ On tested application source commit `76ecca451523e8e02f3ccb27ac263a8788e4cedb`:
 - Cloudflare Pages preview passed. Legacy Workers Builds check is retired and not the production deployment path.
 
 New commits for production migration and release documentation trigger fresh PR checks. Merge only after the current PR-head checks finish and mergeability is reconfirmed. After merge, verify production Pages deployment and perform live-site smoke checks.
+
+
+### Merge completed — 2026-12-04
+
+PR #29 was successfully merged into `main` at merge commit `43af157ebcf0ea53ecaa252430037d678f0715ed` (2026-12-04 05:12:21 UTC). GitHub confirms `main` points to that merge commit. README, `data/release-notes.json` (3.3.0), `release-notes.js` cache revision and the production migration source are present on `main`. README was then updated on `main` at commit `798ea35a8daeaa6acf89a3cd645cc4b7e0836e47` to record the merge.
+
+The final feature-branch Cloudflare Pages preview deployed successfully for commit `f441a70210322b956749bc3e1904df58e2699459` at `https://4d7e254e.swiftdictionary.pages.dev`. The GitHub connector does not expose the Cloudflare Pages Production deployment status, and the public-site fetch from this session was inaccessible; therefore do not claim the production Pages deployment/live-site smoke test passed until it is independently verified in Cloudflare Pages or a browser. The obsolete Workers Builds check for `swiftdictionary-testing` remains unrelated and retired.
+
+At merge time the latest PR-head CI batch had passed EducationTile content validation, Cloudflare routing guard, English dictionary QA, Chinese dictionary checks, ACL drift regression and PostgreSQL migration/allowance/Auth compatibility. Flashcards' static/runtime job passed; the Flashcards browser job and full architecture/targeted browser/Lighthouse runs were still active. Recheck the latest run conclusions and main-branch build before closing this release record. Production Supabase migration version `20261204050443` is already applied and the read-only production EducationTile backend foundation test passed.
