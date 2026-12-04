@@ -990,10 +990,35 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await page.evaluate(()=>{
     window.__educationTileBoardNodes=[...document.querySelectorAll(".educationtile-tile")];
     window.__educationTileAnimationCount=window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").length;
+    window.__educationTileCloseSamples=[];
+    window.__educationTileCloseSampling=true;
+    const sample=()=>{
+      if(!window.__educationTileCloseSampling)return;
+      const live=[...document.querySelectorAll(".educationtile-tile")];
+      const frame=document.querySelector(".educationtile-board-frame");
+      const visible=live.length===9&&live.every(tile=>{
+        const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);
+        return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;
+      });
+      window.__educationTileCloseSamples.push({
+        sameNodes:live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]),
+        visible,
+        frameVisible:!!frame&&frame.getBoundingClientRect().width>0&&frame.getBoundingClientRect().height>0
+      });
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
   });
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
   await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});
+  await page.evaluate(()=>{window.__educationTileCloseSampling=false;});
+  const sampledClose=await page.evaluate(()=>({
+    frameCount:window.__educationTileCloseSamples.length,
+    invalidFrames:window.__educationTileCloseSamples.filter(frame=>!frame.sameNodes||!frame.visible||!frame.frameVisible)
+  }));
+  expect(sampledClose.frameCount).toBeGreaterThan(20);
+  expect(sampledClose.invalidFrames).toEqual([]);
   await expect.poll(()=>page.evaluate(()=>{
     const live=[...document.querySelectorAll(".educationtile-tile")];
     return live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]);
@@ -1064,8 +1089,28 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(afterSelection);
  // This is the narrow mobile viewport. Verify the same nine live tile nodes
  // survive the automatic feedback close and remain visible throughout it.
- await page.evaluate(()=>{window.__mobileEducationTileNodes=[...document.querySelectorAll(".educationtile-tile")];});
+ await page.evaluate(()=>{
+  window.__mobileEducationTileNodes=[...document.querySelectorAll(".educationtile-tile")];
+  window.__mobileEducationTileCloseSamples=[];
+  window.__mobileEducationTileCloseSampling=true;
+  const sample=()=>{
+   if(!window.__mobileEducationTileCloseSampling)return;
+   const live=[...document.querySelectorAll(".educationtile-tile")],frame=document.querySelector(".educationtile-board-frame");
+   const visible=live.length===9&&live.every(tile=>{const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;});
+   window.__mobileEducationTileCloseSamples.push({
+    sameNodes:live.length===9&&live.every((tile,index)=>tile===window.__mobileEducationTileNodes[index]),
+    visible,
+    frameVisible:!!frame&&frame.getBoundingClientRect().width>0&&frame.getBoundingClientRect().height>0
+   });
+   requestAnimationFrame(sample);
+  };
+  requestAnimationFrame(sample);
+ });
  await waitForAnswerReveal(page);
+ await page.evaluate(()=>{window.__mobileEducationTileCloseSampling=false;});
+ const mobileSamples=await page.evaluate(()=>({frameCount:window.__mobileEducationTileCloseSamples.length,invalidFrames:window.__mobileEducationTileCloseSamples.filter(frame=>!frame.sameNodes||!frame.visible||!frame.frameVisible)}));
+ expect(mobileSamples.frameCount).toBeGreaterThan(20);
+ expect(mobileSamples.invalidFrames).toEqual([]);
  const mobileClose=await page.evaluate(()=>({
    sameNodes:[...document.querySelectorAll(".educationtile-tile")].length===9&&[...document.querySelectorAll(".educationtile-tile")].every((tile,index)=>tile===window.__mobileEducationTileNodes[index]),
    visible:[...document.querySelectorAll(".educationtile-tile")].every(tile=>{const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;}),
