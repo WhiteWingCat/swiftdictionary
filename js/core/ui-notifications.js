@@ -14,7 +14,7 @@
           #swiftDictionaryToast[data-kind="success"]{border-color:#47785f;background:#1d342a}
           #swiftDictionaryToast[data-kind="warning"]{border-color:#8a7443;background:#3a3020}
           #swiftDictionaryToast.is-visible{opacity:1;transform:translate(-50%,0)}
-          @media(prefers-reduced-motion:reduce){#swiftDictionaryToast{transition:none}}
+          @media(prefers-reduced-motion:reduce){#swiftDictionaryToast{transition-duration:.16s!important}}
         `;
         document.head.appendChild(style);
       }
