@@ -557,7 +557,7 @@
     `;
     node.textContent += `
       @media(prefers-reduced-motion:reduce){
-        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation-duration:.16s!important;transition-duration:.16s!important;scroll-behavior:auto!important}
       }
     `;
     document.head.appendChild(node);
