@@ -183,7 +183,7 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 
 ## U3.3.1 Recall hold and mobile-test correction — 2026-12-04
 
-- The dedicated Chromium Flashcards run exposed that the WAAPI hold segment used identical opacity keyframes (1 to 1), which could leave the animation's finished promise pending in Chromium. The hold now uses a distinct but visually imperceptible opacity endpoint (1 to 0.999999), retaining a fully visible overlay while ensuring the animation has an actual finite effect.
+- The dedicated Chromium Flashcards run exposed that the WAAPI hold segment used identical opacity keyframes (1 to 1), which could leave the animation's finished promise pending in Chromium. The hold now uses a distinct, subtle opacity endpoint (1 to 0.999) with a duration-plus-100 ms watchdog fallback, retaining a fully visible overlay while ensuring the animation has an actual finite effect.
 - The mobile Flashcards test initially failed before gameplay because it resized the page before using a navigation control hidden by the mobile layout. It now opens the Games/Flashcards interface first, then switches to a 390 px viewport before starting Recall.
 - Updated all known Flashcards cache references to 3.2.1-p40 in the feature loader, Pages build script, Cloudflare routing guard, and static regression checks. Cloudflare build-routing validation passed; full browser verification for the latest feature head remains pending.
 - No production or main-branch changes have been made.
