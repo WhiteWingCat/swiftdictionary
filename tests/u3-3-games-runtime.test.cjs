@@ -32,11 +32,11 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p27",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p28",\s*"games\.js\?v=3\.3.0-p56"\]\)/);
   assert.match(html, /feature-loader\.js\?v=3\.2\.1-p59/);
   assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p59/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p27/);
-  assert.match(buildScript, /games\[.\]js[\s\S]*p54/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p28/);
+  assert.match(buildScript, /games\[.\]js[\s\S]*p56/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -564,7 +564,7 @@ test("Flash Recall uses one fixed two-second between-round interval for every co
  assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
- assert.ok(flashcards.indexOf("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)")<flashcards.indexOf("async function playRoundTransition(updateRound)"),"the five-second feedback timer must finish before the transition function is invoked");
+ assert.ok(flashcards.indexOf("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)")<flashcards.indexOf("async function showMemory()") && flashcards.indexOf("async function showMemory()")<flashcards.indexOf("await playRoundTransition(prepareRound)"),"the feedback timer must complete before showMemory prepares and starts the separate transition");
 });
 
 test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
