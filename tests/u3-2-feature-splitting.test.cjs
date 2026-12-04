@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 test("the landing page loads the feature loader but not inactive feature runtimes", () => {
   const html = read("index.html");
   assert.match(html, /js\/core\/content-loader\.js\?v=3\.2\.0-p2/);
-  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.1-p58/);
+  assert.match(html, /js\/core\/feature-loader\.js\?v=3\.2\.1-p59/);
   assert.doesNotMatch(html, /<script[^>]+src=["']data\//i);
   assert.doesNotMatch(html, /legacy-content-bootstrap|SWIFT_LEGACY_CONTENT_DATA|content-packages-ready/);
   assert.match(read("js/core/content-loader.js"), /data\/languages\/english-dictionary\.js/);
