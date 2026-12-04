@@ -202,6 +202,11 @@ async function openQuiz(page, session) {
 
 async function openGamesFlashcards(page) {
   await page.goto("/#flashcards");
+  // A restored authenticated session can briefly cover the Games intro with
+  // the account-preparation overlay. Wait for that transient layer to clear
+  // before attempting to dismiss the intro or interact with the Games hub.
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:30000});
+  await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards")),{timeout:20000}).toBe(true);
   const intro=page.locator("#learningIntroBackdrop");
   if(await intro.isVisible().catch(()=>false)){
     await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
