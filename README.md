@@ -377,3 +377,11 @@ The owner has completed staging-preview testing; no further preview is required.
 - Dictionary expanded word details now slide out on close, matching the existing slide-in entrance. The closing backdrop remains mounted until the exit animation completes, and reopening cancels the pending cleanup.
 - Updated lazy-loaded asset revisions for the changed Games and Flashcards scripts.
 - Source changes committed to `fix/u3.3.1-cross-device-animation-audit`. Runtime/browser verification and Cloudflare Pages preview are still pending; no cross-device pass is claimed.
+
+
+### U3.3.1 owner follow-up — EducationTile board visibility and Recall timing
+
+- Corrected the EducationTile tile entrance class so it is applied only when the question panel opens. Closing the panel now leaves every tile visible and animates only the board's layout return; this addresses the blank-board interval shown in the owner's 2026-12-04 screenshot.
+- Confirmed Recall's timing sequence in source: the feedback phase lasts 5,000 ms before `playRoundTransition` is invoked; the separate transition deadline is 7,000 ms from answer submission, leaving a full 2,000 ms transition after feedback. The overlay enters only after the feedback phase and the next round is updated beneath the transition overlay.
+- Bumped the Games lazy-loaded asset revision to `3.3.0-p56`.
+- Source-level review only; fresh preview deployment and owner browser verification remain pending. No release readiness is claimed.
