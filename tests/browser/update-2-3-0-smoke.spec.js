@@ -70,6 +70,34 @@ test("dictionary loads and remains usable in signed-out mode", async ({ page }) 
   await expect(page.locator(".word-card").filter({ hasText: /^hello$/i })).toBeVisible();
 });
 
+test("Dictionary filter panel animates open on desktop and mobile with reduced motion", async ({ page }) => {
+  await page.setViewportSize({width:1280,height:800});
+  await page.addInitScript(() => {
+    window.__dictionaryFilterAnimations=[];
+    document.addEventListener("animationstart",event=>{
+      if(event.animationName==="dictionaryFilterExpand")window.__dictionaryFilterAnimations.push(window.innerWidth);
+    },true);
+  });
+  await page.goto("/");
+  const button=page.locator("#openDictionaryFilters");
+  const panel=page.locator("#dictionaryFiltersPanel");
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(panel).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryFilterAnimations.length)).toBe(1);
+
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await button.click();
+  await expect(panel).toBeHidden();
+  await button.click();
+  await expect(panel).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryFilterAnimations.length)).toBe(2);
+  const widths=await page.evaluate(()=>window.__dictionaryFilterAnimations);
+  expect(widths[0]).toBeGreaterThan(760);
+  expect(widths[1]).toBe(390);
+});
+
 test("signed-in lesson library renders and difficulty tabs switch independently", async ({ page }) => {
   await installDailyLearningMock(page, "lesson-library-user");
   await page.goto("/");
@@ -1517,6 +1545,11 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   const userId = "dashboard-favorite-details-user";
   await installDailyLearningMock(page, userId);
   await page.goto("/");
+  await page.evaluate(()=>{
+    window.__dictionaryModalAnimations=[];
+    const modal=document.querySelector("#modalBackdrop .modal");
+    modal?.addEventListener("animationstart",event=>window.__dictionaryModalAnimations.push(event.animationName));
+  });
   await page.evaluate(userId => {
     const state = window.__swiftDailyMock;
     state.tables.profiles = [{ user_id:userId, display_name:"Favorite Learner", avatar_icon:"🐦" }];
@@ -1535,13 +1568,18 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect(page.locator("#dictionaryPage")).toBeHidden();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryModalAnimations.includes("slide-in"))).toBe(true);
   await expect(page.locator("#modalWord")).toHaveText("hello");
   await expect(page.locator("#previousButton")).toBeHidden();
   await expect(page.locator("#nextButton")).toBeHidden();
   await page.locator("#closeButton").click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/closing/);
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryModalAnimations.includes("slide-out"))).toBe(true);
+  await expect(page.locator("#modalBackdrop")).toBeVisible();
   await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
   await expect(page.locator("#profilePage")).toBeVisible();
 
+  await page.setViewportSize({width:390,height:844});
   await page.locator("#favoriteChineseGrid").locator("xpath=..").locator("summary").click();
   await page.locator('#favoriteChineseGrid button[aria-label="Open saved word 你"]').click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -1550,6 +1588,10 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#modalWord")).toHaveText("你");
   await expect(page.locator("#modalPhonetic")).toContainText("Pinyin:");
   await page.locator("#closeButton").click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/closing/);
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryModalAnimations.filter(name=>name==="slide-out").length)).toBe(2);
+  await expect.poll(()=>page.locator("#modalBackdrop").evaluate(el=>!el.classList.contains("closing")),{timeout:1000}).toBe(true);
+  await expect(page.locator("#modalBackdrop")).toBeHidden();
   await expect(page.locator("#profilePage")).toBeVisible();
 });
 
