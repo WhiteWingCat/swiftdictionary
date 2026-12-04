@@ -411,6 +411,17 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
 
 test("Word Recall shows full five-second answer feedback followed by a separate two-second transition",async({page})=>{
   test.setTimeout(45000);
+  await page.addInitScript(()=>{
+    window.__flashTransitionTimes={started:null,removed:null};
+    let wasPresent=false;
+    const observer=new MutationObserver(()=>{
+      const present=!!document.querySelector(".flash-round-transition");
+      if(present&&!wasPresent)window.__flashTransitionTimes.started=performance.now();
+      if(!present&&wasPresent)window.__flashTransitionTimes.removed=performance.now();
+      wasPresent=present;
+    });
+    observer.observe(document,{childList:true,subtree:true});
+  });
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
   await expect(page.locator("#flashOptions .flash-option")).toHaveCount(4);
@@ -428,15 +439,18 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashMemory")).not.toHaveClass(/is-blurred/);
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
-  await page.waitForTimeout(4800);
-  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
-  await page.waitForTimeout(400);
-  await expect(page.locator(".flash-round-transition")).toBeVisible();
-  await page.waitForTimeout(1800);
-  await expect(page.locator(".flash-round-transition")).toBeVisible();
-  await page.waitForTimeout(250);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
+  const feedbackStartedAt=await page.evaluate(()=>performance.now());
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:6000});
+  await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.started)).not.toBeNull();
+  const transitionStartedAt=await page.evaluate(()=>window.__flashTransitionTimes.started);
+  expect(transitionStartedAt-feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(transitionStartedAt-feedbackStartedAt).toBeLessThan(5500);
+  await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.removed),{timeout:3000}).not.toBeNull();
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionTimes.removed);
+  expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(2500);
+  await expect(transition).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
