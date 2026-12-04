@@ -409,7 +409,7 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
   await expect(page.locator('[data-action="begin-game"]')).toBeVisible();
 });
 
-test("Word Recall hides answers during memory, reveals answer phase, and advances after the fixed two-second interval",async({page})=>{
+test("Word Recall shows full five-second answer feedback followed by a separate two-second transition",async({page})=>{
   test.setTimeout(45000);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
@@ -428,14 +428,22 @@ test("Word Recall hides answers during memory, reveals answer phase, and advance
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashMemory")).not.toHaveClass(/is-blurred/);
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
-  await page.waitForTimeout(2100);
+  await page.waitForTimeout(4800);
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
+  await page.waitForTimeout(400);
+  await expect(page.locator(".flash-round-transition")).toBeVisible();
+  await page.waitForTimeout(1800);
+  await expect(page.locator(".flash-round-transition")).toBeVisible();
+  await page.waitForTimeout(250);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
-test("Answer now skips memory and the fixed two-second interval automatically advances to another unique round",async({page})=>{
+test("Answer now skips memory, then waits five seconds of feedback and a separate two-second transition",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
@@ -451,6 +459,11 @@ test("Answer now skips memory and the fixed two-second interval automatically ad
   await expect(action).toHaveText("Next round…");
   await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await page.clock.runFor(4999);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await page.clock.runFor(1);
+  await expect(page.locator(".flash-round-transition")).toBeVisible();
   await page.clock.runFor(2000);
   await expect(page.locator(".flash-round-transition")).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
@@ -1129,7 +1142,7 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
 
-test("Every course and recall mode keeps the same fixed two-second inter-round interval",async({page})=>{
+test("Every course and recall mode keeps five seconds of feedback plus a separate two-second transition",async({page})=>{
   test.setTimeout(180000);
   await page.clock.install();
   await openMockFlashcards(page);
@@ -1156,10 +1169,13 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
       await page.locator("#flashOptions .flash-option").first().click();
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
-      await page.clock.runFor(1300);
+      await page.clock.runFor(4999);
+      await expect(transition,course+" "+mode+" must not begin its transition during the five-second feedback phase").toHaveCount(0);
+      await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+      await page.clock.runFor(1);
       await expect(transition).toBeVisible();
-      await page.clock.runFor(500);
-      await expect(transition,course+" "+mode+" must retain the transition through the 1.8-second mark").toBeVisible();
+      await page.clock.runFor(1800);
+      await expect(transition,course+" "+mode+" must retain its separate transition through the 1.8-second mark").toBeVisible();
       await page.clock.runFor(200);
       await expect(transition).toHaveCount(0);
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
@@ -1173,7 +1189,7 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
   }
 });
 
-test("Automatic Flashcards round progression uses a fixed two-second gap and retains its fade animation",async({page})=>{
+test("Automatic Flashcards progression waits five seconds before its separate two-second fade transition",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
@@ -1183,12 +1199,15 @@ test("Automatic Flashcards round progression uses a fixed two-second gap and ret
   await expect(page.locator("#flashPhaseAction")).toBeDisabled();
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await page.clock.runFor(1300);
+  await page.clock.runFor(4999);
+  await expect(transition).toHaveCount(0);
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await page.clock.runFor(1);
   await expect(transition).toBeVisible();
   await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
-  await page.clock.runFor(700);
+  await page.clock.runFor(2000);
   await expect(transition).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
@@ -1247,14 +1266,14 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 });
 
 
-test("Flashcards keeps the fixed round interval while respecting reduced-motion preferences",async({page})=>{
+test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
-  await page.clock.runFor(1300);
+  await page.clock.runFor(5000);
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible();
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
@@ -1266,9 +1285,9 @@ test("Flashcards keeps the fixed round interval while respecting reduced-motion 
     const result={animationName:getComputedStyle(text).animationName,transitionDuration:getComputedStyle(document.querySelector(".flash-option")).transitionDuration};
     backdrop.remove();return result;
   });
-  expect(styles.animationName).toBe("none");
-  expect(styles.transitionDuration).toBe("0s");
-  await page.clock.runFor(700);
+  expect(styles.animationName).not.toBe("none");
+  expect(styles.transitionDuration).toBe("0.16s");
+  await page.clock.runFor(2000);
   await expect(transition).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
 });
