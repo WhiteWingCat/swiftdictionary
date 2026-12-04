@@ -131,8 +131,9 @@ test("repeated feature navigation ensures newly selected course content without 
   const harness = createHarness();
   const first = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
   await finishScripts(harness, [
+    "permanent-lesson-confirmation.js?v=2.8.0-r1",
     "quiz-typing-practice.js?v=3.1.0-p6",
-    "quiz.js?v=3.2.1-p3"
+    "quiz.js?v=3.2.1-p4"
   ]);
   await first;
 
