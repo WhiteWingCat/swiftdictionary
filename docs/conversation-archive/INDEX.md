@@ -1,0 +1,14 @@
+# SwiftDictionary conversation archive index
+
+This index lists the most recent development-session records. The Master Development Record remains the source of truth for standing rules and current project status.
+
+## 2026-12-04
+
+- [U3.3.1 cross-device animation reliability audit](2026-12-04-u3-3-1-cross-device-animation-audit.md) — owner feedback, EducationTile board visibility, strict Recall feedback/transition separation, desktop/mobile audit scope, current implementation and verification checkpoint.
+- [U3.3 EducationTile production question-bank release](2026-12-04-u3-3-educationtile-question-bank-production-release.md) — owner-authorized Production promotion and database verification for the approved 2,160-question bank.
+- [U3.3 production migration and merge](2026-12-04-u3-3-production-migration-and-merge.md) — production migration sequence and PR #29 merge record.
+- [U3.3 follow-up polish, Recall timing and animation audit](2026-12-04-u3-3-follow-up-polish-recall-timing-and-animation-audit.md) — earlier Recall timing, site-wide animation audit and final U3.3 regression evidence.
+
+## 2026-11-14
+
+Earlier 2.3.x activity, allowance, Dashboard and account-data archives are retained in this directory. Use the repository history for the complete archive sequence.
