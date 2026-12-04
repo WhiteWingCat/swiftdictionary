@@ -1335,11 +1335,13 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   const reducedMotionStyles=await transition.evaluate(el=>({
     transitionProperty:getComputedStyle(el).transitionProperty,
     transitionDuration:getComputedStyle(el).transitionDuration,
-    transform:getComputedStyle(el).transform
+    transform:getComputedStyle(el).transform,
+    timelineDuration:el.getAnimations()[0]?.effect?.getTiming().duration
   }));
   expect(reducedMotionStyles.transitionProperty).toBe("opacity");
   expect(reducedMotionStyles.transitionDuration).toBe("0.16s");
   expect(reducedMotionStyles.transform).toBe("none");
+  expect(reducedMotionStyles.timelineDuration).toBe(2000);
   const styles=await page.evaluate(()=>{
     const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
     const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
