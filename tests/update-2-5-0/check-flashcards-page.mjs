@@ -31,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.1-p37')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.2.1-p38')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
 if(/Flashcards are being prepared|Flashcards will become available/.test(html))throw new Error("Outdated Coming Soon copy remains.");
@@ -63,10 +63,13 @@ for(const [needle,label] of [
   ["Your game results","End-of-game results prompt"],
   ["const ROUND_FEEDBACK_MS = 5000","Full five-second answer feedback period"],
   ["const ROUND_TRANSITION_MS = 2000","Separate two-second transition period"],
-  ["const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS","Transition entrance occupies the first 240 ms of the timeline"],
-  ["const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS","Transition hold remains fully visible until the final 460 ms"],
-  ["animation=overlay.animate(frames,{duration:ROUND_TRANSITION_MS,easing:\"linear\",fill:\"both\"})","The full transition uses one two-second animation timeline"],
-  ["await animation.finished.catch(()=>{})","The next round waits for the full transition animation to finish"],
+  ["const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration)","Entrance and exit are separate from the fully visible hold"],
+  ["await animateSegment(entranceFrames,entranceDuration","The transition entrance completes before the hold"],
+  ['overlay.style.opacity="1"',"The transition is forced fully opaque during the hold"],
+  ['overlay.dataset.phase="holding"',"The transition exposes an explicit holding phase"],
+  ["await delay(holdDuration)","The full hold completes before the exit"],
+  ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
+  ["await animateSegment(exitFrames,exitDuration","The exit completes before the next round starts"],
   ["if(state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
   ["setTimeout(showMemory,ROUND_FEEDBACK_MS)","Next round begins only after the full feedback period"],
   ["flashMemoryGauge","Memory gauge"],
@@ -90,7 +93,7 @@ if(!malayRuntime.includes("flashcard_sessions_learning_language_code_check")||!m
 if(!malayRuntime.includes("v_learning not in ('en','zh','ms')")||!malayRuntime.includes("v_translation not in ('en','zh','ms')"))throw new Error("Malay Flashcard server-side session language validation is missing.");
 if(!malayRuntime.includes("values(v_user,p_mode,p_difficulty,p_duration_seconds,v_learning,v_translation)"))throw new Error("Malay Flashcard sessions do not snapshot the authenticated language pair.");
 if(!html.includes('flashcard:maximum=>')||!html.includes('rpc("get_my_flashcard_allowance")')||!html.includes('rpc("get_my_quiz_availability")'))throw new Error("Profile progress/allowance integration is missing.");
-if(!contentLoader.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!featureLoader.includes('flashcards.js?v=3.2.1-p37'))throw new Error("Chinese Flashcard content or the lazy Flashcards runtime is not registered.");
+if(!contentLoader.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!featureLoader.includes('flashcards.js?v=3.2.1-p38'))throw new Error("Chinese Flashcard content or the lazy Flashcards runtime is not registered.");
 if(!flashcards.includes("reviewListLimit:40")||!flashcards.includes("visibleItems=items.slice(0,Math.max(40,state.reviewListLimit||40))")||!flashcards.includes('data-action="review-load-more"')||!flashcards.includes('state.reviewListLimit=Math.max(40,state.reviewListLimit||40)+40'))throw new Error("Weak Memory must render in bounded batches and preserve responsiveness for large review histories.");
 if(!flashcards.includes("function reviewItemsForMode(mode)")||!flashcards.includes("reviewItemsByModeCache.get(mode)||[]"))throw new Error("Weak Memory must reuse mode-indexed review items instead of rescanning the full history on every interaction.");
 if(!flashcards.includes("allowDictionaryFallback:false")||!flashcards.includes("reviewItemsForMode(state.reviewMode).find"))throw new Error("Weak Memory detail rendering must avoid synchronous Malay gloss fallback scans and reuse the cached mode list.");
