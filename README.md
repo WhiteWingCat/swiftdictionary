@@ -416,3 +416,10 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - Browser tests now compare the transition's actual start timestamp against the feedback start timestamp and assert phase durations and opacity, rather than depending on exact-boundary sleeps or animation internals. Flashcards cache revision is 3.2.1-p42.
 - The mobile EducationTile close test still needs diagnosis: the prior run retained all nine exact tile nodes and the board frame, but the effective visibility check failed during the close interval. Added per-tile/ancestor computed-style and geometry diagnostics; no EducationTile fix or cross-device pass is claimed until those diagnostics are inspected.
 - Cloudflare build-routing validation passed on feature head c68d771d75889127e0dd38753760f8d3421a3b29. Full Chromium, targeted browser, and dedicated Flashcards checks remain pending/in progress. PR #30 remains open and unmerged; Production Supabase, main, and Production Pages remain untouched.
+
+
+## U3.3.1 Recall exit follow-up — 2026-12-04
+
+- Chromium confirmed the CSS-phase transition reached its hold but could remain mounted after entering exit because the exit style application depended on a requestAnimationFrame callback. Replaced that boundary with a short 16 ms task boundary before applying the exit styles. The exit itself still has its own configured duration; browser verification is pending.
+- Bumped the Flashcards runtime cache key to 3.2.1-p43 and aligned the feature loader, Pages build script, Cloudflare routing guard, and static test expectations.
+- The last dedicated Flashcards browser run failed five tests at overlay removal; this is being treated as an unresolved runtime defect. The mobile EducationTile visibility diagnostics are also still pending. No fix is being called complete until the next real-browser run passes.
