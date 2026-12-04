@@ -1,8 +1,4 @@
--- Production-safe U3.3 EducationTile/Games foundation.
-
--- This migration intentionally contains no EducationTile preview pack rows.
-
--- Only human-reviewed questions can be published as status='approved'.
+-- Production-safe U3.3 foundation. No preview content seeded.
 
 create table if not exists private.educationtile_question_bank (
   question_id text not null,
