@@ -25,7 +25,12 @@ Applied Production verification migration:
 - Version: `20261204052734`.
 - Name: `u33_educationtile_question_bank_content_release_verification`.
 - The migration asserts the final 2,160-row/9-pair distribution and approved-state invariants, and raises an exception if any pair fails.
-- Important implementation note: the question payload itself was transferred through three direct, bounded SQL data-import batches; the ledger migration is the post-import assertion, not a self-contained payload-seeding migration. This distinction is retained for audit accuracy.
+- The initial Production payload transfer was performed through three bounded direct SQL batches. To make future deployments reproducible, the complete payload was subsequently committed to `main` as three idempotent SQL migrations, one per learning course (720 rows each):
+  - `supabase/migrations/20261204053154_u33_educationtile_approved_content_en.sql`
+  - `supabase/migrations/20261204053200_u33_educationtile_approved_content_ms.sql`
+  - `supabase/migrations/20261204053205_u33_educationtile_approved_content_zh.sql`
+- All three migrations were applied successfully to Production after commit. They compare any existing same-ID/revision rows against the source payload (excluding only intentionally changed release metadata), abort on content conflicts, insert only missing rows, and validate 240 approved questions in each of their three language pairs. This means the migrations no-op for the already imported matching Production rows while providing complete payloads for future clean environments.
+- Exact Production ledger versions match the committed migration filenames: `20261204053154`, `20261204053200`, `20261204053205`. The separate release assertion migration `20261204052734` remains in the ledger.
 
 ## Verification evidence
 Production read-only queries confirmed:
@@ -44,4 +49,6 @@ The authenticated, user-scoped Production overview/gameplay RPC and a real brows
 - Main branch after U3.3 merge: `f87503dcf400855d4ca5a2ccd674e6acc1629298`.
 - U3.3 PR #29 merge commit: `43af157ebcf0ea53ecaa252430037d678f0715ed`.
 - Production content-release verification migration: `20261204052734`.
+- Production payload migrations: `20261204053154`, `20261204053200`, `20261204053205` (matching SQL source files committed to `main`).
+- Main README updated; main HEAD after migration-source/README changes: `5ad56679fa3d27d90c2011091f0728665c958a04`.
 - Documentation updates for this session are on `docs/master-development-record` only.
