@@ -4530,3 +4530,11 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - A subsequent targeted regression exposed one remaining stale p41 literal inside an escaped regular expression in tests/u3-3-games-runtime.test.cjs. Corrected it to p42; the feature-loader test, Games runtime test, Cloudflare routing guard, Flashcards static page check, and account-deletion static cache assertion now all target the current Flashcards runtime revision.
 - On feature head 0f11b4f65e94896bd0988cef18d78a3214993fc2, the Cloudflare build-routing guard passed, and the architecture/content static-test step passed. Full Chromium, targeted browser, and dedicated Mock User Flashcards browser runs are still in progress. The mobile EducationTile close diagnostics have not yet returned; no fix or cross-device pass is claimed.
 - PR #30 remains open/draft and unmerged. Production, main, and Production Supabase remain unchanged.
+
+
+## U3.3.1 Recall exit-phase browser finding — 2026-12-04
+
+- The first real-browser run of the CSS-phase implementation confirmed that the five-second feedback and visible hold progressed, but the overlay remained mounted after entering the exit phase. The exit phase was waiting on a requestAnimationFrame callback that did not reliably run in the test environment. Replaced that frame boundary with a short 16 ms task boundary before applying the exit styles; the timed exit still runs for its full configured duration. This is a source correction, not yet a verified fix.
+- Bumped the Flashcards lazy runtime cache revision from 3.2.1-p42 to 3.2.1-p43 and aligned the feature loader, Pages build script, Cloudflare guard, feature-loader test, Games runtime test, Flashcards static check, and account-deletion static cache assertion.
+- Dedicated Mock User Flashcards browser tests on feature head 0f11b4f failed five transition tests because the overlay remained mounted after entering exit. The next run must prove that the exit style is applied and the overlay is removed within the full two-second transition. EducationTile mobile visibility diagnostics from the full Chromium run are also still required.
+- PR #30 remains open/draft. No main merge, Production Supabase operation, or Production Pages deployment has occurred.
