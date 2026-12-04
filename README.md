@@ -361,10 +361,19 @@ Games runtime cache revision: `3.3.0-p54`; Flashcards runtime: `3.2.1-p27`; feat
 
 ### Final Recall timing and animation polish (2026-12-04)
 
-- Flash Recall now uses one fixed **2,000 ms** inter-round interval across English, Chinese and Malay courses and every supported recall mode. The interval includes 1,300 ms of answer feedback, 240 ms of transition entrance and 460 ms of transition exit. The next round advances automatically; the Next control cannot shorten the interval.
+- Initial Flash Recall timing used a fixed 2,000 ms combined feedback/transition interval. This was superseded by the U3.3.1 owner-feedback correction below: feedback is now a full 5,000 ms, followed by a separate 2,000 ms transition.
 - Reduced-motion preferences are respected with opacity-only transitions; deterministic timing keeps the round interval consistent.
 - Animation regression covers Dictionary filter expansion, Lessons and Daily Learning reader/drawer motion, Quiz home and question transitions, Dashboard tab panels, EducationTile/Games board and question feedback, and Flashcards round transitions.
 - Follow-up regression polish aligns Dashboard Games allowance usage with the existing Flashcards allowance ledger and displays zero usage when no activity row exists.
 - Latest validation on feature head `76ecca451523e8e02f3ccb27ac263a8788e4cedb`: 264/264 runtime tests; 139 Chromium tests passed, with 26 authenticated Quiz browser cases conditionally skipped because disposable local Supabase credentials were not present in that browser job; the separate local Supabase Auth/RPC integration passed. Additional targeted browser checks and all U3.3 timing/animation tests passed. The obsolete `swiftdictionary-testing` Workers Builds check is not an active deployment path; Cloudflare Pages passed.
 
 The owner has completed staging-preview testing; no further preview is required. The owner approved the U3.3 merge on 2026-12-04. The production-safe EducationTile/Games foundation migration `20261204050443_u33_educationtile_games_production_foundation` has been applied to Live Supabase project `pzymiesazmpyvnfvsbsc` before merge. It creates the six EducationTile tables, review metadata/constraints, account-scoped RPCs and Games allowance integration without seeding preview content. Production question presentation is restricted to `status='approved'`; pending EducationTile packs remain excluded until human review. PR #29 was merged into `main` on 2026-12-04 (merge commit `43af157ebcf0ea53ecaa252430037d678f0715ed`). Production Pages deployment and live-site smoke verification are being completed separately.
+
+
+## U3.3.1 owner-feedback animation fixes (2026-12-04)
+
+- EducationTile no longer replays the nine-tile entrance animation when the question panel closes; the board layout still returns with its FLIP transition, avoiding the brief tile-board disappearance reported between rounds.
+- Flashcards Recall now gives answer feedback a full 5 seconds, then runs the separate 2-second transition. The transition no longer reduces the feedback display time.
+- Dictionary expanded word details now slide out on close, matching the existing slide-in entrance. The closing backdrop remains mounted until the exit animation completes, and reopening cancels the pending cleanup.
+- Updated lazy-loaded asset revisions for the changed Games and Flashcards scripts.
+- Source changes committed to `fix/u3.3.1-cross-device-animation-audit`. Runtime/browser verification and Cloudflare Pages preview are still pending; no cross-device pass is claimed.
