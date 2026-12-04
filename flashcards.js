@@ -283,8 +283,8 @@
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles-p19"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles-p19";
+    if(document.getElementById("flashcardsStyles-p20"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p20";
     node.textContent=`
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-home{display:grid;gap:20px}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
@@ -557,7 +557,7 @@
     `;
     node.textContent += `
       @media(prefers-reduced-motion:reduce){
-        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       }
     `;
     document.head.appendChild(node);
