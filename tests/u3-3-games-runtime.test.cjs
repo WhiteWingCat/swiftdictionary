@@ -87,7 +87,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
-  assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
+  assert.match(games, /if\(state\.question\)animateTileSet\("question-open"\)/);
+  assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
   assert.match(games, /function animateBoardPanel\(kind\)/);
@@ -293,7 +294,7 @@ test("An open EducationTile question remains resumable after returning to the Ga
 });
 
 
-test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
+test("EducationTile starts centered, animates tile entrances only on question open, and preserves the board on close", () => {
   assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
@@ -563,6 +564,7 @@ test("Flash Recall uses one fixed two-second between-round interval for every co
  assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
+ assert.ok(flashcards.indexOf("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)")<flashcards.indexOf("async function playRoundTransition(updateRound)"),"the five-second feedback timer must finish before the transition function is invoked");
 });
 
 test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
