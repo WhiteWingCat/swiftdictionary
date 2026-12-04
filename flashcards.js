@@ -19,11 +19,12 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   // Mode-specific start windows and minimum caps. Both windows reduce by 0.2s per completed round.
   const REDUCTION_STEP = 0.2;
-  // Feedback plus the transition overlay form one consistent two-second round gap.
-  const ROUND_GAP_MS = 2000;
+  // Keep the five-second answer feedback fully visible, then run a separate two-second transition.
+  const ROUND_FEEDBACK_MS = 5000;
+  const ROUND_TRANSITION_MS = 2000;
   const ROUND_TRANSITION_IN_MS = 240;
   const ROUND_TRANSITION_OUT_MS = 460;
-  const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS;
+  const ROUND_GAP_MS = ROUND_FEEDBACK_MS + ROUND_TRANSITION_MS;
   const timing = {
     word:{beginner:{memory:5,answer:12,memoryFloor:3,answerFloor:9},intermediate:{memory:5,answer:10,memoryFloor:2,answerFloor:7},advanced:{memory:3,answer:9,memoryFloor:1,answerFloor:5}},
     translation:{beginner:{memory:6,answer:5,memoryFloor:4,answerFloor:3},intermediate:{memory:5,answer:4,memoryFloor:3,answerFloor:3},advanced:{memory:4,answer:4,memoryFloor:2,answerFloor:3}},
@@ -908,7 +909,7 @@
     const limits=timingFor(state.mode,state.difficulty);
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
-    state.roundTransitionDeadline=Date.now()+ROUND_GAP_MS;
+    state.roundTransitionDeadline=Date.now()+ROUND_FEEDBACK_MS+ROUND_TRANSITION_MS;
     state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;
     const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
