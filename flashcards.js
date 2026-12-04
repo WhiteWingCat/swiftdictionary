@@ -856,7 +856,6 @@
     try{
       // Five seconds of answer feedback has already elapsed. This separate
       // transition is 240ms entrance + 1,300ms visible hold + 460ms exit.
-      game.appendChild(overlay);
       void overlay.offsetWidth;
       overlay.style.opacity="1";
       overlay.style.transform="scale(1)";
