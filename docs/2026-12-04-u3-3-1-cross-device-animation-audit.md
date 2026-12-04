@@ -72,6 +72,22 @@ Record separate desktop and mobile results. If an environment cannot be tested, 
 ## Owner follow-up — board disappearance and strict Recall phase separation (2026-12-04)
 
 - Screenshot review identified that the EducationTile HTML renderer still assigned `educationtile-tile-motion` on both question open and question close. Its keyframes begin at zero opacity, so the tiles visibly disappeared during the close handoff even though the JavaScript entrance-animation call had been removed. The class condition is now limited to question opening; question closing retains the tile elements and uses only the board layout-return motion.
-- Re-checked Flashcards Recall source sequencing: `ROUND_FEEDBACK_MS = 5000`, `ROUND_TRANSITION_MS = 2000`, and the round deadline is their sum. The feedback phase timer completes before `playRoundTransition` is called; the transition entrance therefore begins after feedback, not during it. The transition overlay remains for its own 2,000 ms interval before removal.
-- Games lazy-load revision bumped to `3.3.0-p56`.
-- These changes remain frontend-only on the U3.3.1 feature branch. Fresh Cloudflare Pages deployment and owner verification are pending; no merge or production deployment is authorized by this record.
+- Re-checked Flashcards Recall source sequencing: `ROUND_FEEDBACK_MS = 5000` and `ROUND_TRANSITION_MS = 2000`. The feedback timer completes before `playRoundTransition` is invoked. The transition's own 2,000 ms deadline now starts inside `playRoundTransition`, rather than being calculated from answer submission; therefore neither feedback time nor a delayed timer can consume the transition period.
+- Games lazy-load revision is `3.3.0-p56`; Flashcards is `3.2.1-p28`. The Pages build script now preserves both revisions instead of rewriting them to stale cache keys.
+- The earlier CI run failed on stale assertions expecting `p27`/`p54` and the old combined 2-second Recall interval. Those assertions and the build-routing guard have been updated. A fresh CI run for the current head has not yet been observed.
+- PR #30's earlier commit did receive a Cloudflare Pages preview, but that preview predates the latest cache-build correction and is not evidence for the current head. A fresh preview for current head `a307b867afd07a47f015e088542a554b84545b4a` is not yet confirmed.
+- Source and regression assertions are updated; real desktop/mobile browser verification remains outstanding. No cross-device pass, merge, or Production deployment is claimed.
+
+
+## Implementation correction and recovery checkpoint — 2026-12-04 15:xx MYT
+
+The owner reiterated that the two requested fixes had not been implemented in the experience. Source inspection found that the original branch had incomplete delivery and stale build/test assumptions:
+
+1. EducationTile's renderer still applied `educationtile-tile-motion` when the question panel closed. The class has opacity-zero entrance keyframes. It is now applied only when the question opens; close only performs the board layout return. The mobile question-state compact board remains 280px frame / 264px grid.
+2. Recall's previous deadline was calculated at answer submission. Although the feedback timer fired at 5 seconds before the transition function was called, the absolute 7-second deadline could still be shortened by timer scheduling delay. The deadline is now created when `playRoundTransition` begins. This makes the phases sequential in elapsed runtime: feedback 5,000 ms, then transition 2,000 ms.
+3. The Pages build script still rewrote Flashcards/Games asset versions to `p27`/`p54`, undoing the feature-loader's `p28`/`p56` revisions. The build script now writes `p28`/`p56` as well.
+4. Updated regression assertions and cache-version guards. Updated README on the feature branch. Feature head: `a307b867afd07a47f015e088542a554b84545b4a`.
+
+**Validation state:** previous CI at the older head failed on four stale assertions (old script revisions and the old combined Recall interval). Tests have been updated, but a fresh run for the current head is not yet visible. The old Pages preview is not current enough to validate the build-script correction. No current-head preview, real browser run, or desktop/mobile visual pass is claimed. PR #30 remains open and unmerged. No main, Production Supabase, or Production Pages changes were made.
+
+**Next action:** obtain a new Pages preview from the exact current feature head; run the full regression suite and inspect failures; verify EducationTile board persistence and mobile compact layout, Recall's full 5+2-second sequence, and the complete cross-feature animation audit on desktop and mobile, including reduced-motion. Only then hand the preview to the owner for visual confirmation.
