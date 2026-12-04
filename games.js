@@ -459,7 +459,7 @@ function renderGame(){
  if(state.enteringGame){state.enteringGame=false;}
  hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;state.questionLeaving=false;renderHub();});
  hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
- hub.querySelectorAll("[data-position]").forEach(b=>b.addEventListener("click",()=>present(Number(b.dataset.position))));
+ hub.querySelectorAll("[data-position]").forEach(b=>{b.onclick=()=>present(Number(b.dataset.position));});
  bindQuestion();
  if(state.focusQuestionOnRender){state.focusQuestionOnRender=false;state.focusTarget=null;hub.querySelector("[data-option], [data-bool], #educationtileTextAnswer")?.focus({preventScroll:true});}else if(state.focusTarget){const target=state.focusTarget;state.focusTarget=null;let node=null;if(target.type==="question")node=hub.querySelector(".educationtile-question");else if(target.type==="option")node=hub.querySelector(`[data-option="${target.id}"]`);else if(target.type==="bool")node=hub.querySelector(`[data-bool="${target.value}"]`);else if(target.type==="tile")node=hub.querySelector(`[data-position="${target.position}"]`);else if(target.type==="firstTile")node=hub.querySelector("[data-position]:not(:disabled)");if(!node)node=hub.querySelector("[data-position]:not(:disabled)")||hub.querySelector("[data-exit]");node?.focus({preventScroll:true});}
  if(preserveQuestionScroll)window.scrollTo(preservedScrollX,preservedScrollY);
