@@ -4505,3 +4505,12 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - The mobile EducationTile regression confirmed that the original nine tile nodes remained mounted but detected opacity fades during tile feedback/replacement. All feedback and replacement-pop paths now preserve opacity 1, and question-close board-return keyframes no longer fade the board. Browser coverage samples effective opacity through ancestor elements and checks the full visible state throughout the close interval.
 - Added computed-opacity assertions during the Recall hold, changed exact-boundary DOM checks to wait for detachment, updated static checks, and bumped lazy runtime cache revisions to Flashcards 3.2.1-p39 and Games 3.3.0-p58 across the feature loader and build guard.
 - Feature-branch verification is pending for these latest changes. No merge, Production Supabase operation, or Production Pages deployment has been performed.
+
+
+## U3.3.1 animation regression follow-up — 2026-12-04
+
+- The dedicated Flashcards browser run on feature head 75cdadc exposed three failures: the normal Recall progression remained in the holding phase, the reduced-motion path also remained in holding, and the newly added mobile test attempted to use the collapsed mobile navigation before opening the Games page. These failures were treated as unresolved behaviour, not dismissed as flaky tests.
+- Updated the Recall hold WAAPI keyframes from identical opacity values to a real but visually imperceptible opacity change (1 to 0.999999), so Chromium has an actual finite effect to complete and the transition can proceed to its exit segment. Feedback remains a separate 5,000 ms phase; the transition remains 2,000 ms in total, and the next round still waits for transition completion.
+- Corrected the mobile regression setup to open the Games/Flashcards interface before changing to a 390 px viewport. The test continues to verify the feedback interval, transition lifetime, hold opacity, and visible overlay geometry.
+- Bumped the lazy Flashcards runtime cache revision to 3.2.1-p40 and aligned build.sh, Cloudflare build guards, and all known static assertions. Cloudflare build-routing validation passed on the current feature head; browser verification for the latest commits is pending.
+- PR #30 remains unmerged. No production Supabase operation, main-branch modification, or production Pages deployment has been performed.
