@@ -997,8 +997,13 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
       const live=[...document.querySelectorAll(".educationtile-tile")];
       const frame=document.querySelector(".educationtile-board-frame");
       const visible=live.length===9&&live.every(tile=>{
-        const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);
-        return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;
+        const rect=tile.getBoundingClientRect();let effectiveOpacity=1;
+        for(let node=tile;node&&node!==document.body;node=node.parentElement){
+          const style=getComputedStyle(node);
+          if(style.display==="none"||style.visibility==="hidden")return false;
+          effectiveOpacity*=Number(style.opacity||1);
+        }
+        return rect.width>0&&rect.height>0&&effectiveOpacity>.9;
       });
       window.__educationTileCloseSamples.push({
         sameNodes:live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]),
