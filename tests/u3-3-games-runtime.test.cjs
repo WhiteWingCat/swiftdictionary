@@ -562,16 +562,14 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const startedAt=Date\.now\(\),deadline=startedAt\+ROUND_TRANSITION_MS/);
- assert.match(flashcards,/overlay\.dataset\.phase="entering"/);
- assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
- assert.match(flashcards,/overlay\.style\.transition=\x60opacity \$\{entranceDuration\}ms/);
- assert.match(flashcards,/overlay\.style\.transition=\x60opacity \$\{exitDuration\}ms/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_IN_MS/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_OUT_MS/);
  assert.match(flashcards,/await delay\(ROUND_TRANSITION_IN_MS\)/);
  assert.match(flashcards,/await delay\(Math\.max\(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS\)\)/);
  assert.match(flashcards,/await delay\(ROUND_TRANSITION_OUT_MS\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/if\(state\.game&&!state\.ending\)updateRound\(\)/);
+ assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
  assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
@@ -584,8 +582,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
  assert.match(lessonsCss,/prefers-reduced-motion:reduce/);
  assert.match(quiz,/function quizAnimateScreen\(element\)/);
- assert.match(buildScript,/quiz[^
-]*p4/);
+ assert.match(buildScript,/quiz[^\n]*p4/);
  assert.match(quiz,/quizAnimateScreen\(home\)/);
  assert.doesNotMatch(quiz,/if\(animate\)quizAnimateScreen\(home\)/);
  assert.match(quiz,/quiz-transition-\"\+transitionDirection/);
