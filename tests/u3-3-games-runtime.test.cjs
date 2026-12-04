@@ -550,15 +550,14 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
 
 test("Flash Recall uses one fixed two-second between-round interval for every course and recall mode",()=>{
  assert.match(flashcards,/const delay = ms => new Promise\(resolve => setTimeout\(resolve,ms\)\)/);
- assert.match(flashcards,/const ROUND_GAP_MS = 2000/);
  assert.match(flashcards,/const ROUND_TRANSITION_IN_MS = 240/);
  assert.match(flashcards,/const ROUND_TRANSITION_OUT_MS = 460/);
- assert.match(flashcards,/const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/const ROUND_FEEDBACK_MS = 5000/);
+ assert.match(flashcards,/const ROUND_TRANSITION_MS = 2000/);
  assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
- assert.match(flashcards,/state\.roundTransitionDeadline=Date\.now\(\)\+ROUND_GAP_MS/);
- assert.match(flashcards,/const deadline=Number\.isFinite\(state\.roundTransitionDeadline\)/);
+ assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/duration:entranceDuration/);
  assert.match(flashcards,/duration:exitDuration/);
  assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
