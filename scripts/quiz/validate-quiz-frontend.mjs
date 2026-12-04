@@ -260,7 +260,7 @@ for (const internalLabel of [
     throw new Error("Internal bank/allowance diagnostics must not be rendered in Quiz difficulty cards: " + internalLabel);
   }
 }
-if (!quiz.includes('class="quiz-home-hero"') || !quiz.includes('class="quiz-question-card"') ||
+if (!html.includes('class="quiz-home-hero"') || !quiz.includes('class="quiz-question-card"') ||
     !html.includes("quizSlideFromRight") || !html.includes("quizSlideFromLeft")) {
   throw new Error("The U2.8.0 Quiz overview and active test UI redesign or directional question transitions are missing.");
 }
