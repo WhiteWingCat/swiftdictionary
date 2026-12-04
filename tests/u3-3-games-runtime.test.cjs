@@ -570,13 +570,13 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/function playRoundAnimation\(element,name,duration,easing\)/);
  assert.match(flashcards,/await runPhase\("entering",entranceName,entranceDuration/);
  assert.match(flashcards,/overlay\.style\.opacity="1"/);
- assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.match(flashcards,/if\(phase==="holding"\)overlay\.dataset\.holdStartedAt/);
  assert.match(flashcards,/await runPhase\("holding",reduced\?"flash-round-hold-reduced":"flash-round-hold",holdDuration/);
- assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
+ assert.match(flashcards,/if\(phase==="exiting"\)overlay\.dataset\.exitStartedAt/);
  assert.match(flashcards,/await runPhase\("exiting",exitName,exitDuration/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
- assert.match(flashcards,/if\(state\.game&&!state\.ending\)updateRound\(\)/);
+ assert.match(flashcards,/if\(completed&&state\.game&&!state\.ending\)updateRound\(\)/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
  assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
