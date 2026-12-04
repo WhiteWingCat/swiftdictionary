@@ -64,7 +64,7 @@
   const state = {
     ready:false,loading:false,starting:false,finishing:false,ending:false,duration:60,roundRecorded:false,usedQuestionKeys:new Set(),reviewSession:null,data:{collections:[],cards:[],mastery:[],history:[]},
     collectionId:"all",cardSet:"all",mode:"word",difficulty:"beginner",game:null,gameTimer:null,phaseTimer:null,reviewMode:"word",reviewSelected:null,reviewListLimit:40,lastResult:null,historyPage:0,
-    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,
+    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,roundTransitionAnimation:null,
     selectedWord:null,notice:"",saving:false,weakOnly:false,weakKeys:new Set(),allowanceToastDay:null,
   };
   let malayGlossLookupCache=null;
@@ -783,7 +783,7 @@
     return {target,mode,memory,prompt,correct,options,optionCards:chosen,correctIndex,translationHint};
   }
   function durationLabel(n){return Number(n.toFixed(1))+"s";}
-  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;}
+  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;}
   function renderGame(mount){
     const duration=state.game.durationSeconds||state.duration||60;
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
@@ -837,40 +837,66 @@
   async function playRoundTransition(updateRound){
     const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
-    const startedAt=Date.now(),deadline=startedAt+ROUND_TRANSITION_MS;
+    const deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
     const overlay=document.createElement("div");
     overlay.className="flash-round-transition";
     overlay.dataset.startedAt=String(performance.now());
+    overlay.dataset.phase="entering";
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
-    // Drive opacity with explicit inline CSS transitions rather than overlapping
-    // Web Animations fill effects. This keeps the overlay fully opaque during
-    // its hold on real browsers and when timers are advanced in regression tests.
-    const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
-    const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS;
-    overlay.dataset.phase="entering";
-    overlay.style.opacity="0";
-    overlay.style.transform=reduced?"none":"scale(1.035)";
-    overlay.style.transition=reduced?`opacity ${entranceDuration}ms linear`:`opacity ${entranceDuration}ms cubic-bezier(.16,1,.3,1), transform ${entranceDuration}ms cubic-bezier(.16,1,.3,1)`;
+    const entranceOffset=ROUND_TRANSITION_IN_MS/ROUND_TRANSITION_MS;
+    const exitOffset=(ROUND_TRANSITION_MS-ROUND_TRANSITION_OUT_MS)/ROUND_TRANSITION_MS;
+    const frames=reduced
+      ?[
+        {opacity:0,offset:0},
+        {opacity:1,offset:entranceOffset},
+        {opacity:1,offset:exitOffset},
+        {opacity:0,offset:1}
+      ]
+      :[
+        {opacity:0,transform:"scale(1.035)",filter:"blur(7px)",offset:0},
+        {opacity:1,transform:"scale(1)",filter:"blur(0)",offset:entranceOffset},
+        {opacity:1,transform:"scale(1)",filter:"blur(0)",offset:exitOffset},
+        {opacity:0,transform:"scale(.96)",filter:"blur(0)",offset:1}
+      ];
+    let animation=null;
     try{
-      // Five seconds of answer feedback has already elapsed. This separate
-      // transition is 240ms entrance + 1,300ms visible hold + 460ms exit.
-      void overlay.offsetWidth;
-      overlay.style.opacity="1";
-      if(!reduced)overlay.style.transform="scale(1)";
-      await delay(ROUND_TRANSITION_IN_MS);
-      if(!state.game||state.ending)return;
-      overlay.dataset.phase="holding";
-      await delay(Math.max(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS));
-      if(!state.game||state.ending)return;
-      overlay.dataset.phase="exiting";
-      overlay.style.transition=reduced?`opacity ${exitDuration}ms linear`:`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4)`;
-      overlay.style.opacity="0";
-      if(!reduced)overlay.style.transform="scale(.96)";
-      await delay(ROUND_TRANSITION_OUT_MS);
+      // One Web Animations timeline owns the complete 2,000 ms transition:
+      // 240 ms entrance, 1,300 ms fully visible hold, then 460 ms exit.
+      // A single timeline prevents delayed JavaScript timers from stretching
+      // or compressing the visible phases independently.
+      if(typeof overlay.animate==="function"){
+        animation=overlay.animate(frames,{duration:ROUND_TRANSITION_MS,easing:"linear",fill:"both"});
+        state.roundTransitionAnimation=animation;
+        const syncPhase=()=>{
+          if(!overlay.isConnected||animation.playState==="finished"||animation.playState==="idle")return;
+          const elapsed=Number(animation.currentTime)||0;
+          overlay.dataset.phase=elapsed<ROUND_TRANSITION_IN_MS
+            ?"entering":elapsed<ROUND_TRANSITION_MS-ROUND_TRANSITION_OUT_MS?"holding":"exiting";
+          requestAnimationFrame(syncPhase);
+        };
+        requestAnimationFrame(syncPhase);
+        await animation.finished.catch(()=>{});
+      }else{
+        // Legacy fallback for browsers without Web Animations support.
+        overlay.style.opacity="0";
+        overlay.style.transform=reduced?"none":"scale(1.035)";
+        overlay.style.transition=reduced?"opacity 160ms linear":`opacity ${ROUND_TRANSITION_IN_MS}ms cubic-bezier(.16,1,.3,1), transform ${ROUND_TRANSITION_IN_MS}ms cubic-bezier(.16,1,.3,1)`;
+        void overlay.offsetWidth;overlay.style.opacity="1";if(!reduced)overlay.style.transform="scale(1)";
+        await delay(ROUND_TRANSITION_IN_MS);
+        if(!state.game||state.ending)return;
+        overlay.dataset.phase="holding";
+        await delay(Math.max(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS));
+        if(!state.game||state.ending)return;
+        overlay.dataset.phase="exiting";
+        overlay.style.transition=reduced?"opacity 160ms linear":`opacity ${ROUND_TRANSITION_OUT_MS}ms cubic-bezier(.4,0,.8,.4), transform ${ROUND_TRANSITION_OUT_MS}ms cubic-bezier(.4,0,.8,.4)`;
+        overlay.style.opacity="0";if(!reduced)overlay.style.transform="scale(.96)";
+        await delay(ROUND_TRANSITION_OUT_MS);
+      }
     }finally{
+      if(animation){animation.cancel();if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;}
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
