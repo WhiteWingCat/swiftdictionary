@@ -1062,6 +1062,18 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await page.locator("[data-submit]").evaluate(el=>el.click());
  await expect(page.locator(".educationtile-feedback")).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(afterSelection);
+ // This is the narrow mobile viewport. Verify the same nine live tile nodes
+ // survive the automatic feedback close and remain visible throughout it.
+ await page.evaluate(()=>{window.__mobileEducationTileNodes=[...document.querySelectorAll(".educationtile-tile")];});
+ await waitForAnswerReveal(page);
+ const mobileClose=await page.evaluate(()=>({
+   sameNodes:[...document.querySelectorAll(".educationtile-tile")].length===9&&[...document.querySelectorAll(".educationtile-tile")].every((tile,index)=>tile===window.__mobileEducationTileNodes[index]),
+   visible:[...document.querySelectorAll(".educationtile-tile")].every(tile=>{const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;}),
+   boardWidth:document.querySelector(".educationtile-board-frame")?.getBoundingClientRect().width||0
+ }));
+ expect(mobileClose.sameNodes).toBe(true);
+ expect(mobileClose.visible).toBe(true);
+ expect(mobileClose.boardWidth).toBeGreaterThan(0);
 });
 
 
