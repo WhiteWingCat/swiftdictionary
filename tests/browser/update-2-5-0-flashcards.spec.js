@@ -412,6 +412,12 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
 test("Word Recall shows full five-second answer feedback followed by a separate two-second transition",async({page})=>{
   test.setTimeout(45000);
   await page.addInitScript(()=>{
+    window.__flashTransitionTimes={removed:null};
+    const originalElementRemove=Element.prototype.remove;
+    Element.prototype.remove=function(){
+      if(this.matches?.(".flash-round-transition"))window.__flashTransitionTimes.removed=performance.now();
+      return originalElementRemove.call(this);
+    };
     window.__flashPhaseTimerEvents=[];
     window.__flashPhaseLabels=[];
     const originalSetTimeout=window.setTimeout.bind(window);
@@ -470,7 +476,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
   // Wait for the real overlay node to detach; do not infer removal from a MutationObserver.
   await transition.waitFor({state:"detached",timeout:3000});
-  const transitionRemovedAt=await page.evaluate(()=>performance.now());
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionTimes.removed);
   expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(2500);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
