@@ -35,7 +35,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p39",\s*"games\.js\?v=3\.3.0-p58"\]\)/);
   assert.match(html, /feature-loader\.js\?v=3\.2\.1-p59/);
   assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p59/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p39/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p40/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p58/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
