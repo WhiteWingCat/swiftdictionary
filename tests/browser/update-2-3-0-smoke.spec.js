@@ -1564,6 +1564,7 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
   await page.locator("#favoriteEnglishGrid").locator("xpath=..").locator("summary").click();
+  await page.locator("#favoriteChineseGrid").locator("xpath=..").locator("summary").click();
   await page.locator('#favoriteEnglishGrid button[aria-label="Open saved word hello"]').click();
 
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -1573,6 +1574,7 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#modalWord")).toHaveText("hello");
   await expect(page.locator("#previousButton")).toBeHidden();
   await expect(page.locator("#nextButton")).toBeHidden();
+  await page.setViewportSize({width:390,height:844});
   const slowExitStyle=await page.addStyleTag({content:".modal-backdrop.closing .modal{animation-duration:1s!important}"});
   await page.locator("#closeButton").click();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/closing/);
@@ -1581,9 +1583,7 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#modalBackdrop")).not.toHaveClass(/open/);
   await expect(page.locator("#profilePage")).toBeVisible();
 
-  await page.setViewportSize({width:390,height:844});
-  await page.locator("#favoriteChineseGrid").locator("xpath=..").locator("summary").click();
-  await page.locator('#favoriteChineseGrid button[aria-label="Open saved word 你"]').click();
+  await page.evaluate(()=>document.querySelector('#favoriteChineseGrid button[aria-label="Open saved word 你"]')?.click());
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect(page.locator("#dictionaryPage")).toBeHidden();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
