@@ -214,6 +214,18 @@ async function startQuiz(page,difficulty="beginner") {
   await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
 }
 
+async function abandonQuiz(page) {
+  const nativeDialogsBefore=page.__quizNativeDialogCount||0;
+  await abandonQuiz(page);
+  const modal=page.locator(".lesson-start-confirm-backdrop");
+  await expect(modal).toBeVisible({timeout:10000});
+  await expect(modal.locator("p")).toContainText(/Abandon this unfinished Quiz/);
+  expect(page.__quizNativeDialogCount||0).toBe(nativeDialogsBefore);
+  await modal.locator('[data-confirm="yes"]').click();
+  await expect(modal).toBeHidden();
+  await expect(page.locator("#quizHome")).toBeVisible();
+}
+
 async function submitQuiz(page) {
   const nativeDialogsBefore=page.__quizNativeDialogCount||0;
   await page.locator("#quizSubmit").click();
@@ -523,7 +535,7 @@ test("Quiz preserves an unavailable translation snapshot and applies the prefere
   await expect(page.locator("#quizQuestionCounter")).toHaveText("第 1 题，共 10 题");
   await expect(page.locator('[data-quiz-option="b"]')).toHaveAttribute("aria-pressed", "true");
 
-  await page.locator("#quizAbandon").click();
+  await abandonQuiz(page);
   await expect(page.locator("#quizHome")).toBeVisible();
 
   // The first successful start has already consumed the Free daily allowance.
@@ -662,7 +674,7 @@ test("Premium user has three daily Quiz starts; abandonment does not refund allo
   await expect(page.locator("#quizSession")).toBeVisible();
   await expect(page.locator("#quizSessionDifficulty")).toHaveText("高级");
 
-  await page.locator("#quizAbandon").click();
+  await abandonQuiz(page);
   await expect(page.locator("#quizHome")).toBeVisible();
   await expect(page.locator("#quizAllowanceText")).toHaveText("2 / 3 今日剩余");
   await expect(page.locator("#quizActiveCard")).toBeHidden();
@@ -1044,7 +1056,7 @@ test("Chinese Quiz respects the selected translation language", async ({ page })
   }
   expect(foundTranslationQuestion).toBe(true);
 
-  await page.locator("#quizAbandon").click();
+  await abandonQuiz(page);
   await expect(page.locator("#quizHome")).toBeVisible();
 
   // Quiz starts are allowance-charged even when abandoned. Use a fresh
@@ -1079,7 +1091,7 @@ test("Chinese Quiz respects the selected translation language", async ({ page })
     if(position<10)await zhPage.locator("#quizNext").click();
   }
 
-  await zhPage.locator("#quizAbandon").click();
+  await abandonQuiz(zhPage);
   await expect(zhPage.locator("#quizHome")).toBeVisible();
 });
 
@@ -1260,7 +1272,7 @@ test("English and Chinese Quiz render complete Malay support for prompts, option
     expect(coverage).toMatchObject({effective:"ms",count:10,complete:true,explanationInReview:true});
     await expect(page.locator("#quizTranslationNotice")).toContainText("Bahasa Melayu");
     await expect(page.locator("#quizQuestionArea .quiz-option-copy small")).toHaveCount(4);
-    await page.locator("#quizAbandon").click();
+    await abandonQuiz(page);
     await expect(page.locator("#quizHome")).toBeVisible();
   }
 });
