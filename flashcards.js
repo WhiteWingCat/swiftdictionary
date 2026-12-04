@@ -835,7 +835,7 @@
     hint.replaceChildren(label,document.createTextNode(text));
   }
   async function playRoundTransition(updateRound){
-    const game=root.querySelector(".flash-game");if(!game){updateRound();state.roundTransitionDeadline=null;return;}
+    const game=$(".flash-game");if(!game){updateRound();state.roundTransitionDeadline=null;return;}
     const deadline=Date.now()+ROUND_TRANSITION_MS;state.roundTransitionDeadline=deadline;
     const overlay=document.createElement("div");overlay.className="flash-round-transition";
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
