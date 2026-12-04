@@ -1350,7 +1350,8 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
   await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});
-  expect(await page.evaluate(()=>window.__flashTransitionSegments[1]?.duration)).toBe(160);
+  expect(await page.evaluate(()=>window.__flashTransitionSegments[1]?.duration)).toBe(1680);
+  expect(await page.evaluate(()=>window.__flashTransitionSegments[2]?.duration)).toBe(160);
   await expect(transition).toHaveCount(0,{timeout:1000});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
