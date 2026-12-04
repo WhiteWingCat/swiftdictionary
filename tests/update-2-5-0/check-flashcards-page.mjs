@@ -68,7 +68,7 @@ for(const [needle,label] of [
   ['await runPhase("entering",entranceName,entranceDuration', "The transition entrance completes before the hold"],
   ["@keyframes flash-round-hold","The transition is forced fully opaque during the hold"],
   ['if(phase==="holding")overlay.dataset.holdStartedAt',"The transition exposes an explicit holding phase"],
-  ['await runPhase("holding","flash-round-hold",holdDuration', "The full opaque hold completes before the exit"],
+  ['await runPhase("holding",reduced?"flash-round-hold-reduced":"flash-round-hold",holdDuration', "The full opaque hold completes before the exit"],
   ['if(phase==="exiting")overlay.dataset.exitStartedAt',"The transition exposes an explicit exit phase"],
   ['await runPhase("exiting",exitName,exitDuration', "The exit completes before the next round starts"],
   ["if(state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
