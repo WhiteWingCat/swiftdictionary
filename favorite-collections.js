@@ -123,7 +123,7 @@
       .fc-dialog button:disabled{opacity:.55;cursor:wait}
       @media(max-width:520px){#swiftFavoriteCollections{padding:22px}.fc-dialog{padding:17px}.fc-overlay{padding:10px}}
 
-      @media(prefers-reduced-motion:reduce){#swiftFavoriteCollections *, .fc-dialog *, .fc-disclosure-content{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+      @media(prefers-reduced-motion:reduce){#swiftFavoriteCollections *, .fc-dialog *, .fc-disclosure-content{transition-duration:.16s!important;animation-duration:.16s!important;scroll-behavior:auto!important}}
     `;
     document.head.appendChild(style);
   }
