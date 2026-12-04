@@ -121,3 +121,10 @@ The fresh regression run on the prior head exposed two failures. Both were trace
 - The Recall transition browser test launches Flashcards in the standalone layout but used a modal-only selector for its final overlay count. The test already observes the shared `.flash-round-transition` overlay globally; its final count assertion now uses that same shared selector, valid for both standalone and Games-modal layouts. The production transition code is unchanged by this selector correction.
 
 The earlier run had 264/264 runtime tests and 138 browser tests passing, with these two browser assertions failing. The revised checks are now on feature head `f43034494dec37a47d20f441db36b8ec3424bfab` (README-only commit after test head `b8b072e22d1ac7f3c94cb1cdbee78f2763c9746e`). A new full browser workflow and Pages build for `f430344` have been triggered; their outcomes are pending. No release readiness or cross-device pass is claimed.
+
+
+## Current preview and Recall lifecycle assertion — 2026-12-04
+
+The feature head advanced to `c926e34fac3b4356ae39b5d52ce070b813effb8c` after the Flashcards browser test showed that the transition could finish before a later DOM-presence assertion ran. The test now checks that the overlay becomes visible, records its insertion and removal timestamps, and verifies the elapsed visible lifetime is 1,900–2,500 ms. The redundant later `toHaveCount(1)` assertion was removed because it could fail correctly after the 2-second overlay had already completed. This does not weaken the timing assertion; it measures the full lifecycle directly.
+
+Cloudflare Pages successfully deployed the exact current head `c926e34`: https://58b5de3a.swiftdictionary.pages.dev/ (branch preview: https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Build-routing guard passed. Current-head Chromium Flashcards, full architecture/browser, targeted browser and allowance regression workflows are still running. No passing result for the current head has yet been observed. PR #30 remains open and unmerged; no Production Supabase, main, or Production Pages changes were made.
