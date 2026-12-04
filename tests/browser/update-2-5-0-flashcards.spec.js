@@ -1322,24 +1322,25 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 
 
 test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
+  await page.addInitScript(()=>{
+    window.__flashTransitionSegments=[];
+    const originalAnimate=Element.prototype.animate;
+    Element.prototype.animate=function(frames,options){
+      if(this.classList?.contains("flash-round-transition"))window.__flashTransitionSegments.push({duration:options?.duration,frames});
+      return originalAnimate.call(this,frames,options);
+    };
+  });
   await page.emulateMedia({reducedMotion:"reduce"});
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
-  await page.waitForTimeout(5000);
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible();
-  const reducedMotionStyles=await transition.evaluate(el=>({
-    transitionProperty:getComputedStyle(el).transitionProperty,
-    transitionDuration:getComputedStyle(el).transitionDuration,
-    transform:getComputedStyle(el).transform,
-    timelineDuration:el.getAnimations()[0]?.effect?.getTiming().duration
-  }));
-  expect(reducedMotionStyles.transitionProperty).toBe("opacity");
-  expect(reducedMotionStyles.transitionDuration).toBe("0.16s");
-  expect(reducedMotionStyles.transform).toBe("none");
-  expect(reducedMotionStyles.timelineDuration).toBe(2000);
+  await expect(transition).toBeVisible({timeout:7000});
+  await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1000});
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+  expect(await transition.evaluate(el=>getComputedStyle(el).transform)).toBe("none");
+  expect(await page.evaluate(()=>window.__flashTransitionSegments[0]?.duration)).toBe(160);
   const styles=await page.evaluate(()=>{
     const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
     const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
@@ -1348,7 +1349,8 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   });
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
-  await page.waitForTimeout(2000);
-  await expect(transition).toHaveCount(0);
+  await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});
+  expect(await page.evaluate(()=>window.__flashTransitionSegments[1]?.duration)).toBe(160);
+  await expect(transition).toHaveCount(0,{timeout:1000});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
