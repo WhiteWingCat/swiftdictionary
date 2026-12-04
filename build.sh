@@ -30,7 +30,7 @@ if [[ -f index.html ]]; then
   sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p59#g' index.html
   if [[ -f js/core/feature-loader.js ]]; then
     sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
-    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p33#g' js/core/feature-loader.js
+    sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p34#g' js/core/feature-loader.js
     sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p56#g' js/core/feature-loader.js
     sed -i -E 's#(favorite-collections[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' js/core/feature-loader.js
