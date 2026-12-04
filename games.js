@@ -389,7 +389,7 @@ function animateTileStateChanges(previousStates){
   let frames=[],fallbackClass="";
   if(after==="correct_waiting_replacement"){
    tile.dataset.feedbackMotion="pop";tile.dataset.feedbackMotionAt=String(Date.now());fallbackClass="educationtile-tile-pop";
-   frames=reduced?[{opacity:.72,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
+   frames=reduced?[{opacity:1,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
     {transform:"scale(.84)",filter:"brightness(.92)"},
     {transform:"scale(1.16)",filter:"brightness(1.3)",offset:.46},
     {transform:"scale(.96)",filter:"brightness(1.08)",offset:.78},
@@ -397,7 +397,7 @@ function animateTileStateChanges(previousStates){
    ];
   }else if(after==="incorrect_locked"){
    tile.dataset.feedbackMotion="shake";tile.dataset.feedbackMotionAt=String(Date.now());fallbackClass="educationtile-tile-shake";
-   frames=reduced?[{opacity:.72,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
+   frames=reduced?[{opacity:1,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
     {transform:"translateX(0) rotate(0deg)"},
     {transform:"translateX(-7px) rotate(-1.8deg)",offset:.18},
     {transform:"translateX(7px) rotate(1.8deg)",offset:.38},
