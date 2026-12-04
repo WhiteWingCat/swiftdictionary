@@ -15,14 +15,14 @@
       styles: Object.freeze(["lessons-ui.css?v=3.1.0-p4"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
-        "permanent-lesson-confirmation.js?v=2.8.0-r1",
+        "permanent-lesson-confirmation.js?v=2.8.0-r2",
         "lessons.js?v=3.2.1-p1",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r1", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p4"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r2", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p4"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
