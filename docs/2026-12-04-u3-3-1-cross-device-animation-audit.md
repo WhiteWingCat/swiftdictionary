@@ -59,3 +59,11 @@ Record separate desktop and mobile results. If an environment cannot be tested, 
 - README work-in-progress note committed to the feature branch.
 - Source audit has identified the site-wide reduced-motion rule and several layered/overridden animation implementations.
 - No visual runtime pass has yet been completed. No staging preview or production deployment is authorized by this work-in-progress record.
+
+## Owner feedback fixes — 2026-12-04
+
+- EducationTile: on question close, retain the 3×3 tile DOM's immediate visibility and animate only the board's FLIP layout return. Do not replay the nine-tile entrance animation on every question close; this avoids the brief board disappearance/re-entry reported after a round.
+- Flashcards Recall: separate the full 5,000 ms feedback phase from a subsequent 2,000 ms round-transition phase. The transition deadline is now feedback plus transition (7,000 ms after answer submission); the next round remains hidden under the transition overlay until the transition interval completes.
+- Dictionary: add a slide-out keyframe to the expanded word-details panel. Closing now keeps the backdrop mounted through the exit animation, then removes it; reopening during the exit cancels the pending close cleanup.
+- These are frontend-only changes. No Supabase schema/data or production deployment changes.
+- Runtime verification and a fresh Cloudflare Pages preview remain outstanding; do not treat source edits as a cross-device pass.
