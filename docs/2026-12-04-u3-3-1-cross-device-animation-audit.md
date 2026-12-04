@@ -1,0 +1,54 @@
+# SwiftDictionary U3.3.1 — Cross-device visual and animation reliability audit
+
+Date: 2026-12-04  
+Status: In progress  
+Implementation branch: `fix/u3.3.1-cross-device-animation-audit`
+
+## Scope
+
+U3.3.1 covers the complete SwiftDictionary website. Audit every animation, transition, and animated state on both desktop and mobile, including components that were not mentioned in the initial report. The reported EducationTile, Daily Learning, Dictionary, and mobile layout issues are starting evidence, not the boundary of the audit.
+
+Review all page surfaces and state changes: navigation, dictionary filters and word details, Lessons and readers, Daily Learning activities, Quiz transitions and feedback, Games/EducationTile, Flashcards, Dashboard tabs and panels, Collections, notifications, account dialogs, overlays, loading and empty states. Include responsive breakpoints, repeated interactions, interrupted transitions, route/page changes, and reduced-motion behaviour.
+
+## Initial source inspection
+
+Files inspected on the main branch include:
+
+- `index.html` — global styles, dictionary, quiz, dashboard and page-level UI.
+- `games.js` — Games hub, EducationTile layout, transitions and feedback.
+- `daily-learning.js` and `lessons-ui.css` — Daily Learning reader lifecycle and responsive drawer styling.
+- `lessons.js`, `lesson-typing-practice.js`, `lesson-topic-highlights.js`, and `permanent-lesson-confirmation.js`.
+- `quiz.js` and `quiz-typing-practice.js`.
+- `flashcards.js`.
+- `favorite-collections.js`.
+- `js/core/ui-notifications.js`, `account-deletion.js`, and `premium-plan.js`.
+
+### Findings
+
+1. The main `index.html` stylesheet has a global `@media (prefers-reduced-motion: reduce)` rule applying `animation: none` and `transition: none` to all elements and pseudo-elements. This is an accessibility behaviour and must be preserved. If a desktop operating system/browser reports reduced motion while a mobile device does not, the site will intentionally suppress desktop animations. This is a plausible explanation for device-class differences, but the actual preference on the user's desktop has not been measured.
+2. EducationTile's mobile layout did not reduce the board frame or 3×3 grid when a question appeared. A compact selected-question state has been added on the isolated implementation branch, with transitions for board width, grid width, gap, and padding.
+3. Daily Learning mounts its reader and applies the open state across two animation frames. Its stylesheet contains repeated responsive and reduced-motion overrides. Runtime testing is required to distinguish a rendering/timing issue from preference-based motion suppression.
+4. EducationTile's runtime stylesheet contains multiple appended generations of responsive and animation rules. The complete cascade and state transitions need consolidation/verification rather than assuming the first matching declaration is authoritative.
+
+## Verification standard
+
+A component is not marked as passing because a class, keyframe, or animation declaration exists. Verify actual visible motion and stable final layout on desktop and mobile. Capture or inspect the start, intermediate, and final states. Test:
+
+- initial entrance and exit;
+- success and error feedback;
+- replacement/content changes;
+- repeated open/close and next/previous actions;
+- interrupted transitions and navigation during animation;
+- loading, completion, results, and dismissal states;
+- responsive layout at narrow phone, large phone, tablet, and desktop widths;
+- normal motion and reduced-motion preferences.
+
+Record separate desktop and mobile results. If an environment cannot be tested, mark it unverified; do not infer a pass.
+
+## Current status
+
+- Isolated feature branch created.
+- EducationTile mobile compact-board change committed to the feature branch.
+- README work-in-progress note committed to the feature branch.
+- Source audit has identified the site-wide reduced-motion rule and several layered/overridden animation implementations.
+- No visual runtime pass has yet been completed. No staging preview or production deployment is authorized by this work-in-progress record.
