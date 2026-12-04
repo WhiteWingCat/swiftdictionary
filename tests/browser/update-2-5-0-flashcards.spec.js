@@ -413,6 +413,21 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   test.setTimeout(45000);
   await page.addInitScript(()=>{
     window.__flashTransitionTimes={started:null,removed:null};
+    window.__flashPhaseTimerEvents=[];
+    const originalSetTimeout=window.setTimeout.bind(window);
+    const originalClearTimeout=window.clearTimeout.bind(window);
+    const phaseTimers=new Map();
+    window.setTimeout=function(callback,delay,...args){
+      const name=callback?.name||"anonymous";
+      if(name==="showMemory"||name==="showAnswers"){
+        const event={name,delay,scheduledAt:performance.now(),firedAt:null,cancelledAt:null};
+        const wrapped=(...callbackArgs)=>{event.firedAt=performance.now();return callback.apply(window,callbackArgs);};
+        const id=originalSetTimeout(wrapped,delay,...args);
+        phaseTimers.set(id,event);window.__flashPhaseTimerEvents.push(event);return id;
+      }
+      return originalSetTimeout(callback,delay,...args);
+    };
+    window.clearTimeout=function(id){const event=phaseTimers.get(id);if(event&&event.firedAt===null)event.cancelledAt=performance.now();return originalClearTimeout(id);};
     let wasPresent=false;
     const observer=new MutationObserver(()=>{
       const present=!!document.querySelector(".flash-round-transition");
@@ -441,7 +456,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
   const feedbackStartedAt=await page.evaluate(()=>performance.now());
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible({timeout:6000});
+  try{await expect(transition).toBeVisible({timeout:6000});}catch(error){console.log("Recall phase timer trace",await page.evaluate(()=>window.__flashPhaseTimerEvents));throw error;}
   await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.started)).not.toBeNull();
   const transitionStartedAt=await page.evaluate(()=>window.__flashTransitionTimes.started);
   expect(transitionStartedAt-feedbackStartedAt).toBeGreaterThanOrEqual(4900);
