@@ -457,3 +457,5 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-02 — U3.3 full regression follow-up](2026-12-02-u3-3-recent-games-mock-panel-interception-fix.md) — records the Flashcards modal navigation regression findings, course-refresh runtime fix, dashboard test adaptation, board-centering tolerance adjustment and restoration of the full regression workflow. Preview remains withheld pending a complete green run.
 
 - [2026-12-03 — U3.3 six feedback fixes and regression pass](2026-12-03-u3-3-six-feedback-fixes-and-regression-pass.md) — fixes EducationTile translations/Pinyin, Word Recall heading styling, Flashcards result return/save handling, staging Games completion exemption, Recent Games pagination, and Malay Weak Memory cross-course loading. Static validation and all 69 browser tests pass; exact tested commit deployed to Cloudflare Pages for owner retesting.
+
+- `2026-12-04-u3-3-production-migration-and-merge.md` — owner approval, Live Supabase migration record, production review gate, release-note updates and merge checklist.
