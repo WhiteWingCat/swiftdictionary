@@ -985,9 +985,29 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-feedback-motion","shake");
+  // Save the actual tile nodes after answer feedback is rendered. Closing the
+  // question must retain these exact nodes, not replace the board wholesale.
+  await page.evaluate(()=>{
+    window.__educationTileBoardNodes=[...document.querySelectorAll(".educationtile-tile")];
+    window.__educationTileAnimationCount=window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").length;
+  });
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
   await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});
+  await expect.poll(()=>page.evaluate(()=>{
+    const live=[...document.querySelectorAll(".educationtile-tile")];
+    return live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]);
+  })).toBe(true);
+  const closeMetrics=await page.evaluate(()=>({
+    visible:[...document.querySelectorAll(".educationtile-tile")].every(tile=>{
+      const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);
+      return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;
+    }),
+    tileAnimations:window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").length,
+    capturedAnimations:window.__educationTileAnimationCount
+  }));
+  expect(closeMetrics.visible).toBe(true);
+  expect(closeMetrics.tileAnimations).toBe(closeMetrics.capturedAnimations);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
   await page.locator('[data-position="2"]').click();
   await page.locator('[data-bool="false"]').click();
