@@ -569,7 +569,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/await animateSegment\(entranceFrames,entranceDuration/);
  assert.match(flashcards,/overlay\.style\.opacity="1"/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await delay\(holdDuration\)/);
+ assert.match(flashcards,/await animateHold\(holdDuration\)/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/await animateSegment\(exitFrames,exitDuration/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
@@ -601,7 +601,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(flashcards,/overlay\.animate\(frames/);
  assert.match(flashcards,/await animateSegment\(entranceFrames/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await delay\(holdDuration\)/);
+ assert.match(flashcards,/await animateHold\(holdDuration\)/);
  assert.match(flashcards,/await animateSegment\(exitFrames/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
