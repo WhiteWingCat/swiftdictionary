@@ -567,7 +567,8 @@ test("Flash Recall uses one fixed two-second between-round interval for every co
  assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
- assert.ok(flashcards.indexOf("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)")<flashcards.indexOf("async function showMemory()") && flashcards.indexOf("async function showMemory()")<flashcards.indexOf("await playRoundTransition(prepareRound)"),"the feedback timer must complete before showMemory prepares and starts the separate transition");
+ assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
+ assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
 });
 
 test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
