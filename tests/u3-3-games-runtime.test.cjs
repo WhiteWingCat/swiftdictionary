@@ -561,11 +561,14 @@ test("Flash Recall uses one fixed two-second between-round interval for every co
  assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
- assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
- assert.match(flashcards,/duration:entranceDuration/);
- assert.match(flashcards,/duration:exitDuration/);
- assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
+ assert.match(flashcards,/const startedAt=Date\.now\(\),deadline=startedAt\+ROUND_TRANSITION_MS/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_IN_MS/);
+ assert.match(flashcards,/duration:ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/await delay\(ROUND_TRANSITION_IN_MS\)/);
+ assert.match(flashcards,/await delay\(Math\.max\(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS\)\)/);
+ assert.match(flashcards,/await delay\(ROUND_TRANSITION_OUT_MS\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
+ assert.match(flashcards,/if\(state\.game&&!state\.ending\)updateRound\(\)/);
  assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
