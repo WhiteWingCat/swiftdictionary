@@ -245,7 +245,7 @@ for (const feature of [
   "linear-gradient(135deg,#202b46",
   "Math.random()*(i+1)"
 ]) {
-  if (!html.includes(feature) && !mockTesting.includes(feature) && !lessons.includes(feature)) {
+  if (!html.includes(feature) && !mockTesting.includes(feature) && !lessons.includes(feature) && !applicationSource.includes(feature)) {
     throw new Error("Missing revised learning/Quiz UI behaviour: " + feature);
   }
 }
