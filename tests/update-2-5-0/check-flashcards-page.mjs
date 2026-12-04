@@ -67,7 +67,7 @@ for(const [needle,label] of [
   ["await animateSegment(entranceFrames,entranceDuration","The transition entrance completes before the hold"],
   ['overlay.style.opacity="1"',"The transition is forced fully opaque during the hold"],
   ['overlay.dataset.phase="holding"',"The transition exposes an explicit holding phase"],
-  ["await delay(holdDuration)","The full hold completes before the exit"],
+  ["await animateHold(holdDuration)","The full hold completes before the exit"],
   ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
   ["await animateSegment(exitFrames,exitDuration","The exit completes before the next round starts"],
   ["if(state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
