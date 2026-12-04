@@ -79,6 +79,7 @@ test("Dictionary filter panel animates open on desktop and mobile with reduced m
     },true);
   });
   await page.goto("/");
+  await page.emulateMedia({reducedMotion:"reduce"});
   const button=page.locator("#openDictionaryFilters");
   const panel=page.locator("#dictionaryFiltersPanel");
   await expect(button).toBeEnabled();
