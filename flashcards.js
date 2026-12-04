@@ -64,7 +64,7 @@
   const state = {
     ready:false,loading:false,starting:false,finishing:false,ending:false,duration:60,roundRecorded:false,usedQuestionKeys:new Set(),reviewSession:null,data:{collections:[],cards:[],mastery:[],history:[]},
     collectionId:"all",cardSet:"all",mode:"word",difficulty:"beginner",game:null,gameTimer:null,phaseTimer:null,reviewMode:"word",reviewSelected:null,reviewListLimit:40,lastResult:null,historyPage:0,
-    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,roundTransitionAnimation:null,
+    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,roundTransitionAnimation:null,roundTransitionTimer:null,roundTransitionCancel:null,feedbackStartedAt:0,
     selectedWord:null,notice:"",saving:false,weakOnly:false,weakKeys:new Set(),allowanceToastDay:null,
   };
   let malayGlossLookupCache=null;
@@ -783,7 +783,7 @@
     return {target,mode,memory,prompt,correct,options,optionCards:chosen,correctIndex,translationHint};
   }
   function durationLabel(n){return Number(n.toFixed(1))+"s";}
-  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;}
+  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;clearTimeout(state.roundTransitionTimer);state.roundTransitionTimer=null;const cancelRoundTransition=state.roundTransitionCancel;state.roundTransitionCancel=null;cancelRoundTransition?.();}
   function renderGame(mount){
     const duration=state.game.durationSeconds||state.duration||60;
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
@@ -834,60 +834,56 @@
     label.textContent="Terjemahan Bahasa Melayu:";
     hint.replaceChildren(label,document.createTextNode(text));
   }
+  function waitRoundTransition(ms){
+    return new Promise(resolve=>{
+      let settled=false;
+      const finish=()=>{
+        if(settled)return;
+        settled=true;
+        clearTimeout(state.roundTransitionTimer);
+        state.roundTransitionTimer=null;
+        if(state.roundTransitionCancel===finish)state.roundTransitionCancel=null;
+        resolve();
+      };
+      state.roundTransitionCancel=finish;
+      state.roundTransitionTimer=setTimeout(finish,Math.max(0,ms));
+    });
+  }
   async function playRoundTransition(updateRound){
     const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
     const startedAt=performance.now();
     const deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
-    const overlay=document.createElement("div");
-    overlay.className="flash-round-transition";
-    overlay.dataset.startedAt=String(startedAt);
-    overlay.dataset.phase="entering";
-    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
-    game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
     const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS;
     const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration);
-    const animateSegment=async(frames,duration,easing)=>{
-      if(typeof overlay.animate==="function"){
-        const animation=overlay.animate(frames,{duration,easing,fill:"forwards"});
-        state.roundTransitionAnimation=animation;
-        try{await animation.finished;}catch(_){}
-        if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
-        animation.cancel();
-      }else{
-        const from=frames[0],to=frames[frames.length-1];
-        overlay.style.setProperty("transition",`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}, filter ${duration}ms ${easing}`,"important");
-        overlay.style.opacity=String(from.opacity);
-        if(from.transform)overlay.style.transform=from.transform;
-        if(from.filter)overlay.style.filter=from.filter;
-        void overlay.offsetWidth;
-        overlay.style.opacity=String(to.opacity);
-        if(to.transform)overlay.style.transform=to.transform;
-        if(to.filter)overlay.style.filter=to.filter;
-        await delay(duration);
-      }
+    const overlay=document.createElement("div");
+    overlay.className="flash-round-transition";
+    overlay.dataset.startedAt=String(startedAt);
+    overlay.dataset.feedbackStartedAt=String(state.feedbackStartedAt||startedAt);
+    overlay.dataset.enterDuration=String(entranceDuration);
+    overlay.dataset.holdDuration=String(holdDuration);
+    overlay.dataset.exitDuration=String(exitDuration);
+    overlay.dataset.phase="entering";
+    overlay.dataset.phaseStartedAt=String(startedAt);
+    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
+    game.appendChild(overlay);
+    const applyFrame=frame=>{
+      overlay.style.opacity=String(frame.opacity);
+      if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
+      if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
-    const animateHold=async(duration)=>{
-      if(typeof overlay.animate==="function"){
-        // Keep a real opacity effect, but never let a stalled WAAPI finished
-        // promise trap the game in the holding phase. The watchdog is only a
-        // fallback; normal browsers complete the animation at its duration.
-        const animation=overlay.animate([{opacity:1},{opacity:0.999}],{duration,easing:"linear",fill:"forwards"});
-        state.roundTransitionAnimation=animation;
-        let watchdog;
-        try{
-          await Promise.race([
-            animation.finished.catch(()=>{}),
-            new Promise(resolve=>{watchdog=setTimeout(resolve,duration+100);})
-          ]);
-        }catch(_){}
-        clearTimeout(watchdog);
-        if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
-        animation.cancel();
-      }else await delay(duration);
+    const animateSegment=async(frames,duration,easing)=>{
+      const from=frames[0],to=frames[frames.length-1];
+      overlay.style.setProperty("transition","none","important");
+      applyFrame(from);
+      void overlay.offsetWidth;
+      overlay.style.setProperty("transition",`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}, filter ${duration}ms ${easing}`,"important");
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      applyFrame(to);
+      await waitRoundTransition(duration);
     };
     const entranceFrames=reduced
       ?[{opacity:0},{opacity:1}]
@@ -896,30 +892,36 @@
       ?[{opacity:1},{opacity:0}]
       :[{opacity:1,transform:"scale(1)",filter:"blur(0)"},{opacity:0,transform:"scale(.96)",filter:"blur(0)"}];
     try{
-      // The phases are deliberately sequential: the entrance must finish
-      // before a hard, fully opaque hold begins, and the exit cannot start
-      // until the complete hold has elapsed. This avoids keyframe-offset
-      // interpolation differences that previously made the overlay fade
-      // during its supposed hold on some Chromium runs.
+      // The transition uses explicit, sequential CSS phases rather than a
+      // WAAPI finished-promise chain. Each phase has its own clock, and the
+      // hold is a fixed fully-opaque interval. The five-second feedback timer
+      // has already completed before this overlay is created.
       await animateSegment(entranceFrames,entranceDuration,"cubic-bezier(.16,1,.3,1)");
       if(!state.game||state.ending)return;
+      overlay.style.setProperty("transition","none","important");
       overlay.style.opacity="1";
       if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
-      overlay.style.setProperty("transition","none","important");
       overlay.dataset.phase="holding";
-      await animateHold(holdDuration);
+      overlay.dataset.holdStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
+      await waitRoundTransition(holdDuration);
       if(!state.game||state.ending)return;
-      overlay.style.setProperty("transition",`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4), filter ${exitDuration}ms linear`,"important");
       overlay.dataset.phase="exiting";
+      overlay.dataset.exitStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
       await animateSegment(exitFrames,exitDuration,"cubic-bezier(.4,0,.8,.4)");
     }finally{
+      clearTimeout(state.roundTransitionTimer);
+      state.roundTransitionTimer=null;
+      state.roundTransitionCancel=null;
       state.roundTransitionAnimation?.cancel();
       state.roundTransitionAnimation=null;
+      overlay.dataset.removedAt=String(performance.now());
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
-    // Only prepare the next card after the complete feedback + transition
-    // sequence has ended. Its memory timer therefore cannot overlap the fade.
+    // Only prepare the next card after feedback, entrance, visible hold and
+    // exit have all completed. The memory timer cannot overlap the transition.
     if(state.game&&!state.ending)updateRound();
   }
   async function showMemory(){
@@ -977,7 +979,7 @@
     const limits=timingFor(state.mode,state.difficulty);
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
-        state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;
+        state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;state.feedbackStartedAt=performance.now();
     const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
     if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;
