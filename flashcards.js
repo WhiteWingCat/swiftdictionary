@@ -846,8 +846,11 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
-    const entranceOffset=ROUND_TRANSITION_IN_MS/ROUND_TRANSITION_MS;
-    const exitOffset=(ROUND_TRANSITION_MS-ROUND_TRANSITION_OUT_MS)/ROUND_TRANSITION_MS;
+    const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
+    const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS;
+    const entranceOffset=entranceDuration/ROUND_TRANSITION_MS;
+    const exitOffset=(ROUND_TRANSITION_MS-exitDuration)/ROUND_TRANSITION_MS;
+    if(reduced){overlay.style.transition="opacity 160ms linear";overlay.style.transform="none";}
     const frames=reduced
       ?[
         {opacity:0,offset:0},
@@ -873,8 +876,8 @@
         const syncPhase=()=>{
           if(!overlay.isConnected||animation.playState==="finished"||animation.playState==="idle")return;
           const elapsed=Number(animation.currentTime)||0;
-          overlay.dataset.phase=elapsed<ROUND_TRANSITION_IN_MS
-            ?"entering":elapsed<ROUND_TRANSITION_MS-ROUND_TRANSITION_OUT_MS?"holding":"exiting";
+          overlay.dataset.phase=elapsed<entranceDuration
+            ?"entering":elapsed<ROUND_TRANSITION_MS-exitDuration?"holding":"exiting";
           requestAnimationFrame(syncPhase);
         };
         requestAnimationFrame(syncPhase);
