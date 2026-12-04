@@ -88,7 +88,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
   assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);
-  assert.match(games, /@keyframes educationtile-board-slide-left\\{from\\{opacity:1/);
+  assert.ok(games.includes("@keyframes educationtile-board-slide-left{from{opacity:1"));
   assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
@@ -295,11 +295,11 @@ test("An open EducationTile question remains resumable after returning to the Ga
 });
 
 
-test("EducationTile starts centered, animates tile entrances only on question open, and preserves the board on close", () => {
+test("EducationTile starts centered, keeps tiles visible during question open and preserves the board on close", () => {
   assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
-  assert.match(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion\x27:\x27\x27/);
+  assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board-frame\{width:min\(100%,280px\)/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board\{max-width:264px/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
