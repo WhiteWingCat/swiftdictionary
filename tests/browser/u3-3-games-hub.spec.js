@@ -434,7 +434,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-feedback-motion","shake");
-  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
+  await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
   await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
   await expect(page.locator(".educationtile-hint")).toContainText("This explanation is shown only in isolated mock mode.");
@@ -443,7 +443,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: T answer completed");
 
   await page.locator('[data-position="3"]').click();
-  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
+  await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Type the complete word");
   await expect(page.locator(".educationtile-input-hint")).toContainText("entire word");
