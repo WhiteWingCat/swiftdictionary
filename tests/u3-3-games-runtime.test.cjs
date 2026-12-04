@@ -354,6 +354,9 @@ test("Games uses a vertical activity stack, an in-page Flashcards view and a cen
 test("U3.3 follow-up feedback requirements are represented in the client", () => {
   assert.match(games, /educationtile-board-slide-left/);
   assert.match(games, /educationtile-board-slide-right/);
+  assert.match(games, /@keyframes educationtile-board-slide-right\\{from\\{opacity:1/);
+  assert.match(games, /@keyframes educationtile-board-mobile-down\\{from\\{opacity:1/);
+  assert.match(games, /frames=reduced\\?\\[\\{opacity:1,transform:"scale\\(\\.98\\)"\\},\\{opacity:1,transform:"scale\\(1\\)"\\}\\]/);
   assert.match(games, /educationtile-question-fade-in/);
   assert.match(games, /educationtile-question-fade-out/);
   assert.match(games, /playAnnouncementSequence/);
