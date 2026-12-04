@@ -6,9 +6,9 @@
 - Each pair contains 60 questions of each type (Q/T/L/B), balanced across Beginner, Intermediate and Advanced.
 - The content was released with the owner's explicit approval following hands-on staging tests. Question content, answer keys, explanations, difficulty and source provenance are preserved.
 - The complete, replay-safe Supabase content migrations are versioned in `supabase/migrations/`:
-  - `20261204120000_u33_educationtile_approved_content_en.sql`
-  - `20261204120100_u33_educationtile_approved_content_ms.sql`
-  - `20261204120200_u33_educationtile_approved_content_zh.sql`
+  - `20261204053154_u33_educationtile_approved_content_en.sql`
+  - `20261204053200_u33_educationtile_approved_content_ms.sql`
+  - `20261204053205_u33_educationtile_approved_content_zh.sql`
 - The migrations validate existing rows before skipping conflicts, refuse mismatched content, and assert the expected per-pair/type distribution. They are safe to re-run against the already-imported Production bank.
 - The Supabase Production ledger records all three content migration versions. Database-level readiness is confirmed; authenticated browser gameplay and Cloudflare Pages Production deployment are separate verification gates.
 
