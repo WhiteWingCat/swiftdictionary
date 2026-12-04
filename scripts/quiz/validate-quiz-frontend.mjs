@@ -124,8 +124,11 @@ if(!flashcards.includes("const reviewDetailCache=new Map()")||
    flashcards.includes('if(translationLanguage==="ms")malayGlossLookup();')){
   throw new Error("Weak Memory review must cache mode-filtered items, normalise only selected source records, and spread compact index warming across idle slices.");
 }
-for (const page of ["lessons", "quiz", "flashcards"]) {
+for (const page of ["lessons", "quiz"]) {
   if (!html.includes('data-learning-help="' + page + '"')) throw new Error("Missing contextual help control: " + page);
+}
+if (!games.includes('data-help="flashcards"') || !games.includes("openHowToPlayDialog(button.dataset.help)")) {
+  throw new Error("Games hub must expose the Flashcards contextual help dialog.");
 }
 if (!applicationSource.includes("This session keeps its original translation") || !applicationSource.includes("will apply to the next Quiz")) {
   throw new Error("Quiz translation snapshot fallback messaging is incomplete.");
