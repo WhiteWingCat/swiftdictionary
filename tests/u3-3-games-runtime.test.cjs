@@ -298,6 +298,9 @@ test("EducationTile starts centered, animates tile entrances only on question op
   assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
+  assert.match(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion\x27:\x27\x27/);
+  assert.match(games, /#gamesHub\.has-question \.educationtile-board-frame\{width:min\(100%,280px\)/);
+  assert.match(games, /#gamesHub\.has-question \.educationtile-board\{max-width:264px/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
   assert.match(games, /event\.key!=="Tab"/);
