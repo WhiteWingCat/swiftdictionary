@@ -835,23 +835,45 @@
     hint.replaceChildren(label,document.createTextNode(text));
   }
   async function playRoundTransition(updateRound){
-    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");if(!game){updateRound();state.roundTransitionDeadline=null;return;}
-    const deadline=Date.now()+ROUND_TRANSITION_MS;state.roundTransitionDeadline=deadline;
-    const overlay=document.createElement("div");overlay.className="flash-round-transition";
-    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
+    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
+    if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
+    const startedAt=Date.now(),deadline=startedAt+ROUND_TRANSITION_MS;
+    state.roundTransitionDeadline=deadline;
+    const overlay=document.createElement("div");
+    overlay.className="flash-round-transition";
+    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
+    game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     try{
-      const entranceDuration=Math.min(ROUND_TRANSITION_IN_MS,Math.max(0,deadline-Date.now()));
-      if(typeof overlay.animate==="function"&&entranceDuration>0){const entrance=overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:entranceDuration,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});entrance.finished.catch(()=>{});}
-      await delay(Math.max(0,deadline-Date.now())>0?Math.min(entranceDuration,Math.max(0,deadline-Date.now())):0);
-      if(!state.game||state.ending)return;updateRound();
-      const exitDuration=Math.min(ROUND_TRANSITION_OUT_MS,Math.max(0,deadline-Date.now()));
-      if(typeof overlay.animate==="function"&&exitDuration>0){const exit=overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:exitDuration,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"});exit.finished.catch(()=>{});}
-      await delay(Math.max(0,deadline-Date.now()));
+      // The transition is a full two-second visible phase: 240ms entrance,
+      // 1,300ms fully-visible hold, then 460ms exit. Do not prepare the next
+      // round or start its memory clock underneath the transition overlay.
+      if(typeof overlay.animate==="function"){
+        const entrance=overlay.animate(
+          reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],
+          {duration:ROUND_TRANSITION_IN_MS,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
+        );
+        entrance.finished.catch(()=>{});
+      }
+      await delay(ROUND_TRANSITION_IN_MS);
+      if(!state.game||state.ending)return;
+      await delay(Math.max(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS));
+      if(!state.game||state.ending)return;
+      if(typeof overlay.animate==="function"){
+        const exit=overlay.animate(
+          reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],
+          {duration:ROUND_TRANSITION_OUT_MS,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}
+        );
+        exit.finished.catch(()=>{});
+      }
+      await delay(ROUND_TRANSITION_OUT_MS);
     }finally{
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
+    // The next round and its memory timer start only after the complete
+    // transition has finished, never during its entrance or hold.
+    if(state.game&&!state.ending)updateRound();
   }
   async function showMemory(){
     if(!state.game||(state.phase!=="idle"&&state.phase!=="feedback"))return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
