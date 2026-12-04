@@ -374,6 +374,7 @@ The owner has completed staging-preview testing; no further preview is required.
 
 - EducationTile no longer replays the nine-tile entrance animation when the question panel closes; the board layout still returns with its FLIP transition, avoiding the brief tile-board disappearance reported between rounds.
 - Flashcards Recall now gives answer feedback a full 5 seconds, then runs the separate 2-second transition. The transition no longer reduces the feedback display time.
+- The Recall transition now resolves the active `.flash-game` through the mounted `#flashcardsApp`, so the overlay is attached to the visible game in the Games modal as well as the standalone page.
 - Dictionary expanded word details now slide out on close, matching the existing slide-in entrance. The closing backdrop remains mounted until the exit animation completes, and reopening cancels the pending cleanup.
 - Updated lazy-loaded asset revisions for the changed Games and Flashcards scripts.
 - Source changes committed to `fix/u3.3.1-cross-device-animation-audit`. Runtime/browser verification and Cloudflare Pages preview are still pending; no cross-device pass is claimed.
@@ -383,5 +384,5 @@ The owner has completed staging-preview testing; no further preview is required.
 
 - Corrected the EducationTile tile entrance class so it is applied only when the question panel opens. Closing the panel leaves every tile visible and animates only the board's layout return; the nine-tile entrance is not replayed during question close.
 - Flash Recall now completes the full 5,000 ms feedback phase first. Only after that timer fires does the transition overlay enter and begin its separate 2,000 ms transition. The transition deadline starts when the transition begins, not when the answer is submitted, so delayed timers cannot consume the transition period.
-- Updated lazy-loaded asset revisions to Games `3.3.0-p56` and Flashcards `3.2.1-p30`; aligned the Cloudflare Pages build script and regression expectations so the build does not overwrite those revisions with stale cache keys.
+- Updated lazy-loaded asset revisions to Games `3.3.0-p56` and Flashcards `3.2.1-p31`; aligned the Cloudflare Pages build script and regression expectations so the build does not overwrite those revisions with stale cache keys.
 - Source and regression assertions updated. Browser/runtime verification and a fresh Cloudflare Pages preview for the latest head remain pending; no release readiness or cross-device pass is claimed.
