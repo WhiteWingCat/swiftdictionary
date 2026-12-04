@@ -104,7 +104,7 @@ test("feature content is requested for the selected course and translation befor
   release({});
   await finishScripts(harness, [
     "lesson-typing-practice.js?v=3.1.0-p4",
-    "permanent-lesson-confirmation.js?v=2.8.0-r1",
+    "permanent-lesson-confirmation.js?v=2.8.0-r2",
     "lessons.js?v=3.2.1-p1",
     "lesson-topic-highlights.js?v=2.7.0-r7"
   ]);
@@ -131,7 +131,7 @@ test("repeated feature navigation ensures newly selected course content without 
   const harness = createHarness();
   const first = harness.window.SwiftDictionaryFeatureLoader.load("quiz");
   await finishScripts(harness, [
-    "permanent-lesson-confirmation.js?v=2.8.0-r1",
+    "permanent-lesson-confirmation.js?v=2.8.0-r2",
     "quiz-typing-practice.js?v=3.1.0-p6",
     "quiz.js?v=3.2.1-p4"
   ]);
@@ -185,7 +185,7 @@ test("Lessons and Daily Learning share one in-flight stylesheet request", async 
   dailyScript.onload();
   // Finish the remaining Lessons scripts in declared order.
   const lessonsScripts = [
-    "permanent-lesson-confirmation.js?v=2.8.0-r1",
+    "permanent-lesson-confirmation.js?v=2.8.0-r2",
     "lessons.js?v=3.2.1-p1",
     "lesson-topic-highlights.js?v=2.7.0-r7"
   ];
