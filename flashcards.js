@@ -535,8 +535,7 @@
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
-      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}\n      @keyframes flash-round-enter{from{opacity:0;transform:scale(1.035);filter:blur(7px)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes flash-round-hold{from{opacity:1;transform:scale(1);filter:blur(0)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes flash-round-exit{from{opacity:1;transform:scale(1);filter:blur(0)}to{opacity:0;transform:scale(.96);filter:blur(0)}}@keyframes flash-round-enter-reduced{from{opacity:0}to{opacity:1}}@keyframes flash-round-exit-reduced{from{opacity:1}to{opacity:0}}@keyframes flash-round-hold-reduced{from{opacity:1}to{opacity:1}}
-      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}\n            :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
@@ -834,26 +833,6 @@
     label.textContent="Terjemahan Bahasa Melayu:";
     hint.replaceChildren(label,document.createTextNode(text));
   }
-  function playRoundAnimation(element,name,duration,easing){
-    return new Promise(resolve=>{
-      let settled=false;
-      const finish=completed=>{
-        if(settled)return;
-        settled=true;
-        element.removeEventListener("animationend",onEnd);
-        element.removeEventListener("animationcancel",onCancel);
-        if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
-        resolve(completed);
-      };
-      const onEnd=event=>{if(event.target===element&&event.animationName===name)finish(true);};
-      const onCancel=event=>{if(event.target===element&&event.animationName===name)finish(false);};
-      const cancel=()=>finish(false);
-      state.roundTransitionCancel=cancel;
-      element.addEventListener("animationend",onEnd);
-      element.addEventListener("animationcancel",onCancel);
-      element.style.setProperty("animation",name+" "+duration+"ms "+easing+" both","important");
-    });
-  }
   async function playRoundTransition(updateRound){
     const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
@@ -875,30 +854,69 @@
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
-    let completed=false;
-    const runPhase=async(phase,name,duration,easing)=>{
-      overlay.dataset.phase=phase;
-      overlay.dataset.phaseStartedAt=String(performance.now());
-      if(phase==="holding")overlay.dataset.holdStartedAt=overlay.dataset.phaseStartedAt;
-      if(phase==="exiting")overlay.dataset.exitStartedAt=overlay.dataset.phaseStartedAt;
-      return playRoundAnimation(overlay,name,duration,easing);
+
+    let phaseTimer=null,phaseResolver=null,cancelled=false,completed=false;
+    const waitPhase=ms=>new Promise(resolve=>{
+      if(cancelled){resolve(false);return;}
+      phaseResolver=resolve;
+      phaseTimer=window.setTimeout(()=>{
+        phaseTimer=null;
+        phaseResolver=null;
+        resolve(true);
+      },Math.max(0,ms));
+    });
+    const cancel=()=>{
+      cancelled=true;
+      if(phaseTimer!==null)window.clearTimeout(phaseTimer);
+      phaseTimer=null;
+      const resolve=phaseResolver;
+      phaseResolver=null;
+      resolve?.(false);
+    };
+    state.roundTransitionCancel=cancel;
+    const applyFrame=frame=>{
+      overlay.style.opacity=String(frame.opacity);
+      if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
+      if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
     try{
-      // CSS animation events sequence each phase on the browser timeline.
-      // The separate 5,000 ms feedback timer completes before this overlay
-      // is created; the next memory round waits until the exit animation ends.
-      const entranceName=reduced?"flash-round-enter-reduced":"flash-round-enter";
-      const exitName=reduced?"flash-round-exit-reduced":"flash-round-exit";
-      if(!await runPhase("entering",entranceName,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
+      // The five-second feedback timer completes before this overlay is
+      // created. Each transition phase has its own explicit duration timer;
+      // the opaque hold is not counted as part of entrance or exit.
+      const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
+      const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
+      overlay.style.setProperty("transition","none","important");
+      applyFrame(entranceFrom);
+      void overlay.offsetWidth;
+      overlay.style.setProperty("transition",`opacity ${entranceDuration}ms cubic-bezier(.16,1,.3,1), transform ${entranceDuration}ms cubic-bezier(.16,1,.3,1), filter ${entranceDuration}ms cubic-bezier(.16,1,.3,1)`,"important");
+      void overlay.offsetWidth;
+      applyFrame(entranceTo);
+      if(!await waitPhase(entranceDuration))return;
       if(!state.game||state.ending)return;
-      if(!await runPhase("holding",reduced?"flash-round-hold-reduced":"flash-round-hold",holdDuration,"linear"))return;
+
+      overlay.style.setProperty("transition","none","important");
+      overlay.style.opacity="1";
+      if(reduced){overlay.style.removeProperty("transform");overlay.style.removeProperty("filter");}
+      else{overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
+      void overlay.offsetWidth;
+      overlay.dataset.phase="holding";
+      overlay.dataset.holdStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
+      if(!await waitPhase(holdDuration))return;
       if(!state.game||state.ending)return;
-      if(!await runPhase("exiting",exitName,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
+
+      overlay.dataset.phase="exiting";
+      overlay.dataset.exitStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
+      const exitTo=reduced?{opacity:0}:{opacity:0,transform:"scale(.96)",filter:"blur(0)"};
+      overlay.style.setProperty("transition",`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4), filter ${exitDuration}ms cubic-bezier(.4,0,.8,.4)`,"important");
+      void overlay.offsetWidth;
+      applyFrame(exitTo);
+      if(!await waitPhase(exitDuration))return;
       completed=true;
     }finally{
-      const cancel=state.roundTransitionCancel;
-      state.roundTransitionCancel=null;
-      cancel?.();
+      if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
+      cancel();
       overlay.dataset.removedAt=String(performance.now());
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
