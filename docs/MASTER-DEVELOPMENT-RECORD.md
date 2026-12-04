@@ -4523,3 +4523,10 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - Updated desktop/mobile Recall browser assertions to verify the full five-second feedback interval, visible opaque hold, exit, and removal. Updated static runtime assertions and cache-busting references to Flashcards 3.2.1-p42 in the feature loader, Pages build script, and routing/static tests.
 - Added detailed per-tile and ancestor visibility diagnostics to the mobile EducationTile close regression after the latest Chromium run showed the original nine tile nodes remained mounted but their effective visibility check failed during the close interval. The diagnostic run is required to identify the exact CSS/geometry property before claiming the EducationTile issue fixed.
 - Cloudflare build-routing guard passed on feature head c68d771d75889127e0dd38753760f8d3421a3b29. Full Chromium, targeted browser, and dedicated Flashcards checks remain pending/in progress; no cross-device pass is claimed. PR #30 remains open/draft. No main merge, Production Supabase operation, or Production Pages deployment has occurred.
+
+
+## U3.3.1 cache assertion and regression rerun — 2026-12-04
+
+- A subsequent targeted regression exposed one remaining stale p41 literal inside an escaped regular expression in tests/u3-3-games-runtime.test.cjs. Corrected it to p42; the feature-loader test, Games runtime test, Cloudflare routing guard, Flashcards static page check, and account-deletion static cache assertion now all target the current Flashcards runtime revision.
+- On feature head 0f11b4f65e94896bd0988cef18d78a3214993fc2, the Cloudflare build-routing guard passed, and the architecture/content static-test step passed. Full Chromium, targeted browser, and dedicated Mock User Flashcards browser runs are still in progress. The mobile EducationTile close diagnostics have not yet returned; no fix or cross-device pass is claimed.
+- PR #30 remains open/draft and unmerged. Production, main, and Production Supabase remain unchanged.
