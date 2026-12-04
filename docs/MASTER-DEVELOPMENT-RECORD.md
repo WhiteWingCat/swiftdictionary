@@ -4497,3 +4497,11 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - The next round and its memory timer wait for the animation's finished promise. Ending or abandoning the game cancels the active transition through the shared timer cleanup path.
 - The reduced-motion browser regression now checks opacity-only styling and confirms the animation timeline itself remains 2,000 ms. Flashcards lazy asset revision is now 3.2.1-p37, with build.sh and static checks aligned.
 - Latest feature head at this documentation update: d3be6a15c14545d3d7482b5ba334e87d7a79ce41. Cloudflare build and full browser regression for this head are pending/in progress; no successful browser or cross-device result is claimed yet. PR #30 remains draft/open; production and main remain unchanged.
+
+
+## U3.3.1 follow-up after failed Chromium verification — 2026-12-04
+
+- Current-head CI showed two remaining issues. The Flashcards Recall offset-based animation did not reliably preserve opacity 1 during the intended hold, and tests that checked DOM removal at exactly 2,000 ms raced the browser's completion callback. Replaced it with explicit sequential entrance, forced-opaque hold, and exit segments; answer feedback remains a separate full 5,000 ms phase, and next-round preparation waits until exit completion.
+- The mobile EducationTile regression confirmed that the original nine tile nodes remained mounted but detected reduced-motion opacity fading during tile feedback. Reduced-motion tile feedback now preserves opacity 1, and question-close board-return keyframes no longer fade the board. Browser coverage now samples effective opacity through ancestor elements and checks the full visible state throughout the close interval.
+- Added computed-opacity assertions during the Recall hold, changed exact-boundary DOM checks to wait for detachment, updated static checks, and bumped lazy runtime cache revisions to Flashcards 3.2.1-p38 and Games 3.3.0-p57 across the feature loader and build guard.
+- Feature-branch verification is pending for these latest changes. No merge, Production Supabase operation, or Production Pages deployment has been performed.
