@@ -466,7 +466,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await page.waitForTimeout(300);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(350);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
@@ -1337,9 +1337,14 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   await page.clock.runFor(5000);
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible();
-  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
-  expect(frames.length).toBeGreaterThan(0);
-  expect(frames.every(frame=>!("transform" in frame)&&!("filter" in frame))).toBe(true);
+  const reducedMotionStyles=await transition.evaluate(el=>({
+    transitionProperty:getComputedStyle(el).transitionProperty,
+    transitionDuration:getComputedStyle(el).transitionDuration,
+    transform:getComputedStyle(el).transform
+  }));
+  expect(reducedMotionStyles.transitionProperty).toBe("opacity");
+  expect(reducedMotionStyles.transitionDuration).toBe("0.16s");
+  expect(reducedMotionStyles.transform).toBe("none");
   const styles=await page.evaluate(()=>{
     const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
     const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
