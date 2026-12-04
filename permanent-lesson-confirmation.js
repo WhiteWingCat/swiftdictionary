@@ -9,6 +9,26 @@
   let pendingNewStartStatus = false;
   let pendingResolver = null;
 
+  function installStyles() {
+    if (document.getElementById("swiftLearningConfirmationStyles")) return;
+    const style = document.createElement("style");
+    style.id = "swiftLearningConfirmationStyles";
+    style.textContent = `
+      .lesson-start-confirm-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(5,10,20,.68);backdrop-filter:blur(5px);opacity:0;transition:opacity .18s ease}
+      .lesson-start-confirm-backdrop.is-open{opacity:1}
+      .lesson-start-confirm-dialog{width:min(440px,100%);padding:26px;border:1px solid rgba(153,177,215,.28);border-radius:20px;background:linear-gradient(145deg,#202d42,#172235);color:#f4f7ff;box-shadow:0 24px 70px rgba(0,0,0,.48);transform:translateY(8px) scale(.985);transition:transform .18s ease}
+      .lesson-start-confirm-backdrop.is-open .lesson-start-confirm-dialog{transform:translateY(0) scale(1)}
+      .lesson-start-confirm-dialog p{margin:0 0 22px;color:#e6edf8;line-height:1.65}
+      .lesson-start-confirm-actions{display:flex;justify-content:flex-end;gap:10px}
+      .lesson-start-confirm-actions button{min-width:104px;min-height:42px;padding:9px 18px;border:1px solid #607493;border-radius:11px;color:#f7f9ff;font:inherit;font-weight:700;cursor:pointer;background:#2c3d57;box-shadow:0 5px 14px rgba(0,0,0,.22)}
+      .lesson-start-confirm-actions button[data-confirm="yes"]{background:#426ba8;border-color:#7196d0}
+      .lesson-start-confirm-actions button:focus-visible{outline:3px solid #b5d0ff;outline-offset:3px}
+      @media(prefers-reduced-motion:reduce){.lesson-start-confirm-backdrop,.lesson-start-confirm-dialog{transition:none}}
+    `;
+    document.head.appendChild(style);
+  }
+  installStyles();
+
   function closeDialog(confirmed) {
     if (!backdrop) return;
     const button = approvedButton;
