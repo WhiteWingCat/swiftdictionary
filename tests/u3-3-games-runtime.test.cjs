@@ -579,6 +579,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(html,/@keyframes dashboardPanelIn/);
  assert.match(html,/const databaseType=type==="games"\?"flashcard":type/);
  assert.match(html,/usageRows\.find\(item=>item\.activity_type===databaseType\)/);
+ assert.match(html,/\|\|\{used_count:0\}/);
  assert.match(games,/function playTileMotion\(/);
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
