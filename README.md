@@ -381,7 +381,7 @@ The owner has completed staging-preview testing; no further preview is required.
 
 ### U3.3.1 owner follow-up — EducationTile board visibility and Recall timing
 
-- Corrected the EducationTile tile entrance class so it is applied only when the question panel opens. Closing the panel now leaves every tile visible and animates only the board's layout return; this addresses the blank-board interval shown in the owner's 2026-12-04 screenshot.
-- Confirmed Recall's timing sequence in source: the feedback phase lasts 5,000 ms before `playRoundTransition` is invoked; the separate transition deadline is 7,000 ms from answer submission, leaving a full 2,000 ms transition after feedback. The overlay enters only after the feedback phase and the next round is updated beneath the transition overlay.
-- Bumped the Games lazy-loaded asset revision to `3.3.0-p56`.
-- Source-level review only; fresh preview deployment and owner browser verification remain pending. No release readiness is claimed.
+- Corrected the EducationTile tile entrance class so it is applied only when the question panel opens. Closing the panel leaves every tile visible and animates only the board's layout return; the nine-tile entrance is not replayed during question close.
+- Flash Recall now completes the full 5,000 ms feedback phase first. Only after that timer fires does the transition overlay enter and begin its separate 2,000 ms transition. The transition deadline starts when the transition begins, not when the answer is submitted, so delayed timers cannot consume the transition period.
+- Updated lazy-loaded asset revisions to Games `3.3.0-p56` and Flashcards `3.2.1-p28`; aligned the Cloudflare Pages build script and regression expectations so the build does not overwrite those revisions with stale cache keys.
+- Source and regression assertions updated. Browser/runtime verification and a fresh Cloudflare Pages preview for the latest head remain pending; no release readiness or cross-device pass is claimed.
