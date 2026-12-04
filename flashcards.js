@@ -854,7 +854,7 @@
     }
   }
   async function showMemory(){
-    if(!state.game)return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
+    if(!state.game||(state.phase!=="idle"&&state.phase!=="feedback"))return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
     const prepareRound=()=>{
       try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
       updateTranslationHint();
@@ -869,7 +869,7 @@
     if(state.results.length>0){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
   function showAnswers(){
-    if(!state.game)return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
+    if(!state.game||state.phase!=="memory")return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
     state.phase="answer";state.phaseStartedAt=Date.now();state.phaseDuration=state.answer*1000;
     const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
     const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}
