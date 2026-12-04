@@ -4445,3 +4445,13 @@ The prior Recall diagnostic showed the five-second feedback timer firing and a t
 - Latest Cloudflare Pages and browser validation are running; the dedicated Flashcards static checks have passed and its Chromium browser suite is in progress. No final browser pass or release readiness is claimed yet. PR #30 remains open and unmerged; no Production Supabase or Production Pages change has occurred.
 
 Next: confirm the visible-modal transition on all Flashcards courses/modes, verify the full 5+2 second timing, pass EducationTile and Dictionary animation tests, and complete full desktop/mobile/reduced-motion browser regression. Only then hand off the current Pages preview for owner verification.
+
+
+## U3.3.1 browser regression diagnosis — 2026-12-04
+
+A fresh browser run identified two failing assertions after the initial implementation correction. Both were test assumptions, not evidence of missing production functionality:
+
+- EducationTile disabled tiles intentionally use `opacity:.96`, so the previous test's `>.99` threshold was invalid. The revised helper checks `>.9` and samples every animation frame during the question-close interval, asserting all nine tile elements remain present, nonzero-sized, visible and above `.1` effective ancestor×tile opacity after the question disappears.
+- The Recall transition test runs Flashcards in its standalone layout but its final overlay count assertion was scoped to `.games-flashcards-dialog`. The shared `.flash-round-transition` selector is now used consistently across standalone and modal layouts.
+
+The prior run passed 264/264 runtime tests and 138 browser tests; only these two assertions failed. Hardened tests and README are on feature head `f43034494dec37a47d20f441db36b8ec3424bfab`. A new full browser regression and Cloudflare Pages build for that head have been triggered and are pending. PR #30 remains open/unmerged. No Production Supabase, main-branch, or Production Pages operation has been performed or authorized.
