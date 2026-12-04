@@ -427,11 +427,31 @@ function renderGame(){
  const s=state.session;if(!s)return;
  const firstBoardForSession=!previousBoardExists||state.renderedSessionId!==s.session_id;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
  const tiles=s.tiles||[];hub.closest(".wrap")?.classList.add("educationtile-wide-wrap");hub.classList.add("educationtile-active");hub.classList.remove("educationtile-entering");hub.classList.toggle("has-question",!!state.question);hub.classList.toggle("question-leaving",!!state.questionLeaving);
- hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
+ const nextMarkup='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
  (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
  '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame'+(state.question&&!previousHadQuestion?' educationtile-board-slide-left':!state.question&&previousHadQuestion?' educationtile-board-slide-right':'')+'"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile'+(state.question&&!previousHadQuestion?' educationtile-tile-motion':'')+'" style="--tile-index:'+t.position+'" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.introPlaying?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div></div>'+
  (state.question?questionMarkup(state.question,!previousHadQuestion):'')+
  '</div></div></section>';
+ const nextTree=document.createElement("div");nextTree.innerHTML=nextMarkup;
+ const nextFrame=nextTree.querySelector(".educationtile-board-frame");
+ // Keep the live board and its nine button nodes mounted while the question
+ // panel enters, changes to feedback, and exits. Replacing the whole Games
+ // subtree caused a one-frame empty/recreated board during question close.
+ if(!firstBoardForSession&&previousFrame&&nextFrame){
+  previousFrame.className=nextFrame.className;
+  const oldTiles=new Map([...previousFrame.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile]));
+  for(const nextTile of nextFrame.querySelectorAll(".educationtile-tile")){
+   const liveTile=oldTiles.get(String(nextTile.dataset.position));if(!liveTile)continue;
+   liveTile.className=nextTile.className;
+   liveTile.style.cssText=nextTile.style.cssText;
+   liveTile.dataset.state=nextTile.dataset.state;
+   liveTile.disabled=nextTile.disabled;
+   liveTile.setAttribute("aria-label",nextTile.getAttribute("aria-label")||"");
+   liveTile.innerHTML=nextTile.innerHTML;
+  }
+  nextFrame.replaceWith(previousFrame);
+ }
+ hub.replaceChildren(...nextTree.childNodes);
  if((firstBoardForSession||state.enteringGame||state.boardEntrancePending)&&!state.introPlaying){state.renderedSessionId=s.session_id;state.boardEntrancePending=false;animateBoardPanel("enter");animateTileSet("enter");}
  else if(!state.introPlaying){if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);if(state.question)animateTileSet("question-open");}animateTileStateChanges(previousTileStates);}
  if(state.question&&(!previousHadQuestion||state.questionLeaving))animateQuestionPanel(!state.questionLeaving);
