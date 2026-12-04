@@ -872,7 +872,8 @@
     };
     const animateHold=async(duration)=>{
       if(typeof overlay.animate==="function"){
-        const animation=overlay.animate([{opacity:1},{opacity:1}],{duration,easing:"linear",fill:"forwards"});
+        // Use distinct, imperceptible keyframes: Chromium can leave a no-op WAAPI animation pending, which would stall the round forever.
+        const animation=overlay.animate([{opacity:1},{opacity:0.999999}],{duration,easing:"linear",fill:"forwards"});
         state.roundTransitionAnimation=animation;
         try{await animation.finished;}catch(_){}
         if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
