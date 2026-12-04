@@ -237,7 +237,7 @@ if (!mockTesting.includes("correct_count:row.correct_count")) {
 }
 for (const feature of [
   "function refreshTranslationViews(nextLanguage)",
-  "renderLesson(activeLesson,true)",
+  "renderLesson(activeLesson, true)",
   'quizEl("quizNext").hidden=pos>=s.question_count',
   "quiz-difficulty-count",
   "Build confidence with essential vocabulary",
@@ -245,7 +245,7 @@ for (const feature of [
   "linear-gradient(135deg,#202b46",
   "Math.random()*(i+1)"
 ]) {
-  if (!html.includes(feature) && !mockTesting.includes(feature)) {
+  if (!html.includes(feature) && !mockTesting.includes(feature) && !lessons.includes(feature)) {
     throw new Error("Missing revised learning/Quiz UI behaviour: " + feature);
   }
 }
