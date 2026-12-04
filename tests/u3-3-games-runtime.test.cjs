@@ -571,7 +571,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/await runPhase\("entering",entranceName,entranceDuration/);
  assert.match(flashcards,/overlay\.style\.opacity="1"/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await runPhase\("holding","flash-round-hold",holdDuration/);
+ assert.match(flashcards,/await runPhase\("holding",reduced\?"flash-round-hold-reduced":"flash-round-hold",holdDuration/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/await runPhase\("exiting",exitName,exitDuration/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
