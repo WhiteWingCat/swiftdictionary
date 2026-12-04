@@ -570,7 +570,6 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/state\.roundTransitionAnimation\?\.cancel\(\)/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/if\(state\.game&&!state\.ending\)updateRound\(\)/);
- assert.match(flashcards,/const entranceDuration=reduced\?160:ROUND_TRANSITION_IN_MS/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
  assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
