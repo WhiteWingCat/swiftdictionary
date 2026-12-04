@@ -1245,3 +1245,30 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
 });
+
+
+test("Flashcards keeps the fixed round interval while respecting reduced-motion preferences",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.clock.install();
+  await openMockFlashcards(page);
+  await beginRecall(page,"word","beginner","all",60,false);
+  await page.locator("#flashPhaseAction").click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await page.clock.runFor(1300);
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible();
+  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
+  expect(frames.length).toBeGreaterThan(0);
+  expect(frames.every(frame=>!("transform" in frame)&&!("filter" in frame))).toBe(true);
+  const styles=await page.evaluate(()=>{
+    const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
+    const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
+    const result={animationName:getComputedStyle(text).animationName,transitionDuration:getComputedStyle(document.querySelector(".flash-option")).transitionDuration};
+    backdrop.remove();return result;
+  });
+  expect(styles.animationName).toBe("none");
+  expect(styles.transitionDuration).toBe("0s");
+  await page.clock.runFor(700);
+  await expect(transition).toHaveCount(0);
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+});
