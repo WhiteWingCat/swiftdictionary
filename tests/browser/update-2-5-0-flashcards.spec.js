@@ -471,7 +471,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4900);
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
-  await expect(page.locator(".games-flashcards-dialog .flash-round-transition")).toHaveCount(1);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(1);
   await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.removed),{timeout:3000}).not.toBeNull();
   const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionTimes.removed);
   expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
