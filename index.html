@@ -1692,7 +1692,15 @@
       const modal = backdrop.querySelector(".modal");
       modal?.addEventListener("animationend", event => { if (event.animationName === "slide-out") finishClose(); }, { once: true });
       clearTimeout(modalCloseTimer);
-      modalCloseTimer = setTimeout(finishClose, 320);
+      const cssTimes = value => String(value || "0s").split(",").map(part => {
+        const time = part.trim(), amount = Number.parseFloat(time) || 0;
+        return time.endsWith("ms") ? amount : amount * 1000;
+      });
+      const motion = modal ? getComputedStyle(modal) : null;
+      const durations = motion ? cssTimes(motion.animationDuration) : [0];
+      const delays = motion ? cssTimes(motion.animationDelay) : [0];
+      const exitDuration = Math.max(0, ...durations.map((duration,index) => duration + (delays[index % delays.length] || 0)));
+      modalCloseTimer = setTimeout(finishClose, Math.max(320, exitDuration + 80));
       document.body.style.overflow = "";
       dashboardFavoriteModal = false;
       document.getElementById("previousButton").hidden = false;
