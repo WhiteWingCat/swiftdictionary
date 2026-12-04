@@ -67,3 +67,11 @@ Record separate desktop and mobile results. If an environment cannot be tested, 
 - Dictionary: add a slide-out keyframe to the expanded word-details panel. Closing now keeps the backdrop mounted through the exit animation, then removes it; reopening during the exit cancels the pending close cleanup.
 - These are frontend-only changes. No Supabase schema/data or production deployment changes.
 - Runtime verification and a fresh Cloudflare Pages preview remain outstanding; do not treat source edits as a cross-device pass.
+
+
+## Owner follow-up — board disappearance and strict Recall phase separation (2026-12-04)
+
+- Screenshot review identified that the EducationTile HTML renderer still assigned `educationtile-tile-motion` on both question open and question close. Its keyframes begin at zero opacity, so the tiles visibly disappeared during the close handoff even though the JavaScript entrance-animation call had been removed. The class condition is now limited to question opening; question closing retains the tile elements and uses only the board layout-return motion.
+- Re-checked Flashcards Recall source sequencing: `ROUND_FEEDBACK_MS = 5000`, `ROUND_TRANSITION_MS = 2000`, and the round deadline is their sum. The feedback phase timer completes before `playRoundTransition` is called; the transition entrance therefore begins after feedback, not during it. The transition overlay remains for its own 2,000 ms interval before removal.
+- Games lazy-load revision bumped to `3.3.0-p56`.
+- These changes remain frontend-only on the U3.3.1 feature branch. Fresh Cloudflare Pages deployment and owner verification are pending; no merge or production deployment is authorized by this record.
