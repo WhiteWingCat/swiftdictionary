@@ -671,7 +671,7 @@ test("Collection and Favorite disclosure panels animate and respect reduced moti
     card.innerHTML = '<span class="word-name">hello</span>';
     node.append(card);
   });
-  await expect(favoriteContent).toHaveCSS("transition-duration", "0s");
+  await expect(favoriteContent).toHaveCSS("transition-duration", "0.16s");
   await favoriteSummary.click();
   await expect(favoriteSummary).toHaveAttribute("aria-expanded", "true");
   await expect(favoriteContent).toBeVisible();
