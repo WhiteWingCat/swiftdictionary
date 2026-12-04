@@ -1,5 +1,16 @@
 # SwiftDictionary Update 3.2.1 — Page Lifecycle and Loading Experience
 
+## Update 3.3.1 — Cross-device visual and animation reliability (in progress)
+
+- Scope: audit every animation, transition, and animated state across the full website on desktop and mobile, not only the initially reported components.
+- Initial source audit includes the main inline stylesheet, EducationTile/Games, Lessons and Daily Learning, Quiz, Flashcards, Collections, notifications, and account-related UI.
+- Initial finding: the main stylesheet contains a site-wide `prefers-reduced-motion: reduce` rule that disables all CSS animations and transitions. This is intentional accessibility behaviour and must not be removed. Desktop operating-system motion preferences therefore need to be checked when investigating desktop-only missing motion; this is a lead, not yet a confirmed runtime diagnosis.
+- Initial finding: EducationTile's mobile board had no selected-question compact sizing rule. A feature-branch change now animates the board frame and 3×3 grid down to a smaller size after a question is shown, while retaining the nine tiles and readable tap targets.
+- Daily Learning's reader uses a mounted-panel / double-`requestAnimationFrame` transition sequence and has multiple later CSS overrides. These interactions require real desktop and mobile runtime verification.
+- EducationTile styles contain several appended generations of overlapping responsive and motion rules. Consolidation and conflict checks are part of this work.
+- Verification status: source inspection only so far. No desktop/mobile visual pass is claimed. Runtime testing must verify visible intermediate and final states, repeated interactions, interruptions, navigation, and reduced-motion behaviour on both device classes.
+- Production remains unchanged. This work is isolated on `fix/u3.3.1-cross-device-animation-audit`; no staging preview or release declaration until implementation and cross-device regression evidence are complete.
+
 ## Update 3.3 — EducationTile Games (2026-12-04)
 
 - EducationTile's approved Production question bank now includes **2,160 questions** across nine English, Malay and Chinese course/translation pairs.
