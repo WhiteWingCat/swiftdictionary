@@ -4432,3 +4432,16 @@ Further browser regression exposed an additional issue after the first timing co
 - PR #30 remains open and unmerged. No Production Supabase or Production Pages changes were made.
 
 Next: resolve the Recall transition visibility assertion from the current diagnostic; remove temporary browser tracing; pass dedicated Flashcards and full Chromium browser suites; confirm Dictionary animation checks and cross-feature responsive/reduced-motion coverage; update README/archive with final results. Only then hand off the preview for owner verification. No merge without explicit owner approval.
+
+
+## U3.3.1 visible-modal transition target and modal-exit duration correction — 2026-12-04
+
+The prior Recall diagnostic showed the five-second feedback timer firing and a transition node being inserted, but the browser locator could not see that node. Inspection found that the Flashcards module's `root` can refer to a fallback/hidden app instance while the active UI is mounted in the Games modal. The transition code now targets `document.querySelector(".games-flashcards-dialog .flash-game")` first, falling back to the module's `.flash-game` only when the modal is not mounted. This ensures the transition overlay is attached to the visible game surface.
+
+- Flashcards cache revision advanced to `3.2.1-p32`; the lazy loader, Cloudflare Pages build rewrite, runtime registration test, feature-loader test, ACL static check and README are aligned.
+- Dictionary modal exit cleanup now reads computed animation durations and delays and schedules fallback cleanup for the actual exit duration plus a safety margin (minimum 320 ms). This avoids truncating longer exits and preserves reopen-during-exit cancellation.
+- EducationTile question-panel height regression now uses the stable height helper rather than exact CSS pixel equality, avoiding false failures from subpixel layout rounding.
+- Temporary Recall timer/visibility diagnostics have been removed from the current branch. Current feature head: `c2ffa97635dcc61036e44469e81bcc93ebf3766e`.
+- Latest Cloudflare Pages and browser validation are running; the dedicated Flashcards static checks have passed and its Chromium browser suite is in progress. No final browser pass or release readiness is claimed yet. PR #30 remains open and unmerged; no Production Supabase or Production Pages change has occurred.
+
+Next: confirm the visible-modal transition on all Flashcards courses/modes, verify the full 5+2 second timing, pass EducationTile and Dictionary animation tests, and complete full desktop/mobile/reduced-motion browser regression. Only then hand off the current Pages preview for owner verification.
