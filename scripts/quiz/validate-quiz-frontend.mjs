@@ -201,8 +201,8 @@ if (!applicationSource.includes('function quizTranslationVisible(code){return co
 if (!mockTesting.includes("correct_option_id:question.correct_option_id") || !mockTesting.includes("delete item.correct_option_id")) {
   throw new Error("Mock answer shuffling must preserve correct option identity and hide answer keys before submission.");
 }
-if (!mockTesting.includes('question.question_type==="chinese_translation"') || !html.includes('q.question_type==="chinese_translation"') ||
-    !html.includes("const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text")) {
+if (!mockTesting.includes('question.question_type==="chinese_translation"') || !applicationSource.includes('q.question_type==="chinese_translation"') ||
+    !applicationSource.includes("const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text")) {
   throw new Error("Chinese integration questions must render Chinese answer choices as the primary answer text.");
 }
 if (!html.includes('class="course-selector-wrap course-selector-pill"') ||
