@@ -32,10 +32,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p25",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p58/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p58/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p25/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p27",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p59/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p59/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p27/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p54/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
@@ -392,7 +392,7 @@ test("Flashcards setup, Weak Memory and in-page game view use the Games visual s
   assert.match(flashcards, /flash-round-transition/);
   assert.match(flashcards, /weakMemoryDescription\(card\)/);
   assert.match(flashcards, /flash-review-detail\{background:radial-gradient/);
-  assert.match(flashcards, /flashcardsStyles-p18/);
+  assert.match(flashcards, /flashcardsStyles-p20/);
   assert.match(flashcards, /overlayRoot\.hidden=true/);
   assert.match(flashcards, /timerApi\.deactivate=\(\)=>\{\s*closeOverlay\(\)/);
   assert.match(flashcards, /flash-review-modal #flashReviewDetail/);
@@ -571,7 +571,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
  assert.match(lessonsCss,/prefers-reduced-motion:reduce/);
  assert.match(quiz,/function quizAnimateScreen\(element\)/);
- assert.match(buildScript,/quiz[^\n]*p3/);
+ assert.match(buildScript,/quiz[^\n]*p4/);
  assert.match(quiz,/quizAnimateScreen\(home\)/);
  assert.doesNotMatch(quiz,/if\(animate\)quizAnimateScreen\(home\)/);
  assert.match(quiz,/quiz-transition-\"\+transitionDirection/);
