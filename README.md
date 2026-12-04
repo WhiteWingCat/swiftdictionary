@@ -332,4 +332,14 @@ The latest staging-feedback pass improves EducationTile interaction, Games navig
 
 A staging-only Supabase migration adds the course and translation language pair to account-scoped completed Games history. It does not expose answer text or modify Production. The migration has been applied to the approved staging project only.
 
-Games runtime cache revision: `3.3.0-p36`; Flashcards runtime: `3.2.1-p12`; feature-loader revision: `3.2.1-p37`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+Games runtime cache revision: `3.3.0-p54`; Flashcards runtime: `3.2.1-p27`; feature-loader revision: `3.2.1-p59`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+
+### Final Recall timing and animation polish (2026-12-04)
+
+- Flash Recall now uses one fixed **2,000 ms** inter-round interval across English, Chinese and Malay courses and every supported recall mode. The interval includes 1,300 ms of answer feedback, 240 ms of transition entrance and 460 ms of transition exit. The next round advances automatically; the Next control cannot shorten the interval.
+- Reduced-motion preferences are respected with opacity-only transitions; deterministic timing keeps the round interval consistent.
+- Animation regression covers Dictionary filter expansion, Lessons and Daily Learning reader/drawer motion, Quiz home and question transitions, Dashboard tab panels, EducationTile/Games board and question feedback, and Flashcards round transitions.
+- Follow-up regression polish aligns Dashboard Games allowance usage with the existing Flashcards allowance ledger and displays zero usage when no activity row exists.
+- Latest validation on feature head `76ecca451523e8e02f3ccb27ac263a8788e4cedb`: 264/264 runtime tests; 139 Chromium tests passed, with 26 authenticated Quiz browser cases conditionally skipped because disposable local Supabase credentials were not present in that browser job; the separate local Supabase Auth/RPC integration passed. Additional targeted browser checks and all U3.3 timing/animation tests passed. The obsolete `swiftdictionary-testing` Workers Builds check is not an active deployment path; Cloudflare Pages passed.
+
+The owner has already completed staging-preview testing; no further preview is required. PR #29 remains draft/open pending explicit approval. No Production Supabase operation, merge into `main`, or production deployment has been performed.
