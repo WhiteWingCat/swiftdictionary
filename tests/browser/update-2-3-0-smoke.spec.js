@@ -1573,6 +1573,7 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#modalWord")).toHaveText("hello");
   await expect(page.locator("#previousButton")).toBeHidden();
   await expect(page.locator("#nextButton")).toBeHidden();
+  const slowExitStyle=await page.addStyleTag({content:".modal-backdrop.closing .modal{animation-duration:1s!important}"});
   await page.locator("#closeButton").click();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/closing/);
   await expect.poll(()=>page.evaluate(()=>window.__dictionaryModalAnimations.includes("slide-out"))).toBe(true);
@@ -1586,6 +1587,11 @@ test("Dashboard favorite words open expanded details without navigating to Dicti
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect(page.locator("#dictionaryPage")).toBeHidden();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalBackdrop")).not.toHaveClass(/closing/);
+  await expect.poll(()=>page.evaluate(()=>window.__dictionaryModalAnimations.filter(name=>name==="slide-in").length)).toBe(2);
+  await page.waitForTimeout(400);
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await slowExitStyle.evaluate(el=>el.remove());
   await expect(page.locator("#modalWord")).toHaveText("你");
   await expect(page.locator("#modalPhonetic")).toContainText("Pinyin:");
   await page.locator("#closeButton").click();
