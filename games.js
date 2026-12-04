@@ -407,7 +407,7 @@ function animateTileStateChanges(previousStates){
    ];
   }else if(before==="correct_waiting_replacement"&&after==="available"){
    tile.dataset.feedbackMotion="replacement-pop";tile.dataset.feedbackMotionAt=String(Date.now());fallbackClass="educationtile-tile-replacement-pop";
-   frames=reduced?[{opacity:.65,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
+   frames=reduced?[{opacity:1,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}]:[
     {opacity:.15,transform:"scale(.68) rotate(-5deg)"},
     {opacity:1,transform:"scale(1.16) rotate(2deg)",offset:.56},
     {opacity:1,transform:"scale(.96) rotate(-.5deg)",offset:.82},
