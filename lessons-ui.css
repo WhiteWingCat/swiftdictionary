@@ -130,9 +130,9 @@
 #dailyActivityReader .daily-discovery-modal{padding:0}#dailyActivityReader .daily-discovery-modal .modal-head{padding:20px 18px 15px}#dailyActivityReader .daily-discovery-modal .modal-content{padding:20px 18px 28px}
 }
 @media(prefers-reduced-motion:reduce){
-#dailyActivityReader.daily-activity-backdrop{transition:none!important}
-#lessonReader.lesson-enter,#dailyActivityReader.open .daily-activity-modal,#dailyActivityReader.closing .daily-activity-modal{animation:none!important}
-#permanentLessonsPanel *, .daily-activity-tabs *, #lessonLibrary .lesson-card, #lessonReader *, #dailyActivityReader *{transition:none!important;scroll-behavior:auto!important}
+#dailyActivityReader.daily-activity-backdrop{transition-duration:.16s!important}
+#lessonReader.lesson-enter,#dailyActivityReader.open .daily-activity-modal,#dailyActivityReader.closing .daily-activity-modal{animation-duration:.16s!important}
+#permanentLessonsPanel *, .daily-activity-tabs *, #lessonLibrary .lesson-card, #lessonReader *, #dailyActivityReader *{transition-duration:.16s!important;scroll-behavior:auto!important}
 }
 .daily-preferences-card .daily-preferences legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
