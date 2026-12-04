@@ -87,7 +87,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
-  assert.match(games, /if\(state\.question\)animateTileSet\("question-open"\)/);
+  assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);\n  assert.match(games, /@keyframes educationtile-board-slide-left\\{from\\{opacity:1/);
   assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
