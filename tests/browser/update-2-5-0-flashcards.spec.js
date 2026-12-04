@@ -486,7 +486,6 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
 });
 
 test("Answer now skips memory, then waits five seconds of feedback and a separate two-second transition",async({page})=>{
-  await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   const action=page.locator("#flashPhaseAction");
@@ -501,13 +500,13 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(action).toHaveText("Next round…");
   await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await page.clock.runFor(4500);
+  await page.waitForTimeout(4500);
   expect(await page.locator(".flash-round-transition").count()).toBe(0);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.clock.runFor(500);
+  await page.waitForTimeout(500);
   expect(await page.locator(".flash-round-transition").count()).toBe(1);
   expect(await page.locator(".flash-round-transition").isVisible()).toBe(true);
-  await page.clock.runFor(2000);
+  await page.waitForTimeout(2000);
   expect(await page.locator(".flash-round-transition").count()).toBe(0);
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
@@ -1186,8 +1185,7 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
 });
 
 test("Every course and recall mode keeps five seconds of feedback plus a separate two-second transition",async({page})=>{
-  test.setTimeout(180000);
-  await page.clock.install();
+  test.setTimeout(240000);
   await openMockFlashcards(page);
   const matrix=[
     {course:"en",modes:["word","definition","mixed","sentence"]},
@@ -1212,22 +1210,22 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       await page.locator("#flashOptions .flash-option").first().click();
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
-      await page.clock.runFor(4500);
+      await page.waitForTimeout(4500);
       expect(await transition.count()).toBe(0);
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.clock.runFor(500);
+      await page.waitForTimeout(500);
       expect(await transition.count()).toBe(1);
       expect(await transition.isVisible()).toBe(true);
-      await page.clock.runFor(1000);
+      await page.waitForTimeout(1000);
       await expect(transition).toHaveAttribute("data-phase","holding");
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.clock.runFor(400);
+      await page.waitForTimeout(400);
       await expect(transition).toHaveAttribute("data-phase","holding");
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.clock.runFor(140);
+      await page.waitForTimeout(140);
       await expect(transition).toHaveAttribute("data-phase","exiting");
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.clock.runFor(460);
+      await page.waitForTimeout(460);
       expect(await transition.count()).toBe(0);
       expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
@@ -1241,7 +1239,6 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
 });
 
 test("Automatic Flashcards progression waits five seconds before its separate two-second fade transition",async({page})=>{
-  await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
@@ -1250,20 +1247,20 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await expect(page.locator("#flashPhaseAction")).toBeDisabled();
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await page.clock.runFor(4500);
+  await page.waitForTimeout(4500);
   expect(await transition.count()).toBe(0);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.clock.runFor(500);
+  await page.waitForTimeout(500);
   expect(await transition.count()).toBe(1);
   expect(await transition.isVisible()).toBe(true);
   await expect(transition).toHaveAttribute("data-phase","entering");
-  await page.clock.runFor(1000);
+  await page.waitForTimeout(1000);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.clock.runFor(400);
+  await page.waitForTimeout(400);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.clock.runFor(600);
+  await page.waitForTimeout(600);
   expect(await transition.count()).toBe(0);
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
@@ -1324,12 +1321,11 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 
 test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
-  await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
-  await page.clock.runFor(5000);
+  await page.waitForTimeout(5000);
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible();
   const reducedMotionStyles=await transition.evaluate(el=>({
@@ -1350,7 +1346,7 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   });
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
-  await page.clock.runFor(2000);
+  await page.waitForTimeout(2000);
   await expect(transition).toHaveCount(0);
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
