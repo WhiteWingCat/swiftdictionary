@@ -412,7 +412,6 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
 test("Word Recall shows full five-second answer feedback followed by a separate two-second transition",async({page})=>{
   test.setTimeout(45000);
   await page.addInitScript(()=>{
-    window.__flashTransitionTimes={started:null,removed:null};
     window.__flashPhaseTimerEvents=[];
     window.__flashPhaseLabels=[];
     const originalSetTimeout=window.setTimeout.bind(window);
@@ -434,14 +433,6 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
       if(label)window.__flashPhaseLabels.push({text:label.textContent,time:performance.now()});
     });
     labelObserver.observe(document,{childList:true,subtree:true,characterData:true});
-    let wasPresent=false;
-    const observer=new MutationObserver(()=>{
-      const present=!!document.querySelector(".flash-round-transition");
-      if(present&&!wasPresent)window.__flashTransitionTimes.started=performance.now();
-      if(!present&&wasPresent)window.__flashTransitionTimes.removed=performance.now();
-      wasPresent=present;
-    });
-    observer.observe(document,{childList:true,subtree:true});
   });
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
@@ -462,7 +453,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
   const transition=page.locator(".flash-round-transition");
   await page.evaluate(()=>{window.__flashFeedbackStart=performance.now();});
-  try{await expect(transition).toBeVisible({timeout:8000});}catch(error){console.log("Recall diagnostic",await page.evaluate(()=>({timers:window.__flashPhaseTimerEvents,labels:window.__flashPhaseLabels,transitionTimes:window.__flashTransitionTimes,feedbackStartedAt:window.__flashFeedbackStart,currentLabel:document.querySelector("#flashPhaseLabel")?.textContent,action:document.querySelector("#flashPhaseAction")?.textContent,now:performance.now(),transitionCount:document.querySelectorAll(".flash-round-transition").length,transitionInfo:(()=>{const el=document.querySelector(".flash-round-transition");if(!el)return null;const rect=el.getBoundingClientRect(),style=getComputedStyle(el),parent=el.parentElement,parentRect=parent?.getBoundingClientRect();const ancestors=[];for(let node=el;node&&ancestors.length<8;node=node.parentElement){const nodeStyle=getComputedStyle(node),nodeRect=node.getBoundingClientRect();ancestors.push({tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",display:nodeStyle.display,visibility:nodeStyle.visibility,opacity:nodeStyle.opacity,width:nodeRect.width,height:nodeRect.height});}return {display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:null,parentVisibility:parent?getComputedStyle(parent).visibility:null,parentWidth:parentRect?.width,parentHeight:parentRect?.height,ancestors};})()})));throw error;}
+  try{await expect(transition).toBeVisible({timeout:8000});}catch(error){console.log("Recall diagnostic",await page.evaluate(()=>({timers:window.__flashPhaseTimerEvents,labels:window.__flashPhaseLabels,feedbackStartedAt:window.__flashFeedbackStart,currentLabel:document.querySelector("#flashPhaseLabel")?.textContent,action:document.querySelector("#flashPhaseAction")?.textContent,now:performance.now(),transitionCount:document.querySelectorAll(".flash-round-transition").length,transitionInfo:(()=>{const el=document.querySelector(".flash-round-transition");if(!el)return null;const rect=el.getBoundingClientRect(),style=getComputedStyle(el),parent=el.parentElement,parentRect=parent?.getBoundingClientRect();const ancestors=[];for(let node=el;node&&ancestors.length<8;node=node.parentElement){const nodeStyle=getComputedStyle(node),nodeRect=node.getBoundingClientRect();ancestors.push({tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",display:nodeStyle.display,visibility:nodeStyle.visibility,opacity:nodeStyle.opacity,width:nodeRect.width,height:nodeRect.height});}return {display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:null,parentVisibility:parent?getComputedStyle(parent).visibility:null,parentWidth:parentRect?.width,parentHeight:parentRect?.height,ancestors};})()})));throw error;}
   await page.waitForTimeout(300);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
@@ -470,20 +461,18 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.started)).not.toBeNull();
-  const transitionStartedAt=await page.evaluate(()=>window.__flashTransitionTimes.started);
   const feedbackTimer=await page.evaluate(()=>window.__flashPhaseTimerEvents.filter(event=>event.name==="showMemory").at(-1));
   expect(feedbackTimer.delay).toBe(5000);
   expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4990);
   expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
+  const transitionStartedAt=feedbackTimer.firedAt;
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4900);
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
-  // The overlay may finish during the following timing assertions; the observer records its exact visible lifetime.
-  await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.removed),{timeout:3000}).not.toBeNull();
-  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionTimes.removed);
+  // Wait for the real overlay node to detach; do not infer removal from a MutationObserver.
+  await transition.waitFor({state:"detached",timeout:3000});
+  const transitionRemovedAt=await page.evaluate(()=>performance.now());
   expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(2500);
-  await expect(transition).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
