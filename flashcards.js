@@ -841,6 +841,7 @@
     state.roundTransitionDeadline=deadline;
     const overlay=document.createElement("div");
     overlay.className="flash-round-transition";
+    overlay.dataset.startedAt=String(performance.now());
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
