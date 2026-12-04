@@ -128,3 +128,26 @@ The earlier run had 264/264 runtime tests and 138 browser tests passing, with th
 The feature head advanced to `c926e34fac3b4356ae39b5d52ce070b813effb8c` after the Flashcards browser test showed that the transition could finish before a later DOM-presence assertion ran. The test now checks that the overlay becomes visible, records its insertion and removal timestamps, and verifies the elapsed visible lifetime is 1,900–2,500 ms. The redundant later `toHaveCount(1)` assertion was removed because it could fail correctly after the 2-second overlay had already completed. This does not weaken the timing assertion; it measures the full lifecycle directly.
 
 Cloudflare Pages successfully deployed the exact current head `c926e34`: https://58b5de3a.swiftdictionary.pages.dev/ (branch preview: https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Build-routing guard passed. Current-head Chromium Flashcards, full architecture/browser, targeted browser and allowance regression workflows are still running. No passing result for the current head has yet been observed. PR #30 remains open and unmerged; no Production Supabase, main, or Production Pages changes were made.
+
+
+## Chromium regression results — 2026-12-04
+
+Current tested feature head: `c926e34fac3b4356ae39b5d52ce070b813effb8c`. PR #30 remains draft/open and unmerged.
+
+**Full Architecture and Chromium workflow** [47303246305](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47303246305) completed successfully. The full Chromium suite reported **140 passed, 26 conditionally skipped**; the separate authenticated local-Supabase browser integration [47303246251](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47303246251) passed **26/26 authenticated Quiz cases** and its signed-out Flashcards/preferences, lesson allowance and Chinese Dictionary regressions. The architecture job also repeated the Flashcards home styling test **10/10**.
+
+**Targeted U3.2 browser workflow** [47303246385](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47303246385) completed successfully. Its complete Chromium suite reported **140 passed, 26 conditionally skipped**, followed by all targeted checks: 45/45 feature-loading tests, Malay Daily Discovery catalogue and course-switch tests, localized Daily Application rendering/submission, Chinese Lessons/progress, English lesson expansion, and Free/Premium Daily Learning allowance cases.
+
+**Animation-specific browser evidence on this head:**
+- EducationTile desktop question layout preserves the board and moves it left; the question/board animation test passed. The close regression samples the nine tile elements throughout the close interval, requiring all nine to remain visible and non-zero-sized rather than merely checking the settled frame.
+- Mobile EducationTile selected-question layout asserts a board frame no wider than 280px and a grid no wider than 264px.
+- Dictionary filter entrance is tested on desktop and mobile with reduced motion enabled; detail-panel slide-out/reopen and disclosure animation/reduced-motion checks passed.
+- Dashboard tab-panel switching passed.
+- Flashcards Word Recall feedback and separate transition lifecycle passed; Answer Now, all 12 course/mode combinations, automatic progression and reduced-motion checks passed. The full Flashcards browser job [47303246237](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47303246237) passed.
+- Flashcards home styling was repeated ten times successfully.
+
+**Failure diagnosis:** an earlier full-browser attempt reported a single Word Recall timing assertion at 2,512 ms (retry 2,600.7 ms) against a 2,500 ms upper bound, while the lower bound and independent fake-clock tests were satisfied. On the subsequent complete Architecture/Chromium run the same real-time lifecycle test passed (16.8 s test duration), as did the stricter course/mode fake-clock matrix. This is consistent with a Playwright scheduling/observation overrun, not evidence that the 2,000 ms transition deadline is started early. The implementation was not weakened to combine phases or shorten the feedback interval.
+
+**Remaining qualification:** these are Chromium CI browser tests using desktop/mobile viewport emulation, not physical-device visual inspection. The exact current preview is deployed at https://58b5de3a.swiftdictionary.pages.dev/; owner visual confirmation on the actual desktop/mobile devices remains separate. The 2.3.x allowance/dashboard workflow's failed Chromium job is being rerun (attempt 2); its PostgreSQL and local Supabase compatibility jobs passed. Do not call the entire auxiliary CI batch green until that rerun finishes.
+
+No Production Supabase, main branch, or Production Pages change was made. No merge is authorized by this regression task.
