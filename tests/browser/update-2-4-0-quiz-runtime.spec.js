@@ -643,7 +643,6 @@ test("Chinese course enables Chinese Lessons, Quiz and Flashcards", async ({ pag
   await selectCourse(page,"en");
   await expect(page.locator(".games-flashcards-dialog #flashcardsApp .flash-home")).toBeVisible();
 });
-});
 
 test("Premium user has three daily Quiz starts; abandonment does not refund allowance and one active session is enforced", async ({ page }) => {
   await openQuiz(page, premiumSession);
@@ -1130,7 +1129,6 @@ test("Chinese Flashcards only offer card sets supported by the selected recall m
   await openGamesFlashcards(page);
   await page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(1);
-});
 });
 
 test("Chinese Flashcard games save per-card snapshots and support read-only review", async ({ page }) => {
