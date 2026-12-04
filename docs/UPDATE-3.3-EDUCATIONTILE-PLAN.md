@@ -1008,3 +1008,16 @@ Successful workflow [47093639545](https://github.com/WhiteWingCat/swiftdictionar
 Merge preparation: feature branch `u3.3-phase-4-content-pipeline` was updated with a merge commit `982d096255885545be2ab3e461e08b9015f42998` whose parents are the tested feature head and latest `main`. This changes only the feature branch, not `main`. The branch is now zero commits behind `main`; feature versions of the Games browser suite and staging seed were retained, and three main-only conversation archives were carried forward. PR #29 remains draft/open pending owner approval. Current PR-head checks on the merge-prepared commit are pending; no claim of those checks being complete is made here.
 
 No production Supabase migration, `main` merge, or production Pages deployment has occurred. A staging preview is no longer required for this handoff.
+
+
+## U3.3 follow-up polish — Recall timing and animation audit (2026-12-04)
+
+Owner follow-up request: verify a fixed two-second inter-round interval for every Flashcards course/recall mode, audit animations across all features, and keep the update unmerged until explicit approval. Feature head at interim record: `45f066f4dacdac5281373dbee84fdcc6f397f6c0`.
+
+Flashcards already uses one shared absolute 2,000 ms deadline (1,300 ms feedback + 240 ms transition entrance + 460 ms transition exit). Its browser matrix covers English, Chinese and Malay with each course's supported four recall modes (12 combinations), plus reduced-motion behavior. The separate five-second EducationTile answer-review window is intentionally preserved; it is not the Flashcards Recall interval. Animation audit coverage includes Dictionary, Lessons/Daily Learning, Quiz, Dashboard, Games/EducationTile and Flashcards.
+
+Follow-up regression polish also fixed Dashboard Games allowance mapping to the existing flashcard allowance ledger, with zero usage displayed when a successful usage query returns no row. Legacy authenticated Quiz browser tests were updated to the current Games-hosted Flashcards modal; the recursive Quiz-abandon test helper and stale Quiz validator source assumptions were corrected.
+
+Passed on interim head: Flashcards checks, U2.9 English QA, U2.7 Chinese filter checks, EducationTile content validation, U2.6 ACL checks, U2.3 allowance/dashboard regression, and Cloudflare routing guard. Full Architecture/Chromium, U3.2 targeted browser, repeated Lighthouse, and Quiz database/authenticated integration checks were still running at archive time. Final result to be appended to the archive `docs/conversation-archive/2026-12-04-u3-3-follow-up-polish-recall-timing-and-animation-audit.md`.
+
+PR #29 remains draft/open. No preview link was handed off, no main merge, no production Supabase change, and no production Pages deployment. No staging DB changes were made in this follow-up.
