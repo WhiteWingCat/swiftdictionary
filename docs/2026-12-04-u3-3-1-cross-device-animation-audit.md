@@ -111,3 +111,13 @@ The Recall visibility diagnostic found that the feedback timer fired and the tra
 The Dictionary modal close fallback now derives its duration from computed animation-duration and animation-delay values, with a minimum 320 ms and an 80 ms safety margin. The actual slide-out animation remains mounted until completion; reopening clears the pending cleanup. EducationTile panel-height checks now use the stable height helper to tolerate subpixel rounding.
 
 Flashcards cache revision is `3.2.1-p32`, aligned in the lazy loader, Pages build script and static regression tests. Temporary timer/visibility diagnostics have been removed. Current feature head: `c2ffa97635dcc61036e44469e81bcc93ebf3766e`. Dedicated Flashcards static checks passed; dedicated Flashcards Chromium tests and full Architecture/Chromium regression are in progress. No final browser pass, cross-device pass, merge or Production deployment is claimed. PR #30 remains open.
+
+
+## Browser regression diagnosis and test hardening — 2026-12-04
+
+The fresh regression run on the prior head exposed two failures. Both were traced to test assumptions rather than a new production-code regression:
+
+- EducationTile's disabled tile styling intentionally uses `opacity:.96`; the test incorrectly demanded `>.99` for every tile. The test now requires all nine tiles to remain above `.9`, and additionally samples the entire question-close window frame-by-frame. For every sample after the question panel disappears, it checks that all nine tile boxes retain nonzero dimensions, visible visibility/display, and effective ancestor×tile opacity above `.1`. This specifically guards against the short blank interval reported by the owner instead of checking only the settled state.
+- The Recall transition browser test launches Flashcards in the standalone layout but used a modal-only selector for its final overlay count. The test already observes the shared `.flash-round-transition` overlay globally; its final count assertion now uses that same shared selector, valid for both standalone and Games-modal layouts. The production transition code is unchanged by this selector correction.
+
+The earlier run had 264/264 runtime tests and 138 browser tests passing, with these two browser assertions failing. The revised checks are now on feature head `f43034494dec37a47d20f441db36b8ec3424bfab` (README-only commit after test head `b8b072e22d1ac7f3c94cb1cdbee78f2763c9746e`). A new full browser workflow and Pages build for `f430344` have been triggered; their outcomes are pending. No release readiness or cross-device pass is claimed.
