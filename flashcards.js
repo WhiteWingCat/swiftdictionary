@@ -844,28 +844,31 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+    // Drive opacity with explicit inline CSS transitions rather than overlapping
+    // Web Animations fill effects. This keeps the overlay fully opaque during
+    // its hold on real browsers and when timers are advanced in regression tests.
+    const entranceDuration=reduced?1:ROUND_TRANSITION_IN_MS;
+    const exitDuration=reduced?1:ROUND_TRANSITION_OUT_MS;
+    overlay.dataset.phase="entering";
+    overlay.style.opacity="0";
+    overlay.style.transform=reduced?"none":"scale(1.035)";
+    overlay.style.transition=`opacity ${entranceDuration}ms cubic-bezier(.16,1,.3,1), transform ${entranceDuration}ms cubic-bezier(.16,1,.3,1)`;
     try{
-      // The transition is a full two-second visible phase: 240ms entrance,
-      // 1,300ms fully-visible hold, then 460ms exit. Do not prepare the next
-      // round or start its memory clock underneath the transition overlay.
-      if(typeof overlay.animate==="function"){
-        const entrance=overlay.animate(
-          reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],
-          {duration:ROUND_TRANSITION_IN_MS,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"}
-        );
-        entrance.finished.catch(()=>{});
-      }
+      // Five seconds of answer feedback has already elapsed. This separate
+      // transition is 240ms entrance + 1,300ms visible hold + 460ms exit.
+      game.appendChild(overlay);
+      void overlay.offsetWidth;
+      overlay.style.opacity="1";
+      overlay.style.transform="scale(1)";
       await delay(ROUND_TRANSITION_IN_MS);
       if(!state.game||state.ending)return;
+      overlay.dataset.phase="holding";
       await delay(Math.max(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS));
       if(!state.game||state.ending)return;
-      if(typeof overlay.animate==="function"){
-        const exit=overlay.animate(
-          reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],
-          {duration:ROUND_TRANSITION_OUT_MS,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"}
-        );
-        exit.finished.catch(()=>{});
-      }
+      overlay.dataset.phase="exiting";
+      overlay.style.transition=`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4)`;
+      overlay.style.opacity="0";
+      overlay.style.transform="scale(.96)";
       await delay(ROUND_TRANSITION_OUT_MS);
     }finally{
       overlay.remove();
