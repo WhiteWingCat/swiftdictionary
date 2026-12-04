@@ -32,7 +32,7 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
   await expect(page.locator(".educationtile-board-frame")).toHaveClass(/educationtile-board-slide-right/);
   await expect(page.locator(".educationtile-tile-motion")).toHaveCount(0);
-  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>{const opacity=Number(getComputedStyle(tile).opacity);return tile.dataset.state==="correct_waiting_replacement"?opacity>.1:opacity>.99;}))).toBe(true);
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>{const opacity=Number(getComputedStyle(tile).opacity);return opacity>.9;}))).toBe(true);
 }
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
