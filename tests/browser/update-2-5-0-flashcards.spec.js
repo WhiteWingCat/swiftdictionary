@@ -1358,7 +1358,6 @@ test("Flashcards keeps separate feedback and transition periods while respecting
 
 test("Mobile Flashcards Recall keeps five-second feedback separate from the complete two-second transition",async({page})=>{
   test.setTimeout(45000);
-  await page.setViewportSize({width:390,height:844});
   await page.addInitScript(()=>{
     window.__mobileFlashTransition={removedAt:null,holdSamples:[]};
     const originalRemove=Element.prototype.remove;
@@ -1393,6 +1392,7 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
     requestAnimationFrame(sample);
   });
   await openMockFlashcards(page);
+  await page.setViewportSize({width:390,height:844});
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
