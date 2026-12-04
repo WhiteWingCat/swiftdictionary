@@ -481,7 +481,7 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   expect(await page.locator(".flash-round-transition").isVisible()).toBe(true);
   await page.clock.runFor(2000);
   expect(await page.locator(".flash-round-transition").count()).toBe(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
   await page.locator('[data-action="leave-game"]').click();
@@ -1195,7 +1195,7 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       expect(await transition.isVisible()).toBe(true);
       await page.clock.runFor(200);
       expect(await transition.count()).toBe(0);
-      await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
+      expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
       if(modeIndex<modes.length-1){
@@ -1227,7 +1227,7 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
   await page.clock.runFor(2000);
   expect(await transition.count()).toBe(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
 });
@@ -1307,5 +1307,5 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.transitionDuration).toBe("0.16s");
   await page.clock.runFor(2000);
   await expect(transition).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
