@@ -566,13 +566,15 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
+ assert.match(flashcards,/function waitRoundTransition\(ms\)/);
  assert.match(flashcards,/await animateSegment\(entranceFrames,entranceDuration/);
  assert.match(flashcards,/overlay\.style\.opacity="1"/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await animateHold\(holdDuration\)/);
+ assert.match(flashcards,/await waitRoundTransition\(holdDuration\)/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/await animateSegment\(exitFrames,exitDuration/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
+ assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
  assert.match(flashcards,/if\(state\.game&&!state\.ending\)updateRound\(\)/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
@@ -598,10 +600,9 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/function playTileMotion\(/);
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
- assert.match(flashcards,/overlay\.animate\(frames/);
  assert.match(flashcards,/await animateSegment\(entranceFrames/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await animateHold\(holdDuration\)/);
+ assert.match(flashcards,/await waitRoundTransition\(holdDuration\)/);
  assert.match(flashcards,/await animateSegment\(exitFrames/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
