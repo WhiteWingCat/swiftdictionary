@@ -906,10 +906,15 @@ test("Daily History reviews a completed Quiz without leaving Dashboard",async({p
 
 test("Dashboard Daily History segments Quiz records and keeps Quiz review in History", async ({ page }) => {
   await openQuiz(page, freeSession);
-  await page.evaluate(async() => {
+  await page.evaluate(() => {
     showPage("profile", false);
     document.querySelector("#profileContent").hidden = false;
-    await loadProfileData();
+  });
+  // showPage performs the real asynchronous profile read. Wait for its page
+  // loading lifecycle to settle before injecting the deterministic history row,
+  // otherwise a late profile response can overwrite the fixture with empty data.
+  await expect.poll(()=>page.locator("main").getAttribute("aria-busy")).not.toBe("true");
+  await page.evaluate(() => {
     const now=new Date();
     const today=new Intl.DateTimeFormat("en-CA",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
     renderDashboardDailyHistory({today,timezone:"UTC",lessonRows:[],dailyRows:[],quizRows:[{completed_at:now.toISOString(),difficulty:"beginner",correct_count:10,question_count:10,percentage:100,session_id:"completed-session-id"}],gamesRows:[]});
