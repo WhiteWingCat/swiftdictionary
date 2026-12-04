@@ -179,3 +179,11 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - The next round and its memory timer wait for the animation's finished promise. Ending or abandoning the game cancels the active transition through the shared timer cleanup path.
 - The reduced-motion browser regression now checks opacity-only styling and confirms the animation timeline itself remains 2,000 ms. Flashcards lazy asset revision is now 3.2.1-p37, with build.sh and static checks aligned.
 - Latest feature head at this documentation update: d3be6a15c14545d3d7482b5ba334e87d7a79ce41. Cloudflare build and full browser regression for this head are pending/in progress; no successful browser or cross-device result is claimed yet. PR #30 remains draft/open; production and main remain unchanged.
+
+
+## U3.3.1 Recall hold and mobile-test correction — 2026-12-04
+
+- The dedicated Chromium Flashcards run exposed that the WAAPI hold segment used identical opacity keyframes (1 to 1), which could leave the animation's finished promise pending in Chromium. The hold now uses a distinct but visually imperceptible opacity endpoint (1 to 0.999999), retaining a fully visible overlay while ensuring the animation has an actual finite effect.
+- The mobile Flashcards test initially failed before gameplay because it resized the page before using a navigation control hidden by the mobile layout. It now opens the Games/Flashcards interface first, then switches to a 390 px viewport before starting Recall.
+- Updated all known Flashcards cache references to 3.2.1-p40 in the feature loader, Pages build script, Cloudflare routing guard, and static regression checks. Cloudflare build-routing validation passed; full browser verification for the latest feature head remains pending.
+- No production or main-branch changes have been made.
