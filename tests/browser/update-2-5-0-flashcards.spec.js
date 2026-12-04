@@ -413,21 +413,6 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   test.setTimeout(45000);
   await page.addInitScript(()=>{
     window.__flashTransitionTimes={started:null,removed:null};
-    window.__flashPhaseTimerEvents=[];
-    const originalSetTimeout=window.setTimeout.bind(window);
-    const originalClearTimeout=window.clearTimeout.bind(window);
-    const phaseTimers=new Map();
-    window.setTimeout=function(callback,delay,...args){
-      const name=callback?.name||"anonymous";
-      if(name==="showMemory"||name==="showAnswers"){
-        const event={name,delay,scheduledAt:performance.now(),firedAt:null,cancelledAt:null};
-        const wrapped=(...callbackArgs)=>{event.firedAt=performance.now();return callback.apply(window,callbackArgs);};
-        const id=originalSetTimeout(wrapped,delay,...args);
-        phaseTimers.set(id,event);window.__flashPhaseTimerEvents.push(event);return id;
-      }
-      return originalSetTimeout(callback,delay,...args);
-    };
-    window.clearTimeout=function(id){const event=phaseTimers.get(id);if(event&&event.firedAt===null)event.cancelledAt=performance.now();return originalClearTimeout(id);};
     let wasPresent=false;
     const observer=new MutationObserver(()=>{
       const present=!!document.querySelector(".flash-round-transition");
@@ -456,7 +441,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
   const feedbackStartedAt=await page.evaluate(()=>performance.now());
   const transition=page.locator(".flash-round-transition");
-  try{await expect(transition).toBeVisible({timeout:6000});}catch(error){console.log("Recall phase timer trace",await page.evaluate(()=>window.__flashPhaseTimerEvents));throw error;}
+  await expect(transition).toBeVisible({timeout:6000});
   await expect.poll(()=>page.evaluate(()=>window.__flashTransitionTimes.started)).not.toBeNull();
   const transitionStartedAt=await page.evaluate(()=>window.__flashTransitionTimes.started);
   expect(transitionStartedAt-feedbackStartedAt).toBeGreaterThanOrEqual(4900);
@@ -489,12 +474,13 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await page.clock.runFor(4999);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  expect(await page.locator(".flash-round-transition").count()).toBe(0);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await page.clock.runFor(1);
-  await expect(page.locator(".flash-round-transition")).toBeVisible();
+  expect(await page.locator(".flash-round-transition").count()).toBe(1);
+  expect(await page.locator(".flash-round-transition").isVisible()).toBe(true);
   await page.clock.runFor(2000);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
+  expect(await page.locator(".flash-round-transition").count()).toBe(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -1199,14 +1185,16 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
       await page.clock.runFor(4999);
-      await expect(transition,course+" "+mode+" must not begin its transition during the five-second feedback phase").toHaveCount(0);
-      await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+      expect(await transition.count()).toBe(0);
+      expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
       await page.clock.runFor(1);
-      await expect(transition).toBeVisible();
+      expect(await transition.count()).toBe(1);
+      expect(await transition.isVisible()).toBe(true);
       await page.clock.runFor(1800);
-      await expect(transition,course+" "+mode+" must retain its separate transition through the 1.8-second mark").toBeVisible();
+      expect(await transition.count()).toBe(1);
+      expect(await transition.isVisible()).toBe(true);
       await page.clock.runFor(200);
-      await expect(transition).toHaveCount(0);
+      expect(await transition.count()).toBe(0);
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1229,15 +1217,16 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
   await page.clock.runFor(4999);
-  await expect(transition).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  expect(await transition.count()).toBe(0);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await page.clock.runFor(1);
-  await expect(transition).toBeVisible();
+  expect(await transition.count()).toBe(1);
+  expect(await transition.isVisible()).toBe(true);
   await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
   expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
   await page.clock.runFor(2000);
-  await expect(transition).toHaveCount(0);
+  expect(await transition.count()).toBe(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
