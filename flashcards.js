@@ -837,74 +837,70 @@
   async function playRoundTransition(updateRound){
     const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
+    const startedAt=performance.now();
     const deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
     const overlay=document.createElement("div");
     overlay.className="flash-round-transition";
-    overlay.dataset.startedAt=String(performance.now());
+    overlay.dataset.startedAt=String(startedAt);
     overlay.dataset.phase="entering";
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
     const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS;
-    const entranceOffset=entranceDuration/ROUND_TRANSITION_MS;
-    const exitOffset=(ROUND_TRANSITION_MS-exitDuration)/ROUND_TRANSITION_MS;
-    if(reduced){overlay.style.transition="opacity 160ms linear";overlay.style.transform="none";}
-    const frames=reduced
-      ?[
-        {opacity:0,offset:0},
-        {opacity:1,offset:entranceOffset},
-        {opacity:1,offset:exitOffset},
-        {opacity:0,offset:1}
-      ]
-      :[
-        {opacity:0,transform:"scale(1.035)",filter:"blur(7px)",offset:0},
-        {opacity:1,transform:"scale(1)",filter:"blur(0)",offset:entranceOffset},
-        {opacity:1,transform:"scale(1)",filter:"blur(0)",offset:exitOffset},
-        {opacity:0,transform:"scale(.96)",filter:"blur(0)",offset:1}
-      ];
-    let animation=null;
-    try{
-      // One Web Animations timeline owns the complete 2,000 ms transition:
-      // 240 ms entrance, 1,300 ms fully visible hold, then 460 ms exit.
-      // A single timeline prevents delayed JavaScript timers from stretching
-      // or compressing the visible phases independently.
+    const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration);
+    const animateSegment=async(frames,duration,easing)=>{
       if(typeof overlay.animate==="function"){
-        animation=overlay.animate(frames,{duration:ROUND_TRANSITION_MS,easing:"linear",fill:"both"});
+        const animation=overlay.animate(frames,{duration,easing,fill:"forwards"});
         state.roundTransitionAnimation=animation;
-        const syncPhase=()=>{
-          if(!overlay.isConnected||animation.playState==="finished"||animation.playState==="idle")return;
-          const elapsed=Number(animation.currentTime)||0;
-          overlay.dataset.phase=elapsed<entranceDuration
-            ?"entering":elapsed<ROUND_TRANSITION_MS-exitDuration?"holding":"exiting";
-          requestAnimationFrame(syncPhase);
-        };
-        requestAnimationFrame(syncPhase);
-        await animation.finished.catch(()=>{});
+        try{await animation.finished;}catch(_){}
+        if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
+        animation.cancel();
       }else{
-        // Legacy fallback for browsers without Web Animations support.
-        overlay.style.opacity="0";
-        overlay.style.transform=reduced?"none":"scale(1.035)";
-        overlay.style.transition=reduced?"opacity 160ms linear":`opacity ${ROUND_TRANSITION_IN_MS}ms cubic-bezier(.16,1,.3,1), transform ${ROUND_TRANSITION_IN_MS}ms cubic-bezier(.16,1,.3,1)`;
-        void overlay.offsetWidth;overlay.style.opacity="1";if(!reduced)overlay.style.transform="scale(1)";
-        await delay(ROUND_TRANSITION_IN_MS);
-        if(!state.game||state.ending)return;
-        overlay.dataset.phase="holding";
-        await delay(Math.max(0,ROUND_TRANSITION_MS-ROUND_TRANSITION_IN_MS-ROUND_TRANSITION_OUT_MS));
-        if(!state.game||state.ending)return;
-        overlay.dataset.phase="exiting";
-        overlay.style.transition=reduced?"opacity 160ms linear":`opacity ${ROUND_TRANSITION_OUT_MS}ms cubic-bezier(.4,0,.8,.4), transform ${ROUND_TRANSITION_OUT_MS}ms cubic-bezier(.4,0,.8,.4)`;
-        overlay.style.opacity="0";if(!reduced)overlay.style.transform="scale(.96)";
-        await delay(ROUND_TRANSITION_OUT_MS);
+        const from=frames[0],to=frames[frames.length-1];
+        overlay.style.setProperty("transition",`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}, filter ${duration}ms ${easing}`,"important");
+        overlay.style.opacity=String(from.opacity);
+        if(from.transform)overlay.style.transform=from.transform;
+        if(from.filter)overlay.style.filter=from.filter;
+        void overlay.offsetWidth;
+        overlay.style.opacity=String(to.opacity);
+        if(to.transform)overlay.style.transform=to.transform;
+        if(to.filter)overlay.style.filter=to.filter;
+        await delay(duration);
       }
+    };
+    const entranceFrames=reduced
+      ?[{opacity:0},{opacity:1}]
+      :[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}];
+    const exitFrames=reduced
+      ?[{opacity:1},{opacity:0}]
+      :[{opacity:1,transform:"scale(1)",filter:"blur(0)"},{opacity:0,transform:"scale(.96)",filter:"blur(0)"}];
+    try{
+      // The phases are deliberately sequential: the entrance must finish
+      // before a hard, fully opaque hold begins, and the exit cannot start
+      // until the complete hold has elapsed. This avoids keyframe-offset
+      // interpolation differences that previously made the overlay fade
+      // during its supposed hold on some Chromium runs.
+      await animateSegment(entranceFrames,entranceDuration,"cubic-bezier(.16,1,.3,1)");
+      if(!state.game||state.ending)return;
+      overlay.style.opacity="1";
+      if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
+      overlay.style.setProperty("transition","none","important");
+      overlay.dataset.phase="holding";
+      await delay(holdDuration);
+      if(!state.game||state.ending)return;
+      overlay.style.setProperty("transition",`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4), filter ${exitDuration}ms linear`,"important");
+      overlay.dataset.phase="exiting";
+      await animateSegment(exitFrames,exitDuration,"cubic-bezier(.4,0,.8,.4)");
     }finally{
-      if(animation){animation.cancel();if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;}
+      state.roundTransitionAnimation?.cancel();
+      state.roundTransitionAnimation=null;
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
-    // The next round and its memory timer start only after the complete
-    // transition has finished, never during its entrance or hold.
+    // Only prepare the next card after the complete feedback + transition
+    // sequence has ended. Its memory timer therefore cannot overlap the fade.
     if(state.game&&!state.ending)updateRound();
   }
   async function showMemory(){
