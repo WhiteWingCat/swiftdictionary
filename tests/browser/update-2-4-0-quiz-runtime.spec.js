@@ -200,6 +200,20 @@ async function openQuiz(page, session) {
   }
 }
 
+async function openGamesFlashcards(page) {
+  await page.goto("/#flashcards");
+  const intro=page.locator("#learningIntroBackdrop");
+  if(await intro.isVisible().catch(()=>false)){
+    await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
+    await page.locator("#learningIntroDismiss").click();
+    await expect(intro).toBeHidden();
+  }
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:10000});
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible({timeout:10000});
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp .flash-mode-grid")).toBeVisible({timeout:10000});
+}
+
 async function startQuiz(page,difficulty="beginner") {
   const nativeDialogsBefore=page.__quizNativeDialogCount||0;
   await page.locator(`[data-quiz-start="${difficulty}"]`).click();
@@ -216,7 +230,7 @@ async function startQuiz(page,difficulty="beginner") {
 
 async function abandonQuiz(page) {
   const nativeDialogsBefore=page.__quizNativeDialogCount||0;
-  await abandonQuiz(page);
+  await page.locator("#quizAbandon").click();
   const modal=page.locator(".lesson-start-confirm-backdrop");
   await expect(modal).toBeVisible({timeout:10000});
   const message=(await modal.locator("p").textContent())?.trim()||"";
@@ -581,7 +595,7 @@ test("learning introductions are independent per page and help controls reopen t
 
   await page.goto("/#flashcards");
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
-  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Flashcards|欢迎使用闪卡)$/);
+  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
   await page.locator("#learningIntroDismiss").click();
   await expect(page.locator("#learningIntroBackdrop")).toBeHidden();
 
@@ -623,16 +637,12 @@ test("Chinese course enables Chinese Lessons, Quiz and Flashcards", async ({ pag
   await expect(page.locator("#lessonsChineseUnavailable")).toBeHidden();
   await expect(page.locator("#lessonLibrary")).toBeVisible();
 
-  await page.goto("/#flashcards");
-  await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
-  await page.locator("#learningIntroDismiss").click();
+  await openGamesFlashcards(page);
   await selectCourse(page,"zh");
-  await expect(page.locator("#flashcardsChineseUnavailable")).toBeHidden();
-  await expect(page.locator("#flashcardsPage .flash-mode-grid")).toBeVisible();
-  await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]')).toBeVisible();
   await selectCourse(page,"en");
-  await expect(page.locator("#flashcardsChineseUnavailable")).toBeHidden();
-  await expect(page.locator("#flashcardsPage .flash-section").first()).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp .flash-home")).toBeVisible();
+});
 });
 
 test("Premium user has three daily Quiz starts; abandonment does not refund allowance and one active session is enforced", async ({ page }) => {
@@ -896,13 +906,14 @@ test("Dashboard Daily History segments Quiz records and keeps Quiz review in His
   await page.evaluate(() => {
     showPage("profile", false);
     document.querySelector("#profileContent").hidden = false;
-    const now=new Date().toISOString();
-    renderDashboardDailyHistory({today:new Intl.DateTimeFormat("en-CA",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),timezone:"UTC",lessonRows:[],dailyRows:[],quizRows:[{completed_at:now,difficulty:"beginner",correct_count:10,question_count:10,percentage:100,session_id:"completed-session-id"}],flashcardRows:[]});
+    const now=new Date();
+    const today=new Intl.DateTimeFormat("en-CA",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+    renderDashboardDailyHistory({today,timezone:"UTC",lessonRows:[],dailyRows:[],quizRows:[{completed_at:now.toISOString(),difficulty:"beginner",correct_count:10,question_count:10,percentage:100,session_id:"completed-session-id"}],gamesRows:[]});
   });
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator("#dashboardDailyHistory .dashboard-history-lessons")).toBeVisible();
   await expect(page.locator("#dashboardDailyHistory .dashboard-history-quiz")).toContainText("10/10 correct");
-  await expect(page.locator("#dashboardDailyHistory .dashboard-history-flashcards")).toBeVisible();
+  await expect(page.locator("#dashboardDailyHistory .dashboard-history-games")).toBeVisible();
   const reviewButton=page.locator("#dashboardDailyHistory .dashboard-history-quiz [data-dashboard-daily-quiz-review]");
   await expect(reviewButton).toBeVisible();
   await expect(reviewButton).toHaveText(/Review answers|查看答案/);
@@ -1098,33 +1109,28 @@ test("Chinese Quiz respects the selected translation language", async ({ page })
 
 test("Chinese Flashcards only offer card sets supported by the selected recall mode", async ({ page }) => {
   await openQuiz(page,freeSession);
-  await page.goto("/#flashcards");
-  await expect(page.locator("#flashcardsPage")).toBeVisible();
-  if(await page.locator("#learningIntroBackdrop").isVisible()){
-    await page.locator("#learningIntroDismiss").click();
-    await expect(page.locator("#learningIntroBackdrop")).toBeHidden();
-  }
+  await openGamesFlashcards(page);
   await selectCourse(page,"zh");
-  await expect(page.locator("#flashcardsPage .flash-mode-grid")).toBeVisible();
 
-  await page.locator('#flashcardsPage .flash-mode[data-mode="definition"]').click();
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="definition"]').click();
   await expect(page.locator("#flashGameCollection")).toHaveValue("all");
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(0);
   await expect(page.locator(".flash-modal")).toContainText("多字词汇卡片目前尚未支持此回忆模式");
 
   await page.locator('[data-action="close-overlay"]').click();
-  await page.locator('#flashcardsPage .flash-mode[data-mode="translation"]').click();
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(0);
 
   await page.locator('[data-action="close-overlay"]').click();
-  await page.locator('#flashcardsPage .flash-mode[data-mode="word"]').click();
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="word"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(1);
 
   await updateTranslationPreference(freeUserId,"en");
   await page.reload();
-  await expect(page.locator("#flashcardsPage .flash-mode-grid")).toBeVisible();
-  await page.locator('#flashcardsPage .flash-mode[data-mode="translation"]').click();
+  await openGamesFlashcards(page);
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(1);
+});
 });
 
 test("Chinese Flashcard games save per-card snapshots and support read-only review", async ({ page }) => {
@@ -1132,15 +1138,14 @@ test("Chinese Flashcard games save per-card snapshots and support read-only revi
   const user=await createRuntimeUser("flashcard-zh-review","free");
   const session=await signIn(user.email,user.password);
   await openQuiz(page,session);
-  await page.locator('[data-page="flashcards"]').click();
-  await expect(page.locator("#flashcardsPage .flash-mode-grid")).toBeVisible();
+  await openGamesFlashcards(page);
   if(await page.locator("#learningIntroBackdrop").isVisible()){
     await page.locator("#learningIntroDismiss").click();
     await expect(page.locator("#learningIntroBackdrop")).toBeHidden();
   }
   await selectCourseAndWaitForSave(page,"zh");
   await selectTranslation(page,"zh");
-  await expect(page.locator("#flashcardsPage .flash-mode-grid")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp .flash-mode-grid")).toBeVisible();
   // The UI preference write is queued; explicitly settle the synthetic account's
   // server-side course pair before asserting the authenticated RPC restriction.
   await updateLearningPreference(user.id,"zh","zh");
@@ -1150,7 +1155,7 @@ test("Chinese Flashcard games save per-card snapshots and support read-only revi
   });
   expect(mixedModeResponse.ok()).toBe(false);
   expect(await mixedModeResponse.text()).toContain("four distinct recall modes");
-  await page.locator('#flashcardsPage .flash-mode[data-mode="word"]').click();
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="word"]').click();
   await expect(page.locator("#flashGameCollection")).toHaveValue("all");
   await page.locator('[data-action="begin-game"]').click();
   await expect(page.locator(".flash-game")).toBeVisible();
@@ -1329,8 +1334,8 @@ test("Dashboard allowance progress is presented as actionable tasks and Daily Hi
   await expect(tasks.nth(4)).toContainText("Complete Daily Revision of any course.");
   await expect(tasks.nth(5)).toContainText("Participate in a Quiz test.");
   await expect(tasks.nth(5)).toContainText("0/1");
-  await expect(tasks.nth(6)).toContainText("Play 3 Flashcard games today.");
-  await expect(tasks.nth(6)).toContainText("0/3");
+  await expect(tasks.nth(6)).toContainText("Flashcards or EducationTile games today.");
+  await expect(tasks.nth(6)).toContainText(/0\/\d+/);
   await page.locator('[data-dashboard-tab="history"]').click();
   await expect(page.locator("#dashboardDailyHistory .dashboard-history-group")).toHaveCount(4);
   const historyColumns=await page.locator("#dashboardDailyHistory").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").filter(Boolean).length);
