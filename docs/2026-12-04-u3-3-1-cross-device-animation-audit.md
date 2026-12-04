@@ -91,3 +91,14 @@ The owner reiterated that the two requested fixes had not been implemented in th
 **Validation state:** previous CI at the older head failed on four stale assertions (old script revisions and the old combined Recall interval). Tests have been updated, but a fresh run for the current head is not yet visible. The old Pages preview is not current enough to validate the build-script correction. No current-head preview, real browser run, or desktop/mobile visual pass is claimed. PR #30 remains open and unmerged. No main, Production Supabase, or Production Pages changes were made.
 
 **Next action:** obtain a new Pages preview from the exact current feature head; run the full regression suite and inspect failures; verify EducationTile board persistence and mobile compact layout, Recall's full 5+2-second sequence, and the complete cross-feature animation audit on desktop and mobile, including reduced-motion. Only then hand the preview to the owner for visual confirmation.
+
+
+## Recall phase-gating and visibility diagnostic checkpoint — 2026-12-04
+
+The browser timer trace confirms the feedback timer is scheduled for 5,000 ms and fires after 5,000 ms. The subsequent round is prepared, but the transition visibility assertion has not yet passed. The implementation was therefore corrected again: `showMemory` now chooses the transition based on `state.phase === "feedback"`, rather than depending on `state.results.length > 0`. The first game setup is still a direct prepare from `idle`. Stale phase callbacks remain guarded.
+
+Flashcards runtime is now `3.2.1-p30`, aligned in the lazy loader and Cloudflare build script. Regression assertions now sample fake-clock state immediately so Playwright auto-wait does not advance the simulated clock across the feedback boundary. The real-time test is instrumented temporarily to capture feedback timer timestamps, transition insertion/removal, and computed layout/ancestor visibility. The last diagnostic confirms the transition node is inserted and has a non-zero box, `display:grid`, `visibility:visible`, and `opacity:1`; further ancestor visibility and exact timeout-boundary diagnosis is in progress.
+
+Current feature head: `40216ea9df166bcad3040c6e6464b7a5884c1696`. Cloudflare Pages deployment succeeded (unique deployment prefix `327525bd`). Full Chromium regression is running. The dedicated Flashcards workflow is pending. PR #30 remains open; no merge, Production Supabase operation, or Production Pages deployment has occurred.
+
+The expanded cross-device audit now has browser assertions for EducationTile tile persistence (including the intentional single-tile replacement pop), mobile compact board, Dictionary filter animation on desktop/mobile under reduced motion, and Dictionary detail-panel open/close/reopen behavior across desktop/mobile. Final browser pass and preview handoff remain pending.
