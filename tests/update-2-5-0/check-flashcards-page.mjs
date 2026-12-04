@@ -66,7 +66,7 @@ for(const [needle,label] of [
   ["const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration)","Entrance and exit are separate from the fully visible hold"],
   ["function playRoundAnimation(element,name,duration,easing)","Every transition phase completes on its browser animation event"],
   ['await runPhase("entering",entranceName,entranceDuration', "The transition entrance completes before the hold"],
-  ['overlay.style.opacity="1"',"The transition is forced fully opaque during the hold"],
+  ["@keyframes flash-round-hold","The transition is forced fully opaque during the hold"],
   ['overlay.dataset.phase="holding"',"The transition exposes an explicit holding phase"],
   ['await runPhase("holding","flash-round-hold",holdDuration', "The full opaque hold completes before the exit"],
   ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
