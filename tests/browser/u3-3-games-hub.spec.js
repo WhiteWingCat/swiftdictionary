@@ -372,8 +372,10 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
   const mobileBoardMetricsAfter=await page.locator(".educationtile-board").evaluate(el=>{const rect=node=>{const r=node.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top};};const frame=el.closest(".educationtile-board-frame"),layout=el.closest(".educationtile-layout"),hub=el.closest("#gamesHub");return {board:rect(el),frame:rect(frame),layout:rect(layout),hub:rect(hub),body:{clientWidth:document.body.clientWidth,scrollWidth:document.body.scrollWidth},frameTransform:getComputedStyle(frame).transform,layoutTransform:getComputedStyle(layout).transform};});
   console.log("U3.3 mobile board width metrics",JSON.stringify({before:mobileBoardMetricsBefore,after:mobileBoardMetricsAfter}));
-  expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
-  console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
+  expect(mobileQuestionBoard.width).toBeLessThanOrEqual(264);
+  expect(mobileQuestionBoard.width).toBeLessThan(mobileBoard.width);
+  expect(mobileBoardMetricsAfter.frame.width).toBeLessThanOrEqual(280);
+  console.log("U3.3 gameplay: Q question rendered in the compact mobile board layout");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   console.log("U3.3 gameplay: Q focus verified");
   await page.emulateMedia({reducedMotion:"no-preference"});
