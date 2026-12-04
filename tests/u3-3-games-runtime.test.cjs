@@ -599,9 +599,10 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
  assert.match(flashcards,/overlay\.animate\(frames/);
- assert.match(flashcards,/offset:entranceOffset/);
- assert.match(flashcards,/offset:exitOffset/);
- assert.match(flashcards,/await animation\.finished/);
+ assert.match(flashcards,/await animateSegment\(entranceFrames/);
+ assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.match(flashcards,/await delay\(holdDuration\)/);
+ assert.match(flashcards,/await animateSegment\(exitFrames/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
 });
