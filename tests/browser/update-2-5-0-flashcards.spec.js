@@ -465,7 +465,7 @@ test("Word Recall shows full five-second answer feedback followed by a separate 
   expect(feedbackTimer.delay).toBe(5000);
   expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4990);
   expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
-  const transitionStartedAt=feedbackTimer.firedAt;
+  const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4900);
   expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
   // Wait for the real overlay node to detach; do not infer removal from a MutationObserver.
