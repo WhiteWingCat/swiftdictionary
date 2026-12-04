@@ -4514,3 +4514,12 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - Corrected the mobile regression setup to open the Games/Flashcards interface before changing to a 390 px viewport. The test continues to verify the feedback interval, transition lifetime, hold opacity, and visible overlay geometry.
 - Bumped the lazy Flashcards runtime cache revision to 3.2.1-p40 and aligned build.sh, Cloudflare build guards, and all known static assertions. Cloudflare build-routing validation passed on the current feature head; browser verification for the latest commits is pending.
 - PR #30 remains unmerged. No production Supabase operation, main-branch modification, or production Pages deployment has been performed.
+
+
+## U3.3.1 owner-feedback implementation correction — 2026-12-04
+
+- Replaced the Flashcards Recall transition's WAAPI-finished-promise chain with an explicit, cancellable sequential CSS transition clock. The 5,000 ms feedback phase remains separate; normal transition phases are 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit, while reduced motion uses 160 ms entrance + 1,680 ms fully opaque hold + 160 ms exit. The next round is prepared only after the exit completes. Leaving or ending the game cancels the active transition timer.
+- Added explicit transition timing metadata (data-feedback-started-at, data-started-at, and per-phase durations) so browser tests can assert elapsed time from feedback start instead of relying on fragile 4.5-second/0.5-second sleeps or Web Animations internals.
+- Updated desktop/mobile Recall browser assertions to verify the full five-second feedback interval, visible opaque hold, exit, and removal. Updated static runtime assertions and cache-busting references to Flashcards 3.2.1-p42 in the feature loader, Pages build script, and routing/static tests.
+- Added detailed per-tile and ancestor visibility diagnostics to the mobile EducationTile close regression after the latest Chromium run showed the original nine tile nodes remained mounted but their effective visibility check failed during the close interval. The diagnostic run is required to identify the exact CSS/geometry property before claiming the EducationTile issue fixed.
+- Cloudflare build-routing guard passed on feature head c68d771d75889127e0dd38753760f8d3421a3b29. Full Chromium, targeted browser, and dedicated Flashcards checks remain pending/in progress; no cross-device pass is claimed. PR #30 remains open/draft. No main merge, Production Supabase operation, or Production Pages deployment has occurred.
