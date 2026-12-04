@@ -4473,3 +4473,11 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - These results are Chromium CI viewport-emulation results, not physical-device visual inspection. Current preview: https://58b5de3a.swiftdictionary.pages.dev/. Owner's actual-device visual confirmation remains separate.
 - Auxiliary 2.3.x allowance/dashboard Chromium rerun is still in progress at the time of this update; its PostgreSQL and local Supabase compatibility jobs passed. Do not mark the auxiliary workflow green until the rerun completes.
 - PR #30 remains draft/open and unmerged. No Production Supabase, `main`, or Production Pages change was made.
+
+
+## U3.3.1 owner retest correction — 2026-12-04
+
+- Owner confirmed the two requested behaviours still failed in preview commit `c926e34`. Re-audit found that EducationTile re-rendering still destroyed/recreated the entire Games DOM; the close path had only removed the entrance class, not preserved board nodes. The renderer now retains the existing board frame and nine tile buttons for same-session re-renders and syncs their attributes/state; handlers are assigned idempotently.
+- Recall's 2-second overlay was in the DOM for 2 seconds but visibly animated for only 700 ms (240 ms entrance immediately followed by 460 ms exit), then transparent for 1,300 ms. The next round's memory timer also started 240 ms into the transition. It is now 240 ms entrance + 1,300 ms fully visible hold + 460 ms exit; next round preparation and its memory timer start only after all 2,000 ms.
+- Added stronger browser checks: EducationTile exact tile-node identity, visible geometry and no tile entrance replay after close; Recall computed opacity through the hold and feedback persistence until the transition ends. Updated static runtime assertions.
+- Current feature head at time of documentation: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`; preview https://d12f5f17.swiftdictionary.pages.dev/. Build routing and static architecture/content checks passed; full Chromium and targeted browser runs were still in progress. No merge, Production Supabase change, or Production Pages deployment.
