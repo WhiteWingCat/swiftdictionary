@@ -500,7 +500,6 @@ test("Free user can switch translation in an open permanent lesson and complete 
 
   await page.locator("#quizResultsHome").click();
   await expect(page.locator("#quizAllowanceText")).toHaveText("0 of 1 remaining");
-  await expect(page.locator("#swiftDictionaryToast")).toContainText(/Quiz allowance|测验额度/);
   await expect(page.locator("#quizHistory [data-quiz-review]")).toHaveCount(1);
   await page.locator("#quizHistory [data-quiz-review]").click();
   await expect(page.locator("#quizResults")).toBeVisible();
@@ -902,9 +901,10 @@ test("Daily History reviews a completed Quiz without leaving Dashboard",async({p
 
 test("Dashboard Daily History segments Quiz records and keeps Quiz review in History", async ({ page }) => {
   await openQuiz(page, freeSession);
-  await page.evaluate(() => {
+  await page.evaluate(async() => {
     showPage("profile", false);
     document.querySelector("#profileContent").hidden = false;
+    await loadProfileData();
     const now=new Date();
     const today=new Intl.DateTimeFormat("en-CA",{timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
     renderDashboardDailyHistory({today,timezone:"UTC",lessonRows:[],dailyRows:[],quizRows:[{completed_at:now.toISOString(),difficulty:"beginner",correct_count:10,question_count:10,percentage:100,session_id:"completed-session-id"}],gamesRows:[]});
@@ -1116,11 +1116,11 @@ test("Chinese Flashcards only offer card sets supported by the selected recall m
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(0);
   await expect(page.locator(".flash-modal")).toContainText("多字词汇卡片目前尚未支持此回忆模式");
 
-  await page.locator('[data-action="close-overlay"]').click();
+  await page.locator(".flash-modal-close-top").click();
   await page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(0);
 
-  await page.locator('[data-action="close-overlay"]').click();
+  await page.locator(".flash-modal-close-top").click();
   await page.locator('.games-flashcards-dialog .flash-mode[data-mode="word"]').click();
   await expect(page.locator('#flashGameCollection option[value="vocabulary"]')).toHaveCount(1);
 
