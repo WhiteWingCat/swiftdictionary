@@ -227,9 +227,9 @@ if (!html.includes('data-dashboard-daily-quiz-review=') ||
     !html.includes('data-dashboard-tab="history"')) {
   throw new Error("Dashboard Quiz history must render inside the Quiz segment of Daily History and retain its direct answer-review action.");
 }
-if (!html.includes('quizPageState.result = null;') ||
-    !html.includes('quizPageState.sessionView = false;') ||
-    !html.includes('if (typeof quizShowHome === "function") quizShowHome();')) {
+if (!html.includes('quizPageState.result=null;') ||
+    !html.includes('quizPageState.sessionView=false;') ||
+    !html.includes('if(typeof quizShowHome==="function")quizShowHome();')) {
   throw new Error("Ordinary navigation to Quiz must reset stale completed-review state and show the Quiz overview.");
 }
 if (!mockTesting.includes("correct_count:row.correct_count")) {
