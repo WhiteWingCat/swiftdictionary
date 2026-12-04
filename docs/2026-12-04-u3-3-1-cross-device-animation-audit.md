@@ -102,3 +102,12 @@ Flashcards runtime is now `3.2.1-p30`, aligned in the lazy loader and Cloudflare
 Current feature head: `40216ea9df166bcad3040c6e6464b7a5884c1696`. Cloudflare Pages deployment succeeded (unique deployment prefix `327525bd`). Full Chromium regression is running. The dedicated Flashcards workflow is pending. PR #30 remains open; no merge, Production Supabase operation, or Production Pages deployment has occurred.
 
 The expanded cross-device audit now has browser assertions for EducationTile tile persistence (including the intentional single-tile replacement pop), mobile compact board, Dictionary filter animation on desktop/mobile under reduced motion, and Dictionary detail-panel open/close/reopen behavior across desktop/mobile. Final browser pass and preview handoff remain pending.
+
+
+## Visible Games-modal transition target and actual Dictionary exit duration — 2026-12-04
+
+The Recall visibility diagnostic found that the feedback timer fired and the transition element was created with a non-zero box, visible computed display/visibility and opacity. The actual problem was which game container received it: the module-level root can refer to a fallback instance while the active game is mounted inside `.games-flashcards-dialog`. The transition function now targets the visible Games modal's `.flash-game` first, then falls back to the module root's game. This corrects the DOM target instead of weakening the visibility assertion.
+
+The Dictionary modal close fallback now derives its duration from computed animation-duration and animation-delay values, with a minimum 320 ms and an 80 ms safety margin. The actual slide-out animation remains mounted until completion; reopening clears the pending cleanup. EducationTile panel-height checks now use the stable height helper to tolerate subpixel rounding.
+
+Flashcards cache revision is `3.2.1-p32`, aligned in the lazy loader, Pages build script and static regression tests. Temporary timer/visibility diagnostics have been removed. Current feature head: `c2ffa97635dcc61036e44469e81bcc93ebf3766e`. Dedicated Flashcards static checks passed; dedicated Flashcards Chromium tests and full Architecture/Chromium regression are in progress. No final browser pass, cross-device pass, merge or Production deployment is claimed. PR #30 remains open.
