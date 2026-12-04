@@ -866,7 +866,7 @@
       if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
       if(question)question.textContent=state.round.prompt;state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
     };
-    if(state.results.length>0){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
+    if(state.phase==="feedback"){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
   function showAnswers(){
     if(!state.game||state.phase!=="memory")return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
