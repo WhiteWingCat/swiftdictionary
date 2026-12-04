@@ -62,7 +62,7 @@
       learning_page_introduction_preferences:[],
       user_age_verifications:[{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}],
       quiz_sessions:[],
-      flashcard_collections:[],flashcard_cards:[],flashcard_mastery:[],flashcard_sessions:[],flashcard_review_items:[],flashcard_allowance_events:[]
+      flashcard_collections:[],flashcard_cards:[],flashcard_mastery:[],flashcard_sessions:[],flashcard_review_items:[],flashcard_allowance_events:[],educationtile_sessions:[]
     };
   }
   function loadState(user) {
@@ -73,6 +73,7 @@
         if (parsed && parsed.tables) {
           // Keep the mock entitlement fixture aligned with the fixed Test User A/B plan assignment.
           parsed.tables.user_age_verifications ||= [{user_id:user.id,confirmed_16_plus:true,policy_version:"2026-11-29-v1"}];
+          parsed.tables.educationtile_sessions ||= [];
           parsed.tables.user_entitlements = [{user_id:user.id,plan_code:user.plan || "free",status:"active",valid_from:null,valid_until:null}];
           parsed.tables.learning_plan_limits = planLimits(user.plan || "free");
           return parsed;
@@ -418,6 +419,83 @@
   }
   async function mockRpc(name,args) {
     const db=state(), tables=db.tables, user=activeUser;
+    if (name==="get_my_games_overview") {
+      const plan=(tables.user_entitlements||[]).find(row=>row.user_id===user.id)?.plan_code||"free";
+      const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard")?.daily_limit||0;
+      const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
+      const readiness=tables.educationtile_readiness||{available:false,question_counts:{},difficulty_ready:{}};
+      const completedEducation=(tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&["won","lost"].includes(row.status)).length;
+      const completedFlashcards=(tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="completed").length;
+      const used=completedEducation+completedFlashcards;
+      return {data:{allowance:{plan,daily_limit:limit,used_count:used,remaining:Math.max(0,limit-used)},recent:[],educationtile:{...clone(readiness),available:readiness.available===true,question_counts:clone(readiness.question_counts||{}),difficulty_ready:clone(readiness.difficulty_ready||{}),learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh"}},error:null};
+    }
+    if (name==="get_my_games_recent") {
+      const education=(tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&["won","lost","completed"].includes(row.status)).map(row=>({...clone(row),game:"educationtile",rounds:row.rounds??row.successful_rounds??0,incorrect_count:row.incorrect_count??row.mistake_count??0}));
+      const flashcards=(tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="completed").map(row=>({...clone(row),game:"flashcards",rounds:row.rounds??row.words_seen??0}));
+      const items=[...education,...flashcards].sort((a,b)=>String(b.completed_at||b.started_at||"").localeCompare(String(a.completed_at||a.started_at||""))).slice(0,Math.max(0,Number(args.p_limit)||10));
+      return {data:{items},error:null};
+    }
+    if (name==="get_my_active_educationtile_game") {
+      const active=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.status==="active");
+      return {data:active?clone(active):null,error:null};
+    }
+    if (name==="start_my_educationtile_game") {
+      const readiness=tables.educationtile_readiness||{};
+      if(readiness.available!==true||args.p_mode!=="endless"&&readiness.difficulty_ready?.[args.p_mode]!==true)return {data:null,error:error("EducationTile content is not ready for this course and difficulty.","P0001")};
+      const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
+      (tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="in_progress").forEach(row=>row.status="abandoned");
+      const mode=args.p_mode,target=mode==="beginner"?10:mode==="intermediate"?15:mode==="advanced"?20:100;
+      const session={session_id:"mock-educationtile-"+(++sequence),user_id:user.id,mode,target_rounds:target,successful_rounds:0,mistake_count:0,learning_language_code:preference.learning_language||"en",translation_language_code:preference.translation_language||"zh",status:"active",started_at:now(),tiles:["Q","T","L","B","R","Q","T","L","B"].map((tile_type,index)=>({position:index+1,tile_type,state:"available"}))};
+      (tables.educationtile_sessions||=[]).push(session);persist(db);return {data:clone(session),error:null};
+    }
+    if (name==="present_my_educationtile_question") {
+      const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
+      const tile=session?.tiles?.find(row=>Number(row.position)===Number(args.p_position));
+      if(!tile||tile.state!=="available")return {data:null,error:error("Mock EducationTile is not available.")};
+      const questionType=tile.tile_type==="R"?"B":tile.tile_type;
+      const prompts={en:"Choose the correct answer.",zh:"你吃什么？",ms:"Pilih kata kerja yang sesuai."};
+      const translations={"en:zh":"请选择正确答案。","en:ms":"Pilih jawapan yang betul.","zh:en":"What do you eat?","zh:ms":"Apakah yang kamu makan?","ms:en":"What do you eat?","ms:zh":"你吃什么？"};
+      const optionSets={
+        en:[{id:"a",text:"eat",translation_text:"吃"},{id:"b",text:"drink",translation_text:"喝"},{id:"c",text:"look",translation_text:"看"},{id:"d",text:"listen",translation_text:"听"}],
+        zh:[{id:"a",text:"吃",translation_text:"eat"},{id:"b",text:"喝",translation_text:"drink"},{id:"c",text:"看",translation_text:"look"},{id:"d",text:"听",translation_text:"listen"}],
+        ms:[{id:"a",text:"makan",translation_text:"eat"},{id:"b",text:"minum",translation_text:"drink"},{id:"c",text:"lihat",translation_text:"look"},{id:"d",text:"dengar",translation_text:"listen"}]
+      };
+      const question={question_type:questionType,prompt:questionType==="L"?"Complete the English word: w＿t＿r (a liquid you drink).":questionType==="B"?"Complete the sentence: {{Blank}}.":prompts[session.learning_language_code]||prompts.en,translation_prompt:session.translation_language_code===session.learning_language_code?"":translations[session.learning_language_code+":"+session.translation_language_code]||"",hint:"Mock question for frontend testing.",translation_hint:"Selected translation hint.",explanation:"This explanation is shown only in isolated mock mode.",translation_explanation:"Selected translation explanation.",answer_language_code:session.learning_language_code,attempt_token:"mock-attempt-"+(++sequence),position:tile.position};
+      if(questionType==="Q")question.options=clone(optionSets[session.learning_language_code]||optionSets.en);question.correct_answer=({Q:question.options?.[0]?.text||"eat",T:"True",L:"water",B:"word"})[questionType];
+      tile.state="question_open";tile.attempt_token=question.attempt_token;tile.question=clone(question);session.current_question=clone(question);persist(db);
+      return {data:question,error:null};
+    }
+    if (name==="submit_my_educationtile_answer") {
+      const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
+      const tile=session?.tiles?.find(row=>Number(row.position)===Number(args.p_position));
+      const question=tile?.question;
+      if(!session||!tile||tile.state!=="question_open"||tile.attempt_token!==args.p_attempt_token)return {data:null,error:error("Mock EducationTile attempt is stale.")};
+      const answer=args.p_answer||{};
+      const correct=question.question_type==="Q"?answer.option_id==="a":question.question_type==="T"?answer.value===true:question.question_type==="L"?answer.text==="water":answer.text==="word";
+      if(correct)session.successful_rounds+=1;else session.mistake_count+=1;
+      tile.state=correct?"correct_waiting_replacement":"incorrect_locked";tile.answered_at=now();delete tile.question;delete tile.attempt_token;
+      session.current_question=null;
+      const status=session.successful_rounds>=session.target_rounds?"won":session.mistake_count>=5?"lost":"active";
+      if(status!=="active"){session.status=status;session.completed_at=now();session.ended_at=session.completed_at;}
+      persist(db);
+      return {data:{is_correct:correct,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,status,explanation:"Mock answer feedback.",correct_answer:question.correct_answer},error:null};
+    }
+    if (name==="replace_my_educationtile_tile") {
+      const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
+      const tile=session?.tiles?.find(row=>Number(row.position)===Number(args.p_position));
+      if(!tile||tile.state!=="correct_waiting_replacement")return {data:null,error:error("Mock tile is not waiting for replacement.")};
+      Object.assign(tile,{tile_type:"R",state:"available"});delete tile.answered_at;persist(db);return {data:clone(tile),error:null};
+    }
+    if (name==="abandon_my_educationtile_game") {
+      const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id&&row.status==="active");
+      if(!session)return {data:null,error:error("Active mock EducationTile session not found.")};
+      session.status="abandoned";session.abandoned_at=now();persist(db);return {data:{status:"abandoned"},error:null};
+    }
+    if (name==="get_my_educationtile_game_review") {
+      const session=(tables.educationtile_sessions||[]).find(row=>row.user_id===user.id&&row.session_id===args.p_session_id);
+      if(!session)return {data:null,error:error("Mock EducationTile review not found.")};
+      return {data:{session_id:session.session_id,mode:session.mode,status:session.status,successful_rounds:session.successful_rounds,mistake_count:session.mistake_count,elapsed_seconds:1,questions:[]},error:null};
+    }
     if (name==="get_my_quiz_availability") {
       const preference=(tables.user_preferences||[]).find(row=>row.user_id===user.id)||{};
       const learningLanguageCode=preference.learning_language==="zh"?"zh":"en";
@@ -572,6 +650,7 @@
       const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard");
       const used=usageRows(db).find(row=>row.activity_type==="flashcard")?.used_count||0;
       if(!limit?.is_enabled||used>=limit.daily_limit)return {data:null,error:error("Daily Flashcard game allowance exhausted.","P0001")};
+      (tables.educationtile_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="active").forEach(row=>row.status="abandoned");
       (tables.flashcard_sessions||[]).filter(row=>row.user_id===user.id&&row.status==="in_progress").forEach(row=>row.status="abandoned");
       const row={id:"mock-flash-session-"+(++sequence),user_id:user.id,mode,difficulty,duration_seconds:duration,status:"in_progress",started_at:now(),completed_at:null,learning_language_code:learningLanguage,translation_language_code:translationLanguage};
       tables.flashcard_sessions.push(row);persist(db);return {data:{session_id:row.id,started_at:row.started_at,duration_seconds:duration,learning_language_code:learningLanguage,translation_language_code:translationLanguage},error:null};
@@ -746,6 +825,16 @@
     db.tables.quiz_sessions = history.map(row => ({...clone(row),user_id:userId}));
     persist(db);
   }
+  function seedEducationTileHistory({rows = []} = {}) {
+    const db=state(), userId=activeUser?.id;
+    db.tables.educationtile_sessions=(rows||[]).map(row=>({...clone(row),user_id:userId,game:"educationtile"}));
+    persist(db);
+  }
+  function seedEducationTileReadiness(readiness = {}) {
+    const db=state();
+    db.tables.educationtile_readiness=clone(readiness);
+    persist(db);
+  }
   function seedFlashcardData({reviewItems = [], history = []} = {}) {
     const db = state();
     const userId = activeUser?.id;
@@ -761,8 +850,11 @@
     reset:resetMockStore,
     selectionGeneration,
     seedFlashcardData,
+    seedEducationTileHistory,
+    seedEducationTileReadiness,
     seedQuizHistory,
     getPreferences:()=>clone(state().tables.user_preferences||[]),
+    getSessionStatuses:()=>({flashcards:(state().tables.flashcard_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.id,status:row.status})),educationtile:(state().tables.educationtile_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.session_id,status:row.status}))}),
     getClient:()=>client
   });
 

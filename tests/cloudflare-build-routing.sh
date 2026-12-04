@@ -6,15 +6,55 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
-QUIZ_SCRIPT='quiz.js?v=3.2.1-p2'
+FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p27'
+GAMES_SCRIPT='games.js?v=3.3.0-p54'
+QUIZ_SCRIPT='quiz.js?v=3.2.1-p4'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
 LESSONS_SCRIPT='lessons.js?v=3.2.1-p1'
-LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p3'
-LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r1'
+LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
+LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r2'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
-LESSONS_STYLE='lessons-ui.css?v=3.1.0-p3'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p6"></script>'
-if [[ ! -f "$ROOT/favorite-collections.js" ]] || [[ ! -f "$ROOT/quiz.js" ]] || [[ ! -f "$ROOT/quiz-typing-practice.js" ]] || [[ ! -f "$ROOT/js/core/feature-loader.js" ]] || ! grep -Fq "$FEATURE_LOADER_TAG" "$ROOT/index.html" || ! grep -Fq "$COLLECTION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$QUIZ_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_TYPING_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_CONFIRMATION_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSON_HIGHLIGHTS_SCRIPT" "$ROOT/js/core/feature-loader.js" || ! grep -Fq "$LESSONS_STYLE" "$ROOT/js/core/feature-loader.js" || grep -Fq 'lessons-ui.css' "$ROOT/index.html" || grep -Fq 'premium-plan.css' "$ROOT/index.html" || ! grep -Fq 'initialiseFavoriteCollections' "$ROOT/index.html" || ! grep -Fq 'initialiseQuizPage' "$ROOT/quiz.js"; then
+LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p59"></script>'
+failed=0
+check_file() {
+  if [[ ! -f "$ROOT/$1" ]]; then
+    echo "ERROR: required file is missing: $1" >&2
+    failed=1
+  fi
+}
+check_contains() {
+  if ! grep -Fq "$2" "$ROOT/$1"; then
+    echo "ERROR: expected '$2' in $1" >&2
+    failed=1
+  fi
+}
+check_absent() {
+  if grep -Fq "$2" "$ROOT/$1"; then
+    echo "ERROR: unexpected '$2' in $1" >&2
+    failed=1
+  fi
+}
+check_file "favorite-collections.js"
+check_file "quiz.js"
+check_file "quiz-typing-practice.js"
+check_file "js/core/feature-loader.js"
+check_contains "index.html" "$FEATURE_LOADER_TAG"
+check_contains "js/core/feature-loader.js" "$COLLECTION_SCRIPT"
+check_contains "js/core/feature-loader.js" "$FLASHCARDS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$GAMES_SCRIPT"
+check_contains "js/core/feature-loader.js" "$QUIZ_SCRIPT"
+check_contains "js/core/feature-loader.js" "$QUIZ_TYPING_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSONS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_TYPING_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_CONFIRMATION_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSON_HIGHLIGHTS_SCRIPT"
+check_contains "js/core/feature-loader.js" "$LESSONS_STYLE"
+check_absent "index.html" "lessons-ui.css"
+check_absent "index.html" "premium-plan.css"
+check_contains "index.html" "initialiseFavoriteCollections"
+check_contains "quiz.js" "initialiseQuizPage"
+if (( failed )); then
   echo "ERROR: Dashboard Collections is not registered in the lazy feature loader" >&2
   exit 1
 fi
@@ -57,13 +97,15 @@ cp "$ROOT/ARPHICPL.TXT" "$TMP/ARPHICPL.TXT"
 cp "$ROOT/THIRD_PARTY_NOTICES.md" "$TMP/THIRD_PARTY_NOTICES.md"
 cp "$ROOT/SUPABASE-MIGRATION-2.2.0.sql" "$TMP/SUPABASE-MIGRATION-2.2.0.sql"
 cp "$ROOT/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql" "$TMP/SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql"
-mkdir -p "$TMP/.github/workflows" "$TMP/content/quiz" "$TMP/docs" "$TMP/scripts" "$TMP/supabase/migrations" "$TMP/tests"
+mkdir -p "$TMP/.github/workflows" "$TMP/content/quiz" "$TMP/docs" "$TMP/scripts" "$TMP/supabase/migrations" "$TMP/tests" "$TMP/ops/staging" "$TMP/content/educationtile"
 printf "fixture" > "$TMP/.github/workflows/example.yml"
 printf "fixture" > "$TMP/content/quiz/example.json"
 printf "fixture" > "$TMP/docs/example.md"
 printf "fixture" > "$TMP/scripts/example.sh"
 printf "fixture" > "$TMP/supabase/migrations/example.sql"
 printf "fixture" > "$TMP/tests/example.test.js"
+printf "staging seed fixture" > "$TMP/ops/staging/example.sql"
+printf "unreviewed answer key fixture" > "$TMP/content/educationtile/example.draft.json"
 cd "$TMP"
 cp build.sh build-test.sh
 
@@ -99,8 +141,12 @@ fi
 test -f mock-testing.js
 grep -q 'mock-testing.js' index.html
 test -d content && test -d tests && test -d scripts && test -d supabase && test -d docs && test -d .github
+if [[ -e ops ]]; then echo "ERROR: preview artifact still contains internal staging operations" >&2; exit 1; fi
+if [[ -e content/educationtile ]]; then echo "ERROR: preview artifact exposes draft question answer keys" >&2; exit 1; fi
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FLASHCARDS_SCRIPT" js/core/feature-loader.js
+grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js
@@ -139,7 +185,7 @@ if grep -q 'mock-testing.js' index.html; then
   echo "ERROR: production HTML still loads the local mock adapter" >&2
   exit 1
 fi
-for path in mock-testing.js README.md playwright.config.js SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql .github content docs scripts supabase tests build.sh; do
+for path in mock-testing.js README.md playwright.config.js SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql .github content docs scripts supabase tests ops build.sh; do
   if [[ -e "$path" ]]; then
     echo "ERROR: production artifact still contains development-only path: $path" >&2
     exit 1
@@ -149,6 +195,8 @@ test -f ARPHICPL.TXT
 test -f THIRD_PARTY_NOTICES.md
 grep -q 'swiftdictionary-anonymous-saved' supabase-config.js
 grep -Fq "$COLLECTION_SCRIPT" js/core/feature-loader.js
+grep -Fq "$FLASHCARDS_SCRIPT" js/core/feature-loader.js
+grep -Fq "$GAMES_SCRIPT" js/core/feature-loader.js
 grep -Fq "$FEATURE_LOADER_TAG" index.html
 test -f favorite-collections.js
 test -f js/core/feature-loader.js

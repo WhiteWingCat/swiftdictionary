@@ -540,7 +540,7 @@ test("direct Lessons hash navigation loads Lessons and Daily Learning on demand"
   expect(requests.filter(path => path.endsWith("/daily-learning.js"))).toHaveLength(1);
 });
 
-test("direct Flashcards hash navigation loads the Flashcards feature on demand", async ({ page }) => {
+test("direct Games hash navigation loads the Games hub on demand", async ({ page }) => {
   const requests = [];
   page.on("request", request => {
     if (new URL(request.url()).pathname.endsWith("/flashcards.js")) requests.push(request.url());
@@ -565,7 +565,9 @@ test("direct Flashcards hash navigation loads the Flashcards feature on demand",
   await page.goto("/#flashcards");
   await expect(page.locator("#flashcardsPage")).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
-  await expect(page.locator("#flashcardsApp .learning-auth-card")).toContainText("Sign in to use Flashcards");
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#gamesHub h2")).toHaveText("Games");
+  await expect(page.locator("#flashcardsApp")).toBeHidden();
   expect(requests).toHaveLength(1);
 });
 
@@ -679,7 +681,7 @@ test("page loading overlay blocks navigation and page interaction until the requ
   await expect(page.locator("#quizPage")).toBeVisible();
 });
 
-test("leaving Flashcards releases generated home DOM and restores the page overlay on return", async ({ page }) => {
+test("leaving the Games hub hides the Flashcards overlay and restores the hub on return", async ({ page }) => {
   await installReleaseAndIntroDismissal(page);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
@@ -693,7 +695,8 @@ test("leaving Flashcards releases generated home DOM and restores the page overl
   await page.locator('[data-page="flashcards"]').click();
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("flashcards"))).toBe(true);
   await expect(page.locator("#flashcardsPage")).toBeVisible();
-  await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBeGreaterThan(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeHidden();
   await page.evaluate(() => {
     const overlay = document.getElementById("flashOverlayRoot");
     if (overlay) overlay.hidden = false;
@@ -704,8 +707,9 @@ test("leaving Flashcards releases generated home DOM and restores the page overl
   await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBe(0);
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible();
-  await expect.poll(() => page.locator("#flashcardsApp").evaluate(element => element.childElementCount)).toBeGreaterThan(0);
-  await expect.poll(() => page.evaluate(() => document.getElementById("flashOverlayRoot")?.hidden)).toBe(false);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeHidden();
+  await expect(page.locator("#flashOverlayRoot .flash-modal-backdrop")).toHaveCount(0);
 });
 
 test("leaving Lessons releases generated lesson cards and rebuilds them on return", async ({ page }) => {

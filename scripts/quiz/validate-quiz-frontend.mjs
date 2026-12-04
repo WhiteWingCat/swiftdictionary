@@ -5,6 +5,10 @@ const html = fs.readFileSync(new URL("../../index.html", import.meta.url), "utf8
 const mockTesting = fs.readFileSync(new URL("../../mock-testing.js", import.meta.url), "utf8");
 const dailyLearning = fs.readFileSync(new URL("../../daily-learning.js", import.meta.url), "utf8");
 const flashcards = fs.readFileSync(new URL("../../flashcards.js", import.meta.url), "utf8");
+const quiz = fs.readFileSync(new URL("../../quiz.js", import.meta.url), "utf8");
+const lessons = fs.readFileSync(new URL("../../lessons.js", import.meta.url), "utf8");
+const games = fs.readFileSync(new URL("../../games.js", import.meta.url), "utf8");
+const featureLoader = fs.readFileSync(new URL("../../js/core/feature-loader.js", import.meta.url), "utf8");
 const confirmationScript = fs.readFileSync(new URL("../../permanent-lesson-confirmation.js", import.meta.url), "utf8");
 const lessonsCss = fs.readFileSync(new URL("../../lessons-ui.css", import.meta.url), "utf8");
 const quizTranslationMigration = fs.readFileSync(new URL("../../supabase/migrations/20261117132100_swiftdictionary_update_2_4_1_quiz_translation_language_fix.sql", import.meta.url), "utf8");
@@ -29,23 +33,27 @@ for (const selector of [
     throw new Error("Required Quiz/Dashboard styling must remain inside the main stylesheet: " + selector);
   }
 }
-if (!flashcards.includes("#flashcardsPage .flash-mode[data-mode=translation]{background:#bd762e")) {
+if (!flashcards.includes(":is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=translation]{background:#bd762e")) {
   throw new Error("Translation Recall must retain its orange visual treatment.");
 }
 
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 const appScript = scripts.map(match => match[1]).find(source => source.includes("let supabaseClient = null"));
 if (!appScript) throw new Error("Could not locate the main SwiftDictionary application script.");
+const applicationSource = [appScript, quiz, lessons, games].join("\n");
 
 new vm.Script(appScript, { filename: "index.html:inline-app-script" });
+new vm.Script(quiz, { filename: "quiz.js" });
+new vm.Script(lessons, { filename: "lessons.js" });
+new vm.Script(games, { filename: "games.js" });
 new vm.Script(confirmationScript, { filename: "permanent-lesson-confirmation.js" });
 new vm.Script(dailyLearning, { filename: "daily-learning.js" });
 new vm.Script(flashcards, { filename: "flashcards.js" });
 new vm.Script(mockTesting, { filename: "mock-testing.js" });
-if (!html.includes("permanent-lesson-confirmation.js?v=2.8.0-r1") || !confirmationScript.includes("window.showLearningAllowanceConfirmation")) throw new Error("Shared centered confirmation dialog is not loaded.");
-if (!appScript.includes("showLearningAllowanceConfirmation(warning") || !appScript.includes("showLearningAllowanceConfirmation(submitWarning") || appScript.includes("window.confirm(warning)") || appScript.includes("confirm(\"Submit this Quiz?")) throw new Error("Quiz start and submission must use the website confirmation dialog, not browser prompts.");
+if (!featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r2") || !confirmationScript.includes("window.showLearningAllowanceConfirmation")) throw new Error("Shared centered confirmation dialog is not registered in the lazy feature loader.");
+if (!quiz.includes("showLearningAllowanceConfirmation(warning") || !quiz.includes("showLearningAllowanceConfirmation(submitWarning") || (quiz.includes("confirm(") || quiz.includes("window.confirm("))) throw new Error("Quiz start, submission and abandonment must use the website confirmation dialog, not browser prompts.");
 if (!dailyLearning.includes("snapshot.completedToday || []") || !dailyLearning.includes("scheduleDailyReset()") || !dailyLearning.includes("refreshDailyWindowIfNeeded") || !dailyLearning.includes("visibilitychange")) throw new Error("Daily Learning reset and current-day display guards are missing.");
-if (!pageCss.includes(".dashboard-allowance-progress-track") || !appScript.includes("of any permanent lessons today.") || !appScript.includes("Participate in a Quiz test.") || !appScript.includes("Flashcard game") || !pageCss.includes(".dashboard-daily-history{display:grid;grid-template-columns:1fr") || !pageCss.includes(".dashboard-history-group-items{display:grid;grid-template-columns:1fr") || !pageCss.includes(".dashboard-history-group .dashboard-history-row{align-items:center;flex-direction:row") || !pageCss.includes("body.quiz-focused .hero-banner,body.quiz-focused #quizPage > .learning-banner,body.quiz-focused #profilePage > .dashboard-hero-banner{display:none") || !pageCss.includes(".quiz-history-pagination{display:flex;justify-content:flex-end") || !appScript.includes("data-quiz-review-close") || !flashcards.includes("flash-history-pagination") || !flashcards.includes("flash-modal-close-top") || !flashcards.includes("historyPage*10,state.historyPage*10+10")) throw new Error("Dashboard allowance tasks or row-based Daily History styling is incomplete.");
+if (!pageCss.includes(".dashboard-allowance-progress-track") || !applicationSource.includes("of any permanent lessons today.") || !applicationSource.includes("Participate in a Quiz test.") || !applicationSource.includes("Flashcard game") || !pageCss.includes(".dashboard-daily-history{display:grid;grid-template-columns:1fr") || !pageCss.includes(".dashboard-history-group-items{display:grid;grid-template-columns:1fr") || !pageCss.includes(".dashboard-history-group .dashboard-history-row{align-items:center;flex-direction:row") || !pageCss.includes("body.quiz-focused .hero-banner,body.quiz-focused #quizPage > .learning-banner,body.quiz-focused #profilePage > .dashboard-hero-banner{display:none") || !pageCss.includes(".quiz-history-pagination{display:flex;justify-content:flex-end") || !quiz.includes("data-quiz-review-close") || !flashcards.includes("flash-history-pagination") || !flashcards.includes("flash-modal-close-top") || !flashcards.includes("(state.historyPage+1)*10<state.data.history.length")) throw new Error("Dashboard allowance tasks or row-based Daily History styling is incomplete.");
 if (!flashcards.includes("dismiss_my_flashcard_review_item") || !flashcards.includes('data-action="dismiss-review-item"') || !flashcards.includes("flash-review-tab[data-value=translation]{background:#bd762e") || !flashcards.includes(".flash-home > .flash-section:not(.learning-auth-card)") || !mockTesting.includes("seedFlashcardData") || !mockTesting.includes("dismiss_my_flashcard_review_item")) throw new Error("Flashcards panel, Translation Recall, or manual dismissal behavior is incomplete.");
 if (!lessonsCss.includes("#permanentLessonsPanel .difficulty-tab.active{border-color:#7894c9;background:#1b2534") || !lessonsCss.includes("#permanentLessonsPanel .difficulty-tab{min-width:112px")) throw new Error("Permanent Lessons difficulty tabs must share a consistent base fill.");
 
@@ -67,17 +75,17 @@ const requiredRpcs = [
   "get_my_quiz_history", "get_my_quiz_review"
 ];
 for (const rpc of requiredRpcs) {
-  if (!appScript.includes('"' + rpc + '"')) throw new Error("Missing Quiz RPC integration: " + rpc);
+  if (!applicationSource.includes('"' + rpc + '"')) throw new Error("Missing Quiz RPC integration: " + rpc);
 }
 
 for (const forbidden of ['.from("quiz_question_bank")', '.from("quiz_sessions")', '.from("quiz_session_questions")']) {
-  if (appScript.includes(forbidden)) throw new Error("Quiz frontend must not read private tables directly: " + forbidden);
+  if (applicationSource.includes(forbidden)) throw new Error("Quiz frontend must not read private tables directly: " + forbidden);
 }
 
-if (!appScript.includes("function quizRenderResult") || !appScript.includes("correct_option_id") || !appScript.includes("explanation_learning")) {
+if (!applicationSource.includes("function quizRenderResult") || !applicationSource.includes("correct_option_id") || !applicationSource.includes("explanation_learning")) {
   throw new Error("Completed Quiz answer review UI is incomplete.");
 }
-if (!appScript.includes("function quizSaveCurrent") || !appScript.includes("function quizAbandon")) {
+if (!applicationSource.includes("function quizSaveCurrent") || !applicationSource.includes("function quizAbandon")) {
   throw new Error("Quiz save/resume/abandon flow is incomplete.");
 }
 
@@ -88,7 +96,7 @@ const learningPageFeatures = [
   "quizRefreshVisibleTranslation", "quizApplyPageTranslation", "showPreferenceRefreshToast", "sessionView"
 ];
 for (const feature of learningPageFeatures) {
-  if (!appScript.includes(feature)) throw new Error("Missing learning-page feature: " + feature);
+  if (!applicationSource.includes(feature)) throw new Error("Missing learning-page feature: " + feature);
 }
 const courseSwitchStart=appScript.indexOf('window.addEventListener("swiftdictionary:course-changed",async(event)=>');
 const courseSwitchEnd=appScript.indexOf("// Resolve the requested route immediately",courseSwitchStart);
@@ -116,48 +124,51 @@ if(!flashcards.includes("const reviewDetailCache=new Map()")||
    flashcards.includes('if(translationLanguage==="ms")malayGlossLookup();')){
   throw new Error("Weak Memory review must cache mode-filtered items, normalise only selected source records, and spread compact index warming across idle slices.");
 }
-for (const page of ["lessons", "quiz", "flashcards"]) {
+for (const page of ["lessons", "quiz"]) {
   if (!html.includes('data-learning-help="' + page + '"')) throw new Error("Missing contextual help control: " + page);
 }
-if (!appScript.includes("This session keeps its original translation") || !appScript.includes("will apply to the next Quiz")) {
+if (!games.includes('data-help="flashcards"') || !games.includes("openHowToPlayDialog(button.dataset.help)")) {
+  throw new Error("Games hub must expose the Flashcards contextual help dialog.");
+}
+if (!applicationSource.includes("This session keeps its original translation") || !applicationSource.includes("will apply to the next Quiz")) {
   throw new Error("Quiz translation snapshot fallback messaging is incomplete.");
 }
-if (!html.includes('id="preferenceRefreshToast"') || !appScript.includes("showPreferenceRefreshToast(\"course\")") ||
-    !appScript.includes("showPreferenceRefreshToast(\"translation\")")) {
+if (!html.includes('id="preferenceRefreshToast"') || !applicationSource.includes("showPreferenceRefreshToast(\"course\")") ||
+    !applicationSource.includes("showPreferenceRefreshToast(\"translation\")")) {
   throw new Error("Course and translation selectors must show a transient page-refresh confirmation.");
 }
-if (!appScript.includes("p_learning_language:requestedCourse") || !appScript.includes("p_translation_language:serverTranslation") ||
-    !appScript.includes('const serverTranslation=requestedTranslation==="ms"?"en":requestedTranslation;') ||
-    !appScript.includes("setTimeout(()=>resolve(false),1500)")) {
+if (!applicationSource.includes("p_learning_language:requestedCourse") || !applicationSource.includes("p_translation_language:serverTranslation") ||
+    !applicationSource.includes('const serverTranslation=requestedTranslation==="ms"?"en":requestedTranslation;') ||
+    !applicationSource.includes("setTimeout(()=>resolve(false),1500)")) {
   throw new Error("Quiz start must use the current selector values, map local Malay support to the server's supported question-bank pair, and must not block indefinitely on preference synchronization.");
 }
-if (!appScript.includes("function quizApplyPageTranslation") || !appScript.includes("知识测验") ||
-    !appScript.includes("通过不同主题的问题检验你的理解") || !appScript.includes("quizPageState.sessionView&&quizPageState.session?.session_id") || !appScript.includes("if(quizPageState.result)")) {
+if (!applicationSource.includes("function quizApplyPageTranslation") || !applicationSource.includes("知识测验") ||
+    !applicationSource.includes("通过不同主题的问题检验你的理解") || !applicationSource.includes("quizPageState.sessionView&&quizPageState.session?.session_id") || !applicationSource.includes("if(quizPageState.result)")) {
   throw new Error("Quiz overview translation or active-session continuity is incomplete.");
 }
 if (!dailyLearning.includes('.select("id,activity_type,content_id,topic_id,difficulty,source,status,started_at,language_code")')) {
   throw new Error("Daily Learning must select the session ID before attempting expired-session cleanup.");
 }
-if (!appScript.includes("const sessionIsVisible=!!quizPageState.session&&!quizEl(\"quizSession\").hidden;") ||
-    !appScript.includes("if(sessionIsVisible){quizPageState.sessionView=true;quizRenderSession();}")) {
+if (!applicationSource.includes("const sessionIsVisible=!!quizPageState.session&&!quizEl(\"quizSession\").hidden;") ||
+    !applicationSource.includes("if(sessionIsVisible){quizPageState.sessionView=true;quizRenderSession();}")) {
   throw new Error("Changing translation from the Quiz overview must not auto-open an unfinished session.");
 }
-if (!appScript.includes("const showQuizSession=quizSignedIn&&!showQuizResults&&!!quizPageState.session&&!!quizPageState.sessionView;") ||
-    !appScript.includes("const showQuizHome=quizSignedIn&&!showQuizResults&&!showQuizSession;")) {
+if (!applicationSource.includes("const showQuizSession=quizSignedIn&&!showQuizResults&&!!quizPageState.session&&!!quizPageState.sessionView;") ||
+    !applicationSource.includes("const showQuizHome=quizSignedIn&&!showQuizResults&&!showQuizSession;")) {
   throw new Error("Course availability must preserve the learner's selected Quiz subview.");
 }
-if (!appScript.includes('const quizViewBefore=location.hash==="#quiz"') ||
-    !appScript.includes('if (quizViewBefore==="session" && quizPageState.session)') ||
-    !appScript.includes('else if (quizViewBefore==="home")')) {
+if (!applicationSource.includes('const quizViewBefore=location.hash==="#quiz"') ||
+    !applicationSource.includes('if (quizViewBefore==="session" && quizPageState.session)') ||
+    !applicationSource.includes('else if (quizViewBefore==="home")')) {
   throw new Error("Changing translation must preserve the exact Quiz subview the learner was viewing.");
 }
-if (!appScript.includes("let coursePreferenceSelectionVersion = 0;") ||
-    !appScript.includes("const selectionVersionAtStart=coursePreferenceSelectionVersion;") ||
-    !appScript.includes("selectionVersionAtStart!==coursePreferenceSelectionVersion")) {
+if (!applicationSource.includes("let coursePreferenceSelectionVersion = 0;") ||
+    !applicationSource.includes("const selectionVersionAtStart=coursePreferenceSelectionVersion;") ||
+    !applicationSource.includes("selectionVersionAtStart!==coursePreferenceSelectionVersion")) {
   throw new Error("A stale cloud preference read must not overwrite a newer local course/translation selection.");
 }
-if (!appScript.includes("const requestedCourse=courseSelector.value||course||\"en\";") ||
-    !appScript.includes("const requestedTranslation=translationSelector.value||translationLanguage||\"en\";")) {
+if (!applicationSource.includes("const requestedCourse=courseSelector.value||course||\"en\";") ||
+    !applicationSource.includes("const requestedTranslation=translationSelector.value||translationLanguage||\"en\";")) {
   throw new Error("Quiz start must snapshot the current visible course and translation selector values.");
 }
 if (!quizTranslationMigration.includes("create or replace function private.get_my_quiz_availability_impl()") ||
@@ -179,19 +190,19 @@ if (!mockTesting.includes("questions.zh-en.draft.json") || !mockTesting.includes
     !mockTesting.includes('learningLanguageCode==="zh"') || !mockTesting.includes('translationLanguageCode==="en"')) {
   throw new Error("Mock Quiz must load the Chinese draft bank and conditionally include English-to-Chinese items.");
 }
-if (appScript.includes('if(course==="zh"){quizStatus("The Chinese learning course is not available in Quiz yet.")')) {
+if (applicationSource.includes('if(course==="zh"){quizStatus("The Chinese learning course is not available in Quiz yet.")')) {
   throw new Error("Chinese Quiz must be accessible when Chinese is the selected learning course.");
 }
-if (!appScript.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}') ||
-    !appScript.includes('showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion)') ||
-    !appScript.includes('quizMalayOption(q,option,s.learning_language_code)')) {
+if (!applicationSource.includes('function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}') ||
+    !applicationSource.includes('showTranslation&&(effectiveTranslation==="ms"||!chineseTranslationQuestion)') ||
+    !applicationSource.includes('quizMalayOption(q,option,s.learning_language_code)')) {
   throw new Error("Quiz must display the selected English, Chinese or Malay support translation without duplicating translation prompts.");
 }
 if (!mockTesting.includes("correct_option_id:question.correct_option_id") || !mockTesting.includes("delete item.correct_option_id")) {
   throw new Error("Mock answer shuffling must preserve correct option identity and hide answer keys before submission.");
 }
-if (!mockTesting.includes('question.question_type==="chinese_translation"') || !html.includes('q.question_type==="chinese_translation"') ||
-    !html.includes("const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text")) {
+if (!mockTesting.includes('question.question_type==="chinese_translation"') || !applicationSource.includes('q.question_type==="chinese_translation"') ||
+    !applicationSource.includes("const primaryText=chineseTranslationQuestion?option.translation_text:option.learning_text")) {
   throw new Error("Chinese integration questions must render Chinese answer choices as the primary answer text.");
 }
 if (!html.includes('class="course-selector-wrap course-selector-pill"') ||
@@ -202,10 +213,10 @@ if (!html.includes("color-scheme:dark") || !html.includes(".course-selector-pill
   throw new Error("Course and translation dropdown options must use the dark SwiftDictionary theme rather than the default white popup.");
 }
 if (!html.includes('id="practiceQuizWrongAnswers"') ||
-    !appScript.includes('supabaseClient.rpc("get_my_quiz_review"') ||
-    !appScript.includes("const quizPracticeRows = []") ||
-    !appScript.includes("data-practice-lesson") ||
-    !appScript.includes("openLesson(lessonId)")) {
+    !applicationSource.includes('supabaseClient.rpc("get_my_quiz_review"') ||
+    !applicationSource.includes("const quizPracticeRows = []") ||
+    !applicationSource.includes("data-practice-lesson") ||
+    !applicationSource.includes("openLesson(lessonId)")) {
   throw new Error("Practice Insights must aggregate completed Quiz reviews and link missed questions to their source lessons.");
 }
 if (!html.includes('data-dashboard-daily-quiz-review=') ||
@@ -216,9 +227,9 @@ if (!html.includes('data-dashboard-daily-quiz-review=') ||
     !html.includes('data-dashboard-tab="history"')) {
   throw new Error("Dashboard Quiz history must render inside the Quiz segment of Daily History and retain its direct answer-review action.");
 }
-if (!html.includes('quizPageState.result = null;') ||
-    !html.includes('quizPageState.sessionView = false;') ||
-    !html.includes('if (typeof quizShowHome === "function") quizShowHome();')) {
+if (!html.includes('quizPageState.result=null;') ||
+    !html.includes('quizPageState.sessionView=false;') ||
+    !html.includes('if(typeof quizShowHome==="function")quizShowHome();')) {
   throw new Error("Ordinary navigation to Quiz must reset stale completed-review state and show the Quiz overview.");
 }
 if (!mockTesting.includes("correct_count:row.correct_count")) {
@@ -226,7 +237,7 @@ if (!mockTesting.includes("correct_count:row.correct_count")) {
 }
 for (const feature of [
   "function refreshTranslationViews(nextLanguage)",
-  "renderLesson(activeLesson,true)",
+  "renderLesson(activeLesson, true)",
   'quizEl("quizNext").hidden=pos>=s.question_count',
   "quiz-difficulty-count",
   "Build confidence with essential vocabulary",
@@ -234,7 +245,7 @@ for (const feature of [
   "linear-gradient(135deg,#202b46",
   "Math.random()*(i+1)"
 ]) {
-  if (!html.includes(feature) && !mockTesting.includes(feature)) {
+  if (!html.includes(feature) && !mockTesting.includes(feature) && !lessons.includes(feature) && !applicationSource.includes(feature)) {
     throw new Error("Missing revised learning/Quiz UI behaviour: " + feature);
   }
 }
@@ -249,21 +260,21 @@ for (const internalLabel of [
     throw new Error("Internal bank/allowance diagnostics must not be rendered in Quiz difficulty cards: " + internalLabel);
   }
 }
-if (!html.includes('class="quiz-home-hero"') || !html.includes('class="quiz-question-card"') ||
+if (!html.includes('class="quiz-home-hero"') || !quiz.includes('class="quiz-question-card"') ||
     !html.includes("quizSlideFromRight") || !html.includes("quizSlideFromLeft")) {
   throw new Error("The U2.8.0 Quiz overview and active test UI redesign or directional question transitions are missing.");
 }
-if (!html.includes("quiz-screen-enter") || !appScript.includes("quizAnimateScreen(element)") ||
-    !appScript.includes("function quizRenderSession(transitionDirection=null)") ||
-    !appScript.includes('quizRenderSession(direction)') ||
-    !appScript.includes('data-dashboard-daily-quiz-review') ||
+if (!html.includes("quiz-screen-enter") || !applicationSource.includes("quizAnimateScreen(element)") ||
+    !applicationSource.includes("function quizRenderSession(transitionDirection=null)") ||
+    !applicationSource.includes('quizRenderSession(direction)') ||
+    !applicationSource.includes('data-dashboard-daily-quiz-review') ||
     !dailyLearning.includes('daily-review-correct')) {
   throw new Error("U2.8.0 active-test transitions or completed-activity review contracts are incomplete.");
 }
-if (!html.includes(".dashboard-tab-panel[hidden]") || !appScript.includes("setDashboardTab(activeDashboardTab)") ||
-    !appScript.includes("data-dashboard-daily-lesson-review") || !appScript.includes("data-dashboard-daily-activity-review") ||
-    !appScript.includes('quizReview(quizReviewButton.dataset.dashboardDailyQuizReview||quizReviewButton.dataset.dashboardQuizReview,"dashboard")') ||
-    !appScript.includes("reviewGame(gameReview.dataset.dashboardFlashcardReviewGame)")) {
+if (!html.includes(".dashboard-tab-panel[hidden]") || !applicationSource.includes("setDashboardTab(activeDashboardTab)") ||
+    !applicationSource.includes("data-dashboard-daily-lesson-review") || !applicationSource.includes("data-dashboard-daily-activity-review") ||
+    !applicationSource.includes('quizReview(quizReviewButton.dataset.dashboardDailyQuizReview||quizReviewButton.dataset.dashboardQuizReview,"dashboard")') ||
+    !applicationSource.includes("window.SwiftDictionaryFlashcards?.reviewGame?.(sessionId)")) {
   throw new Error("Dashboard tabs and in-place review actions for all Daily History activity types are incomplete.");
 }
 if (!dailyLearning.includes("window.SwiftDictionaryDailyLearning") ||
@@ -271,8 +282,8 @@ if (!dailyLearning.includes("window.SwiftDictionaryDailyLearning") ||
     !dailyLearning.includes("options.fromDashboard")) {
   throw new Error("Completed Daily Learning content must be reviewable without navigating away from Dashboard.");
 }
-if (!appScript.includes("function openDashboardLessonReview") || !appScript.includes("function openDashboardReview") ||
-    !appScript.includes('data-dashboard-review-close')) {
+if (!applicationSource.includes("function openDashboardLessonReview") || !applicationSource.includes("function openDashboardReview") ||
+    !applicationSource.includes('data-dashboard-review-close')) {
   throw new Error("Dashboard must provide an in-place read-only review surface for completed lessons and Quiz sessions.");
 }
 

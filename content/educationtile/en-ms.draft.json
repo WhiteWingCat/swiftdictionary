@@ -1,0 +1,3311 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u33-et-en-ms-0.2",
+  "learning_language_code": "en",
+  "translation_language_code": "ms",
+  "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). Quiz reuse source identities are unique across directional packs. All questions remain pending review; not approved or importable.",
+  "questions": [
+    {
+      "question_id": "et-en-ms-q-b-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: I ___ breakfast at seven every morning.",
+      "prompt_translation": "Pilih perkataan yang betul: I ___ breakfast at seven every morning.",
+      "explanation_learning": "The natural collocation is “have breakfast.”",
+      "explanation_translation": "Padanan kata yang lazim ialah “have breakfast” (bersarapan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "b",
+          "learning_text": "have",
+          "translation_text": "bersarapan"
+        },
+        {
+          "id": "c",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "d",
+          "learning_text": "take",
+          "translation_text": "mengambil"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the sentence with the correct subject–verb agreement.",
+      "prompt_translation": "Pilih ayat yang mempunyai kesesuaian subjek dan kata kerja yang betul.",
+      "explanation_learning": "A singular subject such as “each” takes a singular verb.",
+      "explanation_translation": "Subjek tunggal seperti “each” menggunakan kata kerja tunggal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "Each of the players are ready.",
+          "translation_text": "Setiap pemain sudah bersedia (ayat dengan kata kerja jamak)."
+        },
+        {
+          "id": "b",
+          "learning_text": "Each of the players is ready.",
+          "translation_text": "Setiap pemain sudah bersedia."
+        },
+        {
+          "id": "c",
+          "learning_text": "Each players is ready.",
+          "translation_text": "Setiap pemain bersedia (struktur tidak lengkap)."
+        },
+        {
+          "id": "d",
+          "learning_text": "Each of players are ready.",
+          "translation_text": "Setiap daripada pemain sudah bersedia."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word most precisely means “to make something less severe”?",
+      "prompt_translation": "Perkataan manakah yang paling tepat bermaksud “menjadikan sesuatu kurang serius atau teruk”?",
+      "explanation_learning": "“Mitigate” means to reduce the severity or harmfulness of something.",
+      "explanation_translation": "“Mitigate” bermaksud mengurangkan tahap keseriusan atau kemudaratan sesuatu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "intensify",
+          "translation_text": "meningkatkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "mitigate",
+          "translation_text": "mengurangkan kesan"
+        },
+        {
+          "id": "c",
+          "learning_text": "prolong",
+          "translation_text": "memanjangkan"
+        },
+        {
+          "id": "d",
+          "learning_text": "speculate",
+          "translation_text": "membuat spekulasi"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Children” is the plural form of “child”.",
+      "prompt_translation": "“Children” ialah bentuk jamak bagi “child”.",
+      "explanation_learning": "The irregular plural of “child” is “children”.",
+      "explanation_translation": "Bentuk jamak tidak sekata bagi “child” ialah “children”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In standard English, “I have lived here for five years” can describe an action or state that began in the past and continues now.",
+      "prompt_translation": "Dalam bahasa Inggeris standard, “I have lived here for five years” boleh menerangkan keadaan yang bermula pada masa lalu dan masih berterusan.",
+      "explanation_learning": "The present perfect connects a past starting point with the present.",
+      "explanation_translation": "Present perfect menghubungkan titik permulaan pada masa lalu dengan keadaan sekarang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “Neither of the answers are correct” is always the only acceptable form in formal standard English.",
+      "prompt_translation": "Ayat “Neither of the answers are correct” sentiasa satu-satunya bentuk yang boleh diterima dalam bahasa Inggeris standard formal.",
+      "explanation_learning": "“Neither” is traditionally treated as singular in formal usage, so “is” is preferred; plural agreement occurs in some informal usage.",
+      "explanation_translation": "“Neither” secara tradisional dianggap tunggal dalam penggunaan formal, maka “is” lebih digalakkan; persetujuan jamak wujud dalam sesetengah penggunaan tidak formal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: a＿p＿e (a fruit).",
+      "prompt_translation": "Lengkapkan perkataan: a＿p＿e (sejenis buah).",
+      "explanation_learning": "The missing letter is “l”, forming “apple”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “apple” (epal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "apple"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: re＿ia＿le (meaning able to be trusted).",
+      "prompt_translation": "Lengkapkan perkataan: re＿ia＿le (bermaksud boleh dipercayai).",
+      "explanation_learning": "The missing letter is “l”, forming “reliable”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “reliable” (boleh dipercayai).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: un＿q＿i＿o＿al (meaning clear and leaving no doubt).",
+      "prompt_translation": "Lengkapkan perkataan: un＿q＿i＿o＿al (bermaksud jelas dan tidak menimbulkan keraguan).",
+      "explanation_learning": "The missing letter is “e”, forming “unequivocal”.",
+      "explanation_translation": "Huruf yang hilang ialah “e”, lalu membentuk “unequivocal” (jelas tanpa keraguan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "unequivocal"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Please {{blank}} the door before you leave.",
+      "prompt_translation": "Sila {{blank}} pintu sebelum anda keluar.",
+      "explanation_learning": "“Close the door” is the natural phrase in this context.",
+      "explanation_translation": "“Close the door” ialah frasa yang sesuai dalam konteks ini.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "close"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "If I {{blank}} more time, I would join the course.",
+      "prompt_translation": "Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.",
+      "explanation_learning": "The second conditional uses “if” + past simple (“had”) for an unreal or hypothetical situation.",
+      "explanation_translation": "Second conditional menggunakan “if” + past simple (“had”) untuk situasi andaian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "had"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The report was praised for its {{blank}} analysis, which considered every relevant factor.",
+      "prompt_translation": "Laporan itu dipuji kerana analisisnya yang {{blank}}, yang mempertimbangkan setiap faktor berkaitan.",
+      "explanation_learning": "“Comprehensive” means complete and covering all or nearly all relevant aspects.",
+      "explanation_translation": "“Comprehensive” bermaksud menyeluruh dan merangkumi hampir semua aspek yang berkaitan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "comprehensive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: There ___ two apples on the table.",
+      "prompt_translation": "Pilih perkataan yang betul: There ___ two apples on the table.",
+      "explanation_learning": "Use “are” with the plural noun “apples”.",
+      "explanation_translation": "Gunakan “are” dengan kata nama jamak “apples”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "is",
+          "translation_text": "ada (subjek tunggal)"
+        },
+        {
+          "id": "b",
+          "learning_text": "are",
+          "translation_text": "ada (subjek jamak)"
+        },
+        {
+          "id": "c",
+          "learning_text": "was",
+          "translation_text": "ada (bentuk lampau)"
+        },
+        {
+          "id": "d",
+          "learning_text": "be",
+          "translation_text": "kata kerja dasar"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the best connector: We left early ___ we would not miss the train.",
+      "prompt_translation": "Pilih kata penghubung yang paling sesuai: We left early ___ we would not miss the train.",
+      "explanation_learning": "“So that” introduces the purpose of leaving early.",
+      "explanation_translation": "“So that” memperkenalkan tujuan kami bertolak awal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "although",
+          "translation_text": "walaupun"
+        },
+        {
+          "id": "b",
+          "learning_text": "unless",
+          "translation_text": "melainkan"
+        },
+        {
+          "id": "c",
+          "learning_text": "so that",
+          "translation_text": "supaya"
+        },
+        {
+          "id": "d",
+          "learning_text": "whereas",
+          "translation_text": "manakala"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-q-a-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which adjective best describes a conclusion reached after careful thought and evidence?",
+      "prompt_translation": "Kata adjektif manakah paling tepat untuk menerangkan kesimpulan yang dibuat selepas pertimbangan teliti dan bukti?",
+      "explanation_learning": "“Reasoned” describes a conclusion supported by logical thought and evidence.",
+      "explanation_translation": "“Reasoned” menerangkan kesimpulan yang disokong oleh pemikiran logik dan bukti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "arbitrary",
+          "translation_text": "sewenang-wenangnya"
+        },
+        {
+          "id": "b",
+          "learning_text": "reasoned",
+          "translation_text": "berdasarkan pertimbangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "incidental",
+          "translation_text": "tidak disengajakan"
+        },
+        {
+          "id": "d",
+          "learning_text": "superficial",
+          "translation_text": "cetek"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “quickly” is an adverb.",
+      "prompt_translation": "Perkataan “quickly” ialah kata adverba.",
+      "explanation_learning": "“Quickly” describes how an action is performed.",
+      "explanation_translation": "“Quickly” menerangkan cara sesuatu tindakan dilakukan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In the sentence “She has been waiting for an hour”, the present perfect continuous emphasizes an activity continuing over a period of time.",
+      "prompt_translation": "Dalam ayat “She has been waiting for an hour”, present perfect continuous menekankan aktiviti yang berterusan dalam suatu tempoh.",
+      "explanation_learning": "The tense highlights the duration of an activity that began earlier and is still relevant now.",
+      "explanation_translation": "Kala ini menekankan tempoh aktiviti yang bermula lebih awal dan masih berkaitan dengan masa sekarang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "A mixed conditional can connect a past condition with a present result.",
+      "prompt_translation": "Mixed conditional boleh menghubungkan syarat lampau dengan hasil pada masa kini.",
+      "explanation_learning": "For example, “If she had accepted the offer, she would be working here now” combines a past condition with a present result.",
+      "explanation_translation": "Contohnya, “If she had accepted the offer, she would be working here now” menggabungkan syarat lampau dengan hasil masa kini.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: wi＿＿ow (a glass opening in a wall).",
+      "prompt_translation": "Lengkapkan perkataan: wi＿＿ow (bukaan berdinding kaca).",
+      "explanation_learning": "The missing letter is “d”, forming “window”.",
+      "explanation_translation": "Huruf yang hilang ialah “d”, lalu membentuk “window” (tingkap).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "window"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: co＿ve＿i＿nt (easy to use or suitable).",
+      "prompt_translation": "Lengkapkan perkataan: co＿ve＿i＿nt (mudah digunakan atau sesuai).",
+      "explanation_learning": "The missing letter is “v”, forming “convenient”.",
+      "explanation_translation": "Huruf yang hilang ialah “v”, lalu membentuk “convenient” (mudah dan sesuai).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "convenient"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ir＿e＿u＿a＿le (impossible to deny or disprove).",
+      "prompt_translation": "Lengkapkan perkataan: ir＿e＿u＿a＿le (mustahil dinafikan atau disangkal).",
+      "explanation_learning": "The missing letter is “f”, forming “irrefutable”.",
+      "explanation_translation": "Huruf yang hilang ialah “f”, lalu membentuk “irrefutable” (tidak dapat disangkal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "irrefutable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The opposite of “empty” is {{blank}}.",
+      "prompt_translation": "Lawan bagi “empty” ialah {{blank}}.",
+      "explanation_learning": "“Full” is the common opposite of “empty”.",
+      "explanation_translation": "“Full” ialah lawan kata biasa bagi “empty” (kosong).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "full"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The students were interested {{blank}} the science exhibition.",
+      "prompt_translation": "Para pelajar berminat {{blank}} pameran sains itu.",
+      "explanation_learning": "The adjective “interested” is followed by the preposition “in”.",
+      "explanation_translation": "Kata adjektif “interested” diikuti oleh kata sendi “in”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "in"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The committee postponed its decision until it could obtain a more {{blank}} account of the incident.",
+      "prompt_translation": "Jawatankuasa itu menangguhkan keputusan sehingga memperoleh laporan kejadian yang lebih {{blank}}.",
+      "explanation_learning": "“Reliable” means dependable and worthy of trust.",
+      "explanation_translation": "“Reliable” bermaksud boleh dipercayai dan mempunyai asas yang kukuh.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reliable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct preposition: The cat is hiding ___ the bed.",
+      "prompt_translation": "Pilih kata sendi yang betul: The cat is hiding ___ the bed.",
+      "explanation_learning": "“Under” indicates a position below the bed.",
+      "explanation_translation": "“Under” menunjukkan kedudukan di bawah katil.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "under",
+          "translation_text": "di bawah"
+        },
+        {
+          "id": "b",
+          "learning_text": "between",
+          "translation_text": "di antara"
+        },
+        {
+          "id": "c",
+          "learning_text": "across",
+          "translation_text": "merentasi"
+        },
+        {
+          "id": "d",
+          "learning_text": "during",
+          "translation_text": "semasa"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct reported speech: “I am busy,” she said.",
+      "prompt_translation": "Pilih bentuk reported speech yang betul bagi “I am busy,” she said.",
+      "explanation_learning": "The present tense normally shifts back to the past in this reported statement: “was”.",
+      "explanation_translation": "Dalam reported speech ini, present tense biasanya berubah kepada past tense, iaitu “was”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "She said that she is busy.",
+          "translation_text": "Dia berkata bahawa dia sibuk (present tense)."
+        },
+        {
+          "id": "b",
+          "learning_text": "She said that she was busy.",
+          "translation_text": "Dia berkata bahawa dia sibuk (past tense)."
+        },
+        {
+          "id": "c",
+          "learning_text": "She said that I was busy.",
+          "translation_text": "Dia berkata bahawa saya sibuk."
+        },
+        {
+          "id": "d",
+          "learning_text": "She said that she has busy.",
+          "translation_text": "Dia berkata bahawa dia telah sibuk."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which term describes a statement that appears self-contradictory but may reveal a truth?",
+      "prompt_translation": "Istilah manakah menerangkan pernyataan yang kelihatan bercanggah dengan dirinya tetapi mungkin mengungkapkan kebenaran?",
+      "explanation_learning": "A paradox contains an apparent contradiction that can prompt deeper thought.",
+      "explanation_translation": "Paradox mengandungi percanggahan yang kelihatan nyata tetapi boleh mendorong pemikiran lebih mendalam.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "paradox",
+          "translation_text": "paradoks"
+        },
+        {
+          "id": "b",
+          "learning_text": "analogy",
+          "translation_text": "analogi"
+        },
+        {
+          "id": "c",
+          "learning_text": "anecdote",
+          "translation_text": "anekdot"
+        },
+        {
+          "id": "d",
+          "learning_text": "euphemism",
+          "translation_text": "eufemisme"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Bigger” is the comparative form of “big”.",
+      "prompt_translation": "“Bigger” ialah bentuk comparative bagi “big”.",
+      "explanation_learning": "For a one-syllable adjective like “big”, the comparative is usually formed with “-er”.",
+      "explanation_translation": "Bagi kata adjektif satu suku kata seperti “big”, bentuk comparative biasanya dibina dengan “-er”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The modal verb “must” can express a strong obligation.",
+      "prompt_translation": "Kata kerja modal “must” boleh menyatakan kewajipan yang kuat.",
+      "explanation_learning": "“Must” is commonly used to express strong obligation or necessity.",
+      "explanation_translation": "“Must” lazim digunakan untuk menyatakan kewajipan atau keperluan yang kuat.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-003",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal English, a subjunctive clause after “recommend” may use the base form of the verb.",
+      "prompt_translation": "Dalam bahasa Inggeris formal, klausa subjunctive selepas “recommend” boleh menggunakan bentuk dasar kata kerja.",
+      "explanation_learning": "For example, “They recommended that he attend the meeting” uses the base form “attend”.",
+      "explanation_translation": "Contohnya, “They recommended that he attend the meeting” menggunakan bentuk dasar “attend”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: m＿n＿y (used to pay for things).",
+      "prompt_translation": "Lengkapkan perkataan: m＿n＿y (digunakan untuk membayar sesuatu).",
+      "explanation_learning": "The missing letter is “n”, forming “money”.",
+      "explanation_translation": "Huruf yang hilang ialah “n”, lalu membentuk “money” (wang).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "money"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: re＿p＿n＿i＿le (having a duty to deal with something).",
+      "prompt_translation": "Lengkapkan perkataan: re＿p＿n＿i＿le (mempunyai tanggungjawab mengurus sesuatu).",
+      "explanation_learning": "The missing letter is “p”, forming “responsible”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “responsible” (bertanggungjawab).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "responsible"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-003",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: in＿er＿nt (existing as a natural or permanent part).",
+      "prompt_translation": "Lengkapkan perkataan: in＿er＿nt (wujud sebagai sebahagian semula jadi atau kekal).",
+      "explanation_learning": "The missing letter is “h”, forming “inherent”.",
+      "explanation_translation": "Huruf yang hilang ialah “h”, lalu membentuk “inherent” (semula jadi atau sedia ada).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "inherent"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "We use an umbrella when it {{blank}}.",
+      "prompt_translation": "Kita menggunakan payung apabila {{blank}}.",
+      "explanation_learning": "“Rains” completes the third-person singular present-tense sentence.",
+      "explanation_translation": "“Rains” melengkapkan ayat present tense bagi subjek orang ketiga tunggal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "rains"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The manager asked us {{blank}} the report by Friday.",
+      "prompt_translation": "Pengurus meminta kami {{blank}} laporan itu sebelum hari Jumaat.",
+      "explanation_learning": "The verb “ask” can be followed by an object and a to-infinitive: “to finish”.",
+      "explanation_translation": "Kata kerja “ask” boleh diikuti objek dan to-infinitive: “to finish”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to finish"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Although the proposal was popular, the board remained {{blank}} and requested further evidence.",
+      "prompt_translation": "Walaupun cadangan itu popular, lembaga tersebut kekal {{blank}} dan meminta bukti tambahan.",
+      "explanation_learning": "“Sceptical” means not easily convinced and requiring evidence.",
+      "explanation_translation": "“Sceptical” bermaksud tidak mudah diyakinkan dan memerlukan bukti.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "sceptical",
+        "skeptical"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: My sister ___ a blue bicycle.",
+      "prompt_translation": "Pilih perkataan yang betul: My sister ___ a blue bicycle.",
+      "explanation_learning": "Use “has” with the third-person singular subject “my sister”.",
+      "explanation_translation": "Gunakan “has” dengan subjek orang ketiga tunggal “my sister”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "have",
+          "translation_text": "mempunyai (bentuk dasar)"
+        },
+        {
+          "id": "b",
+          "learning_text": "has",
+          "translation_text": "mempunyai (orang ketiga tunggal)"
+        },
+        {
+          "id": "c",
+          "learning_text": "having",
+          "translation_text": "sedang mempunyai"
+        },
+        {
+          "id": "d",
+          "learning_text": "had have",
+          "translation_text": "telah mempunyai"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: The package ___ yesterday.",
+      "prompt_translation": "Pilih bentuk yang betul: The package ___ yesterday.",
+      "explanation_learning": "The passive voice in the past simple is “was delivered”.",
+      "explanation_translation": "Bentuk pasif past simple ialah “was delivered”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "delivers",
+          "translation_text": "menghantar"
+        },
+        {
+          "id": "b",
+          "learning_text": "was delivered",
+          "translation_text": "telah dihantar"
+        },
+        {
+          "id": "c",
+          "learning_text": "has deliver",
+          "translation_text": "telah menghantar"
+        },
+        {
+          "id": "d",
+          "learning_text": "is delivering",
+          "translation_text": "sedang menghantar"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which noun means a careful examination of something to understand its nature or meaning?",
+      "prompt_translation": "Kata nama manakah bermaksud pemeriksaan teliti terhadap sesuatu untuk memahami sifat atau maknanya?",
+      "explanation_learning": "“Scrutiny” means close and critical examination.",
+      "explanation_translation": "“Scrutiny” bermaksud pemeriksaan yang teliti dan kritis.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "scrutiny",
+          "translation_text": "penelitian"
+        },
+        {
+          "id": "b",
+          "learning_text": "concession",
+          "translation_text": "konsesi"
+        },
+        {
+          "id": "c",
+          "learning_text": "detour",
+          "translation_text": "lencongan"
+        },
+        {
+          "id": "d",
+          "learning_text": "recovery",
+          "translation_text": "pemulihan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “They are playing outside” is in the present continuous tense.",
+      "prompt_translation": "Ayat “They are playing outside” menggunakan present continuous tense.",
+      "explanation_learning": "The form “are” + verb-ing expresses an action in progress.",
+      "explanation_translation": "Bentuk “are” + kata kerja berakhiran -ing menyatakan tindakan yang sedang berlaku.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "“Despite” is normally followed by a noun phrase or an -ing form, not a finite clause introduced directly by a subject and verb.",
+      "prompt_translation": "“Despite” biasanya diikuti frasa nama atau bentuk -ing, bukannya klausa lengkap yang terus dimulakan dengan subjek dan kata kerja.",
+      "explanation_learning": "Compare “despite the rain” and “despite feeling tired”; use “although” before a finite clause.",
+      "explanation_translation": "Bandingkan “despite the rain” dan “despite feeling tired”; gunakan “although” sebelum klausa lengkap.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-004",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In the sentence “Had I known, I would have acted differently”, “Had I known” is an inverted conditional construction.",
+      "prompt_translation": "Dalam ayat “Had I known, I would have acted differently”, “Had I known” ialah struktur conditional songsang.",
+      "explanation_learning": "The auxiliary “had” is placed before the subject, omitting “if”.",
+      "explanation_translation": "Kata bantu “had” diletakkan sebelum subjek dan perkataan “if” digugurkan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: t＿b＿e (a piece of furniture).",
+      "prompt_translation": "Lengkapkan perkataan: t＿b＿e (sejenis perabot).",
+      "explanation_learning": "The missing letter is “b”, forming “table”.",
+      "explanation_translation": "Huruf yang hilang ialah “b”, lalu membentuk “table” (meja).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "table"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ex＿e＿s＿ve (costing a lot of money).",
+      "prompt_translation": "Lengkapkan perkataan: ex＿e＿s＿ve (berharga mahal).",
+      "explanation_learning": "The missing letter is “p”, forming “expensive”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “expensive” (mahal).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "expensive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-004",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: co＿tr＿d＿ct＿ry (containing statements that oppose each other).",
+      "prompt_translation": "Lengkapkan perkataan: co＿tr＿d＿ct＿ry (mengandungi pernyataan yang saling bertentangan).",
+      "explanation_learning": "The missing letter is “t”, forming “contradictory”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “contradictory” (bercanggah).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "contradictory"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "A person who teaches students is a {{blank}}.",
+      "prompt_translation": "Orang yang mengajar murid ialah seorang {{blank}}.",
+      "explanation_learning": "“Teacher” is the noun for a person who teaches.",
+      "explanation_translation": "“Teacher” ialah kata nama bagi orang yang mengajar (guru).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "teacher"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "You should avoid {{blank}} too much sugar if you want to reduce your intake.",
+      "prompt_translation": "Anda patut mengelakkan {{blank}} terlalu banyak gula jika mahu mengurangkan pengambilannya.",
+      "explanation_learning": "After “avoid”, use a gerund such as “consuming”.",
+      "explanation_translation": "Selepas “avoid”, gunakan gerund seperti “consuming”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "consuming"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The witness gave a remarkably {{blank}} description, allowing investigators to reconstruct the sequence of events.",
+      "prompt_translation": "Saksi itu memberikan keterangan yang sangat {{blank}}, membolehkan penyiasat menyusun semula urutan kejadian.",
+      "explanation_learning": "“Coherent” means logical, consistent and easy to understand.",
+      "explanation_translation": "“Coherent” bermaksud logik, konsisten dan mudah difahami.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "coherent"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: We ___ football after school.",
+      "prompt_translation": "Pilih perkataan yang betul: We ___ football after school.",
+      "explanation_learning": "Use “play” with the sport “football”.",
+      "explanation_translation": "Gunakan “play” dengan nama sukan “football”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "play",
+          "translation_text": "bermain (bentuk dasar)"
+        },
+        {
+          "id": "b",
+          "learning_text": "plays",
+          "translation_text": "bermain (orang ketiga tunggal)"
+        },
+        {
+          "id": "c",
+          "learning_text": "playing",
+          "translation_text": "sedang bermain"
+        },
+        {
+          "id": "d",
+          "learning_text": "played",
+          "translation_text": "telah bermain"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct sentence.",
+      "prompt_translation": "Pilih ayat yang betul.",
+      "explanation_learning": "“Fewer” is used with countable plural nouns such as “mistakes”.",
+      "explanation_translation": "“Fewer” digunakan dengan kata nama jamak yang boleh dihitung seperti “mistakes”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "There are less mistakes today.",
+          "translation_text": "kurang (untuk kata nama tidak boleh dihitung)"
+        },
+        {
+          "id": "b",
+          "learning_text": "There are fewer mistakes today.",
+          "translation_text": "lebih sedikit (untuk kata nama boleh dihitung)"
+        },
+        {
+          "id": "c",
+          "learning_text": "There is fewer mistakes today.",
+          "translation_text": "ialah lebih sedikit (kata kerja tidak sepadan)"
+        },
+        {
+          "id": "d",
+          "learning_text": "There are fewest mistake today.",
+          "translation_text": "bilangan paling sedikit (kata nama tunggal tidak sepadan)"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means “to deliberately make something seem less important than it is”?",
+      "prompt_translation": "Perkataan manakah bermaksud “sengaja menjadikan sesuatu kelihatan kurang penting daripada keadaan sebenar”?",
+      "explanation_learning": "“Understate” means to present something as less significant or serious than it is.",
+      "explanation_translation": "“Understate” bermaksud menggambarkan sesuatu sebagai kurang penting atau serius daripada keadaan sebenar.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "exaggerate",
+          "translation_text": "membesar-besarkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "understate",
+          "translation_text": "memperkecilkan"
+        },
+        {
+          "id": "c",
+          "learning_text": "reiterate",
+          "translation_text": "mengulangi"
+        },
+        {
+          "id": "d",
+          "learning_text": "anticipate",
+          "translation_text": "menjangkakan"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Went” is the past tense of “go”.",
+      "prompt_translation": "“Went” ialah bentuk past tense bagi “go”.",
+      "explanation_learning": "“Go” has the irregular past-tense form “went”.",
+      "explanation_translation": "“Go” mempunyai bentuk past tense tidak sekata, iaitu “went”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In “The book that I borrowed is useful”, the clause “that I borrowed” identifies which book is meant.",
+      "prompt_translation": "Dalam “The book that I borrowed is useful”, klausa “that I borrowed” mengenal pasti buku yang dimaksudkan.",
+      "explanation_learning": "The relative clause is defining because it specifies the book.",
+      "explanation_translation": "Klausa relatif itu bersifat defining kerana menentukan buku yang dimaksudkan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-005",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The word “data” must always take a plural verb in every variety and context of modern English.",
+      "prompt_translation": "Perkataan “data” mesti sentiasa menggunakan kata kerja jamak dalam semua variasi dan konteks bahasa Inggeris moden.",
+      "explanation_learning": "“Data” is traditionally plural in formal scientific usage, but singular mass-noun agreement is also established in general modern usage.",
+      "explanation_translation": "“Data” secara tradisional berbentuk jamak dalam penggunaan saintifik formal, tetapi persetujuan tunggal sebagai kata nama massa juga diterima dalam penggunaan moden umum.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-l-b-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: b＿e＿d (a food made from flour).",
+      "prompt_translation": "Lengkapkan perkataan: b＿e＿d (makanan yang dibuat daripada tepung).",
+      "explanation_learning": "The missing letter is “a”, forming “bread”.",
+      "explanation_translation": "Huruf yang hilang ialah “a”, lalu membentuk “bread” (roti).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "bread"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ne＿e＿s＿ry (needed or required).",
+      "prompt_translation": "Lengkapkan perkataan: ne＿e＿s＿ry (diperlukan atau diwajibkan).",
+      "explanation_learning": "The missing letter is “s”, forming “necessary”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “necessary” (perlu).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "necessary"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-005",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: in＿is＿e＿sa＿le (absolutely necessary).",
+      "prompt_translation": "Lengkapkan perkataan: in＿is＿e＿sa＿le (amat diperlukan).",
+      "explanation_learning": "The missing letter is “p”, forming “indispensable”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “indispensable” (sangat diperlukan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "indispensable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "A place where people can see films is a {{blank}}.",
+      "prompt_translation": "Tempat orang menonton filem ialah sebuah {{blank}}.",
+      "explanation_learning": "“Cinema” names a place where films are shown.",
+      "explanation_translation": "“Cinema” ialah tempat filem ditayangkan (pawagam).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "cinema"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Neither the teacher nor the students {{blank}} aware of the schedule change.",
+      "prompt_translation": "Guru mahupun para pelajar tidak {{blank}} tentang perubahan jadual itu.",
+      "explanation_learning": "With “neither…nor”, the verb commonly agrees with the nearer subject; “students” is plural, so use “are”.",
+      "explanation_translation": "Dengan “neither…nor”, kata kerja lazimnya sepadan dengan subjek yang terdekat; “students” ialah jamak, maka gunakan “are”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "are"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The new evidence was considered {{blank}} because it directly challenged the earlier explanation.",
+      "prompt_translation": "Bukti baharu itu dianggap {{blank}} kerana secara langsung mencabar penjelasan terdahulu.",
+      "explanation_learning": "“Compelling” means convincing and powerful enough to demand attention.",
+      "explanation_translation": "“Compelling” bermaksud meyakinkan dan cukup kuat untuk diberikan perhatian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "compelling"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: The opposite of “hot” is ___.",
+      "prompt_translation": "Pilih perkataan yang betul: Lawan bagi “hot” ialah ___.",
+      "explanation_learning": "“Cold” is the opposite of “hot”.",
+      "explanation_translation": "“Cold” ialah lawan kata bagi “hot” (panas).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "warm",
+          "translation_text": "suam"
+        },
+        {
+          "id": "b",
+          "learning_text": "cold",
+          "translation_text": "sejuk"
+        },
+        {
+          "id": "c",
+          "learning_text": "dry",
+          "translation_text": "kering"
+        },
+        {
+          "id": "d",
+          "learning_text": "bright",
+          "translation_text": "terang"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: If she had left earlier, she ___ the bus.",
+      "prompt_translation": "Pilih bentuk yang betul: If she had left earlier, she ___ the bus.",
+      "explanation_learning": "The third conditional uses “would have” + past participle for the imagined result.",
+      "explanation_translation": "Third conditional menggunakan “would have” + past participle untuk hasil andaian.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "would catch",
+          "translation_text": "akan menaiki (andaian)"
+        },
+        {
+          "id": "b",
+          "learning_text": "will catch",
+          "translation_text": "akan menaiki (masa hadapan)"
+        },
+        {
+          "id": "c",
+          "learning_text": "would have caught",
+          "translation_text": "sepatutnya telah menaiki"
+        },
+        {
+          "id": "d",
+          "learning_text": "had caught",
+          "translation_text": "telah menaiki"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-q-a-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means a subtle difference in meaning, expression or feeling?",
+      "prompt_translation": "Perkataan manakah bermaksud perbezaan halus dari segi makna, ungkapan atau perasaan?",
+      "explanation_learning": "“Nuance” refers to a subtle distinction or variation.",
+      "explanation_translation": "“Nuance” merujuk kepada perbezaan atau variasi yang halus.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "nuance",
+          "translation_text": "nuansa"
+        },
+        {
+          "id": "b",
+          "learning_text": "obstacle",
+          "translation_text": "halangan"
+        },
+        {
+          "id": "c",
+          "learning_text": "sequence",
+          "translation_text": "urutan"
+        },
+        {
+          "id": "d",
+          "learning_text": "surplus",
+          "translation_text": "lebihan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“An” is used before a vowel sound, as in “an orange”.",
+      "prompt_translation": "“An” digunakan sebelum bunyi vokal, seperti dalam “an orange”.",
+      "explanation_learning": "The choice depends on the initial sound, not simply the first written letter.",
+      "explanation_translation": "Pemilihan bergantung pada bunyi awal, bukan semata-mata huruf pertama yang ditulis.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “I used to walk to school” describes a past habit that is no longer usual.",
+      "prompt_translation": "Ayat “I used to walk to school” menerangkan tabiat lampau yang biasanya tidak lagi dilakukan.",
+      "explanation_learning": "“Used to” commonly describes past habits or states that have changed.",
+      "explanation_translation": "“Used to” lazimnya menerangkan tabiat atau keadaan lampau yang telah berubah.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-006",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In formal writing, a sentence may begin with a concessive phrase such as “Notwithstanding the difficulties”.",
+      "prompt_translation": "Dalam penulisan formal, ayat boleh dimulakan dengan frasa konsesi seperti “Notwithstanding the difficulties”.",
+      "explanation_learning": "“Notwithstanding” is a formal preposition meaning despite or in spite of.",
+      "explanation_translation": "“Notwithstanding” ialah kata sendi formal yang bermaksud walaupun atau sungguhpun.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: sc＿＿ol (a place for learning).",
+      "prompt_translation": "Lengkapkan perkataan: sc＿＿ol (tempat untuk belajar).",
+      "explanation_learning": "The missing letter is “o”, forming “school”.",
+      "explanation_translation": "Huruf yang hilang ialah “o”, lalu membentuk “school” (sekolah).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "school"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: en＿i＿o＿m＿nt (the natural world around us).",
+      "prompt_translation": "Lengkapkan perkataan: en＿i＿o＿m＿nt (alam semula jadi di sekeliling kita).",
+      "explanation_learning": "The missing letter is “r”, forming “environment”.",
+      "explanation_translation": "Huruf yang hilang ialah “r”, lalu membentuk “environment” (alam sekitar).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "environment"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-006",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: un＿qu＿v＿ca＿ly (in a way that leaves no doubt).",
+      "prompt_translation": "Lengkapkan perkataan: un＿qu＿v＿ca＿ly (dengan cara yang tidak menimbulkan keraguan).",
+      "explanation_learning": "The missing letter is “e”, forming “unequivocally”.",
+      "explanation_translation": "Huruf yang hilang ialah “e”, lalu membentuk “unequivocally” (tanpa keraguan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "unequivocally"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Please wash your hands before you {{blank}}.",
+      "prompt_translation": "Sila basuh tangan sebelum anda {{blank}}.",
+      "explanation_learning": "“Eat” completes the common instruction about hygiene before a meal.",
+      "explanation_translation": "“Eat” melengkapkan arahan kebersihan yang biasa sebelum makan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "eat"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The instructions were so clear that everyone understood them {{blank}}.",
+      "prompt_translation": "Arahan itu begitu jelas sehingga semua orang memahaminya dengan {{blank}}.",
+      "explanation_learning": "“Immediately” means without delay and fits the adverbial position.",
+      "explanation_translation": "“Immediately” bermaksud tanpa berlengah dan sesuai pada kedudukan kata adverba.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immediately"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The researcher cautioned that the findings were preliminary and should not be treated as {{blank}} evidence.",
+      "prompt_translation": "Penyelidik mengingatkan bahawa dapatan itu masih awal dan tidak patut dianggap sebagai bukti yang {{blank}}.",
+      "explanation_learning": "“Conclusive” means settling an issue decisively.",
+      "explanation_translation": "“Conclusive” bermaksud muktamad dan menyelesaikan sesuatu persoalan secara tuntas.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "conclusive"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: A bird has two ___.",
+      "prompt_translation": "Pilih perkataan yang betul: A bird has two ___.",
+      "explanation_learning": "Birds have two wings.",
+      "explanation_translation": "Burung mempunyai dua sayap.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "wings",
+          "translation_text": "sayap"
+        },
+        {
+          "id": "b",
+          "learning_text": "tails",
+          "translation_text": "ekor"
+        },
+        {
+          "id": "c",
+          "learning_text": "beaks",
+          "translation_text": "paruh"
+        },
+        {
+          "id": "d",
+          "learning_text": "feet",
+          "translation_text": "kaki"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-q-i-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Which sentence uses the uncountable noun “information” correctly?",
+      "prompt_translation": "Ayat manakah menggunakan kata nama tidak boleh dihitung “information” dengan betul?",
+      "explanation_learning": "“Information” is an uncountable noun and does not normally take a plural “-s”.",
+      "explanation_translation": "“Information” ialah kata nama tidak boleh dihitung dan biasanya tidak menerima akhiran jamak “-s”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "These informations are useful.",
+          "translation_text": "Maklumat-maklumat ini adalah berguna."
+        },
+        {
+          "id": "b",
+          "learning_text": "This information is useful.",
+          "translation_text": "Maklumat ini berguna."
+        },
+        {
+          "id": "c",
+          "learning_text": "This informations are useful.",
+          "translation_text": "Maklumat ini adalah berguna (bentuk jamak yang salah)."
+        },
+        {
+          "id": "d",
+          "learning_text": "These information is useful.",
+          "translation_text": "Maklumat ini berguna (penentu jamak tidak sesuai)."
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-007",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word describes a person who carefully avoids taking risks?",
+      "prompt_translation": "Perkataan manakah menerangkan seseorang yang berhati-hati dan mengelakkan risiko?",
+      "explanation_learning": "“Cautious” means careful to avoid danger or mistakes.",
+      "explanation_translation": "“Cautious” bermaksud berhati-hati untuk mengelakkan bahaya atau kesilapan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "reckless",
+          "translation_text": "melulu"
+        },
+        {
+          "id": "b",
+          "learning_text": "cautious",
+          "translation_text": "berhati-hati"
+        },
+        {
+          "id": "c",
+          "learning_text": "indifferent",
+          "translation_text": "tidak peduli"
+        },
+        {
+          "id": "d",
+          "learning_text": "impulsive",
+          "translation_text": "terburu-buru"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-t-b-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Mouse” has the irregular plural form “mice”.",
+      "prompt_translation": "“Mouse” mempunyai bentuk jamak tidak sekata “mice”.",
+      "explanation_learning": "“Mice” is the established plural of “mouse”.",
+      "explanation_translation": "“Mice” ialah bentuk jamak standard bagi “mouse”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "“Although” and “but” are normally used together in the same simple clause to express contrast.",
+      "prompt_translation": "“Although” dan “but” biasanya digunakan bersama dalam klausa mudah yang sama untuk menunjukkan pertentangan.",
+      "explanation_learning": "Standard English generally uses “although” without “but” in the same clause: “Although it rained, we went out”.",
+      "explanation_translation": "Bahasa Inggeris standard biasanya menggunakan “although” tanpa “but” dalam klausa yang sama.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-t-a-007",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The phrase “were it not for” is a formal conditional expression meaning “if it were not for”.",
+      "prompt_translation": "Frasa “were it not for” ialah ungkapan bersyarat formal yang bermaksud “if it were not for”.",
+      "explanation_learning": "It introduces a hypothetical condition and uses subject–auxiliary inversion.",
+      "explanation_translation": "Frasa ini memperkenalkan syarat andaian dan menggunakan penyongsangan subjek-kata bantu.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: do＿r (an opening used to enter a room).",
+      "prompt_translation": "Lengkapkan perkataan: do＿r (bukaan untuk memasuki bilik).",
+      "explanation_learning": "The missing letter is “o”, forming “door”.",
+      "explanation_translation": "Huruf yang hilang ialah “o”, lalu membentuk “door” (pintu).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "door"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: im＿e＿i＿te (happening without delay).",
+      "prompt_translation": "Lengkapkan perkataan: im＿e＿i＿te (berlaku tanpa berlengah).",
+      "explanation_learning": "The missing letter is “d”, forming “immediate”.",
+      "explanation_translation": "Huruf yang hilang ialah “d”, lalu membentuk “immediate” (serta-merta).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immediate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-007",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: int＿r＿re＿a＿ion (an explanation of the meaning of something).",
+      "prompt_translation": "Lengkapkan perkataan: int＿r＿re＿a＿ion (penjelasan tentang maksud sesuatu).",
+      "explanation_learning": "The missing letter is “t”, forming “interpretation”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “interpretation” (tafsiran).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "interpretation"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "The sun rises in the {{blank}}.",
+      "prompt_translation": "Matahari terbit di sebelah {{blank}}.",
+      "explanation_learning": "“East” is the direction where the sun appears to rise.",
+      "explanation_translation": "“East” ialah arah matahari kelihatan terbit (timur).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "east"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The room was too small {{blank}} accommodate all the guests.",
+      "prompt_translation": "Bilik itu terlalu kecil untuk {{blank}} menempatkan semua tetamu.",
+      "explanation_learning": "The pattern “too + adjective + to-infinitive” expresses an excessive degree that prevents an action.",
+      "explanation_translation": "Pola “too + adjective + to-infinitive” menyatakan tahap berlebihan yang menghalang sesuatu tindakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "to"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-007",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The author uses several examples to {{blank}} the difference between correlation and causation.",
+      "prompt_translation": "Penulis menggunakan beberapa contoh untuk {{blank}} perbezaan antara korelasi dengan sebab-akibat.",
+      "explanation_learning": "“Illustrate” means to explain or make something clear by using examples.",
+      "explanation_translation": "“Illustrate” bermaksud menjelaskan sesuatu dengan menggunakan contoh.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "illustrate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-q-b-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct word: A week has seven ___.",
+      "prompt_translation": "Pilih perkataan yang betul: A week has seven ___.",
+      "explanation_learning": "The plural noun “days” completes the sentence.",
+      "explanation_translation": "Kata nama jamak “days” melengkapkan ayat ini.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "hours",
+          "translation_text": "jam"
+        },
+        {
+          "id": "b",
+          "learning_text": "days",
+          "translation_text": "hari"
+        },
+        {
+          "id": "c",
+          "learning_text": "months",
+          "translation_text": "bulan"
+        },
+        {
+          "id": "d",
+          "learning_text": "years",
+          "translation_text": "tahun"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-i-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct form: This is the person ___ helped me yesterday.",
+      "prompt_translation": "Pilih bentuk yang betul: This is the person ___ helped me yesterday.",
+      "explanation_learning": "“Who” is the subject relative pronoun referring to a person.",
+      "explanation_translation": "“Who” ialah kata ganti relatif subjek yang merujuk kepada orang.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "which",
+          "translation_text": "yang (merujuk benda)"
+        },
+        {
+          "id": "b",
+          "learning_text": "who",
+          "translation_text": "yang (merujuk orang)"
+        },
+        {
+          "id": "c",
+          "learning_text": "where",
+          "translation_text": "tempat"
+        },
+        {
+          "id": "d",
+          "learning_text": "whose",
+          "translation_text": "milik siapa"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-q-a-008",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Which word means to make an idea or statement clearer by giving additional detail?",
+      "prompt_translation": "Perkataan manakah bermaksud menjadikan idea atau pernyataan lebih jelas dengan memberikan butiran tambahan?",
+      "explanation_learning": "“Elaborate” can mean to explain or develop an idea in greater detail.",
+      "explanation_translation": "“Elaborate” boleh bermaksud menghuraikan atau mengembangkan idea dengan lebih terperinci.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "elaborate",
+          "translation_text": "menghuraikan"
+        },
+        {
+          "id": "b",
+          "learning_text": "conceal",
+          "translation_text": "menyembunyikan"
+        },
+        {
+          "id": "c",
+          "learning_text": "condense",
+          "translation_text": "meringkaskan"
+        },
+        {
+          "id": "d",
+          "learning_text": "dismiss",
+          "translation_text": "menolak"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-t-b-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "“Beautiful” is an adjective.",
+      "prompt_translation": "“Beautiful” ialah kata adjektif.",
+      "explanation_learning": "“Beautiful” describes a quality or appearance.",
+      "explanation_translation": "“Beautiful” menerangkan sifat atau penampilan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-i-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "In “She suggested going by train”, the verb “suggested” is followed by a gerund.",
+      "prompt_translation": "Dalam “She suggested going by train”, kata kerja “suggested” diikuti oleh gerund.",
+      "explanation_learning": "“Suggest” can be followed by an -ing form when proposing an action.",
+      "explanation_translation": "“Suggest” boleh diikuti bentuk -ing apabila mencadangkan sesuatu tindakan.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-t-a-008",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The sentence “The data, which were collected last year, are available” uses plural agreement with “data”.",
+      "prompt_translation": "Ayat “The data, which were collected last year, are available” menggunakan persetujuan jamak dengan “data”.",
+      "explanation_learning": "The sentence consistently treats “data” as plural in formal usage.",
+      "explanation_translation": "Ayat ini secara konsisten menganggap “data” sebagai jamak dalam penggunaan formal.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-l-b-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ba＿l (used to play many sports).",
+      "prompt_translation": "Lengkapkan perkataan: ba＿l (digunakan untuk bermain pelbagai sukan).",
+      "explanation_learning": "The missing letter is “l”, forming “ball”.",
+      "explanation_translation": "Huruf yang hilang ialah “l”, lalu membentuk “ball” (bola).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "ball"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-i-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: im＿e＿s＿ly (to a very great extent).",
+      "prompt_translation": "Lengkapkan perkataan: im＿e＿s＿ly (pada tahap yang sangat besar).",
+      "explanation_learning": "The missing letter is “n”, forming “immensely”.",
+      "explanation_translation": "Huruf yang hilang ialah “n”, lalu membentuk “immensely” (amat sangat).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "immensely"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-l-a-008",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: ci＿cu＿s＿an＿es (the conditions surrounding an event).",
+      "prompt_translation": "Lengkapkan perkataan: ci＿cu＿s＿an＿es (keadaan yang mengelilingi sesuatu peristiwa).",
+      "explanation_learning": "The missing letter is “s”, forming “circumstances”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “circumstances” (keadaan).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "circumstances"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-b-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Everyday English",
+      "answer_language_code": "en",
+      "prompt_learning": "We wear shoes on our {{blank}}.",
+      "prompt_translation": "Kita memakai kasut pada {{blank}}.",
+      "explanation_learning": "“Feet” is the plural noun for the body parts inside shoes.",
+      "explanation_translation": "“Feet” ialah kata nama jamak bagi anggota badan yang memakai kasut (kaki).",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "feet"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-i-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "English grammar",
+      "answer_language_code": "en",
+      "prompt_learning": "The book is worth {{blank}} because it explains the topic clearly.",
+      "prompt_translation": "Buku itu berbaloi {{blank}} kerana menerangkan topik dengan jelas.",
+      "explanation_learning": "“Reading” is a gerund that follows the expression “worth”.",
+      "explanation_translation": "“Reading” ialah gerund yang mengikuti ungkapan “worth”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "reading"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-b-a-008",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "English vocabulary",
+      "answer_language_code": "en",
+      "prompt_learning": "The policy aims to ensure that public resources are allocated in an {{blank}} manner.",
+      "prompt_translation": "Dasar itu bertujuan memastikan sumber awam diagihkan dengan cara yang {{blank}}.",
+      "explanation_learning": "“Equitable” means fair and impartial, especially in the distribution of resources.",
+      "explanation_translation": "“Equitable” bermaksud adil dan saksama, khususnya dalam pengagihan sumber.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "equitable"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-b-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "A basic English statement commonly places the subject before the verb.",
+      "prompt_translation": "Pernyataan asas bahasa Inggeris lazimnya meletakkan subjek sebelum kata kerja.",
+      "explanation_learning": "The usual basic order is subject + verb, often followed by an object.",
+      "explanation_translation": "Susunan asas yang lazim ialah subjek + kata kerja, selalunya diikuti objek.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-sentence",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-b-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "In the present simple, “she” usually takes a verb ending in -s.",
+      "prompt_translation": "Dalam present simple, “she” biasanya menggunakan kata kerja yang berakhiran -s.",
+      "explanation_learning": "Third-person singular subjects take the -s form in affirmative present-simple clauses.",
+      "explanation_translation": "Subjek orang ketiga tunggal menggunakan bentuk kata kerja berakhiran -s dalam ayat present simple afirmatif.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-present",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-i-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "A phrasal verb combines a verb with one or more particles to create a meaning.",
+      "prompt_translation": "Phrasal verb menggabungkan kata kerja dengan satu atau lebih partikel untuk membentuk makna.",
+      "explanation_learning": "The particle can change or extend the meaning of the verb.",
+      "explanation_translation": "Partikel boleh mengubah atau meluaskan makna kata kerja.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-phrasal",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-i-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Words in the same word family can share a root but have different grammatical functions.",
+      "prompt_translation": "Perkataan dalam keluarga kata yang sama boleh berkongsi kata dasar tetapi mempunyai fungsi tatabahasa yang berbeza.",
+      "explanation_learning": "For example, “decide”, “decision” and “decisive” share a related root.",
+      "explanation_translation": "Contohnya, “decide”, “decision” dan “decisive” berkongsi kata dasar yang berkaitan.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-word-families",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-a-001",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Formal conditional inversion can omit “if”, as in “Had I known”.",
+      "prompt_translation": "Penyongsangan conditional formal boleh menggugurkan “if”, seperti dalam “Had I known”.",
+      "explanation_learning": "The auxiliary is placed before the subject in this formal conditional pattern.",
+      "explanation_translation": "Kata bantu diletakkan sebelum subjek dalam pola conditional formal ini.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-inversion",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-en-ms-reuse-t-a-002",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Reported speech always keeps every tense unchanged, regardless of the reporting context.",
+      "prompt_translation": "Reported speech sentiasa mengekalkan semua kala tanpa perubahan, tanpa mengira konteks pelaporan.",
+      "explanation_learning": "Tense backshift is common when the reporting verb is in the past, though context can affect it.",
+      "explanation_translation": "Perubahan kala ke bentuk lampau lazim berlaku apabila kata kerja pelapor berbentuk lampau, walaupun konteks boleh mempengaruhinya.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-mixed-conditionals",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-b-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the article: a＿ (used before a vowel sound).",
+      "prompt_translation": "Lengkapkan artikel: a＿ (digunakan sebelum bunyi vokal).",
+      "explanation_learning": "The missing letter is “n”, forming the article “an”.",
+      "explanation_translation": "Huruf yang hilang ialah “n”, lalu membentuk artikel “an”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-articles",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "an"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-b-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the plural: b＿x＿s box, two bo＿es.",
+      "prompt_translation": "Lengkapkan bentuk jamak: b＿x＿s box, two bo＿es.",
+      "explanation_learning": "The missing letter is “x”, forming “boxes”.",
+      "explanation_translation": "Huruf yang hilang ialah “x”, lalu membentuk “boxes”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "b-countable-nouns",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "boxes"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-i-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the past participle: wr＿t＿en → wri＿ten.",
+      "prompt_translation": "Lengkapkan past participle: wr＿t＿en → wri＿ten.",
+      "explanation_learning": "The missing letter is “t”, forming “written”.",
+      "explanation_translation": "Huruf yang hilang ialah “t”, lalu membentuk “written”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-perfect",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "written"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-i-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the verb form: pa＿s she studied, she would pa＿s.",
+      "prompt_translation": "Lengkapkan bentuk kata kerja: pa＿s she studied, she would pa＿s.",
+      "explanation_learning": "The missing letter is “s”, forming “pass”.",
+      "explanation_translation": "Huruf yang hilang ialah “s”, lalu membentuk “pass”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "i-conditionals",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "pass"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-a-001",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the idiom: ad＿oc＿te play devil’s ad＿ocate.",
+      "prompt_translation": "Lengkapkan simpulan bahasa: ad＿oc＿te play devil’s ad＿ocate.",
+      "explanation_learning": "The missing letter is “v”, forming “advocate”.",
+      "explanation_translation": "Huruf yang hilang ialah “v”, lalu membentuk “advocate”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-idioms",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "advocate"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-reuse-l-a-002",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "Lesson-derived practice",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the word: im＿li＿it (suggested but not directly stated).",
+      "prompt_translation": "Lengkapkan perkataan: im＿li＿it (disiratkan tetapi tidak dinyatakan secara langsung).",
+      "explanation_learning": "The missing letter is “p”, forming “implicit”.",
+      "explanation_translation": "Huruf yang hilang ialah “p”, lalu membentuk “implicit”.",
+      "source_kind": "lesson_reuse",
+      "source_question_id": "a-near-synonyms",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "implicit"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-001",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct article: She bought ___ umbrella.",
+      "prompt_translation": "Pilih artikel bahasa Inggeris yang betul untuk melengkapkan ayat “She bought ___ umbrella.”",
+      "explanation_learning": "“Umbrella” begins with a vowel sound, so the singular countable noun takes “an.”",
+      "explanation_translation": "“Umbrella” bermula dengan bunyi vokal, maka gunakan artikel “an”.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "a",
+          "translation_text": "artikel “a”"
+        },
+        {
+          "id": "b",
+          "learning_text": "an",
+          "translation_text": "artikel “an”"
+        },
+        {
+          "id": "c",
+          "learning_text": "the",
+          "translation_text": "artikel “the”"
+        },
+        {
+          "id": "d",
+          "learning_text": "no article",
+          "translation_text": "tanpa artikel"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Isabella reads a {{blank}} every evening.",
+      "prompt_translation": "Isabella membaca sebuah {{blank}} setiap petang.",
+      "explanation_learning": "The missing word is the object of “reads”.",
+      "explanation_translation": "Kata yang hilang ialah objek bagi kata kerja “reads”.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "book"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-002",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Choose the correct article: ___ sun rises in the east.",
+      "prompt_translation": "Pilih artikel bahasa Inggeris yang betul: “___ sun rises in the east.”",
+      "explanation_learning": "We use “the” for the unique sun in this context.",
+      "explanation_translation": "“The” digunakan untuk merujuk matahari yang unik dalam konteks ini.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-beginner-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "A",
+          "translation_text": "artikel “a”"
+        },
+        {
+          "id": "b",
+          "learning_text": "An",
+          "translation_text": "artikel “an”"
+        },
+        {
+          "id": "c",
+          "learning_text": "The",
+          "translation_text": "artikel “the”"
+        },
+        {
+          "id": "d",
+          "learning_text": "No article",
+          "translation_text": "tanpa artikel"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "The children {{blank}} flowers in the garden.",
+      "prompt_translation": "Kanak-kanak itu {{blank}} bunga di taman.",
+      "explanation_learning": "Choose the verb that describes putting flowers in soil.",
+      "explanation_translation": "Pilih kata kerja yang menerangkan tindakan menanam bunga di dalam tanah.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-beg-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "plant"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-003",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Given the clear weather forecast, it is ___ that the outdoor concert will be canceled.",
+      "prompt_translation": "Berdasarkan ramalan cuaca yang cerah, acara konsert luar itu ___ akan dibatalkan.",
+      "explanation_learning": "“Highly unlikely” is the natural collocation meaning very improbable.",
+      "explanation_translation": "“Highly unlikely” ialah kolokasi semula jadi yang bermaksud sangat tidak mungkin berlaku.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "strongly unlikely",
+          "translation_text": "sangat tidak mungkin (kolokasi janggal)"
+        },
+        {
+          "id": "b",
+          "learning_text": "deeply unlikely",
+          "translation_text": "amat tidak mungkin (kolokasi janggal)"
+        },
+        {
+          "id": "c",
+          "learning_text": "highly unlikely",
+          "translation_text": "sangat tidak berkemungkinan (kolokasi semula jadi)"
+        },
+        {
+          "id": "d",
+          "learning_text": "heavily unlikely",
+          "translation_text": "berat tidak mungkin (tidak gramatis)"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "When the phone rang, I {{blank}} cooking dinner.",
+      "prompt_translation": "Apabila telefon berdering, saya sedang {{blank}} makan malam.",
+      "explanation_learning": "The past continuous describes an action in progress at a past moment.",
+      "explanation_translation": "Past continuous menerangkan tindakan yang sedang berlangsung pada suatu waktu lampau.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "was"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-004",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Every team member must ___ responsibility for checking their own work.",
+      "prompt_translation": "Setiap ahli pasukan mesti ___ tanggungjawab untuk menyemak kerja masing-masing.",
+      "explanation_learning": "The standard expression is “take responsibility for” something.",
+      "explanation_translation": "Ungkapan standard ialah “take responsibility for” sesuatu perkara.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-intermediate-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "make",
+          "translation_text": "membuat"
+        },
+        {
+          "id": "b",
+          "learning_text": "do",
+          "translation_text": "melakukan"
+        },
+        {
+          "id": "c",
+          "learning_text": "take",
+          "translation_text": "memikul"
+        },
+        {
+          "id": "d",
+          "learning_text": "hold",
+          "translation_text": "memegang"
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Please {{blank}} the form before you submit it.",
+      "prompt_translation": "Sila {{blank}} borang itu sebelum menghantarnya.",
+      "explanation_learning": "“Fill in” means complete the missing information on a form.",
+      "explanation_translation": "“Fill in” bermaksud melengkapkan maklumat yang diperlukan pada borang.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-int-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "fill in"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-005",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "The increase in costs may ___ from changes in supplier prices.",
+      "prompt_translation": "Peningkatan kos itu mungkin ___ daripada perubahan harga pembekal.",
+      "explanation_learning": "“Stem from” means to originate from or be caused by something.",
+      "explanation_translation": "“Stem from” bermaksud berpunca daripada atau disebabkan oleh sesuatu.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "stem",
+          "translation_text": "berpunca"
+        },
+        {
+          "id": "b",
+          "learning_text": "prove",
+          "translation_text": "membuktikan"
+        },
+        {
+          "id": "c",
+          "learning_text": "conclude",
+          "translation_text": "menyimpulkan"
+        },
+        {
+          "id": "d",
+          "learning_text": "ensure",
+          "translation_text": "memastikan"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-005",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "After several revisions, the proposal finally saw the light of {{blank}}.",
+      "prompt_translation": "Selepas beberapa pindaan, cadangan itu akhirnya dapat {{blank}}.",
+      "explanation_learning": "The idiom “see the light of day” means to become known or available.",
+      "explanation_translation": "Simpulan bahasa “see the light of day” bermaksud akhirnya muncul atau tersedia.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-005",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "day"
+      ]
+    },
+    {
+      "question_id": "et-en-ms-quiz-q-006",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "Quiz source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "Without a larger comparison group, it would be ___ to claim that the treatment is more effective.",
+      "prompt_translation": "Tanpa kumpulan perbandingan yang lebih besar, adalah ___ untuk mendakwa bahawa rawatan itu lebih berkesan.",
+      "explanation_learning": "“Premature” indicates that the available evidence is not yet sufficient for the conclusion.",
+      "explanation_translation": "“Premature” menunjukkan bukti yang ada masih belum mencukupi untuk membuat kesimpulan.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "quiz-advanced-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "inevitable",
+          "translation_text": "tidak dapat dielakkan"
+        },
+        {
+          "id": "b",
+          "learning_text": "premature",
+          "translation_text": "terlalu awal"
+        },
+        {
+          "id": "c",
+          "learning_text": "conclusive",
+          "translation_text": "muktamad"
+        },
+        {
+          "id": "d",
+          "learning_text": "universal",
+          "translation_text": "sejagat"
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "question_id": "et-en-ms-quiz-b-006",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "Quiz typing source reuse",
+      "answer_language_code": "en",
+      "prompt_learning": "She decided to take his criticism with a grain of {{blank}}.",
+      "prompt_translation": "Dia memutuskan untuk menerima kritikannya dengan penuh {{blank}}.",
+      "explanation_learning": "“Take something with a grain of salt” means not to accept it as completely true.",
+      "explanation_translation": "“Take something with a grain of salt” bermaksud tidak menerima sesuatu sebagai benar sepenuhnya.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-en-adv-006",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "salt"
+      ]
+    }
+  ]
+}

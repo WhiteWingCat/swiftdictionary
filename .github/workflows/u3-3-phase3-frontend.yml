@@ -1,0 +1,72 @@
+name: SwiftDictionary U3.3 Phase 3/4 Staging Preview Validation
+
+on:
+  push:
+    branches:
+      - u3.3-phase-3-frontend
+      - u3.3-phase-4-content-pipeline
+    paths:
+      - "index.html"
+      - "games.js"
+      - "build.sh"
+      - "flashcards.js"
+      - "mock-testing.js"
+      - "js/core/feature-loader.js"
+      - "tests/u3-3-games-runtime.test.cjs"
+      - "tests/cloudflare-build-routing.sh"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/u3-2-feature-loading.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "supabase/migrations/20261201090000_u33_phase4_staging_preview_content_bank.sql"
+      - "supabase/migrations/20261201090500_u33_phase4_preview_overview_metadata.sql"
+      - "supabase/migrations/20261202091812_u33_games_recent_language_metadata.sql"
+      - "supabase/migrations/20261203045251_u33_educationtile_exposure_first_rotation.sql"
+      - "supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql"
+      - "ops/staging/educationtile-preview-seed.sql"
+      - ".github/workflows/u3-3-phase3-frontend.yml"
+  workflow_dispatch:
+
+# Re-run the full Games regression when the staging preview contract changes.
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-3-phase3-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-static-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check EducationTile runtime syntax
+        run: node --check games.js
+      - name: Check Flashcards runtime syntax
+        run: node --check flashcards.js
+      - name: Check mock adapter syntax
+        run: node --check mock-testing.js
+      - name: Verify staging/production Pages routing and artifact pruning
+        run: bash tests/cloudflare-build-routing.sh
+      - name: Check Games integration contracts
+        run: node --test tests/u3-3-games-runtime.test.cjs
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run Games hub browser smoke test
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-3-games-hub.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run U3.2 feature lifecycle browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-2-feature-loading.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Run existing Flashcards browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=2 --retries=0

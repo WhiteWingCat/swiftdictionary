@@ -150,7 +150,7 @@ test("Flashcards resets and re-renders its signed-out view immediately on sign-o
 test("updated auth-sensitive scripts use fresh cache-busting versions", () => {
   assert.ok(!index.includes('<script src="data/chinese-flashcards.js'));
   assert.ok(!index.includes('<script src="flashcards.js'));
-  assert.ok(featureLoader.includes('flashcards.js?v=3.2.1-p4'));
+  assert.ok(featureLoader.includes('flashcards.js?v=3.2.1-p27'));
   assert.ok(!index.includes('<script src="data/languages/malay-learning-support-'));
   assert.ok(!index.includes('<script src="data/languages/malay-dictionary-manual-overrides.js'));
   assert.ok(contentLoader.includes('malay-learning-support-quiz.js?v=3.2.0-p1'));
@@ -159,8 +159,8 @@ test("updated auth-sensitive scripts use fresh cache-busting versions", () => {
   assert.ok(contentLoader.includes('malay-dictionary-manual-overrides.js?v=3.0.0-ms2'));
   assert.ok(index.includes('<script src="account-deletion.js?v=2.6.0-r4"></script>'));
   assert.match(build, /account-deletion\[\.\]js.*2\.6\.0-r5/);
-  assert.ok(build.includes("(daily-learning[.]js)") && build.includes("2.8.0-r1"));
-  assert.ok(build.includes("(flashcards[.]js)") && build.includes("2.8.0-r1"));
+  assert.ok(build.includes("(daily-learning[.]js)") && build.includes("3.2.1-p3"));
+  assert.ok(build.includes("(flashcards[.]js)") && build.includes("3.2.1-p27"));
 });
 
 test("Flashcards auth hydration is awaitable by the main account initializer", () => {

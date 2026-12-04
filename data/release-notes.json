@@ -1,23 +1,24 @@
 {
-  "currentVersion": "3.2.1",
-  "title": "SwiftDictionary Update 3.2.1",
-  "releasedAt": "2026-12-01",
-  "intro": "Update 3.2.1 makes page transitions clearer and manages inactive feature pages more carefully while preserving unfinished learning and game activity.",
+  "currentVersion": "3.3.0",
+  "title": "SwiftDictionary Update 3.3.0",
+  "releasedAt": "2026-12-04",
+  "intro": "Update 3.3.0 introduces EducationTile and a unified Games experience, with refined Flashcards recall, dashboard insights and smoother transitions.",
   "sections": {
     "added": [
-      "A full-screen loading indicator now appears over a blurred screen when a section needs time to prepare.",
-      "Loading messages are available in English, Simplified Chinese and Malay.",
-      "Page lifecycle handling releases safe temporary page content and suspends inactive page-specific background work."
+      "EducationTile: a new nine-tile learning game with question types covering Questions, True/False, Letters and Blanks, plus Beginner, Intermediate, Advanced and Endless play.",
+      "A unified Games hub brings EducationTile, Flashcards and Recent Games together.",
+      "Dashboard Games analytics summarizes completed sessions, successful rounds, mistakes, answer accuracy, win rate and recent language pairs.",
+      "EducationTile question packs cover English, Chinese and Malay learning/translation combinations; new packs remain pending human review before production publication."
     ],
     "changed": [
-      "Page controls are temporarily disabled while the destination's required content is loading, preventing accidental interaction with an unready section.",
-      "The loading overlay waits briefly before appearing so quick, cached transitions remain smooth.",
-      "Previously loaded shared feature scripts remain reusable when switching between sections."
+      "Flashcards recall now uses one consistent 2,000 ms inter-round interval across supported courses and recall modes.",
+      "Games allowance display shares the existing Flashcards daily allowance ledger.",
+      "Games, Dashboard and Flashcards transitions, prompts and feedback have been refined with consistent dark-purple styling and reduced-motion support."
     ],
     "fixed": [
-      "Returning to Lessons restores an unfinished Daily Learning reader and its answers for the same signed-in account.",
-      "Inactive Dashboard observers and realtime updates are suspended and reconnected when Dashboard is opened again.",
-      "Inactive Lessons, Quiz and Flashcards pages release generated interface content when it is safe to rebuild."
+      "Corrected EducationTile board/question transitions, answer feedback timing, scrolling and viewport retention.",
+      "Fixed rapid course-switch/game-start loading and zero-usage allowance display.",
+      "Improved Recent Games language-pair metadata and Dashboard analytics consistency."
     ],
     "removed": []
   }

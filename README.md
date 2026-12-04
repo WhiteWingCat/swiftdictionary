@@ -304,3 +304,42 @@ This README is a product and engineering summary, not a legal compliance certifi
 ---
 
 *Release note: Update 2.9.1 is merged and deployed through Cloudflare Pages. Update 2.9.0's eight Live Supabase migrations are applied and verified. Cloudflare Workers Builds is retired; Cloudflare Pages is the only active deployment platform. Formal Malaysia PDPA/international legal review remains outstanding.*
+
+
+## U3.3 EducationTile presentation polish
+
+The EducationTile runtime uses the original responsive interaction choreography: the 3×3 board begins centered at its original 420px desktop size, then moves left as a wide question panel fades/slides in from behind it. On mobile, the board moves upward and the question panel enters downward. The nine tiles sit inside a dedicated pink-to-purple gradient frame. Tile hover/press, answer feedback, board entry, question entrance/exit, Game Over and result presentation use motion transitions while respecting reduced-motion preferences.
+
+After either a correct or incorrect answer, the question and explanation panel remains visible for five seconds before its exit transition. Correct tiles remain green for at least five seconds after the board has returned. Game completion uses the animated Flashcards-style Game Over treatment, followed by a detailed result summary and round-by-round answer review.
+
+These are frontend-only changes on the U3.3 feature branch. No Supabase schema/data, Production, `main`, or production deployment changes are part of this polish.
+
+
+## U3.3 Games hub owner-feedback refinement
+
+The latest staging-feedback pass improves EducationTile interaction, Games navigation, Flashcards presentation and Dashboard analytics:
+
+- Flashcards and EducationTile are arranged as a **vertical stack** of full-width cards, with each title beside its game illustration. Recent Games sits below both.
+- Selecting **Play Flashcards** opens a focused mode-picker prompt containing all supported recall modes and Weak Memory, with a visible title and description. Choosing a mode opens its setup prompt; starting the challenge closes the prompts and moves gameplay onto a dedicated page with a Back to Games control.
+- Flashcards setup and Weak Memory prompts include clear titles and descriptions. The Flashcards game page, review list, review-detail description panel, result UI and Dashboard Weak Memory entry use the same dark-purple/pink Games palette.
+- Both game illustrations are keyboard-accessible help controls that open matching **How to play** dialogs.
+- EducationTile difficulty selection remains a larger, centered carousel-style prompt. Previous/next arrows change the selected difficulty; selecting the difficulty starts the game.
+- Q and T selected answers receive a persistent selected state. L questions use one input for the **complete word**, including letters already visible in the prompt.
+- EducationTile's nine-tile board has a separate staggered entrance, with each tile rising in sequence. On question open/close, the board's layout slide is handled by one FLIP/CSS transition while the nine tiles animate in the same direction; a competing panel transform that previously obscured the slide has been removed. Tiles pop when they turn green, shake when they turn red, and pop again when a green tile is replaced. Q/T selections also show a strong outline and visible checkmark. Question-panel fades, five-second answer reveals and reduced-motion support are retained.
+- Recent Games uses a darker, muted ten-step pink-to-dark-purple gradient, repeated for each group of ten entries. Each entry identifies both the course and translation language played.
+- Dashboard Analytics now includes EducationTile completed games, successful rounds, mistakes, answer accuracy, win rate and recent course-pair breakdown. This is a performance summary over the latest 50 completed Games sessions, distinct from Daily History's chronological activity log.
+- The daily allowance display remains visual-only, with a dark-purple surface and pink outline.
+
+A staging-only Supabase migration adds the course and translation language pair to account-scoped completed Games history. It does not expose answer text or modify Production. The migration has been applied to the approved staging project only.
+
+Games runtime cache revision: `3.3.0-p54`; Flashcards runtime: `3.2.1-p27`; feature-loader revision: `3.2.1-p59`. These changes remain on the U3.3 feature branch. No Production Supabase operation, `main` merge or production deployment is authorised by this work.
+
+### Final Recall timing and animation polish (2026-12-04)
+
+- Flash Recall now uses one fixed **2,000 ms** inter-round interval across English, Chinese and Malay courses and every supported recall mode. The interval includes 1,300 ms of answer feedback, 240 ms of transition entrance and 460 ms of transition exit. The next round advances automatically; the Next control cannot shorten the interval.
+- Reduced-motion preferences are respected with opacity-only transitions; deterministic timing keeps the round interval consistent.
+- Animation regression covers Dictionary filter expansion, Lessons and Daily Learning reader/drawer motion, Quiz home and question transitions, Dashboard tab panels, EducationTile/Games board and question feedback, and Flashcards round transitions.
+- Follow-up regression polish aligns Dashboard Games allowance usage with the existing Flashcards allowance ledger and displays zero usage when no activity row exists.
+- Latest validation on feature head `76ecca451523e8e02f3ccb27ac263a8788e4cedb`: 264/264 runtime tests; 139 Chromium tests passed, with 26 authenticated Quiz browser cases conditionally skipped because disposable local Supabase credentials were not present in that browser job; the separate local Supabase Auth/RPC integration passed. Additional targeted browser checks and all U3.3 timing/animation tests passed. The obsolete `swiftdictionary-testing` Workers Builds check is not an active deployment path; Cloudflare Pages passed.
+
+The owner has completed staging-preview testing; no further preview is required. The owner approved the U3.3 merge on 2026-12-04. The production-safe EducationTile/Games foundation migration `20261204050443_u33_educationtile_games_production_foundation` has been applied to Live Supabase project `pzymiesazmpyvnfvsbsc` before merge. It creates the six EducationTile tables, review metadata/constraints, account-scoped RPCs and Games allowance integration without seeding preview content. Production question presentation is restricted to `status='approved'`; pending EducationTile packs remain excluded until human review. PR #29 is being finalized for merge; production Pages deployment verification follows the merge.

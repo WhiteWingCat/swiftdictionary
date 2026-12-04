@@ -3,7 +3,13 @@
   "use strict";
   const root = document.getElementById("flashcardsPage");
   if (!root) return;
-  const $ = (selector, scope=root) => scope.querySelector(selector);
+  const $ = (selector, scope=null) => {
+    if(scope)return scope.querySelector(selector);
+    const app=document.getElementById("flashcardsApp");
+    if(selector==="#flashcardsApp")return app;
+    return app?.querySelector(selector)||root.querySelector(selector);
+  };
+  const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
   const adapterFor = code => window.SWIFT_LANGUAGE_ADAPTERS?.get(code) || null;
   const isChineseLanguage = code => adapterFor(code)?.gridMode === "single-han";
   let overlayRoot=document.getElementById("flashOverlayRoot");
@@ -13,6 +19,11 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   // Mode-specific start windows and minimum caps. Both windows reduce by 0.2s per completed round.
   const REDUCTION_STEP = 0.2;
+  // Feedback plus the transition overlay form one consistent two-second round gap.
+  const ROUND_GAP_MS = 2000;
+  const ROUND_TRANSITION_IN_MS = 240;
+  const ROUND_TRANSITION_OUT_MS = 460;
+  const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS;
   const timing = {
     word:{beginner:{memory:5,answer:12,memoryFloor:3,answerFloor:9},intermediate:{memory:5,answer:10,memoryFloor:2,answerFloor:7},advanced:{memory:3,answer:9,memoryFloor:1,answerFloor:5}},
     translation:{beginner:{memory:6,answer:5,memoryFloor:4,answerFloor:3},intermediate:{memory:5,answer:4,memoryFloor:3,answerFloor:3},advanced:{memory:4,answer:4,memoryFloor:2,answerFloor:3}},
@@ -53,9 +64,8 @@
   const state = {
     ready:false,loading:false,starting:false,finishing:false,ending:false,duration:60,roundRecorded:false,usedQuestionKeys:new Set(),reviewSession:null,data:{collections:[],cards:[],mastery:[],history:[]},
     collectionId:"all",cardSet:"all",mode:"word",difficulty:"beginner",game:null,gameTimer:null,phaseTimer:null,reviewMode:"word",reviewSelected:null,reviewListLimit:40,lastResult:null,historyPage:0,
-    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,
+    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,
     selectedWord:null,notice:"",saving:false,weakOnly:false,weakKeys:new Set(),allowanceToastDay:null,
-    helpButton:root.querySelector('[data-learning-help="flashcards"]')
   };
   let malayGlossLookupCache=null;
   // Weak Memory can contain many rows. Build each language's dictionary
@@ -87,8 +97,9 @@
     const sourceRefs=language==="zh"?[bank.characters,bank.vocabulary,bank.phrases]
       :language==="ms"?[window.SWIFT_MALAY_DICTIONARY]
       :language==="en"?[englishSource,curatedEnglishPhrases]:[];
+    const sourceLengths=sourceRefs.map(source=>Array.isArray(source)?source.length:0);
     const cached=reviewWordIndexCache.get(language);
-    if(cached&&cached.sourceRefs.length===sourceRefs.length&&sourceRefs.every((source,index)=>source===cached.sourceRefs[index]))return cached.index;
+    if(cached&&cached.sourceRefs.length===sourceRefs.length&&sourceRefs.every((source,index)=>source===cached.sourceRefs[index])&&sourceLengths.every((length,index)=>length===cached.sourceLengths[index]))return cached.index;
     const index=new Map();
     // Index original source records instead of cloning the full dictionary into
     // translated game-card objects. Only the selected record is normalised.
@@ -106,11 +117,11 @@
     }else if(language==="ms"){
       add((window.SWIFT_MALAY_DICTIONARY||[]).filter(item=>item?.definition));
     }else if(language==="en"){
-      add((englishSource||[]).filter(item=>item?.course==="en"));
+      add(englishSource||[]);
       const seen=new Set(index.keys());
       add((curatedEnglishPhrases||[]).filter(item=>!seen.has(String(item.word||"").trim().toLocaleLowerCase("en"))));
     }
-    reviewWordIndexCache.set(language,{sourceRefs,index});
+    reviewWordIndexCache.set(language,{sourceRefs,sourceLengths,index});
     return index;
   }
   function warmWeakMemoryReviewIndex(language=course){
@@ -232,6 +243,7 @@
   function collectionName(id){return state.data.collections.find(c=>c.id===id)?.name||"Collection";}
   function uiText(en,zh){return (state.game?.translationLanguage||state.reviewSession?.translation_language_code||translationLanguage)==="zh"?zh:en;}
   function modeLabel(mode){return ({word:uiText("Word Recall","单词回忆"),definition:uiText("Definition Recall","释义回忆"),translation:uiText("Translation Recall","翻译回忆"),mixed:uiText("Mixed Recall","混合回忆"),sentence:uiText("Sentence Recall","句子回忆")})[mode]||mode;}
+  function modeDescription(mode){return ({word:uiText("Recall the word, meaning or pronunciation from the cue shown in each round.","根据每轮显示的提示回忆单词、释义或发音。"),definition:uiText("Identify the matching word from its meaning or description.","根据释义或描述找出对应词语。"),translation:uiText("Recall the equivalent in your selected translation language.","回忆所选翻译语言中的对应表达。"),mixed:uiText("Switch between word, meaning and sentence-based recall prompts.","交替练习单词、释义和句子回忆。"),sentence:uiText("Choose the correct word to complete the sentence in context.","结合句子语境选择正确的词语完成句子。")})[mode]||"";}
   function difficultyLabel(level){return ({beginner:uiText("Beginner","初级"),intermediate:uiText("Intermediate","中级"),advanced:uiText("Advanced","高级")})[level]||level;}
   function learningCourseLabel(code){return ({en:uiText("English course","英语课程"),zh:uiText("Simplified Chinese course","简体中文课程"),ms:uiText("Malay course","马来语课程")})[code]||uiText("Unknown course","未知课程");}
   function cleanEnglishGloss(value){
@@ -260,70 +272,76 @@
     if(language==="zh")return customSupport||word.definitionZh||"";
     return word.definition||"";
   }
+  function weakMemoryDescription(word){
+    const translated=String(translationFor(word)||"").trim();if(translated)return translated;
+    const learning=word.course||course||"en";
+    const candidates=learning==="zh"?[word.definitionCueZh,word.definitionZh,word.definition,word.translationEn,word.translationMs,word._custom?.back_text,word.back_text]:learning==="ms"?[word.definition,word.definitionEn,word.definitionZh,word.translationEn,word.translationZh,word._custom?.back_text,word.back_text]:[word.definition,word.definitionEn,word.translationEn,word.definitionMs,word.translationMs,word.definitionZh,word._custom?.back_text,word.back_text];
+    return candidates.map(value=>String(value||"").trim()).find(Boolean)||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。");
+  }
   function dictionaryCard(word){
     return {card_type:"dictionary",dictionary_word:word.word,front_text:word.word,back_text:word.definition,
       example_text:(word.examples||[])[0]||"",translation_text:translationFor(word),position:0};
   }
   function style(){
-    if(document.getElementById("flashcardsStyles"))return;
-    const node=document.createElement("style");node.id="flashcardsStyles";
+    if(document.getElementById("flashcardsStyles-p20"))return;
+    const node=document.createElement("style");node.id="flashcardsStyles-p20";
     node.textContent=`
-      #flashcardsPage .flash-home{display:grid;gap:20px}
-      #flashcardsPage .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
-      #flashcardsPage .flash-section h2{margin:0 0 6px}
-      #flashcardsPage .flash-muted{color:var(--muted);font-size:.9rem}
-      #flashcardsPage .flash-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-      #flashcardsPage .flash-mode,#flashcardsPage .flash-collection{border:1px solid var(--border);border-radius:12px;background:var(--panel-hover);color:var(--text);padding:13px;text-align:left}
-      #flashcardsPage .flash-mode[aria-pressed=true],#flashcardsPage .flash-collection[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
-      #flashcardsPage .flash-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-      #flashcardsPage .flash-controls select,#flashcardsPage .flash-form input,#flashcardsPage .flash-form textarea{background:#11151d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
-      #flashcardsPage .flash-primary{border:1px solid #718ac7;background:#34446b;color:white;border-radius:10px;padding:11px 17px;font-weight:700}
-      #flashcardsPage .flash-secondary{border:1px solid var(--border);background:var(--panel-hover);color:var(--text);border-radius:10px;padding:9px 13px}
-      #flashcardsPage .flash-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-top:12px}
-      #flashcardsPage .flash-collection small{display:block;color:var(--muted);margin-top:4px}
-      #flashcardsPage .flash-card-list{display:grid;gap:8px;margin-top:14px}
-      #flashcardsPage .flash-card-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel-hover)}
-      #flashcardsPage .flash-card-row strong{display:block}
-      #flashcardsPage .flash-card-row small{color:var(--muted)}
-      #flashcardsPage .flash-form{display:grid;gap:10px;margin-top:14px}
-      #flashcardsPage .flash-form label{display:grid;gap:5px;color:var(--muted);font-size:.88rem}
-      #flashcardsPage .flash-game{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,#1d2a42,#19212f 65%,#171b24);padding:clamp(18px,4vw,30px);text-align:center}
-      #flashcardsPage .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#dce6ff;font-variant-numeric:tabular-nums}
-      #flashcardsPage .flash-progress{height:8px;background:#101722;border-radius:99px;overflow:hidden;margin:15px 0 24px}
-      #flashcardsPage .flash-progress span{display:block;height:100%;background:#9eb9ff;transition:width .2s linear}
-      #flashcardsPage .flash-memory{min-height:190px;display:grid;place-items:center;padding:25px;border:1px solid #52658f;border-radius:16px;background:#dce8ff;color:#1b2945;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:750;line-height:1.3;overflow-wrap:anywhere}
-      #flashcardsPage .flash-memory small{display:block;font-size:.8rem;font-weight:650;opacity:.7}
-      #flashcardsPage .flash-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-      #flashcardsPage .flash-option{min-height:64px;border:1px solid #53617b;border-radius:12px;background:#25334d;color:#f5f7ff;padding:12px;font-weight:650}
-      #flashcardsPage .flash-option:hover{background:#314466}
-      #flashcardsPage .flash-option:disabled{opacity:.6}
-      #flashcardsPage .flash-game-status{min-height:28px;color:#dce6ff;margin:12px 0}
-      #flashcardsPage .flash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
-      #flashcardsPage .flash-stat{background:var(--panel-hover);border:1px solid var(--border);border-radius:12px;padding:12px}
-      #flashcardsPage .flash-stat strong{display:block;font-size:1.5rem;color:var(--accent)}
-      #flashcardsPage .flash-search-results{max-height:220px;overflow:auto;display:grid;gap:6px}
-      #flashcardsPage .flash-search-results button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--border);background:var(--panel-hover);color:var(--text);padding:10px;border-radius:9px}
-      @media(max-width:700px){#flashcardsPage .flash-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#flashcardsPage .flash-options{grid-template-columns:1fr}#flashcardsPage .flash-card-row{align-items:flex-start;flex-direction:column}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home{display:grid;gap:20px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section h2{margin:0 0 6px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-muted{color:var(--muted);font-size:.9rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode,:is(#flashcardsPage,.games-flashcards-dialog) .flash-collection{border:1px solid var(--border);border-radius:12px;background:var(--panel-hover);color:var(--text);padding:13px;text-align:left}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[aria-pressed=true],:is(#flashcardsPage,.games-flashcards-dialog) .flash-collection[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-controls select,:is(#flashcardsPage,.games-flashcards-dialog) .flash-form input,:is(#flashcardsPage,.games-flashcards-dialog) .flash-form textarea{background:#11151d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-primary{border:1px solid #718ac7;background:#34446b;color:white;border-radius:10px;padding:11px 17px;font-weight:700}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-secondary{border:1px solid var(--border);background:var(--panel-hover);color:var(--text);border-radius:10px;padding:9px 13px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-top:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-collection small{display:block;color:var(--muted);margin-top:4px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-list{display:grid;gap:8px;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel-hover)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row strong{display:block}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row small{color:var(--muted)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-form{display:grid;gap:10px;margin-top:14px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-form label{display:grid;gap:5px;color:var(--muted);font-size:.88rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,#1d2a42,#19212f 65%,#171b24);padding:clamp(18px,4vw,30px);text-align:center}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#dce6ff;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{height:8px;background:#101722;border-radius:99px;overflow:hidden;margin:15px 0 24px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{display:block;height:100%;background:#9eb9ff;transition:width .2s linear}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:190px;display:grid;place-items:center;padding:25px;border:1px solid #52658f;border-radius:16px;background:#dce8ff;color:#1b2945;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory small{display:block;font-size:.8rem;font-weight:650;opacity:.7}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{min-height:64px;border:1px solid #53617b;border-radius:12px;background:#25334d;color:#f5f7ff;padding:12px;font-weight:650}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover{background:#314466}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:disabled{opacity:.6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-status{min-height:28px;color:#dce6ff;margin:12px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stat{background:var(--panel-hover);border:1px solid var(--border);border-radius:12px;padding:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stat strong{display:block;font-size:1.5rem;color:var(--accent)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-search-results{max-height:220px;overflow:auto;display:grid;gap:6px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-search-results button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--border);background:var(--panel-hover);color:var(--text);padding:10px;border-radius:9px}
+      @media(max-width:700px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#flashcardsPage,.games-flashcards-dialog) .flash-options{grid-template-columns:1fr}:is(#flashcardsPage,.games-flashcards-dialog) .flash-card-row{align-items:flex-start;flex-direction:column}}
     `;
 
     node.textContent += `
-      #flashcardsPage .flash-banner{border:1px solid #344a68;border-radius:22px;padding:30px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004}
-      #flashcardsPage .flash-banner h2{font-size:2.2rem;margin:0 0 8px;color:#f4f8ff}
-      #flashcardsPage .flash-banner p{margin:0;color:#c4d4ea}
-      #flashcardsPage .flash-section{border-radius:18px;box-shadow:0 8px 22px #0002}
-      #flashcardsPage .flash-home > .flash-section:not(.learning-auth-card){padding:clamp(18px,2.4vw,28px);border:1px solid #394a63;border-radius:21px;background:linear-gradient(145deg,#1b2535,#19212f);box-shadow:0 8px 22px #0003}
-      #flashcardsPage .flash-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-      #flashcardsPage .flash-mode{display:flex;align-items:center;gap:12px;min-height:88px;border:0;border-radius:17px;color:#fff;padding:15px;text-align:left;font-weight:750;box-shadow:0 7px 0 #0005,0 12px 20px #0003;transition:transform .16s}
-      #flashcardsPage .flash-mode:hover{transform:translateY(-2px)}
-      #flashcardsPage .flash-mode .flash-mode-icon{font-size:1.5rem;background:#ffffff25;padding:10px;border-radius:12px}
-      #flashcardsPage .flash-mode small{display:block;color:#ffffffd9;font-weight:500;margin-top:4px}
-      #flashcardsPage .flash-mode[data-mode=word]{background:#4b91b9;box-shadow:0 7px 0 #28516b,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=definition]{background:#2865b2;box-shadow:0 7px 0 #173d70,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=translation]{background:#bd762e;box-shadow:0 7px 0 #79491e,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=mixed]{background:#b33f91;box-shadow:0 7px 0 #70275a,0 12px 20px #0003}
-      #flashcardsPage .flash-mode[data-mode=sentence]{background:#7650b8;box-shadow:0 7px 0 #493176,0 12px 20px #0003}
-      #flashcardsPage .flash-pill{display:inline-flex;border-radius:99px;padding:8px 13px;border:1px solid var(--border);background:var(--panel-hover)}
-      #flashcardsPage .flash-primary{border-radius:999px;padding:11px 22px;box-shadow:0 4px 0 #26385e}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{border:1px solid #344a68;border-radius:22px;padding:30px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner h2{font-size:2.2rem;margin:0 0 8px;color:#f4f8ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner p{margin:0;color:#c4d4ea}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-section{border-radius:18px;box-shadow:0 8px 22px #0002}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home > .flash-section:not(.learning-auth-card){padding:clamp(18px,2.4vw,28px);border:1px solid #394a63;border-radius:21px;background:linear-gradient(145deg,#1b2535,#19212f);box-shadow:0 8px 22px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode{display:flex;align-items:center;gap:12px;min-height:88px;border:0;border-radius:17px;color:#fff;padding:15px;text-align:left;font-weight:750;box-shadow:0 7px 0 #0005,0 12px 20px #0003;transition:transform .16s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode:hover{transform:translateY(-2px)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode .flash-mode-icon{font-size:1.5rem;background:#ffffff25;padding:10px;border-radius:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode small{display:block;color:#ffffffd9;font-weight:500;margin-top:4px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=word]{background:#4b91b9;box-shadow:0 7px 0 #28516b,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=definition]{background:#2865b2;box-shadow:0 7px 0 #173d70,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=translation]{background:#bd762e;box-shadow:0 7px 0 #79491e,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=mixed]{background:#b33f91;box-shadow:0 7px 0 #70275a,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=sentence]{background:#7650b8;box-shadow:0 7px 0 #493176,0 12px 20px #0003}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-pill{display:inline-flex;border-radius:99px;padding:8px 13px;border:1px solid var(--border);background:var(--panel-hover)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-primary{border-radius:999px;padding:11px 22px;box-shadow:0 4px 0 #26385e}
       .flash-overlay-root .flash-modal-backdrop{position:fixed;inset:0;z-index:10050;background:#050910bb;backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}
       .flash-overlay-root .flash-modal{width:min(540px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#1b202b;border:1px solid #3a4558;border-radius:22px;padding:22px;box-shadow:0 24px 70px #0009}
       .flash-overlay-root .flash-game-review-modal{width:min(900px,100%)}
@@ -342,24 +360,24 @@
       .flash-overlay-root .flash-modal-close-top{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border:1px solid #56647a;border-radius:50%;background:#263246;color:#f5f7ff;font-size:1.4rem;line-height:1;cursor:pointer}
       .flash-overlay-root .flash-history-pagination{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
       .flash-overlay-root .flash-history-pagination button{border:1px solid #53617b;border-radius:999px;padding:8px 14px;background:#25334d;color:#f5f7ff}
-      #flashcardsPage .flash-game{width:min(900px,100%);max-width:900px}
-      #flashcardsPage .flash-gauge-row{display:flex;align-items:center;gap:12px;margin:16px 0}
-      #flashcardsPage .flash-round-gauge{height:14px;background:#30394a;border-radius:99px;overflow:hidden;margin:0;display:flex;flex:1;min-width:0}
-      #flashcardsPage .flash-phase-action{flex:0 0 auto;min-width:112px;min-height:40px;border:1px solid #91b4f5;border-radius:999px;padding:8px 15px;background:linear-gradient(145deg,#4f70ad,#304c80);color:#fff;font-weight:800;box-shadow:0 3px 0 #182d51,0 6px 12px #0004}
-      #flashcardsPage .flash-phase-action[hidden]{display:none!important}
-      #flashcardsPage .flash-phase-action:focus-visible{outline:3px solid #d5e3ff;outline-offset:3px}
-      @media(max-width:420px){#flashcardsPage .flash-gauge-row{gap:8px}#flashcardsPage .flash-phase-action{min-width:92px;padding:8px 10px;font-size:.88rem}}
-      #flashcardsPage .flash-round-gauge span{height:100%;transition:width .08s linear}
-      #flashcardsPage .flash-round-gauge .memory{background:linear-gradient(90deg,#ffe27b,#f5c344)}
-      #flashcardsPage .flash-round-gauge .answer{background:linear-gradient(90deg,#ffae55,#f17b36)}
-      #flashcardsPage .flash-memory{min-height:174px;background:linear-gradient(145deg,#d8efff,#a9d8f5);color:#17344b;border:1px solid #83b9df;border-radius:18px}
-      #flashcardsPage .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
-      #flashcardsPage .flash-memory-overlay{position:relative;margin-top:-106px;min-height:88px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;text-shadow:0 2px 9px #101827;pointer-events:none;z-index:2}
-      #flashcardsPage .flash-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-      #flashcardsPage .flash-option{min-height:68px;border-radius:15px;box-shadow:0 4px 0 #182438}
-      #flashcardsPage .flash-option.is-hidden{background:#080c14;color:transparent;border-color:#080c14;box-shadow:0 4px 0 #030509}
-      #flashcardsPage .flash-option.is-correct{background:#246e4b;border-color:#57c28b;color:#fff}
-      #flashcardsPage .flash-option.is-wrong{background:#873c45;border-color:#e27c84;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{width:min(900px,100%);max-width:900px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-gauge-row{display:flex;align-items:center;gap:12px;margin:16px 0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge{height:14px;background:#30394a;border-radius:99px;overflow:hidden;margin:0;display:flex;flex:1;min-width:0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{flex:0 0 auto;min-width:112px;min-height:40px;border:1px solid #91b4f5;border-radius:999px;padding:8px 15px;background:linear-gradient(145deg,#4f70ad,#304c80);color:#fff;font-weight:800;box-shadow:0 3px 0 #182d51,0 6px 12px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action[hidden]{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action:focus-visible{outline:3px solid #d5e3ff;outline-offset:3px}
+      @media(max-width:420px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-gauge-row{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{min-width:92px;padding:8px 10px;font-size:.88rem}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge span{height:100%;transition:width .08s linear}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .memory{background:linear-gradient(90deg,#ffe27b,#f5c344)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .answer{background:linear-gradient(90deg,#ffae55,#f17b36)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:174px;background:linear-gradient(145deg,#d8efff,#a9d8f5);color:#17344b;border:1px solid #83b9df;border-radius:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory-overlay{position:relative;margin-top:-106px;min-height:88px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;text-shadow:0 2px 9px #101827;pointer-events:none;z-index:2}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{min-height:68px;border-radius:15px;box-shadow:0 4px 0 #182438}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-hidden{background:#080c14;color:transparent;border-color:#080c14;box-shadow:0 4px 0 #030509}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-correct{background:#246e4b;border-color:#57c28b;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-wrong{background:#873c45;border-color:#e27c84;color:#fff}
       .flash-overlay-root .flash-review-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
       .flash-overlay-root .flash-review-tab{border:1px solid #3c4960;border-radius:99px;padding:8px 14px;background:#202a3a;color:#e6edfb}
       .flash-overlay-root .flash-review-tab[aria-selected=true]{background:#344e77}
@@ -372,15 +390,15 @@
       .flash-overlay-root .flash-review-item .flash-review-dismiss:focus-visible{outline:2px solid #f3b4bb;outline-offset:2px}
       .flash-overlay-root .flash-review-dismiss-notice{margin:8px 0;padding:9px 12px;border:1px solid #4d8069;border-radius:10px;background:#173529;color:#c8f0d8;font-size:.84rem}
       .flash-overlay-root .flash-review-detail{background:#202a3a;border:1px solid #3b4a62;border-radius:14px;padding:16px;animation:flashSlideIn .22s ease-out}
-      #flashcardsPage .flash-banner{position:relative;padding-right:30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-      #flashcardsPage .flash-banner-copy{flex:1;min-width:0}
-      #flashcardsPage .flash-banner .learning-help-button{position:static;top:auto;right:auto;margin:0;flex:0 0 auto}
-      #flashcardsPage .flash-recall-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-      #flashcardsPage .flash-duration-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-      #flashcardsPage .flash-duration-label{font-size:.82rem;color:var(--muted);font-weight:750;margin-right:2px}
-      #flashcardsPage .flash-duration-pill{border:1px solid #536789;border-radius:999px;padding:8px 16px;background:linear-gradient(145deg,#202d43,#172235);color:#dce8ff;font-weight:800;box-shadow:0 3px 0 #080e19,0 6px 12px #0003;transition:transform .15s,filter .15s}
-      #flashcardsPage .flash-duration-pill:hover{transform:translateY(-1px);filter:brightness(1.15)}
-      #flashcardsPage .flash-duration-pill[aria-pressed=true]{background:linear-gradient(145deg,#526fa8,#314b79);border-color:#a9c4f5;color:#fff;box-shadow:0 3px 0 #17243c,0 7px 14px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{position:relative;padding-right:30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner-copy{flex:1;min-width:0}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner .learning-help-button{position:static;top:auto;right:auto;margin:0;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-label{font-size:.82rem;color:var(--muted);font-weight:750;margin-right:2px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill{border:1px solid #536789;border-radius:999px;padding:8px 16px;background:linear-gradient(145deg,#202d43,#172235);color:#dce8ff;font-weight:800;box-shadow:0 3px 0 #080e19,0 6px 12px #0003;transition:transform .15s,filter .15s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill:hover{transform:translateY(-1px);filter:brightness(1.15)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-duration-pill[aria-pressed=true]{background:linear-gradient(145deg,#526fa8,#314b79);border-color:#a9c4f5;color:#fff;box-shadow:0 3px 0 #17243c,0 7px 14px #0005}
       .flash-overlay-root .flash-modal{background:linear-gradient(155deg,#202a3b,#171d29 68%);border:1px solid #52617a;border-radius:24px;padding:26px;box-shadow:0 28px 90px #000b,inset 0 1px 0 #ffffff12}
       .flash-overlay-root .flash-modal h2{margin:0 0 10px;font-size:1.45rem;letter-spacing:-.02em;color:#f5f8ff}
       .flash-overlay-root .flash-modal .flash-muted{line-height:1.55;color:#b9c6da}
@@ -404,18 +422,18 @@
       .flash-overlay-root .flash-result-modal .flash-stat span{font-size:.95rem;color:#cbd8eb}
       .flash-overlay-root .flash-result-modal .flash-modal-actions{justify-content:center}
       .flash-overlay-root .flash-review-modal .flash-modal-actions{justify-content:flex-end}
-      @media(max-width:560px){.flash-overlay-root .flash-modal-grid{grid-template-columns:1fr}#flashcardsPage .flash-banner{padding-right:18px}.flash-overlay-root .flash-result-modal .flash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flash-overlay-root .flash-result-modal .flash-stat{min-height:82px;padding:13px 9px}}
-      #flashcardsPage .flash-translation-hint{margin:10px auto 18px;padding:9px 14px;max-width:780px;border-radius:10px;background:#263b55;color:#c9ddf5;text-align:center;font-size:.95rem}
-      #flashcardsPage .flash-translation-hint span{font-weight:800;color:#fff;margin-right:5px}
-      #flashcardsPage .flash-banner .learning-help-button{position:static;align-self:center;margin:0;flex:0 0 auto}
-      #flashcardsPage .flash-game-clock{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:8px 15px;border-radius:12px;background:#2459a6;color:#fff;font-size:1.25rem;font-weight:850;line-height:1.1;box-shadow:0 5px 0 #14366b,0 8px 16px #0005;font-variant-numeric:tabular-nums}
-      #flashcardsPage .flash-game-clock.is-warning{background:#d97706;box-shadow:0 5px 0 #92400e,0 8px 16px #0005}
-      #flashcardsPage .flash-game-clock.is-danger{background:#c83232;box-shadow:0 5px 0 #7f1d1d,0 8px 16px #0005}
+      @media(max-width:560px){.flash-overlay-root .flash-modal-grid{grid-template-columns:1fr}:is(#flashcardsPage,.games-flashcards-dialog) .flash-banner{padding-right:18px}.flash-overlay-root .flash-result-modal .flash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flash-overlay-root .flash-result-modal .flash-stat{min-height:82px;padding:13px 9px}}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-translation-hint{margin:10px auto 18px;padding:9px 14px;max-width:780px;border-radius:10px;background:#263b55;color:#c9ddf5;text-align:center;font-size:.95rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-translation-hint span{font-weight:800;color:#fff;margin-right:5px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner .learning-help-button{position:static;align-self:center;margin:0;flex:0 0 auto}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock{display:inline-flex;align-items:center;justify-content:center;min-width:76px;padding:8px 15px;border-radius:12px;background:#2459a6;color:#fff;font-size:1.25rem;font-weight:850;line-height:1.1;box-shadow:0 5px 0 #14366b,0 8px 16px #0005;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock.is-warning{background:#d97706;box-shadow:0 5px 0 #92400e,0 8px 16px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-clock.is-danger{background:#c83232;box-shadow:0 5px 0 #7f1d1d,0 8px 16px #0005}
       .flash-times-up-backdrop{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;background:#05091077;backdrop-filter:blur(9px) brightness(.55);animation:flashTimeBackdrop .25s ease-out}
       .flash-times-up-text{font-size:clamp(2.8rem,9vw,6rem);font-weight:950;letter-spacing:.04em;color:#fff;text-shadow:0 6px 0 #8b1f1f,0 12px 34px #000b;animation:flashTimeUp .6s cubic-bezier(.2,.9,.25,1.2) both}
       @keyframes flashTimeBackdrop{from{opacity:0}to{opacity:1}}
       @keyframes flashTimeUp{0%{opacity:0;transform:scale(.45) translateY(25px)}65%{opacity:1;transform:scale(1.12) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-      #flashcardsPage .flash-memory-overlay[hidden]{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory-overlay[hidden]{display:none!important}
       .flash-overlay-root .flash-review-modal{width:min(1000px,100%);height:min(700px,calc(100dvh - 32px));min-height:min(540px,calc(100dvh - 32px));display:flex;flex-direction:column}
       .flash-overlay-root .flash-review-modal .flash-review-tabs{flex-shrink:0}
       .flash-overlay-root .flash-review-modal .flash-review-layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -429,7 +447,118 @@
       .flash-overlay-root .flash-review-modal .flash-review-tab[aria-selected=true]{filter:brightness(1.18);transform:translateY(-1px)}
       @media(max-width:650px){.flash-overlay-root .flash-review-modal{min-height:min(620px,calc(100dvh - 32px));height:calc(100dvh - 32px)}.flash-overlay-root .flash-review-modal .flash-review-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}}
       @keyframes flashSlideIn{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
-      @media(max-width:650px){#flashcardsPage .flash-mode-grid{gap:8px}#flashcardsPage .flash-mode{padding:10px;min-height:78px}#flashcardsPage .flash-options{gap:8px}#flashcardsPage .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
+      @media(max-width:650px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode-grid{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-mode{padding:10px;min-height:78px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-options{gap:8px}:is(#flashcardsPage,.games-flashcards-dialog) .flash-option{font-size:.9rem;padding:9px 6px}.flash-overlay-root .flash-review-layout{grid-template-columns:1fr}}
+    `;
+    node.textContent += `
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner h2{font-size:clamp(1.8rem,3vw,2.15rem);line-height:1.18;letter-spacing:-.025em}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-banner p{font-size:.96rem;line-height:1.55}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{max-width:980px;width:min(980px,100%);margin:0 auto;border:1px solid #d78ac0;border-radius:24px;background:radial-gradient(circle at 92% 0,#f472b620,transparent 35%),linear-gradient(145deg,#352044,#1d2038 70%,#19162d);padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 20px 50px #7c3aed2e,inset 0 1px #ffffff14;color:#fbf7ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;text-align:left;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #d78ac055}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading h2{margin:0 0 5px;font-size:clamp(1.75rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.025em;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading p{margin:0;color:#e6cfe8;font-size:.96rem}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-kicker{font-size:.75rem!important;font-weight:850;letter-spacing:.14em;color:#f9a8d4!important;margin-bottom:6px!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-language-pair{font-size:.82rem;color:#f3d7ef;border:1px solid #9d5c9e;border-radius:999px;padding:8px 12px;background:#281b39}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{display:flex;justify-content:space-between;gap:10px;color:#fce7f3;font-variant-numeric:tabular-nums}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-pill{border-color:#bd78b5;background:linear-gradient(120deg,#4b2b57,#302044);color:#ffe4f2}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{background:#1a1228}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#a78bfa)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{min-height:190px;background:linear-gradient(145deg,#ffe4f2,#e9d5ff);color:#352044;border:1px solid #f0abfc;border-radius:18px;box-shadow:0 10px 24px #12091f55;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory.is-blurred{filter:blur(7px);opacity:.65}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge{background:#21142f}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .memory{background:linear-gradient(90deg,#f9a8d4,#ec4899)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-gauge .answer{background:linear-gradient(90deg,#c4b5fd,#8b5cf6)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-phase-action{border:1px solid #f9a8d4;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0005}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-options{gap:12px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{border:1px solid #9c6ab2;border-radius:15px;background:linear-gradient(130deg,#50305f,#332448);color:#fff;box-shadow:0 4px 0 #1d1230;transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover:not(:disabled){transform:translateY(-2px);border-color:#f9a8d4;filter:brightness(1.12);box-shadow:0 7px 0 #1d1230,0 10px 18px #0004}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-correct{background:linear-gradient(130deg,#176449,#14543f);border-color:#86efac}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option.is-wrong{background:linear-gradient(130deg,#8b315c,#5b263e);border-color:#fda4af}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats .flash-stat{background:linear-gradient(145deg,#39234f,#241a38);border-color:#8451a6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-stats .flash-stat strong{color:#f9a8d4}
+      .flash-overlay-root .flash-modal{background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d);border:1px solid #e9a8ed;border-radius:24px;color:#fbf7ff;box-shadow:0 28px 90px #000b,inset 0 1px #ffffff16}
+      .flash-overlay-root .flash-modal h2{color:#fff;font-size:1.55rem;letter-spacing:-.025em}
+      .flash-overlay-root .flash-modal-kicker{margin:0 0 5px;color:#f9a8d4;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+      .flash-overlay-root .flash-modal-description{margin:0 0 12px;color:#ead7f0;line-height:1.55}
+      .flash-overlay-root .flash-setup-mode-title{margin:14px 0 4px;color:#f9a8d4;font-size:1.12rem}
+      .flash-overlay-root .flash-modal .flash-muted{color:#ddc9e7;line-height:1.55}
+      .flash-overlay-root .flash-modal select{background:#241832;color:#fff;border:1px solid #a66ab5}
+      .flash-overlay-root .flash-modal label{color:#f2dff1}
+      .flash-overlay-root .flash-modal-close-top{border:1px solid #e9a8ed;background:linear-gradient(145deg,#49284e,#2b1c3d);color:#fff}
+      .flash-overlay-root .flash-modal-actions button,.flash-overlay-root .flash-modal button.flash-primary{border-color:#e9a8ed;background:linear-gradient(115deg,#c02680,#7c3aed);color:#fff;box-shadow:0 4px 0 #4c1d75,0 8px 18px #0004}
+      .flash-overlay-root .flash-modal button.flash-secondary,.flash-overlay-root .flash-modal button.flash-close-button{border:1px solid #a66ab5;background:linear-gradient(145deg,#3b294d,#261b39);color:#fce7f3}
+      .flash-overlay-root .flash-review-tabs .flash-review-tab{border:1px solid #9865a8;background:linear-gradient(145deg,#39234f,#251a38);color:#fce7f3}
+      .flash-overlay-root .flash-review-tabs .flash-review-tab[aria-selected=true]{border-color:#f9a8d4;background:linear-gradient(115deg,#9d3b80,#5b348d);color:#fff;box-shadow:0 0 0 2px #f9a8d426}
+      .flash-overlay-root .flash-review-list button{background:linear-gradient(145deg,#39234f,#251a38);border:1px solid #79518f;color:#fce7f3}
+      .flash-overlay-root .flash-review-list .flash-review-entry[aria-pressed=true]{border-color:#f9a8d4;background:linear-gradient(115deg,#71365f,#4b3478);box-shadow:0 0 0 2px #f9a8d42b}
+      .flash-overlay-root .flash-review-item .flash-review-dismiss{background:linear-gradient(145deg,#40264d,#291c3d);border-color:#9865a8;color:#fce7f3}
+      .flash-overlay-root .flash-review-item .flash-review-dismiss:hover{background:linear-gradient(145deg,#71365f,#4b3478);border-color:#f9a8d4}
+      .flash-overlay-root .flash-review-detail{background:radial-gradient(circle at 90% 0,#f472b61c,transparent 40%),linear-gradient(145deg,#39234f,#241a38);border:1px solid #c084fc;border-radius:16px;color:#fff;box-shadow:inset 0 1px #ffffff13}
+      .flash-overlay-root .flash-review-detail h3{color:#f9a8d4}
+      .flash-overlay-root .flash-review-detail p{color:#f2dff1;line-height:1.6}
+      .flash-overlay-root .flash-review-card{background:linear-gradient(145deg,#39234f,#241a38);border-color:#9865a8;color:#fff}
+      .flash-overlay-root .flash-review-card li{background:#2d1e40;color:#fce7f3}
+      .flash-overlay-root .flash-review-card li.is-correct{background:#174c3c;outline-color:#86efac}
+      .flash-overlay-root .flash-review-card li.is-wrong{background:#5b263e;outline-color:#fda4af}
+      .flash-overlay-root .flash-review-dismiss-notice{background:#183e34;border-color:#58c994;color:#d1fae5}
+      .flash-overlay-root .flash-review-modal .flash-modal-heading{align-items:flex-start}
+      .flash-overlay-root .flash-review-modal .flash-modal-description{max-width:620px}
+      @media(max-width:650px){:is(#flashcardsPage,.games-flashcards-dialog) .flash-game-page-heading{align-items:flex-start}.flash-overlay-root .flash-modal-heading{gap:10px}}
+`;
+    node.textContent += `
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{background:radial-gradient(circle at 92% 0,#f472b626,transparent 38%),linear-gradient(145deg,#39234f,#211a37 72%,#19162d);border:1px solid #ed9ad0;box-shadow:0 20px 50px #7c3aed38,inset 0 1px #ffffff16;color:#fbf7ff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory{background:radial-gradient(circle at 85% 0,#f9a8d42b,transparent 45%),linear-gradient(145deg,#4b2b60,#2a1c42 68%,#211731);border:1px solid #f0abfc;color:#fff;box-shadow:0 12px 28px #10091d88,inset 0 1px #ffffff18;text-shadow:0 2px 12px #0006}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-memory small{color:#fbcfe8;opacity:1}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-top{color:#fce7f3}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress{background:#1a1228;border:1px solid #6f477f}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-progress span{background:linear-gradient(90deg,#f9a8d4,#c084fc,#8b5cf6)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option{background:linear-gradient(130deg,#50305f,#332448);border-color:#c084fc;color:#fff}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-option:hover:not(:disabled){background:linear-gradient(130deg,#694071,#442d60);border-color:#ffc0e5}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-status{color:#f5d0fe}
+      .flash-overlay-root .flash-modal-heading h2,.flash-overlay-root .flash-review-modal h2{display:block!important;visibility:visible!important;color:#fff!important}
+      .flash-overlay-root .flash-modal-description{display:block!important;visibility:visible!important;color:#ead7f0!important;line-height:1.55}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail{padding:12px;border:1px solid #a66ab5;border-radius:18px;background:radial-gradient(circle at 90% 0,#f472b622,transparent 42%),linear-gradient(145deg,#30203f,#21182f)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff12}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{min-height:100%;padding:18px;border:1px solid #e9a8ed!important;border-radius:15px;background:radial-gradient(circle at 90% 0,#f472b626,transparent 42%),linear-gradient(145deg,#482652,#261b3d)!important;color:#fff!important;box-shadow:0 8px 20px #10091d66}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail h3{color:#ffc0e5!important;font-size:1.3rem}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail p{color:#fce7f3!important;line-height:1.65}
+      .flash-overlay-root .flash-review-modal #flashReviewDetail>.flash-muted{padding:18px;border:1px dashed #a66ab5;border-radius:14px;background:#2b1b3d!important;color:#ead7f0!important}
+      .flash-overlay-root .flash-review-modal .flash-review-tab,.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=word],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=definition],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=mixed],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=sentence],.flash-overlay-root .flash-review-modal .flash-review-tab[data-value=translation]{border:1px solid #a66ab5!important;background:linear-gradient(145deg,#40264f,#291c3d)!important;color:#fce7f3!important;box-shadow:0 4px 0 #1b102b,0 8px 14px #0005!important}
+      .flash-overlay-root .flash-review-modal .flash-review-tab[aria-selected=true]{border-color:#ffc0e5!important;background:linear-gradient(115deg,#9d3b80,#5b348d)!important;color:#fff!important;box-shadow:0 0 0 2px #f9a8d433,0 5px 0 #1b102b!important}
+      .flash-overlay-root .flash-review-modal .flash-review-list .flash-review-entry{border:1px solid #9865a8!important;background:linear-gradient(145deg,#39234f,#251a38)!important;color:#fce7f3!important}
+      .flash-overlay-root .flash-review-modal .flash-review-list .flash-review-entry[aria-pressed=true]{border-color:#ffc0e5!important;background:linear-gradient(115deg,#71365f,#4b3478)!important;color:#fff!important}
+      .flash-overlay-root .flash-review-modal .flash-review-dismiss{border:1px solid #9865a8!important;background:linear-gradient(145deg,#40264d,#291c3d)!important;color:#fce7f3!important}
+      .dashboard-flashcards-active .flash-overlay-root .flash-modal{border-color:#ed9ad0!important;background:radial-gradient(circle at 95% 0,#e879f928,transparent 38%),linear-gradient(145deg,#352044,#1d2038 72%,#19162d)!important;color:#fbf7ff!important}
+      @media(max-width:650px){.flash-overlay-root .flash-review-modal #flashReviewDetail{padding:8px}.flash-overlay-root .flash-review-modal #flashReviewDetail .flash-review-detail{padding:14px}}
+`;
+    node.textContent += `
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game{position:relative;isolation:isolate}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:focus-visible,#flashcardsBackToGames:focus-visible{outline:3px solid #ffc0e5;outline-offset:3px}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-review-description{margin:8px 0 0;color:#fce7f3;line-height:1.65;overflow-wrap:anywhere}
+    `;
+    node.textContent += `
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-home>.flash-banner{display:none!important}
+      #flashcardsBackToGames[hidden]{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading>div:first-child{display:none!important}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-recall-heading{justify-content:flex-end!important}
+    `;
+    node.textContent += `
+      .flash-overlay-root .flash-setup-modal .flash-modal-heading,
+      .flash-overlay-root .flash-setup-modal .flash-modal-heading>div,
+      .games-flashcards-active .flash-overlay-root .flash-setup-modal .flash-modal-heading,
+      .games-flashcards-active .flash-overlay-root .flash-setup-modal .flash-modal-heading>div{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+    `;
+    node.textContent += `
+      @media(prefers-reduced-motion:reduce){
+        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      }
     `;
     document.head.appendChild(node);
   }
@@ -437,14 +566,14 @@
     const coming=$(".coming-card");
     if(coming)coming.hidden=true;
     root.querySelector(".learning-page-heading")?.remove();
-    let mount=$("#flashcardsApp");
+    let mount=document.getElementById("flashcardsApp");
     if(!mount){mount=document.createElement("div");mount.id="flashcardsApp";root.appendChild(mount);}
     return mount;
   }
   function render(){
     const mount=shell();style();
     if(!state.game){const adapter=adapterFor(course);const modes=adapter?.flashcardModes||[];if(!modes.includes(state.mode)){if(state.mode==="mixed"&&modes.includes("translation"))state.mode="translation";else if(state.mode==="translation"&&modes.includes("mixed"))state.mode="mixed";else state.mode=modes.includes("mixed")?"mixed":modes[0]||"word";}if(!adapter?.flashcardCardSets?.includes(state.cardSet))state.cardSet="all";}
-    if(!currentUser){mount.innerHTML=`<div class="flash-home"><section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, and you can move on as soon as you are ready.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，准备好时即可提前进入下一步。")}</p></div></section><section class="flash-section learning-auth-card"><h2>${uiText("Sign in to use Flashcards","登录以使用闪卡")}</h2><p class="flash-muted">${uiText("Your learning progress is saved securely to your account.","你的学习进度会安全地保存到帐户中。")}</p><button class="flash-primary learning-auth-button" data-action="signin">${uiText("Sign in","登录")}</button></section></div>`;const signedOutBanner=mount.querySelector(".flash-banner");if(state.helpButton&&signedOutBanner&&!signedOutBanner.contains(state.helpButton))signedOutBanner.appendChild(state.helpButton);return;}
+    if(!currentUser){mount.innerHTML=`<div class="flash-home"><section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, with a consistent two-second transition between rounds.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，每轮之间固定间隔两秒。")}</p></div></section><section class="flash-section learning-auth-card"><h2>${uiText("Sign in to use Flashcards","登录以使用闪卡")}</h2><p class="flash-muted">${uiText("Your learning progress is saved securely to your account.","你的学习进度会安全地保存到帐户中。")}</p><button class="flash-primary learning-auth-button" data-action="signin">${uiText("Sign in","登录")}</button></section></div>`;return;}
     if(state.loading){mount.innerHTML='<section class="flash-section">'+uiText("Loading your Flashcards…","正在加载闪卡…")+'</section>';return;}
     if(state.finishing){mount.innerHTML='<section class="flash-section"><h2>'+uiText("Saving your game","正在保存游戏")+'</h2><p class="flash-muted">'+uiText("Your results are being saved securely.","正在安全地保存你的游戏结果。")+'</p></section>';return;}
     if(state.game){renderGame(mount);return;}
@@ -453,7 +582,7 @@
     const malaySupportCount=translationLanguage==="ms"&&course!=="ms"?words(course).filter(word=>Boolean(word.definitionMs)).length:0;
     mount.innerHTML=`
       <div class="flash-home">
-        <section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, and you can move on as soon as you are ready.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，准备好时即可提前进入下一步。")}</p></div></section>
+        <section class="flash-banner"><div class="flash-banner-copy"><h2>${uiText("Flashcards","闪卡")}</h2><p>${uiText("Choose a recall mode and a 60- or 120-second challenge. Memory and answer windows adapt to your difficulty, with a consistent two-second transition between rounds.","选择回忆模式和 60 秒或 120 秒挑战。记忆与答题时间会根据难度调整，每轮之间固定间隔两秒。")}</p></div></section>
         ${malaySupportCount?`<p class="flash-muted">Malay support translations are available for ${malaySupportCount} cards in this course. Only translated cards are included in Malay recall games.</p>`:""}
         <section class="flash-section">
           <div class="flash-recall-heading"><div><h2>${uiText("Choose your Flash Recall","选择闪卡回忆模式")}</h2><p class="flash-muted">${uiText("Four ways to strengthen your memory.","通过四种方式强化记忆。")}</p></div><div class="flash-duration-controls" role="group" aria-label="${uiText("Challenge duration","挑战时长")}"><span class="flash-duration-label">${uiText("Duration","时长")}</span><button type="button" class="flash-duration-pill" data-action="set-duration" data-value="60" aria-pressed="${state.duration===60}">60s</button><button type="button" class="flash-duration-pill" data-action="set-duration" data-value="120" aria-pressed="${state.duration===120}">120s</button></div></div>
@@ -473,13 +602,9 @@
           <p class="flash-muted">${uiText("Daily games: ","每日游戏：")}<strong>${allowance.used_count}</strong>/${allowance.daily_limit} ${uiText("used","已使用")} · <strong>${allowance.remaining}</strong> ${uiText("remaining","剩余")}</p>
         </section>
         <section class="flash-section"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>${uiText("Review weak memory","复习薄弱记忆")}</h2><p class="flash-muted">${uiText("Revisit answers you missed in previous games.","重新复习之前答错的内容。")}</p></div><button class="flash-primary" data-action="open-review">${uiText("Review weak memory","复习薄弱记忆")} (${weakItems.length})</button></div></section>
-        <section class="flash-section"><h2>${uiText("Recent games","最近的游戏")}</h2>
-          ${state.data.history?.length?'<div class="flash-card-list">'+state.data.history.slice(state.historyPage*10,state.historyPage*10+10).map(g=>`<div class="flash-card-row"><div><strong>${escapeHtml(modeLabel(g.mode))} · ${escapeHtml(difficultyLabel(g.difficulty))}</strong><small>${escapeHtml(learningCourseLabel(g.learning_language_code||"en"))} · ${g.correct_count}/${g.words_seen} ${uiText("correct","答对")} · ${escapeHtml(g.completed_at||"")}</small></div><button class="flash-secondary" data-action="review-game" data-value="${g.id}">${uiText("Review game","复习游戏")}</button></div>`).join("")+'</div>'+(state.data.history.length>10?'<div class="flash-history-pagination">'+(state.historyPage>0?'<button class="flash-secondary" data-action="history-prev">'+uiText("Previous page","上一页")+'</button>':'')+(state.historyPage*10+10<state.data.history.length?'<button class="flash-secondary" data-action="history-next">'+uiText("Next page","下一页")+'</button>':'')+'</div>':''):'<p class="flash-muted">'+uiText("Your completed games and scores will appear here.","已完成的游戏和分数会显示在这里。")+'</p>'}
-        </section>
+        
         <p id="flashNotice" class="flash-muted" role="status" aria-live="polite">${escapeHtml(state.notice)}</p>
       </div>`;
-    const banner=mount.querySelector(".flash-banner");
-    if(state.helpButton&&banner&&!banner.contains(state.helpButton))banner.appendChild(state.helpButton);
   }
   function renderCollectionCards(id){
     const cards=state.data.cards.filter(c=>c.collection_id===id).sort((a,b)=>(Number(a.position)||0)-(Number(b.position)||0)||String(a.created_at||"").localeCompare(String(b.created_at||"")));
@@ -664,9 +789,11 @@
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
     const activeModeLabel=modeLabel(state.mode),activeDifficulty=difficultyLabel(state.difficulty);
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
+    
     const translationHint=round?.mode==="sentence"&&round.translationHint?'<p id="flashTranslationHint" class="flash-translation-hint"><span>'+ (activeTranslationLanguage==="ms"?"Terjemahan Bahasa Melayu:":"中文释义：") +'</span>'+escapeHtml(round.translationHint)+'</p>':"";
     mount.innerHTML=`<section class="flash-game">
-      <div class="flash-game-top"><span class="flash-pill">${activeModeLabel} · ${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
+      <header class="flash-game-mode-heading"><h2 id="flashGameModeTitle">${activeModeLabel}</h2><p>${escapeHtml(modeDescription(state.mode))}</p></header>
+      <div class="flash-game-top"><span class="flash-pill">${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
       
       <div class="flash-memory" id="flashMemory">${escapeHtml(round?.memory||uiText("Get ready","准备开始"))}</div>${translationHint}
       <div id="flashMemoryOverlay" class="flash-memory-overlay" ${state.phase==="answer"?"":"hidden"}>${uiText("Pick your answers","请选择答案")}</div>
@@ -675,7 +802,7 @@
       <div class="flash-options" id="flashOptions">${(round?.options||["","","",""]).map((o,i)=>`<button class="flash-option ${state.phase==="memory"?"is-hidden":""}" data-action="answer" data-index="${i}" ${state.phase!=="answer"?"disabled":""}>${state.phase==="memory"?uiText("Hidden answer","隐藏答案"):escapeHtml(o)}</button>`).join("")}</div>
       <p id="flashPhaseLabel" class="flash-game-status">${state.phase==="memory"?uiText("Memorise the card","请记住卡片内容"):state.phase==="answer"?uiText("Pick your answers","请选择答案"):uiText("Round feedback","本轮反馈")}</p>
       <div class="flash-stats"><div class="flash-stat"><strong>${state.results.length}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>r.correct).length}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>!r.correct).length}</strong><span>${uiText("Incorrect","错误")}</span></div></div>
-      <button class="flash-secondary" data-action="leave-game">${uiText("Leave game","退出游戏")}</button>
+      <button class="flash-secondary flash-leave-button" data-action="leave-game">${uiText("Leave Game","离开游戏")}</button>
     </section>`;
   }
   function tickGame(){
@@ -707,28 +834,39 @@
     label.textContent="Terjemahan Bahasa Melayu:";
     hint.replaceChildren(label,document.createTextNode(text));
   }
-  function showMemory(){
-    if(!state.game)return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
-    try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
-    updateTranslationHint();
-    const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
-    if(!state.round){
-      state.phase="exhausted";state.phaseStartedAt=Date.now();state.phaseDuration=1;
-      const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}
-      if(memory){memory.classList.remove("is-blurred");memory.textContent=uiText("All unique questions completed","已完成所有不重复题目");}
-      if(overlay)overlay.hidden=true;
-      if(label)label.textContent=uiText("You have completed every unique question in this card set. Your results will appear when the challenge ends.","你已完成此卡片范围内所有不重复题目。挑战结束后将显示成绩。");
-      if(question)question.textContent="";
-      if(options)options.innerHTML="";
-      return;
+  async function playRoundTransition(updateRound){
+    const game=root.querySelector(".flash-game");if(!game){updateRound();state.roundTransitionDeadline=null;return;}
+    const deadline=Number.isFinite(state.roundTransitionDeadline)?state.roundTransitionDeadline:Date.now()+ROUND_GAP_MS;
+    const overlay=document.createElement("div");overlay.className="flash-round-transition";
+    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
+    const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+    try{
+      const entranceDuration=Math.min(ROUND_TRANSITION_IN_MS,Math.max(0,deadline-Date.now()));
+      if(typeof overlay.animate==="function"&&entranceDuration>0){const entrance=overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:entranceDuration,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});entrance.finished.catch(()=>{});}
+      await delay(Math.max(0,deadline-Date.now())>0?Math.min(entranceDuration,Math.max(0,deadline-Date.now())):0);
+      if(!state.game||state.ending)return;updateRound();
+      const exitDuration=Math.min(ROUND_TRANSITION_OUT_MS,Math.max(0,deadline-Date.now()));
+      if(typeof overlay.animate==="function"&&exitDuration>0){const exit=overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:exitDuration,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"});exit.finished.catch(()=>{});}
+      await delay(Math.max(0,deadline-Date.now()));
+    }finally{
+      overlay.remove();
+      if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
-    state.roundRecorded=false;state.phase="memory";state.phaseStartedAt=Date.now();state.phaseDuration=state.memory*1000;
-    if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}
-    if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
-    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
-    if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
-    if(question)question.textContent=state.round.prompt;
-    state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+  }
+  async function showMemory(){
+    if(!state.game)return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
+    const prepareRound=()=>{
+      try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
+      updateTranslationHint();
+      const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
+      if(!state.round){state.phase="exhausted";state.phaseStartedAt=Date.now();state.phaseDuration=1;const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}if(memory){memory.classList.remove("is-blurred");memory.textContent=uiText("All unique questions completed","已完成所有不重复题目");}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("You have completed every unique question in this card set. Your results will appear when the challenge ends.","你已完成此卡片范围内所有不重复题目。挑战结束后将显示成绩。");if(question)question.textContent="";if(options)options.innerHTML="";return;}
+      state.roundRecorded=false;state.phase="memory";state.phaseStartedAt=Date.now();state.phaseDuration=state.memory*1000;
+      if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
+      const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
+      if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
+      if(question)question.textContent=state.round.prompt;state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+    };
+    if(state.results.length>0){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
   function showAnswers(){
     if(!state.game)return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
@@ -770,15 +908,16 @@
     const limits=timingFor(state.mode,state.difficulty);
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
-    state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=3000;
-    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Next","下一题");}
+    state.roundTransitionDeadline=Date.now()+ROUND_GAP_MS;
+    state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;
+    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
     if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;
     if(label)label.textContent=unanswered?uiText("Time expired","答题时间已结束"):correct?uiText("Correct!","回答正确！"):uiText("Not quite","再试一次");
     if(question)question.textContent=uiText("Correct answer: ","正确答案：")+state.round.correct;
     if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option ${o===state.round.correct?"is-correct":i===state.selectedAnswerIndex?"is-wrong":""}" disabled>${escapeHtml(o)}</button>`).join("");
     const stats=root.querySelectorAll(".flash-stat strong");if(stats.length===3){stats[0].textContent=state.results.length;stats[1].textContent=state.results.filter(r=>r.correct).length;stats[2].textContent=state.results.filter(r=>!r.correct).length;}
-    state.selectedAnswerIndex=undefined;state.phaseTimer=setTimeout(showMemory,3000);
+    state.selectedAnswerIndex=undefined;state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS);
   }
   async function startGame(){
     if(state.starting)return;
@@ -786,6 +925,7 @@
     state.starting=true;
     const startButton=$("#flashcardsApp [data-action='start-game']");
     if(startButton)startButton.disabled=true;
+    window.SwiftDictionaryGames?.showSessionLoading?.("Flashcards");
     try{
       // Resolve queued course/translation preference writes before building the
       // deck. Otherwise a rapid language switch can create a session in the new
@@ -812,17 +952,19 @@
       const {data,error}=await supabaseClient.rpc("start_my_flashcard_game",{p_mode:state.mode,p_difficulty:state.difficulty,p_duration_seconds:state.duration});
       if(error)throw error;
       state.game={id:data.session_id,startedAt:Date.now(),learningLanguage:data.learning_language_code||course,translationLanguage:data.translation_language_code||translationLanguage,durationSeconds:Number(data.duration_seconds)||state.duration};
-      state.results=[];state.roundIndex=0;
+      window.SwiftDictionaryGames?.enterFlashcardsGamePage?.();
+      state.results=[];state.roundIndex=0;state.roundTransitionDeadline=null;
       const schedule=timingFor(state.mode,state.difficulty);
       Object.assign(state,{memory:schedule.memory,answer:schedule.answer});
       render();tickGame();showMemory();
     }catch(error){state.deck=null;throw error;}
-    finally{state.starting=false;if(startButton?.isConnected)startButton.disabled=false;}
+    finally{state.starting=false;if(startButton?.isConnected)startButton.disabled=false;window.SwiftDictionaryGames?.hideSessionLoading?.();}
   }
   function finishGame(){
     if(!state.game||state.finishing||state.ending)return;
     state.ending=true;clearTimers();
     if(state.round&&!state.roundRecorded){pushRoundResult(false,true,null);}
+    overlayRoot.hidden=false;
     overlayRoot.innerHTML='<div class="flash-times-up-backdrop" role="status" aria-live="assertive"><div class="flash-times-up-text">'+uiText("Time's Up!","时间到！")+'</div></div>';
     setTimeout(()=>saveGameResults(),2000);
   }
@@ -855,29 +997,51 @@
     }
   }
 
+  async function abandonActiveGame({notice=true}={}){
+    if(!state.game||state.finishing)return false;
+    const game=state.game;
+    clearTimers();
+    state.game=null;state.finishing=true;state.ending=false;state.round=null;state.phase="idle";state.roundTransitionDeadline=null;state.notice="";
+    state.roundRecorded=false;state.results=[];state.roundIndex=0;state.phaseEnds=0;state.selectedAnswerIndex=undefined;
+    render();
+    try{
+      const {error}=await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:game.id});
+      if(error)throw error;
+      if(notice)state.notice="Game left. No daily allowance was used.";
+      return true;
+    }finally{
+      state.finishing=false;
+      await loadData();
+    }
+  }
   async function saveGameResults(){
     if(!state.game||state.finishing)return;
     const game=state.game;state.game=null;state.finishing=true;render();
     try{
       const {data,error}=await supabaseClient.rpc("complete_my_flashcard_game",{p_session_id:game.id,p_results:state.results});if(error)throw error;
-      state.lastResult=data;state.finishing=false;await loadData();
-      // The completed result/review must not depend on the optional allowance
-      // reset-time lookup. A slow preferences read previously blocked the
-      // result modal and made a successfully completed game appear to hang.
+      state.lastResult=data;state.finishing=false;state.ending=true;
+      // Result UI is authoritative; never let an optional history refresh keep Time's Up mounted.
       showResultPrompt();
+      window.dispatchEvent(new CustomEvent("swift-games-history-updated",{detail:{game:"flashcard",sessionId:game.id}}));
+      void loadData().catch(()=>{});
       void notifyFlashcardAllowanceExhausted().catch(()=>{});
-    }catch(error){state.notice="The game result could not be saved: "+error.message;try{await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:game.id});}catch(_){}state.finishing=false;await loadData();}
+    }catch(error){
+      state.game=game;state.finishing=false;state.ending=true;overlayRoot.hidden=false;
+      overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="alertdialog" aria-modal="true" aria-labelledby="flashSaveErrorTitle"><h2 id="flashSaveErrorTitle">'+uiText("Your results could not be saved","无法保存本次结果")+'</h2><p class="flash-muted">'+escapeHtml(error.message||uiText("Please retry saving this game.","请重试保存本次游戏。"))+'</p><div class="flash-modal-actions"><button class="flash-primary" data-action="retry-save-results">'+uiText("Retry saving","重试保存")+'</button><button class="flash-close-button" data-action="close-result">'+uiText("Return to Games","返回游戏")+'</button></div></section></div>';
+    }
   }
   function showResultPrompt(){
-    const mount=overlayRoot;if(!mount)return;
+    const mount=overlayRoot;if(!mount)return;mount.hidden=false;
     const r=state.lastResult||{},attempted=Number(r.words_seen)||state.results.length,correct=Number(r.correct_count)||state.results.filter(x=>x.correct).length,incorrect=Number(r.incorrect_count)||state.results.filter(x=>!x.correct).length,accuracy=attempted?Math.round(correct/attempted*100):0;
-    mount.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="dialog" aria-modal="true" aria-labelledby="flashResultTitle"><h2 id="flashResultTitle">${uiText("Your game results","本次游戏结果")}</h2><p class="flash-muted">${uiText("Your "+state.duration+"-second Flash Recall summary.","本次"+state.duration+"秒限时回忆挑战总结。")}</p><div class="flash-accuracy-hero"><strong>${accuracy}%</strong><span>${uiText("Accuracy","正确率")}</span></div><div class="flash-stats"><div class="flash-stat"><strong>${attempted}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${correct}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${incorrect}</strong><span>${uiText("Incorrect","错误")}</span></div></div><p class="flash-muted">${uiText("Unanswered: ","未作答：")}${Number(r.unanswered_count)||0}</p><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-result"><span aria-hidden="true">×</span> ${uiText("Close","关闭")}</button></div></section></div>`;
+    const closeLabel=isGamesContext()?uiText("Return to Games","返回游戏"):uiText("Close","关闭");
+    mount.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-result-modal" role="dialog" aria-modal="true" aria-labelledby="flashResultTitle"><h2 id="flashResultTitle">${uiText("Your game results","本次游戏结果")}</h2><p class="flash-muted">${uiText("Your "+state.duration+"-second Flash Recall summary.","本次"+state.duration+"秒限时回忆挑战总结。")}</p><div class="flash-accuracy-hero"><strong>${accuracy}%</strong><span>${uiText("Accuracy","正确率")}</span></div><div class="flash-stats"><div class="flash-stat"><strong>${attempted}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${correct}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${incorrect}</strong><span>${uiText("Incorrect","错误")}</span></div></div><p class="flash-muted">${uiText("Unanswered: ","未作答：")}${Number(r.unanswered_count)||0}</p><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-result"><span aria-hidden="true">×</span> ${closeLabel}</button></div></section></div>`;
   }
   function openSetupPrompt(mode){
     if(currentUser&&Number(state.data?.allowance?.remaining)<=0){notifyFlashcardAllowanceExhausted();return;}
     const supportedModes=adapterFor(course)?.flashcardModes||[];
     if(!supportedModes.includes(mode))mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     state.mode=mode;const overlay=overlayRoot;if(!overlay)return;
+    overlay.hidden=false;
     const chinese=isChineseLanguage(course);
     const excludeVocabulary=chinese&&(
       mode==="definition"||mode==="sentence"||
@@ -902,9 +1066,10 @@
     const modeNote=chinese&&excludeVocabulary
       ?uiText("Multi-character vocabulary cards are not included in this recall mode yet. Choose All eligible cards, Characters or Useful expressions.","多字词汇卡片目前尚未支持此回忆模式。请选择所有符合条件的卡片、汉字或常用表达。")
       :"";
-    overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal" role="dialog" aria-modal="true" aria-labelledby="flashSetupTitle"><h2 id="flashSetupTitle">${modeLabel(mode)}</h2><p class="flash-muted">${uiText("Your selected challenge duration is shown beside the recall modes. Memory and answer windows become shorter after every round, including incorrect answers and timeouts.","挑战时长已在回忆模式旁显示。每完成一轮后，记忆和答题时间都会缩短，包括答错或超时。")}</p><div class="flash-modal-grid"><label>${uiText("Difficulty","难度")}<select id="flashDifficulty"><option value="beginner">${difficultyLabel("beginner")}</option><option value="intermediate">${difficultyLabel("intermediate")}</option><option value="advanced">${difficultyLabel("advanced")}</option></select></label><label>${uiText("Card set","卡片范围")}<select id="flashGameCollection">${sets.map(([v,l])=>`<option value="${v}" ${state.cardSet===v?"selected":""}>${l}</option>`).join("")}</select></label></div>${modeNote?`<p class="flash-muted">${modeNote}</p>`:""}<p class="flash-muted">${uiText("Beginner starts with longer memory and answer windows. Intermediate and Advanced reduce the time more quickly.","初级提供较长的记忆和答题时间；中级和高级的时间缩短速度更快。")}</p><div class="flash-modal-actions"><button class="flash-secondary" data-action="close-overlay">${uiText("Cancel","取消")}</button><button class="flash-primary" data-action="begin-game">${uiText("Begin","开始")}</button></div></section></div>`;
+    overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-setup-modal" role="dialog" aria-modal="true" aria-labelledby="flashSetupTitle"><header class="flash-modal-heading"><div><h2 id="flashSetupTitle">${modeLabel(mode)}</h2><p class="flash-muted flash-modal-description">${escapeHtml(modeDescription(mode))}</p></div><button type="button" class="flash-modal-close-top" data-action="close-overlay" aria-label="Close">×</button></header><p class="flash-muted">${uiText("Memory and answer windows become shorter after every round, including incorrect answers and timeouts.","每完成一轮后，记忆和答题时间都会缩短，包括答错或超时。")}</p><div class="flash-modal-grid"><label>${uiText("Difficulty","难度")}<select id="flashDifficulty"><option value="beginner">${difficultyLabel("beginner")}</option><option value="intermediate">${difficultyLabel("intermediate")}</option><option value="advanced">${difficultyLabel("advanced")}</option></select></label><label>${uiText("Card set","卡片范围")}<select id="flashGameCollection">${sets.map(([v,l])=>`<option value="${v}" ${state.cardSet===v?"selected":""}>${l}</option>`).join("")}</select></label></div>${modeNote?`<p class="flash-muted">${modeNote}</p>`:""}<p class="flash-muted">${uiText("Beginner starts with longer memory and answer windows. Intermediate and Advanced reduce the time more quickly.","初级提供较长的记忆和答题时间；中级和高级的时间缩短速度更快。")}</p><div class="flash-modal-actions"><button class="flash-secondary" data-action="close-overlay">${uiText("Cancel","取消")}</button><button class="flash-primary" data-action="begin-game">${uiText("Begin","开始")}</button></div></section></div>`;
   }
   function openReviewPrompt(){
+    overlayRoot.hidden=false;
     state.reviewMode="word";state.reviewSelected=null;state.reviewListLimit=40;state.reviewNotice="";renderReviewPrompt();
   }
   let reviewCustomCardsReference=null;
@@ -958,25 +1123,39 @@
     return reviewItemsByModeCache.get(mode)||[];
   }
   const reviewDetailCache=new Map();
-  function renderReviewDetail(){
+  let reviewDetailRequestToken=0;
+  async function renderReviewDetail(){
     const panel=overlayRoot?.querySelector("#flashReviewDetail");
     if(!panel)return;
+    const requestToken=++reviewDetailRequestToken;
     const selected=reviewItemsForMode(state.reviewMode).find(item=>item.card_key===state.reviewSelected);
-    const cacheKey=selected?String(selected.card_key)+"|"+translationLanguage:null;
-    let card=cacheKey&&reviewDetailCache.has(cacheKey)?reviewDetailCache.get(cacheKey):(selected?resolveWeakReviewCard(selected.card_key):null);
-    if(card&&cacheKey&&!reviewDetailCache.has(cacheKey)){
-      const cardLanguage=card.course||"en";
-      // Enrich only the card the learner opened, then retain it for subsequent
-      // selections. This avoids repeating translation fallback work on every
-      // visit to the same Weak Memory detail.
-      if(translationLanguage==="ms"&&cardLanguage!=="ms")card=addMalayFlashcardSupport([card],cardLanguage,{allowDictionaryFallback:false})[0];
+    if(!selected){panel.innerHTML='<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';panel.hidden=false;panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";return;}
+    const selectedKey=String(selected.card_key||"");
+    const languageMatch=selectedKey.match(/^dict:([a-z]{2,3}):/);
+    const cardLanguage=languageMatch?languageMatch[1]:(selectedKey.startsWith("dict:")?"en":course||"en");
+    const selectedTranslation=translationLanguage||"en";
+    if(languageMatch){
+      panel.innerHTML='<p class="flash-muted" role="status">'+uiText("Loading description…","正在加载释义…")+'</p>';
+      try{await window.SwiftDictionaryContentLoader?.ensure?.(cardLanguage,"flashcards",selectedTranslation);}
+      catch(error){if(requestToken===reviewDetailRequestToken&&state.reviewSelected===selectedKey)panel.innerHTML='<p class="flash-muted" role="status">'+escapeHtml(error.message||uiText("This card description could not be loaded.","无法加载此卡片释义。"))+'</p>';return;}
+      if(requestToken!==reviewDetailRequestToken||state.reviewSelected!==selectedKey||selectedTranslation!==(translationLanguage||"en"))return;
+    }
+    const cacheKey=selectedKey+"|"+selectedTranslation+"|"+cardLanguage;
+    let card=reviewDetailCache.has(cacheKey)?reviewDetailCache.get(cacheKey):resolveWeakReviewCard(selectedKey);
+    if(card&&!reviewDetailCache.has(cacheKey)){
+      const sourceLanguage=card.course||cardLanguage;
+      if(selectedTranslation==="ms"&&sourceLanguage!=="ms")card=addMalayFlashcardSupport([card],sourceLanguage,{allowDictionaryFallback:false})[0];
       reviewDetailCache.set(cacheKey,card);
     }
+    if(requestToken!==reviewDetailRequestToken||state.reviewSelected!==selectedKey)return;
+    const description=card?weakMemoryDescription(card):"";
     panel.innerHTML=card
-      ? `<div class="flash-review-detail"><h3>${escapeHtml(card.word)}</h3><p>${escapeHtml(translationFor(card))}</p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
-      : '<p class="flash-muted">'+uiText("Select an answer to review its meaning and example.","选择答案以查看释义和例句。复习不会开始游戏，也不会消耗每日次数。")+'</p>';
+      ? `<div class="flash-review-detail" role="region" aria-label="${uiText("Selected card description","所选卡片释义")}"><h3>${escapeHtml(card.word||selectedKey)}</h3><p class="flash-review-description"><strong>${uiText("Description","释义")}: </strong><span>${escapeHtml(description||uiText("No description is available for this card yet.","此卡片暂时没有可用的释义。"))}</span></p>${card.examples?.[0]?`<p><em>${escapeHtml(card.examples[0])}</em></p>`:""}</div>`
+      : '<p class="flash-muted">'+uiText("The selected card could not be found in its course dictionary.","无法在所属课程词典中找到所选卡片。")+'</p>';
+    panel.hidden=false;panel.style.display="block";panel.style.visibility="visible";panel.style.opacity="1";
   }
   function openReviewPrompt(){
+    overlayRoot.hidden=false;
     state.reviewMode="word";state.reviewSelected=null;state.reviewListLimit=40;state.reviewNotice="";renderReviewPrompt();
   }
   function renderReviewPrompt(){
@@ -998,7 +1177,7 @@
       const label=dictionaryKey?key.slice(dictionaryKey[0].length):(customIndex?.get(key)?.front_text||key);
       return `<div class="flash-review-item"><button class="flash-review-entry" data-action="review-detail" data-value="${escapeHtml(item.card_key)}" aria-pressed="${item.card_key===state.reviewSelected}">${escapeHtml(label)}</button><button type="button" class="flash-review-dismiss" data-action="dismiss-review-item" data-card-key="${escapeHtml(item.card_key)}" data-mode="${escapeHtml(item.mode)}" aria-label="${escapeHtml(removeLabel)}" title="${escapeHtml(removeLabel)}"><span aria-hidden="true">×</span></button></div>`;
     }).join("");
-    overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-review-modal" role="dialog" aria-modal="true" aria-labelledby="flashReviewTitle"><div class="flash-modal-heading"><h2 id="flashReviewTitle">${uiText("Review weak memory","复习薄弱记忆")}</h2><button type="button" class="flash-modal-close-top" data-action="close-overlay" aria-label="Close">×</button></div>${notice}<div class="flash-review-tabs">${Object.entries(labels).map(([id,label])=>`<button class="flash-review-tab" data-action="review-tab" data-value="${id}" aria-selected="${state.reviewMode===id}">${label}${uiText(" Recall","回忆")}</button>`).join("")}</div><div class="flash-review-layout"><div class="flash-review-list">${items.length?listMarkup+more:'<p class="flash-muted">'+uiText("No incorrect answers in this recall mode yet.","此回忆模式目前没有答错记录。")+'</p>'}</div><div id="flashReviewDetail"></div></div><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-overlay"><span aria-hidden="true">×</span> ${uiText("Close","关闭")}</button></div></section></div>`;
+    overlay.innerHTML=`<div class="flash-modal-backdrop"><section class="flash-modal flash-review-modal" role="dialog" aria-modal="true" aria-labelledby="flashReviewTitle"><div class="flash-modal-heading"><div><p class="flash-modal-kicker">FLASHCARDS · REVIEW</p><h2 id="flashReviewTitle">${uiText("Review Weak Memory","复习薄弱记忆")}</h2><p class="flash-muted flash-modal-description" style="display:block!important;visibility:visible!important;opacity:1!important">${uiText("Revisit words and expressions you missed in previous Flashcards games. Select an item to see its meaning and example.","重新复习之前游戏中答错的单词和表达。选择项目即可查看释义和例句。")}</p></div><button type="button" class="flash-modal-close-top" data-action="close-review" aria-label="Close">×</button></div>${notice}<div class="flash-review-tabs">${Object.entries(labels).map(([id,label])=>`<button class="flash-review-tab" data-action="review-tab" data-value="${id}" aria-selected="${state.reviewMode===id}">${label}${uiText(" Recall","回忆")}</button>`).join("")}</div><div class="flash-review-layout"><div class="flash-review-list">${items.length?listMarkup+more:'<p class="flash-muted">'+uiText("No incorrect answers in this recall mode yet.","此回忆模式目前没有答错记录。")+'</p>'}</div><div id="flashReviewDetail"></div></div><div class="flash-modal-actions"><button class="flash-close-button" data-action="close-review"><span aria-hidden="true">×</span> ${uiText("Close","关闭")}</button></div></section></div>`;
     const list=overlay.querySelector(".flash-review-list"),detailPanel=overlay.querySelector("#flashReviewDetail");
     if(list)list.scrollTop=previousListScroll;
     if(detailPanel)detailPanel.scrollTop=previousDetailScroll;
@@ -1007,6 +1186,7 @@
   async function openGameReview(sessionId){
     if(!currentUser||!sessionId)return;
     closeOverlay();
+    overlayRoot.hidden=false;
     overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal"><h2>'+uiText("Loading game review","正在加载游戏复习")+'</h2></section></div>';
     const {data,error}=await supabaseClient.rpc("get_my_flashcard_game_review",{p_session_id:sessionId});
     if(error){state.notice=uiText("Game review could not be loaded: ","无法加载游戏复习：")+error.message;closeOverlay();render();return;}
@@ -1041,7 +1221,7 @@
         return '<article class="flash-review-card"><div class="flash-review-card-head"><strong>#'+item.position+' · '+escapeHtml(modeLabel(item.recall_mode))+'</strong><span>'+resultStatus+'</span></div><h3>'+escapeHtml(card.word||"")+'</h3>'+(card.pinyin?'<p>'+escapeHtml(card.pinyin)+'</p>':"")+'<p>'+escapeHtml(item.prompt||"")+'</p>'+(translation?'<p class="flash-muted">'+escapeHtml(translation)+'</p>':"")+'<ol>'+options+'</ol>'+(card.example?'<p><em>'+escapeHtml(card.example)+'</em></p>':"")+'</article>';
       }).join("");
     }
-    overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal flash-game-review-modal" role="dialog" aria-modal="true" aria-labelledby="flashGameReviewTitle"><div class="flash-modal-heading"><h2 id="flashGameReviewTitle">'+title+'</h2><button type="button" class="flash-modal-close-top" data-action="close-overlay" aria-label="Close">×</button></div><p class="flash-muted">'+escapeHtml(difficultyLabel(data.difficulty))+' · '+escapeHtml(modeLabel(data.mode))+' · '+Number(data.correct_count||0)+'/'+Number(data.words_seen||0)+' '+uiText("correct","答对")+'</p>'+content+'<div class="flash-modal-actions"><button class="flash-close-button" data-action="close-overlay">'+uiText("Close","关闭")+'</button></div></section></div>';
+    overlayRoot.innerHTML='<div class="flash-modal-backdrop"><section class="flash-modal flash-game-review-modal" role="dialog" aria-modal="true" aria-labelledby="flashGameReviewTitle"><div class="flash-modal-heading"><h2 id="flashGameReviewTitle">'+title+'</h2><button type="button" class="flash-modal-close-top" data-action="close-review" aria-label="Close">×</button></div><p class="flash-muted">'+escapeHtml(difficultyLabel(data.difficulty))+' · '+escapeHtml(modeLabel(data.mode))+' · '+Number(data.correct_count||0)+'/'+Number(data.words_seen||0)+' '+uiText("correct","答对")+'</p>'+content+'<div class="flash-modal-actions"><button class="flash-close-button" data-action="close-review">'+uiText("Close","关闭")+'</button></div></section></div>';
   }
   async function loadData(){
     if(!currentUser||!supabaseClient)return;
@@ -1070,7 +1250,8 @@
     await loadData();
   }
   function notice(message){state.notice=message;const n=$("#flashNotice");if(n)n.textContent=message;}
-  function closeOverlay(){if(overlayRoot)overlayRoot.innerHTML="";state.reviewSession=null;}
+  function isGamesContext(){const back=document.getElementById("flashcardsBackToGames");return document.body.classList.contains("games-flashcards-active")||Boolean(back&&!back.hidden);}
+  function closeOverlay(){reviewDetailRequestToken++;if(overlayRoot){overlayRoot.innerHTML="";overlayRoot.hidden=true;}state.reviewSession=null;document.body.classList.remove("dashboard-flashcards-active");}
   async function handleClick(event){
     const button=event.target.closest("[data-action]");if(!button)return;
     const action=button.dataset.action,value=button.dataset.value;
@@ -1079,7 +1260,17 @@
       if(action==="open-setup"){openSetupPrompt(button.dataset.mode);return;}
       if(action==="set-duration"){state.duration=Number(value)===120?120:60;render();return;}
       if(action==="close-overlay"){closeOverlay();return;}
-      if(action==="close-result"){closeOverlay();state.lastResult=null;state.results=[];render();return;}
+      if(action==="close-review"){
+        const returnToGames=isGamesContext();closeOverlay();
+        if(returnToGames)await window.SwiftDictionaryGames?.returnToGames?.();
+        return;
+      }
+      if(action==="retry-save-results"){await saveGameResults();return;}
+      if(action==="close-result"){
+        const returnToGames=isGamesContext();closeOverlay();state.lastResult=null;state.results=[];state.ending=false;
+        if(returnToGames)await window.SwiftDictionaryGames?.returnToGames?.();else render();
+        return;
+      }
       if(action==="begin-game"){state.difficulty=overlayRoot.querySelector("#flashDifficulty").value;state.cardSet=overlayRoot.querySelector("#flashGameCollection").value;state.collectionId="all";state.weakOnly=false;state.weakKeys.clear();closeOverlay();await startGame();return;}
       if(action==="open-review"){openReviewPrompt();return;}
       if(action==="review-game"){await openGameReview(value);return;}
@@ -1098,7 +1289,7 @@
       if(action==="review-detail"){
         state.reviewSelected=value;
         overlayRoot.querySelectorAll(".flash-review-entry").forEach(entry=>entry.setAttribute("aria-pressed",String(entry.dataset.value===value)));
-        renderReviewDetail();
+        await renderReviewDetail();
         return;
       }
       if(action==="dismiss-review-item"){
@@ -1122,10 +1313,8 @@
         if(state.phase==="feedback"){clearTimeout(state.phaseTimer);state.phaseTimer=null;showMemory();return;}
       }
       if(action==="leave-game"){
-        if(!state.game)return;
-        clearTimers();const id=state.game.id;state.game=null;state.finishing=true;render();
-        try{const {error}=await supabaseClient.rpc("abandon_my_flashcard_game",{p_session_id:id});if(error)throw error;state.notice="Game left. No daily allowance was used.";}
-        finally{state.finishing=false;await loadData();}
+        if(window.SwiftDictionaryGames?.returnToGames)await window.SwiftDictionaryGames.returnToGames();
+        else await abandonActiveGame({notice:true});
         return;
       }
       if(action==="review-weak"){state.collectionId="all";state.weakOnly=true;state.weakKeys=new Set([value]);state.mode=value.startsWith("dict:")?"word":"definition";await startGame();return;}
@@ -1162,7 +1351,7 @@
     }
   }
   function attachForms(){
-    root.addEventListener("submit",async event=>{
+    document.body.addEventListener("submit",async event=>{
       if(event.target.id==="flashCollectionForm"){
         event.preventDefault();const name=new FormData(event.target).get("name");
         try{await collectionAction("create",null,name);notice("Collection created.");}catch(error){notice(error.message);}
@@ -1173,10 +1362,10 @@
         try{await cardAction("create",{card_type:"custom",front_text:form.get("front"),back_text:form.get("back"),example_text:form.get("example"),translation_text:form.get("translation")},selected.id);notice("Custom flashcard saved.");}catch(error){notice(error.message);}
       }
     });
-    root.addEventListener("change",event=>{
+    document.body.addEventListener("change",event=>{
       if(event.target.id==="flashManageCollection"){state.collectionId=event.target.value||"all";render();}
     });
-    root.addEventListener("input",event=>{if(event.target.id==="flashDictionarySearch")renderDictionarySearch(event.target.value);});
+    document.body.addEventListener("input",event=>{if(event.target.id==="flashDictionarySearch")renderDictionarySearch(event.target.value);});
   }
   async function addDictionaryWord(wordName){
     notice("Adding dictionary word...");
@@ -1191,8 +1380,7 @@
     target.innerHTML=found.map(w=>`<button type="button" data-add-word="${escapeHtml(w.word)}"><span><strong>${escapeHtml(w.word)}</strong><br><small>${escapeHtml(w.definition)}</small></span><span>＋</span></button>`).join("")||'<p class="flash-muted">No matching words found.</p>';
     target.querySelectorAll("[data-add-word]").forEach(button=>button.addEventListener("click",()=>addDictionaryWord(button.dataset.addWord)));
   }
-  root.addEventListener("click",handleClick);
-  overlayRoot.addEventListener("click",handleClick);
+  document.body.addEventListener("click",handleClick);
   attachForms();
   document.getElementById("flashDifficulty")?.addEventListener("change",e=>state.difficulty=e.target.value);
   window.__swiftFlashcardsAuthHydration=Promise.resolve();
@@ -1215,23 +1403,28 @@
       await window.SwiftDictionaryContentLoader?.ensure?.(languageCode,"flashcards",translationCode);
       flashcardSupportLookupCache.clear();
       flashcardCorrectionSetCache.clear();
+      reviewDetailCache.clear();
+      reviewDetailRequestToken++;
     } catch(error) {
       const status=byId("flashcardsStatus");
       if(status)status.textContent=error.message || "Games content could not be refreshed.";
       return;
     }
     if(state.game)return;
-    const supportedModes=adapterFor(course)?.flashcardModes||[];
+    const supportedModes=adapterFor(languageCode)?.flashcardModes||[];
     if(!supportedModes.includes(state.mode)){
       if(state.mode==="mixed"&&supportedModes.includes("translation"))state.mode="translation";
       else if(state.mode==="translation"&&supportedModes.includes("mixed"))state.mode="mixed";
       else state.mode=supportedModes.includes("mixed")?"mixed":supportedModes[0]||"word";
     }
-    // Do not warm indexes or fetch account data while the Games page is inactive.
-    if(location.hash!=="#flashcards")return;
-    warmWeakMemoryReviewIndex(course);
+    // The Games hub mounts the Flashcards app inside its own modal while the
+    // route remains the Games page. Treat that visible modal as an active
+    // Flashcards surface so course changes refresh its supported recall modes.
+    const flashcardsViewActive = location.hash === "#flashcards" || Boolean(document.querySelector(".games-flashcards-overlay"));
+    if(!flashcardsViewActive)return;
+    warmWeakMemoryReviewIndex(languageCode);
     if(currentUser&&!state.ready&&!state.loading){loadData();return;}
-    if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
+    if(overlayRoot.querySelector("#flashReviewTitle")){renderReviewPrompt();if(state.reviewSelected)void renderReviewDetail();}
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle")){render();openSetupPrompt(state.mode);}
     else render();
@@ -1281,11 +1474,12 @@
       return {memory:Math.max(t.memoryFloor,Number((memory-REDUCTION_STEP).toFixed(2))),answer:Math.max(t.answerFloor,Number((answer-REDUCTION_STEP).toFixed(2)))};
     }
   };
-  timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();openReviewPrompt();};
+  timerApi.openReviewFromDashboard=async()=>{if(!currentUser)return;if(!state.ready)await loadData();document.body.classList.add("dashboard-flashcards-active");openReviewPrompt();};
   timerApi.reviewGame=async(sessionId)=>{if(!currentUser)return;if(!state.ready)await loadData();await openGameReview(sessionId);};
+  timerApi.abandonActiveGame=async({silent=false}={})=>abandonActiveGame({notice:!silent});
   timerApi.refreshDashboardData=async()=>{if(currentUser)await loadData();};
   timerApi.deactivate=()=>{
-    overlayRoot.hidden=true;
+    closeOverlay();
     if(!state.game&&!state.finishing)$("#flashcardsApp")?.replaceChildren();
   };
   timerApi.activate=()=>{overlayRoot.hidden=false;};
@@ -1295,6 +1489,8 @@
     if(detail.feature==="flashcards"&&detail.translationLanguageCode==="ms"){
       flashcardSupportLookupCache.clear();
       flashcardCorrectionSetCache.clear();
+      reviewDetailCache.clear();
+      reviewDetailRequestToken++;
     }
     contentStatsCache=null;
   });
@@ -1303,7 +1499,7 @@
     flashcardSupportLookupCache.clear();
     flashcardCorrectionSetCache.clear();
     contentStatsCache=null;
-    if(overlayRoot.querySelector("#flashReviewTitle"))renderReviewPrompt();
+    if(overlayRoot.querySelector("#flashReviewTitle")){renderReviewPrompt();if(state.reviewSelected)void renderReviewDetail();}
     else if(overlayRoot.querySelector("#flashResultTitle"))showResultPrompt();
     else if(overlayRoot.querySelector("#flashSetupTitle"))openSetupPrompt(state.mode);
     else render();

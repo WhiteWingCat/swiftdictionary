@@ -1,0 +1,3310 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u33-et-zh-en-0.1",
+  "learning_language_code": "zh",
+  "translation_language_code": "en",
+  "notes": "First Chinese→English EducationTile draft batch. 96 EducationTile-original items plus 24 source-attributed approved Quiz reuse candidates. Chinese L items remove Han characters rather than pinyin letters. All items remain pending human review; no import or runtime use.",
+  "questions": [
+    {
+      "question_id": "et-zh-en-reuse-zh-en-b-common-actions-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "日常用餐时，把食物送入口中的动作通常用哪个动词？",
+      "prompt_translation": "Which verb describes taking food into your mouth during a meal?",
+      "explanation_learning": "“吃”表示进食。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-01",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "吃",
+          "translation_text": "To eat"
+        },
+        {
+          "id": "o2",
+          "learning_text": "喝",
+          "translation_text": "To drink"
+        },
+        {
+          "id": "o3",
+          "learning_text": "看",
+          "translation_text": "To look; read"
+        },
+        {
+          "id": "o4",
+          "learning_text": "听",
+          "translation_text": "To listen"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "吃 means to eat."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-b-common-actions-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "口渴时，把水或其他饮料送入口中的动作通常用哪个动词？",
+      "prompt_translation": "Which verb describes taking water or another beverage into your mouth?",
+      "explanation_learning": "“喝”用于饮用水或其他饮料。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-02",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "喝",
+          "translation_text": "To drink"
+        },
+        {
+          "id": "o2",
+          "learning_text": "吃",
+          "translation_text": "To eat"
+        },
+        {
+          "id": "o3",
+          "learning_text": "去",
+          "translation_text": "To go"
+        },
+        {
+          "id": "o4",
+          "learning_text": "来",
+          "translation_text": "To come"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "喝 is used for drinking water or other beverages."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-b-common-actions-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "从当前位置前往另一个地点，通常用哪个动词？",
+      "prompt_translation": "Which verb describes moving from your current place to another location?",
+      "explanation_learning": "“去”表示从当前位置前往别处。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-03",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "去",
+          "translation_text": "To go"
+        },
+        {
+          "id": "o2",
+          "learning_text": "来",
+          "translation_text": "To come"
+        },
+        {
+          "id": "o3",
+          "learning_text": "看",
+          "translation_text": "To look"
+        },
+        {
+          "id": "o4",
+          "learning_text": "说",
+          "translation_text": "To speak"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "去 means to go from the current location to another place."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-b-common-actions-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者正在饮用水？",
+      "prompt_translation": "Which sentence describes the speaker drinking water?",
+      "explanation_learning": "“我喝水”是表达饮水的自然句子。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-04",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我喝水",
+          "translation_text": "I drink water"
+        },
+        {
+          "id": "o2",
+          "learning_text": "我吃水",
+          "translation_text": "I eat water"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我看水",
+          "translation_text": "I look at water"
+        },
+        {
+          "id": "o4",
+          "learning_text": "我去水",
+          "translation_text": "I go water"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "我喝水 is the natural sentence for saying “I drink water”."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-i-comparisons-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种句型用于比较两个对象在同一性质上的程度差异？",
+      "prompt_translation": "Which sentence pattern compares the degree of the same quality between two subjects?",
+      "explanation_learning": "A比B + 形容词用于比较两者的程度。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-comparisons-01",
+      "source_revision": 2,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "A比B + 形容词",
+          "translation_text": "A is more ... than B"
+        },
+        {
+          "id": "o2",
+          "learning_text": "A跟B一样 + 形容词",
+          "translation_text": "A is as ... as B"
+        },
+        {
+          "id": "o3",
+          "learning_text": "A没有B + 名词",
+          "translation_text": "A does not have B"
+        },
+        {
+          "id": "o4",
+          "learning_text": "A在B + 形容词",
+          "translation_text": "A is at B"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "A比B + adjective compares the degree of a quality between two subjects."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-i-comparisons-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者的身高超过另一个人？",
+      "prompt_translation": "Which sentence compares the speaker's height with another person's and places the speaker higher?",
+      "explanation_learning": "“我比他高”表示说话者比对方高。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-comparisons-02",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我比他高",
+          "translation_text": "I am taller than him"
+        },
+        {
+          "id": "o2",
+          "learning_text": "我跟他一样高",
+          "translation_text": "I am as tall as him"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我没有他高",
+          "translation_text": "I am not as tall as him"
+        },
+        {
+          "id": "o4",
+          "learning_text": "他比我高",
+          "translation_text": "He is taller than me"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "我比他高 means the speaker is taller than the other person."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-extra-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个助词可用于说明说话者具备某项亲身经历？",
+      "prompt_translation": "Which particle indicates that someone has had a particular experience?",
+      "explanation_learning": "助词“过”可表示曾经有过某种经历。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-extra-01",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "过",
+          "translation_text": "marks prior experience"
+        },
+        {
+          "id": "o2",
+          "learning_text": "了",
+          "translation_text": "marks a completed change or action"
+        },
+        {
+          "id": "o3",
+          "learning_text": "着",
+          "translation_text": "marks an ongoing state"
+        },
+        {
+          "id": "o4",
+          "learning_text": "的",
+          "translation_text": "links a modifier to a noun"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "The particle 过 can indicate a past experience."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-extra-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话描述说话者每天早晨进行的运动习惯？",
+      "prompt_translation": "Which sentence describes a speaker's regular morning exercise routine?",
+      "explanation_learning": "时间表达通常放在动词短语之前；“我每天早上跑步”语序自然。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-extra-02",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我每天早上跑步。",
+          "translation_text": "I go running every morning."
+        },
+        {
+          "id": "o2",
+          "learning_text": "我跑步每天早上。",
+          "translation_text": "Every day I run morning (incorrect word order)."
+        },
+        {
+          "id": "o3",
+          "learning_text": "每天我跑步早上。",
+          "translation_text": "Every day I run in the morning (time phrase placed unnaturally)."
+        },
+        {
+          "id": "o4",
+          "learning_text": "我早上跑步每天。",
+          "translation_text": "I morning run every day (incorrect word order)."
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "Time expressions commonly appear before the verb phrase; 我每天早上跑步 has natural word order."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "下面哪句话使用“把”字句来说明如何处理一个物品？",
+      "prompt_translation": "Which sentence uses 把 to show how an object is handled?",
+      "explanation_learning": "“把”字句把受处置的对象提前，并说明对它采取的动作。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-complex-sentences-01",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "请把门关上",
+          "translation_text": "Please close the door"
+        },
+        {
+          "id": "o2",
+          "learning_text": "门在这里",
+          "translation_text": "The door is here"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我看见门",
+          "translation_text": "I see the door"
+        },
+        {
+          "id": "o4",
+          "learning_text": "门很大",
+          "translation_text": "The door is big"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "A 把 construction places the affected object before the verb and describes the action performed on it."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“被”字句中的“被”主要起什么作用？",
+      "prompt_translation": "What is the main function of 被 in a 被 sentence?",
+      "explanation_learning": "“被”常用于引出施事者或构成被动表达。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-complex-sentences-02",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "表示被动",
+          "translation_text": "To mark that the subject receives an action"
+        },
+        {
+          "id": "o2",
+          "learning_text": "表示所属",
+          "translation_text": "To mark possession"
+        },
+        {
+          "id": "o3",
+          "learning_text": "构成是非问句",
+          "translation_text": "To form a yes/no question"
+        },
+        {
+          "id": "o4",
+          "learning_text": "表示比较",
+          "translation_text": "To mark a comparison"
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "被 commonly introduces the agent or forms a passive construction."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种句型表达一个必要条件与其后果之间的关系？",
+      "prompt_translation": "Which pattern means “Only if... can...”? ",
+      "explanation_learning": "“只有……才……”表示后项成立需要满足前项条件。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-complex-sentences-03",
+      "source_revision": 3,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "只有……才……",
+          "translation_text": "Only if... then..."
+        },
+        {
+          "id": "o2",
+          "learning_text": "无论……都……",
+          "translation_text": "No matter... all..."
+        },
+        {
+          "id": "o3",
+          "learning_text": "既然……就……",
+          "translation_text": "Since... then..."
+        },
+        {
+          "id": "o4",
+          "learning_text": "虽然……但是……",
+          "translation_text": "Although... however..."
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "只有……才…… expresses that the condition in the first part is necessary for the result."
+    },
+    {
+      "question_id": "et-zh-en-reuse-zh-en-a-complex-sentences-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种句型表示“不论条件如何，结果都不变”？",
+      "prompt_translation": "Which pattern means “No matter what the conditions are, the result still holds”?",
+      "explanation_learning": "“无论……都……”表示在不同条件下结果保持不变。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-complex-sentences-04",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "无论……都……",
+          "translation_text": "No matter... all..."
+        },
+        {
+          "id": "o2",
+          "learning_text": "只有……才……",
+          "translation_text": "Only if... then..."
+        },
+        {
+          "id": "o3",
+          "learning_text": "因为……所以……",
+          "translation_text": "Because... therefore..."
+        },
+        {
+          "id": "o4",
+          "learning_text": "不但……而且……",
+          "translation_text": "Not only... but also..."
+        }
+      ],
+      "correct_option_id": "o1",
+      "explanation_translation": "无论……都…… means the result remains the same regardless of the conditions."
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-beg-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "在走廊不小心撞到同学时，应马上说“{{blank}}。”",
+      "prompt_translation": "In Chinese, a polite apology after accidentally bumping into someone is “{{blank}}”.",
+      "explanation_learning": "“对不起”是常见的道歉表达。",
+      "explanation_translation": "对不起 is a common expression of apology.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "对不起"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-beg-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "听到朋友考上大学，你可以说：“真替你感到高{{blank}}！”",
+      "prompt_translation": "The Chinese word meaning “happy” in the phrase 高兴 is {{blank}}.",
+      "explanation_learning": "“高兴”表示心情愉快。",
+      "explanation_translation": "高兴 means happy or pleased.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "兴"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-beg-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "介绍家乡时，可以说：“我{{blank}}马来西亚。”",
+      "prompt_translation": "To say where you come from in Chinese, complete “我{{blank}}马来西亚。”",
+      "explanation_learning": "“来自”表示来源或出身地。",
+      "explanation_translation": "来自 means to come from.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "来自"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-beg-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“你{{blank}}？”是询问近况的常见问候。",
+      "prompt_translation": "“How {{blank}} you?” is a common greeting.",
+      "explanation_learning": "“你好吗？”是询问对方近况的常见问候。",
+      "explanation_translation": "你好吗？ is a common way to ask how someone is.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-beg-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "好吗"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-int-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这家店买了三{{blank}}新桌子。",
+      "prompt_translation": "In Chinese, the measure word used for three new tables is {{blank}}.",
+      "explanation_learning": "“张”可用于桌子等有平面或张面的物品。",
+      "explanation_translation": "张 is a measure word used for tables and other flat-surfaced items.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "张"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-int-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "老师给每位学生发了一{{blank}}练习纸。",
+      "prompt_translation": "In Chinese, practice-paper sheets are counted with {{blank}}.",
+      "explanation_learning": "“张”可用于纸张等薄而平的物品。",
+      "explanation_translation": "张 is used for sheets of paper and other thin, flat items.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "张"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-int-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "门口停着两{{blank}}自行车。",
+      "prompt_translation": "In Chinese, the measure word for two bicycles is {{blank}}.",
+      "explanation_learning": "“辆”是汽车、自行车等车辆的量词。",
+      "explanation_translation": "辆 is a measure word for vehicles such as cars and bicycles.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "辆"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-int-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "我想买一{{blank}}词典。",
+      "prompt_translation": "In Chinese, the measure word before the word for dictionary is {{blank}}.",
+      "explanation_learning": "“本”常用于书籍、词典等装订成册的物品。",
+      "explanation_translation": "本 is commonly used for bound items such as books and dictionaries.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-int-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "本"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-adv-001",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "尽管天气恶劣，活动仍然{{blank}}举行。",
+      "prompt_translation": "Despite the severe weather, the event was still held {{blank}}.",
+      "explanation_learning": "“如期”表示按照预定的时间进行。",
+      "explanation_translation": "如期 means as scheduled or on time.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-adv-001",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "如期"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-adv-002",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "只有认真核对资料，才能避免不必要的{{blank}}。",
+      "prompt_translation": "Only by checking the information carefully can we avoid unnecessary {{blank}}.",
+      "explanation_learning": "“疏漏”指因疏忽而出现的遗漏或差错。",
+      "explanation_translation": "疏漏 means an oversight or omission caused by carelessness.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-adv-002",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "疏漏"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-adv-003",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "与其一味抱怨，不如主动寻找解决{{blank}}。",
+      "prompt_translation": "Rather than complain, we should actively look for a {{blank}} to the problem.",
+      "explanation_learning": "“解决办法”表示处理问题的方法。",
+      "explanation_translation": "解决办法 means a way or method of solving a problem.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-adv-003",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "办法"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-reuse-u31-zh-adv-004",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这项规定一经公布，便引起社会广泛{{blank}}。",
+      "prompt_translation": "Once announced, the regulation attracted widespread public {{blank}}.",
+      "explanation_learning": "“引起关注”表示使公众开始留意某事。",
+      "explanation_translation": "引起关注 means to attract public attention.",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "u31-zh-adv-004",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "关注"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-q-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“图书馆”最可能是做什么的地方？",
+      "prompt_translation": "What is a 图书馆 most likely used for?",
+      "explanation_learning": "图书馆是供人阅读、借阅书籍和学习的场所。",
+      "explanation_translation": "A 图书馆 is a place for reading, borrowing books and studying.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "借阅和阅读书籍",
+          "translation_text": "Borrowing and reading books"
+        },
+        {
+          "id": "b",
+          "learning_text": "修理汽车",
+          "translation_text": "Repairing cars"
+        },
+        {
+          "id": "c",
+          "learning_text": "种植蔬菜",
+          "translation_text": "Growing vegetables"
+        },
+        {
+          "id": "d",
+          "learning_text": "购买药物",
+          "translation_text": "Buying medicine"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的量词：一___水。",
+      "prompt_translation": "Choose the correct measure word: 一___水。",
+      "explanation_learning": "“杯”可用于一杯水等饮品。",
+      "explanation_translation": "杯 is used for a cup of water or another drink.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "杯",
+          "translation_text": "cup"
+        },
+        {
+          "id": "b",
+          "learning_text": "匹",
+          "translation_text": "measure word for horses"
+        },
+        {
+          "id": "c",
+          "learning_text": "辆",
+          "translation_text": "measure word for vehicles"
+        },
+        {
+          "id": "d",
+          "learning_text": "张",
+          "translation_text": "measure word for flat objects"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个词表示“明天的前一天”？",
+      "prompt_translation": "Which word means “the day before tomorrow”?",
+      "explanation_learning": "“昨天”表示今天之前的一天。",
+      "explanation_translation": "昨天 means yesterday, the day before today.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "昨天",
+          "translation_text": "yesterday"
+        },
+        {
+          "id": "b",
+          "learning_text": "今天",
+          "translation_text": "today"
+        },
+        {
+          "id": "c",
+          "learning_text": "后天",
+          "translation_text": "the day after tomorrow"
+        },
+        {
+          "id": "d",
+          "learning_text": "去年",
+          "translation_text": "last year"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“我喜欢苹果。”中的“喜欢”是什么？",
+      "prompt_translation": "What is 喜欢 in 我喜欢苹果？",
+      "explanation_learning": "“喜欢”表示喜爱，是动词。",
+      "explanation_translation": "喜欢 expresses liking and functions as a verb.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "动词",
+          "translation_text": "verb"
+        },
+        {
+          "id": "b",
+          "learning_text": "名词",
+          "translation_text": "noun"
+        },
+        {
+          "id": "c",
+          "learning_text": "量词",
+          "translation_text": "measure word"
+        },
+        {
+          "id": "d",
+          "learning_text": "介词",
+          "translation_text": "preposition"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话是礼貌地请求别人帮忙？",
+      "prompt_translation": "Which sentence is a polite request for help?",
+      "explanation_learning": "“请……好吗？”可以构成较礼貌的请求。",
+      "explanation_translation": "请……好吗？ can form a polite request.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "请你帮我一下，好吗？",
+          "translation_text": "Could you help me, please?"
+        },
+        {
+          "id": "b",
+          "learning_text": "你必须帮我。",
+          "translation_text": "You must help me."
+        },
+        {
+          "id": "c",
+          "learning_text": "马上帮我！",
+          "translation_text": "Help me now!"
+        },
+        {
+          "id": "d",
+          "learning_text": "我不需要帮助。",
+          "translation_text": "I do not need help."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“因为下雨，所以比赛取消了。”表达什么关系？",
+      "prompt_translation": "What relationship is expressed by 因为下雨，所以比赛取消了？",
+      "explanation_learning": "“因为……所以……”表示原因和结果。",
+      "explanation_translation": "因为……所以…… expresses a cause-and-effect relationship.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "因果关系",
+          "translation_text": "cause and effect"
+        },
+        {
+          "id": "b",
+          "learning_text": "比较关系",
+          "translation_text": "comparison"
+        },
+        {
+          "id": "c",
+          "learning_text": "选择关系",
+          "translation_text": "choice"
+        },
+        {
+          "id": "d",
+          "learning_text": "转折关系",
+          "translation_text": "contrast"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个词是“安静”的反义词？",
+      "prompt_translation": "Which word is the opposite of 安静?",
+      "explanation_learning": "“吵闹”与“安静”意思相反。",
+      "explanation_translation": "吵闹 is the opposite of 安静.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "吵闹",
+          "translation_text": "noisy"
+        },
+        {
+          "id": "b",
+          "learning_text": "平静",
+          "translation_text": "calm"
+        },
+        {
+          "id": "c",
+          "learning_text": "轻声",
+          "translation_text": "quietly"
+        },
+        {
+          "id": "d",
+          "learning_text": "认真",
+          "translation_text": "serious"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择正确的句子。",
+      "prompt_translation": "Choose the grammatically correct sentence.",
+      "explanation_learning": "常见语序是主语、时间或状语、动词和宾语。",
+      "explanation_translation": "A common order is subject, time or adverbial, verb and object.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我每天去学校。",
+          "translation_text": "I go to school every day."
+        },
+        {
+          "id": "b",
+          "learning_text": "每天我学校去。",
+          "translation_text": "Every day I school go."
+        },
+        {
+          "id": "c",
+          "learning_text": "我去每天学校。",
+          "translation_text": "I go every day school."
+        },
+        {
+          "id": "d",
+          "learning_text": "学校每天我去。",
+          "translation_text": "School every day I go."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个句子正确使用了“比”字句？",
+      "prompt_translation": "Which sentence correctly uses a 比 comparison?",
+      "explanation_learning": "“A比B + 形容词”用于比较两者。",
+      "explanation_translation": "A比B + adjective is used to compare two things.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "今天比昨天冷。",
+          "translation_text": "Today is colder than yesterday."
+        },
+        {
+          "id": "b",
+          "learning_text": "今天跟昨天冷比。",
+          "translation_text": "Today with yesterday cold compare."
+        },
+        {
+          "id": "c",
+          "learning_text": "今天冷昨天比。",
+          "translation_text": "Today cold yesterday compare."
+        },
+        {
+          "id": "d",
+          "learning_text": "比今天昨天冷。",
+          "translation_text": "Compare today yesterday cold."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“虽然他很忙，___他还是参加了会议。”应填什么？",
+      "prompt_translation": "Complete: 虽然他很忙，___他还是参加了会议。",
+      "explanation_learning": "“虽然……但是……”表达让步和转折。",
+      "explanation_translation": "虽然……但是…… expresses concession and contrast.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "但是",
+          "translation_text": "but"
+        },
+        {
+          "id": "b",
+          "learning_text": "所以",
+          "translation_text": "therefore"
+        },
+        {
+          "id": "c",
+          "learning_text": "因为",
+          "translation_text": "because"
+        },
+        {
+          "id": "d",
+          "learning_text": "如果",
+          "translation_text": "if"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个句子使用“把”字句？",
+      "prompt_translation": "Which sentence uses a 把 construction?",
+      "explanation_learning": "“把”字句突出对宾语进行的处置。",
+      "explanation_translation": "A 把 construction highlights an action performed on an object.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我把文件放在桌上。",
+          "translation_text": "I put the document on the table."
+        },
+        {
+          "id": "b",
+          "learning_text": "文件在桌上。",
+          "translation_text": "The document is on the table."
+        },
+        {
+          "id": "c",
+          "learning_text": "我看见文件。",
+          "translation_text": "I see the document."
+        },
+        {
+          "id": "d",
+          "learning_text": "桌上有文件。",
+          "translation_text": "There is a document on the table."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“他已经吃过饭了。”中的“过”表示什么？",
+      "prompt_translation": "What does 过 indicate in 他已经吃过饭了？",
+      "explanation_learning": "“过”可表示曾经经历某事。",
+      "explanation_translation": "过 can indicate that an experience has occurred before.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "曾经有过的经历",
+          "translation_text": "a prior experience"
+        },
+        {
+          "id": "b",
+          "learning_text": "未来计划",
+          "translation_text": "a future plan"
+        },
+        {
+          "id": "c",
+          "learning_text": "正在进行",
+          "translation_text": "an ongoing action"
+        },
+        {
+          "id": "d",
+          "learning_text": "命令",
+          "translation_text": "a command"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-13",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个连接词最适合引出补充信息？",
+      "prompt_translation": "Which connector is most suitable for adding information?",
+      "explanation_learning": "“此外”用于补充另一项信息。",
+      "explanation_translation": "此外 introduces additional information.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "此外",
+          "translation_text": "in addition"
+        },
+        {
+          "id": "b",
+          "learning_text": "然而",
+          "translation_text": "however"
+        },
+        {
+          "id": "c",
+          "learning_text": "因此",
+          "translation_text": "therefore"
+        },
+        {
+          "id": "d",
+          "learning_text": "否则",
+          "translation_text": "otherwise"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-14",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“这本书被小王读完了。”是什么语态？",
+      "prompt_translation": "What voice is used in 这本书被小王读完了？",
+      "explanation_learning": "“被”引出被动表达，说明书受到阅读这一动作。",
+      "explanation_translation": "被 introduces a passive construction in which the book receives the action.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "被动表达",
+          "translation_text": "passive construction"
+        },
+        {
+          "id": "b",
+          "learning_text": "比较结构",
+          "translation_text": "comparison"
+        },
+        {
+          "id": "c",
+          "learning_text": "疑问结构",
+          "translation_text": "question structure"
+        },
+        {
+          "id": "d",
+          "learning_text": "祈使结构",
+          "translation_text": "imperative"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-15",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "选择语义最准确的词：这项措施能有效___能源消耗。",
+      "prompt_translation": "Choose the most accurate word: This measure can effectively ___ energy consumption.",
+      "explanation_learning": "“减少能源消耗”表示降低能源使用量。",
+      "explanation_translation": "减少能源消耗 means to reduce energy use.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "减少",
+          "translation_text": "reduce"
+        },
+        {
+          "id": "b",
+          "learning_text": "增加",
+          "translation_text": "increase"
+        },
+        {
+          "id": "c",
+          "learning_text": "忽略",
+          "translation_text": "ignore"
+        },
+        {
+          "id": "d",
+          "learning_text": "混淆",
+          "translation_text": "confuse"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-16",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话最适合正式报告的语体？",
+      "prompt_translation": "Which sentence best suits the register of a formal report?",
+      "explanation_learning": "正式报告通常使用客观、准确的表达。",
+      "explanation_translation": "Formal reports generally use objective and precise wording.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "调查结果显示，参与者人数有所增加。",
+          "translation_text": "The survey results show that the number of participants increased."
+        },
+        {
+          "id": "b",
+          "learning_text": "大家都觉得人变多了。",
+          "translation_text": "Everyone thinks there are more people."
+        },
+        {
+          "id": "c",
+          "learning_text": "人好多哦。",
+          "translation_text": "There are so many people!"
+        },
+        {
+          "id": "d",
+          "learning_text": "我看人应该多了。",
+          "translation_text": "I guess there are more people."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-17",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一种表达最清楚地说明“条件不满足，结果就不会发生”？",
+      "prompt_translation": "Which pattern clearly expresses that the result will not happen unless a condition is met?",
+      "explanation_learning": "“除非……否则……”表示必要条件及其结果。",
+      "explanation_translation": "除非……否则…… expresses a necessary condition and its result.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "除非……否则……",
+          "translation_text": "unless... otherwise..."
+        },
+        {
+          "id": "b",
+          "learning_text": "不但……而且……",
+          "translation_text": "not only... but also..."
+        },
+        {
+          "id": "c",
+          "learning_text": "一边……一边……",
+          "translation_text": "while..."
+        },
+        {
+          "id": "d",
+          "learning_text": "既……又……",
+          "translation_text": "both... and..."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-q-18",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一个句子正确表达“无论谁来，会议都会开始”？",
+      "prompt_translation": "Which sentence correctly means “Whoever comes, the meeting will begin”?",
+      "explanation_learning": "“无论……都……”表示条件变化但结果不变。",
+      "explanation_translation": "无论……都…… shows that the result remains the same despite changing conditions.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "无论谁来，会议都会开始。",
+          "translation_text": "Whoever comes, the meeting will begin."
+        },
+        {
+          "id": "b",
+          "learning_text": "只有谁来，会议才开始。",
+          "translation_text": "Only who comes, the meeting begins."
+        },
+        {
+          "id": "c",
+          "learning_text": "虽然谁来，会议但是开始。",
+          "translation_text": "Although who comes, meeting but begins."
+        },
+        {
+          "id": "d",
+          "learning_text": "因为谁来，会议所以开始。",
+          "translation_text": "Because who comes, meeting therefore begins."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-b-01",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天早上七点{{blank}}起床。",
+      "prompt_translation": "I {{blank}} up at seven every morning.",
+      "explanation_learning": "“准时”表示按照约定或预定的时间。",
+      "explanation_translation": "准时 means at the scheduled or agreed time.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "准时"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-02",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把这本书放在桌子{{blank}}。",
+      "prompt_translation": "Please put this book {{blank}} the table.",
+      "explanation_learning": "“桌子上”表示物品位于桌面。",
+      "explanation_translation": "桌子上 means on the surface of the table.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "上"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-03",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他正在房间里{{blank}}音乐。",
+      "prompt_translation": "He is {{blank}} to music in the room.",
+      "explanation_learning": "“听音乐”是表示聆听音乐的常用搭配。",
+      "explanation_translation": "听音乐 is the usual expression for listening to music.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "听"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-04",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们星期六去公园{{blank}}步。",
+      "prompt_translation": "We go for a {{blank}} in the park on Saturday.",
+      "explanation_learning": "“散步”表示为了休闲而走路。",
+      "explanation_translation": "散步 means to take a walk for leisure.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "散"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-05",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "今天的天气比昨天{{blank}}。",
+      "prompt_translation": "Today's weather is {{blank}} than yesterday's.",
+      "explanation_learning": "“比”字句后接形容词比较两者。",
+      "explanation_translation": "A 比 comparison is followed by an adjective to compare two things.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "暖和"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-06",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "如果明天下雨，我们就{{blank}}在家。",
+      "prompt_translation": "If it rains tomorrow, we will {{blank}} at home.",
+      "explanation_learning": "“待在家”表示留在家里。",
+      "explanation_translation": "待在家 means to stay at home.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "待"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-07",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他已经在这家公司工作{{blank}}三年。",
+      "prompt_translation": "He has worked at this company {{blank}} three years.",
+      "explanation_learning": "句末“了”可表示状态持续至今；时间长度由“三年”说明。",
+      "explanation_translation": "Final 了 can mark a state continuing to the present; 三年 gives the duration.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "了"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-08",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这份报告不仅内容清楚，{{blank}}结构也很完整。",
+      "prompt_translation": "This report is not only clear in content, {{blank}} its structure is also complete.",
+      "explanation_learning": "“不仅……而且……”用于递进关系。",
+      "explanation_translation": "不仅……而且…… expresses an additive or escalating relationship.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "而且"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-09",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "请在提交申请{{blank}}仔细检查所有资料。",
+      "prompt_translation": "Please check all the information carefully {{blank}} submitting the application.",
+      "explanation_learning": "“之前”表示某个动作发生的时间点以前。",
+      "explanation_translation": "之前 means before a particular point or event.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "之前"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-10",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "他一到办公室，{{blank}}开始处理邮件。",
+      "prompt_translation": "As soon as he arrived at the office, he {{blank}} dealing with emails.",
+      "explanation_learning": "“一……就……”表示两个动作紧接着发生。",
+      "explanation_translation": "一……就…… indicates that one action follows another immediately.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "就"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-11",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这项计划能否成功，取决{{blank}}团队之间的合作。",
+      "prompt_translation": "Whether this plan succeeds depends {{blank}} cooperation among the teams.",
+      "explanation_learning": "“取决于”是表示依赖某个条件的固定搭配。",
+      "explanation_translation": "取决于 means to depend on a factor or condition.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "于"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-12",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "与其不断推迟，不如现在就采取{{blank}}。",
+      "prompt_translation": "Rather than keep postponing it, we should take {{blank}} now.",
+      "explanation_learning": "“采取行动”是常见搭配。",
+      "explanation_translation": "采取行动 is the standard collocation meaning to take action.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "行动"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-13",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "只有完成所有必要检查，申请{{blank}}获批准。",
+      "prompt_translation": "Only after all required checks are complete can the application be {{blank}}.",
+      "explanation_learning": "“只有……才……”表示必要条件。",
+      "explanation_translation": "只有……才…… expresses a necessary condition.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "才"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-14",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这项结论仍需更多证据{{blank}}支持。",
+      "prompt_translation": "This conclusion still requires more evidence to {{blank}} it.",
+      "explanation_learning": "“加以支持”表示提供支持；加以用于引出动作。",
+      "explanation_translation": "加以支持 means to provide support; 加以 introduces an action.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "加以"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-15",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "尽管两种方法不同，所得结果却相当{{blank}}。",
+      "prompt_translation": "Although the two methods differ, the results are quite {{blank}}.",
+      "explanation_learning": "“结果一致”表示结果相符。",
+      "explanation_translation": "结果一致 means that the results are consistent.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "一致"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-16",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "在没有充分证据之前，不应轻易{{blank}}结论。",
+      "prompt_translation": "A conclusion should not be drawn lightly before sufficient evidence is available.",
+      "explanation_learning": "“得出结论”是固定搭配。",
+      "explanation_translation": "得出结论 is the standard collocation for drawing a conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "得出"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-17",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "这项政策的影响不仅限于城市，也{{blank}}到乡村地区。",
+      "prompt_translation": "The policy's effects are not limited to cities; they also {{blank}} rural areas.",
+      "explanation_learning": "“延伸到”表示范围扩展至某处。",
+      "explanation_translation": "延伸到 means to extend or reach into an area.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "延伸"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-b-18",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "为了避免误解，发言者需要把立场解释得更加{{blank}}。",
+      "prompt_translation": "To avoid misunderstanding, the speaker needs to explain the position more {{blank}}.",
+      "explanation_learning": "“明确”表示清楚、不含糊。",
+      "explanation_translation": "明确 means clear and unambiguous.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "明确"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-t-01",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "汉语普通话有四个主要声调，另有轻声。",
+      "prompt_translation": "Standard Mandarin has four main tones and also a neutral tone.",
+      "explanation_learning": "普通话有四个标调声调，轻声通常不标固定声调。",
+      "explanation_translation": "Standard Mandarin has four marked tones; the neutral tone is not assigned a fixed tone mark.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-02",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“我”是第一人称单数代词。",
+      "prompt_translation": "我 is a first-person singular pronoun.",
+      "explanation_learning": "“我”表示说话者本人。",
+      "explanation_translation": "我 refers to the speaker.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-03",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“们”可以加在所有名词后面构成复数。",
+      "prompt_translation": "们 can be added after every noun to form a plural.",
+      "explanation_learning": "“们”主要用于人称代词和部分指人的名词，并非所有名词都能加。",
+      "explanation_translation": "们 is mainly used with pronouns and some nouns referring to people, not every noun.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-t-04",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“你好”是常见的问候语。",
+      "prompt_translation": "你好 is a common greeting.",
+      "explanation_learning": "“你好”可用于日常打招呼。",
+      "explanation_translation": "你好 is used as an everyday greeting.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-05",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“昨天”表示明天之后的一天。",
+      "prompt_translation": "昨天 means the day after tomorrow.",
+      "explanation_learning": "“昨天”表示今天之前的一天。",
+      "explanation_translation": "昨天 means yesterday, the day before today.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-t-06",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“本”可以用作书籍的量词。",
+      "prompt_translation": "本 can be used as a measure word for books.",
+      "explanation_learning": "例如：一本书、两本词典。",
+      "explanation_translation": "Examples include 一本书 and 两本词典.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-07",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“很”常放在形容词前面表示程度。",
+      "prompt_translation": "很 often appears before an adjective to indicate degree.",
+      "explanation_learning": "例如：很高、很忙。",
+      "explanation_translation": "Examples include 很高 and 很忙.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-08",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不”通常用于否定，而“吗”可用于构成是非问句。",
+      "prompt_translation": "不 commonly marks negation, while 吗 can form a yes/no question.",
+      "explanation_learning": "例如：我不去。你去吗？",
+      "explanation_translation": "For example: 我不去。你去吗？",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-09",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“的”常用于连接修饰语和名词。",
+      "prompt_translation": "的 commonly links a modifier to a noun.",
+      "explanation_learning": "例如：我的书、漂亮的花。",
+      "explanation_translation": "Examples include 我的书 and 漂亮的花.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-10",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“昨天我去商店”可以表示过去发生的事情。",
+      "prompt_translation": "昨天我去商店 can describe an event in the past.",
+      "explanation_learning": "时间词“昨天”可以说明动作发生在过去；语境也可明确时间。",
+      "explanation_translation": "昨天 marks past time, and context can make the timing clear.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-11",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“了”只表示过去时，不能表示状态变化。",
+      "prompt_translation": "了 only marks past tense and cannot indicate a change of state.",
+      "explanation_learning": "“了”可标记动作完成，也可表示新情况或状态变化，并不等同于英语过去时。",
+      "explanation_translation": "了 can mark completion or a new situation/change of state; it is not simply an English past-tense marker.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-t-12",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“过”常用于表示曾经有过某种经历。",
+      "prompt_translation": "过 is commonly used to indicate a past experience.",
+      "explanation_learning": "例如：我去过北京。",
+      "explanation_translation": "For example: 我去过北京。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-13",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“比”字句通常把比较对象放在形容词之前。",
+      "prompt_translation": "A 比 comparison normally places the compared subject before the adjective.",
+      "explanation_learning": "例如：今天比昨天冷。",
+      "explanation_translation": "For example: 今天比昨天冷。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-14",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“虽然”后面通常可以接“但是”引出转折结果。",
+      "prompt_translation": "虽然 can be followed by 但是 to introduce a contrasting result.",
+      "explanation_learning": "“虽然……但是……”是常见的让步转折结构。",
+      "explanation_translation": "虽然……但是…… is a common concession-and-contrast structure.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-15",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“因为……所以……”表示原因和结果。",
+      "prompt_translation": "因为……所以…… expresses cause and effect.",
+      "explanation_learning": "前半部分说明原因，后半部分说明结果。",
+      "explanation_translation": "The first part gives the cause and the second gives the result.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-16",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一边……一边……”可以表示两个动作同时进行。",
+      "prompt_translation": "一边……一边…… can describe two actions happening at the same time.",
+      "explanation_learning": "例如：她一边听音乐，一边做作业。",
+      "explanation_translation": "For example: 她一边听音乐，一边做作业。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-17",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“把”字句通常突出对某个对象进行的处置。",
+      "prompt_translation": "A 把 construction commonly highlights an action performed on an object.",
+      "explanation_learning": "例如：我把门关上了。",
+      "explanation_translation": "For example: 我把门关上了。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-18",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“被”字句常用于表达被动关系。",
+      "prompt_translation": "A 被 construction is commonly used to express a passive relationship.",
+      "explanation_learning": "例如：窗户被风吹开了。",
+      "explanation_translation": "For example: 窗户被风吹开了。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-19",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“除了……以外，还……”可以表示补充信息。",
+      "prompt_translation": "除了……以外，还…… can introduce additional information.",
+      "explanation_learning": "该结构表示在已有内容之外再增加一项。",
+      "explanation_translation": "This structure adds another item beyond what has already been mentioned.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-20",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“只要……就……”和“只有……才……”表达完全相同的条件关系。",
+      "prompt_translation": "只要……就…… and 只有……才…… express exactly the same conditional relationship.",
+      "explanation_learning": "只要通常表示充分条件；只有通常强调必要条件，两者侧重点不同。",
+      "explanation_translation": "只要 commonly expresses a sufficient condition; 只有 emphasizes a necessary condition.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-t-21",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“无论……都……”表示条件变化时结果仍然成立。",
+      "prompt_translation": "无论……都…… indicates that a result holds despite changing conditions.",
+      "explanation_learning": "例如：无论多忙，他都会阅读。",
+      "explanation_translation": "For example: 无论多忙，他都会阅读。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-22",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“除非……否则……”可以表达必要条件。",
+      "prompt_translation": "除非……否则…… can express a necessary condition.",
+      "explanation_learning": "该结构说明若不满足某条件，另一结果就会发生或不发生。",
+      "explanation_translation": "This pattern explains what happens unless a condition is met.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-23",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不但……而且……”通常用于表达递进或增加信息。",
+      "prompt_translation": "不但……而且…… is commonly used to add or intensify information.",
+      "explanation_learning": "后半部分通常补充更进一步的信息。",
+      "explanation_translation": "The second part usually adds further information.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-24",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“尽管”与“虽然”在许多语境中都可引出让步关系。",
+      "prompt_translation": "尽管 and 虽然 can both introduce concession in many contexts.",
+      "explanation_learning": "两者都可引出与主句形成让步关系的内容。",
+      "explanation_translation": "Both can introduce a clause that contrasts with the main clause.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-25",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“既然……就……”常用于根据已知事实引出结论或建议。",
+      "prompt_translation": "既然……就…… commonly draws a conclusion or suggestion from a known fact.",
+      "explanation_learning": "既然引出已知前提，就引出相应结果。",
+      "explanation_translation": "既然 introduces a known premise and 就 introduces the resulting conclusion.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-26",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不是……而是……”用于纠正或对比两个不同判断。",
+      "prompt_translation": "不是……而是…… is used to correct or contrast two different statements.",
+      "explanation_learning": "该结构否定前项并强调后项。",
+      "explanation_translation": "This pattern rejects the first idea and emphasizes the second.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-27",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“与其……不如……”用于比较两种选择并提出较佳选择。",
+      "prompt_translation": "与其……不如…… compares two choices and presents the preferable one.",
+      "explanation_learning": "该结构通常表示与其选择前项，不如选择后项。",
+      "explanation_translation": "This pattern recommends the second choice over the first.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-28",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一旦……就……”常表示某情况发生后，另一情况随即发生。",
+      "prompt_translation": "一旦……就…… commonly indicates that one event follows once another occurs.",
+      "explanation_learning": "一旦引出触发条件，就引出随之发生的结果。",
+      "explanation_translation": "一旦 introduces a trigger and 就 introduces the resulting event.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-29",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“除非”后面通常可以直接接一个条件分句。",
+      "prompt_translation": "除非 can normally be followed directly by a conditional clause.",
+      "explanation_learning": "例如：除非你说明原因，否则我无法理解。",
+      "explanation_translation": "For example: 除非你说明原因，否则我无法理解。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-t-30",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不管……都……”与“无论……都……”在很多语境中功能相近。",
+      "prompt_translation": "不管……都…… and 无论……都…… have similar functions in many contexts.",
+      "explanation_learning": "两者都可以表示不受条件变化影响的结果。",
+      "explanation_translation": "Both can express a result that remains despite changing conditions.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-l-01",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：图＿馆（place for borrowing and reading books）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 图＿馆 (place for borrowing and reading books).",
+      "explanation_learning": "完整词语是“图书馆”。",
+      "explanation_translation": "The completed word is “图书馆”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "图书馆"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-02",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：早＿（the first part of the day）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 早＿ (the first part of the day).",
+      "explanation_learning": "完整词语是“早上”。",
+      "explanation_translation": "The completed word is “早上”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "早上"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-03",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：朋＿（a person you know and like）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 朋＿ (a person you know and like).",
+      "explanation_learning": "完整词语是“朋友”。",
+      "explanation_translation": "The completed word is “朋友”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "朋友"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-04",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：学＿（a place or process for learning）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 学＿ (a place or process for learning).",
+      "explanation_learning": "完整词语是“学校”。",
+      "explanation_translation": "The completed word is “学校”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "学校"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-05",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：水＿（a container for drinking water）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 水＿ (a container for drinking water).",
+      "explanation_learning": "完整词语是“水杯”。",
+      "explanation_translation": "The completed word is “水杯”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "水杯"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-06",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：火＿（a vehicle that travels on railway tracks）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 火＿ (a vehicle that travels on railway tracks).",
+      "explanation_learning": "完整词语是“火车”。",
+      "explanation_translation": "The completed word is “火车”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "火车"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-07",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：电＿（a device used to call someone）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 电＿ (a device used to call someone).",
+      "explanation_learning": "完整词语是“电话”。",
+      "explanation_translation": "The completed word is “电话”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "电话"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-08",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：天＿（the day after today）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 天＿ (the day after today).",
+      "explanation_learning": "完整词语是“明天”。",
+      "explanation_translation": "The completed word is “明天”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "明天"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-09",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：医＿（a person who treats illness）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 医＿ (a person who treats illness).",
+      "explanation_learning": "完整词语是“医生”。",
+      "explanation_translation": "The completed word is “医生”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "医生"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-10",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：书＿（a place to put or store books）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 书＿ (a place to put or store books).",
+      "explanation_learning": "完整词语是“书架”。",
+      "explanation_translation": "The completed word is “书架”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "书架"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-11",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：环＿（the natural world around people）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 环＿ (the natural world around people).",
+      "explanation_learning": "完整词语是“环境”。",
+      "explanation_translation": "The completed word is “环境”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "环境"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-12",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：经＿（a person's past events or knowledge gained from them）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 经＿ (a person's past events or knowledge gained from them).",
+      "explanation_learning": "完整词语是“经验”。",
+      "explanation_translation": "The completed word is “经验”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "经验"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-13",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：解＿（to explain or make something clear）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 解＿ (to explain or make something clear).",
+      "explanation_learning": "完整词语是“解释”。",
+      "explanation_translation": "The completed word is “解释”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "解释"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-14",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：选＿（to choose one from several possibilities）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 选＿ (to choose one from several possibilities).",
+      "explanation_learning": "完整词语是“选择”。",
+      "explanation_translation": "The completed word is “选择”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "选择"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-15",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：准＿（accurate or meeting a standard）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 准＿ (accurate or meeting a standard).",
+      "explanation_learning": "完整词语是“准确”。",
+      "explanation_translation": "The completed word is “准确”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "准确"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-16",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：负＿（a duty or responsibility）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 负＿ (a duty or responsibility).",
+      "explanation_learning": "完整词语是“责任”。",
+      "explanation_translation": "The completed word is “责任”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "责任"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-17",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：建＿（to put forward an idea for consideration）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 建＿ (to put forward an idea for consideration).",
+      "explanation_learning": "完整词语是“建议”。",
+      "explanation_translation": "The completed word is “建议”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "建议"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-18",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：影＿（the effect or influence of something）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 影＿ (the effect or influence of something).",
+      "explanation_learning": "完整词语是“影响”。",
+      "explanation_translation": "The completed word is “影响”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "影响"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-19",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：保＿（to keep something safe or maintain it）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 保＿ (to keep something safe or maintain it).",
+      "explanation_learning": "完整词语是“保护”。",
+      "explanation_translation": "The completed word is “保护”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "保护"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-20",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：改＿（to make something different or better）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 改＿ (to make something different or better).",
+      "explanation_learning": "完整词语是“改善”。",
+      "explanation_translation": "The completed word is “改善”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "改善"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-21",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：可＿性（the quality of being possible or feasible）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 可＿性 (the quality of being possible or feasible).",
+      "explanation_learning": "完整词语是“可能性”。",
+      "explanation_translation": "The completed word is “可能性”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "可能性"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-22",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：复＿性（the quality of being complicated）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 复＿性 (the quality of being complicated).",
+      "explanation_learning": "完整词语是“复杂性”。",
+      "explanation_translation": "The completed word is “复杂性”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "复杂性"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-23",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：必要＿件（a condition that must be met）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 必要＿件 (a condition that must be met).",
+      "explanation_learning": "完整词语是“必要条件”。",
+      "explanation_translation": "The completed word is “必要条件”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "必要条件"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-24",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：相＿性（the quality of being related or compatible）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 相＿性 (the quality of being related or compatible).",
+      "explanation_learning": "完整词语是“相关性”。",
+      "explanation_translation": "The completed word is “相关性”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "相关性"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-25",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：有效＿据（evidence that can be used to support a claim）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 有效＿据 (evidence that can be used to support a claim).",
+      "explanation_learning": "完整词语是“有效证据”。",
+      "explanation_translation": "The completed word is “有效证据”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "有效证据"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-26",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：优化＿案（a plan that is better than alternatives）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 优化＿案 (a plan that is better than alternatives).",
+      "explanation_learning": "完整词语是“优化方案”。",
+      "explanation_translation": "The completed word is “优化方案”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "优化方案"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-27",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：不可＿＿因素（a factor that cannot be ignored）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 不可＿＿因素 (a factor that cannot be ignored).",
+      "explanation_learning": "完整词语是“不可忽视因素”。",
+      "explanation_translation": "The completed word is “不可忽视因素”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "不可忽视因素"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-28",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：决策＿据（a basis for making a decision）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 决策＿据 (a basis for making a decision).",
+      "explanation_learning": "完整词语是“决策依据”。",
+      "explanation_translation": "The completed word is “决策依据”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "决策依据"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-29",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：潜在＿险（a risk that may occur in the future）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 潜在＿险 (a risk that may occur in the future).",
+      "explanation_learning": "完整词语是“潜在风险”。",
+      "explanation_translation": "The completed word is “潜在风险”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "潜在风险"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-l-30",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "现代汉语词汇与语法",
+      "answer_language_code": "zh",
+      "prompt_learning": "补全简体中文词语：合理＿释（an explanation that is logically consistent）。",
+      "prompt_translation": "Complete the Simplified Chinese word: 合理＿释 (an explanation that is logically consistent).",
+      "explanation_learning": "完整词语是“合理解释”。",
+      "explanation_translation": "The completed word is “合理解释”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "accepted_answers": [
+        "合理解释"
+      ]
+    }
+  ]
+}

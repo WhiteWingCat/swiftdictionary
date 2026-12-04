@@ -2,6 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const html = fs.readFileSync("index.html", "utf8");
+const lessonsRuntime = fs.readFileSync("lessons.js", "utf8");
 const dailyScript = fs.readFileSync("daily-learning.js", "utf8");
 const lessonsCss = fs.readFileSync("lessons-ui.css", "utf8");
 
@@ -279,12 +280,14 @@ if (!dailyStartActivitySource.includes('p_topic_id:activityType === "daily_disco
     || !dailyStartActivitySource.includes('p_difficulty:activityType === "daily_discovery" ? null')) {
   throw new Error("Global Daily Discovery sessions must use the approved null topic/difficulty catalogue metadata.");
 }
-if (!html.includes('id="lessonDetailPage"') || !html.includes('showPage("lessonDetail")')
+if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage(page')
+    || !html.includes('if (page === "lessonDetail" && !currentUser) page = "lessons";')
     || !html.includes("function refreshTranslationViews(nextLanguage)")
+    || !html.includes("window.SwiftDictionaryLessons?.refreshTranslation?.()")
     || !html.includes("window.refreshDailyLearningTranslation")) {
   throw new Error("Permanent lesson page navigation or shared translation refresh is missing.");
 }
-if (!html.includes('if (typeof initialiseLessons === "function") await initialiseLessons();')
+if (!html.includes('requestFeatureForPage("lessons","lessons"') || !html.includes("window.SwiftDictionaryLessons?.initialise?.()")
     || !dailyScript.includes('dailyUi("New activity","新活动")')
     || !dailyScript.includes("const allowanceTone=remaining<=0")
     || !dailyScript.includes("const allowancePercent=")
@@ -310,7 +313,7 @@ if (!html.includes(".daily-activity-backdrop{background:transparent}")
 
 const dateFnStart = html.indexOf("function datePartsInZone(");
 const zoneFnStart = html.indexOf("function zonedMidnightUtc(", dateFnStart);
-const zoneFnEnd = html.indexOf("async function loadLessonAllowance", zoneFnStart);
+const zoneFnEnd = html.indexOf("async function ensureProfileRows", zoneFnStart);
 if (dateFnStart < 0 || zoneFnStart < 0 || zoneFnEnd < 0) {
   throw new Error("Timezone helper functions could not be located.");
 }
@@ -412,7 +415,7 @@ const required = [
   "const saved=Array.isArray(data)?data[0]:data"
 ];
 for (const fragment of required) {
-  if (!html.includes(fragment)) throw new Error(`Frontend integration check failed: missing ${fragment}`);
+  if (!(html.includes(fragment) || lessonsRuntime.includes(fragment))) throw new Error(`Frontend integration check failed: missing ${fragment}`);
 }
 for (const fragment of ["start_daily_activity_session","complete_daily_activity_session","abandon_daily_activity_session","get_my_learning_allowance_usage","daily_topic_enabled","daily_revision","revisionCandidates","learningLanguage","firstTry"]) {
   if (!dailyScript.includes(fragment)) throw new Error(`Daily Learning integration check failed: missing ${fragment}`);
@@ -489,10 +492,11 @@ if (!dailyScript.includes("const disabled = !!disabledReason || (exhausted && !a
     || dailyScript.includes("const practiceExamples =")) {
   throw new Error("Daily activity tabs, plan-sized rows, separate allowance meter, completed review, or example/Q&A separation regressed.");
 }
-if (!html.includes("allowanceRemaining<=0")
-    || !html.includes("get_my_learning_allowance_usage")
-    || !html.includes("if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0))")
-    || !html.includes("b.disabled=blocked")) {
+const lessonAllowanceSource=html+"\n"+lessonsRuntime+"\n"+dailyScript;
+if (!lessonAllowanceSource.includes("allowanceRemaining<=0")
+    || !lessonAllowanceSource.includes("get_my_learning_allowance_usage")
+    || !lessonAllowanceSource.includes("if(!allowance.known||(!allowance.unlimited&&allowance.remaining<=0))")
+    || !lessonAllowanceSource.includes("b.disabled=blocked")) {
   throw new Error("Permanent lesson start gating or allowance-aware review access regressed.");
 }
 
@@ -598,7 +602,7 @@ const runtimeContext = {
   Promise
 };
 vm.runInNewContext(dailyScript, runtimeContext, { filename: "daily-learning-runtime.js" });
-await runtimeWindow.initialiseDailyLearning();
+await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 if (!mockElements.dailyLearningStatus.textContent.includes("Asia/Kuala_Lumpur")) {
   throw new Error("Daily Learning runtime fixture failed: " + mockElements.dailyLearningStatus.textContent);
 }
@@ -620,7 +624,7 @@ mockData.daily_activity_sessions = curated.topics.map(item => item.id).map(conte
   user_id:"test-user",activity_type:"daily_topic",language_code:"en",content_id,topic_id:"test-topic",
   correct_count:null,question_count:null,completed_at:"2026-11-09T08:00:00.000Z",status:"completed"
 }));
-await runtimeWindow.initialiseDailyLearning();
+await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 const topicCard = mockElements.dailyActivityGrid.innerHTML
   .split('data-activity-card="daily_topic"')[1]?.split('data-activity-card="daily_application"')[0] || "";
 if (!topicCard.includes("Completed · replay is free") || !topicCard.includes("Review completed content")) {

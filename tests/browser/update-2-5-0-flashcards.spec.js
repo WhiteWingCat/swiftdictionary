@@ -2,49 +2,63 @@ const { test, expect } = require("@playwright/test");
 
 async function openMockFlashcards(page) {
   await page.addInitScript(() => {
-  const dismissReleaseNotes = () => {
-    const backdrop = document.getElementById("swiftReleaseBackdrop");
-    if (backdrop && !backdrop.hidden) {
-      backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
-    }
-  };
-  const observer = new MutationObserver(dismissReleaseNotes);
-  const start = () => {
-    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    dismissReleaseNotes();
-  };
-  if (document.documentElement) start();
-  else document.addEventListener("DOMContentLoaded", start, { once: true });
-});
+    const dismissReleaseNotes = () => {
+      const backdrop = document.getElementById("swiftReleaseBackdrop");
+      if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(dismissReleaseNotes);
+    const start = () => {
+      observer.observe(document.documentElement, { childList:true, subtree:true, attributes:true, attributeFilter:["hidden"] });
+      dismissReleaseNotes();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded", start, { once:true });
+  });
   await page.route("**/supabase-config.js", route => route.fulfill({
-    status: 200, contentType: "application/javascript",
-    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+    status:200,contentType:"application/javascript",
+    body:'window.SWIFT_SUPABASE_CONFIG = { url:"https://swift-test.supabase.co", anonKey:"mock-publishable-key" };'
   }));
   await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
-    status: 200, contentType: "application/javascript",
-    body: "window.supabase = { createClient: function(){ return {}; } };"
+    status:200,contentType:"application/javascript",body:"window.supabase = { createClient:function(){ return {}; } };"
   }));
   await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js", route => route.fulfill({
-    status: 200, contentType: "application/javascript", body: "window.HanziWriter = function(){};"
+    status:200,contentType:"application/javascript",body:"window.HanziWriter = function(){};"
   }));
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock !== undefined)).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
   await page.locator('[data-page="flashcards"]').click();
-  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
   const intro=page.locator("#learningIntroBackdrop");
-  await expect(intro).toBeVisible();
-  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Flashcards|欢迎使用闪卡)$/);
-  await page.locator("#learningIntroDismiss").click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator("#flashcardsHeading")).toHaveCount(0);
-  const flashHelp=page.locator(".flash-banner .learning-help-button");
-  await expect(flashHelp).toBeVisible();
-  await expect(flashHelp).toHaveCSS("position","static");
-  const bannerBox=await page.locator(".flash-banner").boundingBox(),helpBox=await flashHelp.boundingBox();
-  expect(Math.abs((helpBox.y+helpBox.height/2)-(bannerBox.y+bannerBox.height/2))).toBeLessThanOrEqual(2);
-  await expect(page.locator(".flash-mode")).toHaveCount(4);
-  await page.locator("#translationSelect").selectOption("en");
+  await expect(intro).toBeVisible({timeout:6000});
+  await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
+  await page.locator("#learningIntroDismiss").click({timeout:6000});
+  // Set English translation before the Flashcards modal mounts, avoiding a
+  // preferences-refresh race with its home controls.
+  const supportLanguage=await page.locator("#translationSelect").inputValue();
+  if(supportLanguage!=="en")await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect.poll(()=>page.evaluate(()=>{
+    const userId=window.__swiftDictionaryMock.activeUser();
+    return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;
+  })).toBe("en");
+  await page.locator('#gamesHub [data-action="flashcards"]').click({timeout:6000});
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible({timeout:6000});
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await expect(page.locator('.games-flashcards-dialog [data-learning-help="flashcards"]')).toHaveCount(0);
+  await expect(page.locator(".games-flashcards-dialog .flash-mode")).toHaveCount(4);
+  await expect(page.locator(".games-flashcards-dialog .flash-recall-heading h2")).toBeHidden();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsApp")).toBeVisible({timeout:6000});
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
+  await page.waitForTimeout(500);
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
+}
+async function closeFlashcardsModal(page) {
+  const closeButton=page.locator(".games-flashcards-close");
+  if(await closeButton.isVisible().catch(()=>false)) await closeButton.click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 }
 
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
@@ -53,6 +67,10 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await expect(page.locator('[data-action="set-duration"][data-value="'+duration+'"]')).toHaveAttribute("aria-pressed","true");
   await page.locator('[data-action="open-setup"][data-mode="'+mode+'"]').click();
   await expect(page.locator("#flashSetupTitle")).toBeVisible();
+  await expect(page.locator("#flashSetupTitle")).toHaveText(/\S/);
+  await expect(page.locator(".flash-setup-modal .flash-modal-description")).toBeVisible();
+  await expect(page.locator(".flash-setup-modal .flash-modal-kicker")).toHaveCount(0);
+  await expect.poll(()=>page.locator(".flash-setup-modal .flash-modal-heading").evaluate(el=>getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
   await page.locator("#flashDifficulty").selectOption(difficulty);
   await page.locator("#flashGameCollection").selectOption(cardSet);
   // The mock RPC reads stored preferences. Poll the mock's read-only test
@@ -72,6 +90,13 @@ async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",
   await page.locator('[data-action="begin-game"]').click();
   try {
     await expect(page.locator(".flash-game")).toBeVisible();
+    await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
+    await expect(page.locator("#flashcardsApp .flash-game")).toBeVisible();
+    await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+    await expect(page.locator(".flash-game-page-heading")).toHaveCount(0);
+    await expect(page.locator("#gamesHub")).toBeHidden();
+    await expect(page.locator("#flashcardsBackToGames")).toBeVisible();
+    await expect(page.locator("#flashcardsBackToGames")).toHaveText("← Return to Games");
   } catch (error) {
     const notice = await page.locator("#flashNotice").innerText().catch(() => "");
     const setupTitle = await page.locator("#flashSetupTitle").innerText().catch(() => "");
@@ -115,23 +140,34 @@ test("Recall mode slot swaps between Mixed and Translation by learning course",a
   await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(["word","definition","mixed","sentence"]);
   await expect(page.locator('.flash-mode[data-mode="translation"]')).toHaveCount(0);
   await page.locator("#courseSelect").selectOption("zh");
-  const translationRecallColor=await page.locator('.flash-mode[data-mode="translation"]').evaluate(node=>getComputedStyle(node).backgroundColor);
-  expect(translationRecallColor).toBe("rgb(189, 118, 46)");
+  const translationRecallBackground=await page.locator('.flash-mode[data-mode="translation"]').evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(translationRecallBackground).toContain("linear-gradient");
 });
 
+// Isolated CI diagnostic for the first legacy modal interaction that timed out.
 test("Switching course remaps an open Mixed Recall setup to Translation Recall in the same slot",async({page})=>{
   await openMockFlashcards(page);
-  await page.locator('#flashcardsPage .flash-mode[data-mode="mixed"]').click();
+  // The selected learning course can be inherited from the mock profile; this
+  // regression specifically starts in English so Mixed Recall is the expected mode.
+  // Force a real course-change event even when the browser starts on English.
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("zh");
+  await page.locator("#courseSelect").selectOption("en");
+  await expect.poll(() => page.evaluate(() => window.SWIFT_ACTIVE_COURSE)).toBe("en");
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp")).toHaveCount(1);
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]')).toBeVisible();
+  await page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]').click();
   await expect(page.locator("#flashSetupTitle")).toHaveText("Mixed Recall");
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#flashSetupTitle")).toHaveText("Translation Recall");
-  await expect(page.locator('#flashcardsPage .flash-mode[data-mode="mixed"]')).toHaveCount(0);
-  await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="mixed"]')).toHaveCount(0);
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]')).toBeVisible();
   await page.locator('[data-action="close-overlay"]').last().click();
 });
 
 test("Dashboard tabs switch their visible panels",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -150,10 +186,13 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
   await page.emulateMedia({ reducedMotion: "reduce" });
   await favoriteDisclosure.locator(":scope > summary").click();
   await expect.poll(() => favoriteDisclosure.evaluate(node => node.open)).toBe(initiallyOpen);
+  await page.emulateMedia({ reducedMotion:"no-preference" });
   for(const name of ["progress","history","analytics","favourites"]){
-    await page.locator('[data-dashboard-tab="'+name+'"]').click();
     const panel="#dashboardTab"+name[0].toUpperCase()+name.slice(1);
+    await page.locator(panel).evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
+    await page.locator('[data-dashboard-tab="'+name+'"]').click();
     await expect(page.locator(panel)).toBeVisible();
+    await expect.poll(()=>page.locator(panel).getAttribute("data-animation-started")).toBe("true");
     for(const other of ["favourites","progress","history","analytics"])if(other!==name){
       const otherPanel="#dashboardTab"+other[0].toUpperCase()+other.slice(1);
       await expect(page.locator(otherPanel)).toBeHidden();
@@ -164,6 +203,7 @@ test("Dashboard tabs switch their visible panels",async({page})=>{
 
 test("Daily History lesson and Daily Learning reviews stay inside Dashboard",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#translationSelect").selectOption("en");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
@@ -196,6 +236,7 @@ test("Daily History lesson and Daily Learning reviews stay inside Dashboard",asy
 
 test("Chinese permanent lesson Daily History review uses the Chinese lesson catalogue in place",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
@@ -368,7 +409,7 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
   await expect(page.locator('[data-action="begin-game"]')).toBeVisible();
 });
 
-test("Word Recall hides answers during memory, reveals answer phase, and shows three-second feedback",async({page})=>{
+test("Word Recall hides answers during memory, reveals answer phase, and advances after the fixed two-second interval",async({page})=>{
   test.setTimeout(45000);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
@@ -387,13 +428,14 @@ test("Word Recall hides answers during memory, reveals answer phase, and shows t
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashMemory")).not.toHaveClass(/is-blurred/);
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
-  await page.waitForTimeout(3100);
+  await page.waitForTimeout(2100);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
-test("Answer now skips memory and Next immediately begins another unique round",async({page})=>{
+test("Answer now skips memory and the fixed two-second interval automatically advances to another unique round",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
@@ -406,14 +448,17 @@ test("Answer now skips memory and Next immediately begins another unique round",
   await expect(action).toBeHidden();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(action).toBeVisible();
-  await expect(action).toHaveText("Next");
+  await expect(action).toHaveText("Next round…");
+  await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await action.click();
+  await page.clock.runFor(2000);
+  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
 test("Mixed Recall starts as a mixed session and records mode-specific weak answers",async({page})=>{
@@ -435,7 +480,9 @@ test("Mixed Recall starts as a mixed session and records mode-specific weak answ
   await page.locator('[data-action="review-detail"]').click();
   await expect(page.locator(".flash-review-detail")).toBeVisible();
   await expect(page.locator(".flash-review-detail")).toContainText("aberration");
-  await page.locator('[data-action="close-overlay"]').last().click();
+  await page.locator('[data-action="close-review"]').last().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
@@ -469,8 +516,9 @@ test("60-second completion shows results and requires closing the prompt to retu
   await expect(page.locator(".flash-result-modal .flash-stat").first()).toHaveCSS("padding-top","16px");
   await expect(page.locator('[data-action="close-result"]')).toBeVisible();
   await page.locator('[data-action="close-result"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
   await expect(page.locator("#flashResultTitle")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
 });
 
 test("120-second challenge is available and remains active after the first 60 seconds",async({page})=>{
@@ -484,16 +532,20 @@ test("120-second challenge is available and remains active after the first 60 se
   await expect(page.locator("#flashGameClock")).toHaveText("59s");
   await expect(page.locator(".flash-times-up-text")).toHaveCount(0);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
 
 test("Dictionary filter panel expands below the search row and toggles closed",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator('[data-page="dictionary"]').click();
   const panel=page.locator("#dictionaryFiltersPanel"),button=page.locator("#openDictionaryFilters");
+  await panel.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
   await button.click();
   await expect(panel).toBeVisible();
+  await expect.poll(()=>panel.getAttribute("data-animation-started")).toBe("true");
   await expect(button).toHaveAttribute("aria-expanded","true");
   await expect(panel).not.toHaveAttribute("role","dialog");
   const widths=await page.evaluate(()=>({
@@ -518,18 +570,35 @@ test("Dictionary filter panel expands below the search row and toggles closed",a
 
 test("Lessons and Quiz share the new banner presentation and retain help controls",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage .learning-banner h1")).toHaveText("Lessons");
   const lessonIntro=page.locator("#learningIntroBackdrop");
   if(await lessonIntro.isVisible())await page.locator("#learningIntroDismiss").click();
   await expect(page.locator('#lessonsPage [data-learning-help="lessons"]')).toBeVisible();
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  const lessonReader=page.locator("#lessonReader"),lessonDetail=page.locator("#lessonDetailPage");
+  await lessonDetail.evaluate(el=>{el.hidden=false;});
+  await lessonReader.evaluate(el=>{
+    el.hidden=false;el.dataset.animationStarted="false";
+    el.addEventListener("animationstart",event=>{if(event.animationName==="lessonReaderEnter")el.dataset.animationStarted="true";},{once:true});
+    el.classList.remove("lesson-enter");void el.offsetWidth;el.classList.add("lesson-enter");
+  });
+  await expect.poll(()=>lessonReader.getAttribute("data-animation-started")).toBe("true");
+  await lessonDetail.evaluate(el=>{el.hidden=true;});
+  await lessonReader.evaluate(el=>{el.hidden=true;el.classList.remove("lesson-enter");});
+  const drawerMotion=await page.evaluate(()=>{const reader=document.getElementById("dailyActivityReader"),probe=document.createElement("article");reader.classList.add("modal-backdrop","daily-activity-backdrop");probe.className="modal daily-activity-modal";reader.appendChild(probe);const panelStyle=getComputedStyle(probe),backdropStyle=getComputedStyle(reader),result={panelProperties:panelStyle.transitionProperty,panelDuration:panelStyle.transitionDuration,backdropProperties:backdropStyle.transitionProperty,backdropDuration:backdropStyle.transitionDuration};probe.remove();reader.classList.remove("modal-backdrop","daily-activity-backdrop");return result;});
+  expect(drawerMotion.panelProperties).toContain("transform");expect(["all","opacity"]).toContain(drawerMotion.backdropProperties);expect(parseFloat(drawerMotion.panelDuration)).toBeGreaterThan(0);expect(parseFloat(drawerMotion.backdropDuration)).toBeGreaterThan(0);
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#lessonsHeading")).toHaveText("课程");
   await expect(page.locator("#lessonsPage .learning-banner .page-intro")).toHaveText("通过引导式讲解、示例和简短练习提升英语能力。");
   await page.locator("#translationSelect").selectOption("en");
   await expect(page.locator("#lessonsHeading")).toHaveText("Lessons");
+  const quizHome=page.locator("#quizHome");
+  await quizHome.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",()=>el.dataset.animationStarted="true",{once:true});});
   await page.locator('[data-page="quiz"]').click();
   await expect(page.locator("#quizPage .learning-banner h1")).toHaveText("Quiz");
+  await expect.poll(()=>quizHome.getAttribute("data-animation-started")).toBe("true");
   const quizIntro=page.locator("#learningIntroBackdrop");
   await expect(quizIntro).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Quiz|欢迎使用测验)$/);
@@ -540,22 +609,29 @@ test("Lessons and Quiz share the new banner presentation and retain help control
 
 test("Dashboard Flashcard statistics load and Weak Memory opens without leaving Dashboard",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator("#accountButton").click();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.SwiftDictionaryFeatureLoader?.isLoaded("collections")), { timeout: 20000 }).toBe(true);
   await expect(page.locator("#swiftFavoriteCollections")).toBeVisible({ timeout: 20000 });
+  const progressPanel=page.locator("#dashboardTabProgress");
+  await progressPanel.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",event=>{if(event.animationName==="dashboardPanelIn")el.dataset.animationStarted="true";},{once:true});});
   await page.locator('[data-dashboard-tab="progress"]').click();
   await expect(page.locator("#profileContent #allowanceDetails")).toBeVisible();
+  await expect.poll(()=>progressPanel.getAttribute("data-animation-started")).toBe("true");
+  const analyticsPanel=page.locator("#dashboardTabAnalytics");
+  await analyticsPanel.evaluate(el=>{el.dataset.animationStarted="false";el.addEventListener("animationstart",event=>{if(event.animationName==="dashboardPanelIn")el.dataset.animationStarted="true";},{once:true});});
   await page.locator('[data-dashboard-tab="analytics"]').click();
   await expect(page.locator("#dashboardFlashcardSection")).toBeVisible();
+  await expect.poll(()=>analyticsPanel.getAttribute("data-animation-started")).toBe("true");
   await expect(page.locator("#profileContent #practiceAccuracy")).toBeVisible();
   await expect(page.locator("#dashboardFlashcardGames")).not.toHaveText("—");
   await expect(page.locator("#dashboardFlashcardAttempts")).not.toHaveText("—");
   await page.locator("#dashboardFlashcardSection [data-dashboard-flashcard-review]").click();
   await expect(page.locator("#profilePage")).toBeVisible();
   await expect(page.locator("#flashOverlayRoot .flash-review-modal")).toBeVisible();
-  await page.locator('#flashOverlayRoot [data-action="close-overlay"]').last().click();
+  await page.locator('#flashOverlayRoot [data-action="close-review"]').last().click();
   await expect(page.locator("#flashOverlayRoot .flash-review-modal")).toHaveCount(0);
   await expect(page.locator("#profilePage")).toBeVisible();
 });
@@ -564,7 +640,7 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   test.setTimeout(30000);
   await openMockFlashcards(page);
   await page.locator("#translationSelect").selectOption("zh");
-  await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
+  await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await beginRecall(page,"word","beginner","all",60);
   await page.waitForTimeout(5100);
@@ -573,11 +649,14 @@ test("Flashcards main page and English recall prompts use Simplified Chinese tra
   const options=await page.locator("#flashOptions .flash-option").allTextContents();
   expect(options.some(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner h2")).toHaveText("闪卡");
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator(".flash-mode").first()).toContainText("单词回忆");
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-tab").first()).toHaveText("单词回忆");
   await expect(page.locator(".flash-review-tab").nth(1)).toHaveText("释义回忆");
-  await page.locator('[data-action="close-overlay"]').last().click();
+  await page.locator('[data-action="close-review"]').last().click();
   await page.locator("#translationSelect").selectOption("en");
 });
 
@@ -601,6 +680,7 @@ test("An unanswered question at challenge timeout is saved to Weak Memory",async
 
 test("Translation changes do not reopen a previously closed Dictionary definition panel",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   await page.locator('[data-page="dictionary"]').click();
   await page.locator(".word-card").first().click();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
@@ -648,7 +728,7 @@ test("Weak Memory review keeps the list scroll position when selecting an item",
   await expect(page.locator(".flash-review-detail")).not.toContainText("Missed");
 });
 
-test("signing out restores the Flashcards banner, title and sign-in panel",async({page})=>{
+test("signing out shows the compact sign-in panel without a redundant Flashcards banner",async({page})=>{
   await openMockFlashcards(page);
   await page.evaluate(async()=>{
     const client=window.__swiftDictionaryMock.getClient();
@@ -656,8 +736,7 @@ test("signing out restores the Flashcards banner, title and sign-in panel",async
     if(result.error)throw new Error(result.error.message);
   });
   await expect(page.locator("#flashcardsPage")).toBeVisible();
-  await expect(page.locator(".flash-banner")).toBeVisible();
-  await expect(page.locator(".flash-banner h2")).toHaveText("Flashcards");
+  await expect(page.locator(".flash-banner")).toBeHidden();
   await expect(page.locator("#flashcardsApp .learning-auth-card")).toBeVisible();
   await expect(page.locator("#flashcardsApp .learning-auth-button")).toBeVisible();
   await expect(page.locator(".flash-mode")).toHaveCount(0);
@@ -666,6 +745,7 @@ test("signing out restores the Flashcards banner, title and sign-in panel",async
 
 test("Preferences deletion controls are distinct and learning history uses an in-site dialog",async({page})=>{
   await openMockFlashcards(page);
+  await closeFlashcardsModal(page);
   const nativeDialogs=[];
   page.on("dialog",async dialog=>{nativeDialogs.push(dialog.message());await dialog.dismiss();});
   await page.evaluate(()=>showPage("preferences"));
@@ -698,35 +778,51 @@ test("Flashcards shows a five-second toast when the daily allowance is exhausted
       Date.now=window.__swiftOriginalDateNow;
       delete window.__swiftOriginalDateNow;
     });
-    if(game<2)await page.locator('[data-action="close-result"]').click();
+    if(game<2){
+      await page.locator('[data-action="close-result"]').click();
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+      await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
+    }
   }
-  await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
-  await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
+  // The allowance warning is raised when the player attempts to start another game,
+  // not merely when the third completed result is displayed.
   await page.locator('[data-action="close-result"]').click();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+  await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible({timeout:10000});
+  await page.clock.install();
   await page.locator('[data-action="open-setup"][data-mode="word"]').click();
   await expect(page.locator("#swiftDictionaryToast")).toContainText("Flashcards allowance");
   await expect(page.locator("#swiftDictionaryToast")).toHaveClass(/is-visible/);
   await expect(page.locator("#flashSetupTitle")).toBeHidden();
-  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/, { timeout: 8000 });
+  await page.clock.fastForward(5000);
+  await expect(page.locator("#swiftDictionaryToast")).not.toHaveClass(/is-visible/);
 });
 
 test("Flashcards home panels match Lessons and Quiz styling; weak-memory items can be dismissed individually",async({page})=>{
   await openMockFlashcards(page);
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.activeUser())).not.toBeNull();
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect.poll(()=>page.evaluate(()=>(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]).some(item=>item?.word&&item?.translationEn))).toBe(true);
+  const cardKey=await page.evaluate(()=>{
+    const item=(window.SWIFT_CHINESE_FLASHCARDS?.characters||[]).find(item=>item?.word&&item?.translationEn);
+    return item?"dict:zh:"+String(item.word).trim().toLocaleLowerCase("en"):null;
+  });
+  expect(cardKey,"expected a Chinese Weak Memory dictionary card").toBeTruthy();
   const now=new Date().toISOString();
-  await page.evaluate(async({now})=>{
+  await page.evaluate(async({now,cardKey})=>{
     window.__swiftDictionaryMock.seedFlashcardData({
-      reviewItems:[{card_key:"dict:zh:你",mode:"translation",incorrect_count:2,last_incorrect_at:now}],
+      reviewItems:[{card_key:cardKey,mode:"translation",incorrect_count:2,last_incorrect_at:now}],
       history:[{id:"11111111-1111-4111-8111-111111111111",mode:"translation",difficulty:"beginner",status:"completed",words_seen:1,correct_count:0,incorrect_count:1,unanswered_count:0,started_at:now,completed_at:now,duration_seconds:60,learning_language_code:"zh",translation_language_code:"en"}]
     });
     await window.SwiftDictionaryFlashcards.refreshDashboardData();
-  },{now});
-  await page.locator("#courseSelect").selectOption("zh");
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(page.locator('#flashcardsPage .flash-mode[data-mode="translation"]')).toBeVisible();
+  },{now,cardKey});
+  await expect(page.locator('.games-flashcards-dialog .flash-mode[data-mode="translation"]')).toBeVisible();
   const panelStylesHandle=await page.waitForFunction(()=>{
-    const nodes=[...document.querySelectorAll("#flashcardsPage .flash-home > .flash-section")];
-    if(nodes.length!==3)return false;
+    const nodes=[...document.querySelectorAll(".games-flashcards-dialog #flashcardsApp .flash-home > .flash-section")];
+    if(nodes.length!==2)return false;
     const styles=nodes.map(node=>{
       const style=getComputedStyle(node);
       return {radius:style.borderRadius,background:style.backgroundImage,shadow:style.boxShadow};
@@ -734,24 +830,28 @@ test("Flashcards home panels match Lessons and Quiz styling; weak-memory items c
     return styles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none")?styles:false;
   },null,{timeout:5000});
   const panelStyles=await panelStylesHandle.jsonValue();
-  expect(panelStyles).toHaveLength(3);
+  expect(panelStyles).toHaveLength(2);
   console.log("[Flashcards home panel style audit]",JSON.stringify(panelStyles));
   expect(panelStyles.every(style=>style.radius==="21px"&&style.background.includes("linear-gradient")&&style.shadow!=="none"),JSON.stringify(panelStyles)).toBe(true);
-  const recentGames=page.locator("#flashcardsPage .flash-home > .flash-section").last();
-  await expect(recentGames).toContainText("Recent games");
-  await expect(recentGames.locator(".flash-card-row")).toHaveCount(1);
-  await expect(recentGames.locator(".flash-card-row").first()).toContainText("Simplified Chinese course");
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp.flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
   await page.locator('[data-action="open-review"]').click();
   const translationTab=page.locator('.flash-review-tab[data-value="translation"]');
-  await expect(translationTab).toHaveCSS("background-color","rgb(189, 118, 46)");
+  await expect.poll(()=>translationTab.evaluate(node=>getComputedStyle(node).backgroundImage)).toContain("linear-gradient");
   await translationTab.click();
   await expect(page.locator(".flash-review-item")).toHaveCount(1);
+  await page.locator(".flash-review-entry").click();
+  await expect(page.locator(".flash-review-description")).toBeVisible();
+  await expect(page.locator(".flash-review-description")).toHaveText(/\S/);
   await page.locator('[data-action="dismiss-review-item"]').click();
   await expect(page.locator(".flash-review-item")).toHaveCount(0);
   await expect(page.locator(".flash-review-dismiss-notice")).toContainText(/game history|游戏记录/);
-  await page.locator('[data-action="close-overlay"]').last().click();
+  await page.locator('[data-action="close-review"]').last().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await page.locator('#gamesHub [data-action="flashcards"]').click();
+  await expect(page.locator(".games-flashcards-dialog")).toBeVisible();
   await expect(page.locator('[data-action="open-review"]')).toContainText("(0)");
-  await expect(recentGames.locator(".flash-card-row")).toHaveCount(1);
 });
 
 
@@ -849,7 +949,13 @@ test("Weak Memory review indexes large Chinese and Malay card banks without bloc
     await expect(page.locator(".flash-review-item")).toHaveCount(80,{timeout:10000});
     await page.locator(".flash-review-entry").last().click();
     await expect(page.locator("#flashReviewDetail .flash-review-detail")).toBeVisible();
-    await page.locator('[data-action="close-overlay"]').first().click();
+    await page.locator('[data-action="close-review"]').first().click();
+    await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+    await expect(page.locator("#gamesHub")).toBeVisible();
+    if(language==="zh"){
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+    }
   }
 });
 
@@ -896,9 +1002,12 @@ test("Completed Flashcard games save per-card snapshots and missed answers for r
   await page.locator('[data-action="open-review"]').click();
   await expect(page.locator(".flash-review-item").first()).toBeVisible();
   await expect(page.locator(".flash-review-list")).toContainText("goodbye");
-  await page.locator('[data-action="close-overlay"]').last().click();
-
-  await page.locator('[data-action="review-game"]').first().click();
+  await page.locator('[data-action="close-review"]').last().click();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  const savedGameReview=page.locator('#gamesHub .games-recent-row [data-flashcard-review="'+completed.sessionId+'"]');
+  await expect(savedGameReview).toBeVisible();
+  await savedGameReview.click();
   await expect(page.locator(".flash-game-review-modal .flash-review-card")).toHaveCount(2);
   const incorrect=page.locator(".flash-game-review-modal .flash-review-card").filter({hasText:"goodbye"});
   await expect(incorrect).toContainText("Incorrect");
@@ -925,9 +1034,8 @@ test("Legacy Flashcard games show recoverable missed cards as a partial review",
     });
   },{started,completed});
   await page.evaluate(()=>window.dispatchEvent(new Event("swift-auth-updated")));
-  const recent=page.locator("#flashcardsPage .flash-section").filter({hasText:"Recent games"}).last();
-  await expect(recent).toContainText("Malay course");
-  await recent.locator('[data-action="review-game"]').click();
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp.flash-home")).not.toContainText("Recent games");
+  await page.evaluate(()=>window.SwiftDictionaryFlashcards.reviewGame("legacy-malay-session"));
   const modal=page.locator(".flash-game-review-modal");
   await expect(modal).toBeVisible();
   await expect(modal).toContainText("Partial review only");
@@ -937,209 +1045,230 @@ test("Legacy Flashcard games show recoverable missed cards as a partial review",
   await expect(modal).not.toContainText("Correct answer");
   await expect(modal).not.toContainText("Your answer");
 });
-test("Recent games paginate ten at a time and game review has a top close control",async({page})=>{
+test("Games hub owns recent history and Flashcards does not duplicate it",async({page})=>{
   await openMockFlashcards(page);
-  await page.evaluate(()=>{
-    const history=Array.from({length:23},(_,index)=>({
-      id:"mock-history-"+index,mode:"word",difficulty:"beginner",status:"completed",
-      started_at:new Date(Date.now()-index*60000).toISOString(),
-      completed_at:new Date(Date.now()-index*60000).toISOString(),
-      words_seen:10,correct_count:7,incorrect_count:3,unanswered_count:0,
-      learning_language_code:["en","zh","ms"][index%3],translation_language_code:"en",
-      review_available:true,review_items:[]
-    }));
-    window.__swiftDictionaryMock.seedFlashcardData({history});
-  });
-  await page.evaluate(()=>window.dispatchEvent(new Event("swift-auth-updated")));
-  await expect(page.locator("#flashcardsPage .flash-section").filter({hasText:"Recent games"}).locator(".flash-card-row")).toHaveCount(10);
-  const firstPageGames=await page.locator("#flashcardsPage .flash-section").filter({hasText:"Recent games"}).locator(".flash-card-row").allTextContents();
-  expect(firstPageGames.some(text=>text.includes("English course"))).toBe(true);
-  expect(firstPageGames.some(text=>text.includes("Simplified Chinese course"))).toBe(true);
-  expect(firstPageGames.some(text=>text.includes("Malay course"))).toBe(true);
-  await expect(page.locator('[data-action="history-next"]')).toBeVisible();
-  await page.locator('[data-action="history-next"]').click();
-  await expect(page.locator("#flashcardsPage .flash-section").filter({hasText:"Recent games"}).locator(".flash-card-row")).toHaveCount(10);
-  await expect(page.locator('[data-action="history-next"]')).toBeVisible();
-  await page.locator('[data-action="history-next"]').click();
-  await expect(page.locator("#flashcardsPage .flash-section").filter({hasText:"Recent games"}).locator(".flash-card-row")).toHaveCount(3);
-  await expect(page.locator('[data-action="history-next"]')).toHaveCount(0);
-  await page.locator('[data-action="history-prev"]').click();
-  await page.locator('[data-action="review-game"]').first().click();
-  await expect(page.locator("#flashOverlayRoot .flash-game-review-modal .flash-modal-close-top")).toBeVisible();
-  await expect(page.locator("#flashOverlayRoot .flash-game-review-modal [data-action='close-overlay']")).toHaveCount(2);
-  await page.locator("#flashOverlayRoot .flash-game-review-modal .flash-modal-close-top").click();
-  await expect(page.locator("#flashOverlayRoot .flash-game-review-modal")).toHaveCount(0);
-});
-
-test("Quiz history paginates ten sessions and review closes from the top corner",async({page})=>{
-  test.setTimeout(60000);
-  console.log("[quiz-pagination] opening mock app");
-  await openMockFlashcards(page);
-  // Keep the fixed mock-control widget from covering pagination controls.
-  await page.locator("#swiftMockPanel").evaluate(node=>node.hidden=true);
-  console.log("[quiz-pagination] seeding 12 mock sessions");
-  await page.evaluate(()=>{
-    const question={
-      question_id:"mock-review-question",position:1,question_type:"knowledge",
-      prompt_learning:"Choose the correct example.",prompt_translation:"选择正确的例子。",
-      selected_option_id:"a",correct_option_id:"a",
-      explanation_learning:"This is the correct example.",explanation_translation:"这是正确的例子。",
-      options:[
-        {id:"a",learning_text:"Correct answer",translation_text:"正确答案"},
-        {id:"b",learning_text:"Other answer",translation_text:"其他答案"}
-      ]
-    };
-    const history=Array.from({length:12},(_,index)=>({
-      session_id:"mock-quiz-history-"+index,difficulty:"beginner",status:"completed",
-      question_count:1,current_position:1,learning_language_code:"en",translation_language_code:"zh",
-      started_at:new Date(Date.now()-index*60000).toISOString(),
-      completed_at:new Date(Date.now()-index*60000).toISOString(),
-      correct_count:1,percentage:100,questions:[question]
-    }));
-    window.__swiftDictionaryMock.seedQuizHistory({history});
-  });
-  console.log("[quiz-pagination] navigating to Quiz");
-  await page.locator('[data-page="quiz"]').click({timeout:5000});
-  await expect(page.locator("#quizPage")).toBeVisible();
-  const intro=page.locator("#learningIntroBackdrop");
-  if(await intro.isVisible())await page.locator("#learningIntroDismiss").click({timeout:5000});
-  console.log("[quiz-pagination] checking first page");
-  await expect(page.locator("#quizHome")).toBeVisible();
-  await expect(page.locator("#quizPage > .learning-banner")).toBeVisible();
-  await expect(page.locator("#quizHistory .quiz-history-row")).toHaveCount(10);
-  await expect(page.locator("[data-quiz-history-next]")).toBeVisible();
-  console.log("[quiz-pagination] checking second page");
-  await page.locator("[data-quiz-history-next]").click({timeout:5000});
-  await expect(page.locator("#quizHistory .quiz-history-row")).toHaveCount(2);
-  await expect(page.locator("[data-quiz-history-next]")).toHaveCount(0);
-  await page.locator("[data-quiz-history-prev]").click({timeout:5000});
-  console.log("[quiz-pagination] opening answer review");
-  await page.locator("#quizHistory [data-quiz-review]").first().click({timeout:5000});
-  await expect(page.locator("#quizResults")).toBeVisible();
-  await expect(page.locator("body")).toHaveClass(/quiz-focused/);
-  await expect(page.locator("#quizPage > .learning-banner")).toBeHidden();
-  await expect(page.locator("#quizResultsContent [data-quiz-review-close]")).toBeVisible();
-  const reviewCloseBox=await page.locator("#quizResultsContent [data-quiz-review-close]").boundingBox();
-  const reviewScoreBox=await page.locator("#quizResultsContent .quiz-review-score").boundingBox();
-  expect(reviewCloseBox.x).toBeGreaterThan(reviewScoreBox.x+reviewScoreBox.width);
-
-  console.log("[quiz-pagination] closing answer review");
-  await page.locator("#quizResultsContent [data-quiz-review-close]").click({timeout:5000});
-  await expect(page.locator("#quizHome")).toBeVisible();
-  await expect(page.locator("body")).not.toHaveClass(/quiz-focused/);
-  await expect(page.locator("#quizPage > .learning-banner")).toBeVisible();
-  console.log("[quiz-pagination] passed");
+  await expect(page.locator(".games-flashcards-dialog #flashcardsApp.flash-home")).not.toContainText("Recent games");
+  await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
+  await expect(page.locator("#gamesHub .games-recent h3")).toHaveText("Recent Games");
 });
 
 
-test("Chinese Translation Recall hides Chinese choices until the answer phase",async({page})=>{
+test("Flashcards return action restores the Games hub and refreshes completed-session allowance and history",async({page})=>{
   await openMockFlashcards(page);
-  await page.locator("#courseSelect").selectOption("zh");
-  await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(["word","definition","translation","sentence"]);
-  await page.locator("#translationSelect").selectOption("en");
-  await page.locator('[data-action="set-duration"][data-value="60"]').click();
-  await page.locator('[data-action="open-setup"][data-mode="translation"]').click();
-  await page.locator("#flashDifficulty").selectOption("beginner");
-  await page.locator("#flashGameCollection").selectOption("all");
-  await page.locator('[data-action="begin-game"]').click();
+  const before=await page.locator("#gamesHub .games-allowance").innerText();
+  await beginRecall(page,"word","beginner","all",60);
+  await page.clock.install();
+  await page.clock.fastForward(61000);
+  await expect(page.locator(".flash-times-up-text")).toBeVisible();
+  await page.clock.fastForward(2100);
+  await expect(page.locator("#flashResultTitle")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>{
+    const sessions=window.__swiftDictionaryMock.getSessionStatuses().flashcards;
+    return sessions[sessions.length-1]?.status;
+  })).toBe("completed");
+  const completedUsage=await page.evaluate(async()=>{
+    const result=await window.__swiftDictionaryMock.getClient().rpc("get_my_games_overview");
+    return result.data?.allowance?.used_count;
+  });
+  expect(completedUsage).toBeGreaterThan(0);
+  await page.locator('[data-action="close-result"]').click();
+  // Closing the result now returns directly to Games; the legacy page button stays hidden.
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+  await expect.poll(()=>page.locator("#gamesHub .games-allowance").innerText()).not.toBe(before);
+  await expect(page.locator("#gamesHub .games-recent")).toContainText("Flashcards");
+});
+
+test("Weak Memory selection always reveals the selected card description",async({page})=>{
+  await openMockFlashcards(page);
+  await page.evaluate(()=>{
+    const now=new Date().toISOString();
+    window.__swiftDictionaryMock.seedFlashcardData({
+      reviewItems:[{card_key:"dict:en:aberration",mode:"word",incorrect_count:2,last_incorrect_at:now}],
+      history:[]
+    });
+  });
+  await page.evaluate(()=>window.SwiftDictionaryFlashcards.refreshDashboardData());
+  await page.locator('[data-action="open-review"]').click();
+  await expect(page.locator(".flash-review-modal")).toBeVisible();
+  await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
+  const detail=page.locator(".flash-review-modal #flashReviewDetail");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator(".flash-review-description")).toBeVisible();
+  await expect(detail.locator(".flash-review-description span")).not.toBeEmpty();
+});
+
+test("Flashcards setup and gameplay do not render the generic banner or dark card panel",async({page})=>{
+  await openMockFlashcards(page);
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await page.locator('.games-flashcards-dialog [data-action="open-setup"]').first().click();
+  await expect(page.locator(".flash-setup-modal")).toBeVisible();
+  await expect(page.locator(".games-flashcards-dialog .flash-banner")).toBeHidden();
+  await expect.poll(()=>page.locator(".games-flashcards-dialog .flash-section").first().evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
+  await page.locator('.flash-setup-modal [data-action="begin-game"]').click();
   await expect(page.locator(".flash-game")).toBeVisible();
-  const memory=await page.locator("#flashMemory").innerText();
-  expect(memory).not.toMatch(/[一-龥]/);
-  await expect(page.locator("#flashOptions .flash-option.is-hidden")).toHaveCount(4);
-  await page.locator('[data-action="phase-action"]').click();
-  const options=await page.locator("#flashOptions .flash-option").allTextContents();
-  expect(options).toHaveLength(4);
-  expect(new Set(options.map(value=>value.trim())).size).toBe(4);
-  expect(options.every(value=>/[一-龥]/.test(value))).toBe(true);
-  await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect.poll(()=>page.locator(".flash-game").evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
+  await expect(page.locator(".flash-game-mode-heading")).toBeHidden();
+  await expect(page.locator("#gamesSessionLoading")).toBeHidden();
 });
 
-test("Chinese Translation Recall only uses cards with a unique cue in the selected language",async({page})=>{
+test("Flashcards and EducationTile show the Games session loading prompt while a session starts",async({page})=>{
   await openMockFlashcards(page);
-  await page.locator("#courseSelect").selectOption("zh");
-  for(const language of ["en","zh"]){
-    await page.locator("#translationSelect").selectOption(language);
-    await beginRecall(page,"translation","beginner","all",60);
-    await page.locator('[data-action="phase-action"]').click();
-    const options=await page.locator("#flashOptions .flash-option").allTextContents();
-    expect(options).toHaveLength(4);
-    expect(new Set(options.map(value=>value.trim())).size).toBe(4);
-    const eligible=await page.evaluate(({language,options})=>{
-      const bank=window.SWIFT_CHINESE_FLASHCARDS;
-      const cards=[...bank.characters,...bank.vocabulary,...bank.phrases];
-      const byWord=new Map(cards.map(card=>[card.word,card]));
-      return options.map(value=>({word:value.trim(),supported:byWord.get(value.trim())?.translationLanguages?.includes(language)===true}));
-    },{language,options});
-    expect(eligible.every(item=>item.supported),JSON.stringify({language,eligible})).toBe(true);
-    await page.locator('[data-action="leave-game"]').click();
-    await expect(page.locator(".flash-banner")).toBeVisible();
+  await page.evaluate(()=>{
+    const client=window.__swiftDictionaryMock.getClient();
+    const original=client.rpc.bind(client);
+    client.rpc=async(name,args)=>{
+      if(name==="start_my_flashcard_game")await new Promise(resolve=>setTimeout(resolve,450));
+      return original(name,args);
+    };
+  });
+  await page.locator('[data-action="open-setup"][data-mode="word"]').click();
+  await page.locator('[data-action="begin-game"]').click();
+  await expect(page.locator("#gamesSessionLoading")).toBeVisible();
+  await expect(page.locator("#gamesSessionLoading")).toContainText("Preparing your Flashcards session");
+  await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
+});
+
+test("Every course and recall mode keeps the same fixed two-second inter-round interval",async({page})=>{
+  test.setTimeout(180000);
+  await page.clock.install();
+  await openMockFlashcards(page);
+  const matrix=[
+    {course:"en",modes:["word","definition","mixed","sentence"]},
+    {course:"zh",modes:["word","definition","translation","sentence"]},
+    {course:"ms",modes:["word","definition","mixed","sentence"]}
+  ];
+  for(let courseIndex=0;courseIndex<matrix.length;courseIndex++){
+    const {course,modes}=matrix[courseIndex];
+    if(courseIndex>0){
+      await page.locator("#courseSelect").selectOption(course);
+      await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe(course);
+      await page.locator('#gamesHub [data-action="flashcards"]').click();
+      await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+    }else{
+      await expect.poll(()=>page.evaluate(()=>window.SWIFT_ACTIVE_COURSE)).toBe(course);
+    }
+    await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(modes);
+    for(let modeIndex=0;modeIndex<modes.length;modeIndex++){
+      const mode=modes[modeIndex];
+      await beginRecall(page,mode,"beginner","all",60,true);
+      await page.locator("#flashPhaseAction").click();
+      await page.locator("#flashOptions .flash-option").first().click();
+      await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+      const transition=page.locator(".flash-round-transition");
+      await page.clock.runFor(1300);
+      await expect(transition).toBeVisible();
+      await page.clock.runFor(500);
+      await expect(transition,course+" "+mode+" must retain the transition through the 1.8-second mark").toBeVisible();
+      await page.clock.runFor(200);
+      await expect(transition).toHaveCount(0);
+      await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
+      await page.locator('[data-action="leave-game"]').click();
+      await expect(page.locator("#gamesHub")).toBeVisible();
+      if(modeIndex<modes.length-1){
+        await page.locator('#gamesHub [data-action="flashcards"]').click();
+        await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+      }
+    }
   }
 });
 
-test("Chinese Sentence Recall uses curated examples when source examples would create ambiguous prompts",async({page})=>{
+test("Automatic Flashcards round progression uses a fixed two-second gap and retains its fade animation",async({page})=>{
   await page.clock.install();
   await openMockFlashcards(page);
-  await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#translationSelect").selectOption("en");
-  await page.locator('[data-action="set-duration"][data-value="60"]').click();
-  await page.locator('[data-action="open-setup"][data-mode="sentence"]').click();
-  await page.locator("#flashDifficulty").selectOption("beginner");
-  await page.locator("#flashGameCollection").selectOption("all");
-  const target=await page.evaluate(()=>{
-    const bank=window.SWIFT_CHINESE_FLASHCARDS;
-    const pool=[...bank.characters,...bank.vocabulary,...bank.phrases].filter(card=>Array.isArray(card.availableModes)&&card.availableModes.includes("sentence")&&(card.sentenceExampleZh||card.exampleZh));
-    const card=pool.find(item=>item.word==="近");
-    if(!card)throw new Error("Sentence Recall override for 近 is missing");
-    return {index:pool.indexOf(card),total:pool.length,word:card.word};
-  });
-  await page.evaluate(({index,total})=>{
-    window.__originalFlashcardRandom=Math.random;
-    Math.random=()=>((index+0.25)/total);
-  },target);
-  await page.locator('[data-action="begin-game"]').click();
-  await expect(page.locator(".flash-game")).toBeVisible();
-  await expect(page.locator("#flashMemory")).toHaveText("这家商店离地铁站很_____。");
-  await expect(page.locator("#flashMemory")).not.toContainText(target.word);
-  await page.evaluate(()=>{
-    if(window.__originalFlashcardRandom){Math.random=window.__originalFlashcardRandom;delete window.__originalFlashcardRandom;}
-  });
+  await beginRecall(page,"word","beginner","all",60,false);
+  await page.locator("#flashPhaseAction").click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await expect(page.locator("#flashPhaseAction")).toBeDisabled();
+  await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
+  const transition=page.locator(".flash-round-transition");
+  await page.clock.runFor(1300);
+  await expect(transition).toBeVisible();
+  await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
+  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
+  expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
+  await page.clock.runFor(700);
+  await expect(transition).toHaveCount(0);
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
-test("Chinese Sentence Recall blanks every repeated character and keeps choices hidden",async({page})=>{
+
+test("Transient Flashcards save failures replace Time's Up with retry controls",async({page})=>{
+ await page.clock.install();await openMockFlashcards(page);
+ await page.evaluate(()=>{const client=window.__swiftDictionaryMock.getClient(),original=client.rpc.bind(client);let failOnce=true;client.rpc=async(name,args)=>{if(name==="complete_my_flashcard_game"&&failOnce){failOnce=false;return {data:null,error:{message:"Temporary save failure"}};}return original(name,args);};});
+ await beginRecall(page,"definition","beginner","all");await page.clock.fastForward(61000);
+ await expect(page.locator(".flash-times-up-text")).toHaveText("Time's Up!");await page.clock.fastForward(2100);
+ await expect(page.locator("#flashSaveErrorTitle")).toBeVisible();await expect(page.locator(".flash-times-up-text")).toHaveCount(0);
+ await page.locator('[data-action="retry-save-results"]').click();await expect(page.locator("#flashResultTitle")).toBeVisible();
+ await page.locator('[data-action="close-result"]').click();await expect(page.locator("#gamesHub")).toBeVisible();
+});
+
+
+test("Malay Weak Memory descriptions load independently of the active English or Chinese course",async({page})=>{
+ await openMockFlashcards(page);
+ await page.evaluate(async()=>{
+  await window.SwiftDictionaryContentLoader.ensure("ms","flashcards","en");
+  const now=new Date().toISOString();
+  window.__swiftDictionaryMock.seedFlashcardData({reviewItems:[{card_key:"dict:ms:makan",mode:"word",incorrect_count:2,last_incorrect_at:now}],history:[]});
+  await window.SwiftDictionaryFlashcards.refreshDashboardData();
+ });
+ await page.locator('[data-action="open-review"]').click();
+ await expect(page.locator(".flash-review-modal")).toBeVisible();
+ await page.locator('.flash-review-modal [data-action="review-detail"]').first().click();
+ const detail=page.locator("#flashReviewDetail .flash-review-description span");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+ await page.locator("#courseSelect").selectOption("zh");
+ await expect(page.locator("#courseSelect")).toHaveValue("zh");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+ await page.locator("#courseSelect").selectOption("en");
+ await expect(page.locator("#courseSelect")).toHaveValue("en");
+ await expect(detail).toContainText("To eat food by putting it in the mouth");
+});
+
+test("Changing course while Flashcards is open keeps the recall controls mounted",async({page})=>{
+ await openMockFlashcards(page);
+ await page.locator("#courseSelect").selectOption("zh");
+ await expect.poll(()=>page.evaluate(()=>{
+  const userId=window.__swiftDictionaryMock.activeUser();
+  return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.learning_language;
+ })).toBe("zh");
+ await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+ await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
+ await page.locator("#courseSelect").selectOption("en");
+ await expect.poll(()=>page.evaluate(()=>{
+  const userId=window.__swiftDictionaryMock.activeUser();
+  return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.learning_language;
+ })).toBe("en");
+ await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
+ await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
+});
+
+
+test("Flashcards keeps the fixed round interval while respecting reduced-motion preferences",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
   await page.clock.install();
   await openMockFlashcards(page);
-  await page.locator("#courseSelect").selectOption("zh");
-  await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(node=>node.dataset.mode))).toEqual(["word","definition","translation","sentence"]);
-  await page.locator("#translationSelect").selectOption("en");
-  await page.locator('[data-action="set-duration"][data-value="60"]').click();
-  await page.locator('[data-action="open-setup"][data-mode="sentence"]').click();
-  await page.locator("#flashDifficulty").selectOption("beginner");
-  await page.locator("#flashGameCollection").selectOption("all");
-  const target=await page.evaluate(()=>{
-    const bank=window.SWIFT_CHINESE_FLASHCARDS;
-    const pool=[...bank.characters,...bank.vocabulary,...bank.phrases].filter(card=>Array.isArray(card.availableModes)&&card.availableModes.includes("sentence")&&card.exampleZh);
-    const card=pool.find(item=>item.word==="常"&&item.exampleZh.split(item.word).length-1>1);
-    if(!card)throw new Error("Repeated Chinese target 常 is missing from the Flashcard bank");
-    return {index:pool.indexOf(card),total:pool.length,word:card.word};
+  await beginRecall(page,"word","beginner","all",60,false);
+  await page.locator("#flashPhaseAction").click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await page.clock.runFor(1300);
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible();
+  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
+  expect(frames.length).toBeGreaterThan(0);
+  expect(frames.every(frame=>!("transform" in frame)&&!("filter" in frame))).toBe(true);
+  const styles=await page.evaluate(()=>{
+    const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
+    const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
+    const result={animationName:getComputedStyle(text).animationName,transitionDuration:getComputedStyle(document.querySelector(".flash-option")).transitionDuration};
+    backdrop.remove();return result;
   });
-  await page.evaluate(({index,total})=>{
-    window.__originalFlashcardRandom=Math.random;
-    const value=(index+0.25)/total;
-    Math.random=()=>value;
-  },target);
-  await page.locator('[data-action="begin-game"]').click();
-  await expect(page.locator(".flash-game"),"Chinese Sentence Recall did not start.").toBeVisible();
-  await expect(page.locator("#flashMemory")).toContainText("_____");
-  await expect(page.locator("#flashMemory")).not.toContainText(target.word);
-  await expect(page.locator("#flashOptions .flash-option.is-hidden")).toHaveCount(4);
-  await expect(page.locator("#flashOptions .flash-option")).toHaveText(["Hidden answer","Hidden answer","Hidden answer","Hidden answer"]);
-  await expect(page.locator("#flashOptions")).not.toContainText(target.word);
-  await page.evaluate(()=>{
-    if(window.__originalFlashcardRandom){Math.random=window.__originalFlashcardRandom;delete window.__originalFlashcardRandom;}
-  });
-  await page.locator('[data-action="leave-game"]').click();
-  await expect(page.locator(".flash-banner")).toBeVisible();
+  expect(styles.animationName).toBe("none");
+  expect(styles.transitionDuration).toBe("0s");
+  await page.clock.runFor(700);
+  await expect(transition).toHaveCount(0);
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
 });

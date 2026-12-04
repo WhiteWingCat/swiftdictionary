@@ -88,10 +88,10 @@
     }
     function quizShowHome(){
       quizPageState.sessionView=false;document.body.classList.remove("quiz-focused");
-      const home=quizEl("quizHome"),animate=home.hidden;
+      const home=quizEl("quizHome");
       home.hidden=false;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;
       quizEl("quizSignedOut").hidden=true;
-      if(animate)quizAnimateScreen(home);
+      quizAnimateScreen(home);
     }
     function quizRenderAvailability(data){
       data=data&&typeof data==="object"?{...data,learning_language_code:data.learning_language_code||course}:data;
@@ -426,7 +426,10 @@
     }
     async function quizAbandon(){
       const s=quizPageState.session;if(!s)return;
-      if(!confirm("Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today."))return;
+      const warning=quizT("Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today.","放弃这次尚未完成的测验？你的答案不会计分，今天也无法再次使用这些题目。");
+      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizT("The confirmation dialog could not be loaded. Please refresh before abandoning the Quiz.","确认对话框无法加载，请刷新页面后再放弃测验。"),true);return;}
+      const confirmed=await window.showLearningAllowanceConfirmation(warning,{confirmLabel:quizT("Abandon Quiz","放弃测验"),cancelLabel:quizT("Keep Quiz","继续测验")});
+      if(!confirmed)return;
       try{quizStatus("Saving your decision…");const {error}=await quizCall("abandon_my_quiz",{p_session_id:s.session_id});if(error)throw error;quizPageState.session=null;quizPageState.sessionView=false;await quizLoadHome();}
       catch(error){quizStatus("Could not abandon this Quiz: "+error.message,true);}
     }

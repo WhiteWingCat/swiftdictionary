@@ -4,6 +4,8 @@ import vm from "node:vm";
 const html=fs.readFileSync("index.html","utf8");
 const css=fs.readFileSync("lessons-ui.css","utf8");
 const daily=fs.readFileSync("daily-learning.js","utf8");
+const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+const lessonsRuntime=fs.readFileSync("lessons.js","utf8");
 const englishLessonsSource=fs.readFileSync("data/languages/english-lessons.js","utf8");
 const englishLessonsContext={window:{}};
 vm.runInNewContext(englishLessonsSource,englishLessonsContext,{filename:"data/languages/english-lessons.js"});
@@ -20,13 +22,13 @@ assert(d0>=0&&d1>d0&&p0>=0&&p1>p0&&l0>=0&&l1>l0&&d0<l0);
 assert(!html.slice(d0,d1).includes("daily-preferences"));
 assert(html.slice(p0,p1).includes('id="dailyPreferencesLegend"'));
 assert(html.slice(p0,p1).includes('id="dailyPreferencesStatus"'));
-assert(html.includes('page === "preferences" && currentUser && typeof initialiseDailyLearning'));
+assert(html.includes('if (page === "preferences") {') && html.includes('requestFeatureForPage("dailyLearning","preferences"'), "Preferences must request the Daily Learning feature through the lazy feature loader.");
 assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert(html.includes("lessons-ui.css?v=2.8.0-ui11"));
-assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(html.includes('class="lesson-key-point lesson-expandable-item"'));
+assert(featureLoader.includes("lessons-ui.css?v=3.1.0-p4"));
+assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(lessonsRuntime.includes('class="lesson-key-point lesson-expandable-item"'));
 for(const key of ["daily_topic","daily_application","daily_discovery","daily_revision"])assert(css.includes('.daily-activity-tab[data-daily-tab="'+key+'"]'));
 assert(css.includes("border-bottom-color:var(--daily-theme-bg)")); assert(css.includes("grid-template-columns:repeat(4,minmax(0,1fr))")); assert(css.includes("overflow:visible!important")); assert(css.includes("width:50vw")); assert(css.includes("max-width:1320px")); assert(css.includes("flex-basis:62vw;width:62vw")); assert(css.includes("flex-basis:100vw;width:100vw"));
 assert(css.includes("overflow:hidden")); assert(css.includes("min-inline-size:0"));
@@ -35,7 +37,7 @@ assert(css.includes("prefers-reduced-motion:reduce")); assert(daily.includes("da
 assert(daily.includes('reader.classList.add("closing")')); assert(daily.includes("document.body.appendChild(reader)")); assert(daily.includes("daily-activity-allowance-track"));
 assert(daily.includes("dailyUi(meta.description,meta.descriptionZh)"));
 assert(!daily.includes("const resetMessage =") && daily.includes("const panelDescription =")); assert(workflow.includes("check-lessons-ui.mjs"));
-assert(html.includes("lessonExpandableGroup")); assert(html.includes("data-lesson-list-toggle")); assert(html.includes("lesson-question-title")); assert(html.includes("lesson-answer-options")); assert(css.includes(".lesson-expandable-item[hidden]")); assert(css.includes(".lesson-question-title")); assert(css.includes(".lesson-answer-options.compact"));
+assert(lessonsRuntime.includes("lessonExpandableGroup")); assert(lessonsRuntime.includes("data-lesson-list-toggle")); assert(lessonsRuntime.includes("lesson-question-title")); assert(lessonsRuntime.includes("lesson-answer-options")); assert(css.includes(".lesson-expandable-item[hidden]")); assert(css.includes(".lesson-question-title")); assert(css.includes(".lesson-answer-options.compact"));
 const chineseLessonsSource=fs.readFileSync("data/chinese-lessons.js","utf8");
 const chineseLessons=JSON.parse(chineseLessonsSource.replace(/^window\.SWIFT_CHINESE_LESSONS\s*=\s*/,"").replace(/;\s*$/,""));
 for(const lessons of Object.values(chineseLessons))for(const lesson of lessons)for(const question of lesson.practices||[lesson.practice]){
@@ -63,7 +65,7 @@ assert(css.includes("transform:translate3d(-100%,0,0) !important") && css.includ
 assert(!css.includes(".permanent-lessons-mark") && !css.includes(".daily-learning-heading-mark"));
 assert(!html.includes("permanent-lessons-mark") && !html.includes("daily-learning-heading-mark"));
 assert(css.includes("#dailyActivityReader.daily-activity-backdrop.open{opacity:1}"));
-assert(html.includes('translationLanguage==="en"') && html.includes("lesson-english-line") && css.includes(".lesson-english-line"));
+assert(lessonsRuntime.includes('translationLanguage==="en"') && lessonsRuntime.includes("lesson-english-line") && css.includes(".lesson-english-line"));
 console.log("U2.7.0 feedback regression checks passed: Chinese Daily Learning, translation visibility, decorative marks and drawer transitions.");
 
 
@@ -104,7 +106,7 @@ new vm.Script(topicHighlights,{filename:"lesson-topic-highlights.js"});
 assert(topicHighlights.includes('["Choose a, an or the", ["a", "an", "the"]]'));
 assert(topicHighlights.includes("lesson-topic-highlight"));
 assert(topicHighlights.includes("lesson-role-neutral"));
-assert(build.includes("permanent-lesson-confirmation.js") && build.includes("lesson-topic-highlights.js"));
+assert(featureLoader.includes("permanent-lesson-confirmation.js") && featureLoader.includes("lesson-topic-highlights.js"));
 assert(startAllowanceMigration.includes("new.event_type <> 'started'"));
 assert(startAllowanceMigration.includes("lesson_progress_charge_on_first_start"));
 assert(startAllowanceMigration.includes("create or replace function private.record_lesson_start_allowance()"));
@@ -118,7 +120,7 @@ assert(confirmation.includes('data-confirm="yes"') && confirmation.includes('dat
 assert(confirmation.includes('target.click()'));
 assert(confirmation.includes('document.querySelectorAll("#lessonCards .lesson-card")'));
 assert(confirmation.includes('card.dataset.lessonId === button.dataset.lessonId'));
-assert(html.includes('b.dataset.lessonId=x.id'),"Lesson cards need a stable ID so a confirmation can survive allowance-triggered re-renders.");
+assert(lessonsRuntime.includes('b.dataset.lessonId=x.id'),"Lesson cards need a stable ID so a confirmation can survive allowance-triggered re-renders.");
 assert(confirmation.includes(".lesson-status.completed,.lesson-status.in-progress"));
 assert(daily.includes("daily-activity-allowance-track"));
 assert(daily.includes("daily-activity-allowance-top"));
@@ -133,8 +135,8 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert(build.includes("lessons-ui") && build.includes("3.1.0-p3"));
-assert(build.includes("daily-learning[.]js") && build.includes("2.8.0-r1"));
+assert(featureLoader.includes("lessons-ui.css?v=3.1.0-p4"));
+assert(build.includes("daily-learning[.]js") && build.includes("3.2.1-p3"));
 
 assert(daily.includes(" ? 120 : 500"));
 

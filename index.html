@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111318">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.2-phase5-cache-mem-validation-03">
+  <meta name="swift-build-revision" content="u3.3-games-feedback-04">
   <title>SwiftDictionary — Everyday English</title>
   <style>
     :root {
@@ -353,7 +353,7 @@
       .pagination { gap: 8px; }
     }
     @media (max-width: 360px) { .word-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
     .eyebrow{color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:.14em}.difficulty-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.difficulty-tab{border:1px solid var(--border);border-radius:999px;padding:10px 17px;background:var(--panel);color:var(--muted)}.difficulty-tab.active{background:var(--accent-bg);color:var(--text);border-color:var(--accent)}.lesson-muted{color:var(--muted);margin:8px 12px 8px 0}.lesson-filter{display:inline-flex;gap:8px;align-items:center;margin:12px 0}.lesson-filter select{padding:8px;border-radius:8px;background:var(--panel);color:var(--text);border:1px solid var(--border)}.lesson-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.lesson-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:18px;min-height:150px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text)}.lesson-card:hover{border-color:var(--accent);background:var(--panel-hover)}.lesson-card h3{margin:0}.lesson-card p{color:var(--muted);margin:0}.lesson-chip{font-size:.78rem;color:var(--green)}.lesson-reader{max-width:820px;margin:auto}.lesson-reader h2{margin-top:20px}.lesson-section{margin:16px 0;padding:17px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}.lesson-section p,.lesson-section li{line-height:1.75}.lesson-example{padding:10px 13px;margin:9px 0;border-left:3px solid var(--green);background:var(--panel-hover)}.lesson-translation{display:block;color:var(--muted)}.lesson-reader-actions{display:flex;justify-content:space-between;margin:22px 0;gap:12px}.lesson-practice label{display:block;margin:9px 0;color:var(--muted)}.lesson-practice input{accent-color:var(--accent)}@media(max-width:650px){.lesson-card-grid{grid-template-columns:1fr}}
   .lesson-card-grid{display:flex;flex-direction:column;gap:7px;margin-top:16px}.lesson-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:12px 15px;min-height:62px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);width:100%}.lesson-card-main{min-width:0;display:flex;flex-direction:column;gap:3px}.lesson-card h3{margin:0;font-size:1rem}.lesson-card p{color:var(--muted);margin:0;font-size:.86rem}.lesson-status{font-size:.78rem;font-weight:700;white-space:nowrap;padding:5px 9px;border-radius:999px;border:1px solid var(--border)}.lesson-status.completed{color:#9bd7b3;border-color:#426e56;background:#1b3027}.lesson-status.in-progress{color:#f0c77b;border-color:#80673a;background:#332a1b}.lesson-status.not-started{color:var(--muted);background:#20242d}.lesson-content-box,.lesson-practice-box{margin:16px 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.lesson-content-box h3,.lesson-practice-box h3{margin:16px 0 7px;font-size:1rem;color:var(--accent)}.lesson-content-box h3:first-child{margin-top:0}.lesson-content-box p,.lesson-content-box li{line-height:1.75}.lesson-practice-box{background:#141922}.lesson-question{padding:14px 0;border-bottom:1px solid var(--border)}.lesson-question legend{font-weight:650;margin-bottom:8px}.lesson-question label{display:block;margin:8px 0;color:var(--muted)}.lesson-question input{accent-color:var(--accent)}.lesson-question-feedback{min-height:1.4em;color:var(--accent)}.lesson-breakdown{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lesson-breakdown span{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel-hover);font-size:.9rem}.lesson-breakdown small{display:block;color:var(--muted)}.lesson-allowance{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:16px 0;padding:15px 17px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}.lesson-allowance strong{display:block;font-size:1.05rem}.lesson-allowance small{color:var(--muted)}.lesson-allowance.warning{border-color:#80673a}.lesson-allowance.exhausted{border-color:#8a4e4e}.lesson-allowance-count{font-size:1.35rem;font-weight:800;white-space:nowrap;color:var(--accent)}@media(max-width:650px){.lesson-card{padding:11px}.lesson-allowance{align-items:flex-start;flex-direction:column}}
   .lesson-focus-subject{color:#e8f1ff;background:rgba(75,135,220,.25);border-bottom:2px solid #79aaff;padding:1px 4px;border-radius:3px}.lesson-focus-verb{color:#e6fff0;background:rgba(75,150,105,.25);border-bottom:2px solid #9bd7b3;padding:1px 4px;border-radius:3px}.lesson-focus-object{color:#fff3dc;background:rgba(190,135,45,.25);border-bottom:2px solid #f0c77b;padding:1px 4px;border-radius:3px}.lesson-practice-box{background:var(--panel);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.16)}.lesson-practice-intro{color:var(--muted);margin-top:-3px}.lesson-practice-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:12px 0 16px;border-radius:9px;background:var(--panel-hover);font-size:.9rem}.lesson-practice-progress strong{color:var(--accent)}.lesson-question{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:11px;background:var(--panel-hover)}.lesson-question legend{padding:0 5px;font-weight:700}.lesson-question label{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid transparent;border-radius:8px;cursor:pointer}.lesson-question label:has(input:checked){border-color:var(--accent);background:rgba(120,160,220,.12);color:var(--text)}.lesson-question label input{margin-top:4px;flex:0 0 auto}.lesson-question-feedback{padding:5px 0;font-weight:600}.lesson-finish:disabled{opacity:.48;cursor:not-allowed}.lesson-finish-note{color:var(--muted);font-size:.88rem}
@@ -697,6 +697,24 @@
   .dictionary-loading-status { padding: 18px 12px; text-align: center; }
   .dictionary-loading-actions { display: flex; justify-content: center; margin: 0 0 16px; }
 
+
+/* U3.3 Games analytics and Weak Memory dashboard treatment */
+.dashboard-educationtile-analytics{border:1px solid #8d5aa9;background:radial-gradient(circle at 95% 0,#e879f91c,transparent 34%),linear-gradient(145deg,#21192f,#171a2a)}
+.dashboard-educationtile-analytics h3,.dashboard-educationtile-analytics .review-topics-heading{color:#f9a8d4}
+.dashboard-educationtile-analytics .stat-card{border-color:#79518f;background:linear-gradient(145deg,#39234f,#241a38)}
+.dashboard-educationtile-analytics .stat-card strong{color:#f9a8d4}
+.dashboard-educationtile-pairs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.dashboard-educationtile-pair{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #9865a8;border-radius:999px;background:linear-gradient(120deg,#48284f,#302044);color:#fce7f3;font-size:.86rem}
+.dashboard-educationtile-pair strong{color:#f9a8d4}
+#profilePage .dashboard-flashcard-weak-card{border:1px solid #c084fc!important;background:radial-gradient(circle at 92% 0,#f472b622,transparent 42%),linear-gradient(145deg,#39234f,#211a37)!important;box-shadow:0 10px 24px #0005,inset 0 1px #ffffff12!important}
+#profilePage .dashboard-flashcard-weak-card h4{color:#ffc0e5;font-size:1.08rem}
+#profilePage .dashboard-flashcard-weak-card .muted-note{color:#ead7f0!important}
+#profilePage .dashboard-flashcard-review-button{border:1px solid #ffc0e5!important;background:linear-gradient(115deg,#a8327e,#6738a1)!important;color:#fff!important;box-shadow:0 4px 0 #3d1c5e,0 8px 18px #0005!important}
+#profilePage .dashboard-flashcard-review-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+#profilePage .dashboard-flashcard-review-button:focus-visible{outline:3px solid #f9a8d4;outline-offset:3px}
+#profilePage .dashboard-educationtile-analytics{border-color:#8f65ae}
+#profilePage .dashboard-educationtile-analytics h3{color:#f9a8d4}
+#profilePage .dashboard-educationtile-analytics>p:first-of-type{max-width:760px;color:#d9c6e8}
 </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -745,7 +763,7 @@
       <button type="button" data-page="dictionary" aria-current="page"><span class="nav-icon" aria-hidden="true">🔎</span><span>Dictionary</span></button>
       <button type="button" data-page="lessons"><span class="nav-icon" aria-hidden="true">📖</span><span>Lessons</span></button>
       <button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">🧠</span><span>Quiz</span></button>
-      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🗂️</span><span>Flashcards</span></button>
+      <button type="button" data-page="flashcards"><span class="nav-icon" aria-hidden="true">🎮</span><span>Games</span></button>
     </nav>
   </header>
 
@@ -861,7 +879,7 @@
       </section>
     </section>
     <section id="flashcardsPage" class="page-panel" hidden aria-labelledby="flashcardsHeading">
-      <div class="learning-page-heading"><div><h1 id="flashcardsHeading">Flashcards</h1><p class="page-intro">Review vocabulary with focused recall practice.</p></div><button type="button" class="learning-help-button" data-learning-help="flashcards" aria-label="Flashcards introduction and FAQs" title="Introduction and FAQs">?</button></div>
+      <div class="learning-page-heading"><div><h1 id="flashcardsHeading">Games</h1><p class="page-intro">Choose a game and build your language skills through focused practice.</p></div></div>
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
@@ -897,7 +915,14 @@
             <div class="stat-card"><strong id="dashboardFlashcardGames">—</strong><span>Recent games completed</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAttempts">—</strong><span>Questions attempted</span></div>
             <div class="stat-card"><strong id="dashboardFlashcardAccuracy">—</strong><span>Recent accuracy</span></div>
-          </div><div class="profile-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button" data-dashboard-flashcard-review>Review weak memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
+          </div><div class="profile-card dashboard-flashcard-weak-card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h4 style="margin:0 0 5px">Weak Memory</h4><p id="dashboardFlashcardWeakSummary" class="muted-note" style="margin:0">Loading weak-memory summary…</p></div><button type="button" class="primary-button dashboard-flashcard-review-button" data-dashboard-flashcard-review>Review Weak Memory</button></div></div><p id="dashboardFlashcardStatus" class="muted-note">Statistics are based on your recent completed Flashcard games.</p></section>
+          <section class="profile-card dashboard-educationtile-analytics" id="dashboardEducationTileSection"><h3>EducationTile statistics</h3><p class="muted-note">Performance snapshot across your 50 most recent completed Games sessions, filtered to EducationTile. Unlike Daily History, this aggregates game outcomes, accuracy and course pairs instead of listing individual activities by date.</p><div class="profile-grid">
+            <div class="stat-card"><strong id="dashboardEducationTileGames">—</strong><span>Games completed</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileRounds">—</strong><span>Successful rounds</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileMistakes">—</strong><span>Mistakes made</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileAccuracy">—</strong><span>Answer accuracy</span></div>
+            <div class="stat-card"><strong id="dashboardEducationTileWinRate">—</strong><span>Win rate</span></div>
+          </div><h4 class="review-topics-heading">Recent course pairs</h4><div id="dashboardEducationTilePairs" class="dashboard-educationtile-pairs"><p class="muted-note">EducationTile course-pair statistics will appear here.</p></div><p id="dashboardEducationTileStatus" class="muted-note">Statistics are based on your latest completed EducationTile games.</p></section>
           <section class="profile-card"><h3>Practice insights</h3>
             <div class="profile-grid">
               <div class="stat-card"><strong id="practiceAccuracy">—</strong><span>Recent practice accuracy</span></div>
@@ -1049,7 +1074,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p6"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p59"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -1381,6 +1406,7 @@
       return [...text].map(ch => /[\u3400-\u9fff]/.test(ch) ? (hanziPinyin[ch] || extraSensePinyin[ch] || "") : "")
         .filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
+    window.SwiftDictionaryPinyin = Object.freeze({forText:pinyinForText});
     function pinyinForSenseExample(text, targetCharacter, senseLabel) {
       const reading = String(senseLabel || "").match(/读音\s+([^\s/]+)/)?.[1] || "";
       if (!reading) return pinyinForText(text);
@@ -2066,7 +2092,11 @@
         if (typeof quizApplyPageTranslation === "function") quizApplyPageTranslation();
       } else if (activePage === "flashcards") {
         await window.SwiftDictionaryFeatureLoader.load("flashcards");
-        await window.initialiseFlashcards?.();
+        if (window.SwiftDictionaryGames?.refreshForPreferences) {
+          await window.SwiftDictionaryGames.refreshForPreferences();
+        } else {
+          await window.initialiseFlashcards?.();
+        }
         window.SwiftDictionaryFlashcards?.refreshTranslation?.();
       }
     }
@@ -2309,9 +2339,9 @@
     function pageLoadingCopy(page) {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
       const pageNames = {
-        en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Flashcards", profile:"Dashboard", preferences:"Preferences" },
-        zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"闪卡", profile:"个人中心", preferences:"偏好设置" },
-        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Kad imbas", profile:"Papan pemuka", preferences:"Tetapan" }
+        en: { dictionary:"Dictionary", lessons:"Lessons", lessonDetail:"Lesson", quiz:"Quiz", flashcards:"Games", profile:"Dashboard", preferences:"Preferences" },
+        zh: { dictionary:"词典", lessons:"课程", lessonDetail:"课程", quiz:"测验", flashcards:"游戏", profile:"个人中心", preferences:"偏好设置" },
+        ms: { dictionary:"Kamus", lessons:"Pelajaran", lessonDetail:"Pelajaran", quiz:"Kuiz", flashcards:"Permainan", profile:"Papan pemuka", preferences:"Tetapan" }
       };
       const name = pageNames[language][page] || (language === "zh" ? "内容" : language === "ms" ? "kandungan" : "content");
       return language === "zh"
@@ -2376,6 +2406,7 @@
     function deactivatePage(page, nextPage) {
       if (!page || page === nextPage) return;
       const featurePage = page === "lessonDetail" ? "lessons" : page;
+      if (featurePage === "games") window.SwiftDictionaryGames?.leaveFlashcardsModal?.();
       if (featurePage === "quiz") window.SwiftDictionaryQuiz?.deactivate?.({ nextPage });
       if (featurePage === "lessons") window.SwiftDictionaryLessons?.deactivate?.({ nextPage });
       if (featurePage === "lessons" || featurePage === "preferences") {
@@ -2540,6 +2571,8 @@
         });
         return;
       }
+      const educationTileReview=event.target.closest("[data-dashboard-educationtile-review]");
+      if(educationTileReview){const sessionId=educationTileReview.dataset.dashboardEducationtileReview;requestFeatureAction("flashcards","profile",async()=>{await window.SwiftDictionaryGames?.reviewEducationTile?.(sessionId,true);});return;}
       const gameReview=event.target.closest("[data-dashboard-flashcard-review-game]");
       if(gameReview) {
         const sessionId=gameReview.dataset.dashboardFlashcardReviewGame;
@@ -2579,7 +2612,7 @@
         overlay.innerHTML = `
           <section role="dialog" aria-modal="true" aria-labelledby="learningHistoryConfirmTitle" style="width:min(540px,100%);max-height:90dvh;overflow:auto;background:#191c23;color:#f3f4f6;border:1px solid #454b58;border-radius:18px;padding:24px;box-shadow:0 18px 55px rgba(0,0,0,.45)">
             <h2 id="learningHistoryConfirmTitle" style="margin:0 0 12px">Delete learning history?</h2>
-            <p style="line-height:1.55;color:#c3c8d2">This removes lesson progress, practice summaries, Daily Learning sessions, Flashcard game history and Flashcard mastery for this account.</p>
+            <p style="line-height:1.55;color:#c3c8d2">This removes lesson progress, practice summaries, Daily Learning sessions, Games history (Flashcards and EducationTile), Flashcard mastery and EducationTile question-exposure history for this account.</p>
             <p style="line-height:1.55;color:#c3c8d2">Your SwiftDictionary account, saved words, Flashcard collections, custom cards, profile and preferences will remain. Completions already used today will still count until the normal allowance reset. This action does not clear signed-out saved words stored locally on this device.</p>
             <p style="line-height:1.55;color:#f6caca">This action cannot be undone. To permanently delete your account and its associated cloud data, use the separate <strong>Delete account</strong> option in Preferences.</p>
             <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px">
@@ -2820,9 +2853,10 @@
     function renderDashboardAllowanceBars(plan,limits,usageRows,timezone,personalLessonExemption) {
       const host=document.getElementById("dashboardAllowanceBars");
       if(!host)return;
-      const types=["lesson","daily_topic","daily_application","daily_discovery","daily_revision","quiz","flashcard"];
+      const types=["lesson","daily_topic","daily_application","daily_discovery","daily_revision","quiz","games"];
       const taskText={
         lesson:maximum=>"Complete "+maximum+" of any permanent lessons today.",
+        games:maximum=>"Complete "+maximum+" Flashcards or EducationTile games today.",
         daily_topic:()=>"Complete Daily Topic of any course.",
         daily_application:()=>"Complete Daily Application of any course.",
         daily_discovery:()=>"Complete Daily Discovery of any course.",
@@ -2830,17 +2864,18 @@
         quiz:()=>"Participate in a Quiz test.",
         flashcard:maximum=>"Play "+maximum+" Flashcard game"+(maximum===1?"":"s")+" today."
       };
-      const unavailableText={lesson:"Permanent lessons are not enabled on this plan.",daily_topic:"Daily Topic is not enabled on this plan.",daily_application:"Daily Application is not enabled on this plan.",daily_discovery:"Daily Discovery is not enabled on this plan.",daily_revision:"Daily Revision is not enabled on this plan.",quiz:"Quiz is not enabled on this plan.",flashcard:"Flashcards are not enabled on this plan."};
+      const unavailableText={lesson:"Permanent lessons are not enabled on this plan.",games:"Games are not enabled on this plan.",daily_topic:"Daily Topic is not enabled on this plan.",daily_application:"Daily Application is not enabled on this plan.",daily_discovery:"Daily Discovery is not enabled on this plan.",daily_revision:"Daily Revision is not enabled on this plan.",quiz:"Quiz is not enabled on this plan.",flashcard:"Flashcards are not enabled on this plan."};
       host.setAttribute("role","list");
       host.innerHTML=types.map(type=>{
-        const row=limits.find(item=>item.plan_code===plan&&item.activity_type===type);
+        const databaseType=type==="games"?"flashcard":type;
+        const row=limits.find(item=>item.plan_code===plan&&item.activity_type===databaseType);
         if(type==="lesson"&&personalLessonExemption)
           return '<div class="dashboard-allowance-card" role="listitem"><strong>Complete permanent lessons at your own pace today.</strong><b>Unlimited</b><small>Personal testing access</small></div>';
         if(!row||!row.is_enabled||!Number.isFinite(Number(row.daily_limit))||Number(row.daily_limit)<=0)
           return '<div class="dashboard-allowance-card is-unavailable" role="listitem"><strong>'+unavailableText[type]+'</strong><b>Unavailable</b><small>Not enabled for this plan</small></div>';
         const maximum=Math.max(0,Math.floor(Number(row.daily_limit)));
         const task=taskText[type](maximum);
-        const usage=Array.isArray(usageRows)?usageRows.find(item=>item.activity_type===type):null;
+        const usage=Array.isArray(usageRows)?(usageRows.find(item=>item.activity_type===type)||usageRows.find(item=>item.activity_type===databaseType)||{used_count:0}):null;
         if(!usage||!Number.isInteger(Number(usage.used_count))||Number(usage.used_count)<0)
           return '<div class="dashboard-allowance-card" role="listitem"><strong>'+task+'</strong><b>— / '+maximum+'</b><small>Progress unavailable; refresh to try again.</small></div>';
         const used=Math.max(0,Number(usage.used_count));
@@ -2851,7 +2886,7 @@
       }).join("");
       const note=document.getElementById("allowanceDetails");
       if(note)note.textContent=Array.isArray(usageRows)
-        ?(plan==="premium"?"Premium":"Free")+" plan · Resets at midnight ("+String(timezone||"UTC")+"). Lesson, Daily activity and Flashcard tasks count on completion; Quiz allowance is used when a test starts."
+        ?(plan==="premium"?"Premium":"Free")+" plan · Resets at midnight ("+String(timezone||"UTC")+"). Lesson, Daily activity and Games tasks count on completion; Quiz allowance is used when a test starts."
         :"Allowance progress could not be loaded from the server. Counts are not estimated from learning history.";
     }
 
@@ -2929,12 +2964,13 @@
     function dashboardDailyActivityLabel(type) {
       return ({daily_topic:"Daily Topic",topic:"Daily Topic",daily_application:"Daily Application",application:"Daily Application",daily_discovery:"Daily Discovery",discovery:"Daily Discovery",daily_revision:"Daily Revision",revision:"Daily Revision"})[type] || formatTopicName(type||"Daily activity");
     }
-    function renderDashboardDailyHistory({today,timezone,lessonRows,dailyRows,quizRows,flashcardRows}) {
+    function renderDashboardDailyHistory({today,timezone,lessonRows,dailyRows,quizRows,gamesRows}) {
       const host=document.getElementById("dashboardDailyHistory");if(!host)return;
       const localDate=timestamp=>timestamp?new Intl.DateTimeFormat("en-CA",{timeZone:timezone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(timestamp)):"";
       const timeLocale=translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":"en-US";
       const timeLabel=timestamp=>timestamp?new Date(timestamp).toLocaleTimeString(timeLocale,{timeZone:timezone,hour:"numeric",minute:"2-digit"}):"";
-      const groups={lessons:[],dailyLearning:[],quiz:[],flashcards:[]};
+      const dateTimeLabel=timestamp=>timestamp?new Date(timestamp).toLocaleString(timeLocale,{timeZone:timezone,year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+      const groups={lessons:[],dailyLearning:[],quiz:[],games:[]};
       for(const row of lessonRows||[]){
         const completedAt=row.completed_at||row.updated_at||row.created_at||null;
         const languageCode=row.learning_language||row.language_code||"en";
@@ -2944,7 +2980,14 @@
       }
       for(const row of dailyRows||[])if(row.status==="completed"&&localDate(row.completed_at)===today)groups.dailyLearning.push({type:dashboardDailyActivityLabel(row.activity_type),title:dashboardDailyContentTitle(row),detail:(row.difficulty||"")+" · "+dashboardLanguageLabel(row.language_code),at:row.completed_at,activityType:row.activity_type,contentId:row.content_id,topicId:row.topic_id,difficulty:row.difficulty,languageCode:row.language_code,sessionId:row.id});
       for(const row of quizRows||[])if(localDate(row.completed_at)===today)groups.quiz.push({type:"Quiz",title:(quizDifficultyLabels[row.difficulty]||row.difficulty||"")+" Quiz",detail:(row.correct_count??0)+"/"+(row.question_count??0)+" correct · "+(row.percentage??0)+"%",at:row.completed_at,sessionId:row.session_id});
-      for(const row of flashcardRows||[])if(localDate(row.completed_at)===today)groups.flashcards.push({type:"Flashcards",title:modeLabelForDashboard(row.mode)+" · "+(row.difficulty||""),detail:(row.correct_count??0)+"/"+(row.words_seen??0)+" correct",at:row.completed_at,sessionId:row.id});
+      for(const row of gamesRows||[]){
+        const at=row.started_at||row.completed_at;
+        if(!at||localDate(at)!==today)continue;
+        const game=row.game==="educationtile"?"EducationTile":"Flashcards";
+        const difficulty=modeLabelForDashboard(row.difficulty||row.mode);
+        const mode=row.game==="educationtile"?"9-Tile Challenge":modeLabelForDashboard(row.mode);
+        groups.games.push({type:"Games",gameName:game,game:row.game,title:game+" · "+(difficulty||"—"),detail:"Course: "+dashboardLanguageLabel(row.learning_language_code||"en")+" · Translation: "+dashboardLanguageLabel(row.translation_language_code||"en")+" · Difficulty: "+(difficulty||"—")+" · Mode: "+(mode||"—"),at,sessionId:row.session_id||row.id,status:row.status});
+      }
       const renderGroup=(key,title,icon,empty)=>{
         const items=groups[key].sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0));
         const content=items.length?items.map(item=>{
@@ -2952,15 +2995,16 @@
           if(item.type==="Lesson"&&item.lessonId)action='<button type="button" class="secondary-button" data-dashboard-daily-lesson-review="'+escapeHTML(item.lessonId)+'" data-difficulty="'+escapeHTML(item.difficulty||"beginner")+'" data-language-code="'+escapeHTML(item.languageCode||"en")+'">'+escapeHTML(quizT("Review lesson","复习课程"))+'</button>';
           else if(item.activityType&&item.contentId)action='<button type="button" class="secondary-button" data-dashboard-daily-activity-review="true" data-activity-type="'+escapeHTML(item.activityType)+'" data-content-id="'+escapeHTML(item.contentId)+'" data-topic-id="'+escapeHTML(item.topicId||"")+'" data-difficulty="'+escapeHTML(item.difficulty||"")+'" data-language-code="'+escapeHTML(item.languageCode||"en")+'" data-session-id="'+escapeHTML(item.sessionId||"")+'">'+escapeHTML(quizT("Review activity","复习活动"))+'</button>';
           else if(item.type==="Quiz"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-daily-quiz-review="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review answers","查看答案"))+'</button>';
-          else if(item.type==="Flashcards"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-flashcard-review-game="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review game","查看游戏"))+'</button>';
-          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+' · '+escapeHTML(timeLabel(item.at))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
+          else if(item.type==="Games"&&item.game==="educationtile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-educationtile-review="'+escapeHTML(item.sessionId)+'">Review game</button>';
+          else if(item.type==="Games"&&item.game!=="educationtile"&&item.sessionId)action='<button type="button" class="secondary-button" data-dashboard-flashcard-review-game="'+escapeHTML(item.sessionId)+'">'+escapeHTML(quizT("Review game","查看游戏"))+'</button>';
+          return '<article class="dashboard-history-row"><div class="dashboard-history-row-main"><span class="dashboard-history-kind">'+escapeHTML(item.gameName||item.type)+'</span><strong>'+escapeHTML(item.title)+'</strong><small>'+escapeHTML(item.detail)+(item.type==="Games"?" · Played: "+escapeHTML(dateTimeLabel(item.at)):" · "+escapeHTML(timeLabel(item.at)))+'</small></div><div class="dashboard-history-actions">'+action+'</div></article>';
         }).join(""):'<p class="muted-note dashboard-history-empty">'+empty+'</p>';
         return '<section class="dashboard-history-group dashboard-history-'+key+'"><header><span class="dashboard-history-group-icon" aria-hidden="true">'+icon+'</span><div><h4>'+title+'</h4><p>'+items.length+' '+(items.length===1?"activity":"activities")+'</p></div></header><div class="dashboard-history-group-items">'+content+'</div></section>';
       };
-      host.innerHTML=renderGroup("lessons","Lessons","▤","No completed lessons yet today.")+renderGroup("dailyLearning","Daily Learning","◷","No completed Daily Learning activities yet today.")+renderGroup("quiz","Quiz","✎","No completed Quizzes yet today.")+renderGroup("flashcards","Flashcards","▣","No completed Flashcard games yet today.")+'<p class="muted-note dashboard-history-timezone">Today is calculated using '+escapeHTML(timezone)+'. Older records are retained.</p>';
+      host.innerHTML=renderGroup("lessons","Lessons","▤","No completed lessons yet today.")+renderGroup("dailyLearning","Daily Learning","◷","No completed Daily Learning activities yet today.")+renderGroup("quiz","Quiz","✎","No completed Quizzes yet today.")+renderGroup("games","Games","🎮","No games played yet today.")+'<p class="muted-note dashboard-history-timezone">Today is calculated using '+escapeHTML(timezone)+'. Older records are retained.</p>';
     }
     function modeLabelForDashboard(mode) {
-      return ({word:"Word Recall",definition:"Definition Recall",translation:"Translation Recall",mixed:"Mixed Recall",sentence:"Sentence Recall"})[mode]||"Flashcard game";
+      return ({beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",endless:"Endless",word:"Word Recall",definition:"Definition Recall",translation:"Translation Recall",mixed:"Mixed Recall",sentence:"Sentence Recall"})[mode]||"Flashcard game";
     }
 
     async function loadProfileData() {
@@ -2980,7 +3024,7 @@
         if (!stillSameAccount()) return;
         await ensureProfileRows();
         if (!stillSameAccount()) return;
-        const [profileInitialQ,prefsInitialQ,activityInitialQ,entitlementQ,limitsQ,lessonPracticeQ,practiceAttemptsQ,lessonProgressQ,dailyPracticeInitialQ,savedWordsQ,allowanceUsageQ,personalTestQ,quizHistoryQ,quizAvailabilityQ,flashcardAllowanceQ,flashcardDataQ] = await Promise.all([
+        const [profileInitialQ,prefsInitialQ,activityInitialQ,entitlementQ,limitsQ,lessonPracticeQ,practiceAttemptsQ,lessonProgressQ,dailyPracticeInitialQ,savedWordsQ,allowanceUsageQ,personalTestQ,quizHistoryQ,quizAvailabilityQ,flashcardAllowanceQ,flashcardDataQ,gamesRecentQ] = await Promise.all([
           supabaseClient.from("profiles").select("display_name,avatar_icon").eq("user_id",accountIdAtStart).maybeSingle(),
           supabaseClient.from("user_preferences").select("learning_language,translation_language,timezone,allowance_timezone,allowance_timezone_until").eq("user_id",accountIdAtStart).maybeSingle(),
           supabaseClient.from("learning_activity_log").select("activity_type,event_type,language_code,created_at",{count:"exact"})
@@ -2998,7 +3042,8 @@
           supabaseClient.rpc("get_my_quiz_history",{p_limit:100}),
           supabaseClient.rpc("get_my_quiz_availability"),
           supabaseClient.rpc("get_my_flashcard_allowance"),
-          Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error}))
+          Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error})),
+          Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:50})).catch(error=>({data:null,error}))
         ]);
         if (!stillSameAccount()) return;
         let profileQ=profileInitialQ;
@@ -3134,8 +3179,8 @@
           const label=registeredLanguage ? escapeHTML(code==="zh" ? registeredLanguage.nativeName : registeredLanguage.name) : escapeHTML(code||"English");
           return '<div class="active-language-row"><strong>'+label+'</strong><span>'+escapeHTML(relativeLastActive(stamp))+'</span></div>';
         }).join("") : "No completed learning activity recorded yet.";
-        const counts=Object.fromEntries(types.map(type=>[type,completedActivity.filter(row=>row.activity_type===type).length]));
-        const activityLabels={lesson:"Permanent lessons",quiz:"Quiz",flashcard:"Flashcards",daily_topic:"Daily Topic",daily_application:"Daily Application",daily_discovery:"Daily Discovery",daily_revision:"Daily Revision"};
+        const counts=Object.fromEntries(types.map(type=>[type,type==="games"?completedActivity.filter(row=>["flashcard","educationtile"].includes(row.activity_type)).length:completedActivity.filter(row=>row.activity_type===type).length]));
+        const activityLabels={lesson:"Permanent lessons",quiz:"Quiz",games:"Games",daily_topic:"Daily Topic",daily_application:"Daily Application",daily_discovery:"Daily Discovery",daily_revision:"Daily Revision"};
         const maxCount=Math.max(1,...Object.values(counts));
         const progressHost=document.getElementById("progressDetails");
         progressHost.classList.remove("muted-note"); progressHost.classList.add("activity-overview");
@@ -3147,10 +3192,10 @@
           ...(!quizAvailabilityQ.error&&Number.isInteger(Number(quizAvailabilityQ.data?.allowance?.used_count))
             ? [{activity_type:"quiz",used_count:Number(quizAvailabilityQ.data.allowance.used_count)}] : []),
           ...(!flashcardAllowanceQ.error&&Number.isInteger(Number(flashcardAllowanceQ.data?.used_count))
-            ? [{activity_type:"flashcard",used_count:Number(flashcardAllowanceQ.data.used_count)}] : [])
+            ? [{activity_type:"games",used_count:Number(flashcardAllowanceQ.data.used_count)}] : [])
         ];
         const dashboardAllowanceUsageRows = Array.isArray(allowanceUsageRows)
-          ? [...allowanceUsageRows.filter(row=>!["quiz","flashcard"].includes(row.activity_type)),...fallbackAllowanceRows]
+          ? [...allowanceUsageRows.filter(row=>!["quiz","games","flashcard","educationtile"].includes(row.activity_type)),...fallbackAllowanceRows]
           : (fallbackAllowanceRows.length ? fallbackAllowanceRows : null);
         renderDashboardAllowanceBars(plan,limits,dashboardAllowanceUsageRows,tz,personalTestAccess);
         const flashcardData=flashcardDataQ.error?null:(flashcardDataQ.data||{});
@@ -3159,7 +3204,7 @@
           today,timezone:tz,lessonRows:lessonProgressQ.data||[],
           dailyRows:dailyPracticeQ.data||[],
           quizRows:quizHistoryQ.error?[]:(quizHistoryQ.data||[]),
-          flashcardRows:flashcardHistory
+          gamesRows:gamesRecentQ.error?[]:(gamesRecentQ.data?.items||[])
         });
         const flashcardAttempts=flashcardHistory.reduce((sum,row)=>sum+Math.max(0,Number(row.words_seen)||0),0);
         const flashcardCorrect=flashcardHistory.reduce((sum,row)=>sum+Math.max(0,Number(row.correct_count)||0),0);
@@ -3173,6 +3218,39 @@
         document.getElementById("dashboardFlashcardStatus").textContent=flashcardData
           ? "Based on your latest "+flashcardHistory.length+" completed games."
           : "Flashcard statistics will appear here when the feature is available.";
+        const recentCompletedGames=Array.isArray(gamesRecentQ.data?.items)?gamesRecentQ.data.items:[];
+        const educationTileGames=recentCompletedGames.filter(row=>row.game==="educationtile");
+        const educationTileRounds=educationTileGames.reduce((sum,row)=>sum+Math.max(0,Number(row.correct_count??row.rounds)||0),0);
+        const educationTileMistakes=educationTileGames.reduce((sum,row)=>sum+Math.max(0,Number(row.incorrect_count)||0),0);
+        const educationTileAttempts=educationTileRounds+educationTileMistakes;
+        const educationTileWins=educationTileGames.filter(row=>row.status==="won").length;
+        const educationTileAccuracy=educationTileAttempts?Math.round(educationTileRounds/educationTileAttempts*100):null;
+        const educationTileWinRate=educationTileGames.length?Math.round(educationTileWins/educationTileGames.length*100):null;
+        const setEducationTileMetric=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+        if(gamesRecentQ.error){
+          ["dashboardEducationTileGames","dashboardEducationTileRounds","dashboardEducationTileMistakes","dashboardEducationTileAccuracy","dashboardEducationTileWinRate"].forEach(id=>setEducationTileMetric(id,"—"));
+          setEducationTileMetric("dashboardEducationTileStatus","EducationTile analytics are temporarily unavailable.");
+          document.getElementById("dashboardEducationTilePairs").innerHTML='<p class="muted-note">Course-pair statistics could not be loaded.</p>';
+        }else{
+          setEducationTileMetric("dashboardEducationTileGames",educationTileGames.length);
+          setEducationTileMetric("dashboardEducationTileRounds",educationTileRounds);
+          setEducationTileMetric("dashboardEducationTileMistakes",educationTileMistakes);
+          setEducationTileMetric("dashboardEducationTileAccuracy",educationTileAccuracy===null?"—":educationTileAccuracy+"%");
+          setEducationTileMetric("dashboardEducationTileWinRate",educationTileWinRate===null?"—":educationTileWinRate+"%");
+          const educationTilePairs=new Map();
+          educationTileGames.forEach(row=>{
+            const key=(row.learning_language_code||"en")+"|"+(row.translation_language_code||"en");
+            educationTilePairs.set(key,(educationTilePairs.get(key)||0)+1);
+          });
+          const pairMarkup=[...educationTilePairs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([key,count])=>{
+            const [learning,translation]=key.split("|");
+            return '<span class="dashboard-educationtile-pair">'+escapeHTML(dashboardLanguageLabel(learning))+' → '+escapeHTML(dashboardLanguageLabel(translation))+' <strong>'+count+'</strong></span>';
+          }).join("");
+          document.getElementById("dashboardEducationTilePairs").innerHTML=pairMarkup||'<p class="muted-note">Complete an EducationTile game to build your course-pair statistics.</p>';
+          setEducationTileMetric("dashboardEducationTileStatus",educationTileGames.length
+            ?"Based on "+educationTileGames.length+" EducationTile games within your latest 50 completed Games sessions. Daily History continues to show today's chronological activity."
+            :"No completed EducationTile games yet. Your performance statistics will appear here after your first completed game.");
+        }
         // Use the existing account-scoped Quiz review RPC to calculate topic
         // accuracy and identify missed questions. No duplicate answer records are stored.
         const quizPracticeRows = [];
@@ -3381,7 +3459,10 @@
         ["Why does an active Quiz keep its old translation?","The language pair is fixed when a Quiz session starts. A changed preference applies to the next Quiz if the active session does not contain that translation."],
         ["Which learning courses are available?","Quiz supports English, Simplified Chinese and Malaysian Standard Malay. Your learning-course selection determines the question bank; your translation preference controls available support text."]
       ]},
-      flashcards:{title:"Welcome to Flashcards",intro:"Flashcards offers course-specific card banks and supported recall modes. Choose a mode, select a 60- or 120-second challenge, and set your difficulty and card range. Memory and answer windows adapt to the selected mode, and you can move on as soon as you are ready.",faqs:[
+      flashcards:{title:"Welcome to Games",intro:"Games includes Flashcards and EducationTile. Flashcards offers course-specific card banks and timed recall modes. EducationTile is an untimed 3 × 3 challenge: choose Q, T, L, B or R tiles, answer each question, reach 10, 15 or 20 successful rounds (or play Endless up to 100), and avoid five mistakes. Correct tiles return after a five-second pause. Both activities share your daily Games allowance.",faqs:[
+        ["How does EducationTile work?","Choose one of nine tiles. Q is multiple choice, T is true/false, L and B are typed-answer formats, and R lets the server choose a question type. There is no timer; five mistakes end the game."],
+        ["Can I resume or abandon a game?","An active EducationTile session can be resumed when you return. Explicitly abandoning a session does not consume a Games completion allowance."],
+        ["How does the daily Games allowance work?","Flashcards and EducationTile share one allowance: Free accounts can complete three Games per day and Premium accounts can complete ten. Only completed games count."],
         ["Which recall modes are available?","Available modes depend on the selected learning course. The setup screen only shows the modes supported by that course."],
         ["How do the timers work?","Memory and answer durations depend on the selected mode and difficulty. Both windows shorten by 0.2 seconds after each round until they reach their mode-specific minimums. Select Answer now to skip the remaining memory time, or Next to begin another round after answering."],
         ["How long is a challenge?","Choose either a 60-second or 120-second challenge before starting. The challenge ends when its overall timer reaches zero, then your results are saved and shown for review."],
@@ -3408,7 +3489,10 @@
           ["为什么正在进行的测验不会立即切换翻译语言？","测验开始时会固定当次使用的语言设置；新的翻译偏好会应用于之后开始的测验。"],
           ["目前支持哪些学习课程？","测验支持英语、简体中文和马来语。学习课程决定题库；翻译语言决定可用的辅助释义。"]
         ]},
-        flashcards:{title:"欢迎使用闪卡",intro:"闪卡提供按学习课程划分的卡片库和受支持的回忆模式。你可以选择模式、60 秒或 120 秒挑战、难度和卡片范围。记忆与答题时间会根据所选模式调整。",faqs:[
+        flashcards:{title:"欢迎使用游戏",intro:"游戏包含闪卡和 EducationTile。闪卡提供按学习课程划分的卡片库和限时回忆模式。EducationTile 是一个不限时的 3 × 3 挑战：选择 Q、T、L、B 或 R 方块并回答问题，完成 10、15 或 20 轮（无尽模式最多 100 轮），同时避免累计五次错误。答对的方块会在五秒后重新出现。两种游戏共用每日游戏次数。",faqs:[
+          ["EducationTile 如何进行？","选择九个方块之一。Q 是选择题，T 是判断题，L 和 B 需要输入答案，R 会由服务器随机选择题型。游戏没有计时器；累计五次错误后结束。"],
+          ["可以暂停、继续或放弃游戏吗？","返回时可以继续尚未结束的 EducationTile。主动放弃不会消耗每日游戏完成次数。"],
+          ["每日游戏次数如何共用？","闪卡和 EducationTile 共用每日次数：免费账户每天可完成三场游戏，Premium 账户每天可完成十场。只有完成的游戏才会计入次数。"],
           ["目前有哪些回忆模式？","可用模式取决于所选学习课程。设置页面只会显示该课程支持的回忆模式。"],
           ["计时规则是什么？","记忆时间和答题时间会根据模式与难度调整。每完成一轮，两段时间都会缩短 0.2 秒，直到达到该模式的最低时间。点击“立即作答”可以跳过剩余记忆时间；答题后点击“下一题”可以提前开始下一轮。"],
           ["挑战持续多久？","开始前可以选择 60 秒或 120 秒。总计时结束后，系统会保存成绩并显示结果供你查看。"],
@@ -3431,7 +3515,10 @@
           ["Mengapakah terjemahan Kuiz yang sedang berlangsung tidak berubah?","Pasangan bahasa ditetapkan apabila sesi bermula. Perubahan pilihan bahasa digunakan untuk sesi Kuiz yang seterusnya."],
           ["Apakah kursus pembelajaran yang tersedia?","Kuiz menyokong Bahasa Inggeris, Bahasa Cina Ringkas dan Bahasa Melayu. Kursus pembelajaran menentukan bank soalan, manakala bahasa terjemahan menentukan teks bantuan yang tersedia."]
         ]},
-        flashcards:{title:"Selamat Datang ke Kad Imbas",intro:"Kad Imbas menyediakan bank kad khusus bagi setiap kursus dan mod imbas kembali yang disokong. Pilih mod, cabaran 60 atau 120 saat, tahap kesukaran dan julat kad. Tempoh mengingat dan menjawab disesuaikan dengan mod yang dipilih.",faqs:[
+        flashcards:{title:"Selamat Datang ke Permainan",intro:"Permainan merangkumi Kad Imbas dan EducationTile. Kad Imbas menyediakan bank kad mengikut kursus serta mod imbas kembali bermasa. EducationTile ialah cabaran 3 × 3 tanpa pemasa: pilih jubin Q, T, L, B atau R, jawab soalan, capai 10, 15 atau 20 pusingan berjaya (atau main mod Tanpa Henti sehingga 100), dan elakkan lima kesilapan. Jubin yang dijawab dengan betul akan diganti selepas lima saat. Kedua-dua aktiviti berkongsi kuota Permainan harian.",faqs:[
+          ["Bagaimanakah EducationTile dimainkan?","Pilih satu daripada sembilan jubin. Q ialah soalan pilihan, T ialah betul atau salah, L dan B memerlukan jawapan ditaip, manakala R membolehkan pelayan memilih jenis soalan. Tiada pemasa; lima kesilapan menamatkan permainan."],
+          ["Bolehkah saya menyambung atau meninggalkan permainan?","Sesi EducationTile yang masih aktif boleh disambung apabila anda kembali. Meninggalkan sesi secara jelas tidak menggunakan kuota penyelesaian Permainan."],
+          ["Bagaimanakah kuota harian Permainan dikongsi?","Kad Imbas dan EducationTile berkongsi satu kuota: akaun Percuma boleh melengkapkan tiga Permainan sehari dan akaun Premium sepuluh. Hanya permainan yang selesai dikira."],
           ["Apakah mod imbas kembali yang tersedia?","Mod yang tersedia bergantung pada kursus pembelajaran yang dipilih. Halaman persediaan hanya memaparkan mod yang disokong oleh kursus tersebut."],
           ["Bagaimanakah pemasa berfungsi?","Tempoh mengingat dan menjawab bergantung pada mod serta tahap kesukaran. Kedua-duanya berkurang sebanyak 0.2 saat selepas setiap pusingan sehingga mencapai had minimum mod tersebut."],
           ["Berapa lamakah satu cabaran?","Anda boleh memilih cabaran 60 saat atau 120 saat sebelum bermula. Apabila pemasa tamat, keputusan disimpan dan dipaparkan untuk semakan."],
@@ -3547,7 +3634,7 @@ quizEl("lessonLibrary").hidden=!lessonsSignedIn;
         flashUnavailable.querySelector("h2").textContent=course==="ms"?"Malay Flashcards are planned for a later phase":"Flashcards are unavailable for this language";
         flashUnavailable.querySelector("p").textContent=course==="ms"?"Malay Flashcards will be added in a later U3.0 phase. This staging build currently includes the Malay Dictionary, Lessons and Daily Learning.":"This learning language does not yet have Flashcards content.";
       }
-      quizEl("flashcardsApp").hidden=!flashcardsSupported;
+      // Games owns the embedded Flashcards panel visibility; course availability only gates its card and content notice.
       const flashComing=quizEl("flashcardsPage").querySelector(".coming-card");
       if(flashComing)flashComing.hidden=true;
     }

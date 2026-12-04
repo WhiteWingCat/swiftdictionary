@@ -3,7 +3,7 @@
  */
 (() => {
   "use strict";
-  const DATA_URL = "data/release-notes.json?v=3.2.1-r1";
+  const DATA_URL = "data/release-notes.json?v=3.3.0";
   const TABLE = "learning_page_introduction_preferences";
   let DATA = null;
   let activeUserId = null;

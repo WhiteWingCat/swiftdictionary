@@ -624,7 +624,7 @@ test("Flash Recall filters out targets that cannot produce four distinct choices
     "Gameplay must select only from validated targets that have not already appeared in this challenge");
   assert.match(source,/state\.usedQuestionKeys\.add\(questionKey\(target\)\)/,
     "Each selected question must be recorded to prevent repetition for the entire challenge");
-  const showStart=flashcardsSource.indexOf("  function showMemory(){");
+  const showStart=flashcardsSource.indexOf("  async function showMemory(){");
   const showEnd=flashcardsSource.indexOf("function showAnswers()",showStart);
   const show=flashcardsSource.slice(showStart,showEnd);
   assert.ok(show.includes("if(!state.round)")&&show.includes('state.phase="exhausted"'),
@@ -706,7 +706,7 @@ test("Flash Recall prevents duplicate starts and locks the screen while saving o
     "The gameplay screen must be replaced while a session is being finalised");
   assert.match(flashcardsSource,/Saving your game/,
     "The learner must see feedback while results are saved");
-  assert.match(flashcardsSource,/state\.finishing=false;await loadData\(\)/,
+  assert.match(flashcardsSource,/finally\s*\{\s*state\.finishing=false;\s*await loadData\(\);/,
     "The interface must refresh after abandonment or completion");
 });
 
