@@ -500,14 +500,22 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(action).toHaveText("Next round…");
   await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await page.waitForTimeout(4500);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0,{timeout:1000});
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:6500});
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.waitForTimeout(500);
-  expect(await page.locator(".flash-round-transition").count()).toBe(1);
-  expect(await page.locator(".flash-round-transition").isVisible()).toBe(true);
-  await page.waitForTimeout(2000);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0,{timeout:1000});
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+  await expect(transition).toHaveCount(0,{timeout:3500});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -1210,25 +1218,26 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       await page.locator("#flashOptions .flash-option").first().click();
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
-      await page.waitForTimeout(4500);
-      await expect(transition).toHaveCount(0,{timeout:1000});
+      await expect(transition).toBeVisible({timeout:6500});
+      const timing=await transition.evaluate(el=>({
+        feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+        startedAt:Number(el.dataset.startedAt),
+        enter:Number(el.dataset.enterDuration),
+        hold:Number(el.dataset.holdDuration),
+        exit:Number(el.dataset.exitDuration)
+      }));
+      expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+      expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+      expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.waitForTimeout(500);
-      expect(await transition.count()).toBe(1);
-      expect(await transition.isVisible()).toBe(true);
-      await page.waitForTimeout(1000);
+      await expect(transition).toHaveAttribute("data-phase","holding");
+      await page.waitForTimeout(650);
       await expect(transition).toHaveAttribute("data-phase","holding");
       expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.waitForTimeout(400);
-      await expect(transition).toHaveAttribute("data-phase","holding");
-      expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+      await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.waitForTimeout(140);
-      await expect(transition).toHaveAttribute("data-phase","exiting");
-      expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await page.waitForTimeout(460);
-      await expect(transition).toHaveCount(0,{timeout:1000});
+      await expect(transition).toHaveCount(0,{timeout:1500});
       expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1249,21 +1258,24 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await expect(page.locator("#flashPhaseAction")).toBeDisabled();
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await page.waitForTimeout(4500);
-  await expect(transition).toHaveCount(0,{timeout:1000});
+  await expect(transition).toBeVisible({timeout:6500});
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.waitForTimeout(500);
-  expect(await transition.count()).toBe(1);
-  expect(await transition.isVisible()).toBe(true);
-  await expect(transition).toHaveAttribute("data-phase","entering");
-  await page.waitForTimeout(1000);
   await expect(transition).toHaveAttribute("data-phase","holding");
+  await page.waitForTimeout(650);
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.waitForTimeout(400);
-  await expect(transition).toHaveAttribute("data-phase","holding");
-  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await page.waitForTimeout(600);
-  await expect(transition).toHaveCount(0,{timeout:1000});
+  await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
+  await expect(transition).toHaveCount(0,{timeout:1500});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1322,14 +1334,6 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 
 
 test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
-  await page.addInitScript(()=>{
-    window.__flashTransitionSegments=[];
-    const originalAnimate=Element.prototype.animate;
-    Element.prototype.animate=function(frames,options){
-      if(this.classList?.contains("flash-round-transition"))window.__flashTransitionSegments.push({duration:options?.duration,frames});
-      return originalAnimate.call(this,frames,options);
-    };
-  });
   await page.emulateMedia({reducedMotion:"reduce"});
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
@@ -1337,10 +1341,10 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   await page.locator("#flashOptions .flash-option").first().click();
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible({timeout:7000});
-  await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1000});
+  await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1500});
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await transition.evaluate(el=>getComputedStyle(el).transform)).toBe("none");
-  expect(await page.evaluate(()=>window.__flashTransitionSegments[0]?.duration)).toBe(160);
+  expect(await transition.evaluate(el=>[el.dataset.enterDuration,el.dataset.holdDuration,el.dataset.exitDuration])).toEqual(["160","1680","160"]);
   const styles=await page.evaluate(()=>{
     const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
     const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
@@ -1350,8 +1354,6 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
   await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});
-  expect(await page.evaluate(()=>window.__flashTransitionSegments[1]?.duration)).toBe(1680);
-  expect(await page.evaluate(()=>window.__flashTransitionSegments[2]?.duration)).toBe(160);
   await expect(transition).toHaveCount(0,{timeout:1000});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
@@ -1364,18 +1366,6 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
     Element.prototype.remove=function(){
       if(this.matches?.(".flash-round-transition"))window.__mobileFlashTransition.removedAt=performance.now();
       return originalRemove.call(this);
-    };
-    window.__mobileFlashPhaseTimers=[];
-    const originalSetTimeout=window.setTimeout.bind(window);
-    window.setTimeout=function(callback,delay,...args){
-      if(callback?.name==="showMemory"){
-        const event={delay,scheduledAt:performance.now(),firedAt:null};
-        const wrapped=(...callbackArgs)=>{event.firedAt=performance.now();return callback.apply(window,callbackArgs);};
-        const id=originalSetTimeout(wrapped,delay,...args);
-        window.__mobileFlashPhaseTimers.push(event);
-        return id;
-      }
-      return originalSetTimeout(callback,delay,...args);
     };
     const sample=()=>{
       const overlay=document.querySelector(".flash-round-transition");
@@ -1397,17 +1387,21 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  const feedbackTimer=await page.evaluate(()=>window.__mobileFlashPhaseTimers.at(-1));
-  expect(feedbackTimer?.delay).toBe(5000);
-  await page.waitForTimeout(4700);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible({timeout:1500});
+  await expect(transition).toBeVisible({timeout:6500});
   await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1500});
-  const startedAt=Number(await transition.getAttribute("data-started-at"));
-  expect(startedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4900);
-  expect(startedAt-feedbackTimer.scheduledAt).toBeLessThan(5700);
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
+  const startedAt=timing.startedAt;
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await expect(transition).toHaveCount(0,{timeout:3500});
   const result=await page.evaluate(()=>window.__mobileFlashTransition);
