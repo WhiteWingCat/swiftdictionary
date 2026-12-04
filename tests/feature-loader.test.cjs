@@ -57,7 +57,7 @@ test("feature scripts are loaded once when concurrent route requests overlap", a
   await tick();
   assert.equal(harness.ensureCalls.length, 1);
   assert.deepEqual(harness.ensureCalls[0], { languageCode:"en", feature:"flashcards", translationCode:"en" });
-  await finishScripts(harness, ["flashcards.js?v=3.2.1-p35", "games.js?v=3.3.0-p56"]);
+  await finishScripts(harness, ["flashcards.js?v=3.2.1-p36", "games.js?v=3.3.0-p56"]);
   await Promise.all([first, second]);
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
   await harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
@@ -122,7 +122,7 @@ test("a failed content-package request can be retried without injecting feature 
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   await tick();
-  await finishScripts(harness, ["flashcards.js?v=3.2.1-p35", "games.js?v=3.3.0-p56"]);
+  await finishScripts(harness, ["flashcards.js?v=3.2.1-p36", "games.js?v=3.3.0-p56"]);
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
 });
