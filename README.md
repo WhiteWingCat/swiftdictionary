@@ -375,6 +375,7 @@ The owner has completed staging-preview testing; no further preview is required.
 - EducationTile no longer replays the nine-tile entrance animation when the question panel closes; the board layout still returns with its FLIP transition, avoiding the brief tile-board disappearance reported between rounds.
 - Flashcards Recall now gives answer feedback a full 5 seconds, then runs the separate 2-second transition. The transition no longer reduces the feedback display time.
 - The Recall transition now resolves the active `.flash-game` through the mounted `#flashcardsApp`, so the overlay is attached to the visible game in the Games modal as well as the standalone page.
+- Dictionary detail-panel cleanup now derives its fallback close timeout from the computed exit animation duration (including delays), rather than hiding the backdrop after a fixed 320 ms while a longer exit is still running. Reopening during the exit cancels that cleanup.
 - Dictionary expanded word details now slide out on close, matching the existing slide-in entrance. The closing backdrop remains mounted until the exit animation completes, and reopening cancels the pending cleanup.
 - Updated lazy-loaded asset revisions for the changed Games and Flashcards scripts.
 - Source changes committed to `fix/u3.3.1-cross-device-animation-audit`. Runtime/browser verification and Cloudflare Pages preview are still pending; no cross-device pass is claimed.
