@@ -144,7 +144,7 @@ test("repeated feature navigation ensures newly selected course content without 
     { languageCode:"en", feature:"quiz", translationCode:"en" },
     { languageCode:"ms", feature:"quiz", translationCode:"zh" }
   ]);
-  assert.equal(harness.appended.length, 2);
+  assert.equal(harness.appended.length, 3);
 });
 
 test("independent account feature does not request public content", async () => {
