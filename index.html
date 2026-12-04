@@ -301,9 +301,12 @@
     .pagination { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 0 42px; }
     .pagination button:disabled { opacity: .4; cursor: not-allowed; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: stretch; justify-content: flex-start; padding: 0; z-index: 10; }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open, .modal-backdrop.closing { display: flex; }
+    .modal-backdrop.closing { pointer-events: none; }
     .modal { width: 50vw; max-width: 760px; min-width: 440px; height: 100dvh; max-height: 100dvh; overflow-y: auto; border: 1px solid #3a404d; border-left: 0; border-radius: 0 19px 19px 0; background: #171a21; box-shadow: var(--shadow); transform: translateX(-100%); animation: slide-in .22s ease-out forwards; }
     @keyframes slide-in { to { transform: translateX(0); } }
+    @keyframes slide-out { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    .modal-backdrop.closing .modal { animation: slide-out .22s ease-in forwards; }
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 23px 24px 17px; border-bottom: 1px solid var(--border); }
     .modal-word { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 0; letter-spacing: -.05em; }
     .modal-pronunciation { color: var(--muted); margin-top: 4px; }
@@ -1573,6 +1576,8 @@
       return [["Present",`${w} / ${present}`],["Past",past],["Future",`will ${w}`]];
     }
     function openWord(item, trigger) {
+      clearTimeout(modalCloseTimer);
+      backdrop.classList.remove("closing");
       activeWord = item;
       lastFocused = trigger || document.activeElement;
       document.getElementById("modalWord").textContent = item.word;
@@ -1674,8 +1679,20 @@
         requestFeatureAction("collections",collectionPage,() => window.initialiseFavoriteCollections?.());
       }
     }
+    let modalCloseTimer = null;
     function closeModal() {
+      if (!backdrop.classList.contains("open")) return;
       backdrop.classList.remove("open");
+      backdrop.classList.add("closing");
+      const finishClose = () => {
+        clearTimeout(modalCloseTimer);
+        modalCloseTimer = null;
+        backdrop.classList.remove("closing");
+      };
+      const modal = backdrop.querySelector(".modal");
+      modal?.addEventListener("animationend", event => { if (event.animationName === "slide-out") finishClose(); }, { once: true });
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(finishClose, 320);
       document.body.style.overflow = "";
       dashboardFavoriteModal = false;
       document.getElementById("previousButton").hidden = false;
