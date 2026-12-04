@@ -4367,3 +4367,18 @@ The duplicate U3.2 targeted-browser workflow [47267612652](https://github.com/Wh
 Cloudflare Pages check passed on the current head. The separate legacy `Workers Builds: swiftdictionary-testing` check remains failed; that Workers Builds project is no longer an active deployment path. The Malay translation-generation workflow was skipped because this follow-up did not request new translation generation.
 
 **Merge state:** PR #29 remains draft/open. Feature branch already contains merge commit `982d096255885545be2ab3e461e08b9015f42998` with current `main` as its second parent; GitHub reports the PR mergeable and the branch is not behind `main`. Do not mark ready or merge until explicit owner approval. Production Supabase migration, `main` merge and Production Pages deployment remain outstanding and untouched. No staging preview handoff or new staging database change was made.
+
+
+## U3.3 production migration and merge — 2026-12-04
+
+Owner explicitly approved merging U3.3 to `main`. Production database prerequisite was applied before merge to Live Supabase project `pzymiesazmpyvnfvsbsc` as migration version `20261204050443`, name `u33_educationtile_games_production_foundation`. The migration is committed on the U3.3 feature branch at `supabase/migrations/20261204050443_u33_educationtile_games_production_foundation.sql`.
+
+The production migration adds the six private EducationTile tables, account-scoped session/attempt/exposure structures, indexes, review metadata and constraints, RPCs, history-deletion integration, and production-specific Games allowance handling. It was assembled against the Production catalog for the existing allowance trigger rather than applying the staging snapshot's trigger. It intentionally seeds no EducationTile preview content. Production question presentation is restricted to `status='approved'`; review status defaults to pending. All six tables have RLS enabled. The migration is recorded in Live Supabase. Post-apply inspection confirmed the expected schema columns, constraints, private table RLS, and restricted execution ACLs for internal helper functions. Existing unrelated security advisories remain unchanged (leaked-password protection, previously waived by owner, and the age-attestation SECURITY DEFINER lint warning).
+
+U3.3 release documentation was updated on the feature branch: README documents the production migration and review gate; `data/release-notes.json` now publishes Update 3.3.0 What's New; `release-notes.js` cache URL is bumped to `3.3.0`. The 1,080 EducationTile packs remain draft/pending human review and are not seeded into Production.
+
+Previously verified U3.3 source regressions on source commit `76ecca451523e8e02f3ccb27ac263a8788e4cedb`: 264/264 runtime/content tests, 139 Chromium tests, 45/45 Flashcards browser tests, 12 recall course/mode combinations at fixed 2,000 ms, reduced-motion behavior, and successful Cloudflare Pages preview deployment. Latest documentation/migration commits trigger a fresh PR workflow batch; wait for all required active checks to complete before merge. The legacy `swiftdictionary-testing` Workers Builds failure is not an active deployment path; Cloudflare Pages is the supported platform.
+
+Owner has completed staging-preview acceptance and explicitly approved merge. Live Supabase migration was applied before merging. Verify PR #29's latest CI and mergeability, mark it ready, merge into `main`, then verify the Production Cloudflare Pages deployment and live-site smoke checks. No staging project migration or preview content should be copied to Production.
+
+See `docs/conversation-archive/2026-12-04-u3-3-production-migration-and-merge.md`.
