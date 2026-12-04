@@ -569,7 +569,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
  assert.match(flashcards,/function playRoundAnimation\(element,name,duration,easing\)/);
  assert.match(flashcards,/await runPhase\("entering",entranceName,entranceDuration/);
- assert.match(flashcards,/overlay\.style\.opacity="1"/);
+ assert.match(flashcards,/@keyframes flash-round-hold\{from\{opacity:1/);
  assert.match(flashcards,/if\(phase==="holding"\)overlay\.dataset\.holdStartedAt/);
  assert.match(flashcards,/await runPhase\("holding",reduced\?"flash-round-hold-reduced":"flash-round-hold",holdDuration/);
  assert.match(flashcards,/if\(phase==="exiting"\)overlay\.dataset\.exitStartedAt/);
@@ -602,8 +602,8 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
  assert.match(flashcards,/await runPhase\("entering",entranceName/);
- assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await runPhase\("holding","flash-round-hold",holdDuration/);
+ assert.match(flashcards,/if\(phase==="holding"\)overlay\.dataset\.holdStartedAt/);
+ assert.match(flashcards,/await runPhase\("holding",reduced\?"flash-round-hold-reduced":"flash-round-hold",holdDuration/);
  assert.match(flashcards,/await runPhase\("exiting",exitName/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
