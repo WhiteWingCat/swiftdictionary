@@ -4417,3 +4417,18 @@ The owner reported that the two requested animation fixes were not present in th
 - The full U3.3.1 audit remains open across Dictionary, Lessons, Daily Learning, Quiz, Dashboard, Collections, notifications, account dialogs, overlays, loading/empty states and Games/Flashcards, at phone/tablet/desktop breakpoints and normal/reduced-motion preferences. Source declarations and static tests do not constitute a visual pass.
 
 Recovery point: inspect PR #30 at the feature head above; next work is to obtain a fresh Pages preview for that exact head, run the updated automated suite, and perform real browser checks on desktop and mobile. Record failures and fix them before requesting owner verification. PR #30 remains open; no Production Supabase, `main`, or Production Pages operation is authorized by this follow-up.
+
+
+## U3.3.1 Recall transition visibility and phase-gating follow-up — 2026-12-04
+
+Further browser regression exposed an additional issue after the first timing correction. The five-second feedback timer did fire, but the transition path was still conditional on `state.results.length > 0`. That condition is not the phase contract and could bypass the transition despite a completed feedback phase. The branch now selects the transition from `state.phase === "feedback"`; the initial idle game setup still prepares the first round directly. The transition deadline remains created only when `playRoundTransition` starts, preserving a full separate 2,000 ms interval after the 5,000 ms feedback period.
+
+- Flashcards runtime advanced to `3.2.1-p30`; `js/core/feature-loader.js`, `build.sh`, cache-version tests and README were aligned.
+- Stale callbacks are guarded: `showAnswers` only runs from memory phase; `showMemory` only runs from idle/feedback phases. The feedback phase callback now always takes the transition path, regardless of result-array count.
+- EducationTile close no longer reapplies tile entrance opacity animation. The browser assertion permits the intentional single correct-tile replacement pop while requiring the remaining tiles to stay visible.
+- Added browser coverage for Dictionary filter entrance on desktop and mobile under reduced motion, plus Dictionary detail-panel slide-in/slide-out and reopening during an in-progress exit cleanup.
+- The Recall browser suite now checks five seconds of feedback followed by a separate two-second transition. Fake-clock assertions use immediate DOM sampling rather than auto-waiting across the timer boundary. A real-time browser diagnostic is temporarily recording phase timer and overlay geometry to isolate the remaining visibility assertion issue.
+- Current feature head at this checkpoint: `40216ea9df166bcad3040c6e6464b7a5884c1696`. Cloudflare Pages preview deployment succeeded for this head (unique deployment prefix `327525bd`). Full Chromium browser regression is still running; no browser pass or release readiness is claimed yet.
+- PR #30 remains open and unmerged. No Production Supabase or Production Pages changes were made.
+
+Next: resolve the Recall transition visibility assertion from the current diagnostic; remove temporary browser tracing; pass dedicated Flashcards and full Chromium browser suites; confirm Dictionary animation checks and cross-feature responsive/reduced-motion coverage; update README/archive with final results. Only then hand off the preview for owner verification. No merge without explicit owner approval.
