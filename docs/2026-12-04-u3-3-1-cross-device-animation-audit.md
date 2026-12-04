@@ -151,3 +151,15 @@ Current tested feature head: `c926e34fac3b4356ae39b5d52ce070b813effb8c`. PR #30 
 **Remaining qualification:** these are Chromium CI browser tests using desktop/mobile viewport emulation, not physical-device visual inspection. The exact current preview is deployed at https://58b5de3a.swiftdictionary.pages.dev/; owner visual confirmation on the actual desktop/mobile devices remains separate. The 2.3.x allowance/dashboard workflow's failed Chromium job is being rerun (attempt 2); its PostgreSQL and local Supabase compatibility jobs passed. Do not call the entire auxiliary CI batch green until that rerun finishes.
 
 No Production Supabase, main branch, or Production Pages change was made. No merge is authorized by this regression task.
+
+
+## U3.3.1 correction after owner retest — 2026-12-04
+
+The owner reported that both requested animation issues remained in the c926e34 preview. A source re-audit identified defects that the previous assertions did not catch:
+
+- EducationTile's `renderGame()` replaced the entire `#gamesHub` subtree on every state render. Even though the close path no longer replayed tile entrance motion, it still destroyed and recreated the live board DOM. The renderer now reuses the current board frame and all nine tile button nodes when the same session is re-rendered, syncing their state/labels/disabled state from the new markup. Tile click handlers are assigned through `onclick` so persistent nodes do not accumulate listeners.
+- Flashcards Recall's 2,000 ms overlay was inserted for the full two seconds, but the 240 ms entrance and 460 ms exit were run back-to-back. The overlay was therefore transparent for the remaining 1,300 ms, while the next round's memory phase had already started. The sequence is now 240 ms entrance + 1,300 ms fully visible hold + 460 ms exit. The next round is prepared only after the complete transition finishes.
+- EducationTile browser coverage now captures the nine actual button node references during feedback and asserts those exact nodes remain mounted after question close, with visible nonzero geometry and no new tile entrance animations.
+- Flashcards fake-clock coverage now checks transition opacity during the hold and confirms feedback remains visible until the transition finishes. Static runtime checks were updated to assert the sequential timing implementation.
+
+Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pages preview: https://d12f5f17.swiftdictionary.pages.dev/ (branch preview: https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Cloudflare build-routing guard and architecture/content static checks passed. Full Chromium and targeted browser workflows are still running at the time of this note. No merge, Production Supabase operation, or Production Pages deployment has occurred.
