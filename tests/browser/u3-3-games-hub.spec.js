@@ -28,11 +28,38 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await page.waitForTimeout(4800);
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  await page.evaluate(()=>{
+    window.__educationTileCloseFrames=[];
+    const started=performance.now();
+    const sample=()=>{
+      const question=document.querySelector(".educationtile-question");
+      if(!question){
+        const tiles=[...document.querySelectorAll(".educationtile-tile")];
+        const visible=tiles.every(tile=>{
+          const rect=tile.getBoundingClientRect();
+          let effectiveOpacity=1;
+          for(let node=tile;node&&node!==document.body;node=node.parentElement){
+            const style=getComputedStyle(node);
+            if(style.display==="none"||style.visibility==="hidden")return false;
+            effectiveOpacity*=Number(style.opacity||1);
+          }
+          return rect.width>0&&rect.height>0&&effectiveOpacity>.1;
+        });
+        window.__educationTileCloseFrames.push({count:tiles.length,visible});
+      }
+      if(performance.now()-started<900)requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
   await page.waitForTimeout(750);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
   await expect(page.locator(".educationtile-board-frame")).toHaveClass(/educationtile-board-slide-right/);
   await expect(page.locator(".educationtile-tile-motion")).toHaveCount(0);
-  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>{const opacity=Number(getComputedStyle(tile).opacity);return opacity>.9;}))).toBe(true);
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>Number(getComputedStyle(tile).opacity)>.9))).toBe(true);
+  await page.waitForTimeout(150);
+  const closeFrames=await page.evaluate(()=>window.__educationTileCloseFrames);
+  expect(closeFrames.length).toBeGreaterThan(10);
+  expect(closeFrames.every(frame=>frame.count===9&&frame.visible)).toBe(true);
 }
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
