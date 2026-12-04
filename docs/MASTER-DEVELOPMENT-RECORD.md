@@ -4455,3 +4455,10 @@ A fresh browser run identified two failing assertions after the initial implemen
 - The Recall transition test runs Flashcards in its standalone layout but its final overlay count assertion was scoped to `.games-flashcards-dialog`. The shared `.flash-round-transition` selector is now used consistently across standalone and modal layouts.
 
 The prior run passed 264/264 runtime tests and 138 browser tests; only these two assertions failed. Hardened tests and README are on feature head `f43034494dec37a47d20f441db36b8ec3424bfab`. A new full browser regression and Cloudflare Pages build for that head have been triggered and are pending. PR #30 remains open/unmerged. No Production Supabase, main-branch, or Production Pages operation has been performed or authorized.
+
+
+## U3.3.1 current preview and Recall timing-test checkpoint — 2026-12-04
+
+Feature head is `c926e34fac3b4356ae39b5d52ce070b813effb8c`. After the Flashcards browser test found that a later DOM-presence assertion could run after the transition overlay had already completed, the test now measures the overlay's observed insertion-to-removal lifetime directly and asserts 1,900–2,500 ms. It still requires the overlay to become visible and the full 5,000 ms feedback timer to fire first; only the redundant post-transition `toHaveCount(1)` assertion was removed.
+
+Cloudflare Pages deployed exact feature head `c926e34` successfully at https://58b5de3a.swiftdictionary.pages.dev/ (branch preview https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Cloudflare build-routing guard passed. Current-head Flashcards, full architecture/browser, targeted browser and allowance workflows remain in progress; no latest-head pass is yet confirmed. PR #30 remains open/unmerged. No Production Supabase, main-branch, or Production Pages changes have occurred.
