@@ -872,10 +872,19 @@
     };
     const animateHold=async(duration)=>{
       if(typeof overlay.animate==="function"){
-        // Use distinct, imperceptible keyframes: Chromium can leave a no-op WAAPI animation pending, which would stall the round forever.
-        const animation=overlay.animate([{opacity:1},{opacity:0.999999}],{duration,easing:"linear",fill:"forwards"});
+        // Keep a real opacity effect, but never let a stalled WAAPI finished
+        // promise trap the game in the holding phase. The watchdog is only a
+        // fallback; normal browsers complete the animation at its duration.
+        const animation=overlay.animate([{opacity:1},{opacity:0.999}],{duration,easing:"linear",fill:"forwards"});
         state.roundTransitionAnimation=animation;
-        try{await animation.finished;}catch(_){}
+        let watchdog;
+        try{
+          await Promise.race([
+            animation.finished.catch(()=>{}),
+            new Promise(resolve=>{watchdog=setTimeout(resolve,duration+100);})
+          ]);
+        }catch(_){}
+        clearTimeout(watchdog);
         if(state.roundTransitionAnimation===animation)state.roundTransitionAnimation=null;
         animation.cancel();
       }else await delay(duration);
