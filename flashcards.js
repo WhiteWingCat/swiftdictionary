@@ -881,7 +881,7 @@
       applyFrame(from);
       void overlay.offsetWidth;
       overlay.style.setProperty("transition",`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}, filter ${duration}ms ${easing}`,"important");
-      await new Promise(resolve=>requestAnimationFrame(resolve));
+      await new Promise(resolve=>setTimeout(resolve,16));
       applyFrame(to);
       await waitRoundTransition(duration);
     };
