@@ -29,6 +29,13 @@ Files inspected on the main branch include:
 2. EducationTile's mobile layout did not reduce the board frame or 3×3 grid when a question appeared. A compact selected-question state has been added on the isolated implementation branch, with transitions for board width, grid width, gap, and padding.
 3. Daily Learning mounts its reader and applies the open state across two animation frames. Its stylesheet contains repeated responsive and reduced-motion overrides. Runtime testing is required to distinguish a rendering/timing issue from preference-based motion suppression.
 4. EducationTile's runtime stylesheet contains multiple appended generations of responsive and animation rules. The complete cascade and state transitions need consolidation/verification rather than assuming the first matching declaration is authoritative.
+5. Owner tested the Cloudflare preview and reported that desktop still showed no animation. Follow-up inspection confirmed the global reduced-motion rule in `index.html` was disabling all CSS animations and transitions on every element when the desktop environment reports `prefers-reduced-motion: reduce`. This explains a site-wide desktop failure more directly than individual component defects, although the actual desktop media-query value has not yet been observed.
+
+## Follow-up fix after desktop preview report
+
+- Narrowed the global reduced-motion rule in `index.html`: it no longer sets `animation:none!important` and `transition:none!important` on every element. Automatic scrolling remains non-animated.
+- Updated EducationTile, Quiz, Flashcards, Collections, Daily Learning, and toast reduced-motion overrides to preserve short feedback/opacity transitions (approximately 0.16–0.18 seconds) rather than suppressing every visual state change.
+- These changes are committed to the implementation branch and need a fresh Cloudflare preview plus owner desktop verification. This is a source-level correction; no desktop runtime pass is claimed yet.
 
 ## Verification standard
 
