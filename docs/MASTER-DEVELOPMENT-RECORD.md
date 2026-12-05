@@ -4628,3 +4628,9 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - The first verification run on the focused phase rewrite failed the Flashcards static compatibility script because its assertions still expected the retired Web Animations API helper names (`runAnimation`, `waitForDuration`, and `setFrame`). The implementation was not reverted; the static assertions were updated to verify the new sequential `waitForPhase` lifecycle and opaque hold instead.
 - Static source inspection confirms all updated contract needles are present, but this is not a substitute for the rerun CI job. Latest feature commit for this correction: `8d9f585856048fa68ce30d051d6e2c053a3c202e`. Cloudflare build-routing passed on the immediately preceding feature commit; the current-head Flashcards, architecture and browser workflows are running/pending.
 - Do not claim the Recall or EducationTile fixes until current-head full Chromium and dedicated Flashcards tests pass and their logs are inspected. PR #30 remains draft/open/unmerged; Production Supabase, `main`, and Production Pages remain untouched.
+
+
+### U3.3.1 architecture assertion follow-up — 2026-12-05
+
+- The next current-head regression run exposed two more stale source assertions in `tests/u3-3-games-runtime.test.cjs`, which still required `waitForDuration` and WAAPI `runAnimation` calls after the isolated lifecycle reconstruction. Updated the assertions to verify `waitForPhase` for entrance, hold, and exit. The implementation contract and user-facing durations are unchanged.
+- Commit: `15f8ca5de85a92d216fc3993f1f9ba558b735572`. Current-head workflows are being re-queued; no runtime/browser pass is claimed from this static assertion correction.
