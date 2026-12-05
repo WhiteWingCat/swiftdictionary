@@ -572,7 +572,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
- assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
+  assert.ok(flashcards.includes("const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS"));
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
  assert.ok(flashcards.includes("const waitForDuration=duration=>new Promise(resolve=>"));
  assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
