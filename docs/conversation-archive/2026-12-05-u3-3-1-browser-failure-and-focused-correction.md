@@ -1,0 +1,45 @@
+# U3.3.1 — Browser failure diagnosis and focused correction
+
+Date: 2026-12-05
+
+## Starting checkpoint
+
+Continued from feature branch `fix/u3.3.1-cross-device-animation-audit`, PR #30, head `c52ef059a76145862e5c79f3e5abb4dc68005df5`.
+
+At that checkpoint, architecture/content regression checks and Cloudflare build-routing checks passed. The full Chromium, targeted Chromium and dedicated Flashcards jobs were still pending. The PR remained draft/open/unmerged; Production Supabase, `main`, and Production Pages were not authorized for modification.
+
+## Current-head verification inspected
+
+The current-head Actions records for `c52ef05` showed:
+
+- Architecture/content regression checks passed.
+- Cloudflare build-routing guard passed.
+- Full Chromium browser regression failed: **136 passed, 26 skipped, 5 failed**.
+- EducationTile's mobile compact-board assertion failed: measured board width was approximately 304 px, above the expected 264 px.
+- Four Flashcards Recall assertions failed because the transition overlay remained in `holding` instead of reaching/removing the exit phase. The reduced-motion test reproduced the stuck hold.
+- The mobile Flashcards case also timed out while clicking Leave Game because the visible `#swiftMockPanel` intercepted pointer events.
+- The targeted workflow was initially still running, then completed with the same failed full Chromium step; its later feature-specific steps were skipped after the failure.
+
+The Cloudflare Pages PR deployment comment for `c52ef05` reported a failed deployment. The earlier Cloudflare build-routing guard pass was not treated as a successful preview deployment.
+
+## Focused source corrections
+
+Applied only to the affected feature code and related browser tests:
+
+1. Rebuilt `playRoundTransition()` in `flashcards.js` as a sequential CSS-transition lifecycle controlled by one explicitly owned timeout per phase. It no longer depends on Web Animations API finish events or animation-frame callbacks to advance the clock. The independent 5,000 ms answer feedback remains before transition creation. Normal transition phases remain 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit; reduced motion remains 160 ms opacity entrance + 1,680 ms hold + 160 ms opacity exit. Active phase completion is cancellable when the game ends or is abandoned.
+2. Added `box-sizing:border-box` to the compact mobile EducationTile board rule so its 264 px maximum includes its padding rather than allowing the content-box width to exceed the intended outer width.
+3. Updated the EducationTile browser regression to wait for the board's compact width transition to settle before asserting the final mobile geometry.
+4. Hid the mock-user control panel in the mobile Flashcards Recall browser case before interacting with the Leave Game control, preventing the fixture from intercepting the pointer.
+
+Feature-branch commits:
+- `3d654a35e87fa738c2a482df0f399a500cdafff7` — focused Recall transition lifecycle reconstruction.
+- `2a0bc1a049f4791c16e332b9d92b5e9e8246272c` — compact EducationTile board box sizing.
+- `27eb4e84b4c4e457a5db9095e27d7806d3418e8c` — mobile Flashcards mock fixture correction.
+- `17e09a50a661a426eb7bc6f333ab98a91f55fae2` — responsive EducationTile browser assertion synchronization.
+- `f2d285fce36935fcafc2b1fd55fdce3860fb26bc` — README updated with the actual failed verification and current implementation.
+
+The PR remains draft/open/unmerged. Current-head CI for the corrections is required before any claim that either owner-feedback issue is fixed. No production or `main` change was made.
+
+## Next verification gate
+
+Inspect the latest PR-head workflow runs and their logs. Require architecture/content, build-routing, targeted Chromium, full Chromium and dedicated Flashcards checks to pass. Inspect the PR Pages deployment status separately; a routing guard is not a preview deployment. If a browser failure remains, reconstruct only the failing affected code path and preserve the approved feature contract. Do not relax assertions to manufacture a pass.
