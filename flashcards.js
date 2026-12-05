@@ -861,32 +861,46 @@
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
 
-    let cancelled=false,completed=false,activePhaseFinish=null,phaseTimer=null;
+    let cancelled=false,completed=false,activePhaseCancel=null;
     const cancel=()=>{
       if(cancelled)return;
       cancelled=true;
-      if(phaseTimer!==null){window.clearTimeout(phaseTimer);phaseTimer=null;}
-      const finish=activePhaseFinish;
-      activePhaseFinish=null;
-      finish?.(false);
+      overlay.dataset.cancelledAt=String(performance.now());
+      overlay.dataset.cancelledPhase=overlay.dataset.phase||"unknown";
+      const cancelPhase=activePhaseCancel;
+      activePhaseCancel=null;
+      cancelPhase?.();
     };
     state.roundTransitionCancel=cancel;
 
-    // Each phase owns its own timer handle. It is deliberately local to this
-    // transition so game, feedback, and cleanup timers cannot overwrite it.
+    // Each awaited phase owns its own timer closure and cancellation callback.
+    // No timer handle is shared between phases or with the game/feedback clocks.
     const waitForPhase=duration=>new Promise(resolve=>{
-      let settled=false;
+      let settled=false,timerId=null;
+      const phase=overlay.dataset.phase||"unknown";
       const finish=success=>{
         if(settled)return;
         settled=true;
-        if(phaseTimer!==null){window.clearTimeout(phaseTimer);phaseTimer=null;}
-        if(activePhaseFinish===finish)activePhaseFinish=null;
+        if(timerId!==null){window.clearTimeout(timerId);timerId=null;}
+        if(activePhaseCancel===cancelPhase)activePhaseCancel=null;
+        overlay.dataset.lastPhaseFinished=phase;
+        overlay.dataset.lastPhaseResult=success&&!cancelled?"completed":"cancelled";
+        overlay.dataset.lastPhaseFinishedAt=String(performance.now());
         resolve(!!success&&!cancelled);
       };
-      activePhaseFinish=finish;
+      const cancelPhase=()=>finish(false);
+      activePhaseCancel=cancelPhase;
       if(cancelled){finish(false);return;}
       if(duration<=0){finish(true);return;}
-      phaseTimer=window.setTimeout(()=>finish(true),duration);
+      overlay.dataset.phaseTimerPhase=phase;
+      overlay.dataset.phaseTimerDuration=String(duration);
+      overlay.dataset.phaseTimerScheduledAt=String(performance.now());
+      timerId=window.setTimeout(()=>{
+        overlay.dataset.phaseTimerFiredAt=String(performance.now());
+        overlay.dataset.phaseTimerFiredPhase=phase;
+        finish(true);
+      },duration);
+      overlay.dataset.phaseTimerId=String(timerId);
     });
     const setTransition=(duration,easing)=>{
       const opacity="opacity "+duration+"ms "+easing;
