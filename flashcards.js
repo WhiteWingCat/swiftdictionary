@@ -783,27 +783,13 @@
     return {target,mode,memory,prompt,correct,options,optionCards:chosen,correctIndex,translationHint};
   }
   function durationLabel(n){return Number(n.toFixed(1))+"s";}
-  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;clearTimeout(state.roundTransitionTimer);state.roundTransitionTimer=null;const cancelRoundTransition=state.roundTransitionCancel;state.roundTransitionCancel=null;cancelRoundTransition?.();}
-  function renderGame(mount){
-    const duration=state.game.durationSeconds||state.duration||60;
-    const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
-    const activeModeLabel=modeLabel(state.mode),activeDifficulty=difficultyLabel(state.difficulty);
-    const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
-    
-    const translationHint=round?.mode==="sentence"&&round.translationHint?'<p id="flashTranslationHint" class="flash-translation-hint"><span>'+ (activeTranslationLanguage==="ms"?"Terjemahan Bahasa Melayu:":"中文释义：") +'</span>'+escapeHtml(round.translationHint)+'</p>':"";
-    mount.innerHTML=`<section class="flash-game">
-      <header class="flash-game-mode-heading"><h2 id="flashGameModeTitle">${activeModeLabel}</h2><p>${escapeHtml(modeDescription(state.mode))}</p></header>
-      <div class="flash-game-top"><span class="flash-pill">${activeDifficulty}</span><strong id="flashGameClock" class="flash-game-clock">${Math.ceil(remain)}s</strong></div>
-      
-      <div class="flash-memory" id="flashMemory">${escapeHtml(round?.memory||uiText("Get ready","准备开始"))}</div>${translationHint}
-      <div id="flashMemoryOverlay" class="flash-memory-overlay" ${state.phase==="answer"?"":"hidden"}>${uiText("Pick your answers","请选择答案")}</div>
-      <div class="flash-gauge-row"><div class="flash-round-gauge"><span class="memory" id="flashMemoryGauge" style="width:100%"></span><span class="answer" id="flashAnswerGauge" style="width:0%"></span></div><button type="button" id="flashPhaseAction" class="flash-phase-action" data-action="phase-action">${uiText("Answer now","立即作答")}</button></div>
-      <p id="flashQuestion" class="flash-game-status">${state.phase==="answer"?escapeHtml(round?.prompt||""):uiText("Memorise the card","请记住卡片内容")}</p>
-      <div class="flash-options" id="flashOptions">${(round?.options||["","","",""]).map((o,i)=>`<button class="flash-option ${state.phase==="memory"?"is-hidden":""}" data-action="answer" data-index="${i}" ${state.phase!=="answer"?"disabled":""}>${state.phase==="memory"?uiText("Hidden answer","隐藏答案"):escapeHtml(o)}</button>`).join("")}</div>
-      <p id="flashPhaseLabel" class="flash-game-status">${state.phase==="memory"?uiText("Memorise the card","请记住卡片内容"):state.phase==="answer"?uiText("Pick your answers","请选择答案"):uiText("Round feedback","本轮反馈")}</p>
-      <div class="flash-stats"><div class="flash-stat"><strong>${state.results.length}</strong><span>${uiText("Attempted","已作答")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>r.correct).length}</strong><span>${uiText("Correct","正确")}</span></div><div class="flash-stat"><strong>${state.results.filter(r=>!r.correct).length}</strong><span>${uiText("Incorrect","错误")}</span></div></div>
-      <button class="flash-secondary flash-leave-button" data-action="leave-game">${uiText("Leave Game","离开游戏")}</button>
-    </section>`;
+  function clearTimers(){
+    clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);
+    state.gameTimer=null;state.phaseTimer=null;
+    state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;
+    const cancelRoundTransition=state.roundTransitionCancel;
+    state.roundTransitionCancel=null;
+    cancelRoundTransition?.();
   }
   function tickGame(){
     if(!state.game)return;
@@ -835,7 +821,7 @@
     hint.replaceChildren(label,document.createTextNode(text));
   }
   async function playRoundTransition(updateRound){
-    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
+    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$("#.flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
     const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
@@ -854,38 +840,32 @@
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
 
-    let cancelled=false,completed=false,activePhaseFinish=null;
+    let cancelled=false,completed=false,activePhaseFinish=null,phaseTimer=null;
     const cancel=()=>{
       if(cancelled)return;
       cancelled=true;
+      if(phaseTimer!==null){window.clearTimeout(phaseTimer);phaseTimer=null;}
       const finish=activePhaseFinish;
       activePhaseFinish=null;
-      if(state.roundTransitionTimer!==null){
-        window.clearTimeout(state.roundTransitionTimer);
-        state.roundTransitionTimer=null;
-      }
       finish?.(false);
     };
     state.roundTransitionCancel=cancel;
 
-    // One owned timeout advances each phase. CSS interpolates the frame;
-    // animation events and animation-frame callbacks never control the clock.
+    // Each phase owns its own timer handle. It is deliberately local to this
+    // transition so game, feedback, and cleanup timers cannot overwrite it.
     const waitForPhase=duration=>new Promise(resolve=>{
       let settled=false;
       const finish=success=>{
         if(settled)return;
         settled=true;
-        if(state.roundTransitionTimer!==null){
-          window.clearTimeout(state.roundTransitionTimer);
-          state.roundTransitionTimer=null;
-        }
+        if(phaseTimer!==null){window.clearTimeout(phaseTimer);phaseTimer=null;}
         if(activePhaseFinish===finish)activePhaseFinish=null;
         resolve(!!success&&!cancelled);
       };
       activePhaseFinish=finish;
       if(cancelled){finish(false);return;}
       if(duration<=0){finish(true);return;}
-      state.roundTransitionTimer=window.setTimeout(()=>finish(true),duration);
+      phaseTimer=window.setTimeout(()=>finish(true),duration);
     });
     const setTransition=(duration,easing)=>{
       const opacity="opacity "+duration+"ms "+easing;
