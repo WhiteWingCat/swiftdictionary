@@ -1097,7 +1097,9 @@
       roundPoolCache=null;
       if(!makeRound(deck))throw new Error("This card set has no unused questions available. Choose another card set and try again.");
       state.usedQuestionKeys.clear();
-      roundPoolCache=null;
+      // Keep the preflight-built immutable pools and rewind their cursors; the
+      // server session snapshot will trigger a rebuild only if its language pair differs.
+      roundPoolCache?.pools.forEach(pool=>pool.cursor=0);
       state.round=null;state.phase="idle";state.phaseEnds=0;state.ending=false;
       const {data,error}=await supabaseClient.rpc("start_my_flashcard_game",{p_mode:state.mode,p_difficulty:state.difficulty,p_duration_seconds:state.duration});
       if(error)throw error;
