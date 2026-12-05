@@ -241,3 +241,10 @@ The prior U3.3.1 branch revisions still failed real Chromium checks. The failure
 - Runtime revisions are Games `3.3.0-p61` and Flashcards `3.2.1-p49`. The lazy feature loader, `build.sh`, Cloudflare routing guard, and static expectations are aligned.
 - Feature branch: `fix/u3.3.1-cross-device-animation-audit`; head at this documentation update: `1c7ecaad1db28a13c1d82c56f18c013dd84dbcec`.
 - The latest full Chromium, targeted browser, dedicated Flashcards, and build-routing workflows are still being checked. No successful fix, cross-device pass, or fixed preview is claimed until their logs pass and are inspected. PR #30 remains open/draft and unmerged. No production Supabase, `main`, or Production Pages changes are authorized or included.
+
+
+## 2026-12-05 — U3.3.1 stale board-animation cancellation follow-up
+
+- A final source-path review found one additional edge case: if the initial board entrance animation was still running when a learner opened a question, its old opacity keyframe could resume after the question-state visibility override was removed. On every question open/close layout change, the renderer now cancels any in-flight board-frame and tile animations before applying the next board class and transform-only reflow. This keeps the intended board slide while preventing a stale entrance/feedback opacity animation from dimming the returning board.
+- Games runtime cache revision advanced to `3.3.0-p62`; Flashcards remains `3.2.1-p49`. Feature loader, Pages build script, Cloudflare routing guard, and runtime/cache assertions are aligned.
+- Feature branch head at this note: `8adb63a431bbe94f8cd6dce33a033f13b780b7bb`. Cloudflare build routing and full Chromium browser regression are running for this revision. No desktop/mobile pass or fixed preview is claimed until the browser workflows pass and their logs are inspected. PR #30 remains draft/open/unmerged; production remains untouched.
