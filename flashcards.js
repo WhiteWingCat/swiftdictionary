@@ -854,92 +854,73 @@
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
 
-    let activeAnimation=null,cancelActivePhase=null,cancelled=false,completed=false;
-    const setFrame=frame=>{
-      overlay.style.opacity=String(frame.opacity);
-      if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
-      if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
-    };
+    let cancelled=false,completed=false,activePhaseFinish=null;
     const cancel=()=>{
       if(cancelled)return;
       cancelled=true;
-      const stop=cancelActivePhase;cancelActivePhase=null;stop?.();
-      try{activeAnimation?.cancel();}catch{}
-      activeAnimation=null;
+      const finish=activePhaseFinish;
+      activePhaseFinish=null;
+      if(state.roundTransitionTimer!==null){
+        window.clearTimeout(state.roundTransitionTimer);
+        state.roundTransitionTimer=null;
+      }
+      finish?.(false);
     };
     state.roundTransitionCancel=cancel;
 
-    // Each phase owns its timer and cancellation closure; no earlier phase
-    // can clear or resolve a later phase.
-    const waitForDuration=duration=>new Promise(resolve=>{
-      let settled=false,timerId=null;
+    // One owned timeout advances each phase. CSS interpolates the frame;
+    // animation events and animation-frame callbacks never control the clock.
+    const waitForPhase=duration=>new Promise(resolve=>{
+      let settled=false;
       const finish=success=>{
         if(settled)return;
         settled=true;
-        if(timerId!==null)window.clearTimeout(timerId);
-        if(cancelActivePhase===cancelPhase)cancelActivePhase=null;
-        resolve(!!success&&!cancelled);
-      };
-      const cancelPhase=()=>finish(false);
-      cancelActivePhase=cancelPhase;
-      if(cancelled){finish(false);return;}
-      if(duration<=0){finish(true);return;}
-      timerId=window.setTimeout(()=>finish(true),duration);
-    });
-    const runAnimation=(from,to,duration,easing)=>new Promise(resolve=>{
-      let settled=false,timerId=null,animation=null;
-      const finish=success=>{
-        if(settled)return;
-        settled=true;
-        if(timerId!==null)window.clearTimeout(timerId);
-        if(cancelActivePhase===cancelPhase)cancelActivePhase=null;
-        if(activeAnimation===animation)activeAnimation=null;
-        if(success&&!cancelled)setFrame(to);
-        if(animation){
-          animation.removeEventListener?.("finish",onFinish);
-          animation.removeEventListener?.("cancel",onCancel);
-          if(success){try{animation.cancel();}catch{}}
+        if(state.roundTransitionTimer!==null){
+          window.clearTimeout(state.roundTransitionTimer);
+          state.roundTransitionTimer=null;
         }
+        if(activePhaseFinish===finish)activePhaseFinish=null;
         resolve(!!success&&!cancelled);
       };
-      const onFinish=()=>finish(true),onCancel=()=>finish(false);
-      const cancelPhase=()=>finish(false);
-      cancelActivePhase=cancelPhase;
+      activePhaseFinish=finish;
       if(cancelled){finish(false);return;}
       if(duration<=0){finish(true);return;}
-      if(typeof overlay.animate==="function"){
-        try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
-        catch{animation=null;}
-      }
-      if(animation){
-        activeAnimation=animation;
-        animation.addEventListener("finish",onFinish,{once:true});
-        animation.addEventListener("cancel",onCancel,{once:true});
-      }
-      timerId=window.setTimeout(()=>finish(true),animation?duration+180:duration);
+      state.roundTransitionTimer=window.setTimeout(()=>finish(true),duration);
     });
+    const setTransition=(duration,easing)=>{
+      const opacity="opacity "+duration+"ms "+easing;
+      overlay.style.transition=reduced?opacity:opacity+", transform "+duration+"ms "+easing+", filter "+duration+"ms "+easing;
+      void overlay.offsetWidth;
+    };
 
     try{
-      const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
-      const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
-      setFrame(entranceFrom);
+      overlay.style.opacity="0";
+      if(!reduced){overlay.style.transform="scale(1.035)";overlay.style.filter="blur(7px)";}
+      overlay.style.transition="none";
       game.appendChild(overlay);
       void overlay.offsetWidth;
-      if(!await runAnimation(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
+      setTransition(entranceDuration,"cubic-bezier(.16,1,.3,1)");
+      overlay.style.opacity="1";
+      if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
+      if(!await waitForPhase(entranceDuration))return;
       if(!state.game||state.ending)return;
 
-      setFrame(entranceTo);
+      overlay.style.transition="none";
+      overlay.style.opacity="1";
+      if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      if(!await waitForDuration(holdDuration))return;
-      if(cancelled||!state.game||state.ending)return;
+      if(!await waitForPhase(holdDuration))return;
+      if(!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
-      const exitTo=reduced?{opacity:0}:{opacity:0,transform:"scale(.96)",filter:"blur(0)"};
-      if(!await runAnimation(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
+      setTransition(exitDuration,"cubic-bezier(.4,0,.8,.4)");
+      overlay.style.opacity="0";
+      if(!reduced){overlay.style.transform="scale(.96)";overlay.style.filter="blur(0)";}
+      if(!await waitForPhase(exitDuration))return;
       completed=true;
       overlay.dataset.completedAt=String(performance.now());
     }finally{
