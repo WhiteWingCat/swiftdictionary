@@ -718,6 +718,20 @@
 #profilePage .dashboard-educationtile-analytics{border-color:#8f65ae}
 #profilePage .dashboard-educationtile-analytics h3{color:#f9a8d4}
 #profilePage .dashboard-educationtile-analytics>p:first-of-type{max-width:760px;color:#d9c6e8}
+
+    .swift-about-backdrop{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;background:rgba(4,8,14,.86);backdrop-filter:blur(8px)}
+    .swift-about-backdrop[hidden]{display:none!important}
+    .swift-about-dialog{width:min(760px,100%);max-height:min(88dvh,900px);overflow:auto;padding:clamp(20px,4vw,34px);border:1px solid #52617a;border-radius:20px;background:linear-gradient(155deg,#202a3b,#171d29 72%);color:#f3f6ff;box-shadow:0 28px 90px #000b}
+    .swift-about-heading .eyebrow{color:#f9a8d4;font-size:.75rem;font-weight:800;letter-spacing:.12em}
+    .swift-about-heading h2{margin:8px 0 18px;color:#fff;font-size:clamp(1.45rem,4vw,2rem)}
+    .swift-about-copy{color:#d4dbea;line-height:1.68}
+    .swift-about-copy p{margin:0 0 13px}
+    .swift-about-copy .swift-about-signoff{margin-top:20px;color:#f9a8d4;font-weight:750}
+    .swift-about-status{min-height:1.4em;color:#ffb7bd;font-size:.9rem}
+    .swift-about-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+    .swift-about-actions button{min-height:44px}
+    @media(prefers-reduced-motion:no-preference){.swift-about-dialog{animation:swiftAboutEnter .2s ease-out}@keyframes swiftAboutEnter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}}
+
 </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -988,7 +1002,28 @@
     </section>
   </main>
 
-  <footer><div class="wrap">SwiftDictionary · English and Simplified Chinese vocabulary · Sign in to sync saved words across devices. <span aria-hidden="true">·</span> <a href="feedback.html">Feedback &amp; suggestions</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms &amp; Conditions</a> <span aria-hidden="true">·</span> <a href="data-sources.html">Dictionary Data Sources</a></div></footer>
+
+  <div id="swiftAboutBackdrop" class="swift-about-backdrop" hidden>
+    <section class="swift-about-dialog" role="dialog" aria-modal="true" aria-labelledby="swiftAboutTitle" aria-describedby="swiftAboutCopy">
+      <div class="swift-about-heading"><span class="eyebrow">ABOUT THE PROJECT</span><h2 id="swiftAboutTitle">About SwiftDictionary</h2></div>
+      <div id="swiftAboutCopy" class="swift-about-copy">
+        <p>SwiftDictionary is an independently operated dictionary and language-learning platform developed through a combination of human direction and AI-assisted tools.</p>
+        <p>AI tools have been used to support various aspects of the platform's development, including feature implementation, interface design, and language-course content. They also assist in reviewing linguistic accuracy and improving the quality of learning materials.</p>
+        <p>However, AI-generated information and suggestions are not guaranteed to be entirely accurate. Despite ongoing efforts to review and improve the content, occasional errors, inaccuracies, or inconsistencies may remain. Users are encouraged to exercise their own judgement when using the information provided.</p>
+        <p>SwiftDictionary was originally created by its owner as a personal project, guided by individual interests and creative direction. It is also made available to the wider public for anyone who finds value in its dictionary, language-learning resources, and interactive features.</p>
+        <p>As an independently developed project, SwiftDictionary will continue to evolve through ongoing improvements, new features, and user feedback. Your suggestions and feedback are greatly appreciated and will help improve the platform's reliability, content quality, and overall experience.</p>
+        <p>Our long-term vision is to make SwiftDictionary a convenient and flexible learning environment where users can explore languages and gradually personalise their experience.</p>
+        <p class="swift-about-signoff">SwiftDictionary · Independently developed and continuously improving.</p>
+      </div>
+      <p id="swiftAboutStatus" class="swift-about-status" role="status" aria-live="polite"></p>
+      <div class="swift-about-actions">
+        <button type="button" id="swiftAboutClose" class="secondary-button" hidden>Close</button>
+        <button type="button" id="swiftAboutAcknowledge" class="primary-button">I understand and continue</button>
+      </div>
+    </section>
+  </div>
+
+  <footer><div class="wrap">SwiftDictionary · English and Simplified Chinese vocabulary · Sign in to sync saved words across devices. <span aria-hidden="true">·</span> <a href="feedback.html">Feedback &amp; suggestions</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms &amp; Conditions</a> <span aria-hidden="true">·</span> <a href="data-sources.html">Dictionary Data Sources</a> <span aria-hidden="true">·</span> <a href="#about" id="swiftAboutFooterLink">About SwiftDictionary</a></div></footer>
 
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalWord">
     <article class="modal">
@@ -1077,7 +1112,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p64"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p65"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -2135,6 +2170,83 @@
       void loadDictionaryPackage(course, translationLanguage);
     });
 
+
+    // U3.3.2: one account-scoped acknowledgement, shared across the user's devices.
+    const SWIFT_ABOUT_PAGE_KEY = "about:2026-12-05";
+    const swiftAboutBackdrop = document.getElementById("swiftAboutBackdrop");
+    const swiftAboutAcknowledge = document.getElementById("swiftAboutAcknowledge");
+    const swiftAboutClose = document.getElementById("swiftAboutClose");
+    const swiftAboutStatus = document.getElementById("swiftAboutStatus");
+    let swiftAboutRequired = false;
+    let swiftAboutPendingUserId = null;
+    let swiftAboutResolve = null;
+    function openSwiftAbout({required=false,userId=null}={}) {
+      swiftAboutRequired=required;
+      swiftAboutPendingUserId=userId;
+      swiftAboutStatus.textContent="";
+      swiftAboutClose.hidden=required;
+      swiftAboutAcknowledge.hidden=!required;
+      swiftAboutAcknowledge.disabled=false;
+      swiftAboutBackdrop.hidden=false;
+      if(required){
+        const loading=document.getElementById("swiftAuthLoading");
+        if(loading)loading.hidden=true;
+        document.body.setAttribute("aria-busy","false");
+        swiftAboutAcknowledge.focus();
+      }else swiftAboutClose.focus();
+    }
+    function closeSwiftAbout(accepted=false) {
+      swiftAboutBackdrop.hidden=true;
+      if(swiftAboutResolve){
+        const resolve=swiftAboutResolve;
+        swiftAboutResolve=null;
+        resolve(accepted);
+      }
+      swiftAboutRequired=false;
+      swiftAboutPendingUserId=null;
+    }
+    async function requireSwiftAboutAcknowledgement(user) {
+      const {data,error}=await supabaseClient.from("learning_page_introduction_preferences")
+        .select("page_key").eq("user_id",user.id).eq("page_key",SWIFT_ABOUT_PAGE_KEY).maybeSingle();
+      if(error)throw new Error("The SwiftDictionary About acknowledgement could not be checked. Please refresh and try again. "+error.message);
+      if(data)return true;
+      return new Promise(resolve=>{
+        swiftAboutResolve=resolve;
+        openSwiftAbout({required:true,userId:user.id});
+      });
+    }
+    swiftAboutAcknowledge.addEventListener("click",async()=>{
+      if(!swiftAboutRequired||!swiftAboutPendingUserId||swiftAboutAcknowledge.disabled)return;
+      swiftAboutAcknowledge.disabled=true;
+      swiftAboutStatus.textContent="Saving your acknowledgement…";
+      try{
+        const userId=swiftAboutPendingUserId;
+        const {error}=await supabaseClient.from("learning_page_introduction_preferences").upsert({
+          user_id:userId,page_key:SWIFT_ABOUT_PAGE_KEY,dismissed_at:new Date().toISOString()
+        },{onConflict:"user_id,page_key"});
+        if(error)throw error;
+        const {data,error:sessionError}=await supabaseClient.auth.getSession();
+        if(sessionError)throw sessionError;
+        if(data?.session?.user?.id!==userId){closeSwiftAbout(false);return;}
+        closeSwiftAbout(true);
+      }catch(error){
+        swiftAboutStatus.textContent="Your acknowledgement could not be saved. Please check your connection and try again.";
+        swiftAboutAcknowledge.disabled=false;
+        console.error("SwiftDictionary About acknowledgement failed:",error);
+      }
+    });
+    swiftAboutClose.addEventListener("click",()=>{if(!swiftAboutRequired)closeSwiftAbout(false);});
+    document.getElementById("swiftAboutFooterLink").addEventListener("click",event=>{
+      event.preventDefault();
+      openSwiftAbout({required:false});
+    });
+    swiftAboutBackdrop.addEventListener("click",event=>{
+      if(event.target===swiftAboutBackdrop&&!swiftAboutRequired)closeSwiftAbout(false);
+    });
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&!swiftAboutBackdrop.hidden&&!swiftAboutRequired)closeSwiftAbout(false);
+    });
+
     async function initAccount() {
       const btn = document.getElementById("accountButton");
       const google = document.getElementById("googleSignIn");
@@ -2189,6 +2301,12 @@
           if (!ageEligible) return;
           const { data: latestSession } = await supabaseClient.auth.getSession();
           if (latestSession?.session?.user?.id !== nextUser.id) return;
+        }
+        if(nextUser){
+          const acknowledged=await requireSwiftAboutAcknowledgement(nextUser);
+          if(!acknowledged)return;
+          const {data:latestSession}=await supabaseClient.auth.getSession();
+          if(latestSession?.session?.user?.id!==nextUser.id)return;
         }
         currentUser = nextUser;
         document.getElementById("accountButtonLabel").textContent = currentUser ? "Account" : "Sign in";

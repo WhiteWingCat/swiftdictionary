@@ -446,3 +446,11 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - Desktop and mobile browser coverage now samples the actual question-close interval, checks all nine original node identities, effective ancestor opacity, and nonzero tile/frame geometry. The desktop test also verifies that question opening does not start another tile fade.
 - Runtime cache revisions: Games `3.3.0-p62`; Flashcards `3.2.1-p50`. The feature loader, Cloudflare Pages build script, routing guard, and static assertions are aligned.
 - Verification for this correction is in progress on PR #30. No successful desktop/mobile pass or fixed preview is claimed until the latest Chromium and dedicated Flashcards logs are inspected. Production, `main`, and Production Supabase remain untouched.
+
+
+## U3.3.2 — Flashcards manual advance and About transparency
+
+- Flashcards Recall feedback now offers a working **Next round** action. Pressing it starts the existing round-transition sequence immediately; leaving it untouched retains the automatic five-second feedback and separate two-second transition.
+- The About SwiftDictionary notice explains the project's independent ownership, AI-assisted development/content review, and the possibility of linguistic or informational inaccuracies.
+- Every registered account without the current acknowledgement must read and acknowledge the notice once before account access is hydrated. The acknowledgement is stored against the user's account and follows them across devices. Returning users can reopen the notice from the site footer.
+- The acknowledgement schema reuses the existing account-scoped \`learning_page_introduction_preferences\` table and its existing row-level security. No production migration is implied by this source change.

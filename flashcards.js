@@ -1059,7 +1059,7 @@
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
         state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;state.feedbackStartedAt=performance.now();
-    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
+    const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Next round","下一轮");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
     if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;
     if(label)label.textContent=unanswered?uiText("Time expired","答题时间已结束"):correct?uiText("Correct!","回答正确！"):uiText("Not quite","再试一次");
@@ -1463,7 +1463,7 @@
       if(action==="answer"){state.selectedAnswerIndex=Number(button.dataset.index);recordAnswer(state.round.options[state.selectedAnswerIndex]===state.round.correct,false);return;}
       if(action==="phase-action"){
         if(state.phase==="memory"){showAnswers();return;}
-        if(state.phase==="feedback"){clearTimeout(state.phaseTimer);state.phaseTimer=null;showMemory();return;}
+        if(state.phase==="feedback"){if(state.roundTransitioning)return;clearTimeout(state.phaseTimer);state.phaseTimer=null;button.disabled=true;button.textContent=uiText("Starting…","正在开始…");void showMemory();return;}
       }
       if(action==="leave-game"){
         if(window.SwiftDictionaryGames?.returnToGames)await window.SwiftDictionaryGames.returnToGames();

@@ -1,12 +1,16 @@
 const { test, expect } = require("@playwright/test");
 
-async function openMockFlashcards(page) {
+async function openMockFlashcards(page,{acknowledgeAbout=true}={}) {
   const browserErrors=[];
   page.on("pageerror",error=>browserErrors.push(error.stack||error.message));
-  await page.addInitScript(() => {
+  await page.addInitScript((autoAcknowledgeAbout) => {
     const dismissReleaseNotes = () => {
       const backdrop = document.getElementById("swiftReleaseBackdrop");
       if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+      if (autoAcknowledgeAbout) {
+        const about=document.getElementById("swiftAboutBackdrop");
+        if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+      }
     };
     const observer = new MutationObserver(dismissReleaseNotes);
     const start = () => {
@@ -15,7 +19,7 @@ async function openMockFlashcards(page) {
     };
     if (document.documentElement) start();
     else document.addEventListener("DOMContentLoaded", start, { once:true });
-  });
+  },acknowledgeAbout);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
     body:'window.SWIFT_SUPABASE_CONFIG = { url:"https://swift-test.supabase.co", anonKey:"mock-publishable-key" };'
@@ -29,6 +33,10 @@ async function openMockFlashcards(page) {
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
+  if(!acknowledgeAbout){
+    await expect(page.locator("#swiftAboutBackdrop")).toBeVisible({timeout:10000});
+    return;
+  }
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
   try {
@@ -62,6 +70,23 @@ async function openMockFlashcards(page) {
   await page.waitForTimeout(500);
   await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
 }
+test("Existing registered accounts must acknowledge About once and can reopen it from the footer",async({page})=>{
+  await openMockFlashcards(page,{acknowledgeAbout:false});
+  await expect(page.locator("#swiftAboutTitle")).toHaveText("About SwiftDictionary");
+  await expect(page.locator("#swiftAboutAcknowledge")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.getAboutAcknowledgement())).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible();
+  await page.locator("#swiftAboutAcknowledge").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.getAboutAcknowledgement())).toBe(true);
+  await page.locator("#swiftAboutFooterLink").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible();
+  await expect(page.locator("#swiftAboutClose")).toBeVisible();
+  await page.locator("#swiftAboutClose").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+});
+
 async function closeFlashcardsModal(page) {
   const closeButton=page.locator(".games-flashcards-close");
   if(await closeButton.isVisible().catch(()=>false)) await closeButton.click();
