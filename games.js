@@ -441,6 +441,13 @@ function renderGame(){
  // question panel and sync tile state. Reparenting the frame on every render
  // can cancel in-flight layout motion and briefly blank the board.
  if(!firstBoardForSession&&liveShell&&previousFrame&&nextFrame){
+  if(previousHadQuestion!==!!state.question){
+   // Cancel any unfinished entrance/feedback animation before the layout
+   // changes. Otherwise an old opacity keyframe can resume when the question
+   // state class is removed and briefly dim the returning board.
+   previousFrame.getAnimations().forEach(animation=>animation.cancel());
+   previousFrame.querySelectorAll(".educationtile-tile").forEach(tile=>tile.getAnimations().forEach(animation=>animation.cancel()));
+  }
   previousFrame.className=nextFrame.className;
   const oldTiles=new Map([...previousFrame.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile]));
   for(const nextTile of nextFrame.querySelectorAll(".educationtile-tile")){
