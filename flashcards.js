@@ -855,64 +855,71 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
 
-    let phaseTimer=null,phaseResolver=null,cancelled=false,completed=false;
-    const waitPhase=ms=>new Promise(resolve=>{
-      if(cancelled){resolve(false);return;}
-      phaseResolver=resolve;
-      phaseTimer=window.setTimeout(()=>{
-        phaseTimer=null;
-        phaseResolver=null;
-        resolve(true);
-      },Math.max(0,ms));
-    });
+    let activeAnimation=null,cancelled=false,completed=false,fallbackTimer=null,fallbackResolve=null;
     const cancel=()=>{
       cancelled=true;
-      if(phaseTimer!==null)window.clearTimeout(phaseTimer);
-      phaseTimer=null;
-      const resolve=phaseResolver;
-      phaseResolver=null;
-      resolve?.(false);
+      if(fallbackTimer!==null)window.clearTimeout(fallbackTimer);
+      fallbackTimer=null;
+      const resolve=fallbackResolve;fallbackResolve=null;resolve?.(false);
+      try{activeAnimation?.cancel();}catch{}
+      activeAnimation=null;
     };
     state.roundTransitionCancel=cancel;
-    const applyFrame=frame=>{
+    const setFrame=frame=>{
       overlay.style.opacity=String(frame.opacity);
       if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
       if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
+    const playSegment=(from,to,duration,easing)=>{
+      if(cancelled)return Promise.resolve(false);
+      setFrame(from);
+      if(duration<=0){setFrame(to);return Promise.resolve(true);}
+      if(typeof overlay.animate==="function"){
+        let animation;
+        try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
+        catch{animation=null;}
+        if(animation){
+          activeAnimation=animation;
+          return animation.finished.then(()=>{
+            if(cancelled)return false;
+            setFrame(to);
+            if(activeAnimation===animation)activeAnimation=null;
+            animation.cancel();
+            return true;
+          }).catch(()=>false);
+        }
+      }
+      return new Promise(resolve=>{
+        fallbackResolve=resolve;
+        fallbackTimer=window.setTimeout(()=>{
+          fallbackTimer=null;fallbackResolve=null;
+          if(cancelled){resolve(false);return;}
+          setFrame(to);resolve(true);
+        },duration);
+      });
+    };
     try{
-      // The five-second feedback timer completes before this overlay is
-      // created. Each transition phase has its own explicit duration timer;
-      // the opaque hold is not counted as part of entrance or exit.
+      // Feedback is already complete before this sequence starts. The entrance,
+      // opaque hold and exit are separate browser-timeline segments totalling 2s.
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
-      overlay.style.setProperty("transition","none","important");
-      applyFrame(entranceFrom);
-      void overlay.offsetWidth;
-      overlay.style.setProperty("transition",`opacity ${entranceDuration}ms cubic-bezier(.16,1,.3,1), transform ${entranceDuration}ms cubic-bezier(.16,1,.3,1), filter ${entranceDuration}ms cubic-bezier(.16,1,.3,1)`,"important");
-      void overlay.offsetWidth;
-      applyFrame(entranceTo);
-      if(!await waitPhase(entranceDuration))return;
+      if(!await playSegment(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
       if(!state.game||state.ending)return;
 
-      overlay.style.setProperty("transition","none","important");
-      overlay.style.opacity="1";
-      if(reduced){overlay.style.removeProperty("transform");overlay.style.removeProperty("filter");}
-      else{overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
-      void overlay.offsetWidth;
+      setFrame(entranceTo);
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      if(!await waitPhase(holdDuration))return;
+      // A constant-value Web Animation keeps the transition fully opaque for
+      // the entire hold; this does not depend on chained JavaScript timers.
+      if(!await playSegment(entranceTo,entranceTo,holdDuration,"linear"))return;
       if(!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
       const exitTo=reduced?{opacity:0}:{opacity:0,transform:"scale(.96)",filter:"blur(0)"};
-      overlay.style.setProperty("transition",`opacity ${exitDuration}ms cubic-bezier(.4,0,.8,.4), transform ${exitDuration}ms cubic-bezier(.4,0,.8,.4), filter ${exitDuration}ms cubic-bezier(.4,0,.8,.4)`,"important");
-      void overlay.offsetWidth;
-      applyFrame(exitTo);
-      if(!await waitPhase(exitDuration))return;
+      if(!await playSegment(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
       completed=true;
     }finally{
       if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
