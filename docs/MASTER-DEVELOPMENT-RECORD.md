@@ -4634,3 +4634,9 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 
 - The next current-head regression run exposed two more stale source assertions in `tests/u3-3-games-runtime.test.cjs`, which still required `waitForDuration` and WAAPI `runAnimation` calls after the isolated lifecycle reconstruction. Updated the assertions to verify `waitForPhase` for entrance, hold, and exit. The implementation contract and user-facing durations are unchanged.
 - Commit: `15f8ca5de85a92d216fc3993f1f9ba558b735572`. Current-head workflows are being re-queued; no runtime/browser pass is claimed from this static assertion correction.
+
+
+### U3.3.1 remaining animation-assertion cleanup — 2026-12-05
+
+- A rerun of the architecture suite found the second half of the feature-animation wiring test still expected the retired `runAnimation` and `waitForDuration` helpers. Updated those remaining assertions to match the reconstructed phase timer contract. The preceding dedicated Flashcards static/mock-account checks passed on commit `15f8ca5de85a92d216fc3993f1f9ba558b735572`; its browser job was still running at the time of inspection.
+- Latest feature commit: `927b198001d178d2244e0d72c0c157b0d242dc1e`. Fresh targeted, architecture, Flashcards and full Chromium checks are queued/running. No browser pass or owner-feedback fix is claimed until the latest head's browser logs are inspected.
