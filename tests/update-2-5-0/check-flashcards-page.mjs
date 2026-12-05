@@ -65,7 +65,7 @@ for(const [needle,label] of [
   ["const ROUND_TRANSITION_MS = 2000","Separate two-second transition period"],
   ["const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration)","Entrance and exit are separate from the fully visible hold"],
   ["const playSegment=async(from,to,duration,easing)=>","Entrance and exit use the browser animation timeline"],
-  ["await new Promise(resolve=>window.setTimeout(resolve,holdDuration))","Opaque hold uses its own elapsed-time phase"],
+  ["await new Promise(resolve=>{resolveHold=resolve;holdTimer=window.setTimeout(()=>{holdTimer=null;resolveHold=null;resolve();},holdDuration);});","Opaque hold uses its own elapsed-time phase"],
   ['if(!await playSegment(entranceFrom,entranceTo,entranceDuration,', "The transition entrance completes before the hold"],
   ["setFrame(entranceTo)","The transition is forced fully opaque during the hold"],
   ['overlay.dataset.phase="holding"',"The transition exposes an explicit holding phase"],
