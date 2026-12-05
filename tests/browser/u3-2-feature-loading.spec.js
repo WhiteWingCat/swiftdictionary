@@ -125,6 +125,8 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
   await expect(page.locator("#dictionaryPage")).toBeVisible();
   await expect(page.locator(".word-card").first()).toBeVisible();
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock?.activeUser?.() || null)).toBeTruthy();
 
   const featureRequestCount = name => requests.filter(path => path.endsWith("/" + name)).length;
@@ -236,6 +238,8 @@ test("Malay Daily Discovery rebuilds when Malay content is loaded after the Dail
   await expect(page.locator("#dictionaryPage")).toBeVisible();
   await expect(page.locator(".word-card").first()).toBeVisible();
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
 
   // Load the Daily Learning runtime in English first. Malay dictionary and
   // Daily Learning assets must not be needed until the learner switches.

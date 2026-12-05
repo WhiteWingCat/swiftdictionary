@@ -33,6 +33,10 @@ async function openMockFlashcards(page,{acknowledgeAbout=true}={}) {
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
+  if(acknowledgeAbout){
+    await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+    await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  }
   if(!acknowledgeAbout){
     await expect(page.locator("#swiftAboutBackdrop")).toBeVisible({timeout:10000});
     return;
