@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
-FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p50'
+FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p51'
 GAMES_SCRIPT='games.js?v=3.3.0-p62'
 QUIZ_SCRIPT='quiz.js?v=3.2.1-p4'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
