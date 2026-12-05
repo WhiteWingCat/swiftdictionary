@@ -30,24 +30,22 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await page.evaluate(()=>{
     window.__educationTileCloseFrames=[];
+    const initialTiles=[...document.querySelectorAll(".educationtile-tile")];
     const started=performance.now();
     const sample=()=>{
-      const question=document.querySelector(".educationtile-question");
-      if(!question){
-        const tiles=[...document.querySelectorAll(".educationtile-tile")];
-        const visible=tiles.every(tile=>{
-          const rect=tile.getBoundingClientRect();
-          let effectiveOpacity=1;
-          for(let node=tile;node&&node!==document.body;node=node.parentElement){
-            const style=getComputedStyle(node);
-            if(style.display==="none"||style.visibility==="hidden")return false;
-            effectiveOpacity*=Number(style.opacity||1);
-          }
-          return rect.width>0&&rect.height>0&&effectiveOpacity>.9;
-        });
-        window.__educationTileCloseFrames.push({count:tiles.length,visible});
-      }
-      if(performance.now()-started<900)requestAnimationFrame(sample);
+      const tiles=[...document.querySelectorAll(".educationtile-tile")];
+      const sameNodes=tiles.length===9&&tiles.every((tile,index)=>tile===initialTiles[index]&&tile.isConnected);
+      const visible=tiles.length===9&&tiles.every(tile=>{
+        const rect=tile.getBoundingClientRect();let effectiveOpacity=1;
+        for(let node=tile;node&&node!==document.body;node=node.parentElement){
+          const style=getComputedStyle(node);
+          if(style.display==="none"||style.visibility==="hidden")return false;
+          effectiveOpacity*=Number(style.opacity||1);
+        }
+        return rect.width>0&&rect.height>0&&effectiveOpacity>.9;
+      });
+      window.__educationTileCloseFrames.push({count:tiles.length,visible,sameNodes,questionPresent:!!document.querySelector(".educationtile-question")});
+      if(performance.now()-started<1100)requestAnimationFrame(sample);
     };
     requestAnimationFrame(sample);
   });
