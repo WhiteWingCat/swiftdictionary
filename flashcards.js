@@ -874,12 +874,12 @@
       if(cancelled){resolve(false);return;}
       const startedAt=performance.now();
       phaseResolver=resolve;
-      const sample=now=>{
+      const sample=()=>{
         if(cancelled){phaseResolver=null;frameRequest=null;resolve(false);return;}
-        if(now-startedAt>=duration){phaseResolver=null;frameRequest=null;resolve(true);return;}
-        frameRequest=requestAnimationFrame(sample);
+        if(performance.now()-startedAt>=duration){phaseResolver=null;frameRequest=null;resolve(true);return;}
+        frameRequest=window.requestAnimationFrame(sample);
       };
-      frameRequest=requestAnimationFrame(sample);
+      frameRequest=window.requestAnimationFrame(sample);
     });
     const playSegment=async(from,to,duration,easing)=>{
       if(cancelled)return false;
