@@ -583,9 +583,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/const waitForHold=duration=>new Promise\(resolve=>/);
- assert.match(flashcards,/const timer=window\.setTimeout\(\(\)=>finish\(true\),duration\)/);
- assert.match(flashcards,/if\(!await waitForHold\(holdDuration\)\)return/);
+ assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,\{opacity:0\.999\},holdDuration,"linear"\)\)return/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
@@ -615,7 +613,6 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/prefers-reduced-motion:reduce/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/if\(!await waitForHold\(holdDuration\)\)return/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);

@@ -897,19 +897,7 @@
       // Web Animations completion events (for example, a suspended tab).
       fallbackTimer=window.setTimeout(()=>{overlay.dataset.animationFallback="true";finish(true);},duration+120);
     });
-    const waitForHold=duration=>new Promise(resolve=>{
-      let settled=false;
-      const finish=success=>{
-        if(settled)return;
-        settled=true;
-        if(timer!==null)window.clearTimeout(timer);
-        if(resolveWait===finish)resolveWait=null;
-        resolve(!!success&&!cancelled);
-      };
-      const timer=window.setTimeout(()=>finish(true),duration);
-      resolveWait=finish;
-      if(cancelled)finish(false);
-    });
+
     try{
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
@@ -926,7 +914,11 @@
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      if(!await waitForHold(holdDuration))return;
+      // Use a real, nearly imperceptible Web Animations timeline for the fully
+      // visible hold. The animation finish event is the primary signal; the
+      // shared bounded fallback covers suspended or incomplete browser APIs.
+      if(!await waitForAnimation(entranceTo,{opacity:0.999},holdDuration,"linear"))return;
+      setFrame(entranceTo);
       if(cancelled||!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
