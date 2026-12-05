@@ -611,11 +611,11 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/function playTileMotion\(/);
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
- assert.match(flashcards,/if\(!await runAnimation\(entranceFrom,entranceTo,entranceDuration,/);
+ assert.match(flashcards,/if\(!await waitForPhase\(entranceDuration\)\)return;/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.ok(flashcards.includes("if(!await waitForDuration(holdDuration))return"));
+ assert.ok(flashcards.includes("if(!await waitForPhase(holdDuration))return"));
  assert.match(flashcards,/overlay\.dataset\.holdStartedAt=String\(performance\.now\(\)\)/);
- assert.match(flashcards,/if\(!await runAnimation\(entranceTo,exitTo,exitDuration,/);
+ assert.match(flashcards,/if\(!await waitForPhase\(exitDuration\)\)return;/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
 });
