@@ -539,7 +539,7 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   try{await expect(transition).toHaveCount(0,{timeout:3500});}
-  catch(error){console.log("Recall transition phase diagnostic",await transition.evaluate(el=>({dataset:{...el.dataset},opacity:getComputedStyle(el).opacity,transition:getComputedStyle(el).transition,display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility})));throw error;}
+  catch(error){console.log("Recall transition phase diagnostic",await readTransitionDiagnostics(page));throw error;}
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -1261,7 +1261,8 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
       const transitionStartedAt=timing.startedAt;
-      await transition.waitFor({state:"detached",timeout:3500});
+      try{await transition.waitFor({state:"detached",timeout:3500});}
+      catch(error){console.log("Course/mode transition diagnostic",await readTransitionDiagnostics(page));throw error;}
       const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
       expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
       expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(3500);
@@ -1302,7 +1303,8 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await page.waitForTimeout(650);
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await transition.waitFor({state:"detached",timeout:3500});
+  try{await transition.waitFor({state:"detached",timeout:3500});}
+  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page));throw error;}
   const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
   expect(transitionRemovedAt-timing.startedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-timing.startedAt).toBeLessThan(3500);
@@ -1385,7 +1387,8 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
   const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
-  await transition.waitFor({state:"detached",timeout:3500});
+  try{await transition.waitFor({state:"detached",timeout:3500});}
+  catch(error){console.log("Reduced-motion transition diagnostic",await readTransitionDiagnostics(page));throw error;}
   const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
   expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(3500);
@@ -1438,7 +1441,8 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
   expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
   const startedAt=timing.startedAt;
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await expect(transition).toHaveCount(0,{timeout:3500});
+  try{await expect(transition).toHaveCount(0,{timeout:3500});}
+  catch(error){console.log("Mobile transition diagnostic",await readTransitionDiagnostics(page));throw error;}
   const result=await page.evaluate(()=>window.__mobileFlashTransition);
   expect(result.removedAt-startedAt).toBeGreaterThanOrEqual(1850);
   expect(result.removedAt-startedAt).toBeLessThan(2800);
