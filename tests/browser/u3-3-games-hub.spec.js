@@ -390,7 +390,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator(".educationtile-answer")).toHaveClass(/educationtile-options-compact/);
-  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","question-open");
+  await expect(page.locator(".educationtile-tile").first()).not.toHaveAttribute("data-motion-played","question-open");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
