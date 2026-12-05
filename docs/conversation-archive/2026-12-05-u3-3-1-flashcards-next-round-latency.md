@@ -92,12 +92,13 @@ This archive and the MDR/index changes are documentation-only commits on `docs/m
 - English Mixed-mode simulation: 30/30 unique targets across Word, Definition and Sentence modes; each round had four distinct choices and the correct answer was present.
 - Synthetic 5,000-card Node microbenchmark: initial candidate-pool build measured 19.74 ms; subsequent round selection median measured 0.003 ms. This is an isolated algorithm microbenchmark, not a real browser, mobile-device or end-to-end measurement.
 
-### Still required
+### Current verification checkpoint
 
-- GitHub Actions workflow lookup for the latest feature head returned no run records. No current-head browser pass is claimed.
-- The updated Playwright regression has not yet been observed passing.
-- No fresh Cloudflare Pages preview for the latest feature head has been verified.
-- Require current-head static/architecture checks, dedicated Flashcards Chromium, full Chromium and successful Pages preview deployment. Inspect logs and test the preview before marking the issue complete.
+- The first follow-up CI run exposed stale p55 expectations in `tests/cloudflare-build-routing.sh` and `tests/update-2-6-0/account-deletion-static.test.mjs`, plus a static assertion tied to the old transition handoff. These were aligned to p56/current lifecycle.
+- Legacy VM tests in `tests/update-2-3-1/mock-testing.test.mjs` that extracted only `makeRound()` were updated to include `buildRoundPools()` and a session cache fixture. The existing `clearTimers()` path now releases the cache on completion/abandon.
+- Cloudflare Pages successfully deployed exact head `a078562` to `https://cfbc6b77.swiftdictionary.pages.dev`, then deployed the latest README-only head `dcb0ba5` to `https://8ec5dce5.swiftdictionary.pages.dev`.
+- Current-head GitHub Actions workflows for `dcb0ba5` are queued/in progress. No current-head Chromium/browser pass is claimed. The updated Playwright regression has not yet been observed passing.
+- Require current-head static/architecture checks, dedicated Flashcards Chromium and full Chromium. Inspect logs and test the latest preview before marking the issue complete.
 - PR #30 remains draft/open/unmerged. Do not merge or promote to Production without the owner's explicit approval.
 
 ## Recovery point
