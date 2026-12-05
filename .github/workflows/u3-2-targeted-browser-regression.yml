@@ -32,7 +32,8 @@ concurrency:
 jobs:
   targeted-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # This job runs the full Chromium suite before ten additional targeted browser checks.
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v6
