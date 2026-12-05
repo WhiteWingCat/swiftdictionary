@@ -535,7 +535,8 @@
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading{margin:0 auto 20px;max-width:760px;text-align:center}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
-      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}\n            :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
+            :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
@@ -905,7 +906,11 @@
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      // A zero-distance WAAPI animation can leave its finished promise pending in Chromium.\n      // Keep the overlay opaque and wait the hold as its own cancellable time phase.\n      await new Promise(resolve=>window.setTimeout(resolve,holdDuration));\n      if(cancelled)return;\n      setFrame(entranceTo);
+      // A zero-distance WAAPI animation can leave its finished promise pending in Chromium.
+      // Keep the overlay opaque and wait the hold as its own cancellable time phase.
+      await new Promise(resolve=>window.setTimeout(resolve,holdDuration));
+      if(cancelled)return;
+      setFrame(entranceTo);
       if(!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
@@ -1409,7 +1414,9 @@
       if(action==="move-card"){
         const card=state.data.cards.find(c=>c.id===value);const choices=state.data.collections.filter(c=>c.id!==card.collection_id);
         if(!choices.length){notice("Create another collection before moving this card.");return;}
-        const chosen=prompt("Enter the destination collection name:\n"+choices.map(c=>c.name).join("\n"));
+        const chosen=prompt("Enter the destination collection name:
+"+choices.map(c=>c.name).join("
+"));
         const target=choices.find(c=>c.name.toLowerCase()===String(chosen||"").toLowerCase());if(target){const nextPosition=state.data.cards.filter(item=>item.collection_id===target.id).length;await cardAction("move",{...card,position:nextPosition},target.id);}return;
       }
     }catch(error){
