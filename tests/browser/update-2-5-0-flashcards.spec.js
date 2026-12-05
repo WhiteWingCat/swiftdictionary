@@ -1,6 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 async function openMockFlashcards(page) {
+  const browserErrors=[];
+  page.on("pageerror",error=>browserErrors.push(error.stack||error.message));
   await page.addInitScript(() => {
     const dismissReleaseNotes = () => {
       const backdrop = document.getElementById("swiftReleaseBackdrop");
@@ -29,7 +31,12 @@ async function openMockFlashcards(page) {
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
-  await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  try {
+    await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  } catch(error) {
+    throw new Error("Games hub did not render. Browser page errors: "+(browserErrors.join("\\n")||"(none)")+"\\n"+error.message);
+  }
+  expect(browserErrors).toEqual([]);
   const intro=page.locator("#learningIntroBackdrop");
   await expect(intro).toBeVisible({timeout:6000});
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
