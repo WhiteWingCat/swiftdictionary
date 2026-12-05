@@ -31,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.1-p55')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.2.1-p56')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
 if(/Flashcards are being prepared|Flashcards will become available/.test(html))throw new Error("Outdated Coming Soon copy remains.");
@@ -94,7 +94,7 @@ if(!malayRuntime.includes("flashcard_sessions_learning_language_code_check")||!m
 if(!malayRuntime.includes("v_learning not in ('en','zh','ms')")||!malayRuntime.includes("v_translation not in ('en','zh','ms')"))throw new Error("Malay Flashcard server-side session language validation is missing.");
 if(!malayRuntime.includes("values(v_user,p_mode,p_difficulty,p_duration_seconds,v_learning,v_translation)"))throw new Error("Malay Flashcard sessions do not snapshot the authenticated language pair.");
 if(!html.includes('flashcard:maximum=>')||!html.includes('rpc("get_my_flashcard_allowance")')||!html.includes('rpc("get_my_quiz_availability")'))throw new Error("Profile progress/allowance integration is missing.");
-if(!contentLoader.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!featureLoader.includes('flashcards.js?v=3.2.1-p55'))throw new Error("Chinese Flashcard content or the lazy Flashcards runtime is not registered.");
+if(!contentLoader.includes('data/chinese-flashcards.js?v=2.8.0-draft3')||!featureLoader.includes('flashcards.js?v=3.2.1-p56'))throw new Error("Chinese Flashcard content or the lazy Flashcards runtime is not registered.");
 if(!flashcards.includes("reviewListLimit:40")||!flashcards.includes("visibleItems=items.slice(0,Math.max(40,state.reviewListLimit||40))")||!flashcards.includes('data-action="review-load-more"')||!flashcards.includes('state.reviewListLimit=Math.max(40,state.reviewListLimit||40)+40'))throw new Error("Weak Memory must render in bounded batches and preserve responsiveness for large review histories.");
 if(!flashcards.includes("function reviewItemsForMode(mode)")||!flashcards.includes("reviewItemsByModeCache.get(mode)||[]"))throw new Error("Weak Memory must reuse mode-indexed review items instead of rescanning the full history on every interaction.");
 if(!flashcards.includes("allowDictionaryFallback:false")||!flashcards.includes("reviewItemsForMode(state.reviewMode).find"))throw new Error("Weak Memory detail rendering must avoid synchronous Malay gloss fallback scans and reuse the cached mode list.");
@@ -122,6 +122,8 @@ if(!durationMigration.includes("duration_seconds in (60,120)")||!durationMigrati
 if(!reviewIndexMigration.includes("flashcard_review_items_last_session_idx")||!reviewIndexMigration.includes("last_session_id"))throw new Error("Flashcards review-session foreign-key index is missing.");
 if(!flashcards.includes('$("#flashPhaseAction")')||!flashcards.includes('action==="phase-action"')||!flashcards.includes('uiText("Answer now","立即作答")')||!flashcards.includes('uiText("Next round","下一轮")'))throw new Error("Early-answer and next-round control handlers are missing.");
 if(!flashcards.includes("function renderGame(mount)")||!flashcards.includes('mount.innerHTML=`<section class="flash-game">'))throw new Error("Flashcards active game renderer is missing.");
+if(!flashcards.includes("function buildRoundPools(deck)")||!flashcards.includes("let roundPoolCache=null")||!flashcards.includes("const distractorCount=optionEntries.length-1"))throw new Error("Flashcards rounds must reuse pre-indexed candidates and sample distractors without rescanning the deck.");
+if(!flashcards.includes("requestAnimationFrame(()=>window.requestAnimationFrame(resolve))"))throw new Error("Flashcards must commit the prepared next question before revealing it.");
 if(!flashcards.includes("function questionKey(card)")||!flashcards.includes("usedQuestionKeys.has(questionKey(item))")||!flashcards.includes("seenCards.has(key)"))throw new Error("Flash Recall must deduplicate normalized question prompts across card types and modes.");
 for(const id of ["b-greetings-polite-expressions","b-places-getting-around"])if(!englishLessons.includes('id:"'+id+'"'))throw new Error("Missing permanent lesson for expanded Flash Recall vocabulary: "+id);
 for(const word of ["thanks","excuse me","good morning","good afternoon","good evening","take care","station","market","library","hospital","restaurant","museum","entrance","exit","corner","bridge","ticket","platform"])if(!englishDictionary.includes('"word": "'+word+'"'))throw new Error("Missing expanded lesson-linked Flash Recall vocabulary: "+word);
