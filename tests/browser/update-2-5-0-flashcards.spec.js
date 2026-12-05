@@ -1,6 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 async function openMockFlashcards(page) {
+  const browserErrors=[];
+  page.on("pageerror",error=>browserErrors.push(error.stack||error.message));
   await page.addInitScript(() => {
     const dismissReleaseNotes = () => {
       const backdrop = document.getElementById("swiftReleaseBackdrop");
@@ -29,7 +31,12 @@ async function openMockFlashcards(page) {
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
-  await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  try {
+    await expect(page.locator("#gamesHub")).toBeVisible({timeout:6000});
+  } catch(error) {
+    throw new Error("Games hub did not render. Browser page errors: "+(browserErrors.join("\\n")||"(none)")+"\\n"+error.message);
+  }
+  expect(browserErrors).toEqual([]);
   const intro=page.locator("#learningIntroBackdrop");
   await expect(intro).toBeVisible({timeout:6000});
   await expect(page.locator("#learningIntroTitle")).toHaveText(/^(Welcome to Games|欢迎使用游戏)$/);
@@ -61,6 +68,23 @@ async function closeFlashcardsModal(page) {
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 }
 
+async function installTransitionRemovalProbe(page){
+  await page.addInitScript(()=>{
+    window.__flashTransitionRemovalTimes=[];
+    const originalRemove=Element.prototype.remove;
+    Element.prototype.remove=function(){
+      if(this.matches?.(".flash-round-transition"))window.__flashTransitionRemovalTimes.push(performance.now());
+      return originalRemove.call(this);
+    };
+  });
+}
+async function readTransitionDiagnostics(page,startedAt=null){
+  return page.evaluate(startedAt=>{
+    const el=document.querySelector(".flash-round-transition"),game=document.querySelector(".flash-game");
+    const removedAt=window.__flashTransitionRemovalTimes?.at(-1)??window.__mobileFlashTransition?.removedAt??null;
+    return {exists:!!el,dataset:el?{...el.dataset}:null,opacity:el?getComputedStyle(el).opacity:null,transition:el?getComputedStyle(el).transition:null,gameExists:!!game,gamePhaseLabel:document.querySelector("#flashPhaseLabel")?.textContent||"",phaseAction:document.querySelector("#flashPhaseAction")?.textContent||"",removedAt,elapsedMs:removedAt!==null&&startedAt!==null?removedAt-startedAt:null};
+  },startedAt);
+}
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
   // Duration controls live beside the mode heading, outside the setup dialog.
   await page.locator('[data-action="set-duration"][data-value="'+duration+'"]').click();
@@ -409,8 +433,37 @@ test("Flashcards home is simplified, colour-coded and opens a compact setup prom
   await expect(page.locator('[data-action="begin-game"]')).toBeVisible();
 });
 
-test("Word Recall hides answers during memory, reveals answer phase, and advances after the fixed two-second interval",async({page})=>{
+test("Word Recall shows full five-second answer feedback followed by a separate two-second transition",async({page})=>{
   test.setTimeout(45000);
+  await page.addInitScript(()=>{
+    window.__flashTransitionTimes={removed:null};
+    const originalElementRemove=Element.prototype.remove;
+    Element.prototype.remove=function(){
+      if(this.matches?.(".flash-round-transition"))window.__flashTransitionTimes.removed=performance.now();
+      return originalElementRemove.call(this);
+    };
+    window.__flashPhaseTimerEvents=[];
+    window.__flashPhaseLabels=[];
+    const originalSetTimeout=window.setTimeout.bind(window);
+    const originalClearTimeout=window.clearTimeout.bind(window);
+    const phaseTimers=new Map();
+    window.setTimeout=function(callback,delay,...args){
+      const name=callback?.name||"anonymous";
+      if(name==="showMemory"||name==="showAnswers"){
+        const event={name,delay,scheduledAt:performance.now(),firedAt:null,cancelledAt:null};
+        const wrapped=(...callbackArgs)=>{event.firedAt=performance.now();return callback.apply(window,callbackArgs);};
+        const id=originalSetTimeout(wrapped,delay,...args);
+        phaseTimers.set(id,event);window.__flashPhaseTimerEvents.push(event);return id;
+      }
+      return originalSetTimeout(callback,delay,...args);
+    };
+    window.clearTimeout=function(id){const event=phaseTimers.get(id);if(event&&event.firedAt===null)event.cancelledAt=performance.now();return originalClearTimeout(id);};
+    const labelObserver=new MutationObserver(()=>{
+      const label=document.querySelector("#flashPhaseLabel");
+      if(label)window.__flashPhaseLabels.push({text:label.textContent,time:performance.now()});
+    });
+    labelObserver.observe(document,{childList:true,subtree:true,characterData:true});
+  });
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all");
   await expect(page.locator("#flashOptions .flash-option")).toHaveCount(4);
@@ -428,15 +481,35 @@ test("Word Recall hides answers during memory, reveals answer phase, and advance
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   await expect(page.locator("#flashMemory")).not.toHaveClass(/is-blurred/);
   await expect(page.locator("#flashOptions .flash-option.is-correct")).toHaveCount(1);
-  await page.waitForTimeout(2100);
+  const transition=page.locator(".flash-round-transition");
+  await page.evaluate(()=>{window.__flashFeedbackStart=performance.now();});
+  try{await expect(transition).toBeVisible({timeout:8000});}catch(error){console.log("Recall diagnostic",await page.evaluate(()=>({timers:window.__flashPhaseTimerEvents,labels:window.__flashPhaseLabels,feedbackStartedAt:window.__flashFeedbackStart,currentLabel:document.querySelector("#flashPhaseLabel")?.textContent,action:document.querySelector("#flashPhaseAction")?.textContent,now:performance.now(),transitionCount:document.querySelectorAll(".flash-round-transition").length,transitionInfo:(()=>{const el=document.querySelector(".flash-round-transition");if(!el)return null;const rect=el.getBoundingClientRect(),style=getComputedStyle(el),parent=el.parentElement,parentRect=parent?.getBoundingClientRect();const ancestors=[];for(let node=el;node&&ancestors.length<8;node=node.parentElement){const nodeStyle=getComputedStyle(node),nodeRect=node.getBoundingClientRect();ancestors.push({tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",display:nodeStyle.display,visibility:nodeStyle.visibility,opacity:nodeStyle.opacity,width:nodeRect.width,height:nodeRect.height});}return {display:style.display,visibility:style.visibility,opacity:style.opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:null,parentVisibility:parent?getComputedStyle(parent).visibility:null,parentWidth:parentRect?.width,parentHeight:parentRect?.height,ancestors};})()})));throw error;}
+  await page.waitForTimeout(300);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
+  await page.waitForTimeout(350);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.95);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+  const feedbackTimer=await page.evaluate(()=>window.__flashPhaseTimerEvents.filter(event=>event.name==="showMemory").at(-1));
+  expect(feedbackTimer.delay).toBe(5000);
+  expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4990);
+  expect(feedbackTimer.firedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
+  const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
+  expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeGreaterThanOrEqual(4900);
+  expect(transitionStartedAt-feedbackTimer.scheduledAt).toBeLessThan(5500);
+  // Wait for the real overlay node to detach; do not infer removal from a MutationObserver.
+  await transition.waitFor({state:"detached",timeout:5000});
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionTimes.removed);
+  expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(4500);
   await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 });
 
-test("Answer now skips memory and the fixed two-second interval automatically advances to another unique round",async({page})=>{
-  await page.clock.install();
+test("Answer now skips memory, then waits five seconds of feedback and a separate two-second transition",async({page})=>{
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   const action=page.locator("#flashPhaseAction");
@@ -451,9 +524,28 @@ test("Answer now skips memory and the fixed two-second interval automatically ad
   await expect(action).toHaveText("Next round…");
   await expect(action).toBeDisabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await page.clock.runFor(2000);
-  await expect(page.locator(".flash-round-transition")).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:6500});
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+  await expect(transition).toHaveAttribute("data-round-prepared-at",/\d+/);
+  // The next card must be painted underneath the opaque overlay before it exits.
+  await expect.poll(()=>page.locator("#flashMemory").textContent()).not.toBe(firstPrompt);
+  await expect(transition).toHaveCount(1);
+  try{await expect(transition).toHaveCount(0,{timeout:5000});}
+  catch(error){console.log("Recall transition phase diagnostic",await readTransitionDiagnostics(page,timing.startedAt));throw error;}
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
   await page.locator('[data-action="leave-game"]').click();
@@ -1129,9 +1221,9 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
   await expect(page.locator("#gamesSessionLoading")).toBeHidden({timeout:10000});
 });
 
-test("Every course and recall mode keeps the same fixed two-second inter-round interval",async({page})=>{
-  test.setTimeout(180000);
-  await page.clock.install();
+test("Every course and recall mode keeps five seconds of feedback plus a separate two-second transition",async({page})=>{
+  test.setTimeout(240000);
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   const matrix=[
     {course:"en",modes:["word","definition","mixed","sentence"]},
@@ -1156,13 +1248,30 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
       await page.locator("#flashOptions .flash-option").first().click();
       await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
       const transition=page.locator(".flash-round-transition");
-      await page.clock.runFor(1300);
-      await expect(transition).toBeVisible();
-      await page.clock.runFor(500);
-      await expect(transition,course+" "+mode+" must retain the transition through the 1.8-second mark").toBeVisible();
-      await page.clock.runFor(200);
-      await expect(transition).toHaveCount(0);
-      await expect(page.locator("#flashPhaseLabel")).toContainText(/Memorise the card/);
+      await expect(transition).toBeVisible({timeout:6500});
+      const timing=await transition.evaluate(el=>({
+        feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+        startedAt:Number(el.dataset.startedAt),
+        enter:Number(el.dataset.enterDuration),
+        hold:Number(el.dataset.holdDuration),
+        exit:Number(el.dataset.exitDuration)
+      }));
+      expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+      expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+      expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
+      expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+      await expect(transition).toHaveAttribute("data-phase","holding");
+      await page.waitForTimeout(650);
+      await expect(transition).toHaveAttribute("data-phase","holding");
+      expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+      expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+      const transitionStartedAt=timing.startedAt;
+      try{await transition.waitFor({state:"detached",timeout:5000});}
+      catch(error){console.log("Course/mode transition diagnostic",await readTransitionDiagnostics(page,transitionStartedAt));throw error;}
+      const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+      expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+      expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(5000);
+      expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
       if(modeIndex<modes.length-1){
@@ -1173,8 +1282,8 @@ test("Every course and recall mode keeps the same fixed two-second inter-round i
   }
 });
 
-test("Automatic Flashcards round progression uses a fixed two-second gap and retains its fade animation",async({page})=>{
-  await page.clock.install();
+test("Automatic Flashcards progression waits five seconds before its separate two-second fade transition",async({page})=>{
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
@@ -1183,14 +1292,28 @@ test("Automatic Flashcards round progression uses a fixed two-second gap and ret
   await expect(page.locator("#flashPhaseAction")).toBeDisabled();
   await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
   const transition=page.locator(".flash-round-transition");
-  await page.clock.runFor(1300);
-  await expect(transition).toBeVisible();
-  await expect.poll(()=>transition.evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
-  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
-  expect(frames.some(frame=>Number(frame.opacity)===0)).toBe(true);
-  await page.clock.runFor(700);
-  await expect(transition).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  await expect(transition).toBeVisible({timeout:6500});
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  await page.waitForTimeout(650);
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+  try{await transition.waitFor({state:"detached",timeout:5000});}
+  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page,timing.startedAt));throw error;}
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+  expect(transitionRemovedAt-timing.startedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-timing.startedAt).toBeLessThan(5000);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
 });
@@ -1247,28 +1370,90 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 });
 
 
-test("Flashcards keeps the fixed round interval while respecting reduced-motion preferences",async({page})=>{
+test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
-  await page.clock.install();
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
-  await page.clock.runFor(1300);
   const transition=page.locator(".flash-round-transition");
-  await expect(transition).toBeVisible();
-  const frames=await transition.evaluate(el=>el.getAnimations().flatMap(animation=>animation.effect?.getKeyframes?.()||[]));
-  expect(frames.length).toBeGreaterThan(0);
-  expect(frames.every(frame=>!("transform" in frame)&&!("filter" in frame))).toBe(true);
+  await expect(transition).toBeVisible({timeout:7000});
+  await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1500});
+  expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
+  expect(await transition.evaluate(el=>getComputedStyle(el).transform)).toBe("none");
+  expect(await transition.evaluate(el=>[el.dataset.enterDuration,el.dataset.holdDuration,el.dataset.exitDuration])).toEqual(["160","1680","160"]);
   const styles=await page.evaluate(()=>{
     const backdrop=document.createElement("div");backdrop.className="flash-times-up-backdrop";
     const text=document.createElement("div");text.className="flash-times-up-text";backdrop.append(text);document.body.append(backdrop);
     const result={animationName:getComputedStyle(text).animationName,transitionDuration:getComputedStyle(document.querySelector(".flash-option")).transitionDuration};
     backdrop.remove();return result;
   });
-  expect(styles.animationName).toBe("none");
-  expect(styles.transitionDuration).toBe("0s");
-  await page.clock.runFor(700);
-  await expect(transition).toHaveCount(0);
-  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  expect(styles.animationName).not.toBe("none");
+  expect(styles.transitionDuration).toBe("0.16s");
+  const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
+  try{await transition.waitFor({state:"detached",timeout:5000});}
+  catch(error){console.log("Reduced-motion transition diagnostic",await readTransitionDiagnostics(page,transitionStartedAt));throw error;}
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+  expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(5000);
+  expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
+});
+
+test("Mobile Flashcards Recall keeps five-second feedback separate from the complete two-second transition",async({page})=>{
+  test.setTimeout(45000);
+  await page.addInitScript(()=>{
+    window.__mobileFlashTransition={removedAt:null,holdSamples:[]};
+    const originalRemove=Element.prototype.remove;
+    Element.prototype.remove=function(){
+      if(this.matches?.(".flash-round-transition"))window.__mobileFlashTransition.removedAt=performance.now();
+      return originalRemove.call(this);
+    };
+    const sample=()=>{
+      const overlay=document.querySelector(".flash-round-transition");
+      if(overlay?.dataset.phase==="holding"){
+        const rect=overlay.getBoundingClientRect();
+        window.__mobileFlashTransition.holdSamples.push({
+          opacity:Number(getComputedStyle(overlay).opacity),
+          width:rect.width,
+          height:rect.height
+        });
+      }
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await openMockFlashcards(page);
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
+  await page.setViewportSize({width:390,height:844});
+  await beginRecall(page,"word","beginner","all",60,false);
+  await page.locator("#flashPhaseAction").click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:6500});
+  await expect(transition).toHaveAttribute("data-phase","holding",{timeout:1500});
+  const timing=await transition.evaluate(el=>({
+    feedbackStartedAt:Number(el.dataset.feedbackStartedAt),
+    startedAt:Number(el.dataset.startedAt),
+    enter:Number(el.dataset.enterDuration),
+    hold:Number(el.dataset.holdDuration),
+    exit:Number(el.dataset.exitDuration)
+  }));
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeGreaterThanOrEqual(4900);
+  expect(timing.startedAt-timing.feedbackStartedAt).toBeLessThan(5700);
+  expect(timing).toMatchObject({enter:240,hold:1300,exit:460});
+  const startedAt=timing.startedAt;
+  expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
+  try{await expect(transition).toHaveCount(0,{timeout:5000});}
+  catch(error){console.log("Mobile transition diagnostic",await readTransitionDiagnostics(page,startedAt));throw error;}
+  const result=await page.evaluate(()=>window.__mobileFlashTransition);
+  expect(result.removedAt-startedAt).toBeGreaterThanOrEqual(1850);
+  expect(result.removedAt-startedAt).toBeLessThan(5000);
+  expect(result.holdSamples.length).toBeGreaterThan(10);
+  expect(result.holdSamples.every(sample=>sample.opacity>.98&&sample.width>0&&sample.height>0)).toBe(true);
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise the card");
+  await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 });

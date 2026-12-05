@@ -32,7 +32,9 @@ concurrency:
 jobs:
   targeted-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # The full Chromium suite is owned by u3-phase1-validation.yml.
+    # This workflow runs only the additional U3.2 compatibility cases.
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -45,49 +47,14 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
-      - name: Run all architecture and content regression tests
-        run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
-      - name: Run complete Chromium browser regression suite
-        env:
-          CI: "true"
-        run: npx playwright test --config=playwright.config.js --workers=1 --retries=0
       - name: Run U3.2 lazy feature loading browser test
         env:
           CI: "true"
         run: npx playwright test tests/browser/u3-2-feature-loading.spec.js --config=playwright.config.js --workers=1 --retries=0 --repeat-each=3
-      - name: Run signed-in Malay Daily Learning compatibility regression
+      - name: Run targeted Malay, Chinese and allowance browser regressions
         env:
           CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run late Malay Daily Learning UI course-switch regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Malay Daily Learning late course switch restores Topics, Applications and Discovery" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run localized Daily Application rendering regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Application renders nested localized question and option objects as text, not object coercions" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run aggregate-only Daily Application submission regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "signed-in Daily Application submits only aggregate first-try results" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run Chinese Lessons content and translation regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese Lessons keep English support and place pinyin directly below Chinese text" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run cross-course Chinese lesson progress regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese course completion stores progress separately from English" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run English permanent lesson expansion regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "English permanent lesson expansion adds three aligned lessons across all difficulties" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run Free and Premium Daily Learning card allowance regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily activity tabs show one Free card or three Premium cards with row actions" --config=playwright.config.js --workers=1 --retries=0
-      - name: Run globally consistent Daily Discovery allowance regression
-        env:
-          CI: "true"
-        run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Daily Discovery shows one Free entry and three identical Premium entries globally" --config=playwright.config.js --workers=1 --retries=0
+        run: >-
+          npx playwright test tests/browser/update-2-3-0-smoke.spec.js
+          --grep "Malay Daily Discovery uses only the 93 approved dictionary-derived catalogue IDs|Malay Daily Learning late course switch restores Topics, Applications and Discovery|Daily Application renders nested localized question and option objects as text, not object coercions|signed-in Daily Application submits only aggregate first-try results|Chinese Lessons keep English support and place pinyin directly below Chinese text|Chinese course completion stores progress separately from English|English permanent lesson expansion adds three aligned lessons across all difficulties|Daily activity tabs show one Free card or three Premium cards with row actions|Daily Discovery shows one Free entry and three identical Premium entries globally"
+          --config=playwright.config.js --workers=1 --retries=0

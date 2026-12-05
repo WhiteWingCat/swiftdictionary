@@ -28,10 +28,36 @@ async function waitForAnswerReveal(page) {
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await page.waitForTimeout(4800);
   await expect(page.locator(".educationtile-question")).toBeVisible();
+  await page.evaluate(()=>{
+    window.__educationTileCloseFrames=[];
+    const initialTiles=[...document.querySelectorAll(".educationtile-tile")];
+    const started=performance.now();
+    const sample=()=>{
+      const tiles=[...document.querySelectorAll(".educationtile-tile")];
+      const sameNodes=tiles.length===9&&tiles.every((tile,index)=>tile===initialTiles[index]&&tile.isConnected);
+      const visible=tiles.length===9&&tiles.every(tile=>{
+        const rect=tile.getBoundingClientRect();let effectiveOpacity=1;
+        for(let node=tile;node&&node!==document.body;node=node.parentElement){
+          const style=getComputedStyle(node);
+          if(style.display==="none"||style.visibility==="hidden")return false;
+          effectiveOpacity*=Number(style.opacity||1);
+        }
+        return rect.width>0&&rect.height>0&&effectiveOpacity>.9;
+      });
+      window.__educationTileCloseFrames.push({count:tiles.length,visible,sameNodes,questionPresent:!!document.querySelector(".educationtile-question")});
+      if(performance.now()-started<1100)requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
   await page.waitForTimeout(750);
   await expect(page.locator(".educationtile-question")).toHaveCount(0);
   await expect(page.locator(".educationtile-board-frame")).toHaveClass(/educationtile-board-slide-right/);
-  await expect(page.locator(".educationtile-board-slide-right .educationtile-tile-motion").first()).toHaveCSS("animation-direction","reverse");
+  await expect(page.locator(".educationtile-tile-motion")).toHaveCount(0);
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>Number(getComputedStyle(tile).opacity)>.9))).toBe(true);
+  await page.waitForTimeout(150);
+  const closeFrames=await page.evaluate(()=>window.__educationTileCloseFrames);
+  expect(closeFrames.length).toBeGreaterThan(10);
+  expect(closeFrames.every(frame=>frame.count===9&&frame.visible&&frame.sameNodes)).toBe(true);
 }
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
@@ -364,15 +390,18 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: opened Q tile by keyboard");
   await expect(page.locator(".educationtile-question")).toContainText("Choose the correct answer.");
   await expect(page.locator(".educationtile-answer")).toHaveClass(/educationtile-options-compact/);
-  await expect(page.locator(".educationtile-tile").first()).toHaveAttribute("data-motion-played","question-open");
+  await expect(page.locator(".educationtile-tile").first()).not.toHaveAttribute("data-motion-played","question-open");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
+  await expect.poll(()=>page.locator(".educationtile-board").evaluate(el=>el.getBoundingClientRect().width),{timeout:2500}).toBeLessThanOrEqual(264);
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
   const mobileBoardMetricsAfter=await page.locator(".educationtile-board").evaluate(el=>{const rect=node=>{const r=node.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top};};const frame=el.closest(".educationtile-board-frame"),layout=el.closest(".educationtile-layout"),hub=el.closest("#gamesHub");return {board:rect(el),frame:rect(frame),layout:rect(layout),hub:rect(hub),body:{clientWidth:document.body.clientWidth,scrollWidth:document.body.scrollWidth},frameTransform:getComputedStyle(frame).transform,layoutTransform:getComputedStyle(layout).transform};});
   console.log("U3.3 mobile board width metrics",JSON.stringify({before:mobileBoardMetricsBefore,after:mobileBoardMetricsAfter}));
-  expect(Math.abs(mobileQuestionBoard.width-mobileBoard.width)).toBeLessThan(2);
-  console.log("U3.3 gameplay: Q question rendered without shrinking the mobile board");
+  expect(mobileQuestionBoard.width).toBeLessThanOrEqual(264);
+  expect(mobileQuestionBoard.width).toBeLessThan(mobileBoard.width);
+  expect(mobileBoardMetricsAfter.frame.width).toBeLessThanOrEqual(280);
+  console.log("U3.3 gameplay: Q question rendered in the compact mobile board layout");
   await expect(page.locator('[data-option="a"]')).toBeFocused();
   console.log("U3.3 gameplay: Q focus verified");
   await page.emulateMedia({reducedMotion:"no-preference"});
@@ -431,7 +460,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.locator("[data-submit]").click();
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('[data-position="2"]')).toHaveAttribute("data-feedback-motion","shake");
-  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
+  await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-feedback-answer")).toContainText("Correct answer");
   await expect(page.locator(".educationtile-feedback-answer p")).toBeVisible();
   await expect(page.locator(".educationtile-hint")).toContainText("This explanation is shown only in isolated mock mode.");
@@ -440,7 +469,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   console.log("U3.3 gameplay: T answer completed");
 
   await page.locator('[data-position="3"]').click();
-  await expect(page.locator(".educationtile-question")).toHaveCSS("height", `${questionPanelHeight}px`);
+  await assertQuestionPanelHeight();
   await expect(page.locator(".educationtile-missing-letter")).toHaveCount(0);
   await expect(page.locator("#educationtileTextAnswer")).toHaveAttribute("placeholder","Type the complete word");
   await expect(page.locator(".educationtile-input-hint")).toContainText("entire word");
@@ -796,12 +825,13 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   const wideWrap=await page.locator("main.wrap.educationtile-wide-wrap").boundingBox();
   // Allow minor Chromium subpixel/layout rounding while still requiring the board to be visually centred.
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(8);
+  await page.locator(".educationtile-tile").evaluateAll(async tiles=>{await Promise.all(tiles.flatMap(tile=>tile.getAnimations()).map(animation=>animation.finished.catch(()=>{})));});
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
-  await expect.poll(()=>page.locator(".educationtile-tile").first().getAttribute("data-motion-played")).toBe("question-open");
-  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(9);
+  await expect(page.locator(".educationtile-tile").first()).not.toHaveAttribute("data-motion-played","question-open");
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(0);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-board-slide-left");
-  await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-tile-slide");
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>Number(getComputedStyle(tile).opacity)>.9))).toBe(true);
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
   expect(questionGradient).toContain("linear-gradient");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-question-fade-in");
@@ -955,9 +985,59 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
   await expect(page.locator(".educationtile-feedback.incorrect")).toBeVisible();
   await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-state","incorrect_locked");
   await expect(page.locator('.educationtile-tile[data-position="1"]')).toHaveAttribute("data-feedback-motion","shake");
+  // Save the actual tile nodes after answer feedback is rendered. Closing the
+  // question must retain these exact nodes, not replace the board wholesale.
+  await page.evaluate(()=>{
+    window.__educationTileBoardNodes=[...document.querySelectorAll(".educationtile-tile")];
+    window.__educationTileAnimationCount=window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").length;
+    window.__educationTileCloseSamples=[];
+    window.__educationTileCloseSampling=true;
+    const sample=()=>{
+      if(!window.__educationTileCloseSampling)return;
+      const live=[...document.querySelectorAll(".educationtile-tile")];
+      const frame=document.querySelector(".educationtile-board-frame");
+      const visible=live.length===9&&live.every(tile=>{
+        const rect=tile.getBoundingClientRect();let effectiveOpacity=1;
+        for(let node=tile;node&&node!==document.body;node=node.parentElement){
+          const style=getComputedStyle(node);
+          if(style.display==="none"||style.visibility==="hidden")return false;
+          effectiveOpacity*=Number(style.opacity||1);
+        }
+        return rect.width>0&&rect.height>0&&effectiveOpacity>.9;
+      });
+      window.__educationTileCloseSamples.push({
+        sameNodes:live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]),
+        visible,
+        frameVisible:!!frame&&frame.getBoundingClientRect().width>0&&frame.getBoundingClientRect().height>0
+      });
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
   await page.waitForTimeout(5000);
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:2000}).toBe(true);
   await expect(page.locator(".educationtile-question")).toHaveCount(0,{timeout:2000});
+  await page.evaluate(()=>{window.__educationTileCloseSampling=false;});
+  const sampledClose=await page.evaluate(()=>({
+    frameCount:window.__educationTileCloseSamples.length,
+    invalidFrames:window.__educationTileCloseSamples.filter(frame=>!frame.sameNodes||!frame.visible||!frame.frameVisible)
+  }));
+  expect(sampledClose.frameCount).toBeGreaterThan(20);
+  expect(sampledClose.invalidFrames).toEqual([]);
+  await expect.poll(()=>page.evaluate(()=>{
+    const live=[...document.querySelectorAll(".educationtile-tile")];
+    return live.length===9&&live.every((tile,index)=>tile===window.__educationTileBoardNodes[index]);
+  })).toBe(true);
+  const closeMetrics=await page.evaluate(()=>({
+    visible:[...document.querySelectorAll(".educationtile-tile")].every(tile=>{
+      const rect=tile.getBoundingClientRect(),style=getComputedStyle(tile);
+      return rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility==="visible"&&Number(style.opacity)>.9;
+    }),
+    tileAnimations:window.__educationTileAnimationLog.filter(entry=>entry.target==="tile").length,
+    capturedAnimations:window.__educationTileAnimationCount
+  }));
+  expect(closeMetrics.visible).toBe(true);
+  expect(closeMetrics.tileAnimations).toBe(closeMetrics.capturedAnimations);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>el.getAnimations().some(a=>a.playState==="running")),{timeout:1500}).toBe(true);
   await page.locator('[data-position="2"]').click();
   await page.locator('[data-bool="false"]').click();
@@ -1012,6 +1092,48 @@ test("EducationTile uses document scrolling and keeps the viewport position when
  await page.locator("[data-submit]").evaluate(el=>el.click());
  await expect(page.locator(".educationtile-feedback")).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(afterSelection);
+ // This is the narrow mobile viewport. Verify the same nine live tile nodes
+ // survive the automatic feedback close and remain visible throughout it.
+ await page.evaluate(()=>{
+  window.__mobileEducationTileNodes=[...document.querySelectorAll(".educationtile-tile")];
+  window.__mobileEducationTileCloseSamples=[];
+  window.__mobileEducationTileCloseSampling=true;
+  const sample=()=>{
+   if(!window.__mobileEducationTileCloseSampling)return;
+   const live=[...document.querySelectorAll(".educationtile-tile")],frame=document.querySelector(".educationtile-board-frame");
+   const metrics=live.map(tile=>{
+    const rect=tile.getBoundingClientRect(),chain=[];let effectiveOpacity=1,visible=true;
+    for(let node=tile;node&&node!==document.body;node=node.parentElement){
+     const style=getComputedStyle(node);chain.push({className:typeof node.className==="string"?node.className:node.id,opacity:style.opacity,display:style.display,visibility:style.visibility});
+     if(style.display==="none"||style.visibility==="hidden")visible=false;
+     effectiveOpacity*=Number(style.opacity||1);
+    }
+    return {position:tile.dataset.position,width:rect.width,height:rect.height,effectiveOpacity,visible,chain};
+   });
+   const visible=live.length===9&&metrics.every(metric=>metric.visible&&metric.width>0&&metric.height>0&&metric.effectiveOpacity>.9);
+   window.__mobileEducationTileCloseSamples.push({
+    sameNodes:live.length===9&&live.every((tile,index)=>tile===window.__mobileEducationTileNodes[index]),
+    visible,
+    frameVisible:!!frame&&frame.getBoundingClientRect().width>0&&frame.getBoundingClientRect().height>0,
+    invalidMetrics:metrics.filter(metric=>!metric.visible||metric.width<=0||metric.height<=0||metric.effectiveOpacity<=.9)
+   });
+   requestAnimationFrame(sample);
+  };
+  requestAnimationFrame(sample);
+ });
+ await waitForAnswerReveal(page);
+ await page.evaluate(()=>{window.__mobileEducationTileCloseSampling=false;});
+ const mobileSamples=await page.evaluate(()=>({frameCount:window.__mobileEducationTileCloseSamples.length,invalidFrames:window.__mobileEducationTileCloseSamples.filter(frame=>!frame.sameNodes||!frame.visible||!frame.frameVisible)}));
+ expect(mobileSamples.frameCount).toBeGreaterThan(20);
+ expect(mobileSamples.invalidFrames).toEqual([]);
+ const mobileClose=await page.evaluate(()=>({
+   sameNodes:[...document.querySelectorAll(".educationtile-tile")].length===9&&[...document.querySelectorAll(".educationtile-tile")].every((tile,index)=>tile===window.__mobileEducationTileNodes[index]),
+   visible:[...document.querySelectorAll(".educationtile-tile")].every(tile=>{const rect=tile.getBoundingClientRect();let effectiveOpacity=1;for(let node=tile;node&&node!==document.body;node=node.parentElement){const style=getComputedStyle(node);if(style.display==="none"||style.visibility==="hidden")return false;effectiveOpacity*=Number(style.opacity||1);}return rect.width>0&&rect.height>0&&effectiveOpacity>.9;}),
+   boardWidth:document.querySelector(".educationtile-board-frame")?.getBoundingClientRect().width||0
+ }));
+ expect(mobileClose.sameNodes).toBe(true);
+ expect(mobileClose.visible).toBe(true);
+ expect(mobileClose.boardWidth).toBeGreaterThan(0);
 });
 
 

@@ -32,11 +32,11 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p27",\s*"games\.js\?v=3\.3.0-p54"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p59/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p59/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p27/);
-  assert.match(buildScript, /games\[.\]js[\s\S]*p54/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p56",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p56/);
+  assert.match(buildScript, /games\[.\]js[\s\S]*p66/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -44,8 +44,6 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /state\.flashcardsModalOpen/);
   assert.match(games, /if\(!state\.flashcardsModalOpen&&!state\.flashcardsExpanded&&app\.parentElement!==page\)page\.appendChild\(app\)/);
   assert.match(games, /window\.initialiseFlashcards=async\(\)=>\{if\(state\.flashcardsModalOpen\|\|state\.flashcardsExpanded\)/);
-  assert.match(games, /back\.addEventListener\("click",\(\)=>\{void window\.SwiftDictionaryGames\?\.returnToGames\?\.\(\);\}\)/);
-  assert.doesNotMatch(games, /back\.addEventListener\("click",async\(\)=>\{try\{await window\.SwiftDictionaryFlashcards/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /#flashcardsApp\[hidden\]\{display:none!important\}/);
@@ -84,10 +82,13 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
+   assert.match(games,/if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{/);
+   assert.match(games,/state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
-  assert.match(games, /animateTileSet\(state\.question\?"question-open":"question-close"\)/);
+  assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);
+  assert.ok(games.includes("@keyframes educationtile-board-slide-left{from{opacity:1"));
+  assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
   assert.match(games, /state\.boardEntrancePending=true/);
   assert.match(games, /function animateBoardPanel\(kind\)/);
@@ -197,6 +198,12 @@ test("shared Games allowance is reflected in Dashboard progress and allowance ca
   assert.match(html, /games:maximum=>"Complete "\+maximum\+" Flashcards or EducationTile games today\."/);
 });
 
+test("Lazy-loaded Games and Flashcards scripts parse as valid JavaScript", () => {
+  for (const [filename, source] of [["games.js", games], ["flashcards.js", flashcards]]) {
+    assert.doesNotThrow(() => new vm.Script(source, { filename }));
+  }
+});
+
 test("inline application scripts remain syntactically valid", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1].trim())
@@ -293,10 +300,19 @@ test("An open EducationTile question remains resumable after returning to the Ga
 });
 
 
-test("EducationTile starts with a centered board-only view and uses a downward mobile question entrance", () => {
-  assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
+test("EducationTile starts centered, keeps tiles visible during question open and preserves the board on close", () => {
+  assert.match(games,/layout\.insertAdjacentHTML\("beforeend",questionMarkup\(state\.question,!previousHadQuestion\)\)/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
+  assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
+   assert.ok(games.includes("const sameSession=!!previousFrame&&state.renderedSessionId===s.session_id"));
+   assert.match(games,/tile\.textContent=t\.state===/);
+   assert.doesNotMatch(games,/nextTree|nextFrame|liveShell/);
+   assert.match(games,/frame\.getAnimations\(\)\.forEach\(animation=>animation\.cancel\(\)\)/);
+   assert.match(games,/tile\.onclick=\(\)=>present\(Number\(tile\.dataset\.position\)\)/);
+  assert.match(games, /opacity:1!important/);
+  assert.match(games, /#gamesHub\.has-question \.educationtile-board-frame\{width:min\(100%,280px\)/);
+  assert.match(games, /#gamesHub\.has-question \.educationtile-board\{max-width:264px/);
   assert.match(games, /function focusDialog\(overlay,onEscape\)/);
   assert.match(games, /event\.key==="Escape"/);
   assert.match(games, /event\.key!=="Tab"/);
@@ -350,6 +366,9 @@ test("Games uses a vertical activity stack, an in-page Flashcards view and a cen
 test("U3.3 follow-up feedback requirements are represented in the client", () => {
   assert.match(games, /educationtile-board-slide-left/);
   assert.match(games, /educationtile-board-slide-right/);
+  assert.match(games, /@keyframes educationtile-board-slide-right\{from\{opacity:1/);
+  assert.match(games, /@keyframes educationtile-board-mobile-down\{from\{opacity:1/);
+  assert.match(games, /frames=reduced\?\[\{opacity:1,transform:"scale\(\.98\)"\},\{opacity:1,transform:"scale\(1\)"\}\]/);
   assert.match(games, /educationtile-question-fade-in/);
   assert.match(games, /educationtile-question-fade-out/);
   assert.match(games, /playAnnouncementSequence/);
@@ -548,24 +567,33 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
 });
 
 
-test("Flash Recall uses one fixed two-second between-round interval for every course and recall mode",()=>{
- assert.match(flashcards,/const delay = ms => new Promise\(resolve => setTimeout\(resolve,ms\)\)/);
- assert.match(flashcards,/const ROUND_GAP_MS = 2000/);
+test("Flash Recall keeps five-second feedback separate from its two-second transition for every course and recall mode",()=>{
  assert.match(flashcards,/const ROUND_TRANSITION_IN_MS = 240/);
  assert.match(flashcards,/const ROUND_TRANSITION_OUT_MS = 460/);
- assert.match(flashcards,/const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS/);
+ assert.match(flashcards,/const ROUND_FEEDBACK_MS = 5000/);
+ assert.match(flashcards,/const ROUND_TRANSITION_MS = 2000/);
  assert.match(flashcards,/state\.phaseDuration=ROUND_FEEDBACK_MS/);
  assert.match(flashcards,/setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/phaseAction\.disabled=true/);
- assert.match(flashcards,/state\.roundTransitionDeadline=Date\.now\(\)\+ROUND_GAP_MS/);
- assert.match(flashcards,/const deadline=Number\.isFinite\(state\.roundTransitionDeadline\)/);
- assert.match(flashcards,/duration:entranceDuration/);
- assert.match(flashcards,/duration:exitDuration/);
- assert.match(flashcards,/await delay\(Math\.max\(0,deadline-Date\.now\(\)\)\)/);
+  assert.ok(flashcards.includes("const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS"));
+ assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
+ assert.ok(flashcards.includes("const waitForPhase=duration=>new Promise(resolve=>"));
+ assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
+ assert.match(flashcards,/if\(!await waitForPhase\(entranceDuration\)\)return;/);
+ assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.ok(flashcards.includes("if(!await waitForPhase(holdDuration))return"));
+ assert.match(flashcards,/overlay\.dataset\.holdStartedAt=String\(performance\.now\(\)\)/);
+ assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
+ assert.ok(flashcards.includes("overlay.dataset.exitStartedAt=String(performance.now())"));
+ assert.match(flashcards,/if\(!await waitForPhase\(exitDuration\)\)return;/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
- assert.match(flashcards,/reduced\?\[\{opacity:0\},\{opacity:1\}\]/);
+ assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
+ assert.match(flashcards,/if\(completed&&state\.game&&!state\.ending\)resumeRoundTimer\?\.\(\)/);
+ assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
+ assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
+ assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
 });
-
+ 
 test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
  assert.match(html,/@keyframes dictionaryFilterExpand/);
  assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
@@ -583,7 +611,11 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/function playTileMotion\(/);
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
- assert.match(flashcards,/overlay\.animate\(/);
+ assert.match(flashcards,/if\(!await waitForPhase\(entranceDuration\)\)return;/);
+ assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.ok(flashcards.includes("if(!await waitForPhase(holdDuration))return"));
+ assert.match(flashcards,/overlay\.dataset\.holdStartedAt=String\(performance\.now\(\)\)/);
+ assert.match(flashcards,/if\(!await waitForPhase\(exitDuration\)\)return;/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
 });

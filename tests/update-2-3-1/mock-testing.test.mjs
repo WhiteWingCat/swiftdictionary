@@ -604,25 +604,27 @@ test("Flash Recall validates distinct choices before creating a server session a
 });
 
 test("Flash Recall filters out targets that cannot produce four distinct choices in every mode",()=>{
-  const start=flashcardsSource.indexOf("  function makeRound(deck){");
+  const start=flashcardsSource.indexOf("  function buildRoundPools(deck){");
   const end=flashcardsSource.indexOf("\n  function durationLabel",start);
-  assert.ok(start>=0&&end>start,"Flashcards must expose a round builder");
+  assert.ok(start>=0&&end>start,"Flashcards must expose its cached round-pool builder");
   const source=flashcardsSource.slice(start,end);
-  assert.match(source,/const viable=targets\.filter\(target=>/,
+  assert.ok(source.includes("const viable=targets.filter(target=>"),
     "Each target must be checked before it can be selected");
-  assert.match(source,/return d\.size>=3/,
+  assert.ok(source.includes("return optionIndex.size-(optionIndex.has(key)?1:0)>=3"),
     "Only targets with three distinct distractors may be used");
-  assert.match(source,/if\(!pools\.length\)throw new Error/,
+  assert.ok(source.includes("if(!pools.length)throw new Error"),
     "A deck with no viable target must fail before the game session starts");
-  assert.match(source,/const freshPools=pools\.filter\(pool=>pool\.fresh\.length\)/,
-    "Mixed Recall must choose a mode that still has unused question targets before repeating a question");
-  assert.match(source,/if\(!freshPools\.length\)return null/,
+  assert.ok(source.includes("const freshPools=poolCache.pools.filter(pool=>"),
+    "Mixed Recall must select from the cached per-mode candidate pools");
+  assert.ok(source.includes("while(pool.cursor<pool.candidates.length&&state.usedQuestionKeys.has(questionKey(pool.candidates[pool.cursor])))pool.cursor++"),
+    "Mixed Recall must skip targets already used by another mode");
+  assert.ok(source.includes("if(!freshPools.length)return null"),
     "The game must stop presenting questions rather than recycle a previously seen target");
-  assert.doesNotMatch(source,/usedQuestionKeys\.clear\(\)/,
+  assert.ok(!source.includes("usedQuestionKeys.clear()"),
     "The used-question set must never be reset mid-game when the deck is exhausted");
-  assert.match(source,/const chosenPool=freshPools\[Math\.floor\(Math\.random\(\)\*freshPools\.length\)\]/,
+  assert.ok(source.includes("const chosenPool=freshPools[Math.floor(Math.random()*freshPools.length)]"),
     "Gameplay must select only from validated targets that have not already appeared in this challenge");
-  assert.match(source,/state\.usedQuestionKeys\.add\(questionKey\(target\)\)/,
+  assert.ok(source.includes("state.usedQuestionKeys.add(questionKey(target))"),
     "Each selected question must be recorded to prevent repetition for the entire challenge");
   const showStart=flashcardsSource.indexOf("  async function showMemory(){");
   const showEnd=flashcardsSource.indexOf("function showAnswers()",showStart);
@@ -630,27 +632,27 @@ test("Flash Recall filters out targets that cannot produce four distinct choices
   assert.ok(show.includes("if(!state.round)")&&show.includes('state.phase="exhausted"'),
     "When unique cards are exhausted, gameplay must wait for the challenge timer instead of repeating a question");
 });
-
 test("Flash Recall never repeats a target within one challenge, even after exhausting a small deck",()=>{
-  const start=flashcardsSource.indexOf("  function makeRound(deck){");
+  const start=flashcardsSource.indexOf("  function buildRoundPools(deck){");
   const end=flashcardsSource.indexOf("  function durationLabel",start);
-  assert.ok(start>=0&&end>start,"Flashcards must expose its round builder");
+  assert.ok(start>=0&&end>start,"Flashcards must expose its cached round builder");
   const roundSource=flashcardsSource.slice(start,end);
   const context=vm.createContext({
-    state:{mode:"mixed",weakOnly:false,weakKeys:new Set(),usedQuestionKeys:new Set(),game:{learningLanguage:"en"}},
-    course:"en",
+    state:{mode:"mixed",weakOnly:false,weakKeys:new Set(),usedQuestionKeys:new Set(),game:{learningLanguage:"en",translationLanguage:"en"}},
+    roundPoolCache:null,
+    course:"en",translationLanguage:"en",
     cardKey:card=>"dict:"+String(card.word).toLowerCase(),
     questionKey:card=>String(card.word||card.dictionary_word||card.front_text||"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase(),
     translationFor:card=>card.definitionZh||card.definition,
     uiText:english=>english
   });
   const blankStart=flashcardsSource.indexOf("  function blankAllOccurrences(");
-  const blankEnd=flashcardsSource.indexOf("\n  function makeRound",blankStart);
+  const blankEnd=flashcardsSource.indexOf("\n  function buildRoundPools",blankStart);
   assert.ok(blankStart>=0&&blankEnd>blankStart,"Flashcards must expose its real sentence-cloze helper");
   context.blankAllOccurrences=vm.runInContext("("+flashcardsSource.slice(blankStart,blankEnd).trim()+")",context);
   assert.equal(context.blankAllOccurrences("I can learn apple and apple today.","apple"),"I can learn _____ and _____ today.");
   assert.equal(context.blankAllOccurrences("我喜欢苹果和苹果。","苹果",true),"我喜欢_____和_____。");
-  const makeRound=vm.runInContext("("+roundSource+")",context);
+  const makeRound=vm.runInContext("(()=>{"+roundSource+";return makeRound;})()",context);
   const deck=["apple","bridge","curious","discover","good morning","station","APPLE","good  morning"].map((word,index)=>({
     word,definition:"English meaning "+index,definitionZh:"中文释义 "+index,
     examples:["I "+word+" every day."]
@@ -665,7 +667,6 @@ test("Flash Recall never repeats a target within one challenge, even after exhau
   assert.equal(seen.size,6,"Case and repeated whitespace variants must collapse to the same question.");
   assert.equal(makeRound(deck),null,"After all unique targets are used, no repeated question should be returned");
 });
-
 test("Flashcards supports Chinese-course banks and resets collection selection after deletion",()=>{
   assert.match(flashcardsSource,/function words\(language=state\.game\?\.learningLanguage\|\|course\)/,
     "Flashcards must select its dictionary bank from the active learning language");
@@ -720,26 +721,26 @@ test("Mock Quiz supports Chinese knowledge and English-gated translation banks",
 
 
 test("Chinese Mixed Recall includes Translation Recall and rejects answer-revealing Chinese cues",()=>{
-  const start=flashcardsSource.indexOf("function makeRound(deck){");
+  const start=flashcardsSource.indexOf("function buildRoundPools(deck){");
   const end=flashcardsSource.indexOf("function durationLabel",start);
-  assert.ok(start>=0&&end>start,"Flashcards must expose its round builder");
+  assert.ok(start>=0&&end>start,"Flashcards must expose its cached round builder");
   const roundSource=flashcardsSource.slice(start,end);
   const context=vm.createContext({
     state:{mode:"mixed",weakOnly:false,weakKeys:new Set(),usedQuestionKeys:new Set(),game:{learningLanguage:"zh",translationLanguage:"en"}},
+    roundPoolCache:null,
     course:"zh",translationLanguage:"en",
     cardKey:card=>"dict:zh:"+String(card.word).toLowerCase(),
     questionKey:card=>String(card.word||"").normalize("NFKC").trim().toLowerCase(),
     translationFor:card=>card.translationEn||"",
     uiText:english=>english
   });
-  const makeRound=vm.runInContext("("+roundSource+")",context);
+  const makeRound=vm.runInContext("(()=>{"+roundSource+";return makeRound;})()",context);
   const deck=["苹果","香蕉","橘子","葡萄","西瓜"].map((word,index)=>({
     word,pinyin:"pinyin"+index,translationEn:"English cue "+index,translationZh:"",translationLanguages:["en","zh"],
     definitionCueZh:"中文描述"+index,definitionZh:"中文描述"+index,
     examples:["我喜欢"+word+"。"],availableModes:["translation"]
   }));
-  const round=makeRound(deck);
-  assert.equal(round.mode,"translation","Chinese Mixed Recall must sample Translation Recall when it is available");
+  const round=makeRound(deck);  assert.equal(round.mode,"translation","Chinese Mixed Recall must sample Translation Recall when it is available");
   assert.equal(round.memory,round.target.translationEn,"English-selected Translation Recall must use a direct English equivalent");
 
   context.state.game.translationLanguage="zh";

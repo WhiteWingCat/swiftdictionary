@@ -19,12 +19,12 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   // Mode-specific start windows and minimum caps. Both windows reduce by 0.2s per completed round.
   const REDUCTION_STEP = 0.2;
-  // Feedback plus the transition overlay form one consistent two-second round gap.
-  const ROUND_GAP_MS = 2000;
+  // Keep the five-second answer feedback fully visible, then run a separate two-second transition.
+  const ROUND_FEEDBACK_MS = 5000;
+  const ROUND_TRANSITION_MS = 2000;
   const ROUND_TRANSITION_IN_MS = 240;
   const ROUND_TRANSITION_OUT_MS = 460;
-  const ROUND_FEEDBACK_MS = ROUND_GAP_MS - ROUND_TRANSITION_IN_MS - ROUND_TRANSITION_OUT_MS;
-  const timing = {
+    const timing = {
     word:{beginner:{memory:5,answer:12,memoryFloor:3,answerFloor:9},intermediate:{memory:5,answer:10,memoryFloor:2,answerFloor:7},advanced:{memory:3,answer:9,memoryFloor:1,answerFloor:5}},
     translation:{beginner:{memory:6,answer:5,memoryFloor:4,answerFloor:3},intermediate:{memory:5,answer:4,memoryFloor:3,answerFloor:3},advanced:{memory:4,answer:4,memoryFloor:2,answerFloor:3}},
     definition:{beginner:{memory:6,answer:5,memoryFloor:4,answerFloor:3},intermediate:{memory:5,answer:4,memoryFloor:3,answerFloor:3},advanced:{memory:4,answer:4,memoryFloor:2,answerFloor:3}},
@@ -64,7 +64,7 @@
   const state = {
     ready:false,loading:false,starting:false,finishing:false,ending:false,duration:60,roundRecorded:false,usedQuestionKeys:new Set(),reviewSession:null,data:{collections:[],cards:[],mastery:[],history:[]},
     collectionId:"all",cardSet:"all",mode:"word",difficulty:"beginner",game:null,gameTimer:null,phaseTimer:null,reviewMode:"word",reviewSelected:null,reviewListLimit:40,lastResult:null,historyPage:0,
-    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,
+    phase:"idle",round:null,roundIndex:0,results:[],memory:5,answer:12,phaseEnds:0,roundTransitionDeadline:null,roundTransitionAnimation:null,roundTransitionTimer:null,roundTransitionCancel:null,feedbackStartedAt:0,
     selectedWord:null,notice:"",saving:false,weakOnly:false,weakKeys:new Set(),allowanceToastDay:null,
   };
   let malayGlossLookupCache=null;
@@ -77,6 +77,9 @@
   // English/Chinese dictionaries.
   const flashcardSupportLookupCache=new Map();
   const flashcardCorrectionSetCache=new Map();
+  // Cache immutable candidate pools for the active session; only shuffled cursors
+  // and the used-question set change between rounds.
+  let roundPoolCache=null;
   function flashcardSupportLookup(language){
     if(!flashcardSupportLookupCache.has(language)){
       const source=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.flashcards?.[language]||{};
@@ -536,7 +539,7 @@
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(1.55rem,3vw,2rem);line-height:1.18}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-game-mode-heading p{margin:0;color:#ead7f0;font-size:.98rem;line-height:1.6}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#a855a855,transparent 48%),linear-gradient(145deg,#24142fef,#17142df5);backdrop-filter:blur(10px);pointer-events:none}
-      :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
+            :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition span{font-size:.78rem;font-weight:900;letter-spacing:.2em;color:#f9a8d4;text-transform:uppercase}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-round-transition strong{font-size:clamp(2rem,6vw,3.5rem);font-weight:950;color:#fff;text-shadow:0 5px 20px #0008}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button,#flashcardsBackToGames{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:11px 24px;border:1px solid #f0a4d2;border-radius:999px;background:linear-gradient(115deg,#a83279,#6336a5);color:#fff;font-weight:850;box-shadow:0 5px 0 #3b1c58,0 10px 20px #0005;transition:transform .18s,filter .18s,box-shadow .18s}
       :is(#flashcardsPage,.games-flashcards-dialog) .flash-leave-button:hover,#flashcardsBackToGames:hover{transform:translateY(-2px);filter:brightness(1.15)}
@@ -557,7 +560,7 @@
     `;
     node.textContent += `
       @media(prefers-reduced-motion:reduce){
-        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+        .flash-overlay-root *, :is(#flashcardsPage,.games-flashcards-dialog) *, .flash-times-up-backdrop, .flash-times-up-backdrop *{animation-duration:.16s!important;transition-duration:.16s!important;scroll-behavior:auto!important}
       }
     `;
     document.head.appendChild(node);
@@ -671,7 +674,7 @@
     const collapsed=blanked.replace(/(?:_____){2,}/g,"_____");
     return collapsed===source?source+" _____":collapsed;
   }
-  function makeRound(deck){
+  function buildRoundPools(deck){
     const chinese=(state.game?.learningLanguage||course)==="zh";
     const normalize=v=>String(v||"").normalize("NFKC").replace(/[\s\p{P}\p{S}]+/gu,"").toLocaleLowerCase();
     const cueFor=(w,mode)=>{
@@ -689,9 +692,6 @@
     const supportsMode=(w,mode)=>{
       if(!chinese){
         const language=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
-        // Malay Sentence Recall must only select cards that have a sentence-level
-        // Malay translation. A headword/definition translation is not a substitute
-        // for translating the example sentence shown to the learner.
         if(mode==="sentence"&&language==="ms")return !!(w.exampleMsReviewed&&w.exampleMs&&cueFor(w,mode));
         return true;
       }
@@ -712,10 +712,6 @@
         return true;
       }
       if(mode==="sentence"&&(state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en"))==="ms"){
-        // Chinese catalogue records historically listed only word/translation
-        // modes even when they contained a source sentence. Permit Sentence
-        // Recall only when a manually corrected Malay sentence is present;
-        // never promote generated, unreviewed example translations.
         return !!(w.exampleMsReviewed&&w.exampleMs&&cueFor(w,mode));
       }
       return !Array.isArray(w.availableModes)||w.availableModes.includes(mode);
@@ -727,7 +723,10 @@
         const hasSupport=w.card_type==="custom"?!!(w.translation_text||w.back_text):!!translationFor(w);
         if(!hasSupport)return false;
       }
-      const key=questionKey(w);if(!key||seenCards.has(key))return false;seenCards.add(key);return true;
+      const key=questionKey(w);
+      if(!key||seenCards.has(key))return false;
+      seenCards.add(key);
+      return true;
     });
     const targets=state.weakOnly?available.filter(w=>!w._flashDistractor&&state.weakKeys.has(cardKey(w))):available.filter(w=>!w._flashDistractor);
     if(!targets.length)throw new Error("There are no cards available for this recall mode.");
@@ -735,20 +734,47 @@
     const pools=modes.map(mode=>{
       const modeCards=available.filter(card=>supportsMode(card,mode));
       const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
+      const optionIndex=new Map();
+      for(const card of modeCards){
+        const key=normalize(optionValue(card));
+        if(key&&!optionIndex.has(key))optionIndex.set(key,card);
+      }
       const viable=targets.filter(target=>{
         if(!supportsMode(target,mode)||!cueFor(target,mode))return false;
-        const correct=optionValue(target),key=normalize(correct),d=new Set();
-        for(const c of modeCards){if(c===target)continue;const v=optionValue(c),k=normalize(v);if(k&&k!==key)d.add(k);}
-        return d.size>=3;
+        const key=normalize(optionValue(target));
+        return optionIndex.size-(optionIndex.has(key)?1:0)>=3;
       });
-      return {mode,viable,fresh:viable.filter(item=>!state.usedQuestionKeys.has(questionKey(item))),modeCards};
-    }).filter(pool=>pool.viable.length);
+      if(!viable.length)return null;
+      for(let i=viable.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [viable[i],viable[j]]=[viable[j],viable[i]];
+      }
+      const optionEntries=[...optionIndex.entries()];
+      const optionPositions=new Map(optionEntries.map(([key],index)=>[key,index]));
+      return {mode,candidates:viable,cursor:0,optionEntries,optionPositions};
+    }).filter(Boolean);
     if(!pools.length)throw new Error("This card set does not contain four distinct choices for the selected recall mode.");
-    const freshPools=pools.filter(pool=>pool.fresh.length);
+    return {deck,learningLanguage:state.game?.learningLanguage||course,
+      translationLanguage:state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en"),
+      mode:state.mode,weakOnly:state.weakOnly,weakKeys:state.weakKeys,pools,chinese,normalize,
+      optionValueForMode:mode=>chinese&&mode==="word"?w=>w.pinyin:mode==="word"?w=>translationFor(w):w=>w.word};
+  }
+  function makeRound(deck){
+    const learningLanguage=state.game?.learningLanguage||course;
+    const activeTranslation=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
+    const cache=roundPoolCache;
+    if(!cache||cache.deck!==deck||cache.learningLanguage!==learningLanguage||cache.translationLanguage!==activeTranslation||cache.mode!==state.mode||cache.weakOnly!==state.weakOnly||cache.weakKeys!==state.weakKeys){
+      roundPoolCache=buildRoundPools(deck);
+    }
+    const poolCache=roundPoolCache,{chinese,normalize,cueFor}=poolCache;
+    const freshPools=poolCache.pools.filter(pool=>{
+      while(pool.cursor<pool.candidates.length&&state.usedQuestionKeys.has(questionKey(pool.candidates[pool.cursor])))pool.cursor++;
+      return pool.cursor<pool.candidates.length;
+    });
     if(!freshPools.length)return null;
     const chosenPool=freshPools[Math.floor(Math.random()*freshPools.length)];
-    const mode=chosenPool.mode,target=chosenPool.fresh[Math.floor(Math.random()*chosenPool.fresh.length)];
-    const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
+    const mode=chosenPool.mode,target=chosenPool.candidates[chosenPool.cursor++];
+    const optionValue=poolCache.optionValueForMode(mode);
     state.usedQuestionKeys.add(questionKey(target));
     let memory="",prompt="",correct="";
     if(chinese&&mode==="word"){
@@ -770,12 +796,23 @@
       memory=blankAllOccurrences(sentence,target.word,chinese);
       prompt=uiText("Which word completes the sentence?","哪个单词最适合填入句子？");correct=target.word;
     }
-    const distinct=new Map();
-    for(const c of chosenPool.modeCards){if(c===target)continue;const value=optionValue(c),k=normalize(value);if(k&&k!==normalize(optionValue(target))&&!distinct.has(k))distinct.set(k,c);}
-    const distractors=[...distinct.values()];
-    for(let i=distractors.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[distractors[i],distractors[j]]=[distractors[j],distractors[i]];}
-    const chosen=[target,...distractors.slice(0,3)];
-    for(let i=chosen.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chosen[i],chosen[j]]=[chosen[j],chosen[i]];}
+    const targetOptionKey=normalize(optionValue(target));
+    const targetPosition=chosenPool.optionPositions.get(targetOptionKey);
+    const optionEntries=chosenPool.optionEntries;
+    const distractorCount=optionEntries.length-1;
+    const selectedIndices=new Set(),distractors=[];
+    while(selectedIndices.size<3){
+      const pick=Math.floor(Math.random()*distractorCount);
+      const index=pick>=targetPosition?pick+1:pick;
+      if(selectedIndices.has(index))continue;
+      selectedIndices.add(index);
+      distractors.push(optionEntries[index][1]);
+    }
+    const chosen=[target,...distractors];
+    for(let i=chosen.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [chosen[i],chosen[j]]=[chosen[j],chosen[i]];
+    }
     const options=chosen.map(optionValue),correctIndex=options.findIndex(v=>normalize(v)===normalize(correct));
     if(correctIndex<0)return null;
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
@@ -783,7 +820,15 @@
     return {target,mode,memory,prompt,correct,options,optionCards:chosen,correctIndex,translationHint};
   }
   function durationLabel(n){return Number(n.toFixed(1))+"s";}
-  function clearTimers(){clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);state.gameTimer=null;state.phaseTimer=null;}
+  function clearTimers(){
+    clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);
+    state.gameTimer=null;state.phaseTimer=null;
+    roundPoolCache=null;
+    state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;
+    const cancelRoundTransition=state.roundTransitionCancel;
+    state.roundTransitionCancel=null;
+    cancelRoundTransition?.();
+  }
   function renderGame(mount){
     const duration=state.game.durationSeconds||state.duration||60;
     const elapsed=Math.max(0,duration-(Date.now()-state.game.startedAt)/1000),remain=Math.max(0,duration-elapsed),round=state.round;
@@ -835,27 +880,125 @@
     hint.replaceChildren(label,document.createTextNode(text));
   }
   async function playRoundTransition(updateRound){
-    const game=root.querySelector(".flash-game");if(!game){updateRound();state.roundTransitionDeadline=null;return;}
-    const deadline=Number.isFinite(state.roundTransitionDeadline)?state.roundTransitionDeadline:Date.now()+ROUND_GAP_MS;
-    const overlay=document.createElement("div");overlay.className="flash-round-transition";
-    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";game.appendChild(overlay);
+    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
+    if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
+    const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS;
+    state.roundTransitionDeadline=deadline;
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
+    const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
+    const exitDuration=reduced?160:ROUND_TRANSITION_OUT_MS;
+    const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration);
+    const overlay=document.createElement("div");
+    overlay.className="flash-round-transition";
+    overlay.dataset.startedAt=String(startedAt);
+    overlay.dataset.feedbackStartedAt=String(state.feedbackStartedAt||startedAt);
+    overlay.dataset.enterDuration=String(entranceDuration);
+    overlay.dataset.holdDuration=String(holdDuration);
+    overlay.dataset.exitDuration=String(exitDuration);
+    overlay.dataset.phase="entering";
+    overlay.dataset.phaseStartedAt=String(startedAt);
+    overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
+
+    let cancelled=false,completed=false,activePhaseCancel=null;
+    const cancel=()=>{
+      if(cancelled)return;
+      cancelled=true;
+      overlay.dataset.cancelledAt=String(performance.now());
+      overlay.dataset.cancelledPhase=overlay.dataset.phase||"unknown";
+      const cancelPhase=activePhaseCancel;
+      activePhaseCancel=null;
+      cancelPhase?.();
+    };
+    state.roundTransitionCancel=cancel;
+
+    // Each awaited phase owns its own timer closure and cancellation callback.
+    // No timer handle is shared between phases or with the game/feedback clocks.
+    const waitForPhase=duration=>new Promise(resolve=>{
+      let settled=false,timerId=null;
+      const phase=overlay.dataset.phase||"unknown";
+      const finish=success=>{
+        if(settled)return;
+        settled=true;
+        if(timerId!==null){window.clearTimeout(timerId);timerId=null;}
+        if(activePhaseCancel===cancelPhase)activePhaseCancel=null;
+        overlay.dataset.lastPhaseFinished=phase;
+        overlay.dataset.lastPhaseResult=success&&!cancelled?"completed":"cancelled";
+        overlay.dataset.lastPhaseFinishedAt=String(performance.now());
+        resolve(!!success&&!cancelled);
+      };
+      const cancelPhase=()=>finish(false);
+      activePhaseCancel=cancelPhase;
+      if(cancelled){finish(false);return;}
+      if(duration<=0){finish(true);return;}
+      overlay.dataset.phaseTimerPhase=phase;
+      overlay.dataset.phaseTimerDuration=String(duration);
+      overlay.dataset.phaseTimerScheduledAt=String(performance.now());
+      timerId=window.setTimeout(()=>{
+        overlay.dataset.phaseTimerFiredAt=String(performance.now());
+        overlay.dataset.phaseTimerFiredPhase=phase;
+        finish(true);
+      },duration);
+      overlay.dataset.phaseTimerId=String(timerId);
+    });
+    const setTransition=(duration,easing)=>{
+      const opacity="opacity "+duration+"ms "+easing;
+      overlay.style.transition=reduced?opacity:opacity+", transform "+duration+"ms "+easing+", filter "+duration+"ms "+easing;
+      void overlay.offsetWidth;
+    };
+
+    let resumeRoundTimer=null;
     try{
-      const entranceDuration=Math.min(ROUND_TRANSITION_IN_MS,Math.max(0,deadline-Date.now()));
-      if(typeof overlay.animate==="function"&&entranceDuration>0){const entrance=overlay.animate(reduced?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:entranceDuration,easing:"cubic-bezier(.16,1,.3,1)",fill:"both"});entrance.finished.catch(()=>{});}
-      await delay(Math.max(0,deadline-Date.now())>0?Math.min(entranceDuration,Math.max(0,deadline-Date.now())):0);
-      if(!state.game||state.ending)return;updateRound();
-      const exitDuration=Math.min(ROUND_TRANSITION_OUT_MS,Math.max(0,deadline-Date.now()));
-      if(typeof overlay.animate==="function"&&exitDuration>0){const exit=overlay.animate(reduced?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.96)",filter:"blur(5px)"}],{duration:exitDuration,easing:"cubic-bezier(.4,0,.8,.4)",fill:"both"});exit.finished.catch(()=>{});}
-      await delay(Math.max(0,deadline-Date.now()));
+      overlay.style.opacity="0";
+      if(!reduced){overlay.style.transform="scale(1.035)";overlay.style.filter="blur(7px)";}
+      overlay.style.transition="none";
+      game.appendChild(overlay);
+      void overlay.offsetWidth;
+      setTransition(entranceDuration,"cubic-bezier(.16,1,.3,1)");
+      overlay.style.opacity="1";
+      if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
+      if(!await waitForPhase(entranceDuration))return;
+      if(!state.game||state.ending)return;
+
+      overlay.style.transition="none";
+      overlay.style.opacity="1";
+      if(!reduced){overlay.style.transform="scale(1)";overlay.style.filter="blur(0)";}
+      overlay.dataset.phase="holding";
+      overlay.dataset.holdStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
+      if(!await waitForPhase(holdDuration))return;
+      if(!state.game||state.ending)return;
+
+      // Prepare and paint the next question while the opaque transition still
+      // covers the game. The memory clock starts only after the exit completes.
+      resumeRoundTimer=updateRound({deferTimer:true});
+      // Commit the prepared question under the opaque overlay before revealing it.
+      if(document.visibilityState!=="hidden"&&typeof window.requestAnimationFrame==="function"){
+        await new Promise(resolve=>window.requestAnimationFrame(()=>window.requestAnimationFrame(resolve)));
+      }
+      overlay.dataset.roundPreparedAt=String(performance.now());
+      if(cancelled||!state.game||state.ending)return;
+
+      overlay.dataset.phase="exiting";
+      overlay.dataset.exitStartedAt=String(performance.now());
+      overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
+      setTransition(exitDuration,"cubic-bezier(.4,0,.8,.4)");
+      overlay.style.opacity="0";
+      if(!reduced){overlay.style.transform="scale(.96)";overlay.style.filter="blur(0)";}
+      if(!await waitForPhase(exitDuration))return;
+      completed=true;
+      overlay.dataset.completedAt=String(performance.now());
     }finally{
+      if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
+      cancel();
+      overlay.dataset.removedAt=String(performance.now());
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
+    if(completed&&state.game&&!state.ending)resumeRoundTimer?.();
   }
   async function showMemory(){
-    if(!state.game)return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
-    const prepareRound=()=>{
+    if(!state.game||(state.phase!=="idle"&&state.phase!=="feedback"))return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
+    const prepareRound=({deferTimer=false}={})=>{
       try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
       updateTranslationHint();
       const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
@@ -864,12 +1007,19 @@
       if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
       const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
       if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
-      if(question)question.textContent=state.round.prompt;state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+      if(question)question.textContent=state.round.prompt;
+      const resumeMemoryTimer=()=>{
+        if(!state.game||state.phase!=="memory")return;
+        clearTimeout(state.phaseTimer);
+        state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+      };
+      if(deferTimer)return resumeMemoryTimer;
+      resumeMemoryTimer();
     };
-    if(state.results.length>0){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
+    if(state.phase==="feedback"){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
   function showAnswers(){
-    if(!state.game)return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
+    if(!state.game||state.phase!=="memory")return;clearTimeout(state.phaseTimer);state.phaseTimer=null;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
     state.phase="answer";state.phaseStartedAt=Date.now();state.phaseDuration=state.answer*1000;
     const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
     const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=true;phaseAction.disabled=true;}
@@ -908,8 +1058,7 @@
     const limits=timingFor(state.mode,state.difficulty);
     state.memory=Math.max(limits.memoryFloor,Number((state.memory-REDUCTION_STEP).toFixed(2)));
     state.answer=Math.max(limits.answerFloor,Number((state.answer-REDUCTION_STEP).toFixed(2)));
-    state.roundTransitionDeadline=Date.now()+ROUND_GAP_MS;
-    state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;
+        state.phase="feedback";state.phaseStartedAt=Date.now();state.phaseDuration=ROUND_FEEDBACK_MS;state.feedbackStartedAt=performance.now();
     const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=true;phaseAction.textContent=uiText("Next round…","下一轮…");}
     const memory=$("#flashMemory"),overlay=$("#flashMemoryOverlay"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion");
     if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;
@@ -946,8 +1095,12 @@
       // behind a session that can only fail after the game has started.
       state.deck=deck;
       state.usedQuestionKeys.clear();
+      roundPoolCache=null;
       if(!makeRound(deck))throw new Error("This card set has no unused questions available. Choose another card set and try again.");
       state.usedQuestionKeys.clear();
+      // Keep the preflight-built immutable pools and rewind their cursors; the
+      // server session snapshot will trigger a rebuild only if its language pair differs.
+      roundPoolCache?.pools.forEach(pool=>pool.cursor=0);
       state.round=null;state.phase="idle";state.phaseEnds=0;state.ending=false;
       const {data,error}=await supabaseClient.rpc("start_my_flashcard_game",{p_mode:state.mode,p_difficulty:state.difficulty,p_duration_seconds:state.duration});
       if(error)throw error;

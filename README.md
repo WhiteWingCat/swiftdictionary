@@ -1,5 +1,15 @@
 # SwiftDictionary Update 3.2.1 — Page Lifecycle and Loading Experience
 
+## Update 3.3.1 — Cross-device visual and animation reliability (in progress)
+
+- The current branch reconstructs the EducationTile `renderGame()` path so the live board frame, grid and nine tile buttons remain mounted across same-session question renders. Question open/close changes the layout without replacing the board or replaying tile entrance motion.
+- Flashcards Recall preserves a separate 5,000 ms answer-feedback period, followed by a 2,000 ms transition: normal motion 240 ms entrance + 1,300 ms opaque hold + 460 ms exit; reduced motion 160 ms opacity entrance + 1,680 ms hold + 160 ms opacity exit. The current implementation uses one owned timeout per phase and CSS transitions for visual interpolation; ending/leaving the game cancels the active phase.
+- Follow-up performance patch: Flashcards runtime cache revision `3.2.1-p56` prebuilds/shuffles eligible round pools once per session, advances candidate cursors between rounds, samples three distractors without rescanning the entire answer pool, and waits for the next question to paint under the opaque transition before revealing it. The 5-second feedback and 2-second transition contract is unchanged.
+- Local validation for the follow-up: Node syntax checks passed for the reconstructed round-builder/transition code; isolated English single-mode and mixed-mode simulations passed 12/12 and 30/30 unique rounds with four distinct choices and correct answers; a synthetic 5,000-card Node microbenchmark measured a 19.74 ms initial pool build and 0.003 ms median subsequent selection. These are algorithm-level checks, not browser/device measurements.
+- First current-head CI exposed stale p55 expectations in the Cloudflare routing guard and account-deletion static test, plus a retired transition-source assertion. Those were aligned to p56/the current lifecycle. The legacy Mock Testing tests that extracted only `makeRound()` were also updated to evaluate `buildRoundPools()` and `makeRound()` together with a session cache fixture. The cache is released by the existing game timer cleanup path on completion/abandon.
+- Latest feature head `a0785628a5ca8cb8caf0f2ab2389c49f93463393` has a successful Cloudflare Pages preview deployment: https://cfbc6b77.swiftdictionary.pages.dev . Current-head GitHub workflows have been triggered but are still queued/in progress; do not treat the preview deployment as a browser-test pass.
+- Latest verified browser evidence before the current correction: architecture/content regression and Cloudflare build-routing passed on `c52ef059a76145862e5c79f3e5abb4dc68005df5`, but its full Chromium run failed (136 passed, 26 skipped, 5 failed). The failures included the compact mobile board width and Recall transition phase completion. The current branch contains focused corrections and refreshed regression coverage; new current-head CI is running. No fix, cross-device pass, or fixed preview is claimed until those runs pass and logs are inspected.
+- PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
 ## Update 3.3 — EducationTile Games (2026-12-04)
 
 - EducationTile's approved Production question bank now includes **2,160 questions** across nine English, Malay and Chinese course/translation pairs.
@@ -350,10 +360,82 @@ Games runtime cache revision: `3.3.0-p54`; Flashcards runtime: `3.2.1-p27`; feat
 
 ### Final Recall timing and animation polish (2026-12-04)
 
-- Flash Recall now uses one fixed **2,000 ms** inter-round interval across English, Chinese and Malay courses and every supported recall mode. The interval includes 1,300 ms of answer feedback, 240 ms of transition entrance and 460 ms of transition exit. The next round advances automatically; the Next control cannot shorten the interval.
+- Initial Flash Recall timing used a fixed 2,000 ms combined feedback/transition interval. This was superseded by the U3.3.1 owner-feedback correction below: feedback is now a full 5,000 ms, followed by a separate 2,000 ms transition.
 - Reduced-motion preferences are respected with opacity-only transitions; deterministic timing keeps the round interval consistent.
 - Animation regression covers Dictionary filter expansion, Lessons and Daily Learning reader/drawer motion, Quiz home and question transitions, Dashboard tab panels, EducationTile/Games board and question feedback, and Flashcards round transitions.
 - Follow-up regression polish aligns Dashboard Games allowance usage with the existing Flashcards allowance ledger and displays zero usage when no activity row exists.
 - Latest validation on feature head `76ecca451523e8e02f3ccb27ac263a8788e4cedb`: 264/264 runtime tests; 139 Chromium tests passed, with 26 authenticated Quiz browser cases conditionally skipped because disposable local Supabase credentials were not present in that browser job; the separate local Supabase Auth/RPC integration passed. Additional targeted browser checks and all U3.3 timing/animation tests passed. The obsolete `swiftdictionary-testing` Workers Builds check is not an active deployment path; Cloudflare Pages passed.
 
 The owner has completed staging-preview testing; no further preview is required. The owner approved the U3.3 merge on 2026-12-04. The production-safe EducationTile/Games foundation migration `20261204050443_u33_educationtile_games_production_foundation` has been applied to Live Supabase project `pzymiesazmpyvnfvsbsc` before merge. It creates the six EducationTile tables, review metadata/constraints, account-scoped RPCs and Games allowance integration without seeding preview content. Production question presentation is restricted to `status='approved'`; pending EducationTile packs remain excluded until human review. PR #29 was merged into `main` on 2026-12-04 (merge commit `43af157ebcf0ea53ecaa252430037d678f0715ed`). Production Pages deployment and live-site smoke verification are being completed separately.
+
+
+## U3.3.1 owner-feedback animation fixes (2026-12-04)
+
+- EducationTile no longer replays the nine-tile entrance animation when the question panel closes; the board layout still returns with its FLIP transition, avoiding the brief tile-board disappearance reported between rounds.
+- Flashcards Recall now gives answer feedback a full 5 seconds, then runs the separate 2-second transition. The transition no longer reduces the feedback display time.
+- The Recall transition now resolves the active `.flash-game` through the mounted `#flashcardsApp`, so the overlay is attached to the visible game in the Games modal as well as the standalone page.
+- Dictionary detail-panel cleanup now derives its fallback close timeout from the computed exit animation duration (including delays), rather than hiding the backdrop after a fixed 320 ms while a longer exit is still running. Reopening during the exit cancels that cleanup.
+- Dictionary expanded word details now slide out on close, matching the existing slide-in entrance. The closing backdrop remains mounted until the exit animation completes, and reopening cancels the pending cleanup.
+- Updated lazy-loaded asset revisions for the changed Games and Flashcards scripts.
+- Source changes committed to `fix/u3.3.1-cross-device-animation-audit`. Runtime/browser verification and Cloudflare Pages preview are still pending; no cross-device pass is claimed.
+
+
+### U3.3.1 owner follow-up — EducationTile board visibility and Recall timing
+
+- Corrected the EducationTile tile entrance class so it is applied only when the question panel opens. Closing the panel leaves every tile visible and animates only the board's layout return; the nine-tile entrance is not replayed during question close.
+- Flash Recall now completes the full 5,000 ms feedback phase first. Only after that timer fires does the transition overlay enter and begin its separate 2,000 ms transition. The transition deadline starts when the transition begins, not when the answer is submitted, so delayed timers cannot consume the transition period.
+- Updated lazy-loaded asset revisions to Games `3.3.0-p56` and Flashcards `3.2.1-p37`; aligned the Cloudflare Pages build script and regression expectations so the build does not overwrite those revisions with stale cache keys.
+- Regression checks now sample all nine EducationTile tiles throughout the question-close interval (not only after it ends), checking their effective visibility on every captured frame. The opacity threshold respects the intended 0.96 disabled-tile styling. The Recall transition assertion now targets the shared overlay class so it works in both standalone Flashcards and the Games modal; the standalone test was previously using a modal-only selector.
+- The latest head is `b8b072e22d1ac7f3c94cb1cdbee78f2763c9746e`. The Cloudflare Pages build and fresh architecture/browser regression workflows for this head are still in progress. The prior failed run's two findings were addressed in the tests; no passing result for this latest head, release readiness or cross-device pass is claimed.
+
+
+## U3.3.1 correction after owner retest — 2026-12-04
+
+The owner reported that both requested animation issues remained in the c926e34 preview. A source re-audit identified defects that the previous assertions did not catch:
+
+- EducationTile's `renderGame()` replaced the entire `#gamesHub` subtree on every state render. Even though the close path no longer replayed tile entrance motion, it still destroyed and recreated the live board DOM. The renderer now reuses the current board frame and all nine tile button nodes when the same session is re-rendered, syncing their state/labels/disabled state from the new markup. Tile click handlers are assigned through `onclick` so persistent nodes do not accumulate listeners.
+- Flashcards Recall's 2,000 ms overlay was inserted for the full two seconds, but the 240 ms entrance and 460 ms exit were run back-to-back. The overlay was therefore transparent for the remaining 1,300 ms, while the next round's memory phase had already started. The sequence is now 240 ms entrance + 1,300 ms fully visible hold + 460 ms exit. The next round is prepared only after the complete transition finishes.
+- EducationTile browser coverage now captures the nine actual button node references during feedback and asserts those exact nodes remain mounted after question close, with visible nonzero geometry and no new tile entrance animations.
+- Flashcards fake-clock coverage now checks transition opacity during the hold and confirms feedback remains visible until the transition finishes. Static runtime checks were updated to assert the sequential timing implementation.
+
+Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pages preview: https://d12f5f17.swiftdictionary.pages.dev/ (branch preview: https://fix-u3-3-1-cross-device-anim.swiftdictionary.pages.dev/). Cloudflare build-routing guard and architecture/content static checks passed. Full Chromium and targeted browser workflows are still running at the time of this note. No merge, Production Supabase operation, or Production Pages deployment has occurred.
+
+
+## U3.3.1 follow-up after failed Chromium verification — 2026-12-04
+
+- The current PR head's browser logs showed that the single offset-based Recall animation could reach the supposed hold with computed opacity below 1, and exact-time DOM-detachment assertions raced the animation completion callback. Replaced that offset timeline with explicit sequential entrance, forced-opaque hold, and exit segments. The 5,000 ms feedback timer remains separate; the transition is 240 + 1,300 + 460 ms in normal motion and opacity-only 160 ms entrance/exit with the remaining hold in reduced motion. The next memory round is still prepared only after exit completion.
+- The narrow mobile regression showed the original tile nodes were retained, but the test detected reduced-motion feedback opacity below 0.9. Removed opacity fades from EducationTile tile feedback under reduced motion and from the board's question-close return keyframes. The board and every tile should remain fully visible while the board moves back into place.
+- Strengthened browser assertions to sample effective opacity through the tile's ancestor chain, verify the Recall overlay is fully opaque during the hold, and wait for actual overlay detachment rather than checking on the exact 2,000 ms boundary. The hold itself is now a separate constant-opacity Web Animation rather than a JavaScript timeout, so it advances on the browser animation timeline. Updated static checks and cache revisions (Flashcards p39, Games p58) in the feature loader and Pages build scripts.
+- These changes are now committed on the feature branch. The resulting full and targeted Chromium workflows must pass before a new preview is offered as fixed. No production changes or merge are part of this work.
+
+
+## U3.3.1 verification follow-up — 2026-12-04
+
+- Reworked Flashcards Recall again after Chromium showed the WAAPI hold promise could remain in the holding phase. The current implementation uses explicit sequential CSS transition phases with cancellable timers: 5,000 ms answer feedback, then 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit (reduced motion: 160 + 1,680 + 160 ms). The next round is not prepared until the exit completes.
+- Browser tests now compare the transition's actual start timestamp against the feedback start timestamp and assert phase durations and opacity, rather than depending on exact-boundary sleeps or animation internals. Flashcards cache revision is 3.2.1-p42.
+- The mobile EducationTile close test still needs diagnosis: the prior run retained all nine exact tile nodes and the board frame, but the effective visibility check failed during the close interval. Added per-tile/ancestor computed-style and geometry diagnostics; no EducationTile fix or cross-device pass is claimed until those diagnostics are inspected.
+- Cloudflare build-routing validation passed on feature head c68d771d75889127e0dd38753760f8d3421a3b29. Full Chromium, targeted browser, and dedicated Flashcards checks remain pending/in progress. PR #30 remains open and unmerged; Production Supabase, main, and Production Pages remain untouched.
+
+
+## U3.3.1 Recall exit follow-up — 2026-12-04
+
+- Chromium confirmed the CSS-phase transition reached its hold but could remain mounted after entering exit because the exit style application depended on a requestAnimationFrame callback. Replaced that boundary with a short 16 ms task boundary before applying the exit styles. The exit itself still has its own configured duration; browser verification is pending.
+- Bumped the Flashcards runtime cache key to 3.2.1-p43 and aligned the feature loader, Pages build script, Cloudflare routing guard, and static test expectations.
+- The last dedicated Flashcards browser run failed five tests at overlay removal; this is being treated as an unresolved runtime defect. The mobile EducationTile visibility diagnostics are also still pending. No fix is being called complete until the next real-browser run passes.
+
+## U3.3.1 follow-up — animation phase rework (2026-12-04)
+
+- After the latest Chromium run, the Recall transition was still failing: the overlay remained in its holding phase and did not reliably reach/remove the exit phase. Replaced the timer-driven phase chain with sequential CSS animations observed through `animationend` / `animationcancel` events. The phases remain strictly separate: 5,000 ms feedback, then 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit (reduced motion: 160 ms opacity entrance + 1,680 ms opacity hold + 160 ms opacity exit). The next memory round is prepared only after the exit animation completes.
+- The EducationTile mobile diagnostics showed the board frame and nine tile nodes remained mounted, but the question-open motion itself faded the board frame to 65% and faded tiles from low opacity. Removed those opacity fades and removed the per-tile question-open fade; the board retains its layout slide while the tiles remain visible. This also eliminates the false expectation that tiles stay above 0.9 opacity during the intentional opening fade.
+- Updated runtime asset revisions to Games `3.3.0-p59` and Flashcards `3.2.1-p44`, with aligned feature loader, Pages build script, and static assertions.
+- Latest feature head at this note: `e583035050cffd1ab733960ef59fa5f2edc62630`. The full Chromium, targeted browser, dedicated Flashcards, and build-routing workflows have been queued for this exact head. No pass is claimed until their logs are inspected and the desktop/mobile regressions pass.
+- PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
+
+
+## U3.3.1 implementation correction — 2026-12-05
+
+- Flashcards Recall no longer uses `requestAnimationFrame` or a separate JavaScript timer as the phase clock. Each transition segment now awaits its Web Animations API `finished` promise, with explicit cancellation when a game ends or is abandoned. The full 5,000 ms feedback completes first, followed by 240 ms entrance + 1,300 ms opaque hold + 460 ms exit (reduced motion: 160 + 1,680 + 160 ms). The next memory round starts only after the exit animation itself finishes.
+- EducationTile now updates the existing live shell in place. During same-session renders, the board frame and nine tile button nodes remain attached in their original DOM positions; only the changing header, notice, question panel, and tile state are updated. Board layout motion remains, while frame/tile opacity is forced to remain visible during question open/close.
+- Desktop and mobile browser coverage now samples the actual question-close interval, checks all nine original node identities, effective ancestor opacity, and nonzero tile/frame geometry. The desktop test also verifies that question opening does not start another tile fade.
+- Runtime cache revisions: Games `3.3.0-p62`; Flashcards `3.2.1-p50`. The feature loader, Cloudflare Pages build script, routing guard, and static assertions are aligned.
+- Verification for this correction is in progress on PR #30. No successful desktop/mobile pass or fixed preview is claimed until the latest Chromium and dedicated Flashcards logs are inspected. Production, `main`, and Production Supabase remain untouched.
