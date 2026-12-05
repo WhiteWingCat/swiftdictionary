@@ -539,7 +539,7 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
-  await expect(transition).toHaveAttribute("data-roundPreparedAt",/\d+/);
+  await expect(transition).toHaveAttribute("data-round-prepared-at",/\d+/);
   // The next card must be painted underneath the opaque overlay before it exits.
   await expect.poll(()=>page.locator("#flashMemory").textContent()).not.toBe(firstPrompt);
   await expect(transition).toHaveCount(1);
