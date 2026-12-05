@@ -4546,3 +4546,25 @@ Cloudflare Pages deployed exact feature head `c926e34` successfully at https://5
 - Updated runtime asset revisions to Games `3.3.0-p59` and Flashcards `3.2.1-p44`, with aligned feature loader, Pages build script, and static assertions.
 - Latest feature head at this note: `e583035050cffd1ab733960ef59fa5f2edc62630`. The full Chromium, targeted browser, dedicated Flashcards, and build-routing workflows have been queued for this exact head. No pass is claimed until their logs are inspected and the desktop/mobile regressions pass.
 - PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
+
+
+## 2026-12-05 — U3.3.1 implementation correction after repeat browser failures
+
+The prior U3.3.1 branch revisions still failed real Chromium checks. The failure evidence identified two implementation-level problems that required changing the approach rather than extending the earlier assertions.
+
+### Flashcards Recall
+
+- The transition phase clock previously depended on `requestAnimationFrame` polling. The browser test logs showed the transition remaining in `holding` indefinitely on reduced-motion/mobile paths because frame callbacks can be paused or throttled. The phase clock now uses cancellable `setTimeout` timers; Web Animations are used only to interpolate the visible frame, not to determine phase completion.
+- The timeline remains strictly separate: answer feedback is 5,000 ms, then the transition starts. Normal motion is 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit. Reduced motion is opacity-only 160 ms entrance + 1,680 ms hold + 160 ms exit. The next memory round is prepared only after the exit phase has completed. Ending/leaving the game cancels the active phase timer and animation.
+
+### EducationTile
+
+- Preserving the nine tile node references was not sufficient while the renderer still moved the board frame into a temporary tree and replaced the Games hub contents. Same-session rendering now updates the existing shell in place: the board frame, board grid, and nine tile buttons stay attached in their original DOM positions. Only the changing toolbar, notice, question panel, and tile attributes/content are reconciled.
+- Board compact/full layout movement remains. Frame and tile opacity is held at 1 during question-open and question-close states, so responsive movement cannot make the board appear to disappear. Tile entrance animation remains limited to the initial board entry; opening a question does not start a second tile fade.
+- Desktop and narrow-mobile browser checks sample the close interval itself, not just the final state. They verify that the same nine button objects remain connected, every tile has nonzero geometry and effective ancestor opacity above 0.9, and the board frame remains visible.
+
+### Cache and verification
+
+- Runtime revisions are Games `3.3.0-p61` and Flashcards `3.2.1-p49`. The lazy feature loader, `build.sh`, Cloudflare routing guard, and static expectations are aligned.
+- Feature branch: `fix/u3.3.1-cross-device-animation-audit`; head at this documentation update: `1c7ecaad1db28a13c1d82c56f18c013dd84dbcec`.
+- The latest full Chromium, targeted browser, dedicated Flashcards, and build-routing workflows are still being checked. No successful fix, cross-device pass, or fixed preview is claimed until their logs pass and are inspected. PR #30 remains open/draft and unmerged. No production Supabase, `main`, or Production Pages changes are authorized or included.
