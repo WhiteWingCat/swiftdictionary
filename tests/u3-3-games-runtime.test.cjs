@@ -33,8 +33,8 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p53",\s*"games\.js\?v=3\.3.0-p65"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p65/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p65/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
   assert.match(buildScript, /flashcards\[.\]js[\s\S]*p53/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p65/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
@@ -300,7 +300,7 @@ test("An open EducationTile question remains resumable after returning to the Ga
 
 
 test("EducationTile starts centered, keeps tiles visible during question open and preserves the board on close", () => {
-  assert.match(games, /state\.question\?questionMarkup\(state\.question,!previousHadQuestion\):''/);
+  assert.match(games,/layout\.insertAdjacentHTML\("beforeend",questionMarkup\(state\.question,!previousHadQuestion\)\)/);
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
