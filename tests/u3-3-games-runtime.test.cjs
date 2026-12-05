@@ -87,7 +87,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
-  assert.match(games, /if\(!previousHadQuestion&&state\.question\)animateTileSet\("question-open"\)/);
+  assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);
   assert.ok(games.includes("@keyframes educationtile-board-slide-left{from{opacity:1"));
   assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
@@ -577,7 +577,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/if\(!await playSegment\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/if\(!await playSegment\(entranceTo,entranceTo,holdDuration,/);
+ assert.match(flashcards,/await new Promise\(resolve=>window\.setTimeout\(resolve,holdDuration\)\)/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/if\(!await playSegment\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
