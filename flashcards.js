@@ -856,11 +856,13 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
 
-    let activeAnimation=null,cancelled=false,completed=false;
+    let activeAnimation=null,cancelled=false,completed=false,holdTimer=null,resolveHold=null;
     const cancel=()=>{
       cancelled=true;
       try{activeAnimation?.cancel();}catch{}
       activeAnimation=null;
+      if(holdTimer!==null){window.clearTimeout(holdTimer);holdTimer=null;}
+      const finishHold=resolveHold;resolveHold=null;finishHold?.();
     };
     state.roundTransitionCancel=cancel;
     const setFrame=frame=>{
@@ -908,7 +910,7 @@
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
       // A zero-distance WAAPI animation can leave its finished promise pending in Chromium.
       // Keep the overlay opaque and wait the hold as its own cancellable time phase.
-      await new Promise(resolve=>window.setTimeout(resolve,holdDuration));
+      await new Promise(resolve=>{resolveHold=resolve;holdTimer=window.setTimeout(()=>{holdTimer=null;resolveHold=null;resolve();},holdDuration);});
       if(cancelled)return;
       setFrame(entranceTo);
       if(!state.game||state.ending)return;
