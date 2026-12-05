@@ -821,7 +821,7 @@
     hint.replaceChildren(label,document.createTextNode(text));
   }
   async function playRoundTransition(updateRound){
-    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$("#.flash-game");
+    const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
     const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
