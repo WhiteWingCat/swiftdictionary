@@ -31,7 +31,7 @@ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
 new vm.Script(flashcards,{filename:"flashcards.js"});
 new vm.Script(mock,{filename:"mock-testing.js"});
 if(inlineCount<1)throw new Error("No inline application script was syntax-checked.");
-if(!featureLoader.includes('flashcards.js?v=3.2.1-p50')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
+if(!featureLoader.includes('flashcards.js?v=3.2.1-p51')||!featureLoader.includes('contentFeature: "flashcards"'))throw new Error("Flashcards runtime is not registered for lazy loading after content packages are ready.");
 if(/<script\b[^>]*\bsrc=["']flashcards\.js(?:\?[^"']*)?["']/i.test(html))throw new Error("Flashcards runtime must not be eagerly loaded by index.html.");
 if(!/id=["']flashcardsApp["']/.test(html))throw new Error("Flashcards page mount is missing.");
 if(/Flashcards are being prepared|Flashcards will become available/.test(html))throw new Error("Outdated Coming Soon copy remains.");
@@ -64,11 +64,11 @@ for(const [needle,label] of [
   ["const ROUND_FEEDBACK_MS = 5000","Full five-second answer feedback period"],
   ["const ROUND_TRANSITION_MS = 2000","Separate two-second transition period"],
   ["const holdDuration=Math.max(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration)","Entrance and exit are separate from the fully visible hold"],
-  ["const playSegment=async(from,to,duration,easing)=>","Each transition phase is awaited on the browser animation timeline"],
+  ["const playSegment=async(from,to,duration,easing)=>","Entrance and exit use the browser animation timeline"],\n  ["await new Promise(resolve=>window.setTimeout(resolve,holdDuration))","Opaque hold uses its own elapsed-time phase"],
   ['if(!await playSegment(entranceFrom,entranceTo,entranceDuration,', "The transition entrance completes before the hold"],
   ["setFrame(entranceTo)","The transition is forced fully opaque during the hold"],
   ['overlay.dataset.phase="holding"',"The transition exposes an explicit holding phase"],
-  ['if(!await playSegment(entranceTo,entranceTo,holdDuration,', "The full opaque hold completes before the exit"],
+  ['await new Promise(resolve=>window.setTimeout(resolve,holdDuration))', "The full opaque hold completes before the exit"],
   ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
   ['if(!await playSegment(entranceTo,exitTo,exitDuration,', "The exit completes before the next round starts"],
   ["if(state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
