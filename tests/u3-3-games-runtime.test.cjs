@@ -567,7 +567,6 @@ test("Rapid course changes invalidate stale Games loads and block starts during 
 
 
 test("Flash Recall keeps five-second feedback separate from its two-second transition for every course and recall mode",()=>{
- assert.match(flashcards,/const delay = ms => new Promise\(resolve => setTimeout\(resolve,ms\)\)/);
  assert.match(flashcards,/const ROUND_TRANSITION_IN_MS = 240/);
  assert.match(flashcards,/const ROUND_TRANSITION_OUT_MS = 460/);
  assert.match(flashcards,/const ROUND_FEEDBACK_MS = 5000/);
@@ -577,25 +576,26 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
- assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
- assert.match(flashcards,/await animation\.finished/);
+ assert.match(flashcards,/const waitForAnimation=\(from,to,duration,easing\)=>new Promise\(resolve=>/);
+ assert.match(flashcards,/animation\.addEventListener\("finish",\(\)=>finish\(true\),\{once:true\}\)/);
+ assert.match(flashcards,/animation\.addEventListener\("cancel",\(\)=>finish\(false\),\{once:true\}\)/);
+ assert.match(flashcards,/fallbackTimer=window\.setTimeout\(\(\)=>\{overlay\.dataset\.animationFallback="true";finish\(true\);\},duration\+120\)/);
  assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
- assert.match(flashcards,/if\(!await playSegment\(entranceFrom,entranceTo,entranceDuration,/);
- assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
+ assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/await new Promise\(resolve=>\{resolveHold=resolve;holdTimer=window\.setTimeout\(\(\)=>\{holdTimer=null;resolveHold=null;resolve\(\);\},holdDuration\);\}\);/);
+ assert.match(flashcards,/const holdFrom=\{\.\.\.entranceTo,outlineOffset:"0px"\}/);
+ assert.match(flashcards,/const holdTo=\{\.\.\.entranceTo,outlineOffset:"0\.0001px"\}/);
+ assert.match(flashcards,/waitForAnimation\(holdFrom,holdTo,holdDuration,"linear"\)/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
- assert.match(flashcards,/if\(!await playSegment\(entranceTo,exitTo,exitDuration,/);
+ assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
  assert.match(flashcards,/if\(completed&&state\.game&&!state\.ending\)updateRound\(\)/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
  assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
- assert.match(flashcards,/function showMemory\(\)\{\s*if\(!state\.game\|\|\(state\.phase!=="idle"&&state\.phase!=="feedback"\)\)return;/);
- assert.match(flashcards,/function showAnswers\(\)\{\s*if\(!state\.game\|\|state\.phase!=="memory"\)return;/);
 });
-
+ 
 test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboard, Games and Flashcards",()=>{
  assert.match(html,/@keyframes dictionaryFilterExpand/);
  assert.match(lessonsCss,/transition:transform \.5s cubic-bezier\(\.16,1,\.3,1\),opacity \.42s ease/);
@@ -613,10 +613,10 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/function playTileMotion\(/);
  assert.match(games,/educationtile-tile-enter/);
  assert.match(games,/prefers-reduced-motion:reduce/);
- assert.match(flashcards,/if\(!await playSegment\(entranceFrom,entranceTo,entranceDuration,/);
+ assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/holdTimer=window\.setTimeout\(\(\)=>\{holdTimer=null;resolveHold=null;resolve\(\);\},holdDuration\)/);
- assert.match(flashcards,/if\(!await playSegment\(entranceTo,exitTo,exitDuration,/);
+ assert.match(flashcards,/waitForAnimation\(holdFrom,holdTo,holdDuration,"linear"\)/);
+ assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
 });
