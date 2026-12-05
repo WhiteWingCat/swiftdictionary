@@ -2,19 +2,10 @@
 
 ## Update 3.3.1 — Cross-device visual and animation reliability (in progress)
 
-- Flashcards Recall hold-phase implementation was revised after the dedicated Chromium run showed that the timer-only hold could remain in `holding`. The current branch uses sequential Web Animations API segments for entrance, hold and exit, with the existing bounded completion fallback. The hold animates opacity from 1 to 0.999 and immediately restores full opacity before exit, keeping the overlay visually opaque. The preceding 5,000 ms feedback remains a separate phase; normal transition segments remain 240 + 1,300 + 460 ms and reduced-motion segments 160 + 1,680 + 160 ms.
-- The revised implementation and cache revision `3.2.1-p52` are committed at `3a809859ef3e6d0beee4415c15ad9f4f4d005e20`. Current-head Chromium and dedicated Flashcards verification are running. No fix or cross-device pass is claimed until the current-head browser logs pass and are inspected.
-
-
-- Scope: audit every animation, transition, and animated state across the full website on desktop and mobile, not only the initially reported components.
-- Initial source audit includes the main inline stylesheet, EducationTile/Games, Lessons and Daily Learning, Quiz, Flashcards, Collections, notifications, and account-related UI.
-- Confirmed source-level cause for the desktop-wide failure: the global `@media (prefers-reduced-motion: reduce)` rule in `index.html` applied `animation: none !important` and `transition: none !important` to every element and pseudo-element. When the desktop browser/OS exposes reduced motion, this blanket rule suppresses virtually all website CSS motion. The rule has been narrowed so it no longer globally removes transitions/animations; scroll behaviour remains reduced. Component-level reduced-motion rules were also changed to retain short feedback transitions (roughly 0.16–0.18s) rather than blanket-disable all motion. This preserves a reduced-motion accommodation but does not yet prove the user's desktop preference or verify the resulting preview.
-- Initial finding: EducationTile's mobile board had no selected-question compact sizing rule. A feature-branch change now animates the board frame and 3×3 grid down to a smaller size after a question is shown, while retaining the nine tiles and readable tap targets.
-- Daily Learning's reader uses a mounted-panel / double-`requestAnimationFrame` transition sequence and has multiple later CSS overrides. These interactions require real desktop and mobile runtime verification.
-- EducationTile styles contain several appended generations of overlapping responsive and motion rules. Consolidation and conflict checks are part of this work.
-- Verification status: source inspection only so far. No desktop/mobile visual pass is claimed. Runtime testing must verify visible intermediate and final states, repeated interactions, interruptions, navigation, and reduced-motion behaviour on both device classes.
-- Production remains unchanged. This work is isolated on `fix/u3.3.1-cross-device-animation-audit`; no staging preview or release declaration until implementation and cross-device regression evidence are complete.
-
+- The current branch reconstructs the EducationTile `renderGame()` path so the live board frame, grid and nine tile buttons remain mounted across same-session question renders. Question open/close changes the layout without replacing the board or replaying tile entrance motion.
+- Flashcards Recall preserves a separate 5,000 ms answer-feedback period, followed by a 2,000 ms transition: normal motion 240 ms entrance + 1,300 ms opaque hold + 460 ms exit; reduced motion 160 ms opacity entrance + 1,680 ms hold + 160 ms opacity exit. The current implementation uses one owned timeout per phase and CSS transitions for visual interpolation; ending/leaving the game cancels the active phase.
+- Latest verified browser evidence before the current correction: architecture/content regression and Cloudflare build-routing passed on `c52ef059a76145862e5c79f3e5abb4dc68005df5`, but its full Chromium run failed (136 passed, 26 skipped, 5 failed). The failures included the compact mobile board width and Recall transition phase completion. The current branch contains focused corrections and refreshed regression coverage; new current-head CI is running. No fix, cross-device pass, or fixed preview is claimed until those runs pass and logs are inspected.
+- PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
 ## Update 3.3 — EducationTile Games (2026-12-04)
 
 - EducationTile's approved Production question bank now includes **2,160 questions** across nine English, Malay and Chinese course/translation pairs.
