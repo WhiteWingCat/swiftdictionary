@@ -76,7 +76,7 @@ for(const [needle,label] of [
   ['fallbackTimer=window.setTimeout(()=>{overlay.dataset.animationFallback="true";finish(true);},duration+120)',"Bounded fallback completes a stalled animation"],
   ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
   ['if(!await waitForAnimation(entranceTo,exitTo,exitDuration,', "The exit completes before the next round starts"],
-  ["if(state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
+  ["if(completed&&state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
   ["setTimeout(showMemory,ROUND_FEEDBACK_MS)","Next round begins only after the full feedback period"],
   ["flashMemoryGauge","Memory gauge"],
   ["flashAnswerGauge","Answer gauge"],
