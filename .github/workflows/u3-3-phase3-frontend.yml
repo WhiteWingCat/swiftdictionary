@@ -5,6 +5,7 @@ on:
     branches:
       - u3.3-phase-3-frontend
       - u3.3-phase-4-content-pipeline
+      - u3.3.2-flashcards-disclaimer
     paths:
       - "index.html"
       - "games.js"

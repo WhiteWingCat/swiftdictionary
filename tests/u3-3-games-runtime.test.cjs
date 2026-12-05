@@ -28,17 +28,17 @@ test("U3.3.2 requires a cross-device About acknowledgement for existing and new 
   assert.match(html, /id="swiftAboutBackdrop"[^>]*hidden/);
   assert.match(html, /AI-assisted tools/);
   assert.match(html, /AI-generated information and suggestions are not guaranteed to be entirely accurate/);
-  assert.match(html, /requireSwiftAboutAcknowledgement\\(nextUser\\)/);
+  assert.ok(html.includes("requireSwiftAboutAcknowledgement(nextUser)"));
   assert.match(html, /page_key:SWIFT_ABOUT_PAGE_KEY/);
   assert.match(html, /about:2026-12-05/);
   assert.match(html, /swiftAboutFooterLink/);
   assert.match(aboutMigration, /learning_page_introduction_preferences_page_key_check/);
-  assert.match(aboutMigration, /about:\\[0-9\\]/);
-  assert.match(aboutMigration, /auth\\.uid\\(\\)/);
+  assert.ok(aboutMigration.includes("about:[0-9]{4}-[0-9]{2}-[0-9]{2}"));
+  assert.ok(aboutMigration.includes("auth.uid()"));
 });
 
 test("Flashcards feedback exposes a working manual Next round action without changing automatic timing", () => {
-  assert.match(flashcards, /phaseAction\\.disabled=false;phaseAction\\.textContent=uiText\\("Next round"/);
+  assert.ok(flashcards.includes('phaseAction.disabled=false;phaseAction.textContent=uiText("Next round"'));phaseAction\\.textContent=uiText\\("Next round"/);
   assert.match(flashcards, /if\\(state\\.phase==="feedback"\\)\\{if\\(state\\.roundTransitioning\\)return;clearTimeout\\(state\\.phaseTimer\\)/);
   assert.match(flashcards, /state\\.phaseTimer=setTimeout\\(showMemory,ROUND_FEEDBACK_MS\\)/);
 });
@@ -52,10 +52,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p56",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p56/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p57",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p65/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p65/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p57/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p66/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
