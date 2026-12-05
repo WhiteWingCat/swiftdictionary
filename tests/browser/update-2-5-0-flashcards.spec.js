@@ -68,6 +68,12 @@ async function closeFlashcardsModal(page) {
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 }
 
+async function readTransitionDiagnostics(page){
+  return page.evaluate(()=>{
+    const el=document.querySelector(".flash-round-transition"),game=document.querySelector(".flash-game");
+    return {exists:!!el,dataset:el?{...el.dataset}:null,opacity:el?getComputedStyle(el).opacity:null,transition:el?getComputedStyle(el).transition:null,gameExists:!!game,gamePhaseLabel:document.querySelector("#flashPhaseLabel")?.textContent||"",phaseAction:document.querySelector("#flashPhaseAction")?.textContent||""};
+  });
+}
 async function beginRecall(page,mode="word",difficulty="beginner",cardSet="all",duration=60,waitForPreferences=true) {
   // Duration controls live beside the mode heading, outside the setup dialog.
   await page.locator('[data-action="set-duration"][data-value="'+duration+'"]').click();
@@ -1245,7 +1251,8 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
       await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await expect(transition).toHaveCount(0,{timeout:1500});
+      try{await expect(transition).toHaveCount(0,{timeout:1500});}
+      catch(error){console.log("Course/mode transition diagnostic",await readTransitionDiagnostics(page));throw error;}
       expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1283,7 +1290,8 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
-  await expect(transition).toHaveCount(0,{timeout:1500});
+  try{await expect(transition).toHaveCount(0,{timeout:1500});}
+  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page));throw error;}
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1362,7 +1370,7 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
   try{await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});}
-  catch(error){console.log("Reduced-motion transition phase diagnostic",await transition.evaluate(el=>({dataset:{...el.dataset},opacity:getComputedStyle(el).opacity,transition:getComputedStyle(el).transition,display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility})));throw error;}
+  catch(error){console.log("Reduced-motion transition phase diagnostic",await readTransitionDiagnostics(page));throw error;}
   await expect(transition).toHaveCount(0,{timeout:1000});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
