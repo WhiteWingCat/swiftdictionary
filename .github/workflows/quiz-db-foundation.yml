@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: quiz-db-foundation-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   quiz-local-supabase:
@@ -99,6 +99,9 @@ jobs:
           eval "$(supabase status --output env)"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261117113907_swiftdictionary_update_2_4_0_learning_page_introduction_preferences.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/learning_page_introduction_preferences.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261205130000_u332_about_acknowledgement.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/about_acknowledgement.sql"
 
       - name: Apply authenticated question-type extension
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
@@ -393,6 +396,9 @@ jobs:
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261117113907_swiftdictionary_update_2_4_0_learning_page_introduction_preferences.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/learning_page_introduction_preferences.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205130000_u332_about_acknowledgement.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/about_acknowledgement.sql
 
       - name: Apply Quiz question-bank foundation
         run: |

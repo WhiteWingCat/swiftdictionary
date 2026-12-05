@@ -5,11 +5,18 @@ on:
     branches:
       - u3.3-phase-3-frontend
       - u3.3-phase-4-content-pipeline
+      - u3.3.2-flashcards-disclaimer
     paths:
       - "index.html"
       - "games.js"
       - "build.sh"
       - "flashcards.js"
+      - "mock-testing.js"
+      - "supabase/migrations/20261205130000_u332_about_acknowledgement.sql"
+      - "supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql"
+      - "supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "tests/u3-3-games-runtime.test.cjs"
       - "mock-testing.js"
       - "js/core/feature-loader.js"
       - "tests/u3-3-games-runtime.test.cjs"

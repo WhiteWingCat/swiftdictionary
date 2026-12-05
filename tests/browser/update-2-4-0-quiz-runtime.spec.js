@@ -75,10 +75,15 @@ async function installLocalSupabaseConfig(page) {
       backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
     }
   };
-  const observer = new MutationObserver(dismissReleaseNotes);
+  const dismissAboutNotice = () => {
+    const backdrop = document.getElementById("swiftAboutBackdrop");
+    if (backdrop && !backdrop.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
+  };
+  const observer = new MutationObserver(() => { dismissReleaseNotes(); dismissAboutNotice(); });
   const start = () => {
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     dismissReleaseNotes();
+    dismissAboutNotice();
   };
   if (document.documentElement) start();
   else document.addEventListener("DOMContentLoaded", start, { once: true });
@@ -609,7 +614,10 @@ test("learning introductions are independent per page and help controls reopen t
   });
   expect(rows.ok()).toBeTruthy();
   const pages = (await rows.json()).map(row => row.page_key).sort();
-  expect(pages).toEqual(["flashcards", "lessons", "quiz"]);
+  expect(pages).toContain("about:2026-12-05");
+  expect(pages).toContain("release:3.3.0");
+  const learningPages = pages.filter(page => ["flashcards", "lessons", "quiz"].includes(page));
+  expect(learningPages).toEqual(["flashcards", "lessons", "quiz"]);
 
   const otherAccountRows = await api.get(apiUrl + "/rest/v1/learning_page_introduction_preferences?user_id=eq." +
     encodeURIComponent(premiumSession.user.id) + "&select=page_key", {

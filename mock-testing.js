@@ -854,6 +854,7 @@
     seedEducationTileReadiness,
     seedQuizHistory,
     getPreferences:()=>clone(state().tables.user_preferences||[]),
+    getAboutAcknowledgement:()=> (state().tables.learning_page_introduction_preferences||[]).some(row=>row.user_id===activeUser?.id&&row.page_key==="about:2026-12-05"),
     getSessionStatuses:()=>({flashcards:(state().tables.flashcard_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.id,status:row.status})),educationtile:(state().tables.educationtile_sessions||[]).filter(row=>row.user_id===activeUser?.id).map(row=>({id:row.session_id,status:row.status}))}),
     getClient:()=>client
   });

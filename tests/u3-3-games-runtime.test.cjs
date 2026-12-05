@@ -10,6 +10,8 @@ const games = fs.readFileSync("games.js", "utf8");
 const quiz = fs.readFileSync("quiz.js", "utf8");
 // Keep this contract assertion aligned with the active Games-modal runtime cache key.
 const flashcards = fs.readFileSync("flashcards.js", "utf8");
+const aboutMigration = fs.readFileSync("supabase/migrations/20261205130000_u332_about_acknowledgement.sql", "utf8");
+const aboutRegexFixMigration = fs.readFileSync("supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
@@ -23,6 +25,26 @@ const exposureRotationMigration = fs.readFileSync("supabase/migrations/202612030
 const gamesCompletionExemptionMigration = fs.readFileSync("supabase/staging-only/20261203_u33_staging_games_completion_exemption.sql", "utf8");
 const educationTilePacks = fs.readdirSync("content/educationtile").filter(file => file.endsWith(".draft.json")).map(file => JSON.parse(fs.readFileSync("content/educationtile/" + file, "utf8")));
 
+test("U3.3.2 requires a cross-device About acknowledgement for existing and new accounts", () => {
+  assert.match(html, /id="swiftAboutBackdrop"[^>]*hidden/);
+  assert.match(html, /AI-assisted tools/);
+  assert.match(html, /AI-generated information and suggestions are not guaranteed to be entirely accurate/);
+  assert.ok(html.includes("requireSwiftAboutAcknowledgement(nextUser)"));
+  assert.match(html, /page_key:SWIFT_ABOUT_PAGE_KEY/);
+  assert.match(html, /about:2026-12-05/);
+  assert.match(html, /swiftAboutFooterLink/);
+  assert.match(aboutMigration, /learning_page_introduction_preferences_page_key_check/);
+  assert.ok(aboutMigration.includes("about:[0-9]{4}-[0-9]{2}-[0-9]{2}"));
+  assert.match(aboutMigration, /add constraint[\s\S]*page_key/);
+  assert.ok(aboutRegexFixMigration.includes("[.]"));
+});
+
+test("Flashcards feedback exposes a working manual Next round action without changing automatic timing", () => {
+  assert.ok(flashcards.includes('phaseAction.disabled=false;phaseAction.textContent=uiText("Next round"'));
+  assert.ok(flashcards.includes('if(state.phase==="feedback"){if(state.roundTransitioning)return;clearTimeout(state.phaseTimer)'));
+  assert.ok(flashcards.includes("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)"));
+});
+
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
   assert.match(html, /data-page="flashcards"[^>]*>[\s\S]*?<span>Games<\/span>/);
   assert.match(html, /flashcards:"Games"/);
@@ -32,10 +54,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p56",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p56/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p57",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p65/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p65/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p57/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p66/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);

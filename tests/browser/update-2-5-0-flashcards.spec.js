@@ -1,12 +1,16 @@
 const { test, expect } = require("@playwright/test");
 
-async function openMockFlashcards(page) {
+async function openMockFlashcards(page,{acknowledgeAbout=true}={}) {
   const browserErrors=[];
   page.on("pageerror",error=>browserErrors.push(error.stack||error.message));
-  await page.addInitScript(() => {
+  await page.addInitScript((autoAcknowledgeAbout) => {
     const dismissReleaseNotes = () => {
       const backdrop = document.getElementById("swiftReleaseBackdrop");
       if (backdrop && !backdrop.hidden) backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
+      if (autoAcknowledgeAbout) {
+        const about=document.getElementById("swiftAboutBackdrop");
+        if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+      }
     };
     const observer = new MutationObserver(dismissReleaseNotes);
     const start = () => {
@@ -15,7 +19,7 @@ async function openMockFlashcards(page) {
     };
     if (document.documentElement) start();
     else document.addEventListener("DOMContentLoaded", start, { once:true });
-  });
+  },acknowledgeAbout);
   await page.route("**/supabase-config.js", route => route.fulfill({
     status:200,contentType:"application/javascript",
     body:'window.SWIFT_SUPABASE_CONFIG = { url:"https://swift-test.supabase.co", anonKey:"mock-publishable-key" };'
@@ -29,6 +33,14 @@ async function openMockFlashcards(page) {
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock!==undefined),{timeout:6000}).toBe(true);
+  if(acknowledgeAbout){
+    await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
+    await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  }
+  if(!acknowledgeAbout){
+    await expect(page.locator("#swiftAboutBackdrop")).toBeVisible({timeout:10000});
+    return;
+  }
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible({timeout:6000});
   try {
@@ -62,6 +74,23 @@ async function openMockFlashcards(page) {
   await page.waitForTimeout(500);
   await expect(page.locator('[data-action="set-duration"][data-value="60"]')).toBeVisible();
 }
+test("Existing registered accounts must acknowledge About once and can reopen it from the footer",async({page})=>{
+  await openMockFlashcards(page,{acknowledgeAbout:false});
+  await expect(page.locator("#swiftAboutTitle")).toHaveText("About SwiftDictionary");
+  await expect(page.locator("#swiftAboutAcknowledge")).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.getAboutAcknowledgement())).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible();
+  await page.locator("#swiftAboutAcknowledge").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock.getAboutAcknowledgement())).toBe(true);
+  await page.locator("#swiftAboutFooterLink").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible();
+  await expect(page.locator("#swiftAboutClose")).toBeVisible();
+  await page.locator("#swiftAboutClose").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+});
+
 async function closeFlashcardsModal(page) {
   const closeButton=page.locator(".games-flashcards-close");
   if(await closeButton.isVisible().catch(()=>false)) await closeButton.click();
@@ -521,8 +550,8 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(action).toBeHidden();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(action).toBeVisible();
-  await expect(action).toHaveText("Next round…");
-  await expect(action).toBeDisabled();
+  await expect(action).toHaveText("Next round");
+  await expect(action).toBeEnabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible({timeout:6500});
@@ -551,6 +580,31 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+});
+
+test("Next round manually starts the transition without waiting for feedback timeout",async({page})=>{
+  await openMockFlashcards(page);
+  await beginRecall(page,"word","beginner","all",60,false);
+  const action=page.locator("#flashPhaseAction");
+  await action.click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await expect(action).toBeEnabled();
+  await expect(action).toHaveText("Next round");
+  const feedbackStartedAt=await page.evaluate(()=>performance.now());
+  await action.click();
+  await expect(action).toBeDisabled();
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:1500});
+  const startedAt=Number(await transition.getAttribute("data-started-at"));
+  expect(startedAt-feedbackStartedAt).toBeLessThan(1500);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  await expect.poll(()=>page.locator("#flashMemory").textContent()).not.toBe("");
+  await expect(transition).toHaveCount(0,{timeout:5000});
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  await expect(action).toHaveText("Answer now");
+  await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
 test("Mixed Recall starts as a mixed session and records mode-specific weak answers",async({page})=>{
@@ -1289,8 +1343,8 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await expect(page.locator("#flashPhaseAction")).toBeDisabled();
-  await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
+  await expect(page.locator("#flashPhaseAction")).toBeEnabled();
+  await expect(page.locator("#flashPhaseAction")).toHaveText("Next round");
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible({timeout:6500});
   const timing=await transition.evaluate(el=>({

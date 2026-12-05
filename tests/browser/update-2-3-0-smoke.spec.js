@@ -20,6 +20,10 @@ async function autoDismissLearningIntro(page) {
         if (releaseBackdrop && !releaseBackdrop.hidden) {
           releaseBackdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
         }
+        const aboutBackdrop = document.getElementById("swiftAboutBackdrop");
+        if (aboutBackdrop && !aboutBackdrop.hidden) {
+          document.getElementById("swiftAboutAcknowledge")?.click();
+        }
       };
       const observer = new MutationObserver(dismissGuide);
       observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
@@ -753,7 +757,8 @@ window.__SWIFT_TEST_INITIAL_USER = ${JSON.stringify(initialUser)};`
           lesson_progress: [],
           learning_activity_log: [],
           lesson_practice_results: [],
-          daily_activity_sessions: []
+          daily_activity_sessions: [],
+          learning_page_introduction_preferences: []
         },
         ensureUserRows(user) {
           if (!user) return;
@@ -793,7 +798,14 @@ window.__SWIFT_TEST_INITIAL_USER = ${JSON.stringify(initialUser)};`
           gte() { return q; }, gt() { return q; }, lte() { return q; }, lt() { return q; },
           order() { return q; }, limit() { return q; }, insert() { return q; },
           update() { return q; }, delete() { return q; },
-          upsert() { return Promise.resolve({ data: null, error: null }); },
+          upsert(payload) {
+            const incoming=Array.isArray(payload)?payload:[payload];
+            for(const row of incoming){
+              const existing=rows().find(item=>item.user_id===row.user_id&&item.page_key===row.page_key);
+              if(existing)Object.assign(existing,row);else rows().push({...row});
+            }
+            return Promise.resolve({ data: incoming, error: null });
+          },
           maybeSingle() { return Promise.resolve({ data: rows().find(matches) || null, error: null }); },
           single() { return Promise.resolve({ data: rows().find(matches) || null, error: null }); },
           then(resolve, reject) {
