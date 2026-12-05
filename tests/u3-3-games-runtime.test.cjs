@@ -32,10 +32,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p55",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p56",\s*"games\.js\?v=3\.3.0-p66"\]\)/);
   assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
   assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p55/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p56/);
   assert.match(buildScript, /games\[.\]js[\s\S]*p66/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
@@ -588,7 +588,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/if\(!await waitForPhase\(exitDuration\)\)return;/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
- assert.match(flashcards,/if\(completed&&state\.game&&!state\.ending\)updateRound\(\)/);
+ assert.match(flashcards,/if\(completed&&state\.game&&!state\.ending\)resumeRoundTimer\?\.\(\)/);
  assert.match(flashcards,/state\.phaseTimer=setTimeout\(showMemory,ROUND_FEEDBACK_MS\)/);
  assert.match(flashcards,/async function showMemory\(\)\{[\s\S]*?await playRoundTransition\(prepareRound\)/);
  assert.match(flashcards,/if\(state\.phase==="feedback"\)\{if\(state\.roundTransitioning\)return;state\.roundTransitioning=true;try\{await playRoundTransition\(prepareRound\)/);
