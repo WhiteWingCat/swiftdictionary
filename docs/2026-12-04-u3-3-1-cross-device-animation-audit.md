@@ -256,3 +256,11 @@ The prior U3.3.1 branch revisions still failed real Chromium checks. The failure
 - Normal timing remains 240 ms + 1,300 ms + 460 ms; reduced motion remains opacity-only 160 ms + 1,680 ms + 160 ms. The preceding 5,000 ms answer-feedback period remains independent and finishes before the first transition segment is created.
 - Flashcards runtime cache revision advanced to `3.2.1-p50`; Games remains `3.3.0-p62`. The feature loader, `build.sh`, Cloudflare routing guard, and static tests were updated.
 - Feature branch head at this note: `f4beb263c4d6a219289fa5e266b4f392f0049903`. Architecture/content checks and Cloudflare routing passed on the previous revision. Current-head browser tests are pending; no successful animation fix or cross-device pass is claimed until they pass and their logs are inspected. PR #30 remains draft/open/unmerged; production remains untouched.
+
+## 2026-12-05 — Recall hold rework after Chromium failure
+
+- The timer-only hold implementation failed dedicated Chromium tests: the overlay remained in `holding` and did not progress to exit. The timer-only approach was rejected.
+- The hold now uses a Web Animations API segment from opacity 1 to 0.999 over the complete hold interval. The shared animation helper observes completion and retains a bounded fallback; opacity is restored to 1 before the exit segment. This keeps the overlay visually opaque while making completion observable.
+- Strict phase boundaries remain unchanged: feedback 5,000 ms first, then normal transition 240 + 1,300 + 460 ms; reduced motion 160 + 1,680 + 160 ms. The next round starts only after exit completes.
+- Current feature cache keys: Flashcards `3.2.1-p52`, Games `3.3.0-p64`. A targeted regression also exposed stale `p51` assertions in `tests/u3-3-games-runtime.test.cjs`; both were aligned to `p52`.
+- Current implementation and cross-device regression verification remain pending on feature head `bbba4b49e1d765a1ea8ee7a2853dacd026ce389d`. Do not mark either owner-feedback fix complete until current-head desktop/mobile browser tests pass and logs are inspected.
