@@ -1,6 +1,6 @@
 # SwiftDictionary — Update 3.3.2
 
-> **Release candidate (2026-12-05):** U3.3.2 has owner approval for production promotion through [PR #31](https://github.com/WhiteWingCat/swiftdictionary/pull/31). The production merge and Cloudflare Pages deployment are pending; the current production baseline remains Update 3.3.1 until the merge-triggered deployment succeeds.
+> **Current production release (2026-12-05):** Update 3.3.2 was squash-merged into `main` via [PR #31](https://github.com/WhiteWingCat/swiftdictionary/pull/31), merge commit `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`. The merge-triggered Cloudflare Pages deployment for the `swiftdictionary` project completed successfully in [deployment run #47523308825](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47523308825). Production site: https://swiftdictionary.pages.dev . The two additive U3.3.2 About acknowledgement migrations were applied and verified in Live Supabase before merge.
 
 
 ## Update 3.3.1 — Cross-device visual, animation and Flashcards responsiveness
