@@ -80,7 +80,8 @@ All application and README changes are on `fix/u3.3.1-cross-device-animation-aud
 - `bcff7208cbfceeb89839d13f7e6ed9fffb8aee8c` — update legacy VM tests to evaluate `buildRoundPools()` and `makeRound()` together with a cache fixture.
 - `a0785628a5ca8cb8caf0f2ab2389c49f93463393` — release the cached pool during game cleanup.
 - `7434d61410159ffe36d348de0fa1d289509a3d65` — align the Games runtime static tests with cache revision p56 and the new transition timer handoff.
-- `1add5764b6126d0f3268874aca444d65ceee76f7` — update the Flashcards duplicate-question static assertion to match the shared used-question cursor guard; latest feature head at this checkpoint.
+- `1add5764b6126d0f3268874aca444d65ceee76f7` — update the Flashcards duplicate-question static assertion to match the shared used-question cursor guard.
+- `8334b58e8d0f219ee5464621252254893a3de35d` — correct the browser regression's dataset attribute expectation from camelCase to the HTML `data-round-prepared-at` spelling; latest feature head at this checkpoint.
 - `f1f4c334bd6f51f49b7a3d639357416eff9abde1` and `dcb0ba5d621f27f97e38e42a72fb00aeeed4361b` — README verification/status updates; latest feature head at this checkpoint is `dcb0ba5d621f27f97e38e42a72fb00aeeed4361b`.
 
 This archive and the MDR/index changes are documentation-only commits on `docs/master-development-record`. They are not part of the website branch.
@@ -105,7 +106,7 @@ This archive and the MDR/index changes are documentation-only commits on `docs/m
 
 ## Recovery point
 
-Latest feature branch head at this documentation checkpoint: `1add5764b6126d0f3268874aca444d65ceee76f7`.
+Latest feature branch head at this documentation checkpoint: `8334b58e8d0f219ee5464621252254893a3de35d`.
 
 Next action: obtain current-head CI and Pages preview evidence. If the browser regression fails, inspect the exact failing test/log and reconstruct only the affected code path; do not relax assertions to manufacture a pass.
 
