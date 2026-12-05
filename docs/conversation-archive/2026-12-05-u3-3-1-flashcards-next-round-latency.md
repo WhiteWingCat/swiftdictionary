@@ -111,3 +111,13 @@ Latest feature branch head at this documentation checkpoint: `8334b58e8d0f219ee5
 Next action: obtain current-head CI and Pages preview evidence. If the browser regression fails, inspect the exact failing test/log and reconstruct only the affected code path; do not relax assertions to manufacture a pass.
 
 No Supabase migration, database write, Production deployment, or `main` modification was made.
+
+
+## U3.3.1 CI workflow correction — 2026-12-05
+
+- Root cause of the recurring browser-check delay: `.github/workflows/u3-2-targeted-browser-regression.yml` launched the complete Playwright Chromium suite before its nine additional U3.2 compatibility checks, while `.github/workflows/u3-phase1-validation.yml` already owned the complete suite. This duplicated the full browser run on every PR and made the targeted check wait through a second full-suite execution.
+- Corrected the targeted workflow on feature head `cccb0aee144d012f08270ba4b94c092ba9d35ad9`: removed its duplicate architecture/content regression step and duplicate complete Chromium step; retained the U3.2 lazy-loading check (three repetitions) and consolidated the nine Malay/Chinese/allowance browser cases into one Playwright invocation. The full Chromium suite remains required in the architecture workflow, with its single-worker execution retained for deterministic browser isolation.
+- Verification of the workflow split on `cccb0ae`: targeted workflow passed. The lazy-loading spec passed 45 tests across three repetitions; the consolidated targeted compatibility command passed 9 tests. No duplicate full Chromium run occurs inside the targeted workflow.
+- Before the workflow-only commit, the full Chromium run on application-code head `8334b58` passed 141 tests with 26 conditionally skipped in 7.9 minutes; the separate ten-repeat Flashcards home-style check passed 10/10. The current-head full Chromium run on `cccb0ae` is still in progress at this documentation checkpoint. Other PR workflows are also being verified; do not claim the PR is ready or merge until all required checks pass.
+- This is a CI orchestration correction, not a reduction in browser coverage: one authoritative full Chromium run plus distinct targeted U3.2 regressions. Future test failures must be diagnosed from the failing test/log and fixed at source; do not blindly rerun the full suite or weaken assertions. Re-run only failed jobs after a diagnosed correction where possible.
+- No production Supabase, `main`, or Production Pages change has occurred. No database migration is required.
