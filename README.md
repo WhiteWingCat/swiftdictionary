@@ -2,6 +2,10 @@
 
 ## Update 3.3.1 — Cross-device visual and animation reliability (in progress)
 
+- Flashcards Recall hold-phase implementation was revised after the dedicated Chromium run showed that the timer-only hold could remain in `holding`. The current branch uses sequential Web Animations API segments for entrance, hold and exit, with the existing bounded completion fallback. The hold animates opacity from 1 to 0.999 and immediately restores full opacity before exit, keeping the overlay visually opaque. The preceding 5,000 ms feedback remains a separate phase; normal transition segments remain 240 + 1,300 + 460 ms and reduced-motion segments 160 + 1,680 + 160 ms.
+- The revised implementation and cache revision `3.2.1-p52` are committed at `3a809859ef3e6d0beee4415c15ad9f4f4d005e20`. Current-head Chromium and dedicated Flashcards verification are running. No fix or cross-device pass is claimed until the current-head browser logs pass and are inspected.
+
+
 - Scope: audit every animation, transition, and animated state across the full website on desktop and mobile, not only the initially reported components.
 - Initial source audit includes the main inline stylesheet, EducationTile/Games, Lessons and Daily Learning, Quiz, Flashcards, Collections, notifications, and account-related UI.
 - Confirmed source-level cause for the desktop-wide failure: the global `@media (prefers-reduced-motion: reduce)` rule in `index.html` applied `animation: none !important` and `transition: none !important` to every element and pseudo-element. When the desktop browser/OS exposes reduced motion, this blanket rule suppresses virtually all website CSS motion. The rule has been narrowed so it no longer globally removes transitions/animations; scroll behaviour remains reduced. Component-level reduced-motion rules were also changed to retain short feedback transitions (roughly 0.16–0.18s) rather than blanket-disable all motion. This preserves a reduced-motion accommodation but does not yet prove the user's desktop preference or verify the resulting preview.
