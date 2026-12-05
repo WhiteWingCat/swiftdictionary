@@ -300,7 +300,7 @@ test("EducationTile starts centered, keeps tiles visible during question open an
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
-  assert.match(games, /previousFrame\\.className="educationtile-board-frame"/);
+  assert.match(games, /previousFrame\\.className=nextFrame\\.className/);
   assert.match(games, /liveTile\\.innerHTML=nextTile\\.innerHTML/);
   assert.match(games, /liveShell\\.insertBefore\\(nextNotice,liveBoardWrap\\)/);
   assert.match(games, /opacity:1!important/);
