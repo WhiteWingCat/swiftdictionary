@@ -38,8 +38,8 @@ test("U3.3.2 requires a cross-device About acknowledgement for existing and new 
 });
 
 test("Flashcards feedback exposes a working manual Next round action without changing automatic timing", () => {
-  assert.ok(flashcards.includes('phaseAction.disabled=false;phaseAction.textContent=uiText("Next round"'));phaseAction\\.textContent=uiText\\("Next round"/);
-  assert.match(flashcards, /if\\(state\\.phase==="feedback"\\)\\{if\\(state\\.roundTransitioning\\)return;clearTimeout\\(state\\.phaseTimer\\)/);
+  assert.ok(flashcards.includes('phaseAction.disabled=false;phaseAction.textContent=uiText("Next round"'));
+  assert.ok(flashcards.includes('if(state.phase==="feedback"){if(state.roundTransitioning)return;clearTimeout(state.phaseTimer)'));
   assert.match(flashcards, /state\\.phaseTimer=setTimeout\\(showMemory,ROUND_FEEDBACK_MS\\)/);
 });
 
