@@ -608,23 +608,23 @@ test("Flash Recall filters out targets that cannot produce four distinct choices
   const end=flashcardsSource.indexOf("\\n  function durationLabel",start);
   assert.ok(start>=0&&end>start,"Flashcards must expose its cached round-pool builder");
   const source=flashcardsSource.slice(start,end);
-  assert.match(source,/const viable=targets\\.filter\\(target=>/,
+  assert.ok(source.includes("const viable=targets.filter(target=>"),
     "Each target must be checked before it can be selected");
-  assert.match(source,/optionIndex\\.size-\\(optionIndex\\.has\\(key\\)\\?1:0\\)>=3/,
+  assert.ok(source.includes("return optionIndex.size-(optionIndex.has(key)?1:0)>=3"),
     "Only targets with three distinct distractors may be used");
-  assert.match(source,/if\\(!pools\\.length\\)throw new Error/,
+  assert.ok(source.includes("if(!pools.length)throw new Error"),
     "A deck with no viable target must fail before the game session starts");
-  assert.match(source,/const freshPools=poolCache\\.pools\\.filter\\(pool=>/,
+  assert.ok(source.includes("const freshPools=poolCache.pools.filter(pool=>"),
     "Mixed Recall must select from the cached per-mode candidate pools");
-  assert.match(source,/while\\(pool\\.cursor<pool\\.candidates\\.length&&state\\.usedQuestionKeys\\.has\\(questionKey\\(pool\\.candidates\\[pool\\.cursor\\]\\)\\)\\)pool\\.cursor\\+\\+/,
+  assert.ok(source.includes("while(pool.cursor<pool.candidates.length&&state.usedQuestionKeys.has(questionKey(pool.candidates[pool.cursor])))pool.cursor++"),
     "Mixed Recall must skip targets already used by another mode");
-  assert.match(source,/if\\(!freshPools\\.length\\)return null/,
+  assert.ok(source.includes("if(!freshPools.length)return null"),
     "The game must stop presenting questions rather than recycle a previously seen target");
-  assert.doesNotMatch(source,/usedQuestionKeys\\.clear\\(\\)/,
+  assert.ok(!source.includes("usedQuestionKeys.clear()"),
     "The used-question set must never be reset mid-game when the deck is exhausted");
-  assert.match(source,/const chosenPool=freshPools\\[Math\\.floor\\(Math\\.random\\(\\)\\*freshPools\\.length\\)\\]/,
+  assert.ok(source.includes("const chosenPool=freshPools[Math.floor(Math.random()*freshPools.length)]"),
     "Gameplay must select only from validated targets that have not already appeared in this challenge");
-  assert.match(source,/state\\.usedQuestionKeys\\.add\\(questionKey\\(target\\)\\)/,
+  assert.ok(source.includes("state.usedQuestionKeys.add(questionKey(target))"),
     "Each selected question must be recorded to prevent repetition for the entire challenge");
   const showStart=flashcardsSource.indexOf("  async function showMemory(){");
   const showEnd=flashcardsSource.indexOf("function showAnswers()",showStart);
