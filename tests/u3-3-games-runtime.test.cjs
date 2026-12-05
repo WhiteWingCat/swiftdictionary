@@ -199,6 +199,12 @@ test("shared Games allowance is reflected in Dashboard progress and allowance ca
   assert.match(html, /games:maximum=>"Complete "\+maximum\+" Flashcards or EducationTile games today\."/);
 });
 
+test("Lazy-loaded Games and Flashcards scripts parse as valid JavaScript", () => {
+  for (const [filename, source] of [["games.js", games], ["flashcards.js", flashcards]]) {
+    assert.doesNotThrow(() => new vm.Script(source, { filename }));
+  }
+});
+
 test("inline application scripts remain syntactically valid", () => {
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1].trim())
