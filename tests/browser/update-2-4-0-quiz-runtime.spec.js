@@ -614,7 +614,10 @@ test("learning introductions are independent per page and help controls reopen t
   });
   expect(rows.ok()).toBeTruthy();
   const pages = (await rows.json()).map(row => row.page_key).sort();
-  expect(pages).toEqual(["flashcards", "lessons", "quiz"]);
+  expect(pages).toContain("about:2026-12-05");
+  expect(pages).toContain("release:3.3.0");
+  const learningPages = pages.filter(page => ["flashcards", "lessons", "quiz"].includes(page));
+  expect(learningPages).toEqual(["flashcards", "lessons", "quiz"]);
 
   const otherAccountRows = await api.get(apiUrl + "/rest/v1/learning_page_introduction_preferences?user_id=eq." +
     encodeURIComponent(premiumSession.user.id) + "&select=page_key", {
