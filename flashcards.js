@@ -855,12 +855,9 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
 
-    let activeAnimation=null,cancelled=false,completed=false,phaseTimer=null,phaseResolver=null;
+    let activeAnimation=null,cancelled=false,completed=false;
     const cancel=()=>{
       cancelled=true;
-      if(phaseTimer!==null)clearTimeout(phaseTimer);
-      phaseTimer=null;
-      const resolve=phaseResolver;phaseResolver=null;resolve?.(false);
       try{activeAnimation?.cancel();}catch{}
       activeAnimation=null;
     };
@@ -870,35 +867,35 @@
       if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
       if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
-    // Phase duration is governed by cancellable timers, not requestAnimationFrame.
-    // RAF can pause/throttle on mobile or backgrounded tabs and previously left
-    // the transition stuck in its opaque hold forever.
-    const waitPhase=duration=>new Promise(resolve=>{
-      if(cancelled){resolve(false);return;}
-      phaseResolver=resolve;
-      phaseTimer=window.setTimeout(()=>{
-        phaseTimer=null;phaseResolver=null;resolve(true);
-      },duration);
-    });
     const playSegment=async(from,to,duration,easing)=>{
       if(cancelled)return false;
       setFrame(from);
-      let animation=null;
       if(duration>0&&typeof overlay.animate==="function"){
+        let animation=null;
         try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
         catch{animation=null;}
+        if(animation){
+          activeAnimation=animation;
+          try{await animation.finished;}
+          catch{if(cancelled)return false;return false;}
+          if(cancelled)return false;
+          setFrame(to);
+          if(activeAnimation===animation)activeAnimation=null;
+          try{animation.cancel();}catch{}
+          return true;
+        }
       }
-      activeAnimation=animation;
-      const elapsed=await waitPhase(duration);
-      if(!elapsed||cancelled)return false;
+      // Older browsers without WAAPI use a timer fallback; modern browsers
+      // complete each phase from the animation's own finished promise.
+      await new Promise(resolve=>window.setTimeout(resolve,duration));
+      if(cancelled)return false;
       setFrame(to);
-      if(activeAnimation===animation)activeAnimation=null;
-      try{animation?.cancel();}catch{}
       return true;
     };
     try{
-      // Feedback is already complete before this sequence starts. The entrance,
-      // opaque hold and exit are separate segments totalling exactly two seconds.
+      // Feedback has already completed. Await the actual end of each visual
+      // segment so the opaque hold cannot be shortened or left awaiting a
+      // separately throttled requestAnimationFrame/timer callback.
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
       if(!await playSegment(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
