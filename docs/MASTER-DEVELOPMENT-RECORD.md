@@ -4621,3 +4621,10 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - Corrected compact mobile EducationTile board sizing with border-box sizing so the 264 px cap includes padding. Updated its browser regression to wait for the compact-width transition to settle before checking final geometry. Hid the mock-user panel in the mobile Flashcards test to remove pointer interception.
 - Focused feature commits: `3d654a35e87fa738c2a482df0f399a500cdafff7`, `2a0bc1a049f4791c16e332b9d92b5e9e8246272c`, `27eb4e84b4c4e457a5db9095e27d7806d3418e8c`, and `17e09a50a661a426eb7bc6f333ab98a91f55fae2`. README update: `f2d285fce36935fcafc2b1fd55fdce3860fb26bc`.
 - These are source corrections awaiting fresh current-head browser verification, not declared fixes. PR #30 remains draft/open/unmerged. Production Supabase, `main`, and Production Pages remain untouched.
+
+
+### U3.3.1 static-check follow-up — 2026-12-05
+
+- The first verification run on the focused phase rewrite failed the Flashcards static compatibility script because its assertions still expected the retired Web Animations API helper names (`runAnimation`, `waitForDuration`, and `setFrame`). The implementation was not reverted; the static assertions were updated to verify the new sequential `waitForPhase` lifecycle and opaque hold instead.
+- Static source inspection confirms all updated contract needles are present, but this is not a substitute for the rerun CI job. Latest feature commit for this correction: `8d9f585856048fa68ce30d051d6e2c053a3c202e`. Cloudflare build-routing passed on the immediately preceding feature commit; the current-head Flashcards, architecture and browser workflows are running/pending.
+- Do not claim the Recall or EducationTile fixes until current-head full Chromium and dedicated Flashcards tests pass and their logs are inspected. PR #30 remains draft/open/unmerged; Production Supabase, `main`, and Production Pages remain untouched.
