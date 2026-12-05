@@ -75,10 +75,15 @@ async function installLocalSupabaseConfig(page) {
       backdrop.querySelector(".swift-release-done, .swift-release-close")?.click();
     }
   };
-  const observer = new MutationObserver(dismissReleaseNotes);
+  const dismissAboutNotice = () => {
+    const backdrop = document.getElementById("swiftAboutBackdrop");
+    if (backdrop && !backdrop.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
+  };
+  const observer = new MutationObserver(() => { dismissReleaseNotes(); dismissAboutNotice(); });
   const start = () => {
     observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     dismissReleaseNotes();
+    dismissAboutNotice();
   };
   if (document.documentElement) start();
   else document.addEventListener("DOMContentLoaded", start, { once: true });
