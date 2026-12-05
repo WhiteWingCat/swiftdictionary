@@ -106,3 +106,10 @@ Latest feature head: `536886a40056497ec5d1f3317766feda0a5f7f22`. New current-hea
 The p55 dedicated Flashcards browser run still failed three transition assertions. The new diagnostic output showed that by the time the failure handler ran, the transition overlay no longer existed, the Flashcards game remained mounted, the phase label had already returned to Memorise the card, and the control showed Answer now. That is evidence the transition had completed; the previous 1,500 ms detachment assertions and polling for a 160 ms reduced-motion exit phase were too tight for CI scheduling.
 
 Changed those browser tests to instrument the actual Element.remove() timestamp, wait for real overlay detachment (up to 3,500 ms), and assert the measured transition duration is at least 1,900 ms and below 3,500 ms. Reduced-motion verification now validates the overall duration and the configured 160/1,680/160 ms split without requiring Playwright to catch the brief exit phase. The feedback period remains independently measured at 5,000 ms before the transition begins. Latest test-only commit: 7af0553baa4b483a80407dc484a336bde2a0f156; fresh CI is pending.
+
+
+## Follow-up — dedicated Flashcards Chromium verification passed
+
+On feature head `43d1304efe8df7f0c6b1445c54c214f8b56aa8c8`, the dedicated Update 2.5.0 Flashcards workflow completed successfully: static checks passed and all 46 Chromium Mock User Flashcards browser tests passed. This includes the full feedback/transition timing tests and reduced-motion case. No transition diagnostic was emitted, so the diagnostic failure paths were not entered.
+
+Cloudflare build-routing also passed, and Cloudflare Pages deployed the exact head to `https://868266fb.swiftdictionary.pages.dev`. Full architecture/Chromium, targeted Chromium and signed-out browser smoke workflows remained in progress. This is a dedicated Flashcards pass, not yet a full-suite pass or preview handoff.
