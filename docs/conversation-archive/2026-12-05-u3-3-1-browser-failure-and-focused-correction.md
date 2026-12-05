@@ -113,3 +113,10 @@ Changed those browser tests to instrument the actual Element.remove() timestamp,
 On feature head `43d1304efe8df7f0c6b1445c54c214f8b56aa8c8`, the dedicated Update 2.5.0 Flashcards workflow completed successfully: static checks passed and all 46 Chromium Mock User Flashcards browser tests passed. This includes the full feedback/transition timing tests and reduced-motion case. No transition diagnostic was emitted, so the diagnostic failure paths were not entered.
 
 Cloudflare build-routing also passed, and Cloudflare Pages deployed the exact head to `https://868266fb.swiftdictionary.pages.dev`. Full architecture/Chromium, targeted Chromium and signed-out browser smoke workflows remained in progress. This is a dedicated Flashcards pass, not yet a full-suite pass or preview handoff.
+
+
+## Follow-up — broader-suite timing tolerance and elapsed-time capture
+
+The dedicated Flashcards workflow passed all 46 browser tests on `43d1304`, while the broader signed-out Chromium smoke suite on the same head failed four transition completion assertions. In each failure, the diagnostic snapshot showed the overlay was already removed and the game had returned to the Memorise phase by the time the catch handler ran. The broader suite runs more Chromium tests concurrently than the dedicated Flashcards workflow, suggesting scheduling contention; however, the exact removal elapsed time was not captured in that run.
+
+Added the measured removal elapsed time to diagnostics and widened only the affected browser-test completion waits and upper bounds from 3,500 ms to 5,000 ms. The configured 240/1,300/460 ms normal and 160/1,680/160 ms reduced-motion phase split, plus the separate 5,000 ms feedback interval, remain unchanged. Latest test-only commits: `dba393dbcefed877914c319f028e981aab20bce2` and `5c966e618d4b855d95a637170f522ac305695242`. Fresh current-head CI is required.
