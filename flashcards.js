@@ -905,7 +905,7 @@
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      if(!await playSegment(entranceTo,entranceTo,holdDuration,"linear"))return;
+      // A zero-distance WAAPI animation can leave its finished promise pending in Chromium.\n      // Keep the overlay opaque and wait the hold as its own cancellable time phase.\n      await new Promise(resolve=>window.setTimeout(resolve,holdDuration));\n      if(cancelled)return;\n      setFrame(entranceTo);
       if(!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
