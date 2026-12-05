@@ -453,7 +453,7 @@ function renderGame(){
  }
  hub.replaceChildren(...nextTree.childNodes);
  if((firstBoardForSession||state.enteringGame||state.boardEntrancePending)&&!state.introPlaying){state.renderedSessionId=s.session_id;state.boardEntrancePending=false;animateBoardPanel("enter");animateTileSet("enter");}
- else if(!state.introPlaying){if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);}animateTileStateChanges(previousTileStates);}
+ else if(!state.introPlaying){if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);if(!previousHadQuestion&&state.question)animateTileSet("question-open");}animateTileStateChanges(previousTileStates);}
  if(state.question&&(!previousHadQuestion||state.questionLeaving))animateQuestionPanel(!state.questionLeaving);
  
  if(state.enteringGame){state.enteringGame=false;}
