@@ -615,7 +615,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/prefers-reduced-motion:reduce/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/waitForAnimation\(holdFrom,holdTo,holdDuration,"linear"\)/);
+ assert.match(flashcards,/if\(!await waitForHold\(holdDuration\)\)return/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/flash-round-transition/);
  assert.match(flashcards,/prefers-reduced-motion: reduce/);
