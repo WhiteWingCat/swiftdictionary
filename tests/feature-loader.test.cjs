@@ -122,7 +122,7 @@ test("a failed content-package request can be retried without injecting feature 
 
   const retry = harness.window.SwiftDictionaryFeatureLoader.load("flashcards");
   await tick();
-  await finishScripts(harness, ["flashcards.js?v=3.2.1-p50", "games.js?v=3.3.0-p64"]);
+  await finishScripts(harness, ["flashcards.js?v=3.2.1-p51", "games.js?v=3.3.0-p64"]);
   await retry;
   assert.equal(harness.window.SwiftDictionaryFeatureLoader.isLoaded("flashcards"), true);
 });
