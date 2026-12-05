@@ -854,72 +854,76 @@
     overlay.dataset.phase="entering";
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
-    game.appendChild(overlay);
 
-    let activeAnimation=null,cancelled=false,completed=false,holdTimer=null,resolveHold=null;
-    const cancel=()=>{
-      cancelled=true;
-      try{activeAnimation?.cancel();}catch{}
-      activeAnimation=null;
-      if(holdTimer!==null){window.clearTimeout(holdTimer);holdTimer=null;}
-      const finishHold=resolveHold;resolveHold=null;finishHold?.();
-    };
-    state.roundTransitionCancel=cancel;
+    let activeAnimation=null,cancelled=false,completed=false,fallbackTimer=null,resolveWait=null;
     const setFrame=frame=>{
       overlay.style.opacity=String(frame.opacity);
       if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
       if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
-    const playSegment=async(from,to,duration,easing)=>{
-      if(cancelled)return false;
-      setFrame(from);
-      if(duration>0&&typeof overlay.animate==="function"){
-        let animation=null;
+    const cancel=()=>{
+      cancelled=true;
+      try{activeAnimation?.cancel();}catch{}
+      activeAnimation=null;
+      const finish=resolveWait;resolveWait=null;finish?.(false);
+      if(fallbackTimer!==null){window.clearTimeout(fallbackTimer);fallbackTimer=null;}
+    };
+    state.roundTransitionCancel=cancel;
+    const waitForAnimation=(from,to,duration,easing)=>new Promise(resolve=>{
+      let settled=false,animation=null;
+      const finish=success=>{
+        if(settled)return;
+        settled=true;
+        if(fallbackTimer!==null){window.clearTimeout(fallbackTimer);fallbackTimer=null;}
+        if(activeAnimation===animation)activeAnimation=null;
+        if(resolveWait===finish)resolveWait=null;
+        if(success&&!cancelled)setFrame(to);
+        try{animation?.cancel();}catch{}
+        resolve(!!success&&!cancelled);
+      };
+      resolveWait=finish;
+      if(cancelled){finish(false);return;}
+      if(duration<=0){finish(true);return;}
+      if(typeof overlay.animate==="function"){
         try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
         catch{animation=null;}
-        if(animation){
-          activeAnimation=animation;
-          try{await animation.finished;}
-          catch{if(cancelled)return false;return false;}
-          if(cancelled)return false;
-          setFrame(to);
-          if(activeAnimation===animation)activeAnimation=null;
-          try{animation.cancel();}catch{}
-          return true;
-        }
       }
-      // Older browsers without WAAPI use a timer fallback; modern browsers
-      // complete each phase from the animation's own finished promise.
-      await new Promise(resolve=>window.setTimeout(resolve,duration));
-      if(cancelled)return false;
-      setFrame(to);
-      return true;
-    };
+      if(animation){
+        activeAnimation=animation;
+        animation.addEventListener("finish",()=>finish(true),{once:true});
+        animation.addEventListener("cancel",()=>finish(false),{once:true});
+      }
+      // Animation events are the primary clock. The bounded fallback prevents
+      // a browser animation timeline from leaving a feedback overlay mounted.
+      fallbackTimer=window.setTimeout(()=>{overlay.dataset.animationFallback="true";finish(true);},duration+120);
+    });
     try{
-      // Feedback has already completed. Await the actual end of each visual
-      // segment so the opaque hold cannot be shortened or left awaiting a
-      // separately throttled requestAnimationFrame/timer callback.
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
-      if(!await playSegment(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
+      setFrame(entranceFrom);
+      overlay.style.outlineOffset="0px";
+      game.appendChild(overlay);
+      void overlay.offsetWidth;
+      if(!await waitForAnimation(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
       if(!state.game||state.ending)return;
 
-      setFrame(entranceTo);
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      // A zero-distance WAAPI animation can leave its finished promise pending in Chromium.
-      // Keep the overlay opaque and wait the hold as its own cancellable time phase.
-      await new Promise(resolve=>{resolveHold=resolve;holdTimer=window.setTimeout(()=>{holdTimer=null;resolveHold=null;resolve();},holdDuration);});
-      if(cancelled)return;
+      // Animate an imperceptible outline offset so Chromium always emits a
+      // non-zero-duration finish event while the visible overlay stays opaque.
+      const holdFrom={...entranceTo,outlineOffset:"0px"};
+      const holdTo={...entranceTo,outlineOffset:"0.0001px"};
+      if(!await waitForAnimation(holdFrom,holdTo,holdDuration,"linear"))return;
+      if(cancelled||!state.game||state.ending)return;
       setFrame(entranceTo);
-      if(!state.game||state.ending)return;
+      overlay.style.outlineOffset="0px";
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
       const exitTo=reduced?{opacity:0}:{opacity:0,transform:"scale(.96)",filter:"blur(0)"};
-      if(!await playSegment(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
+      if(!await waitForAnimation(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
       completed=true;
     }finally{
       if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
