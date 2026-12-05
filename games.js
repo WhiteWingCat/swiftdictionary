@@ -457,7 +457,8 @@ function renderGame(){
  const shell=hub.querySelector(".educationtile-shell");
  const header=shell.querySelector(".educationtile-toolbar");
  header.innerHTML='<div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div>';
- const noticeSlot=shell.querySelector(".educationtile-notice-slot");\n noticeSlot.hidden=!state.notice;
+ const noticeSlot=shell.querySelector(".educationtile-notice-slot");
+ noticeSlot.hidden=!state.notice;
  let notice=noticeSlot.querySelector('[role="status"]');
  if(state.notice){
   if(!notice){notice=document.createElement("p");notice.setAttribute("role","status");noticeSlot.appendChild(notice);}
