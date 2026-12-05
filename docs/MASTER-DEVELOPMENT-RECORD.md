@@ -4739,3 +4739,13 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - Before the workflow-only commit, the full Chromium run on application-code head `8334b58` passed 141 tests with 26 conditionally skipped in 7.9 minutes; the separate ten-repeat Flashcards home-style check passed 10/10. The current-head full Chromium run on `cccb0ae` is still in progress at this documentation checkpoint. Other PR workflows are also being verified; do not claim the PR is ready or merge until all required checks pass.
 - This is a CI orchestration correction, not a reduction in browser coverage: one authoritative full Chromium run plus distinct targeted U3.2 regressions. Future test failures must be diagnosed from the failing test/log and fixed at source; do not blindly rerun the full suite or weaken assertions. Re-run only failed jobs after a diagnosed correction where possible.
 - No production Supabase, `main`, or Production Pages change has occurred. No database migration is required.
+
+
+## U3.3.1 final verification and merge — 2026-12-05
+
+- The authoritative Full Chromium browser regression completed successfully on PR head `cccb0aee144d012f08270ba4b94c092ba9d35ad9`. The complete Chromium suite and the subsequent ten-repeat Flashcards home styling regression both completed with success. The overall SwiftDictionary Architecture and Browser Regression workflow also concluded successfully. This closes the last pending PR verification item.
+- Rechecked PR #30 immediately before merge: base `main`, head unchanged at `cccb0aee144d012f08270ba4b94c092ba9d35ad9`, open, ready for review and mergeable. Updated its description to record completed verification, then squash-merged it with an expected-head SHA guard.
+- PR #30 is closed/merged. Application merge commit: `4b75dcd008d8e623a34e3892b0e04cf2c6cb2056`.
+- Cloudflare Pages check for the application merge commit completed with `success` and reported **Deployed successfully** for the `swiftdictionary` Pages project. The active Pages check is authoritative; the legacy `Workers Builds: swiftdictionary-testing` integration is retired and is not the production deployment path.
+- Updated the main-branch README in commit `4baef7b110c2e86a5a8afd72bde6c1db9f3dd883` to replace the stale in-progress U3.3.1 status with the completed release summary, CI results, and production Pages deployment record. This README-only commit triggers a subsequent Pages build/deployment; its check was still in progress at this documentation checkpoint and must be verified separately before claiming the latest main commit is fully deployed.
+- No Production Supabase migration, schema change, or data change was required for U3.3.1. No Production Supabase operation was performed.
