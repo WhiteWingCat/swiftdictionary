@@ -99,3 +99,10 @@ The first browser run after restoring `renderGame(mount)` still showed the Recal
 Reworked the wait again: each `waitForPhase()` call now owns a timer ID and cancellation closure in its own local scope, rather than sharing a timer handle across phases. Added DOM dataset diagnostics recording timer schedule/fire/cancel/finish phase and timestamps, and added browser-test failure logging for normal and reduced-motion cases. The 5-second feedback and separate 2-second transition contract remains unchanged. Bumped the Flashcards cache key to `3.2.1-p55` and aligned known references. Function inventory remains 68/68 against the previous checkpoint.
 
 Latest feature head: `536886a40056497ec5d1f3317766feda0a5f7f22`. New current-head workflows are queued/pending; no browser verification or preview handoff is claimed.
+
+
+## Follow-up — CI diagnostics distinguished a timing assertion race
+
+The p55 dedicated Flashcards browser run still failed three transition assertions. The new diagnostic output showed that by the time the failure handler ran, the transition overlay no longer existed, the Flashcards game remained mounted, the phase label had already returned to Memorise the card, and the control showed Answer now. That is evidence the transition had completed; the previous 1,500 ms detachment assertions and polling for a 160 ms reduced-motion exit phase were too tight for CI scheduling.
+
+Changed those browser tests to instrument the actual Element.remove() timestamp, wait for real overlay detachment (up to 3,500 ms), and assert the measured transition duration is at least 1,900 ms and below 3,500 ms. Reduced-motion verification now validates the overall duration and the configured 160/1,680/160 ms split without requiring Playwright to catch the brief exit phase. The feedback period remains independently measured at 5,000 ms before the transition begins. Latest test-only commit: 7af0553baa4b483a80407dc484a336bde2a0f156; fresh CI is pending.
