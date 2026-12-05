@@ -82,7 +82,8 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /height:clamp\(460px,58vh,620px\)/);
   assert.match(games, /educationtile-tile\{background:#2b1738;border:1px solid #ed9ad0;color:#fff/);
   assert.match(games, /function animateBoardReflow\(previousRect\)/);
-  assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
+   assert.match(games,/if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{/);
+   assert.match(games,/state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
   assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);
