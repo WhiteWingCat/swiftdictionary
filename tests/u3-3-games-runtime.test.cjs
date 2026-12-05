@@ -567,9 +567,9 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
- assert.match(flashcards,/const playSegment=\(from,to,duration,easing\)=>/);
+ assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/if\(!await playSegment\(entranceFrom,entranceTo,entranceDuration,/);
- assert.match(flashcards,/const playSegment=\(from,to,duration,easing\)=>/);
+ assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
  assert.match(flashcards,/if\(!await playSegment\(entranceTo,entranceTo,holdDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
