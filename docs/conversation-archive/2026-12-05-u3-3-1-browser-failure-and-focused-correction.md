@@ -58,3 +58,12 @@ A subsequent architecture/content regression run identified two more assertions 
 ## Follow-up — remaining animation wiring assertion cleanup
 
 The first architecture rerun after updating the Recall timing test still found the separate site-wide animation-wiring test expected the removed WAAPI helper names. Updated its remaining entrance/hold/exit assertions to the new `waitForPhase` implementation. The dedicated Flashcards static/mock-account checks passed on the preceding commit `15f8ca5de85a92d216fc3993f1f9ba558b735572`, but its Chromium browser job remained in progress. Latest feature commit: `927b198001d178d2244e0d72c0c157b0d242dc1e`; current-head browser checks are pending/running and no fix is declared complete.
+
+
+## Follow-up — Recall phase timer isolation (2026-12-05)
+
+The next full, targeted and dedicated Flashcards Chromium runs all reproduced the same defect: the Recall overlay entered its `holding` phase but did not reliably advance to `exiting` or detach. This was a runtime failure, not a timing assertion issue.
+
+Reconstructed only the transition lifecycle and cleanup in `flashcards.js`. Each phase now keeps its timer handle in the transition's local closure, rather than sharing `state.roundTransitionTimer` with game cleanup. Cancellation clears the local handle and resolves the currently awaited phase. The required timing contract is unchanged: 5,000 ms answer feedback first, then a separate 2,000 ms transition (normal 240/1,300/460 ms; reduced motion 160/1,680/160 ms).
+
+The runtime cache key is now `3.2.1-p54`; the lazy loader, Pages build script, routing guard and relevant static/browser assertions were aligned. The first cache-aligned static rerun found two additional p53 expectations in account-deletion and Games runtime tests; those were corrected as well. Latest feature head: `6275bcf6b2d855787459e93d34eeb0ed64bd2531`. Fresh current-head verification is required. No passing browser result or preview handoff is claimed yet.
