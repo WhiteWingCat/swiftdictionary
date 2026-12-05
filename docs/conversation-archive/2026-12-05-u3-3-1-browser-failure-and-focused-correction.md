@@ -90,3 +90,12 @@ On feature head `e92d5ef98d778bc9421ff0a62e3182c74eb89ed3`, architecture/content
 The authenticated local-Supabase Quiz/Flashcards workflow failed its Chinese Flashcards review scenario: after Begin Game, the `.flash-game` element was missing. I traced this to my timer-cleanup edit. The replacement boundary had unintentionally removed the adjacent `renderGame(mount)` function along with the old one-line `clearTimers()`. This was a regression introduced by that edit, not a flaky assertion.
 
 Restored the exact `renderGame(mount)` implementation from the previous source checkpoint. A function-declaration comparison now shows all 68 named functions from the previous checkpoint are present in the restored file. Added a static guard that explicitly checks the game renderer and its `.flash-game` mount template. Latest feature head is `efd79bafbf5274f577e81d045d926e4e31ea86ba`; new current-head workflows are pending/queued. The fix is not considered verified until Chromium confirms the game starts and the Recall transition finishes correctly.
+
+
+## Follow-up — timer remained stuck after renderer restoration
+
+The first browser run after restoring `renderGame(mount)` still showed the Recall transition stuck in `holding` and failing to detach/enter `exiting` in normal and reduced-motion tests. This establishes that the renderer deletion was a separate regression and not the original timer defect.
+
+Reworked the wait again: each `waitForPhase()` call now owns a timer ID and cancellation closure in its own local scope, rather than sharing a timer handle across phases. Added DOM dataset diagnostics recording timer schedule/fire/cancel/finish phase and timestamps, and added browser-test failure logging for normal and reduced-motion cases. The 5-second feedback and separate 2-second transition contract remains unchanged. Bumped the Flashcards cache key to `3.2.1-p55` and aligned known references. Function inventory remains 68/68 against the previous checkpoint.
+
+Latest feature head: `536886a40056497ec5d1f3317766feda0a5f7f22`. New current-head workflows are queued/pending; no browser verification or preview handoff is claimed.
