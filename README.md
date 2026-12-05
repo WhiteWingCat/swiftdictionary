@@ -431,3 +431,12 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 - Updated runtime asset revisions to Games `3.3.0-p59` and Flashcards `3.2.1-p44`, with aligned feature loader, Pages build script, and static assertions.
 - Latest feature head at this note: `e583035050cffd1ab733960ef59fa5f2edc62630`. The full Chromium, targeted browser, dedicated Flashcards, and build-routing workflows have been queued for this exact head. No pass is claimed until their logs are inspected and the desktop/mobile regressions pass.
 - PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
+
+
+## U3.3.1 implementation correction — 2026-12-05
+
+- Flashcards Recall no longer uses `requestAnimationFrame` as the clock for transition phases. The previous RAF-based hold could stall indefinitely when frames were paused or throttled. Each phase now has a cancellable timer while Web Animations provide the visible interpolation: the full 5,000 ms feedback completes first, followed by 240 ms entrance + 1,300 ms opaque hold + 460 ms exit (reduced motion: 160 + 1,680 + 160 ms). The next memory round starts only after exit completes.
+- EducationTile now updates the existing live shell in place. During same-session renders, the board frame and nine tile button nodes remain attached in their original DOM positions; only the changing header, notice, question panel, and tile state are updated. Board layout motion remains, while frame/tile opacity is forced to remain visible during question open/close.
+- Desktop and mobile browser coverage now samples the actual question-close interval, checks all nine original node identities, effective ancestor opacity, and nonzero tile/frame geometry. The desktop test also verifies that question opening does not start another tile fade.
+- Runtime cache revisions: Games `3.3.0-p61`; Flashcards `3.2.1-p49`. The feature loader, Cloudflare Pages build script, routing guard, and static assertions are aligned.
+- Verification for this correction is in progress on PR #30. No successful desktop/mobile pass or fixed preview is claimed until the latest Chromium and dedicated Flashcards logs are inspected. Production, `main`, and Production Supabase remain untouched.
