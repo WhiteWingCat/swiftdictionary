@@ -441,7 +441,7 @@ function renderGame(){
  // question panel and sync tile state. Reparenting the frame on every render
  // can cancel in-flight layout motion and briefly blank the board.
  if(!firstBoardForSession&&liveShell&&previousFrame&&nextFrame){
-  previousFrame.className="educationtile-board-frame";
+  previousFrame.className=nextFrame.className;
   const oldTiles=new Map([...previousFrame.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile]));
   for(const nextTile of nextFrame.querySelectorAll(".educationtile-tile")){
    const liveTile=oldTiles.get(String(nextTile.dataset.position));if(!liveTile)continue;
