@@ -1389,6 +1389,7 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
     requestAnimationFrame(sample);
   });
   await openMockFlashcards(page);
+  await page.locator("#swiftMockPanel").evaluate(panel=>panel.style.display="none");
   await page.setViewportSize({width:390,height:844});
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
