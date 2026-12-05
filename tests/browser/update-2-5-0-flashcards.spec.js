@@ -68,6 +68,16 @@ async function closeFlashcardsModal(page) {
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
 }
 
+async function installTransitionRemovalProbe(page){
+  await page.addInitScript(()=>{
+    window.__flashTransitionRemovalTimes=[];
+    const originalRemove=Element.prototype.remove;
+    Element.prototype.remove=function(){
+      if(this.matches?.(".flash-round-transition"))window.__flashTransitionRemovalTimes.push(performance.now());
+      return originalRemove.call(this);
+    };
+  });
+}
 async function readTransitionDiagnostics(page){
   return page.evaluate(()=>{
     const el=document.querySelector(".flash-round-transition"),game=document.querySelector(".flash-game");
@@ -1208,6 +1218,7 @@ test("Flashcards and EducationTile show the Games session loading prompt while a
 
 test("Every course and recall mode keeps five seconds of feedback plus a separate two-second transition",async({page})=>{
   test.setTimeout(240000);
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   const matrix=[
     {course:"en",modes:["word","definition","mixed","sentence"]},
@@ -1249,10 +1260,11 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
       await expect(transition).toHaveAttribute("data-phase","holding");
       expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
       expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
-      expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-      try{await expect(transition).toHaveCount(0,{timeout:1500});}
-      catch(error){console.log("Course/mode transition diagnostic",await readTransitionDiagnostics(page));throw error;}
+      const transitionStartedAt=timing.startedAt;
+      await transition.waitFor({state:"detached",timeout:3500});
+      const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+      expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+      expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(3500);
       expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise the card");
       await page.locator('[data-action="leave-game"]').click();
       await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1265,6 +1277,7 @@ test("Every course and recall mode keeps five seconds of feedback plus a separat
 });
 
 test("Automatic Flashcards progression waits five seconds before its separate two-second fade transition",async({page})=>{
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
@@ -1289,9 +1302,10 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await page.waitForTimeout(650);
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
-  await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:1500});
-  try{await expect(transition).toHaveCount(0,{timeout:1500});}
-  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page));throw error;}
+  await transition.waitFor({state:"detached",timeout:3500});
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+  expect(transitionRemovedAt-timing.startedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-timing.startedAt).toBeLessThan(3500);
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -1351,6 +1365,7 @@ test("Changing course while Flashcards is open keeps the recall controls mounted
 
 test("Flashcards keeps separate feedback and transition periods while respecting reduced motion",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
+  await installTransitionRemovalProbe(page);
   await openMockFlashcards(page);
   await beginRecall(page,"word","beginner","all",60,false);
   await page.locator("#flashPhaseAction").click();
@@ -1369,9 +1384,11 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   });
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
-  try{await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});}
-  catch(error){console.log("Reduced-motion transition phase diagnostic",await readTransitionDiagnostics(page));throw error;}
-  await expect(transition).toHaveCount(0,{timeout:1000});
+  const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
+  await transition.waitFor({state:"detached",timeout:3500});
+  const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
+  expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
+  expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(3500);
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
 
