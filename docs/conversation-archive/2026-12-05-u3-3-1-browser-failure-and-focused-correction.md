@@ -43,3 +43,8 @@ The PR remains draft/open/unmerged. Current-head CI for the corrections is requi
 ## Next verification gate
 
 Inspect the latest PR-head workflow runs and their logs. Require architecture/content, build-routing, targeted Chromium, full Chromium and dedicated Flashcards checks to pass. Inspect the PR Pages deployment status separately; a routing guard is not a preview deployment. If a browser failure remains, reconstruct only the failing affected code path and preserve the approved feature contract. Do not relax assertions to manufacture a pass.
+
+
+## Follow-up — static compatibility assertion correction
+
+The first CI run after the focused source rewrite failed the Flashcards static compatibility script because its assertions still named the removed WAAPI helpers. Updated those assertions to check the new `waitForPhase` entrance/hold/exit sequence and the explicit opaque hold. The latest feature commit is `8d9f585856048fa68ce30d051d6e2c053a3c202e`. Current-head Actions runs have been queued; their outcomes remain pending. This static assertion correction is not evidence that the runtime/browser fixes pass.
