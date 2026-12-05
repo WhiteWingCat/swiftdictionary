@@ -4693,3 +4693,10 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - On feature head `43d1304efe8df7f0c6b1445c54c214f8b56aa8c8`, the dedicated Update 2.5.0 Flashcards workflow completed successfully: static checks passed and all 46 Chromium Mock User Flashcards browser tests passed. This includes the revised removal-time assertions and reduced-motion timing test; no transition diagnostic was emitted, meaning the tests completed without entering the diagnostic failure paths.
 - The same head's Cloudflare build-routing guard passed and Cloudflare Pages reported a successful preview deployment (`https://868266fb.swiftdictionary.pages.dev`). Architecture/full Chromium, targeted Chromium, and signed-out smoke browser workflows were still running at this checkpoint; do not treat this dedicated pass as a full-suite pass.
 - PR #30 remains draft/open/unmerged. No production Supabase, main branch or production Pages changes.
+
+
+### U3.3.1 full-suite CI scheduling follow-up — 2026-12-05
+
+- The dedicated Flashcards workflow passed all 46 browser tests on `43d1304`, but the broader signed-out smoke suite on the same head failed four timing assertions. Failure diagnostics again showed that the transition overlay had already been removed and the game had returned to the Memorise phase by the time the catch handler ran. The full suite runs many other Chromium tests concurrently, unlike the dedicated Flashcards job; this is consistent with CI scheduling contention, but exact removal elapsed time had not yet been captured.
+- Added elapsed-time reporting to the removal diagnostics and widened only the affected transition completion waits/upper bounds from 3,500 ms to 5,000 ms. The expected configured split and independent 5,000 ms feedback measurement remain unchanged. This is a bounded CI tolerance, not a change to the runtime transition durations.
+- Latest test-only commits: `dba393dbcefed877914c319f028e981aab20bce2` and `5c966e618d4b855d95a637170f522ac305695242`. Current-head full/targeted browser verification is pending. No full-suite pass or preview handoff is claimed.
