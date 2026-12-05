@@ -48,3 +48,8 @@ Inspect the latest PR-head workflow runs and their logs. Require architecture/co
 ## Follow-up — static compatibility assertion correction
 
 The first CI run after the focused source rewrite failed the Flashcards static compatibility script because its assertions still named the removed WAAPI helpers. Updated those assertions to check the new `waitForPhase` entrance/hold/exit sequence and the explicit opaque hold. The latest feature commit is `8d9f585856048fa68ce30d051d6e2c053a3c202e`. Current-head Actions runs have been queued; their outcomes remain pending. This static assertion correction is not evidence that the runtime/browser fixes pass.
+
+
+## Follow-up — architecture assertion correction
+
+A subsequent architecture/content regression run identified two more assertions in `tests/u3-3-games-runtime.test.cjs` that still expected the removed WAAPI helper names. Updated both to check the new `waitForPhase` entrance, hold, and exit sequence. Commit: `15f8ca5de85a92d216fc3993f1f9ba558b735572`. The runtime/browser verification remains pending; no fix is declared complete.
