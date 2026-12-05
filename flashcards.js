@@ -855,13 +855,50 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
 
-    let activeAnimation=null,cancelled=false,completed=false,fallbackTimer=null,fallbackResolve=null;
+    let activeAnimation=null,cancelled=false,completed=false,frameRequest=null,phaseResolver=null;
     const cancel=()=>{
       cancelled=true;
-      if(fallbackTimer!==null)window.clearTimeout(fallbackTimer);
-      fallbackTimer=null;
-      const resolve=fallbackResolve;fallbackResolve=null;resolve?.(false);
+      if(frameRequest!==null)cancelAnimationFrame(frameRequest);
+      frameRequest=null;
+      const resolve=phaseResolver;phaseResolver=null;resolve?.(false);
       try{activeAnimation?.cancel();}catch{}
+      activeAnimation=null;
+    };
+    state.roundTransitionCancel=cancel;
+    const setFrame=frame=>{
+      overlay.style.opacity=String(frame.opacity);
+      if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
+      if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
+    };
+    const waitPhase=duration=>new Promise(resolve=>{
+      if(cancelled){resolve(false);return;}
+      const startedAt=performance.now();
+      phaseResolver=resolve;
+      const sample=now=>{
+        if(cancelled){phaseResolver=null;frameRequest=null;resolve(false);return;}
+        if(now-startedAt>=duration){phaseResolver=null;frameRequest=null;resolve(true);return;}
+        frameRequest=requestAnimationFrame(sample);
+      };
+      frameRequest=requestAnimationFrame(sample);
+    });
+    const playSegment=async(from,to,duration,easing)=>{
+      if(cancelled)return false;
+      setFrame(from);
+      let animation=null;
+      if(duration>0&&typeof overlay.animate==="function"){
+        try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
+        catch{animation=null;}
+      }
+      activeAnimation=animation;
+      const elapsed=await waitPhase(duration);
+      if(!elapsed)return false;
+      if(cancelled)return false;
+      setFrame(to);
+      if(activeAnimation===animation)activeAnimation=null;
+      try{animation?.cancel();}catch{}
+      return true;
+    };
+    try{activeAnimation?.cancel();}catch{}
       activeAnimation=null;
     };
     state.roundTransitionCancel=cancel;
