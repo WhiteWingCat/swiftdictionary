@@ -300,9 +300,9 @@ test("EducationTile starts centered, keeps tiles visible during question open an
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
-  assert.match(games, /previousFrame\\.className=nextFrame\\.className/);
-  assert.match(games, /liveTile\\.innerHTML=nextTile\\.innerHTML/);
-  assert.match(games, /liveShell\\.insertBefore\\(nextNotice,liveBoardWrap\\)/);
+  assert.match(games, /previousFrame\.className=nextFrame\\.className/);
+  assert.match(games, /liveTile\.innerHTML=nextTile\\.innerHTML/);
+  assert.match(games, /liveShell\.insertBefore\\(nextNotice,liveBoardWrap\\)/);
   assert.match(games, /opacity:1!important/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board-frame\{width:min\(100%,280px\)/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board\{max-width:264px/);
@@ -572,7 +572,7 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
  assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
- assert.match(flashcards,/phaseTimer=window\\.setTimeout\\(/);
+ assert.match(flashcards,/phaseTimer=window\.setTimeout\\(/);
  assert.match(flashcards,/if\(!await playSegment\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/const playSegment=async\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
