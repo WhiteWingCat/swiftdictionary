@@ -77,6 +77,9 @@
   // English/Chinese dictionaries.
   const flashcardSupportLookupCache=new Map();
   const flashcardCorrectionSetCache=new Map();
+  // Cache immutable candidate pools for the active session; only shuffled cursors
+  // and the used-question set change between rounds.
+  let roundPoolCache=null;
   function flashcardSupportLookup(language){
     if(!flashcardSupportLookupCache.has(language)){
       const source=window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.flashcards?.[language]||{};
@@ -671,7 +674,7 @@
     const collapsed=blanked.replace(/(?:_____){2,}/g,"_____");
     return collapsed===source?source+" _____":collapsed;
   }
-  function makeRound(deck){
+  function buildRoundPools(deck){
     const chinese=(state.game?.learningLanguage||course)==="zh";
     const normalize=v=>String(v||"").normalize("NFKC").replace(/[\s\p{P}\p{S}]+/gu,"").toLocaleLowerCase();
     const cueFor=(w,mode)=>{
@@ -689,9 +692,6 @@
     const supportsMode=(w,mode)=>{
       if(!chinese){
         const language=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
-        // Malay Sentence Recall must only select cards that have a sentence-level
-        // Malay translation. A headword/definition translation is not a substitute
-        // for translating the example sentence shown to the learner.
         if(mode==="sentence"&&language==="ms")return !!(w.exampleMsReviewed&&w.exampleMs&&cueFor(w,mode));
         return true;
       }
@@ -712,10 +712,6 @@
         return true;
       }
       if(mode==="sentence"&&(state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en"))==="ms"){
-        // Chinese catalogue records historically listed only word/translation
-        // modes even when they contained a source sentence. Permit Sentence
-        // Recall only when a manually corrected Malay sentence is present;
-        // never promote generated, unreviewed example translations.
         return !!(w.exampleMsReviewed&&w.exampleMs&&cueFor(w,mode));
       }
       return !Array.isArray(w.availableModes)||w.availableModes.includes(mode);
@@ -727,7 +723,10 @@
         const hasSupport=w.card_type==="custom"?!!(w.translation_text||w.back_text):!!translationFor(w);
         if(!hasSupport)return false;
       }
-      const key=questionKey(w);if(!key||seenCards.has(key))return false;seenCards.add(key);return true;
+      const key=questionKey(w);
+      if(!key||seenCards.has(key))return false;
+      seenCards.add(key);
+      return true;
     });
     const targets=state.weakOnly?available.filter(w=>!w._flashDistractor&&state.weakKeys.has(cardKey(w))):available.filter(w=>!w._flashDistractor);
     if(!targets.length)throw new Error("There are no cards available for this recall mode.");
@@ -735,8 +734,6 @@
     const pools=modes.map(mode=>{
       const modeCards=available.filter(card=>supportsMode(card,mode));
       const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
-      // Index distinct answer choices once. The previous per-target scan rebuilt
-      // the same Set for every card, making round selection quadratic on large decks.
       const optionIndex=new Map();
       for(const card of modeCards){
         const key=normalize(optionValue(card));
@@ -747,14 +744,37 @@
         const key=normalize(optionValue(target));
         return optionIndex.size-(optionIndex.has(key)?1:0)>=3;
       });
-      return {mode,viable,fresh:viable.filter(item=>!state.usedQuestionKeys.has(questionKey(item))),modeCards,optionIndex};
-    }).filter(pool=>pool.viable.length);
+      if(!viable.length)return null;
+      for(let i=viable.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [viable[i],viable[j]]=[viable[j],viable[i]];
+      }
+      const optionEntries=[...optionIndex.entries()];
+      const optionPositions=new Map(optionEntries.map(([key],index)=>[key,index]));
+      return {mode,candidates:viable,cursor:0,optionEntries,optionPositions};
+    }).filter(Boolean);
     if(!pools.length)throw new Error("This card set does not contain four distinct choices for the selected recall mode.");
-    const freshPools=pools.filter(pool=>pool.fresh.length);
+    return {deck,learningLanguage:state.game?.learningLanguage||course,
+      translationLanguage:state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en"),
+      mode:state.mode,weakOnly:state.weakOnly,weakKeys:state.weakKeys,pools,chinese,normalize,
+      optionValueForMode:mode=>chinese&&mode==="word"?w=>w.pinyin:mode==="word"?w=>translationFor(w):w=>w.word};
+  }
+  function makeRound(deck){
+    const learningLanguage=state.game?.learningLanguage||course;
+    const activeTranslation=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
+    const cache=roundPoolCache;
+    if(!cache||cache.deck!==deck||cache.learningLanguage!==learningLanguage||cache.translationLanguage!==activeTranslation||cache.mode!==state.mode||cache.weakOnly!==state.weakOnly||cache.weakKeys!==state.weakKeys){
+      roundPoolCache=buildRoundPools(deck);
+    }
+    const poolCache=roundPoolCache,{chinese,normalize,cueFor}=poolCache;
+    const freshPools=poolCache.pools.filter(pool=>{
+      while(pool.cursor<pool.candidates.length&&state.usedQuestionKeys.has(questionKey(pool.candidates[pool.cursor])))pool.cursor++;
+      return pool.cursor<pool.candidates.length;
+    });
     if(!freshPools.length)return null;
     const chosenPool=freshPools[Math.floor(Math.random()*freshPools.length)];
-    const mode=chosenPool.mode,target=chosenPool.fresh[Math.floor(Math.random()*chosenPool.fresh.length)];
-    const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
+    const mode=chosenPool.mode,target=chosenPool.candidates[chosenPool.cursor++];
+    const optionValue=poolCache.optionValueForMode(mode);
     state.usedQuestionKeys.add(questionKey(target));
     let memory="",prompt="",correct="";
     if(chinese&&mode==="word"){
@@ -777,12 +797,22 @@
       prompt=uiText("Which word completes the sentence?","哪个单词最适合填入句子？");correct=target.word;
     }
     const targetOptionKey=normalize(optionValue(target));
-    const distractors=[...chosenPool.optionIndex.entries()]
-      .filter(([key])=>key!==targetOptionKey)
-      .map(([,card])=>card);
-    for(let i=distractors.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[distractors[i],distractors[j]]=[distractors[j],distractors[i]];}
-    const chosen=[target,...distractors.slice(0,3)];
-    for(let i=chosen.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chosen[i],chosen[j]]=[chosen[j],chosen[i]];}
+    const targetPosition=chosenPool.optionPositions.get(targetOptionKey);
+    const optionEntries=chosenPool.optionEntries;
+    const distractorCount=optionEntries.length-1;
+    const selectedIndices=new Set(),distractors=[];
+    while(selectedIndices.size<3){
+      const pick=Math.floor(Math.random()*distractorCount);
+      const index=pick>=targetPosition?pick+1:pick;
+      if(selectedIndices.has(index))continue;
+      selectedIndices.add(index);
+      distractors.push(optionEntries[index][1]);
+    }
+    const chosen=[target,...distractors];
+    for(let i=chosen.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [chosen[i],chosen[j]]=[chosen[j],chosen[i]];
+    }
     const options=chosen.map(optionValue),correctIndex=options.findIndex(v=>normalize(v)===normalize(correct));
     if(correctIndex<0)return null;
     const activeTranslationLanguage=state.game?.translationLanguage||(typeof translationLanguage!=="undefined"?translationLanguage:"en");
@@ -940,8 +970,12 @@
       // Prepare and paint the next question while the opaque transition still
       // covers the game. The memory clock starts only after the exit completes.
       resumeRoundTimer=updateRound({deferTimer:true});
+      // Commit the prepared question under the opaque overlay before revealing it.
+      if(document.visibilityState!=="hidden"&&typeof window.requestAnimationFrame==="function"){
+        await new Promise(resolve=>window.requestAnimationFrame(()=>window.requestAnimationFrame(resolve)));
+      }
       overlay.dataset.roundPreparedAt=String(performance.now());
-      if(!state.game||state.ending)return;
+      if(cancelled||!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
@@ -1060,8 +1094,10 @@
       // behind a session that can only fail after the game has started.
       state.deck=deck;
       state.usedQuestionKeys.clear();
+      roundPoolCache=null;
       if(!makeRound(deck))throw new Error("This card set has no unused questions available. Choose another card set and try again.");
       state.usedQuestionKeys.clear();
+      roundPoolCache=null;
       state.round=null;state.phase="idle";state.phaseEnds=0;state.ending=false;
       const {data,error}=await supabaseClient.rpc("start_my_flashcard_game",{p_mode:state.mode,p_difficulty:state.difficulty,p_duration_seconds:state.duration});
       if(error)throw error;
