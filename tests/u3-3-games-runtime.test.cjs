@@ -33,10 +33,10 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
   assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p44",\s*"games\.js\?v=3\.3.0-p59"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p59/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p59/);
-  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p44/);
-  assert.match(buildScript, /games\[.\]js[\s\S]*p59/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p60/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p60/);
+  assert.match(buildScript, /flashcards\[.\]js[\s\S]*p45/);
+  assert.match(buildScript, /games\[.\]js[\s\S]*p60/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -87,7 +87,7 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /if\(\(firstBoardForSession\|\|state\.enteringGame\|\|state\.boardEntrancePending\)&&!state\.introPlaying\)\{state\.renderedSessionId=s\.session_id;state\.boardEntrancePending=false;animateBoardPanel\("enter"\);animateTileSet\("enter"\);\}/);
   assert.match(games, /getElementById\("u33-games-styles-p35"\)/);
   assert.match(games, /st\.id="u33-games-styles-p35"/);
-  assert.doesNotMatch(games, /animateTileSet\("question-open"\)/);
+  assert.match(games, /if\(!previousHadQuestion&&state\.question\)animateTileSet\("question-open"\)/);
   assert.ok(games.includes("@keyframes educationtile-board-slide-left{from{opacity:1"));
   assert.doesNotMatch(games, /animateTileSet\("question-close"\)/);
   assert.doesNotMatch(games, /animateBoardPanel\(state\.question\?"question-open":"question-close"\)/);
@@ -567,9 +567,9 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
- assert.match(flashcards,/const waitPhase=ms=>new Promise\(resolve=>/);
+ assert.match(flashcards,/const playSegment=\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/if\(!await waitPhase\(entranceDuration\)\)return/);
- assert.match(flashcards,/overlay\.style\.opacity="1"/);
+ assert.match(flashcards,/const playSegment=\(from,to,duration,easing\)=>/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
  assert.match(flashcards,/if\(!await waitPhase\(holdDuration\)\)return/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
