@@ -4,7 +4,7 @@ This index lists the most recent development-session records. The Master Develop
 
 ## 2026-12-05
 
-- [U3.3.1 browser failure diagnosis and focused correction](2026-12-05-u3-3-1-browser-failure-and-focused-correction.md) — current-head Chromium failure evidence, focused Recall and mobile EducationTile corrections, and the next verification gate.
+- [U3.3.1 browser failure diagnosis, focused corrections and verified closeout](2026-12-05-u3-3-1-browser-failure-and-focused-correction.md) — focused Recall/EducationTile corrections, current-head full and targeted Chromium passes, the 20-minute CI timeout correction, Pages preview deployment and future app-readiness architecture audit.
 
 ## 2026-12-04
 
