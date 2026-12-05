@@ -120,3 +120,37 @@ Cloudflare build-routing also passed, and Cloudflare Pages deployed the exact he
 The dedicated Flashcards workflow passed all 46 browser tests on `43d1304`, while the broader signed-out Chromium smoke suite on the same head failed four transition completion assertions. In each failure, the diagnostic snapshot showed the overlay was already removed and the game had returned to the Memorise phase by the time the catch handler ran. The broader suite runs more Chromium tests concurrently than the dedicated Flashcards workflow, suggesting scheduling contention; however, the exact removal elapsed time was not captured in that run.
 
 Added the measured removal elapsed time to diagnostics and widened only the affected browser-test completion waits and upper bounds from 3,500 ms to 5,000 ms. The configured 240/1,300/460 ms normal and 160/1,680/160 ms reduced-motion phase split, plus the separate 5,000 ms feedback interval, remain unchanged. Latest test-only commits: `dba393dbcefed877914c319f028e981aab20bce2` and `5c966e618d4b855d95a637170f522ac305695242`. Fresh current-head CI is required.
+
+
+
+## 2026-12-05 — Current-head browser verification and targeted-workflow timeout correction
+
+The feature work reached exact current PR head `c33e42500fad7837fbb84d9b7e701a03d46d773e`. The last remaining targeted browser workflow had initially been cancelled twice. Inspection showed this was a CI budget issue rather than a browser test failure: `.github/workflows/u3-2-targeted-browser-regression.yml` gave the job only 10 minutes, while it ran the complete Chromium suite first and then ten extra targeted browser checks. The full suite alone took approximately 8.6–8.7 minutes.
+
+Raised that workflow's job timeout to 20 minutes in commit `c33e42500fad7837fbb84d9b7e701a03d46d773e`. No runtime application files were changed in this commit. The targeted job then completed successfully on the exact new head.
+
+### Exact current-head verification results
+
+- **Architecture and Browser Regression:** passed. Quiz/security/content checks passed; full Chromium reported 141 passed and 26 conditional authenticated-Quiz skips. The Flashcards home styling regression repeated 10 times and passed all 10.
+- **U3.2 Targeted Browser Regression:** passed. Its complete Chromium run reported 141 passed and 26 conditional authenticated-Quiz skips; lazy feature-loading repeated 3 times passed 45 tests; all ten additional Malay Daily Learning, Daily Application, Chinese Lessons, English permanent Lessons and allowance regressions passed individually.
+- **Dedicated Update 2.5.0 Flashcards:** passed all 46 Chromium Mock User Flashcards browser tests.
+- **Signed-out browser smoke:** passed 141 tests with 26 conditional authenticated-Quiz skips.
+- **Other checks:** PostgreSQL 17 allowance tests, local Supabase Auth/RPC, quiz database foundation, ACL drift, Chinese dictionary filters, English dictionary QA, U3.2 preview/Lighthouse comparison and Cloudflare build routing all passed.
+- **Cloudflare Pages:** exact head `c33e425` deployed successfully to `https://eb4245d9.swiftdictionary.pages.dev`.
+
+The 26 skipped browser cases are conditional authenticated Quiz browser tests skipped because disposable local Supabase credentials are not available in that browser job; separate local Auth/RPC checks passed. Do not interpret these skips as application failures or as authenticated browser coverage.
+
+PR #30 remains draft/open/unmerged. No production Supabase, `main`, or Production Pages changes were made. The preview is now suitable for owner staging inspection; any requested follow-up remains a new focused patch and regression cycle.
+
+## 2026-12-05 — Browser coupling inventory for future application conversion
+
+A source inventory found 142 JavaScript-family files overall, including test code, language data and build tooling. This count must not be presented as the number of application modules. Among the 17 application-facing root scripts, 16 directly reference browser globals; all ten core runtime modules reference `window` or `document`. This is a file-level coupling signal, not a line-of-code percentage and not evidence that all domain logic is browser-only.
+
+The current implementation mixes DOM/presentation work with feature behaviour in a number of runtime scripts. Future application readiness should be handled incrementally rather than by rewriting the website during U3.3.1:
+
+1. Extract pure shared domain logic for dictionary/content operations, lesson and quiz rules, scoring, Flashcards/EducationTile state transitions, and allowance/progress calculations.
+2. Put browser-only services (storage, navigation, OAuth return handling, timers, reduced-motion/device preferences, lifecycle and notifications) behind platform adapters.
+3. Keep web and future application presentation layers separate while sharing domain tests, content contracts and Supabase data/RPC contracts.
+4. A Capacitor/WebView shell would reuse more of the existing interface but retain a web UI. A native/cross-platform UI would require a presentation rewrite but could reuse the extracted shared core.
+
+No broad architecture refactor was undertaken or implied by this audit. The intent is to make future feature work avoid adding more browser coupling to business logic.
