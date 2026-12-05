@@ -916,7 +916,7 @@
         animation.addEventListener("finish",onFinish,{once:true});
         animation.addEventListener("cancel",onCancel,{once:true});
       }
-      timerId=window.setTimeout(()=>finish(true),duration+180);
+      timerId=window.setTimeout(()=>finish(true),animation?duration+180:duration);
     });
 
     try{

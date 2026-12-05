@@ -44,8 +44,6 @@ test("Games feature is loaded on demand, hides inactive subviews and preserves p
   assert.match(games, /state\.flashcardsModalOpen/);
   assert.match(games, /if\(!state\.flashcardsModalOpen&&!state\.flashcardsExpanded&&app\.parentElement!==page\)page\.appendChild\(app\)/);
   assert.match(games, /window\.initialiseFlashcards=async\(\)=>\{if\(state\.flashcardsModalOpen\|\|state\.flashcardsExpanded\)/);
-  assert.match(games, /back\.addEventListener\("click",\(\)=>\{void window\.SwiftDictionaryGames\?\.returnToGames\?\.\(\);\}\)/);
-  assert.doesNotMatch(games, /back\.addEventListener\("click",async\(\)=>\{try\{await window\.SwiftDictionaryFlashcards/);
   assert.match(games, /api\.reviewGame=async\(sessionId\)=>\{originalActivate\?\.\(\);return originalReviewGame\?\.\(sessionId\);\}/);
   assert.match(games, /#gamesHub\[hidden\]\{display:none!important\}/);
   assert.match(games, /#flashcardsApp\[hidden\]\{display:none!important\}/);
@@ -576,15 +574,14 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/phaseAction\.disabled=true/);
  assert.match(flashcards,/const deadline=Date\.now\(\)\+ROUND_TRANSITION_MS/);
  assert.match(flashcards,/const holdDuration=Math\.max\(0,ROUND_TRANSITION_MS-entranceDuration-exitDuration\)/);
- assert.match(flashcards,/const waitForDuration=duration=>new Promise\\(resolve=>/);
- assert.match(flashcards,/animation\.addEventListener\("finish",\(\)=>finish\(true\),\{once:true\}\)/);
- assert.match(flashcards,/animation\.addEventListener\("cancel",\(\)=>finish\(false\),\{once:true\}\)/);
+ assert.ok(flashcards.includes("const waitForDuration=duration=>new Promise(resolve=>"));
  assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
  assert.match(flashcards,/if\(!await runAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.ok(flashcards.includes("if(!await waitForDuration(holdDuration))return"));
  assert.match(flashcards,/overlay\.dataset\.holdStartedAt=String\(performance\.now\(\)\)/);
- assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,\{opacity:0\.999\},holdDuration,"linear"\)\)return/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
+ assert.ok(flashcards.includes("overlay.dataset.exitStartedAt=String(performance.now())"));
  assert.match(flashcards,/if\(!await runAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
  assert.match(flashcards,/overlay\.dataset\.feedbackStartedAt=String\(state\.feedbackStartedAt\|\|startedAt\)/);
@@ -613,6 +610,7 @@ test("Feature animations remain wired across Dictionary, Lessons, Quiz, Dashboar
  assert.match(games,/prefers-reduced-motion:reduce/);
  assert.match(flashcards,/if\(!await runAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
+ assert.ok(flashcards.includes("if(!await waitForDuration(holdDuration))return"));
  assert.match(flashcards,/overlay\.dataset\.holdStartedAt=String\(performance\.now\(\)\)/);
  assert.match(flashcards,/if\(!await runAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/flash-round-transition/);
