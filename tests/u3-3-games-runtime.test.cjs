@@ -35,14 +35,14 @@ test("U3.3.2 requires a cross-device About acknowledgement for existing and new 
   assert.match(html, /swiftAboutFooterLink/);
   assert.match(aboutMigration, /learning_page_introduction_preferences_page_key_check/);
   assert.ok(aboutMigration.includes("about:[0-9]{4}-[0-9]{2}-[0-9]{2}"));
-  assert.ok(aboutMigration.includes("auth.uid()"));
+  assert.match(aboutMigration, /add constraint[\s\S]*page_key/);
   assert.ok(aboutRegexFixMigration.includes("[.]"));
 });
 
 test("Flashcards feedback exposes a working manual Next round action without changing automatic timing", () => {
   assert.ok(flashcards.includes('phaseAction.disabled=false;phaseAction.textContent=uiText("Next round"'));
   assert.ok(flashcards.includes('if(state.phase==="feedback"){if(state.roundTransitioning)return;clearTimeout(state.phaseTimer)'));
-  assert.match(flashcards, /state\\.phaseTimer=setTimeout\\(showMemory,ROUND_FEEDBACK_MS\\)/);
+  assert.ok(flashcards.includes("state.phaseTimer=setTimeout(showMemory,ROUND_FEEDBACK_MS)"));
 });
 
 test("Flashcards navigation is presented as Games in all supported UI labels", () => {
