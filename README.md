@@ -1,15 +1,22 @@
-# SwiftDictionary Update 3.2.1 — Page Lifecycle and Loading Experience
+# SwiftDictionary — Update 3.3.1
 
-## Update 3.3.1 — Cross-device visual and animation reliability (in progress)
+> **Current production release (2026-12-05):** Update 3.3.1 was squash-merged into `main` via [PR #30](https://github.com/WhiteWingCat/swiftdictionary/pull/30), merge commit `4b75dcd008d8e623a34e3892b0e04cf2c6cb2056`. The merge-triggered Cloudflare Pages deployment for the `swiftdictionary` project completed successfully. Production site: https://swiftdictionary.pages.dev . Deployment check: [Cloudflare Pages](https://github.com/WhiteWingCat/swiftdictionary/runs/145648791116). No Production Supabase migration or data change was required.
 
-- The current branch reconstructs the EducationTile `renderGame()` path so the live board frame, grid and nine tile buttons remain mounted across same-session question renders. Question open/close changes the layout without replacing the board or replaying tile entrance motion.
-- Flashcards Recall preserves a separate 5,000 ms answer-feedback period, followed by a 2,000 ms transition: normal motion 240 ms entrance + 1,300 ms opaque hold + 460 ms exit; reduced motion 160 ms opacity entrance + 1,680 ms hold + 160 ms opacity exit. The current implementation uses one owned timeout per phase and CSS transitions for visual interpolation; ending/leaving the game cancels the active phase.
-- Follow-up performance patch: Flashcards runtime cache revision `3.2.1-p56` prebuilds/shuffles eligible round pools once per session, advances candidate cursors between rounds, samples three distractors without rescanning the entire answer pool, and waits for the next question to paint under the opaque transition before revealing it. The 5-second feedback and 2-second transition contract is unchanged.
-- Local validation for the follow-up: Node syntax checks passed for the reconstructed round-builder/transition code; isolated English single-mode and mixed-mode simulations passed 12/12 and 30/30 unique rounds with four distinct choices and correct answers; a synthetic 5,000-card Node microbenchmark measured a 19.74 ms initial pool build and 0.003 ms median subsequent selection. These are algorithm-level checks, not browser/device measurements.
-- First current-head CI exposed stale p55 expectations in the Cloudflare routing guard and account-deletion static test, plus a retired transition-source assertion. Those were aligned to p56/the current lifecycle. The legacy Mock Testing tests that extracted only `makeRound()` were also updated to evaluate `buildRoundPools()` and `makeRound()` together with a session cache fixture. The cache is released by the existing game timer cleanup path on completion/abandon.
-- Latest feature head `a0785628a5ca8cb8caf0f2ab2389c49f93463393` has a successful Cloudflare Pages preview deployment: https://cfbc6b77.swiftdictionary.pages.dev . Current-head GitHub workflows have been triggered but are still queued/in progress; do not treat the preview deployment as a browser-test pass.
-- Latest verified browser evidence before the current correction: architecture/content regression and Cloudflare build-routing passed on `c52ef059a76145862e5c79f3e5abb4dc68005df5`, but its full Chromium run failed (136 passed, 26 skipped, 5 failed). The failures included the compact mobile board width and Recall transition phase completion. The current branch contains focused corrections and refreshed regression coverage; new current-head CI is running. No fix, cross-device pass, or fixed preview is claimed until those runs pass and logs are inspected.
-- PR #30 remains draft/open and unmerged. Production Supabase, `main`, and Production Pages remain untouched.
+## Update 3.3.1 — Cross-device visual, animation and Flashcards responsiveness
+
+- Keeps the EducationTile board frame, grid and all nine tile buttons mounted across same-session question renders. Opening and closing the question panel changes the layout without replacing the live board or replaying tile entrance motion.
+- Preserves the full 5,000 ms Flashcards Recall answer-feedback period, followed by a separate 2,000 ms transition. Normal motion: 240 ms entrance + 1,300 ms fully opaque hold + 460 ms exit. Reduced motion: 160 ms entrance + 1,680 ms hold + 160 ms exit.
+- Gives transition phases an owned lifecycle and cancellation path; game end and abandon cancel active work.
+- Reduces Flashcards Next Round latency by prebuilding/shuffling eligible per-mode candidate pools once per game, advancing cursors rather than rescanning the full deck each round, and sampling three distractors without copying/filtering/shuffling the full answer pool each round.
+- Preserves the shared used-question guard across Mixed Recall modes, reuses pools after cursor rewind, and rebuilds pools if the server-returned language pair changes.
+- Waits for two animation frames after preparing the next question under the opaque overlay before revealing it, preventing stale-question handoff; releases cached pools when the game ends or is abandoned.
+- Aligns Flashcards runtime cache revision `3.2.1-p56` across the feature loader, Pages build script and static expectations.
+- Removes the duplicate full Chromium invocation from the U3.2 targeted browser workflow. The complete Chromium suite remains in the architecture workflow; targeted lazy-loading still runs three times and nine targeted Malay/Chinese/allowance browser cases remain consolidated in one Playwright run.
+- Verification passed before merge: full Chromium browser regression; ten consecutive Flashcards home styling regressions; targeted browser, dedicated Flashcards, signed-out smoke, PostgreSQL 17 allowance/migration, Supabase Auth compatibility and local Auth/RPC integration, Quiz database/content/security, Lighthouse preview comparison, Cloudflare Pages preview/build routing, Dictionary/Chinese, and architecture/content regression.
+- The retired `swiftdictionary-testing` Workers Builds integration is not an active deployment path. Cloudflare Pages is the active deployment platform.
+
+No Production Supabase migration, schema change, or data change was required for Update 3.3.1.
+
 ## Update 3.3 — EducationTile Games (2026-12-04)
 
 - EducationTile's approved Production question bank now includes **2,160 questions** across nine English, Malay and Chinese course/translation pairs.
