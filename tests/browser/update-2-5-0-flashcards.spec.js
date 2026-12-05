@@ -522,7 +522,8 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   await expect(transition).toHaveAttribute("data-phase","holding");
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
-  await expect(transition).toHaveCount(0,{timeout:3500});
+  try{await expect(transition).toHaveCount(0,{timeout:3500});}
+  catch(error){console.log("Recall transition phase diagnostic",await transition.evaluate(el=>({dataset:{...el.dataset},opacity:getComputedStyle(el).opacity,transition:getComputedStyle(el).transition,display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility})));throw error;}
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
   await expect(action).toHaveText("Answer now");
   await expect(page.locator("#flashMemory")).not.toHaveText(firstPrompt);
@@ -1360,7 +1361,8 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   });
   expect(styles.animationName).not.toBe("none");
   expect(styles.transitionDuration).toBe("0.16s");
-  await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});
+  try{await expect(transition).toHaveAttribute("data-phase","exiting",{timeout:2500});}
+  catch(error){console.log("Reduced-motion transition phase diagnostic",await transition.evaluate(el=>({dataset:{...el.dataset},opacity:getComputedStyle(el).opacity,transition:getComputedStyle(el).transition,display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility})));throw error;}
   await expect(transition).toHaveCount(0,{timeout:1000});
   expect(await page.locator("#flashPhaseLabel").textContent()).toContain("Memorise");
 });
