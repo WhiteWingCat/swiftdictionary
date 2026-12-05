@@ -74,7 +74,12 @@ All application and README changes are on `fix/u3.3.1-cross-device-animation-aud
 - `a6ed9dd18ce3e86e2a8c96feaf7c3243ab971fbc` — feature-loader test revision.
 - `9b37c545ad2f931566ebe957ce1a7b5e8cf5ea53` — browser transition regression assertion.
 - `cdbda5b77bab40e1b3e31615285de01a00ee07e4` — reuse preflight-built pools by rewinding cursors.
-- `f93d12d7e14985135351036dfc01cc660bc123b3` — README update; current feature head at archive time.
+- `f93d12d7e14985135351036dfc01cc660bc123b3` — README update.
+- `77f76e567abd6421ba62d6b589ade451d5f81197` and `ccca23c247620aa5a550bf9a2a93ffba7f3bb9ed` — align stale cache-version checks to p56.
+- `ccd1594149e89bfdb4a9b3118b84130ae53c36db` — update the static transition assertion to the new timer-resume handoff.
+- `bcff7208cbfceeb89839d13f7e6ed9fffb8aee8c` — update legacy VM tests to evaluate `buildRoundPools()` and `makeRound()` together with a cache fixture.
+- `a0785628a5ca8cb8caf0f2ab2389c49f93463393` — release the cached pool during game cleanup.
+- `f1f4c334bd6f51f49b7a3d639357416eff9abde1` and `dcb0ba5d621f27f97e38e42a72fb00aeeed4361b` — README verification/status updates; latest feature head at this checkpoint is `dcb0ba5d621f27f97e38e42a72fb00aeeed4361b`.
 
 This archive and the MDR/index changes are documentation-only commits on `docs/master-development-record`. They are not part of the website branch.
 
@@ -97,7 +102,7 @@ This archive and the MDR/index changes are documentation-only commits on `docs/m
 
 ## Recovery point
 
-Latest feature branch head at archive time: `f93d12d7e14985135351036dfc01cc660bc123b3`.
+Latest feature branch head at this documentation checkpoint: `dcb0ba5d621f27f97e38e42a72fb00aeeed4361b`.
 
 Next action: obtain current-head CI and Pages preview evidence. If the browser regression fails, inspect the exact failing test/log and reconstruct only the affected code path; do not relax assertions to manufacture a pass.
 
