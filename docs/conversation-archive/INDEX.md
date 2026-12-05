@@ -4,6 +4,7 @@ This index lists the most recent development-session records. The Master Develop
 
 ## 2026-12-05
 
+- [U3.3.1 Flashcards next-round latency follow-up](2026-12-05-u3-3-1-flashcards-next-round-latency.md) — session-scoped question-pool caching, bounded distractor selection, next-question paint handoff, preserved timing contract and pending current-head browser/Pages verification.
 - [U3.3.1 browser failure diagnosis, focused corrections and verified closeout](2026-12-05-u3-3-1-browser-failure-and-focused-correction.md) — focused Recall/EducationTile corrections, current-head full and targeted Chromium passes, the 20-minute CI timeout correction, Pages preview deployment and future app-readiness architecture audit.
 
 ## 2026-12-04
