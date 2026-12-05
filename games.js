@@ -436,74 +436,89 @@ function animateTileStateChanges(previousStates){
  }
 }
 function renderGame(){
+ const s=state.session;if(!s)return;
  const preserveQuestionScroll=!!(state.question||state.feedback),preservedScrollX=window.scrollX||0,preservedScrollY=window.scrollY||0;
  const previousFrame=hub.querySelector(".educationtile-board-frame");
- const previousBoardRect=previousFrame?.getBoundingClientRect();
- const previousBoardExists=!!previousFrame;
- const previousHadQuestion=hub.classList.contains("has-question");
- const previousTileStates=new Map([...hub.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile.dataset.state]));
- const s=state.session;if(!s)return;
- const firstBoardForSession=!previousBoardExists||state.renderedSessionId!==s.session_id;state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
- const tiles=s.tiles||[];hub.closest(".wrap")?.classList.add("educationtile-wide-wrap");hub.classList.add("educationtile-active");hub.classList.remove("educationtile-entering");hub.classList.toggle("has-question",!!state.question);hub.classList.toggle("question-leaving",!!state.questionLeaving);
- const nextMarkup='<section class="educationtile-shell"><header class="educationtile-toolbar"><div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div></header>'+
- (state.notice?'<p role="status">'+esc(state.notice)+'</p>':'')+
- '<div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame'+(state.question&&!previousHadQuestion?' educationtile-board-slide-left':!state.question&&previousHadQuestion?' educationtile-board-slide-right':'')+'"><div class="educationtile-board" role="group" aria-label="EducationTile board">'+tiles.map(t=>'<button type="button" class="educationtile-tile'+'" style="--tile-index:'+t.position+'" data-position="'+t.position+'" data-state="'+esc(t.state)+'" '+(t.state!=="available"||state.busy||state.question||state.introPlaying?'disabled':'')+' aria-label="Tile '+t.position+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("")+'</div></div>'+
- (state.question?questionMarkup(state.question,!previousHadQuestion):'')+
- '</div></div></section>';
- const nextTree=document.createElement("div");nextTree.innerHTML=nextMarkup;
- const nextShell=nextTree.querySelector(".educationtile-shell");
- const nextFrame=nextTree.querySelector(".educationtile-board-frame");
- const liveShell=hub.querySelector(".educationtile-shell");
- // Keep the existing shell, board frame, board grid and nine tile buttons in
- // their original DOM positions. Only replace the changing header/notice/
- // question panel and sync tile state. Reparenting the frame on every render
- // can cancel in-flight layout motion and briefly blank the board.
- if(!firstBoardForSession&&liveShell&&previousFrame&&nextFrame){
-  if(previousHadQuestion!==!!state.question){
-   // Cancel any unfinished entrance/feedback animation before the layout
-   // changes. Otherwise an old opacity keyframe can resume when the question
-   // state class is removed and briefly dim the returning board.
-   previousFrame.getAnimations().forEach(animation=>animation.cancel());
-   previousFrame.querySelectorAll(".educationtile-tile").forEach(tile=>tile.getAnimations().forEach(animation=>animation.cancel()));
-  }
-  previousFrame.className=nextFrame.className;
-  const oldTiles=new Map([...previousFrame.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile]));
-  for(const nextTile of nextFrame.querySelectorAll(".educationtile-tile")){
-   const liveTile=oldTiles.get(String(nextTile.dataset.position));if(!liveTile)continue;
-   liveTile.className=nextTile.className;
-   liveTile.style.cssText=nextTile.style.cssText;
-   liveTile.dataset.state=nextTile.dataset.state;
-   liveTile.disabled=nextTile.disabled;
-   liveTile.setAttribute("aria-label",nextTile.getAttribute("aria-label")||"");
-   liveTile.innerHTML=nextTile.innerHTML;
-  }
-  const liveHeader=[...liveShell.children].find(node=>node.matches(".educationtile-toolbar"));
-  const nextHeader=[...nextShell.children].find(node=>node.matches(".educationtile-toolbar"));
-  if(liveHeader&&nextHeader)liveHeader.replaceWith(nextHeader);
-  const liveNotice=[...liveShell.children].find(node=>node.matches('[role="status"]'));
-  const nextNotice=[...nextShell.children].find(node=>node.matches('[role="status"]'));
-  const liveBoardWrap=liveShell.querySelector(".educationtile-board-wrap");
-  if(liveNotice&&nextNotice)liveNotice.replaceWith(nextNotice);
-  else if(liveNotice)liveNotice.remove();
-  else if(nextNotice&&liveBoardWrap)liveShell.insertBefore(nextNotice,liveBoardWrap);
-  const liveQuestion=liveShell.querySelector(".educationtile-question");
-  const nextQuestion=nextShell.querySelector(".educationtile-question");
-  if(liveQuestion&&nextQuestion)liveQuestion.replaceWith(nextQuestion);
-  else if(liveQuestion)liveQuestion.remove();
-  else if(nextQuestion)previousFrame.insertAdjacentElement("afterend",nextQuestion);
- }else{
-  hub.replaceChildren(...nextTree.childNodes);
+ const sameSession=!!previousFrame&&state.renderedSessionId===s.session_id;
+ const previousBoardRect=sameSession?previousFrame.getBoundingClientRect():null;
+ const previousHadQuestion=sameSession&&hub.classList.contains("has-question");
+ const previousTileStates=new Map(sameSession?[...hub.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile.dataset.state]):[]);
+ const tiles=s.tiles||[];
+ const firstBoardForSession=!sameSession;
+ state.view="educationtile";hub.hidden=false;app.hidden=true;back.hidden=true;
+ hub.closest(".wrap")?.classList.add("educationtile-wide-wrap");
+ hub.classList.add("educationtile-active");hub.classList.remove("educationtile-entering");
+ if(firstBoardForSession){
+  hub.innerHTML='<section class="educationtile-shell"><header class="educationtile-toolbar"></header><div class="educationtile-notice-slot"></div><div class="educationtile-board-wrap"><div class="educationtile-layout"><div class="educationtile-board-frame"><div class="educationtile-board" role="group" aria-label="EducationTile board"></div></div></div></div></section>';
+  const board=hub.querySelector(".educationtile-board");
+  board.innerHTML=tiles.map(t=>'<button type="button" class="educationtile-tile" style="--tile-index:'+esc(t.position)+'" data-position="'+esc(t.position)+'" data-state="'+esc(t.state)+'" aria-label="Tile '+esc(t.position)+', '+esc(t.tile_type)+', '+esc(t.state)+'">'+(t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":esc(t.tile_type))+'</button>').join("");
+  state.renderedSessionId=s.session_id;
  }
- if((firstBoardForSession||state.enteringGame||state.boardEntrancePending)&&!state.introPlaying){state.renderedSessionId=s.session_id;state.boardEntrancePending=false;animateBoardPanel("enter");animateTileSet("enter");}
- else if(!state.introPlaying){if(previousHadQuestion!==!!state.question){animateBoardReflow(previousBoardRect);}animateTileStateChanges(previousTileStates);}
+ const shell=hub.querySelector(".educationtile-shell");
+ const header=shell.querySelector(".educationtile-toolbar");
+ header.innerHTML='<div><p class="eyebrow">EDUCATIONTILE · '+esc(modeLabel(s.mode))+'</p><strong aria-live="polite" aria-atomic="true">'+esc(s.successful_rounds||0)+' / '+esc(s.target_rounds)+' rounds</strong> <span class="educationtile-status" aria-live="polite" aria-atomic="true">· '+esc(s.mistake_count||0)+' / 5 mistakes</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-exit>← Games</button><button type="button" data-abandon>Abandon game</button></div>';
+ const noticeSlot=shell.querySelector(".educationtile-notice-slot");
+ let notice=noticeSlot.querySelector('[role="status"]');
+ if(state.notice){
+  if(!notice){notice=document.createElement("p");notice.setAttribute("role","status");noticeSlot.appendChild(notice);}
+  notice.textContent=state.notice;
+ }else if(notice)notice.remove();
+ const frame=shell.querySelector(".educationtile-board-frame");
+ const board=shell.querySelector(".educationtile-board");
+ if(sameSession&&previousHadQuestion!==!!state.question){
+  frame.getAnimations().forEach(animation=>animation.cancel());
+  frame.querySelectorAll(".educationtile-tile").forEach(tile=>tile.getAnimations().forEach(animation=>animation.cancel()));
+ }
+ const liveTiles=new Map([...board.querySelectorAll(".educationtile-tile")].map(tile=>[String(tile.dataset.position),tile]));
+ for(const t of tiles){
+  const key=String(t.position);
+  let tile=liveTiles.get(key);
+  if(!tile){tile=document.createElement("button");tile.type="button";tile.className="educationtile-tile";tile.dataset.position=key;board.appendChild(tile);}
+  tile.className="educationtile-tile";
+  tile.style.setProperty("--tile-index",String(t.position));
+  tile.dataset.state=t.state;
+  tile.disabled=t.state!=="available"||state.busy||!!state.question||state.introPlaying;
+  tile.setAttribute("aria-label","Tile "+t.position+", "+String(t.tile_type||"")+", "+String(t.state||""));
+  tile.textContent=t.state==="correct_waiting_replacement"?"✓":t.state==="incorrect_locked"?"✕":String(t.tile_type||"");
+  liveTiles.delete(key);
+ }
+ for(const staleTile of liveTiles.values())staleTile.remove();
+ frame.classList.remove("educationtile-board-slide-left","educationtile-board-slide-right");
+ if(state.question&&!previousHadQuestion)frame.classList.add("educationtile-board-slide-left");
+ else if(!state.question&&previousHadQuestion)frame.classList.add("educationtile-board-slide-right");
+ hub.classList.toggle("has-question",!!state.question);
+ hub.classList.toggle("question-leaving",!!state.questionLeaving);
+ const layout=shell.querySelector(".educationtile-layout");
+ const liveQuestion=layout.querySelector(".educationtile-question");
+ if(state.question){
+  if(liveQuestion)liveQuestion.remove();
+  layout.insertAdjacentHTML("beforeend",questionMarkup(state.question,!previousHadQuestion));
+ }else if(liveQuestion)liveQuestion.remove();
+ if((firstBoardForSession||state.enteringGame||state.boardEntrancePending)&&!state.introPlaying){
+  state.renderedSessionId=s.session_id;state.boardEntrancePending=false;animateBoardPanel("enter");animateTileSet("enter");
+ }else if(!state.introPlaying){
+  if(previousHadQuestion!==!!state.question)animateBoardReflow(previousBoardRect);
+  animateTileStateChanges(previousTileStates);
+ }
  if(state.question&&(!previousHadQuestion||state.questionLeaving))animateQuestionPanel(!state.questionLeaving);
- 
- if(state.enteringGame){state.enteringGame=false;}
+ if(state.enteringGame)state.enteringGame=false;
  hub.querySelector("[data-exit]")?.addEventListener("click",()=>{state.view="hub";state.question=null;state.questionLeaving=false;renderHub();});
  hub.querySelector("[data-abandon]")?.addEventListener("click",confirmAbandon);
- hub.querySelectorAll("[data-position]").forEach(b=>{b.onclick=()=>present(Number(b.dataset.position));});
+ hub.querySelectorAll("[data-position]").forEach(tile=>{tile.onclick=()=>present(Number(tile.dataset.position));});
  bindQuestion();
- if(state.focusQuestionOnRender){state.focusQuestionOnRender=false;state.focusTarget=null;hub.querySelector("[data-option], [data-bool], #educationtileTextAnswer")?.focus({preventScroll:true});}else if(state.focusTarget){const target=state.focusTarget;state.focusTarget=null;let node=null;if(target.type==="question")node=hub.querySelector(".educationtile-question");else if(target.type==="option")node=hub.querySelector(`[data-option="${target.id}"]`);else if(target.type==="bool")node=hub.querySelector(`[data-bool="${target.value}"]`);else if(target.type==="tile")node=hub.querySelector(`[data-position="${target.position}"]`);else if(target.type==="firstTile")node=hub.querySelector("[data-position]:not(:disabled)");if(!node)node=hub.querySelector("[data-position]:not(:disabled)")||hub.querySelector("[data-exit]");node?.focus({preventScroll:true});}
+ if(state.focusQuestionOnRender){
+  state.focusQuestionOnRender=false;state.focusTarget=null;
+  hub.querySelector("[data-option], [data-bool], #educationtileTextAnswer")?.focus({preventScroll:true});
+ }else if(state.focusTarget){
+  const target=state.focusTarget;state.focusTarget=null;let node=null;
+  if(target.type==="question")node=hub.querySelector(".educationtile-question");
+  else if(target.type==="option")node=[...hub.querySelectorAll("[data-option]")].find(el=>el.dataset.option===String(target.id));
+  else if(target.type==="bool")node=[...hub.querySelectorAll("[data-bool]")].find(el=>el.dataset.bool===String(target.value));
+  else if(target.type==="tile")node=[...hub.querySelectorAll("[data-position]")].find(el=>el.dataset.position===String(target.position));
+  else if(target.type==="firstTile")node=hub.querySelector("[data-position]:not(:disabled)");
+  if(!node)node=hub.querySelector("[data-position]:not(:disabled)")||hub.querySelector("[data-exit]");
+  node?.focus({preventScroll:true});
+ }
  if(preserveQuestionScroll)window.scrollTo(preservedScrollX,preservedScrollY);
 }
 function promptText(q){return rawPromptText(q).replace(/＿/g,"_______");}

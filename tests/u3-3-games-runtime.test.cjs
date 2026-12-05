@@ -32,11 +32,11 @@ test("Flashcards navigation is presented as Games in all supported UI labels", (
 });
 
 test("Games feature is loaded on demand, hides inactive subviews and preserves preference refresh", () => {
-  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p53",\s*"games\.js\?v=3\.3.0-p64"\]\)/);
-  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p64/);
-  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p64/);
+  assert.match(loader, /flashcards:\s*Object\.freeze\(\{\s*scripts:\s*Object\.freeze\(\["flashcards\.js\?v=3\.2.1-p53",\s*"games\.js\?v=3\.3.0-p65"\]\)/);
+  assert.match(html, /feature-loader\.js\?v=3\.2\.1-p65/);
+  assert.match(buildScript, /feature-loader\[.\]js[\s\S]*p65/);
   assert.match(buildScript, /flashcards\[.\]js[\s\S]*p53/);
-  assert.match(buildScript, /games\[.\]js[\s\S]*p64/);
+  assert.match(buildScript, /games\[.\]js[\s\S]*p65/);
   assert.match(html, /await window\.initialiseFlashcards\?\.\(\)/);
   assert.match(html, /window\.SwiftDictionaryGames\?\.refreshForPreferences/);
   assert.match(games, /refreshForPreferences:async\(\)=>/);
@@ -304,9 +304,9 @@ test("EducationTile starts centered, keeps tiles visible during question open an
   assert.match(games, /@keyframes educationtile-in-mobile\{from\{opacity:0;transform:translateY\(-38px\)/);
   assert.match(games, /educationtile-question\{animation:educationtile-in-mobile/);
   assert.doesNotMatch(games, /state\.question&&!previousHadQuestion\?\x27 educationtile-tile-motion/);
-  assert.match(games, /previousFrame\.className=nextFrame\.className/);
-  assert.match(games, /liveTile\.innerHTML=nextTile\.innerHTML/);
-  assert.match(games, /liveShell\.insertBefore\(nextNotice,liveBoardWrap\)/);
+   assert.ok(games.includes("const sameSession=!!previousFrame&&state.renderedSessionId===s.session_id"));
+   assert.match(games,/tile\.textContent=t\.state===/);\n   assert.doesNotMatch(games,/nextTree|nextFrame|liveShell/);\n   assert.match(games,/frame\.getAnimations\(\)\.forEach\(animation=>animation\.cancel\(\)\)/);
+   assert.match(games,/tile\.onclick=\(\)=>present\(Number\(tile\.dataset\.position\)\)/);
   assert.match(games, /opacity:1!important/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board-frame\{width:min\(100%,280px\)/);
   assert.match(games, /#gamesHub\.has-question \.educationtile-board\{max-width:264px/);
