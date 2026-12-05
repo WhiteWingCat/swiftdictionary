@@ -837,8 +837,7 @@
   async function playRoundTransition(updateRound){
     const game=document.querySelector(".games-flashcards-dialog .flash-game")||$(".flash-game");
     if(!game){if(state.game&&!state.ending)updateRound();state.roundTransitionDeadline=null;return;}
-    const startedAt=performance.now();
-    const deadline=Date.now()+ROUND_TRANSITION_MS;
+    const startedAt=performance.now(),deadline=Date.now()+ROUND_TRANSITION_MS;
     state.roundTransitionDeadline=deadline;
     const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches===true;
     const entranceDuration=reduced?160:ROUND_TRANSITION_IN_MS;
@@ -855,33 +854,57 @@
     overlay.dataset.phaseStartedAt=String(startedAt);
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
 
-    let activeAnimation=null,cancelled=false,completed=false,fallbackTimer=null,resolveWait=null;
+    let activeAnimation=null,cancelActivePhase=null,cancelled=false,completed=false;
     const setFrame=frame=>{
       overlay.style.opacity=String(frame.opacity);
       if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
       if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
     const cancel=()=>{
+      if(cancelled)return;
       cancelled=true;
+      const stop=cancelActivePhase;cancelActivePhase=null;stop?.();
       try{activeAnimation?.cancel();}catch{}
       activeAnimation=null;
-      const finish=resolveWait;resolveWait=null;finish?.(false);
-      if(fallbackTimer!==null){window.clearTimeout(fallbackTimer);fallbackTimer=null;}
     };
     state.roundTransitionCancel=cancel;
-    const waitForAnimation=(from,to,duration,easing)=>new Promise(resolve=>{
-      let settled=false,animation=null;
+
+    // Each phase owns its timer and cancellation closure; no earlier phase
+    // can clear or resolve a later phase.
+    const waitForDuration=duration=>new Promise(resolve=>{
+      let settled=false,timerId=null;
       const finish=success=>{
         if(settled)return;
         settled=true;
-        if(fallbackTimer!==null){window.clearTimeout(fallbackTimer);fallbackTimer=null;}
-        if(activeAnimation===animation)activeAnimation=null;
-        if(resolveWait===finish)resolveWait=null;
-        if(success&&!cancelled)setFrame(to);
-        try{animation?.cancel();}catch{}
+        if(timerId!==null)window.clearTimeout(timerId);
+        if(cancelActivePhase===cancelPhase)cancelActivePhase=null;
         resolve(!!success&&!cancelled);
       };
-      resolveWait=finish;
+      const cancelPhase=()=>finish(false);
+      cancelActivePhase=cancelPhase;
+      if(cancelled){finish(false);return;}
+      if(duration<=0){finish(true);return;}
+      timerId=window.setTimeout(()=>finish(true),duration);
+    });
+    const runAnimation=(from,to,duration,easing)=>new Promise(resolve=>{
+      let settled=false,timerId=null,animation=null;
+      const finish=success=>{
+        if(settled)return;
+        settled=true;
+        if(timerId!==null)window.clearTimeout(timerId);
+        if(cancelActivePhase===cancelPhase)cancelActivePhase=null;
+        if(activeAnimation===animation)activeAnimation=null;
+        if(success&&!cancelled)setFrame(to);
+        if(animation){
+          animation.removeEventListener?.("finish",onFinish);
+          animation.removeEventListener?.("cancel",onCancel);
+          if(success){try{animation.cancel();}catch{}}
+        }
+        resolve(!!success&&!cancelled);
+      };
+      const onFinish=()=>finish(true),onCancel=()=>finish(false);
+      const cancelPhase=()=>finish(false);
+      cancelActivePhase=cancelPhase;
       if(cancelled){finish(false);return;}
       if(duration<=0){finish(true);return;}
       if(typeof overlay.animate==="function"){
@@ -890,12 +913,10 @@
       }
       if(animation){
         activeAnimation=animation;
-        animation.addEventListener("finish",()=>finish(true),{once:true});
-        animation.addEventListener("cancel",()=>finish(false),{once:true});
+        animation.addEventListener("finish",onFinish,{once:true});
+        animation.addEventListener("cancel",onCancel,{once:true});
       }
-      // The timeout is a bounded fallback for browsers that do not deliver
-      // Web Animations completion events (for example, a suspended tab).
-      fallbackTimer=window.setTimeout(()=>{overlay.dataset.animationFallback="true";finish(true);},duration+120);
+      timerId=window.setTimeout(()=>finish(true),duration+180);
     });
 
     try{
@@ -904,29 +925,23 @@
       setFrame(entranceFrom);
       game.appendChild(overlay);
       void overlay.offsetWidth;
-      if(!await waitForAnimation(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
+      if(!await runAnimation(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
       if(!state.game||state.ending)return;
 
-      // Keep the overlay fully opaque for the entire hold. This is deliberately
-      // a timer, not an imperceptible CSS/WAAPI property animation: the visible
-      // feedback transition must not depend on an unrelated property finishing.
       setFrame(entranceTo);
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      // Use a real, nearly imperceptible Web Animations timeline for the fully
-      // visible hold. The animation finish event is the primary signal; the
-      // shared bounded fallback covers suspended or incomplete browser APIs.
-      if(!await waitForAnimation(entranceTo,{opacity:0.999},holdDuration,"linear"))return;
-      setFrame(entranceTo);
+      if(!await waitForDuration(holdDuration))return;
       if(cancelled||!state.game||state.ending)return;
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
       const exitTo=reduced?{opacity:0}:{opacity:0,transform:"scale(.96)",filter:"blur(0)"};
-      if(!await waitForAnimation(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
+      if(!await runAnimation(entranceTo,exitTo,exitDuration,"cubic-bezier(.4,0,.8,.4)"))return;
       completed=true;
+      overlay.dataset.completedAt=String(performance.now());
     }finally{
       if(state.roundTransitionCancel===cancel)state.roundTransitionCancel=null;
       cancel();
