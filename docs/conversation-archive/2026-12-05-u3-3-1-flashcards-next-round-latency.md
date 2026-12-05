@@ -121,3 +121,13 @@ No Supabase migration, database write, Production deployment, or `main` modifica
 - Before the workflow-only commit, the full Chromium run on application-code head `8334b58` passed 141 tests with 26 conditionally skipped in 7.9 minutes; the separate ten-repeat Flashcards home-style check passed 10/10. The current-head full Chromium run on `cccb0ae` is still in progress at this documentation checkpoint. Other PR workflows are also being verified; do not claim the PR is ready or merge until all required checks pass.
 - This is a CI orchestration correction, not a reduction in browser coverage: one authoritative full Chromium run plus distinct targeted U3.2 regressions. Future test failures must be diagnosed from the failing test/log and fixed at source; do not blindly rerun the full suite or weaken assertions. Re-run only failed jobs after a diagnosed correction where possible.
 - No production Supabase, `main`, or Production Pages change has occurred. No database migration is required.
+
+
+## Final verification and merge — 2026-12-05
+
+- Full Chromium on final PR head `cccb0aee144d012f08270ba4b94c092ba9d35ad9` completed successfully. Its complete browser regression step passed, followed by the ten-repeat Flashcards home styling regression, which also passed. The overall architecture/browser workflow concluded successfully.
+- PR #30 was rechecked at the exact expected head, its description updated to reflect completed checks, and it was squash-merged with an expected-head SHA guard.
+- PR #30: merged and closed. Application merge commit: `4b75dcd008d8e623a34e3892b0e04cf2c6cb2056`.
+- Cloudflare Pages check for that application merge commit completed successfully and reported deployment success for the active `swiftdictionary` Pages project. The old `swiftdictionary-testing` Workers Builds integration is retired and is not used for production deployment.
+- README was updated on `main` in commit `4baef7b110c2e86a5a8afd72bde6c1db9f3dd883`. The README-only commit triggered a follow-up Pages build; at this checkpoint its GitHub Actions build and Cloudflare Pages check were still in progress, so deployment of that latest documentation commit is not yet claimed.
+- No Production Supabase migration or data change was required or performed.
