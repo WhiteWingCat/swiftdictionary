@@ -131,3 +131,10 @@ No Supabase migration, database write, Production deployment, or `main` modifica
 - Cloudflare Pages check for that application merge commit completed successfully and reported deployment success for the active `swiftdictionary` Pages project. The old `swiftdictionary-testing` Workers Builds integration is retired and is not used for production deployment.
 - README was updated on `main` in commit `4baef7b110c2e86a5a8afd72bde6c1db9f3dd883`. The README-only commit triggered a follow-up Pages build; at this checkpoint its GitHub Actions build and Cloudflare Pages check were still in progress, so deployment of that latest documentation commit is not yet claimed.
 - No Production Supabase migration or data change was required or performed.
+
+
+### README follow-up deployment confirmed — 2026-12-05
+
+- The README-only main commit `4baef7b110c2e86a5a8afd72bde6c1db9f3dd883` is the current `main` head.
+- Its GitHub Actions build/deploy jobs completed successfully, and its Cloudflare Pages check completed with `success`, reporting **Deployed successfully** for the `swiftdictionary` project. Deployment check: https://github.com/WhiteWingCat/swiftdictionary/runs/145648953403 . The production project URL remains https://swiftdictionary.pages.dev .
+- This confirms the latest main commit, including the corrected README release status, has completed its Pages deployment.
