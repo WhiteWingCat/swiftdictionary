@@ -4,7 +4,7 @@
 **Repository:** `WhiteWingCat/swiftdictionary`  
 **Feature branch:** `u3.3.2-flashcards-disclaimer`  
 **Draft PR:** [#31 — U3.3.2 Flashcards manual Next round & About disclaimer](https://github.com/WhiteWingCat/swiftdictionary/pull/31)  
-**Latest PR head at this checkpoint:** `609a96e5e9d0f58fc8d34b4a35be945ce7c092f7`
+**Latest PR head at this checkpoint:** `662796e1cde311564ab9cfd74294ef3b406c7001`
 
 ## Owner approval and scope
 
@@ -96,11 +96,11 @@ Passed:
 - U3.2 feature lifecycle browser regression.
 - Existing Flashcards browser regression: **48 passed**.
 
-**Cloudflare Pages:** latest PR head `609a96e` deployed successfully. Branch preview:
+**Cloudflare Pages:** latest PR head `662796e` deployed successfully. Branch preview:
 
 https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
 
-**PR #31:** opened as draft. The single authoritative full Chromium workflow and additional pull-request checks were triggered; they remain pending/in progress at this archive checkpoint. Do not claim full Chromium passed until its run reports successful completion and its result is inspected.
+**PR #31:** opened as draft. Superseded by the Final verification update below.
 
 ## Promotion boundary and remaining work
 
@@ -108,3 +108,15 @@ https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
 - Inspect the final staging preview and verify the existing-account acknowledgement, footer reopening, and manual Next round behavior.
 - Update this archive and MDR with the final full Chromium result and any corrections.
 - Do not merge PR #31, change `main`, apply the Production migration, or deploy Production Pages without explicit owner approval.
+
+
+## Final verification update — 2026-12-05
+
+- Latest PR head: `662796e1cde311564ab9cfd74294ef3b406c7001`; draft PR #31 remains unmerged.
+- Full Chromium browser regression and the ten-repeat Flashcards styling stability check passed in run `47516016346` on app-code head `595d4f7`. Subsequent commits through `662796e` were limited to tests and CI wiring; application runtime and browser fixtures were unchanged after the successful full run.
+- The full browser job is now gated while the PR is draft and will run again when the PR is marked ready for review. This prevents repeat full-Chromium runs for draft-only test/CI corrections. The current draft's browser job is intentionally skipped; the previous successful run remains the authoritative result for the unchanged app code.
+- Local Supabase Quiz DB foundation run `47517981272` passed after the workflow applied both U3.3.2 migrations and `supabase/tests/about_acknowledgement.sql`. Authenticated Quiz browser tests passed, verifying one account's About acknowledgement and the absence of a row for a separate account. Signed-out Flashcards/Preferences, Lessons allowance, Chinese course switching, security advisors and cleanup passed.
+- The local DB workflow now applies both About migrations in its disposable database, runs the About SQL contract test, and cancels superseded Quiz DB runs. The authenticated Quiz runtime fixture explicitly expects the About and release acknowledgement records separately from the three learning-page introduction records.
+- All applicable PR checks passed: 267 architecture/content tests, U2.3 allowance/dashboard, U2.5 Flashcards, U2.6 ACL, U2.7 Chinese filters, U2.9 English QA, U3.2 targeted browser and Lighthouse preview comparison, Cloudflare build-routing guard and staging Pages deployment. U3.0 Malay translation workflow skipped as unrelated.
+- Latest Cloudflare Pages preview: https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
+- No Production/main, Production Supabase or Production Pages changes. Owner promotion approval is still required before merge and production migration.
