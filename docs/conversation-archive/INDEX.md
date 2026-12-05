@@ -2,6 +2,10 @@
 
 This index lists the most recent development-session records. The Master Development Record remains the source of truth for standing rules and current project status.
 
+## 2026-12-05
+
+- [U3.3.1 browser failure diagnosis and focused correction](2026-12-05-u3-3-1-browser-failure-and-focused-correction.md) — current-head Chromium failure evidence, focused Recall and mobile EducationTile corrections, and the next verification gate.
+
 ## 2026-12-04
 
 - [U3.3.1 cross-device animation reliability audit](2026-12-04-u3-3-1-cross-device-animation-audit.md) — owner feedback, EducationTile board visibility, strict Recall feedback/transition separation, desktop/mobile audit scope, current implementation and verification checkpoint.
