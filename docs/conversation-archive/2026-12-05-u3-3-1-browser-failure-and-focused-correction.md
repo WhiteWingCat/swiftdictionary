@@ -76,3 +76,10 @@ The owner asked how much SwiftDictionary currently relies on browser-specific fe
 A preliminary static inventory of 26 application/runtime JavaScript modules (excluding data bundles, tests, mock tooling and build scripts) counted about 8,511 source lines. Direct DOM/window/browser references appeared in 25 modules and on about 690 lines (8.1%). This is only a coarse indicator, not a percentage of all browser-dependent logic: CSS/HTML behaviour, indirect helpers and APIs behind shared modules are not fully represented.
 
 The architectural direction is to separate portable domain logic from presentation and isolate browser-specific storage, navigation, authentication redirects, DOM and device APIs behind platform adapters. Shared domain and adapter-contract tests should enforce the same learning/game behaviour on web and a future app. No app framework is selected and no broad refactor is included in the current U3.3.1 fix scope.
+
+
+## Follow-up — current-head static check and preview deployment
+
+The cache-revision alignment exposed one stale static assertion that still expected a literal `data-action="phase-action"` string. The current implementation uses the `#flashPhaseAction` element lookup and a delegated `phase-action` handler, so the assertion was corrected to test that actual runtime contract and its Answer now / Next round labels. This is a test expectation correction only.
+
+On feature head `e92d5ef98d778bc9421ff0a62e3182c74eb89ed3`, architecture/content regression and Cloudflare build-routing passed, and Cloudflare Pages reported a successful preview deployment. Full Chromium and targeted Chromium suites remain in progress; the dedicated Flashcards workflow is pending. Local Supabase authenticated Quiz browser integration and allowance/signed-out browser smoke tests are also still running. No browser pass or fixed-preview handoff is claimed yet.
