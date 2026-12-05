@@ -583,9 +583,9 @@ test("Flash Recall keeps five-second feedback separate from its two-second trans
  assert.match(flashcards,/state\.roundTransitionCancel=cancel/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceFrom,entranceTo,entranceDuration,/);
  assert.match(flashcards,/overlay\.dataset\.phase="holding"/);
- assert.match(flashcards,/const holdFrom=\{\.\.\.entranceTo,outlineOffset:"0px"\}/);
- assert.match(flashcards,/const holdTo=\{\.\.\.entranceTo,outlineOffset:"0\.0001px"\}/);
- assert.match(flashcards,/waitForAnimation\(holdFrom,holdTo,holdDuration,"linear"\)/);
+ assert.match(flashcards,/const waitForHold=duration=>new Promise\(resolve=>/);
+ assert.match(flashcards,/const timer=window\.setTimeout\(\(\)=>finish\(true\),duration\)/);
+ assert.match(flashcards,/if\(!await waitForHold\(holdDuration\)\)return/);
  assert.match(flashcards,/overlay\.dataset\.phase="exiting"/);
  assert.match(flashcards,/if\(!await waitForAnimation\(entranceTo,exitTo,exitDuration,/);
  assert.match(flashcards,/state\.roundTransitionDeadline===deadline/);
