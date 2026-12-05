@@ -5,6 +5,8 @@ async function installReleaseAndIntroDismissal(page) {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -92,6 +94,8 @@ test("inactive feature runtimes stay off the cold Dictionary path and load once 
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -207,6 +211,8 @@ test("Malay Daily Discovery rebuilds when Malay content is loaded after the Dail
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -390,6 +396,8 @@ test("direct Quiz hash navigation loads the Quiz feature on demand", async ({ pa
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -474,6 +482,8 @@ test("a stale feature request cannot initialise after navigation moves elsewhere
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -517,6 +527,8 @@ test("direct Lessons hash navigation loads Lessons and Daily Learning on demand"
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -549,6 +561,8 @@ test("direct Games hash navigation loads the Games hub on demand", async ({ page
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
     };
     const observer = new MutationObserver(dismiss);
     const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
@@ -599,6 +613,8 @@ test("precomputed Dictionary index preserves search semantics and logs constrain
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };

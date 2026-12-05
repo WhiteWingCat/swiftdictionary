@@ -65,6 +65,8 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -155,6 +157,8 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -178,6 +182,8 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -196,6 +202,8 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.evaluate(() => {
     const release = document.getElementById("swiftReleaseBackdrop");
     if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
   });
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -271,6 +279,8 @@ test("Recent Games pagination exposes completed sessions beyond the first ten",a
  const dismiss=()=>{
   const release=document.getElementById("swiftReleaseBackdrop");
   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const about=document.getElementById("swiftAboutBackdrop");
+  if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
   const intro=document.getElementById("learningIntroBackdrop");
   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
  };
@@ -293,6 +303,8 @@ test("Chinese EducationTile question panels show Pinyin and the selected transla
  const dismiss=()=>{
   const release=document.getElementById("swiftReleaseBackdrop");
   if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const about=document.getElementById("swiftAboutBackdrop");
+  if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
   const intro=document.getElementById("learningIntroBackdrop");
   if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
  };
@@ -324,6 +336,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -350,6 +364,8 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await page.evaluate(() => {
     document.getElementById("swiftReleaseBackdrop")?.remove();
     document.getElementById("learningIntroBackdrop")?.remove();
+    const about=document.getElementById("swiftAboutBackdrop");
+    if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
   });
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
@@ -545,6 +561,8 @@ test("EducationTile victory displays the result and settles the shared Games all
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -615,6 +633,8 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -682,7 +702,9 @@ test("EducationTile abandonment dialog traps focus, supports Escape and does not
 
 test("Dashboard Daily History groups Flashcards and EducationTile under Games with full session details",async({page})=>{
   await page.addInitScript(()=>{
-    const dismiss=()=>{const release=document.getElementById("swiftReleaseBackdrop");if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();const intro=document.getElementById("learningIntroBackdrop");if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();};
+    const dismiss=()=>{const release=document.getElementById("swiftReleaseBackdrop");if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const about=document.getElementById("swiftAboutBackdrop");
+  if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();const intro=document.getElementById("learningIntroBackdrop");if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();};
     const observer=new MutationObserver(dismiss);const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
     if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
   });
@@ -769,6 +791,8 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -861,6 +885,8 @@ test("Signing out clears EducationTile client state and the owner can resume wit
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -940,6 +966,8 @@ test("EducationTile visibly slides the nine-tile board and fades the question pa
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -1061,6 +1089,8 @@ test("EducationTile uses document scrolling and keeps the viewport position when
   const dismiss=()=>{
    const release=document.getElementById("swiftReleaseBackdrop");
    if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const about=document.getElementById("swiftAboutBackdrop");
+  if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
    const intro=document.getElementById("learningIntroBackdrop");
    if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
   };
@@ -1142,6 +1172,8 @@ test("Rapid course switching followed by EducationTile start never leaves a load
   const dismiss=()=>{
    const release=document.getElementById("swiftReleaseBackdrop");
    if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+  const about=document.getElementById("swiftAboutBackdrop");
+  if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
    const intro=document.getElementById("learningIntroBackdrop");
    if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
   };
