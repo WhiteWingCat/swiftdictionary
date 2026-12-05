@@ -1,0 +1,104 @@
+# U3.3.1 — Flashcards next-round latency follow-up
+
+Date: 2026-12-05
+
+## Owner report
+
+The owner confirmed that the previous U3.3.1 fixes were finally visible and reported one remaining Flashcards issue:
+
+- A delay when advancing to the next round.
+- The previous question sometimes remained visible briefly after the transition appeared to finish.
+
+The scope is a focused correction to Flashcards round selection and transition handoff. Preserve the game rules, question content, scoring, language support, allowance behaviour and existing animation timing.
+
+## Starting checkpoint
+
+- Repository: `WhiteWingCat/swiftdictionary`.
+- Feature branch: `fix/u3.3.1-cross-device-animation-audit`.
+- Existing PR: #30, draft/open/unmerged, based on `main`.
+- Prior verified U3.3.1 browser checkpoint: `c33e42500fad7837fbb84d9b7e701a03d46d773e`.
+- Production `main` baseline remains `5ad56679fa3d27d90c2011091f0728665c958a04`.
+- No Production Supabase, `main`, or Production Pages action was authorized or performed.
+
+The latest relevant MDR and the 2026-12-05 U3.3.1 browser-failure/focused-correction archive were read before editing. Standing rules require a targeted reconstruction, current-head browser evidence before claiming completion, README updates, and documentation-only records on the MDR branch.
+
+## Diagnosis and implementation
+
+### Repeated round-generation work
+
+The existing `makeRound(deck)` rebuilt the same session-level data for every round: available/unique cards, eligible targets, mode-specific candidate pools, distinct answer indexes, and fresh target arrays. It also copied, filtered and shuffled the complete distractor pool to select three wrong answers.
+
+Reconstructed only the round-builder path:
+
+1. Added `buildRoundPools(deck)` to prepare mode-specific eligible targets and answer-option indexes once per session.
+2. Shuffled each mode's eligible targets once and advanced a cursor on subsequent rounds.
+3. Kept the shared `usedQuestionKeys` guard so the same card cannot recur across different modes in a Mixed session; already-used entries are skipped as each mode cursor advances.
+4. Reused the preflight-built pool after rewinding its cursors. If the server-returned learning/translation language pair differs from the preflight context, the cache key forces a rebuild.
+5. Replaced per-round full-pool distractor copying/filtering/shuffling with bounded selection of three unique indexes, excluding the target answer.
+
+The cache is scoped to the active deck/session context and is invalidated by deck, language, mode, weak-only or weak-key changes.
+
+### Previous-question paint handoff
+
+The next question was already being prepared beneath the opaque round overlay, but the browser could reveal the overlay before the updated DOM had received a paint opportunity.
+
+After preparing the next round, the transition now waits for two animation frames while the overlay remains opaque. Only then does it begin the exit phase. A cancellation/game-end check remains immediately after the wait. This is intended to ensure the new card is visibly ready before the old transition is removed.
+
+### Preserved behaviour
+
+- Answer feedback remains 5,000 ms.
+- The separate transition remains 2,000 ms.
+- Normal motion remains 240 ms entrance + 1,300 ms opaque hold + 460 ms exit.
+- Reduced motion remains 160 ms entrance + 1,680 ms hold + 160 ms exit.
+- Automatic round advancement, scoring, answer options, question uniqueness, course/translation snapshots and allowance handling are unchanged.
+- The “Next round…” feedback control remains disabled during the existing five-second feedback period. This patch does not shorten that approved interval.
+
+## Files changed
+
+- `flashcards.js` — session candidate-pool cache, cursor-based selection, bounded distractor sampling, and two-frame pre-reveal paint handoff.
+- `js/core/feature-loader.js` — Flashcards runtime cache revision `3.2.1-p56`.
+- `build.sh` — aligned Pages build/cache revision.
+- `tests/update-2-5-0/check-flashcards-page.mjs` — static guards for pool reuse, bounded distractor sampling and paint handoff; cache revision aligned.
+- `tests/feature-loader.test.cjs` — cache revision expectation aligned.
+- `tests/browser/update-2-5-0-flashcards.spec.js` — regression assertion that the next card is prepared and its memory text changes while the opaque transition is still mounted.
+- `README.md` — records the patch and verification limits.
+
+## Commits
+
+All application and README changes are on `fix/u3.3.1-cross-device-animation-audit`, which remains associated with PR #30:
+
+- `f23c0c6c389ce8dc655609dcabebd3c3c97e8d20` — round-pool cache and selection reconstruction.
+- `f41a497ea59e14ff9c2ae72b18ee332f10dd94c3` — feature-loader cache revision.
+- `0a3770b6d8f32159114e0fef4aa978e603aecd48` — build revision.
+- `dbffb152f9a1e9f14d84fcf244c20573260c7422` — static regression and cache assertion updates.
+- `a6ed9dd18ce3e86e2a8c96feaf7c3243ab971fbc` — feature-loader test revision.
+- `9b37c545ad2f931566ebe957ce1a7b5e8cf5ea53` — browser transition regression assertion.
+- `cdbda5b77bab40e1b3e31615285de01a00ee07e4` — reuse preflight-built pools by rewinding cursors.
+- `f93d12d7e14985135351036dfc01cc660bc123b3` — README update; current feature head at archive time.
+
+This archive and the MDR/index changes are documentation-only commits on `docs/master-development-record`. They are not part of the website branch.
+
+## Verification
+
+### Passed locally
+
+- Node `--check` passed for the reconstructed round-builder and transition snippets.
+- English single-mode simulation: 12/12 unique targets; each round had four distinct choices and the correct answer was present.
+- English Mixed-mode simulation: 30/30 unique targets across Word, Definition and Sentence modes; each round had four distinct choices and the correct answer was present.
+- Synthetic 5,000-card Node microbenchmark: initial candidate-pool build measured 19.74 ms; subsequent round selection median measured 0.003 ms. This is an isolated algorithm microbenchmark, not a real browser, mobile-device or end-to-end measurement.
+
+### Still required
+
+- GitHub Actions workflow lookup for the latest feature head returned no run records. No current-head browser pass is claimed.
+- The updated Playwright regression has not yet been observed passing.
+- No fresh Cloudflare Pages preview for the latest feature head has been verified.
+- Require current-head static/architecture checks, dedicated Flashcards Chromium, full Chromium and successful Pages preview deployment. Inspect logs and test the preview before marking the issue complete.
+- PR #30 remains draft/open/unmerged. Do not merge or promote to Production without the owner's explicit approval.
+
+## Recovery point
+
+Latest feature branch head at archive time: `f93d12d7e14985135351036dfc01cc660bc123b3`.
+
+Next action: obtain current-head CI and Pages preview evidence. If the browser regression fails, inspect the exact failing test/log and reconstruct only the affected code path; do not relax assertions to manufacture a pass.
+
+No Supabase migration, database write, Production deployment, or `main` modification was made.
