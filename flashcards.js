@@ -893,31 +893,41 @@
         animation.addEventListener("finish",()=>finish(true),{once:true});
         animation.addEventListener("cancel",()=>finish(false),{once:true});
       }
-      // Animation events are the primary clock. The bounded fallback prevents
-      // a browser animation timeline from leaving a feedback overlay mounted.
+      // The timeout is a bounded fallback for browsers that do not deliver
+      // Web Animations completion events (for example, a suspended tab).
       fallbackTimer=window.setTimeout(()=>{overlay.dataset.animationFallback="true";finish(true);},duration+120);
+    });
+    const waitForHold=duration=>new Promise(resolve=>{
+      let settled=false;
+      const finish=success=>{
+        if(settled)return;
+        settled=true;
+        if(timer!==null)window.clearTimeout(timer);
+        if(resolveWait===finish)resolveWait=null;
+        resolve(!!success&&!cancelled);
+      };
+      const timer=window.setTimeout(()=>finish(true),duration);
+      resolveWait=finish;
+      if(cancelled)finish(false);
     });
     try{
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
       setFrame(entranceFrom);
-      overlay.style.outlineOffset="0px";
       game.appendChild(overlay);
       void overlay.offsetWidth;
       if(!await waitForAnimation(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
       if(!state.game||state.ending)return;
 
+      // Keep the overlay fully opaque for the entire hold. This is deliberately
+      // a timer, not an imperceptible CSS/WAAPI property animation: the visible
+      // feedback transition must not depend on an unrelated property finishing.
+      setFrame(entranceTo);
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      // Animate an imperceptible outline offset so Chromium always emits a
-      // non-zero-duration finish event while the visible overlay stays opaque.
-      const holdFrom={...entranceTo,outlineOffset:"0px"};
-      const holdTo={...entranceTo,outlineOffset:"0.0001px"};
-      if(!await waitForAnimation(holdFrom,holdTo,holdDuration,"linear"))return;
+      if(!await waitForHold(holdDuration))return;
       if(cancelled||!state.game||state.ending)return;
-      setFrame(entranceTo);
-      overlay.style.outlineOffset="0px";
 
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
