@@ -67,3 +67,12 @@ The next full, targeted and dedicated Flashcards Chromium runs all reproduced th
 Reconstructed only the transition lifecycle and cleanup in `flashcards.js`. Each phase now keeps its timer handle in the transition's local closure, rather than sharing `state.roundTransitionTimer` with game cleanup. Cancellation clears the local handle and resolves the currently awaited phase. The required timing contract is unchanged: 5,000 ms answer feedback first, then a separate 2,000 ms transition (normal 240/1,300/460 ms; reduced motion 160/1,680/160 ms).
 
 The runtime cache key is now `3.2.1-p54`; the lazy loader, Pages build script, routing guard and relevant static/browser assertions were aligned. The first cache-aligned static rerun found two additional p53 expectations in account-deletion and Games runtime tests; those were corrected as well. Latest feature head: `6275bcf6b2d855787459e93d34eeb0ed64bd2531`. Fresh current-head verification is required. No passing browser result or preview handoff is claimed yet.
+
+
+## Owner question — future app portability
+
+The owner asked how much SwiftDictionary currently relies on browser-specific features and integrations, with the goal of avoiding inconsistent behaviour when the website is eventually converted into an application.
+
+A preliminary static inventory of 26 application/runtime JavaScript modules (excluding data bundles, tests, mock tooling and build scripts) counted about 8,511 source lines. Direct DOM/window/browser references appeared in 25 modules and on about 690 lines (8.1%). This is only a coarse indicator, not a percentage of all browser-dependent logic: CSS/HTML behaviour, indirect helpers and APIs behind shared modules are not fully represented.
+
+The architectural direction is to separate portable domain logic from presentation and isolate browser-specific storage, navigation, authentication redirects, DOM and device APIs behind platform adapters. Shared domain and adapter-contract tests should enforce the same learning/game behaviour on web and a future app. No app framework is selected and no broad refactor is included in the current U3.3.1 fix scope.
