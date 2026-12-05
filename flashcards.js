@@ -823,6 +823,7 @@
   function clearTimers(){
     clearTimeout(state.gameTimer);clearTimeout(state.phaseTimer);
     state.gameTimer=null;state.phaseTimer=null;
+    roundPoolCache=null;
     state.roundTransitionAnimation?.cancel();state.roundTransitionAnimation=null;
     const cancelRoundTransition=state.roundTransitionCancel;
     state.roundTransitionCancel=null;
