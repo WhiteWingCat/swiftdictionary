@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # U2.9.1/U3.2 regression: Collections remains a production runtime, but is
 # requested through the feature loader only after the signed-in Profile route.
 COLLECTION_SCRIPT='favorite-collections.js?v=3.2.1-p3'
-FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p56'
+FLASHCARDS_SCRIPT='flashcards.js?v=3.2.1-p57'
 GAMES_SCRIPT='games.js?v=3.3.0-p66'
 QUIZ_SCRIPT='quiz.js?v=3.2.1-p4'
 QUIZ_TYPING_SCRIPT='quiz-typing-practice.js?v=3.1.0-p6'
@@ -15,7 +15,7 @@ LESSON_TYPING_SCRIPT='lesson-typing-practice.js?v=3.1.0-p4'
 LESSON_CONFIRMATION_SCRIPT='permanent-lesson-confirmation.js?v=2.8.0-r2'
 LESSON_HIGHLIGHTS_SCRIPT='lesson-topic-highlights.js?v=2.7.0-r7'
 LESSONS_STYLE='lessons-ui.css?v=3.1.0-p4'
-FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p64"></script>'
+FEATURE_LOADER_TAG='<script src="js/core/feature-loader.js?v=3.2.1-p65"></script>'
 failed=0
 check_file() {
   if [[ ! -f "$ROOT/$1" ]]; then

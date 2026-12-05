@@ -546,8 +546,8 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await expect(action).toBeHidden();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(action).toBeVisible();
-  await expect(action).toHaveText("Next round…");
-  await expect(action).toBeDisabled();
+  await expect(action).toHaveText("Next round");
+  await expect(action).toBeEnabled();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible({timeout:6500});
@@ -576,6 +576,31 @@ test("Answer now skips memory, then waits five seconds of feedback and a separat
   await page.locator('[data-action="leave-game"]').click();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator(".games-flashcards-overlay")).toHaveCount(0);
+});
+
+test("Next round manually starts the transition without waiting for feedback timeout",async({page})=>{
+  await openMockFlashcards(page);
+  await beginRecall(page,"word","beginner","all",60,false);
+  const action=page.locator("#flashPhaseAction");
+  await action.click();
+  await page.locator("#flashOptions .flash-option").first().click();
+  await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
+  await expect(action).toBeEnabled();
+  await expect(action).toHaveText("Next round");
+  const feedbackStartedAt=await page.evaluate(()=>performance.now());
+  await action.click();
+  await expect(action).toBeDisabled();
+  const transition=page.locator(".flash-round-transition");
+  await expect(transition).toBeVisible({timeout:1500});
+  const startedAt=Number(await transition.getAttribute("data-started-at"));
+  expect(startedAt-feedbackStartedAt).toBeLessThan(1500);
+  await expect(transition).toHaveAttribute("data-phase","holding");
+  await expect.poll(()=>page.locator("#flashMemory").textContent()).not.toBe("");
+  await expect(transition).toHaveCount(0,{timeout:5000});
+  await expect(page.locator("#flashPhaseLabel")).toContainText("Memorise");
+  await expect(action).toHaveText("Answer now");
+  await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
 test("Mixed Recall starts as a mixed session and records mode-specific weak answers",async({page})=>{
@@ -1314,8 +1339,8 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   await page.locator("#flashPhaseAction").click();
   await page.locator("#flashOptions .flash-option").first().click();
   await expect(page.locator("#flashPhaseLabel")).toContainText(/Correct|Not quite/);
-  await expect(page.locator("#flashPhaseAction")).toBeDisabled();
-  await expect(page.locator("#flashPhaseAction")).toContainText(/Next round/);
+  await expect(page.locator("#flashPhaseAction")).toBeEnabled();
+  await expect(page.locator("#flashPhaseAction")).toHaveText("Next round");
   const transition=page.locator(".flash-round-transition");
   await expect(transition).toBeVisible({timeout:6500});
   const timing=await transition.evaluate(el=>({

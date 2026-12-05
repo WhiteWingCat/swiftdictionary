@@ -11,6 +11,7 @@ const quiz = fs.readFileSync("quiz.js", "utf8");
 // Keep this contract assertion aligned with the active Games-modal runtime cache key.
 const flashcards = fs.readFileSync("flashcards.js", "utf8");
 const aboutMigration = fs.readFileSync("supabase/migrations/20261205130000_u332_about_acknowledgement.sql", "utf8");
+const aboutRegexFixMigration = fs.readFileSync("supabase/migrations/20261205130100_u332_about_acknowledgement_regex_fix.sql", "utf8");
 const historyMigration = fs.readFileSync("supabase/migrations/20261201080854_u33_phase3_educationtile_history_deletion.sql", "utf8");
 const readinessInitialMigration = fs.readFileSync("supabase/migrations/20261201081952_u33_phase3_games_content_readiness.sql", "utf8");
 const readinessOverviewMigration = fs.readFileSync("supabase/migrations/20261201082220_u33_phase3_games_overview_educationtile_readiness.sql", "utf8");
@@ -35,6 +36,7 @@ test("U3.3.2 requires a cross-device About acknowledgement for existing and new 
   assert.match(aboutMigration, /learning_page_introduction_preferences_page_key_check/);
   assert.ok(aboutMigration.includes("about:[0-9]{4}-[0-9]{2}-[0-9]{2}"));
   assert.ok(aboutMigration.includes("auth.uid()"));
+  assert.ok(aboutRegexFixMigration.includes("[.]"));
 });
 
 test("Flashcards feedback exposes a working manual Next round action without changing automatic timing", () => {
