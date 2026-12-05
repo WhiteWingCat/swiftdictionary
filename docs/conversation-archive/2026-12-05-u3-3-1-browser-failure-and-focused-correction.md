@@ -83,3 +83,10 @@ The architectural direction is to separate portable domain logic from presentati
 The cache-revision alignment exposed one stale static assertion that still expected a literal `data-action="phase-action"` string. The current implementation uses the `#flashPhaseAction` element lookup and a delegated `phase-action` handler, so the assertion was corrected to test that actual runtime contract and its Answer now / Next round labels. This is a test expectation correction only.
 
 On feature head `e92d5ef98d778bc9421ff0a62e3182c74eb89ed3`, architecture/content regression and Cloudflare build-routing passed, and Cloudflare Pages reported a successful preview deployment. Full Chromium and targeted Chromium suites remain in progress; the dedicated Flashcards workflow is pending. Local Supabase authenticated Quiz browser integration and allowance/signed-out browser smoke tests are also still running. No browser pass or fixed-preview handoff is claimed yet.
+
+
+## Follow-up — authenticated browser test found a renderer regression
+
+The authenticated local-Supabase Quiz/Flashcards workflow failed its Chinese Flashcards review scenario: after Begin Game, the `.flash-game` element was missing. I traced this to my timer-cleanup edit. The replacement boundary had unintentionally removed the adjacent `renderGame(mount)` function along with the old one-line `clearTimers()`. This was a regression introduced by that edit, not a flaky assertion.
+
+Restored the exact `renderGame(mount)` implementation from the previous source checkpoint. A function-declaration comparison now shows all 68 named functions from the previous checkpoint are present in the restored file. Added a static guard that explicitly checks the game renderer and its `.flash-game` mount template. Latest feature head is `efd79bafbf5274f577e81d045d926e4e31ea86ba`; new current-head workflows are pending/queued. The fix is not considered verified until Chromium confirms the game starts and the Recall transition finishes correctly.
