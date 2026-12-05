@@ -4640,3 +4640,12 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 
 - A rerun of the architecture suite found the second half of the feature-animation wiring test still expected the retired `runAnimation` and `waitForDuration` helpers. Updated those remaining assertions to match the reconstructed phase timer contract. The preceding dedicated Flashcards static/mock-account checks passed on commit `15f8ca5de85a92d216fc3993f1f9ba558b735572`; its browser job was still running at the time of inspection.
 - Latest feature commit: `927b198001d178d2244e0d72c0c157b0d242dc1e`. Fresh targeted, architecture, Flashcards and full Chromium checks are queued/running. No browser pass or owner-feedback fix is claimed until the latest head's browser logs are inspected.
+
+
+### U3.3.1 Recall timer isolation — 2026-12-05
+
+- Current-head Chromium verification exposed a persistent Recall transition defect: the overlay reached `holding` but did not advance to `exiting`, affecting normal and reduced-motion cases. The failure reproduced in the full suite, targeted browser run and dedicated Flashcards browser run.
+- Reconstructed only `playRoundTransition()` and its timer cleanup in `flashcards.js`: each entrance/hold/exit phase now owns a timer handle local to that transition instance. Cancellation resolves the active phase and clears only that local timer; the general game cleanup no longer clears a shared phase-timer field that could interfere with the transition lifecycle. Feedback remains 5,000 ms, followed by the separate 2,000 ms transition.
+- Bumped the Flashcards runtime cache key to `3.2.1-p54` and aligned the feature loader, Pages build script, routing guard, page checks, loader tests and stale static assertions. The first static rerun caught two additional stale `p53` expectations; both were updated.
+- Commits: `96cd34c73dba829900de4d54d982827e28b146cc`, `79661ecc7be9a0c3ebf3e1ea98f3c2d81c81f925`, cache-alignment commits `e4d29fe57dfd8b7fcec20dcd19acb0fc2b0ee456`, `c5f954d43dce7252a143357a7fd830afc2174a88`, `949837a649fd66ee803a7b45d1e075132709c551`, `17a98e2bdd5e252d6a4515b35bedc0ba14206034`, `af28914146113864c1754885a8653c04fe520d40`, `44494ccb1e8453e418cfc860a642eedb81f6c286`, and `6275bcf6b2d855787459e93d34eeb0ed64bd2531`.
+- Cloudflare build-routing passed on the prior cache-alignment checkpoint, but that checkpoint's run also exposed stale p53 static assertions; fresh verification is required for the latest head. No browser pass, staging-preview readiness, merge or production operation is claimed.
