@@ -735,13 +735,19 @@
     const pools=modes.map(mode=>{
       const modeCards=available.filter(card=>supportsMode(card,mode));
       const optionValue=w=>chinese&&mode==="word"?w.pinyin:mode==="word"&&!chinese?translationFor(w):w.word;
+      // Index distinct answer choices once. The previous per-target scan rebuilt
+      // the same Set for every card, making round selection quadratic on large decks.
+      const optionIndex=new Map();
+      for(const card of modeCards){
+        const key=normalize(optionValue(card));
+        if(key&&!optionIndex.has(key))optionIndex.set(key,card);
+      }
       const viable=targets.filter(target=>{
         if(!supportsMode(target,mode)||!cueFor(target,mode))return false;
-        const correct=optionValue(target),key=normalize(correct),d=new Set();
-        for(const c of modeCards){if(c===target)continue;const v=optionValue(c),k=normalize(v);if(k&&k!==key)d.add(k);}
-        return d.size>=3;
+        const key=normalize(optionValue(target));
+        return optionIndex.size-(optionIndex.has(key)?1:0)>=3;
       });
-      return {mode,viable,fresh:viable.filter(item=>!state.usedQuestionKeys.has(questionKey(item))),modeCards};
+      return {mode,viable,fresh:viable.filter(item=>!state.usedQuestionKeys.has(questionKey(item))),modeCards,optionIndex};
     }).filter(pool=>pool.viable.length);
     if(!pools.length)throw new Error("This card set does not contain four distinct choices for the selected recall mode.");
     const freshPools=pools.filter(pool=>pool.fresh.length);
@@ -770,9 +776,10 @@
       memory=blankAllOccurrences(sentence,target.word,chinese);
       prompt=uiText("Which word completes the sentence?","哪个单词最适合填入句子？");correct=target.word;
     }
-    const distinct=new Map();
-    for(const c of chosenPool.modeCards){if(c===target)continue;const value=optionValue(c),k=normalize(value);if(k&&k!==normalize(optionValue(target))&&!distinct.has(k))distinct.set(k,c);}
-    const distractors=[...distinct.values()];
+    const targetOptionKey=normalize(optionValue(target));
+    const distractors=[...chosenPool.optionIndex.entries()]
+      .filter(([key])=>key!==targetOptionKey)
+      .map(([,card])=>card);
     for(let i=distractors.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[distractors[i],distractors[j]]=[distractors[j],distractors[i]];}
     const chosen=[target,...distractors.slice(0,3)];
     for(let i=chosen.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chosen[i],chosen[j]]=[chosen[j],chosen[i]];}
@@ -908,6 +915,7 @@
       void overlay.offsetWidth;
     };
 
+    let resumeRoundTimer=null;
     try{
       overlay.style.opacity="0";
       if(!reduced){overlay.style.transform="scale(1.035)";overlay.style.filter="blur(7px)";}
@@ -929,6 +937,12 @@
       if(!await waitForPhase(holdDuration))return;
       if(!state.game||state.ending)return;
 
+      // Prepare and paint the next question while the opaque transition still
+      // covers the game. The memory clock starts only after the exit completes.
+      resumeRoundTimer=updateRound({deferTimer:true});
+      overlay.dataset.roundPreparedAt=String(performance.now());
+      if(!state.game||state.ending)return;
+
       overlay.dataset.phase="exiting";
       overlay.dataset.exitStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.exitStartedAt;
@@ -945,11 +959,11 @@
       overlay.remove();
       if(state.roundTransitionDeadline===deadline)state.roundTransitionDeadline=null;
     }
-    if(completed&&state.game&&!state.ending)updateRound();
+    if(completed&&state.game&&!state.ending)resumeRoundTimer?.();
   }
   async function showMemory(){
     if(!state.game||(state.phase!=="idle"&&state.phase!=="feedback"))return;if(Date.now()-state.game.startedAt>=(state.game.durationSeconds||state.duration||60)*1000){finishGame();return;}
-    const prepareRound=()=>{
+    const prepareRound=({deferTimer=false}={})=>{
       try{state.round=makeRound(state.deck);}catch(e){state.notice=e.message;updateTranslationHint();finishGame();return;}
       updateTranslationHint();
       const memory=$("#flashMemory"),label=$("#flashPhaseLabel"),options=$("#flashOptions"),question=$("#flashQuestion"),overlay=$("#flashMemoryOverlay");
@@ -958,7 +972,14 @@
       if(memory){memory.classList.remove("is-blurred");memory.textContent=state.round.memory;}if(overlay)overlay.hidden=true;if(label)label.textContent=uiText("Memorise the card","请记住卡片内容");
       const phaseAction=$("#flashPhaseAction");if(phaseAction){phaseAction.hidden=false;phaseAction.disabled=false;phaseAction.textContent=uiText("Answer now","立即作答");}
       if(options)options.innerHTML=state.round.options.map((o,i)=>`<button class="flash-option is-hidden" data-action="answer" data-index="${i}" disabled>${uiText("Hidden answer","隐藏答案")}</button>`).join("");
-      if(question)question.textContent=state.round.prompt;state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+      if(question)question.textContent=state.round.prompt;
+      const resumeMemoryTimer=()=>{
+        if(!state.game||state.phase!=="memory")return;
+        clearTimeout(state.phaseTimer);
+        state.phaseTimer=setTimeout(showAnswers,state.phaseDuration);
+      };
+      if(deferTimer)return resumeMemoryTimer;
+      resumeMemoryTimer();
     };
     if(state.phase==="feedback"){if(state.roundTransitioning)return;state.roundTransitioning=true;try{await playRoundTransition(prepareRound);}finally{state.roundTransitioning=false;}}else prepareRound();
   }
