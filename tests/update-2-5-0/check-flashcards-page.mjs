@@ -71,7 +71,7 @@ for(const [needle,label] of [
   ["if(!await waitForPhase(holdDuration))return","The transition waits for the full hold before exiting"],
   ['overlay.dataset.phase="exiting"',"The transition exposes an explicit exit phase"],
   ["if(!await waitForPhase(exitDuration))return;","The exit completes before the next round starts"],
-  ["if(completed&&state.game&&!state.ending)updateRound();","Next round begins only after the complete transition"],
+  ["if(completed&&state.game&&!state.ending)resumeRoundTimer?.();","Next round timer begins only after the complete transition"],
   ["setTimeout(showMemory,ROUND_FEEDBACK_MS)","Next round begins only after the full feedback period"],
   ["flashMemoryGauge","Memory gauge"],
   ["flashAnswerGauge","Answer gauge"],
