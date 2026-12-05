@@ -53,3 +53,8 @@ The first CI run after the focused source rewrite failed the Flashcards static c
 ## Follow-up — architecture assertion correction
 
 A subsequent architecture/content regression run identified two more assertions in `tests/u3-3-games-runtime.test.cjs` that still expected the removed WAAPI helper names. Updated both to check the new `waitForPhase` entrance, hold, and exit sequence. Commit: `15f8ca5de85a92d216fc3993f1f9ba558b735572`. The runtime/browser verification remains pending; no fix is declared complete.
+
+
+## Follow-up — remaining animation wiring assertion cleanup
+
+The first architecture rerun after updating the Recall timing test still found the separate site-wide animation-wiring test expected the removed WAAPI helper names. Updated its remaining entrance/hold/exit assertions to the new `waitForPhase` implementation. The dedicated Flashcards static/mock-account checks passed on the preceding commit `15f8ca5de85a92d216fc3993f1f9ba558b735572`, but its Chromium browser job remained in progress. Latest feature commit: `927b198001d178d2244e0d72c0c157b0d242dc1e`; current-head browser checks are pending/running and no fix is declared complete.
