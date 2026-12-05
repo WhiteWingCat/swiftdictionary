@@ -1,6 +1,7 @@
-# SwiftDictionary — Update 3.3.1
+# SwiftDictionary — Update 3.3.2
 
-> **Current production release (2026-12-05):** Update 3.3.1 was squash-merged into `main` via [PR #30](https://github.com/WhiteWingCat/swiftdictionary/pull/30), merge commit `4b75dcd008d8e623a34e3892b0e04cf2c6cb2056`. The merge-triggered Cloudflare Pages deployment for the `swiftdictionary` project completed successfully. Production site: https://swiftdictionary.pages.dev . Deployment check: [Cloudflare Pages](https://github.com/WhiteWingCat/swiftdictionary/runs/145648791116). No Production Supabase migration or data change was required.
+> **Release candidate (2026-12-05):** U3.3.2 has owner approval for production promotion through [PR #31](https://github.com/WhiteWingCat/swiftdictionary/pull/31). The production merge and Cloudflare Pages deployment are pending; the current production baseline remains Update 3.3.1 until the merge-triggered deployment succeeds.
+
 
 ## Update 3.3.1 — Cross-device visual, animation and Flashcards responsiveness
 
@@ -450,7 +451,10 @@ Current feature head: `bff707f328d8f5d7d111af40790f14c2aee4f4e8`. Cloudflare Pag
 
 ## U3.3.2 — Flashcards manual advance and About transparency
 
-- Flashcards Recall feedback now offers a working **Next round** action. Pressing it starts the existing round-transition sequence immediately; leaving it untouched retains the automatic five-second feedback and separate two-second transition.
-- The About SwiftDictionary notice explains the project's independent ownership, AI-assisted development/content review, and the possibility of linguistic or informational inaccuracies.
-- Every registered account without the current acknowledgement must read and acknowledge the notice once before account access is hydrated. The acknowledgement is stored against the user's account and follows them across devices. Returning users can reopen the notice from the site footer.
-- The acknowledgement schema reuses the existing account-scoped \`learning_page_introduction_preferences\` table and its existing row-level security. No production migration is implied by this source change.
+- Flashcards Recall feedback now offers a working **Next round** action. Pressing it cancels the pending automatic feedback timer and begins the existing round-transition sequence immediately; leaving it untouched retains the automatic five-second feedback and separate two-second transition. Scoring, question uniqueness, allowance handling and automatic progression remain intact.
+- The About SwiftDictionary notice explains the project's independent ownership, AI-assisted feature/interface/language-content development and linguistic review, and the possibility of linguistic or informational inaccuracies.
+- Every registered account without acknowledgement key `about:2026-12-05` must acknowledge the notice once before account data is hydrated. The acknowledgement is saved in the existing account-scoped `learning_page_introduction_preferences` table and follows the account across devices. Returning users can reopen the notice from the website footer.
+- The additive production migration widens the existing page-key constraint only; it does not insert or modify user acknowledgement rows. Existing users therefore see the notice on their next signed-in session.
+- Production activity status was checked before promotion: Lessons, Quiz and Games allowance entries are enabled for Free and Premium; the approved EducationTile bank contains **2,160 questions** across all nine English, Malay and Chinese course/translation pairs (60 of each Q/T/L/B type per pair). EducationTile shares the daily Games allowance with Flashcards.
+- The staging preview and all applicable PR checks passed, including 48/48 dedicated Flashcards browser tests, the full Chromium regression, authenticated local-Supabase acknowledgement tests, and the disposable database/RLS checks. See PR #31 and the U3.3.2 MDR archive for detailed run references.
+
