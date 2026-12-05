@@ -824,6 +824,7 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   const wideWrap=await page.locator("main.wrap.educationtile-wide-wrap").boundingBox();
   // Allow minor Chromium subpixel/layout rounding while still requiring the board to be visually centred.
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(8);
+  await page.locator(".educationtile-tile").evaluateAll(async tiles=>{await Promise.all(tiles.flatMap(tile=>tile.getAnimations()).map(animation=>animation.finished.catch(()=>{})));});
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
   await expect(page.locator(".educationtile-tile").first()).not.toHaveAttribute("data-motion-played","question-open");
