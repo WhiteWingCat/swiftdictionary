@@ -57,7 +57,7 @@ async function waitForAnswerReveal(page) {
   await page.waitForTimeout(150);
   const closeFrames=await page.evaluate(()=>window.__educationTileCloseFrames);
   expect(closeFrames.length).toBeGreaterThan(10);
-  expect(closeFrames.every(frame=>frame.count===9&&frame.visible)).toBe(true);
+  expect(closeFrames.every(frame=>frame.count===9&&frame.visible&&frame.sameNodes)).toBe(true);
 }
 
 test("Games destination lazily loads the Games hub and keeps signed-out game access gated", async ({ page }) => {
@@ -826,10 +826,10 @@ test("Desktop EducationTile question layout moves the unchanged board left",asyn
   expect(Math.abs((boardBefore.x+boardBefore.width/2)-(wideWrap.x+wideWrap.width/2))).toBeLessThan(8);
   await page.locator('[data-position="1"]').click();
   await expect(page.locator(".educationtile-question")).toBeVisible();
-  await expect.poll(()=>page.locator(".educationtile-tile").first().getAttribute("data-motion-played")).toBe("question-open");
-  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(9);
+  await expect(page.locator(".educationtile-tile").first()).not.toHaveAttribute("data-motion-played","question-open");
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.filter(tile=>tile.getAnimations().length>0).length)).toBe(0);
   await expect.poll(()=>page.locator(".educationtile-board-frame").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-board-slide-left");
-  await expect.poll(()=>page.locator(".educationtile-tile").first().evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-tile-slide");
+  await expect.poll(()=>page.locator(".educationtile-tile").evaluateAll(tiles=>tiles.length===9&&tiles.every(tile=>Number(getComputedStyle(tile).opacity)>.9))).toBe(true);
   const questionGradient=await page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).backgroundImage);
   expect(questionGradient).toContain("linear-gradient");
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>getComputedStyle(el).animationName)).toContain("educationtile-question-fade-in");
