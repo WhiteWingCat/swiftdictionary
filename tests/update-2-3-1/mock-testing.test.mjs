@@ -605,7 +605,7 @@ test("Flash Recall validates distinct choices before creating a server session a
 
 test("Flash Recall filters out targets that cannot produce four distinct choices in every mode",()=>{
   const start=flashcardsSource.indexOf("  function buildRoundPools(deck){");
-  const end=flashcardsSource.indexOf("\\n  function durationLabel",start);
+  const end=flashcardsSource.indexOf("\n  function durationLabel",start);
   assert.ok(start>=0&&end>start,"Flashcards must expose its cached round-pool builder");
   const source=flashcardsSource.slice(start,end);
   assert.ok(source.includes("const viable=targets.filter(target=>"),
@@ -642,12 +642,12 @@ test("Flash Recall never repeats a target within one challenge, even after exhau
     roundPoolCache:null,
     course:"en",translationLanguage:"en",
     cardKey:card=>"dict:"+String(card.word).toLowerCase(),
-    questionKey:card=>String(card.word||card.dictionary_word||card.front_text||"").normalize("NFKC").trim().replace(/\\s+/g," ").toLocaleLowerCase(),
+    questionKey:card=>String(card.word||card.dictionary_word||card.front_text||"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase(),
     translationFor:card=>card.definitionZh||card.definition,
     uiText:english=>english
   });
   const blankStart=flashcardsSource.indexOf("  function blankAllOccurrences(");
-  const blankEnd=flashcardsSource.indexOf("\\n  function buildRoundPools",blankStart);
+  const blankEnd=flashcardsSource.indexOf("\n  function buildRoundPools",blankStart);
   assert.ok(blankStart>=0&&blankEnd>blankStart,"Flashcards must expose its real sentence-cloze helper");
   context.blankAllOccurrences=vm.runInContext("("+flashcardsSource.slice(blankStart,blankEnd).trim()+")",context);
   assert.equal(context.blankAllOccurrences("I can learn apple and apple today.","apple"),"I can learn _____ and _____ today.");
