@@ -891,49 +891,11 @@
       }
       activeAnimation=animation;
       const elapsed=await waitPhase(duration);
-      if(!elapsed)return false;
-      if(cancelled)return false;
+      if(!elapsed||cancelled)return false;
       setFrame(to);
       if(activeAnimation===animation)activeAnimation=null;
       try{animation?.cancel();}catch{}
       return true;
-    };
-    try{activeAnimation?.cancel();}catch{}
-      activeAnimation=null;
-    };
-    state.roundTransitionCancel=cancel;
-    const setFrame=frame=>{
-      overlay.style.opacity=String(frame.opacity);
-      if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
-      if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
-    };
-    const playSegment=(from,to,duration,easing)=>{
-      if(cancelled)return Promise.resolve(false);
-      setFrame(from);
-      if(duration<=0){setFrame(to);return Promise.resolve(true);}
-      if(typeof overlay.animate==="function"){
-        let animation;
-        try{animation=overlay.animate([from,to],{duration,easing,fill:"forwards"});}
-        catch{animation=null;}
-        if(animation){
-          activeAnimation=animation;
-          return animation.finished.then(()=>{
-            if(cancelled)return false;
-            setFrame(to);
-            if(activeAnimation===animation)activeAnimation=null;
-            animation.cancel();
-            return true;
-          }).catch(()=>false);
-        }
-      }
-      return new Promise(resolve=>{
-        fallbackResolve=resolve;
-        fallbackTimer=window.setTimeout(()=>{
-          fallbackTimer=null;fallbackResolve=null;
-          if(cancelled){resolve(false);return;}
-          setFrame(to);resolve(true);
-        },duration);
-      });
     };
     try{
       // Feedback is already complete before this sequence starts. The entrance,
