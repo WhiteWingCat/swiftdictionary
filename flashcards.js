@@ -855,11 +855,11 @@
     overlay.innerHTML="<span>ROUND "+(state.results.length+1)+"</span><strong>"+uiText("Next round","下一轮")+"</strong>";
     game.appendChild(overlay);
 
-    let activeAnimation=null,cancelled=false,completed=false,frameRequest=null,phaseResolver=null;
+    let activeAnimation=null,cancelled=false,completed=false,phaseTimer=null,phaseResolver=null;
     const cancel=()=>{
       cancelled=true;
-      if(frameRequest!==null)cancelAnimationFrame(frameRequest);
-      frameRequest=null;
+      if(phaseTimer!==null)clearTimeout(phaseTimer);
+      phaseTimer=null;
       const resolve=phaseResolver;phaseResolver=null;resolve?.(false);
       try{activeAnimation?.cancel();}catch{}
       activeAnimation=null;
@@ -870,16 +870,15 @@
       if(frame.transform)overlay.style.transform=frame.transform;else overlay.style.removeProperty("transform");
       if(frame.filter)overlay.style.filter=frame.filter;else overlay.style.removeProperty("filter");
     };
+    // Phase duration is governed by cancellable timers, not requestAnimationFrame.
+    // RAF can pause/throttle on mobile or backgrounded tabs and previously left
+    // the transition stuck in its opaque hold forever.
     const waitPhase=duration=>new Promise(resolve=>{
       if(cancelled){resolve(false);return;}
-      const startedAt=performance.now();
       phaseResolver=resolve;
-      const sample=()=>{
-        if(cancelled){phaseResolver=null;frameRequest=null;resolve(false);return;}
-        if(performance.now()-startedAt>=duration){phaseResolver=null;frameRequest=null;resolve(true);return;}
-        frameRequest=window.requestAnimationFrame(sample);
-      };
-      frameRequest=window.requestAnimationFrame(sample);
+      phaseTimer=window.setTimeout(()=>{
+        phaseTimer=null;phaseResolver=null;resolve(true);
+      },duration);
     });
     const playSegment=async(from,to,duration,easing)=>{
       if(cancelled)return false;
@@ -899,7 +898,7 @@
     };
     try{
       // Feedback is already complete before this sequence starts. The entrance,
-      // opaque hold and exit are separate browser-timeline segments totalling 2s.
+      // opaque hold and exit are separate segments totalling exactly two seconds.
       const entranceFrom=reduced?{opacity:0}:{opacity:0,transform:"scale(1.035)",filter:"blur(7px)"};
       const entranceTo=reduced?{opacity:1}:{opacity:1,transform:"scale(1)",filter:"blur(0)"};
       if(!await playSegment(entranceFrom,entranceTo,entranceDuration,"cubic-bezier(.16,1,.3,1)"))return;
@@ -909,8 +908,6 @@
       overlay.dataset.phase="holding";
       overlay.dataset.holdStartedAt=String(performance.now());
       overlay.dataset.phaseStartedAt=overlay.dataset.holdStartedAt;
-      // A constant-value Web Animation keeps the transition fully opaque for
-      // the entire hold; this does not depend on chained JavaScript timers.
       if(!await playSegment(entranceTo,entranceTo,holdDuration,"linear"))return;
       if(!state.game||state.ending)return;
 
