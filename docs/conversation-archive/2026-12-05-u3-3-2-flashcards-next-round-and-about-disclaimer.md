@@ -4,7 +4,7 @@
 **Repository:** `WhiteWingCat/swiftdictionary`  
 **Feature branch:** `u3.3.2-flashcards-disclaimer`  
 **Draft PR:** [#31 — U3.3.2 Flashcards manual Next round & About disclaimer](https://github.com/WhiteWingCat/swiftdictionary/pull/31)  
-**Latest PR head at this checkpoint:** `662796e1cde311564ab9cfd74294ef3b406c7001`
+**Latest PR head before merge:** `82a6277f89c217e21791e81a4ef1b198b6c5bcf3`
 
 ## Owner approval and scope
 
@@ -100,14 +100,15 @@ Passed:
 
 https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
 
-**PR #31:** opened as draft. Superseded by the Final verification update below.
+**PR #31:** marked ready for review after owner approved production promotion. The final full-Chromium run passed before merge.
 
-## Promotion boundary and remaining work
+## Promotion boundary — completed
 
-- Continue monitoring the existing PR #31 full Chromium run and relevant checks. Do not launch duplicate full Chromium runs; diagnose and rerun only failed jobs when possible.
-- Inspect the final staging preview and verify the existing-account acknowledgement, footer reopening, and manual Next round behavior.
-- Update this archive and MDR with the final full Chromium result and any corrections.
-- Do not merge PR #31, change `main`, apply the Production migration, or deploy Production Pages without explicit owner approval.
+- The owner reviewed the staging preview and explicitly approved merging PR #31 to `main`.
+- The two About acknowledgement migrations were applied and verified in Production before merge.
+- PR #31 was squash-merged as `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`.
+- Cloudflare Pages production deployment passed in run `47523308825`. A README-only release-status follow-up commit `d80ff6f9fc160dee832704590596346be6c10cd7` was pushed to `main`; its Cloudflare Pages deployment also passed in run `47523430761`.
+- No Production allowance was reset or bypassed. EducationTile remains enabled, subject to the shared daily Games allowance.
 
 
 ## Final verification update — 2026-12-05
@@ -120,3 +121,13 @@ https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
 - All applicable PR checks passed: 267 architecture/content tests, U2.3 allowance/dashboard, U2.5 Flashcards, U2.6 ACL, U2.7 Chinese filters, U2.9 English QA, U3.2 targeted browser and Lighthouse preview comparison, Cloudflare build-routing guard and staging Pages deployment. U3.0 Malay translation workflow skipped as unrelated.
 - Latest Cloudflare Pages preview: https://u3-3-2-flashcards-disclaimer.swiftdictionary.pages.dev
 - No Production/main, Production Supabase or Production Pages changes. Owner promotion approval is still required before merge and production migration.
+
+
+## Production promotion closeout — 2026-12-05
+
+- PR #31 merged successfully as `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`; `main` was updated. The README release banner was then corrected in commit `d80ff6f9fc160dee832704590596346be6c10cd7` and is now the current main head.
+- Live Supabase About migrations `20261205125007` and `20261205125014` were applied before merge. Constraint verification passed. There were five registered accounts and zero `about:2026-12-05` acknowledgement rows at the check; existing users will see the notice on their next signed-in session.
+- Production Cloudflare Pages app deployment passed in run `47523308825`; the README follow-up deployment passed in run `47523430761`.
+- The fresh PR-ready full Chromium run `47521862368` passed, including ten repeated Flashcards home-styling runs. Other applicable PR checks passed; retired Workers Builds failure is obsolete and unrelated to the active Cloudflare Pages deployment path.
+- Production readiness check: all eight Free/Premium allowance rows for Lessons, Quiz, Flashcards and Games are enabled. EducationTile has 2,160 approved questions across nine course/translation pairs and the authenticated RPCs are present. One account had exhausted the 3/3 Free daily Games allowance at check time; EducationTile and Flashcards intentionally share this allowance, and no bypass/reset was applied.
+- The owner confirmed the staging preview looked good before authorizing merge. No staging-only preview content or preview-playability migration was applied to Production.

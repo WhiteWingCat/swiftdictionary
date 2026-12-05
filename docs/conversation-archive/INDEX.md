@@ -4,7 +4,7 @@ This index lists the most recent development-session records. The Master Develop
 
 ## 2026-12-05
 
-- [U3.3.2 Flashcards manual Next round and About disclaimer](2026-12-05-u3-3-2-flashcards-next-round-and-about-disclaimer.md) — owner-approved AI transparency notice, one-time account-scoped acknowledgement for existing/new accounts, staging migration, disabled manual Next round root cause, focused fix, targeted browser results and PR #31 verification checkpoint.
+- [U3.3.2 Flashcards manual Next round and About disclaimer](2026-12-05-u3-3-2-flashcards-next-round-and-about-disclaimer.md) — owner-approved AI transparency notice, account-scoped acknowledgement for existing/new users, focused Flashcards Next round fix, PR #31 merge, Production migrations, EducationTile/allowance readiness and successful Cloudflare Pages deployment.
 
 - [U3.3.1 Flashcards next-round latency follow-up](2026-12-05-u3-3-1-flashcards-next-round-latency.md) — session-scoped question-pool caching, bounded distractor selection, next-question paint handoff, preserved timing contract and pending current-head browser/Pages verification.
 - [U3.3.1 browser failure diagnosis, focused corrections and verified closeout](2026-12-05-u3-3-1-browser-failure-and-focused-correction.md) — focused Recall/EducationTile corrections, current-head full and targeted Chromium passes, the 20-minute CI timeout correction, Pages preview deployment and future app-readiness architecture audit.
