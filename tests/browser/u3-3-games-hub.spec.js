@@ -394,6 +394,7 @@ test("EducationTile renders Q, T, L, B and R questions and replaces a correct ti
   await expect.poll(()=>page.locator(".educationtile-question").evaluate(el=>el.getAnimations().length)).toBeGreaterThan(0);
   const questionPanelHeight=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);
   const assertQuestionPanelHeight=async()=>{const height=await page.locator(".educationtile-question").evaluate(el=>el.getBoundingClientRect().height);expect(Math.abs(height-questionPanelHeight)).toBeLessThan(1);};
+  await expect.poll(()=>page.locator(".educationtile-board").evaluate(el=>el.getBoundingClientRect().width),{timeout:2500}).toBeLessThanOrEqual(264);
   const mobileQuestionBoard=await page.locator(".educationtile-board").boundingBox();
   const mobileBoardMetricsAfter=await page.locator(".educationtile-board").evaluate(el=>{const rect=node=>{const r=node.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,top:r.top};};const frame=el.closest(".educationtile-board-frame"),layout=el.closest(".educationtile-layout"),hub=el.closest("#gamesHub");return {board:rect(el),frame:rect(frame),layout:rect(layout),hub:rect(hub),body:{clientWidth:document.body.clientWidth,scrollWidth:document.body.scrollWidth},frameTransform:getComputedStyle(frame).transform,layoutTransform:getComputedStyle(layout).transform};});
   console.log("U3.3 mobile board width metrics",JSON.stringify({before:mobileBoardMetricsBefore,after:mobileBoardMetricsAfter}));
