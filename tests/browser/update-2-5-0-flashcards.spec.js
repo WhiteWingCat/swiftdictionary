@@ -1305,7 +1305,7 @@ test("Automatic Flashcards progression waits five seconds before its separate tw
   expect(Number(await transition.evaluate(el=>getComputedStyle(el).opacity))).toBeGreaterThan(.98);
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   try{await transition.waitFor({state:"detached",timeout:5000});}
-  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page,transitionStartedAt));throw error;}
+  catch(error){console.log("Automatic progression transition diagnostic",await readTransitionDiagnostics(page,timing.startedAt));throw error;}
   const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
   expect(transitionRemovedAt-timing.startedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-timing.startedAt).toBeLessThan(5000);
@@ -1389,7 +1389,7 @@ test("Flashcards keeps separate feedback and transition periods while respecting
   expect(styles.transitionDuration).toBe("0.16s");
   const transitionStartedAt=Number(await transition.getAttribute("data-started-at"));
   try{await transition.waitFor({state:"detached",timeout:5000});}
-  catch(error){console.log("Reduced-motion transition diagnostic",await readTransitionDiagnostics(page,startedAt));throw error;}
+  catch(error){console.log("Reduced-motion transition diagnostic",await readTransitionDiagnostics(page,transitionStartedAt));throw error;}
   const transitionRemovedAt=await page.evaluate(()=>window.__flashTransitionRemovalTimes.at(-1));
   expect(transitionRemovedAt-transitionStartedAt).toBeGreaterThanOrEqual(1900);
   expect(transitionRemovedAt-transitionStartedAt).toBeLessThan(5000);
@@ -1443,7 +1443,7 @@ test("Mobile Flashcards Recall keeps five-second feedback separate from the comp
   const startedAt=timing.startedAt;
   expect(await page.locator("#flashPhaseLabel").textContent()).toMatch(/Correct|Not quite/);
   try{await expect(transition).toHaveCount(0,{timeout:5000});}
-  catch(error){console.log("Mobile transition diagnostic",await readTransitionDiagnostics(page,timing?.startedAt??transitionStartedAt??startedAt??null));throw error;}
+  catch(error){console.log("Mobile transition diagnostic",await readTransitionDiagnostics(page,startedAt));throw error;}
   const result=await page.evaluate(()=>window.__mobileFlashTransition);
   expect(result.removedAt-startedAt).toBeGreaterThanOrEqual(1850);
   expect(result.removedAt-startedAt).toBeLessThan(5000);
