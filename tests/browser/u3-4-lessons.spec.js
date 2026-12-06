@@ -144,6 +144,7 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   await page.setViewportSize({width:390,height:844});
   const mobilePillTops=await column.evaluate(node=>[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top));
   for(const top of mobilePillTops)expect(Math.abs(top-mobilePillTops[0])).toBeLessThan(2);
+  await page.setViewportSize({width:1280,height:800});
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Actions");
