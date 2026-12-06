@@ -201,6 +201,8 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
       banner:getComputedStyle(document.querySelector("#dictionaryPage .hero-banner"),"::before").backgroundImage,
       search:read("#dictionaryPage .search-box"),
       filters:read("#dictionaryFiltersPanel"),
+      filterPill:read('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger'),
+      savedPill:read("#savedFilter"),
       grid:read("#wordGrid"),
       card:getComputedStyle(document.querySelector("#wordGrid .word-card")).backgroundImage,
       detail:read("#modalBackdrop .modal"),
@@ -210,6 +212,8 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   for(const [surface,background] of Object.entries(dictionaryStyles)){
     expect(background, "Dictionary "+surface+" must use its blue-to-purple gradient").toContain("linear-gradient");
   }
+  expect(dictionaryStyles.filterPill).toContain("rgb(122, 91, 156)");
+  expect(dictionaryStyles.savedPill).toContain("rgb(122, 91, 156)");
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
