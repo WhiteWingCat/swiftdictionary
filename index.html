@@ -1063,7 +1063,19 @@
     #dictionaryPage .hero-banner-content .eyebrow{color:#d9e8ff}
 
   
-    /* U3.4 visual correction — diagonal global atmosphere, complete section navigation,
+        /* Keep every Dictionary explanatory paragraph and status legible on tinted surfaces. */
+    #dictionaryPage p:not(.eyebrow),
+    #dictionaryPage .filter-group-label,
+    #dictionaryPage .dictionary-filter-heading p,
+    #dictionaryPage .dictionary-filter-summary,
+    #dictionaryPage .dictionary-filter-status,
+    #modalBackdrop .modal-navigation-status,
+    #modalBackdrop .detail-section small,
+    #modalBackdrop .detail-section .muted {
+      color:#fff !important;
+      text-shadow:0 1px 3px rgba(0,0,0,.48);
+    }
+/* U3.4 visual correction — diagonal global atmosphere, complete section navigation,
        and the Dictionary surfaces that were still using the legacy grey treatment. */
     body {
       background:
