@@ -30,7 +30,7 @@ test("Lessons help tips are relocated below the hero and remain available while 
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
   await help.click();
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
-  await expect(page.locator("#learningIntroBackdrop")).toContainText(/Lessons|Daily Learning/i);
+  await expect(page.locator("#learningIntroTitle")).toHaveText("Welcome to Lessons");
 });
 
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
@@ -52,7 +52,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await expect(application).toBeFocused();
   await expect(application).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
-  await expect(panel.locator("h3")).toContainText(/Daily Application/);
+  await expect(panel.locator(".daily-activity-heading h3")).toContainText(/Daily Application/);
   await application.click();
   await expect(application).toHaveAttribute("aria-expanded","false");
   await expect(panel).toBeHidden();
