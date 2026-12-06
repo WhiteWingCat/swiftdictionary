@@ -173,9 +173,9 @@ test("Dictionary detail navigation is at the top and the mobile detail panel mee
     const element=document.querySelector("#modalBackdrop .modal");
     const style=getComputedStyle(element),backdrop=document.querySelector("#modalBackdrop"),backdropStyle=getComputedStyle(backdrop);
     const modal=element.getBoundingClientRect(),previous=document.querySelector("#previousButton").getBoundingClientRect(),next=document.querySelector("#nextButton").getBoundingClientRect();
-    return {modalLeft:modal.left,modalRight:modal.right,modalWidth:modal.width,modalPosition:style.position,modalRightCss:style.right,modalLeftCss:style.left,modalTransform:style.transform,modalAnimation:style.animationName,backdropLeft:backdrop.getBoundingClientRect().left,backdropRight:backdrop.getBoundingClientRect().right,backdropPosition:backdropStyle.position,backdropJustify:backdropStyle.justifyContent,previousTop:previous.top,nextTop:next.top,headBottom:document.querySelector("#modalBackdrop .modal-head").getBoundingClientRect().bottom,viewport:document.documentElement.clientWidth,media:matchMedia("(max-width:650px)").matches};
+    return {modalLeft:modal.left,modalRight:modal.right,modalWidth:modal.width,modalPosition:style.position,modalRightCss:style.right,modalLeftCss:style.left,modalTransform:style.transform,modalAnimation:style.animationName,backdropLeft:backdrop.getBoundingClientRect().left,backdropRight:backdrop.getBoundingClientRect().right,backdropPosition:backdropStyle.position,backdropJustify:backdropStyle.justifyContent,previousTop:previous.top,nextTop:next.top,headBottom:document.querySelector("#modalBackdrop .modal-head").getBoundingClientRect().bottom,media:matchMedia("(max-width:650px)").matches};
   });
-  expect(geometry.modalRight,JSON.stringify(geometry)).toBeCloseTo(geometry.viewport,0);
+  expect(geometry.modalRight,JSON.stringify(geometry)).toBeCloseTo(geometry.backdropRight,0);
   expect(geometry.previousTop).toBeLessThan(geometry.headBottom);
   expect(geometry.nextTop).toBeLessThan(geometry.headBottom);
 });
