@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 Phase 2 Dictionary redesign and continuous branch correction](2026-12-06-u3-4-phase2-dictionary-and-continuous-branch.md) — owner correction to keep every U3.4 phase on one cumulative branch, close Phase 1-only PR without merging, Phase 2 implementation scope and current test checkpoint.
+
 - [U3.4 Phase 1 shared design system and global shell](2026-12-06-u3-4-phase1-global-shell.md) — first implementation batch, custom course/translation selectors, responsive navigation, focused Playwright and cross-feature results, Cloudflare Pages preview and outstanding Phase 1 work.
 
 - [U3.4 Phase 0 baseline and feasibility audit](2026-12-06-u3-4-phase-0-baseline-audit.md) — repository architecture, Production/Staging schema, achievement evidence matrix, avatar feasibility, PDPA/privacy review, completed 12+12 Production Lighthouse baseline and Phase 0 closure/Phase 1 readiness.
