@@ -36,7 +36,7 @@
 
 **Current production baseline:** `main` HEAD is `d80ff6f9fc160dee832704590596346be6c10cd7`; Update 3.3.2 is deployed to Cloudflare Pages project `swiftdictionary`. Production Supabase project `pzymiesazmpyvnfvsbsc` contains the two U3.3.2 About acknowledgement migrations. U3.3 EducationTile approved content and activity RPCs remain live. No active U3.3.2 PR remains.
 
-**Current work:** U3.4 development plan finalized on 2026-12-06 at `docs/development-plans/U3.4-development-plan.md` on `docs/master-development-record`. Phase 0 (baseline, architecture, data and legal feasibility) is next. No U3.4 application implementation or environment changes have started. Follow the finalized plan and standing rules.
+**Current work:** U3.4 Phase 0 read-only baseline/feasibility audit is substantially complete. Report: `docs/development-plans/U3.4-phase-0-feasibility-report.md`. Phase 0 remains open pending fresh desktop/mobile performance measurements and recorded privacy/legal decisions. No U3.4 application implementation or environment changes have started. Follow the finalized plan and standing rules.
 
 **U3.3 authorization boundary:** The owner explicitly authorized promotion of all 2,160 existing Staging questions to Production as approved, based on their own staging gameplay review and without a separate linguistic review. Only EducationTile question-bank rows were imported; no user sessions, tiles, attempts, exposure records, usage history or user-owned data were copied. Staging was not modified. The reproducible SQL payload remains committed in `supabase/migrations/` and the three content batches plus the release assertion are recorded in the Production migration ledger.
 
