@@ -217,7 +217,7 @@ assert(css.includes("#lessonsPage .lessons-help-tip-button{") && css.includes("#
 assert(html.includes(".dictionary-filter-pills,#dictionaryFilterColumn{") && html.includes("overflow-x:auto;overflow-y:visible"));
 assert(html.includes(".dictionary-legacy-filter-sources{display:none!important}"));
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
-assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
+assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards.single-column") && css.includes("grid-template-columns:minmax(0,1fr)!important"));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
 assert(featureLoader.includes("daily-learning.js?v=3.4.0-p14"));
 assert(featureLoader.includes("lessons.js?v=3.4.0-p3"));
