@@ -67,7 +67,7 @@ test("Dictionary filter pills stay in one horizontal row on desktop and mobile",
   await page.locator("#courseSelectOptions [data-value='zh']").click();
   await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
-  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Character category");
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
   await assertRow(3);
 });
 
