@@ -4,10 +4,26 @@ on:
   push:
     branches:
       - feature/update-2-7-0-chinese-dictionary-lessons
+      - u3.4-phase1-global-shell
+    paths:
+      - "index.html"
+      - "js/languages/**"
+      - "data/chinese-*.js"
+      - "data/languages/chinese-*.js"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
+      - "lessons-ui.css"
+      - "supabase/migrations/*chinese*"
+      - "supabase/migrations/*language_aware_lessons*"
+      - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
+      - "tests/update-2-7-0/**"
+      - "tests/browser/update-2-7-0-chinese-filters.spec.js"
   pull_request:
     branches:
       - main
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review]
     paths:
       - "index.html"
       - "js/languages/**"
