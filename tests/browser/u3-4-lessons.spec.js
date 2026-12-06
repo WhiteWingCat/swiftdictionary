@@ -100,12 +100,32 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   const mobileActivitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),tab=document.querySelector("#dailyTab-daily_topic");
     const style=getComputedStyle(node);
-    return {padding:style.paddingTop,radii:[style.borderTopLeftRadius,style.borderTopRightRadius,style.borderBottomRightRadius,style.borderBottomLeftRadius],headingDirection:getComputedStyle(heading).flexDirection,tabHeight:tab.getBoundingClientRect().height};
+    const card=node.querySelector(".daily-activity-card");
+    const copy=card?.querySelector(".daily-activity-card-copy");
+    const action=card?.querySelector(".daily-activity-card-action");
+    const actionButton=action?.querySelector("button");
+    return {
+      padding:style.paddingTop,
+      radii:[style.borderTopLeftRadius,style.borderTopRightRadius,style.borderBottomRightRadius,style.borderBottomLeftRadius],
+      headingDirection:getComputedStyle(heading).flexDirection,
+      tabHeight:tab.getBoundingClientRect().height,
+      actionLayout:card&&copy&&action&&actionButton?{
+        cardDirection:getComputedStyle(card).flexDirection,
+        copyBottom:copy.getBoundingClientRect().bottom,
+        actionTop:action.getBoundingClientRect().top,
+        actionWidth:actionButton.getBoundingClientRect().width,
+        cardWidth:card.getBoundingClientRect().width
+      }:null
+    };
   });
   expect(mobileActivitySizing.padding).toBe("15px");
   expect(mobileActivitySizing.radii).toEqual(["0px","13px","13px","13px"]);
   expect(mobileActivitySizing.headingDirection).toBe("row");
   expect(mobileActivitySizing.tabHeight).toBeLessThanOrEqual(46);
+  expect(mobileActivitySizing.actionLayout,"Daily Learning must render a Start/Review action for mobile placement checks").not.toBeNull();
+  expect(mobileActivitySizing.actionLayout.cardDirection).toBe("column");
+  expect(mobileActivitySizing.actionLayout.actionTop).toBeGreaterThanOrEqual(mobileActivitySizing.actionLayout.copyBottom-2);
+  expect(Math.abs(mobileActivitySizing.actionLayout.actionWidth-mobileActivitySizing.actionLayout.cardWidth)).toBeLessThan(2);
   await page.setViewportSize({width:1280,height:800});
   await page.keyboard.press("Enter");
   await expect(topic).toHaveAttribute("aria-expanded","false");
