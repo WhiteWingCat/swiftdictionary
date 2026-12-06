@@ -92,6 +92,18 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(controls.locator(".sd-language-trigger")).toHaveCount(2);
   await expect(page.locator("#premiumPlanOpen")).toBeVisible();
   await expect(page.locator("#accountButton")).toBeVisible();
+  const translationTrigger = controls.locator('[data-control-for="translationSelect"] .sd-language-trigger');
+  await translationTrigger.click();
+  const translationList = page.locator("#translationSelectOptions");
+  await expect(translationList).toBeVisible();
+  const dropdownBounds = await translationList.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return { right: rect.right, width: rect.width, viewport: innerWidth, documentWidth: document.documentElement.scrollWidth };
+  });
+  expect(dropdownBounds.right).toBeLessThanOrEqual(dropdownBounds.viewport - 6);
+  expect(dropdownBounds.documentWidth).toBeLessThanOrEqual(dropdownBounds.viewport);
+  await page.keyboard.press("Escape");
+  await expect(translationList).toBeHidden();
   const metrics = await page.evaluate(() => {
     const header = document.querySelector("header").getBoundingClientRect();
     const actions = document.querySelector(".top-actions").getBoundingClientRect();
