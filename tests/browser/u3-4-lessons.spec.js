@@ -7,6 +7,7 @@ async function chooseDictionaryOption(page,id,label){
   const listbox=page.locator(`#${id}Options`);
   await expect(listbox).toBeVisible();
   await listbox.getByRole("option",{name:label,exact:true}).click();
+  await expect(trigger).toContainText(label);
 }
 
 async function prepareLessonsShell(page) {
