@@ -1,0 +1,47 @@
+name: SwiftDictionary U3.4 Phase 1 Global Shell
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "js/core/global-language-selectors.js"
+      - "tests/browser/u3-4-global-shell.spec.js"
+      - ".github/workflows/u3-4-phase1-global-shell.yml"
+  push:
+    branches: [u3.4-phase1-global-shell]
+    paths:
+      - "index.html"
+      - "js/core/global-language-selectors.js"
+      - "tests/browser/u3-4-global-shell.spec.js"
+      - ".github/workflows/u3-4-phase1-global-shell.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-4-phase1-shell-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  global-shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check shared shell and selector syntax
+        run: |
+          node --check js/core/global-language-selectors.js
+          node --check tests/browser/u3-4-global-shell.spec.js
+      - name: Install focused browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run U3.4 shared shell browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-global-shell.spec.js --config=playwright.config.js --workers=1 --retries=0
