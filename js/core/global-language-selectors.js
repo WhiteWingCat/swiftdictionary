@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const SELECTOR_IDS = ["courseSelect", "translationSelect", "preferenceLearning", "preferenceTranslation", "dictionaryTopicSelect", "dictionaryCategorySelect", "dictionaryAlphabetSelect"];
+  const SELECTOR_IDS = ["courseSelect", "translationSelect", "preferenceLearning", "preferenceTranslation", "dictionaryTopicSelect", "dictionaryCategorySelect", "dictionaryAlphabetSelect", "lessonTopicFilter"];
   const controls = new Map();
   let outsideListenerInstalled = false;
 
@@ -94,7 +94,7 @@
   function syncControl(control) {
     const selected = control.select.selectedOptions?.[0]
       || [...control.select.options].find(option => option.value === control.select.value);
-    control.value.textContent = selected?.textContent?.trim() || "Select";
+    control.value.textContent = control.select.value === "all" && control.select.dataset.placeholder ? control.select.dataset.placeholder : (selected?.textContent?.trim() || "Select");
     control.trigger.disabled = control.select.disabled || control.select.options.length === 0;
     control.trigger.setAttribute("aria-label", control.label);
     renderOptions(control);
