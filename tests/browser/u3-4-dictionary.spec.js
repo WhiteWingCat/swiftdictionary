@@ -33,6 +33,40 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://*.supabase.co/**", route => route.abort());
 });
 
+test("Dictionary filter pills stay in one horizontal row on desktop and mobile",async({page})=>{
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
+  await page.locator("#openDictionaryFilters").click();
+  const column=page.locator("#dictionaryFilterColumn");
+  await expect(column).toBeVisible();
+  const assertRow=async expected=>{
+    const layout=await column.evaluate(node=>{
+      const visible=[...node.children].filter(child=>!child.hidden);
+      return {columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,rects:visible.map(child=>{const r=child.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width};})};
+    });
+    expect(layout.columns).toBe(expected);
+    expect(layout.rects).toHaveLength(expected);
+    for(const rect of layout.rects)expect(Math.abs(rect.top-layout.rects[0].top)).toBeLessThan(2);
+    for(let index=1;index<layout.rects.length;index++)expect(layout.rects[index].left).toBeGreaterThan(layout.rects[index-1].left);
+  };
+  await assertRow(4);
+  await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topic");
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
+  await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-value')).toHaveText("Alphabet");
+  await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
+  await page.setViewportSize({width:390,height:844});
+  await assertRow(4);
+  await page.setViewportSize({width:1280,height:800});
+  await page.locator("#courseSelect").selectOption("ms");
+  await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topik");
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Semua kategori");
+  await assertRow(4);
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Character category");
+  await assertRow(3);
+});
+
 test("mobile dictionary filters open as an accessible sheet and apply without clipping", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
