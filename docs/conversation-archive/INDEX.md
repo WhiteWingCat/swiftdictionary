@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 development plan finalized](2026-12-06-u3-4-development-plan-finalized.md) — phase sequence, acceptance gates, all 20 achievements, analytics/data/privacy requirements and release controls.
+
 - [Legacy regression and CI trigger audit](2026-12-06-legacy-regression-audit.md) — identified broad historical PR triggers and expensive full-browser/performance checks; documented the manual-only and path-scoped exclusions while preserving tests.
 - [Risk-based regression rule and U3.4 planning approval](2026-12-06-risk-based-regression-rule-and-u3-4-planning.md) — owner-approved permanent risk-based regression policy, Full Chromium retry discipline, U3.4 planning approval and global browser-interface requirement.
 
