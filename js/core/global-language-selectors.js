@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const SELECTOR_IDS = ["courseSelect", "translationSelect", "preferenceLearning", "preferenceTranslation"];
+  const SELECTOR_IDS = ["courseSelect", "translationSelect", "preferenceLearning", "preferenceTranslation", "dictionaryTopicSelect", "dictionaryCategorySelect", "dictionaryAlphabetSelect"];
   const controls = new Map();
   let outsideListenerInstalled = false;
 
@@ -118,8 +118,12 @@
     wrapper.dataset.controlFor = select.id;
 
     const icon = label.querySelector(".course-control-icon");
+    const captionElement = label.querySelector(".dictionary-filter-select > span");
     if (icon) wrapper.append(icon);
-    else if (captionText) {
+    else if (captionElement) {
+      captionElement.classList.add("sd-language-caption");
+      wrapper.append(captionElement);
+    } else if (captionText) {
       const caption = document.createElement("span");
       caption.className = "sd-language-caption";
       caption.textContent = captionText;
