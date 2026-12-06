@@ -36,14 +36,14 @@ Changes on `u3.4-development`:
 ## Verification checkpoint
 
 - Phase 1 foundation: verified on `6a65f228aa0ea93c62c33253ac4ce0b0cfd049f2`; dedicated workflow #47620950679 passed 4/4 tests.
-- Phase 2 test-file syntax: Passed in workflow #47622277722.
-- Phase 2 browser suites: workflow #47622277722 was running at the time of this archive. No browser pass is claimed yet.
-- Cloudflare Pages: branch preview builds were generated automatically; these are development previews only and do not constitute Production deployment or owner acceptance.
-- Supabase/Production: no schema, data, configuration or Production deployment changes.
-- README and What's New: intentionally unchanged; these are updated for the final approved main release.
+- Phase 2 focused workflow #47622972341 passed **19/19 Playwright tests** on exact closeout head `f68f078bd0e6e87e3d0c74a09cf64d3591ee9f79`. Test syntax checks passed.
+- The 19 tests cover mobile filter sheet geometry, keyboard focus trapping, clear-all reset across search/alphabet/saved/category state, filter persistence when opening/closing details, previous/next within filtered results and first/last boundaries, free search over 100 results with pagination, detail navigation across the 100-item page boundary, Malay headword search and English-to-Chinese detail translation refresh, English topic/translation interactions, and Chinese single-character grid/pinyin/category regressions.
+- Earlier test runs exposed test-only mistakes: the substring query `ability` returned three valid matches rather than one; a disabled button was clicked by the test; and the count parser initially over-escaped its digit class. These assumptions were corrected. The final current-head workflow passed; no Dictionary application defect was established by those failed attempts.
+- Cloudflare Pages deployed the exact closeout head successfully to the U3.4 branch preview: `https://u3-4-development.swiftdictionary.pages.dev/`. This is a development preview only and does not constitute Production deployment or owner acceptance.
+- The retired `Workers Builds: swiftdictionary-testing` integration reports failure on the same head. It is non-authoritative and not an active deployment path; Cloudflare Pages is the active hosting path and passed.
+- Compare against `main`: `u3.4-development` is 52 commits ahead and 0 behind; `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`. PR #34 is closed without merge.
+- No Production or Staging Supabase schema/data/configuration, Production deployment, README or What's New release metadata was changed.
 
 ## Recovery point and next work
 
-Continue from `u3.4-development` at the latest branch head. Inspect workflow #47622277722 and any subsequent current-head run. If a test fails, classify it as application defect, test defect, environment/infrastructure issue or inconclusive; correct the relevant issue and rerun the focused suite on the latest head. Do not launch Full Chromium or unrelated historical regression without a risk-based reason.
-
-Complete the remaining Phase 2 acceptance checks: unlimited search result integrity; combined filters and reset behaviour; previous/next across pagination and boundaries; mobile clipping and keyboard operation; English, Chinese and Malay compatibility; favourites/collections; course/translation refresh; and account isolation where affected. Only then close Phase 2 and proceed to Phase 3 on the same continuous branch.
+Phase 2 is closed. Continue Phase 3 from `u3.4-development` at `f68f078bd0e6e87e3d0c74a09cf64d3591ee9f79`. Preserve the same cumulative branch for every remaining U3.4 phase. Do not open a phase-only PR or merge any partial phase to `main`; open one consolidated U3.4 release PR only after all phases and release checks are complete.
