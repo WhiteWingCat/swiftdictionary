@@ -1,0 +1,111 @@
+# U3.4 Phase 1 — Shared design system and global shell
+
+**Date:** 2026-12-06  
+**Status:** In progress — first implementation batch implemented and focused browser verification passed  
+**Feature branch:** `u3.4-phase1-global-shell`  
+**Pull request:** https://github.com/WhiteWingCat/swiftdictionary/pull/34  
+**Base:** `main` at `87a8b864350001a6a5ecad364b4f9e715fc3a402`  
+**Verified head:** `0d730acfe73558a9ac193cf6d2b3333bc424a815`
+
+## 1. Scope of this batch
+
+This is the first Phase 1 implementation batch only. It establishes the global shell foundations without beginning the Dictionary, Lessons, Quiz or Dashboard redesign phases.
+
+- Shared design tokens for background, surfaces, borders, text, focus, scrollbars and section navigation.
+- A responsive global header with clearer brand treatment and responsive placement of course/translation, Premium and account controls.
+- Section-coloured active navigation for Dictionary, Lessons, Quiz and Games.
+- A custom accessible course/translation selector component.
+- A body-level active-section marker for shell styling and future section-aware components.
+- Focused Playwright coverage and a dedicated path-scoped browser workflow.
+
+## 2. Implementation details
+
+### Shared shell
+- Updated shared CSS variables and layered dark background treatment in `index.html`.
+- Reworked the header presentation with a sticky shell layer that remains below modal/backdrop layers.
+- Added mobile layout rules for the language controls, Premium button and account menu.
+- Added consistent custom scrollbar styling for the document and scrollable UI surfaces.
+- Active navigation states use distinct Dictionary, Lessons, Quiz and Games colour identities.
+- `showPage` now sets `document.body.dataset.activeSection`; the Lesson Detail page maps to Lessons, and Profile/Preferences map to Dashboard.
+
+### Course and translation selectors
+- Added `js/core/global-language-selectors.js`.
+- The two global native dropdowns are now rendered as custom combobox/listbox controls with visible SwiftDictionary styling.
+- Existing `select` nodes remain in the DOM as visually clipped, `aria-hidden`, non-tab-focusable compatibility bridges. Existing app event handlers, selected values, preference persistence and route refresh behaviour remain the source of truth.
+- Keyboard support includes ArrowUp/ArrowDown, Home/End, Enter/Space and Escape; outside pointer interaction closes open menus. Disabled options are reflected in the custom option list.
+- Custom controls sync from the existing `updateGlobalCourseControlLabels` and `syncMalayTargetOptionAvailability` app functions.
+- Same-language pairs remain valid. The Malay course continues to allow English or Simplified Chinese as support language while disabling Malay as its own support language.
+- A mobile-specific alignment rule keeps the second selector's dropdown inside the viewport.
+
+### Browser-native dialogs
+The shared `index.html` shell audit found no `window.alert`, `window.confirm` or `window.prompt` calls requiring replacement in this batch. Other page-specific selectors and dialog patterns remain for their owning page/phase audit; they were not changed indiscriminately here.
+
+## 3. Changed files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Shared tokens, header/navigation styles, active-section state, selector integration and build revision marker |
+| `js/core/global-language-selectors.js` | Custom keyboard-accessible language selector component |
+| `tests/browser/u3-4-global-shell.spec.js` | Focused selector, responsive layout and cross-feature navigation browser checks |
+| `.github/workflows/u3-4-phase1-global-shell.yml` | Narrow CI workflow for the focused Phase 1 shell regression |
+
+## 4. Verification evidence
+
+### Dedicated Phase 1 browser workflow
+
+- Workflow run: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47618988254
+- Job: `145985553928`
+- Commit: `0d730acfe73558a9ac193cf6d2b3333bc424a815`
+- Syntax checks: Passed.
+- Playwright: **3 passed, 0 failed** (2.8 seconds).
+
+Test coverage:
+1. Custom course/translation selectors, hidden compatibility bridges, same-language course/translation selection, keyboard navigation and Escape close.
+2. Malay-course support-language rule and disabled Malay option.
+3. Mobile header, Premium/account reachability, dropdown viewport bounds/no horizontal overflow, and navigation smoke across Dictionary, Lessons, Quiz, Games and Dashboard.
+
+### Other current-head checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| Cloudflare Pages branch preview | Passed | Current head `0d730ac`; preview URL below |
+| Cloudflare build routing | Passed | Workflow run #47618993315 |
+| English dictionary QA | Passed | Workflow run #47618993329 |
+| Chinese dictionary/Lessons static and browser regression | Passed | Workflow run #47618993304 |
+| U2.7 lesson-start allowance regression | Passed | Workflow run #47618993304 |
+| PostgreSQL 17 ACL regression | Passed | Workflow run #47618993318 |
+| Dedicated U3.4 global-shell Playwright | Passed | Workflow run #47618988254 |
+
+**Cloudflare Pages branch preview:** https://u3-4-phase1-global-shell.swiftdictionary.pages.dev/
+
+This is an automatically generated feature-branch preview, not a Production deployment or the formal owner-review gate in Phase 7.
+
+### Legacy status check disposition
+
+The `Workers Builds: swiftdictionary-testing` check concluded failure. This integration is retired/disconnected and is not used for SwiftDictionary deployments. The authoritative Cloudflare Pages check completed successfully and deployed the branch preview. Do not confuse the retired Workers Builds status with the Pages deployment result.
+
+## 5. CI diagnosis and corrections
+
+- The first syntax-only run detected a quoting typo in the new Playwright test selector. The test source was corrected; application code was not implicated.
+- The first browser run failed two assertions because the test assumed the translation default was always English and assumed selecting the Malay course would force the translation to English. Existing behaviour allows either English or Chinese for the Malay course and can hydrate a saved translation preference. The test fixture was corrected to read the actual initial value and explicitly choose English before checking the Malay rule.
+- The final current-head workflow passed all 3 tests.
+- No blind retries or repeated full-Chromium runs were performed. The dedicated workflow is limited to the shared-shell tests. Existing relevant language/allowance/ACL checks also ran once as PR path-triggered checks.
+
+## 6. Boundaries and safety
+
+- No Production Supabase schema, data, RLS, RPC or configuration changes.
+- No Staging database writes or configuration changes.
+- No Production deployment.
+- No README or What's New update yet; those are required for a main-branch release, not this unmerged feature branch.
+- PR #34 remains open and unmerged. No owner review or production approval is implied.
+
+## 7. Remaining Phase 1 work
+
+- Audit shared modal/dialog, account menu, tooltip, notification and remaining shell selector paths; reconstruct only the affected shared components.
+- Confirm course/translation preference controls outside the global header are consistent with the shared selector pattern where in scope.
+- Continue keyboard, focus-visible, screen-reader, contrast, reduced-motion/accessibility and responsive checks.
+- Validate sign-in/sign-out/account switching, page navigation return behaviour, language refresh and lazy-loading boundaries against the actual changed dependencies.
+- Measure the shared-shell payload and desktop/mobile performance against the Phase 0 reference.
+- Keep Phase 2 Dictionary and later page redesigns out of this batch.
+
+**Phase 1 is still in progress.** This archive records the first verified implementation batch, not Phase 1 completion.
