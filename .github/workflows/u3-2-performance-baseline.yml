@@ -1,9 +1,6 @@
 name: U3.2 Feature-Splitting Preview Comparison
 
 on:
-  pull_request:
-    branches:
-      - main
   push:
     branches:
       - perf/u3.2-feature-splitting

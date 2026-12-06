@@ -8,9 +8,6 @@ on:
   push:
     branches:
       - feature/update-2-5-0-flashcards
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:

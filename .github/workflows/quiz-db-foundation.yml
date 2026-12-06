@@ -17,6 +17,17 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "supabase/staging/**"
+      - "supabase/functions/**"
+      - "tests/quiz/**"
+      - "tests/update-2-3-0/**"
+      - "tests/update-2-6-0/**"
+      - "content/quiz/**"
+      - "scripts/quiz/**"
   workflow_dispatch:
 
 permissions:

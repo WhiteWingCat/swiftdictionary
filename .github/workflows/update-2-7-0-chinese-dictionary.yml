@@ -5,7 +5,26 @@ on:
     branches:
       - feature/update-2-7-0-chinese-dictionary-lessons
   pull_request:
-    types: [opened, synchronize, reopened]
+    branches:
+      - main
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "index.html"
+      - "js/languages/**"
+      - "data/chinese-*.js"
+      - "data/languages/chinese-*.js"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
+      - "lessons-ui.css"
+      - "supabase/migrations/*chinese*"
+      - "supabase/migrations/*language_aware_lessons*"
+      - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
+      - "tests/update-2-7-0/**"
+      - "tests/browser/update-2-7-0-chinese-filters.spec.js"
+
+  workflow_dispatch:
 
 permissions:
   contents: read
