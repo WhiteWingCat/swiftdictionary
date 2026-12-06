@@ -130,6 +130,8 @@ test("Chinese category and pinyin filters combine", async ({ page }) => {
   await page.locator("#courseSelect").selectOption("zh");
 
   await page.locator("#dictionaryCategorySelect").selectOption("actions");
+  await expect(page.locator("#dictionaryCategorySelect")).toHaveValue("actions");
+  await expect(page.locator('#chineseCategoryRow [data-chinese-category="actions"]')).toHaveAttribute("aria-pressed","true");
   await expectChineseCharacterInFilteredGrid(page, "打");
 
   await page.locator("#dictionaryAlphabetSelect").selectOption("B");
