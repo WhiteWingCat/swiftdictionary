@@ -71,3 +71,15 @@ The Production complete_my_flashcard_game_impl RPC treats unanswered cards as mi
 The Production EducationTile RPC sets Endless target rounds to 100, increments successful_rounds only on correct attempts, increments mistake_count on incorrect/red tiles, and stores ordered attempt records. The finalized plan's cumulative Perfection and within-session streak semantics map directly to those server-owned records.
 
 No staging test session was created or modified; successful unlock paths remain a later controlled staging test.
+
+
+### Current Production performance capture initiated
+
+Because the old performance workflow is pinned to the retired U3.2 preview, a separate read-only workflow was added on branch chore/u3.4-phase0-performance-baseline and opened as PR #33: https://github.com/WhiteWingCat/swiftdictionary/pull/33.
+
+Workflow run #47617440549 has:
+- passed runner/Lighthouse setup;
+- passed exact deployed build verification for u3.3-games-feedback-04 at https://swiftdictionary.pages.dev/;
+- begun collecting 12 mobile and 12 desktop Lighthouse runs.
+
+The performance artifact has not completed/been inspected yet. PR #33 changes only a GitHub Actions workflow; it does not modify application code, Supabase, or Production. Do not merge it or claim Phase 0 complete until the run and artifact are verified.
