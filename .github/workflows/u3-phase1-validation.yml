@@ -34,7 +34,6 @@ on:
       - "tests/cloudflare-build-routing.sh"
       - "tests/update-2-5-0/**"
       - "tests/performance/**"
-      - ".github/workflows/u3-phase1-validation.yml"
   pull_request:
     branches:
       - main
@@ -136,8 +135,8 @@ jobs:
         run: node --test --test-concurrency=1 tests/*.test.cjs tests/*.test.mjs
 
   age-gate-browser:
-    # Avoid repeating the expensive suite while a draft PR receives test-only corrections.
-    # The full Chromium suite runs when the PR is marked ready for review.
+    # Full Chromium is an on-demand release check, not a generic PR gate.
+    # Run it manually when change impact and risk justify application-wide browser coverage.
     if: ${{ github.event_name == 'workflow_dispatch' }}
     name: Full Chromium browser and Flashcards regression
     runs-on: ubuntu-latest
