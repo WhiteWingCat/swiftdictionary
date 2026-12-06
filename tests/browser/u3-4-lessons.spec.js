@@ -164,6 +164,7 @@ test("Dictionary detail navigation is at the top and the mobile detail panel mee
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
   await expect(page.locator("#modalBackdrop .modal-head #previousButton")).toBeVisible();
   await expect(page.locator("#modalBackdrop .modal-head #nextButton")).toBeVisible();
+  await expect.poll(async()=>page.locator("#modalBackdrop .modal").evaluate(el=>Math.abs(el.getBoundingClientRect().right-innerWidth)<1)).toBe(true);
   const geometry=await page.evaluate(()=>{
     const modal=document.querySelector("#modalBackdrop .modal").getBoundingClientRect();
     const previous=document.querySelector("#previousButton").getBoundingClientRect();
