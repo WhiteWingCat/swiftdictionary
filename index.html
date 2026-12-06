@@ -2575,6 +2575,8 @@
       savedFilter.textContent="☆ Saved words";
       categoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
       chineseCategoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+      window.SWIFT_ENGLISH_CATEGORY_FILTERS?.reset?.();
+      window.SWIFT_MALAY_DICTIONARY_FILTERS?.reset?.();
       currentPage=1;
       updateLetterButtons();
       render();
