@@ -32,6 +32,7 @@ async function prepareLessonsShell(page) {
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
+  console.log("THEME_TEST: Help dialog closed");
   console.log("LESSONS_PROMPT: Help dialog closed");
 }
 
@@ -218,10 +219,12 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   const lessonTopicWrapper=page.locator('[data-control-for="lessonTopicFilter"]');
   await expect(lessonTopicWrapper,"Lessons topic selector must be enhanced into the custom website dropdown").toHaveCount(1);
+  console.log("THEME_TEST: topic selector wrapper exists");
   const lessonTopicTrigger=lessonTopicWrapper.locator(".sd-language-trigger");
   await expect(lessonTopicTrigger).toHaveCount(1);
   const lessonTopicTriggerBackground=await lessonTopicTrigger.evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(lessonTopicTriggerBackground).toContain("rgb(27, 54, 93)");
+  console.log("THEME_TEST: topic selector gradient checked");
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
@@ -243,24 +246,30 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
     expect(background, "Lessons "+surface+" must end in a dark-blue stop, not purple or magenta").toMatch(/rgb\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\)/);
   }
+  console.log("THEME_TEST: page surfaces checked");
   await page.locator('#lessonsPage [data-learning-help="lessons"]').click();
+  console.log("THEME_TEST: Help button clicked");
   const helpDialog=page.locator("#learningIntroBackdrop");
   await expect(helpDialog).toBeVisible();
   await expect(helpDialog).toHaveAttribute("data-learning-intro-page","lessons");
+  console.log("THEME_TEST: Help dialog visible");
   const promptBackground=await helpDialog.locator(".learning-intro-dialog").evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(promptBackground).toContain("rgb(20, 40, 70)");
   const promptButtonBackground=await helpDialog.locator("#learningIntroDismiss").evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(promptButtonBackground).toContain("rgb(27, 54, 93)");
   await page.locator("#learningIntroClose").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
+  console.log("THEME_TEST: confirmation requested");
   console.log("LESSONS_PROMPT: confirmation requested",typeof window.showLearningAllowanceConfirmation);
   const confirmation=page.locator(".lesson-start-confirm-dialog");
   await expect(confirmation).toBeVisible();
+  console.log("THEME_TEST: confirmation visible");
   const confirmationBackground=await confirmation.evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(confirmationBackground).toContain("rgb(20, 40, 70)");
   const confirmationButton=await confirmation.locator('[data-confirm="yes"]').evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(confirmationButton).toContain("rgb(27, 54, 93)");
   await confirmation.locator('[data-confirm="no"]').click();
+  console.log("THEME_TEST: confirmation dismissed");
   console.log("LESSONS_PROMPT: confirmation closed");
 });
 
