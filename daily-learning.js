@@ -1149,6 +1149,10 @@
         if(nextType===selectedDailyTab)dailyTabsCollapsed=!dailyTabsCollapsed;
         else{selectedDailyTab=nextType;dailyTabsCollapsed=false;}
         renderCards();
+        window.requestAnimationFrame(()=>{
+          const focusedTab=grid.querySelector('[data-daily-tab="'+nextType+'"]');
+          focusedTab?.focus({preventScroll:true});
+        });
       });
       grid.dataset.dailyTabsBound="true";
     }
