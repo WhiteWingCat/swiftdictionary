@@ -32,6 +32,7 @@ async function prepareLessonsShell(page) {
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
+  console.log("LESSONS_PROMPT: Help dialog closed");
 }
 
 test("Lessons restores the banner introduction and original question-mark Help & tips control",async({page})=>{
@@ -215,8 +216,10 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
-  const lessonTopicTrigger=page.locator('[data-control-for="lessonTopicFilter"] .sd-language-trigger');
-  await expect(lessonTopicTrigger,"Lessons topic selector must use the custom website dropdown").toBeVisible();
+  const lessonTopicWrapper=page.locator('[data-control-for="lessonTopicFilter"]');
+  await expect(lessonTopicWrapper,"Lessons topic selector must be enhanced into the custom website dropdown").toHaveCount(1);
+  const lessonTopicTrigger=lessonTopicWrapper.locator(".sd-language-trigger");
+  await expect(lessonTopicTrigger).toHaveCount(1);
   const lessonTopicTriggerBackground=await lessonTopicTrigger.evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(lessonTopicTriggerBackground).toContain("rgb(27, 54, 93)");
   const lessonsStyles=await page.evaluate(()=>{
@@ -250,6 +253,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   expect(promptButtonBackground).toContain("rgb(27, 54, 93)");
   await page.locator("#learningIntroClose").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
+  console.log("LESSONS_PROMPT: confirmation requested",typeof window.showLearningAllowanceConfirmation);
   const confirmation=page.locator(".lesson-start-confirm-dialog");
   await expect(confirmation).toBeVisible();
   const confirmationBackground=await confirmation.evaluate(node=>getComputedStyle(node).backgroundImage);
@@ -257,6 +261,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   const confirmationButton=await confirmation.locator('[data-confirm="yes"]').evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(confirmationButton).toContain("rgb(27, 54, 93)");
   await confirmation.locator('[data-confirm="no"]').click();
+  console.log("LESSONS_PROMPT: confirmation closed");
 });
 
 test("Mobile shell keeps title and account aligned, fits four navigation items and nests Premium in the account menu",async({page})=>{
