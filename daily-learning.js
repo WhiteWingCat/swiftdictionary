@@ -9,10 +9,10 @@
     "daily_revision_enabled"
   ];
   const activityMeta = {
-    daily_topic: { title: "Daily Topic", titleZh:"每日主题", label: "Learn one focused idea", labelZh:"学习一个重点概念", description: "A short guided explanation with examples.", descriptionZh:"通过简短讲解和例句学习一个重点。" },
-    daily_application: { title: "Daily Application", titleZh:"每日应用", label: "Use what you know", labelZh:"运用所学知识", description: "Apply grammar and vocabulary in practical contexts.", descriptionZh:"在实际语境中运用语法和词汇。" },
-    daily_discovery: { title: "Daily Discovery", titleZh:"每日发现", label: "A word shared worldwide", labelZh:"全球每日共享词汇", description: "One of three less-common English words selected globally each day.", descriptionZh:"这是每天全球统一安排的三个较少见英语词汇之一。" },
-    daily_revision: { title: "Daily Revision", titleZh:"每日复习", label: "Strengthen your memory", labelZh:"巩固记忆", description: "An adaptive review chosen from your learning history.", descriptionZh:"根据你的学习记录安排个性化复习。" }
+    daily_topic: { title: "Daily Topic", titleZh:"每日主题", label: "Learn one focused idea", labelZh:"学习一个重点概念" },
+    daily_application: { title: "Daily Application", titleZh:"每日应用", label: "Use what you know", labelZh:"运用所学知识" },
+    daily_discovery: { title: "Daily Discovery", titleZh:"每日发现", label: "A word shared worldwide", labelZh:"全球每日共享词汇" },
+    daily_revision: { title: "Daily Revision", titleZh:"每日复习", label: "Strengthen your memory", labelZh:"巩固记忆" }
   };
 
   const dailyTopics = [
@@ -614,8 +614,6 @@
     const labels = {
       dailyLearningEyebrow: zh ? "每日练习" : "DAILY PRACTICE",
       dailyLearningHeading: zh ? "每日学习" : "Daily Learning",
-      dailyLearningIntro: zh ? "通过个性化活动和全球共享的每日词汇，建立持续学习的习惯。" : "Build consistency with personalised activities and a shared daily dictionary word for everyone.",
-      dailyLearningAllowanceNote: zh ? "每种活动在英语、简体中文和马来语课程之间共用每日额度。在任一课程中完成活动，都会扣除该活动当天的共用额度。切换课程不会重置额度；已完成的内容仍可免费复习。额度会在你的额度时区午夜重置。" : "Each activity has one daily allowance shared across English, Simplified Chinese and Malay. Completing an activity in any course uses that activity’s shared allowance. Switching courses does not reset it; completed content remains available to review. Allowances reset at midnight in your allowance timezone.",
       dailyPreferencesLegend: zh ? "我的每日活动" : "My daily activities",
       dailyPreferencesHeading: zh ? "我的每日活动" : "My daily activities"
     };
@@ -1017,9 +1015,6 @@
         : !availableForPlan
           ? dailyUi("This activity is not available for your current plan.","当前方案暂不提供此活动。")
           : "";
-    const panelDescription = type === "daily_discovery" && isChineseLearningCourse()
-      ? dailyUi("Explore useful Chinese characters, their readings and examples.","认识常用汉字、读音和语境例句。")
-      : dailyUi(meta.description,meta.descriptionZh);
     const contentByKey = new Map();
     const renderCard = (content,discoveryIndex=null,reviewOnly=false,reviewRow=null) => {
       const replayOnly = reviewOnly || content.__freeReplay === true;
@@ -1141,7 +1136,7 @@
         if(indicator)indicator.textContent=expanded?"−":"+";
       });
     }
-    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3><p class="daily-activity-heading-note">'+esc(panelDescription)+'</p>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards'+(columns===3?" premium":" free")+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
+    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards'+(columns===3?" premium":" free")+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
     const existingPanel=grid.querySelector("#dailyActivityPanel");
     if(existingPanel)existingPanel.outerHTML=panelMarkup;
     else grid.insertAdjacentHTML("beforeend",panelMarkup);
