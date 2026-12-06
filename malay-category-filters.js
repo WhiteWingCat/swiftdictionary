@@ -112,6 +112,7 @@
       button.setAttribute("aria-pressed",String(active));
     });
   }
+  window.SWIFT_MALAY_DICTIONARY_FILTERS.reset = function(){activeTopic="all";activePart="all";updateButtons();render();};
   function updateVisibility() {
     const isMalay = course === "ms";
     categoryRow.hidden = course === "zh" || isMalay;
