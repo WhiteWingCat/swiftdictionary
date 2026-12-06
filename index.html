@@ -2076,6 +2076,7 @@
     const dictionaryFilterClose=document.getElementById("closeDictionaryFilters");
     const dictionaryFilterApply=document.getElementById("applyDictionaryFilters");
     const dictionaryFilterClear=document.getElementById("clearDictionaryFilters");
+    let dictionaryFilterPreviousOverflow = "";
     function activeDictionaryFilterCount(){
       return Number(Boolean(search.value.trim()))+Number(Boolean(activeLetter))+Number(onlySaved)
         +(isChineseCourse()?Number(activeChineseCategory!=="all"):Number(activeCategory!=="all"));
@@ -2090,19 +2091,23 @@
       dictionaryFiltersPanel.hidden=!open;
       dictionaryFiltersScrim.hidden=!open;
       dictionaryFiltersButton.setAttribute("aria-expanded",String(open));
+      const mobile = window.matchMedia("(max-width: 650px)").matches;
       if(open){
-        if(window.matchMedia("(max-width: 650px)").matches){
+        if(mobile){
           dictionaryFiltersPanel.setAttribute("role","dialog");
           dictionaryFiltersPanel.setAttribute("aria-modal","true");
+          dictionaryFilterPreviousOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          dictionaryFilterClose.focus();
         }else{
           dictionaryFiltersPanel.removeAttribute("role");
           dictionaryFiltersPanel.removeAttribute("aria-modal");
+          (dictionaryFiltersPanel.querySelector("#categoryRow button:not([hidden])") || dictionaryFiltersPanel.querySelector("button:not([hidden])"))?.focus();
         }
-        if(window.matchMedia("(max-width: 650px)").matches) dictionaryFilterClose.focus();
-        else (dictionaryFiltersPanel.querySelector("#categoryRow button:not([hidden])") || dictionaryFiltersPanel.querySelector("button:not([hidden])"))?.focus();
       }else{
         dictionaryFiltersPanel.removeAttribute("role");
         dictionaryFiltersPanel.removeAttribute("aria-modal");
+        if(mobile) document.body.style.overflow = dictionaryFilterPreviousOverflow;
         dictionaryFiltersButton.focus();
       }
     }
@@ -2126,7 +2131,17 @@
     dictionaryFilterApply.addEventListener("click",()=>toggleDictionaryFilters(false));
     dictionaryFiltersScrim.addEventListener("click",()=>toggleDictionaryFilters(false));
     dictionaryFilterClear.addEventListener("click",clearDictionaryFilters);
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!dictionaryFiltersPanel.hidden)toggleDictionaryFilters(false);});
+    document.addEventListener("keydown",event=>{
+      if(dictionaryFiltersPanel.hidden)return;
+      if(event.key==="Escape"){event.preventDefault();toggleDictionaryFilters(false);return;}
+      if(event.key==="Tab"&&window.matchMedia("(max-width: 650px)").matches){
+        const focusable=[...dictionaryFiltersPanel.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(element=>!element.hidden&&element.getClientRects().length);
+        if(!focusable.length)return;
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+      }
+    });
     updateDictionaryFilterSummary();
     document.getElementById("closeButton").addEventListener("click", closeModal);
     // The dimmed backdrop intentionally blocks the word grid while the detail drawer is open.
