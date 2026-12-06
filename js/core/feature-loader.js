@@ -7,22 +7,22 @@
 
   const definitions = Object.freeze({
     dailyLearning: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p7"]),
-      scripts: Object.freeze(["daily-learning.js?v=3.4.0-p8"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p8"]),
+      scripts: Object.freeze(["daily-learning.js?v=3.4.0-p9"]),
       contentFeature: "dailyLearning"
     }),
     lessons: Object.freeze({
-      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p7"]),
+      styles: Object.freeze(["lessons-ui.css?v=3.4.0-p8"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
-        "permanent-lesson-confirmation.js?v=2.8.0-r2",
+        "permanent-lesson-confirmation.js?v=2.8.0-r3",
         "lessons.js?v=3.4.0-p3",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
       contentFeature: "lessons"
     }),
     quiz: Object.freeze({
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r2", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p4"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r3", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.2.1-p4"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
