@@ -4773,3 +4773,14 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - The README-only main commit `4baef7b110c2e86a5a8afd72bde6c1db9f3dd883` is the current `main` head.
 - Its GitHub Actions build/deploy jobs completed successfully, and its Cloudflare Pages check completed with `success`, reporting **Deployed successfully** for the `swiftdictionary` project. Deployment check: https://github.com/WhiteWingCat/swiftdictionary/runs/145648953403 . The production project URL remains https://swiftdictionary.pages.dev .
 - This confirms the latest main commit, including the corrected README release status, has completed its Pages deployment.
+
+
+## U3.4 Phase 0 closed — current Production baseline verified — 2026-12-06
+
+- Phase 0 read-only feasibility work is complete. Detailed architecture/file ownership, Dashboard 17-query fan-out, achievement source-of-truth matrix, avatar feasibility, Production/Staging separation, RLS/RPC review, regression map and privacy/legal risk assessment are recorded in `docs/development-plans/U3.4-phase-0-feasibility-report.md`.
+- Current Production performance baseline completed in GitHub Actions workflow run [#47617440549](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47617440549), job #145980687794. The workflow verified live revision marker `u3.3-games-feedback-04`, then completed 12/12 mobile and 12/12 desktop Lighthouse runs. All 24 JSON reports were downloaded and inspected from artifact #15974038008.
+- Baseline p50: mobile score 94, FCP 2,529 ms, LCP 2,532 ms, TBT 6 ms, CLS 0.000401, 469,134 bytes and 24 requests; desktop score 98, FCP 695 ms, LCP 1,089 ms, TBT 0 ms, CLS 0.000386, 469,080 bytes and 24 requests. Full p50/p75 data and limitations are in the Phase 0 report. This is the public landing-page synthetic baseline, not signed-in feature-page or field-user performance.
+- Production HTML uses `no-cache, must-revalidate`; the sampled `supabase-config.js` uses `no-store`; six sampled versioned assets use long-lived immutable caching and stable ETags.
+- **Phase 0 is CLOSED; U3.4 is ready for Phase 1.** No app source, Production/Staging data/schema/configuration, or Production deployment was modified during Phase 0.
+- Privacy/legal advice on PDPA applicability, DPO/controller registration, cross-border transfers and Terms/Privacy Notice publication remains a pre-Phase 5/release gate. The two rare achievement success-path Staging proofs remain scheduled for their relevant implementation/verification phase.
+- PR #33 is a workflow-only performance-capture PR and remains separate/unmerged; no application change or deployment is implied by it.
