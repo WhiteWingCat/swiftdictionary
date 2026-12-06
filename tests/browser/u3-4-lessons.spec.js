@@ -75,22 +75,23 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   const activitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),cards=node.querySelector(".daily-activity-cards"),tab=document.querySelector("#dailyTab-daily_topic");
     const panelStyle=getComputedStyle(node),headingStyle=getComputedStyle(heading);
-    return {panelPadding:panelStyle.paddingTop,panelRadius:panelStyle.borderRadius,headingPadding:headingStyle.padding,headingMargin:headingStyle.margin,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
+    return {panelPadding:panelStyle.paddingTop,panelRadii:[panelStyle.borderTopLeftRadius,panelStyle.borderTopRightRadius,panelStyle.borderBottomRightRadius,panelStyle.borderBottomLeftRadius],headingPadding:headingStyle.padding,headingMargin:headingStyle.margin,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
   });
   expect(activitySizing.cardColumns,"Daily activity cards must return to the original single-column layout").toBe(1);
   expect(activitySizing.headingPadding,"Daily activity heading must not add a second framed panel").toBe("0px");
   expect(activitySizing.panelPadding).toBe("25px");
-  expect(activitySizing.panelRadius).toBe("0px 17px 17px 17px");
+  expect(activitySizing.panelRadii).toEqual(["0px","17px","17px","17px"]);
   expect(activitySizing.headingMargin).toBe("0px 0px 17px");
   if(activitySizing.cardPadding)expect(activitySizing.cardPadding).toBe("16px");
   expect(activitySizing.tabHeight).toBeLessThanOrEqual(50);
   await page.setViewportSize({width:390,height:844});
   const mobileActivitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),tab=document.querySelector("#dailyTab-daily_topic");
-    return {padding:getComputedStyle(node).paddingTop,radius:getComputedStyle(node).borderRadius,headingDirection:getComputedStyle(heading).flexDirection,tabHeight:tab.getBoundingClientRect().height};
+    const style=getComputedStyle(node);
+    return {padding:style.paddingTop,radii:[style.borderTopLeftRadius,style.borderTopRightRadius,style.borderBottomRightRadius,style.borderBottomLeftRadius],headingDirection:getComputedStyle(heading).flexDirection,tabHeight:tab.getBoundingClientRect().height};
   });
   expect(mobileActivitySizing.padding).toBe("15px");
-  expect(mobileActivitySizing.radius).toBe("0px 13px 13px 13px");
+  expect(mobileActivitySizing.radii).toEqual(["0px","13px","13px","13px"]);
   expect(mobileActivitySizing.headingDirection).toBe("column");
   expect(mobileActivitySizing.tabHeight).toBeLessThanOrEqual(46);
   await page.setViewportSize({width:1280,height:800});
