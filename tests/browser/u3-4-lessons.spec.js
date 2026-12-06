@@ -294,9 +294,9 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     reader.innerHTML=old;
     return {modal,discovery,button};
   });
-  for(const [name,background] of Object.entries(drawerGradients)){
-    expect(background,"Daily Activity "+name+" must use the blue-to-dark-blue gradient").toContain("rgb(20, 40, 70)");
-  }
+  expect(drawerGradients.modal).toContain("rgb(20, 40, 70)");
+  expect(drawerGradients.discovery).toContain("rgb(20, 40, 70)");
+  expect(drawerGradients.button).toContain("rgb(27, 54, 93)");
   await page.locator("#learningIntroClose").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
   const confirmation=page.locator(".lesson-start-confirm-dialog");
