@@ -23,7 +23,6 @@ on:
       - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
       - "tests/update-2-7-0/**"
       - "tests/browser/update-2-7-0-chinese-filters.spec.js"
-      - ".github/workflows/update-2-7-0-chinese-dictionary.yml"
 
   workflow_dispatch:
 
