@@ -234,7 +234,7 @@ test("U3.4 visual correction keeps the diagonal shell, section navigation and En
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   const lessonBackgrounds=await page.evaluate(()=>{
-    const selectors=["#lessonsPage .learning-banner","#permanentLessonsPanel","#lessonLibrary","#lessonCards .lesson-card"];
+    const selectors=["#lessonsPage .learning-banner","#permanentLessonsPanel","#lessonLibrary","#lessonLibrary .lesson-card"];
     return selectors.map(selector=>getComputedStyle(document.querySelector(selector)).backgroundImage);
   });
   for(const background of lessonBackgrounds) expect(background).toContain("linear-gradient");
