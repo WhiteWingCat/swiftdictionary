@@ -141,9 +141,10 @@
       #dictionaryFiltersContent .alphabet .letter{min-width:0;padding:9px 3px}
     }
     #dictionaryFiltersContent{display:grid;gap:14px}
-    #dictionaryFiltersContent .category-row{display:flex;flex-wrap:wrap;gap:8px}
-    #dictionaryFiltersContent .category-row[hidden]{display:none}
+    #dictionaryFiltersContent .category-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+    #dictionaryFiltersContent .category-row[hidden]{display:none!important}
     #dictionaryFiltersContent .category-button,#dictionaryFiltersContent #savedFilter{padding:9px 13px;border-radius:10px}
+    #dictionaryFiltersContent .category-row .category-button{width:100%;min-width:0;justify-content:flex-start;text-align:left}
     #dictionaryFiltersContent .alphabet{margin:0}
     @keyframes dictionaryFilterExpand{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:640px){.learning-banner{align-items:flex-start;padding:22px 18px}.learning-banner-actions{gap:5px}.primary-nav button{padding:9px 12px}}
@@ -1200,6 +1201,7 @@
   
     /* Dictionary filters: one aligned column of compact, branded dropdowns. */
     .dictionary-filter-column{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,420px);margin:4px 0 18px}
+    #dictionaryFilterColumn>*{grid-column:1/-1;width:100%;min-width:0}
     #dictionaryFilterColumn .dictionary-filter-select[hidden]{display:none!important}
     .dictionary-filter-select{position:relative;display:grid;gap:6px;color:#f3f6ff;font-size:.86rem;font-weight:750;letter-spacing:.015em}
     .dictionary-filter-select::after{display:none}
@@ -1618,7 +1620,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p65"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p66"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
