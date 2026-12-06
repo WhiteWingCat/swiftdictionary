@@ -2462,7 +2462,7 @@
       words=document.getElementById("dictionaryPage")?.hidden ? dictionaryEntriesFor(course) : [];
       activeLetter="";activeCategory="all";activeChineseCategory="all";onlySaved=false;
       savedFilter.setAttribute("aria-pressed","false");
-      savedFilter.textContent="☆ Saved words";
+      savedFilter.textContent="Saved Words";
       search.value="";
       search.placeholder=isChineseCourse()?"搜索汉字或拼音（可不标声调）…":"Search a word...";
       currentPage=1;makeAlphabet();updateLetterButtons();updateDictionaryFilterSummary();
@@ -2572,7 +2572,7 @@
       onlySaved = !onlySaved;
       currentPage = 1;
       savedFilter.setAttribute("aria-pressed", String(onlySaved));
-      savedFilter.textContent = onlySaved ? "★ Showing saved" : "☆ Saved words";
+      savedFilter.textContent = onlySaved ? "Showing Saved" : "Saved Words";
       render();
       updateDictionaryFilterSummary();
     });
@@ -2584,6 +2584,27 @@
     const dictionaryFilterApply=document.getElementById("applyDictionaryFilters");
     const dictionaryFilterClear=document.getElementById("clearDictionaryFilters");
     let dictionaryFilterPreviousOverflow = "";
+    function syncDictionaryFilterViewport(){
+      const mobile=window.matchMedia("(max-width: 650px)").matches;
+      if(mobile){
+        if(dictionaryFiltersPanel.dataset.mobileOpen!=="true"){
+          dictionaryFiltersPanel.hidden=true;
+          dictionaryFiltersScrim.hidden=true;
+          dictionaryFiltersPanel.removeAttribute("role");
+          dictionaryFiltersPanel.removeAttribute("aria-modal");
+          dictionaryFiltersButton.setAttribute("aria-expanded","false");
+          document.body.style.overflow=dictionaryFilterPreviousOverflow;
+        }
+      }else{
+        dictionaryFiltersPanel.dataset.mobileOpen="false";
+        dictionaryFiltersPanel.hidden=false;
+        dictionaryFiltersScrim.hidden=true;
+        dictionaryFiltersPanel.removeAttribute("role");
+        dictionaryFiltersPanel.removeAttribute("aria-modal");
+        dictionaryFiltersButton.setAttribute("aria-expanded","true");
+        document.body.style.overflow=dictionaryFilterPreviousOverflow;
+      }
+    }
     function activeDictionaryFilterCount(){
       return Number(Boolean(search.value.trim()))+Number(Boolean(activeLetter))+Number(onlySaved)
         +(isChineseCourse()?Number(activeChineseCategory!=="all"):Number(activeCategory!=="all"));
@@ -2594,27 +2615,23 @@
       dictionaryFiltersButton.textContent=total? `☷ Filters · ${total}`:"☷ Filters";
     }
     function toggleDictionaryFilters(force){
+      const mobile=window.matchMedia("(max-width: 650px)").matches;
+      if(!mobile){syncDictionaryFilterViewport();return;}
       const open=typeof force==="boolean"?force:dictionaryFiltersPanel.hidden;
+      dictionaryFiltersPanel.dataset.mobileOpen=String(open);
       dictionaryFiltersPanel.hidden=!open;
       dictionaryFiltersScrim.hidden=!open;
       dictionaryFiltersButton.setAttribute("aria-expanded",String(open));
-      const mobile = window.matchMedia("(max-width: 650px)").matches;
       if(open){
-        if(mobile){
-          dictionaryFiltersPanel.setAttribute("role","dialog");
-          dictionaryFiltersPanel.setAttribute("aria-modal","true");
-          dictionaryFilterPreviousOverflow = document.body.style.overflow;
-          document.body.style.overflow = "hidden";
-          dictionaryFilterClose.focus();
-        }else{
-          dictionaryFiltersPanel.removeAttribute("role");
-          dictionaryFiltersPanel.removeAttribute("aria-modal");
-          [...dictionaryFiltersPanel.querySelectorAll("button:not([disabled])")].find(button=>button.getClientRects().length)?.focus();
-        }
+        dictionaryFiltersPanel.setAttribute("role","dialog");
+        dictionaryFiltersPanel.setAttribute("aria-modal","true");
+        dictionaryFilterPreviousOverflow=document.body.style.overflow;
+        document.body.style.overflow="hidden";
+        dictionaryFilterClose.focus();
       }else{
         dictionaryFiltersPanel.removeAttribute("role");
         dictionaryFiltersPanel.removeAttribute("aria-modal");
-        if(mobile) document.body.style.overflow = dictionaryFilterPreviousOverflow;
+        document.body.style.overflow=dictionaryFilterPreviousOverflow;
         dictionaryFiltersButton.focus();
       }
     }
@@ -2651,6 +2668,8 @@
         else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
       }
     });
+    syncDictionaryFilterViewport();
+    window.addEventListener("resize",syncDictionaryFilterViewport,{passive:true});
     updateDictionaryFilterSummary();
     document.getElementById("closeButton").addEventListener("click", closeModal);
     // The dimmed backdrop intentionally blocks the word grid while the detail drawer is open.
