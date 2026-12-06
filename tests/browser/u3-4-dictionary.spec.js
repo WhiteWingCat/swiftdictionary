@@ -57,12 +57,16 @@ test("Dictionary filter pills stay in one horizontal row on desktop and mobile",
   await page.setViewportSize({width:390,height:844});
   await assertRow(4);
   await page.setViewportSize({width:1280,height:800});
-  await page.locator("#courseSelect").selectOption("ms");
+  await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
+  await page.locator("#courseSelectOptions [data-value='ms']").click();
+  await expect(page.locator("#dictionaryTopicSelectLabel")).toHaveText("Topik");
   await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topik");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Semua kategori");
   await assertRow(4);
-  await page.locator("#courseSelect").selectOption("zh");
+  await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
+  await page.locator("#courseSelectOptions [data-value='zh']").click();
   await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Character category");
   await assertRow(3);
 });
