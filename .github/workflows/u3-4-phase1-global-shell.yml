@@ -3,6 +3,7 @@ name: SwiftDictionary U3.4 Phase 1 Global Shell
 on:
   pull_request:
     branches: [main]
+    types: [opened, reopened, ready_for_review]
     paths:
       - "index.html"
       - "js/core/global-language-selectors.js"
