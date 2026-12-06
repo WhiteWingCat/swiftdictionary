@@ -87,6 +87,7 @@ test("clear all resets search, alphabet, saved-word and category filters togethe
 });
 
 test("word detail navigation follows the filtered results and stops at both boundaries", async ({ page }) => {
+  page.on("pageerror", error => console.log("PAGE_ERROR:", error.message));
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("ability");
@@ -98,20 +99,25 @@ test("word detail navigation follows the filtered results and stops at both boun
   await expect(page.locator("#previousButton")).toBeDisabled();
   await expect(page.locator("#nextButton")).toBeEnabled();
 
-  await page.locator("#nextButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
+  await test.step("move from first to second filtered result", async () => {
+    await page.locator("#nextButton").click({ timeout: 5000 });
+    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
+  });
   await expect(page.locator("#previousButton")).toBeEnabled();
   await expect(page.locator("#nextButton")).toBeEnabled();
 
-  await page.locator("#nextButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
+  await test.step("move from second to last filtered result", async () => {
+    await page.locator("#nextButton").click({ timeout: 5000 });
+    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
+  });
   await expect(page.locator("#nextButton")).toBeDisabled();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
 
-  await page.locator("#previousButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
-  await page.locator("#previousButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
+  await test.step("move backward to the first result", async () => {
+    await page.locator("#previousButton").click({ timeout: 5000 });
+    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
+    await page.locator("#previousButton").click({ timeout: 5000 });
+    await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
+  });
   await expect(page.locator("#previousButton")).toBeDisabled();
 });
 
