@@ -70,12 +70,12 @@ test("Chinese dictionary filters by pinyin initial and keeps cards character-onl
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
-  await expect(page.locator("#chinesePinyinFilterLabel")).toBeVisible();
-  await expect(page.locator("#alphabet")).toBeVisible();
-  await expect(page.locator("#alphabet button[data-letter='B']")).toBeEnabled();
-  await expect(page.locator("#chineseCategoryRow")).toBeVisible();
+  await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
+  await expect(page.locator("#dictionaryAlphabetSelect")).toBeVisible();
+  await expect(page.locator("#dictionaryAlphabetSelect option[value='B']")).toBeEnabled();
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
 
-  await page.locator("#alphabet button[data-letter='B']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
   const filteredCount = await page.locator("#wordGrid .word-card").count();
   expect(filteredCount).toBeGreaterThan(0);
   await expect(page.locator("#wordGrid .word-card .pinyin-line")).toHaveCount(0);
@@ -95,10 +95,10 @@ test("switching back to English restores the English alphabet and part-of-speech
   await page.locator("#alphabet button[data-letter='B']").click();
   await page.locator("#courseSelect").selectOption("en");
 
-  await expect(page.locator("#chinesePinyinFilterLabel")).toBeHidden();
-  await expect(page.locator("#categoryRow")).toBeVisible();
-  await expect(page.locator("#alphabet button[data-letter='H']")).toBeEnabled();
-  await page.locator("#alphabet button[data-letter='H']").click();
+  await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Alphabet");
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Part of speech");
+  await expect(page.locator("#dictionaryAlphabetSelect option[value='H']")).toBeEnabled();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("H");
   const visibleWords = await page.locator("#wordGrid .word-card .word-name").allTextContents();
   expect(visibleWords.length).toBeGreaterThan(0);
   expect(visibleWords.every(word => word.toUpperCase().startsWith("H"))).toBeTruthy();
@@ -109,17 +109,17 @@ test("polyphonic characters are discoverable under each pinyin initial", async (
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
-  await page.locator("#alphabet button[data-letter='H']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("H");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "会" })).toHaveCount(1);
 
-  await page.locator("#alphabet button[data-letter='K']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("K");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "会" })).toHaveCount(1);
 
-  await page.locator("#alphabet button[data-letter='C']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("C");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "朝" })).toHaveCount(1);
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "曾" })).toHaveCount(1);
 
-  await page.locator("#alphabet button[data-letter='Z']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("Z");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "朝" })).toHaveCount(1);
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "曾" })).toHaveCount(1);
 });
@@ -129,7 +129,7 @@ test("Chinese category and pinyin filters combine", async ({ page }) => {
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
-  await page.locator("#chineseCategoryRow button[data-chinese-category='actions']").click();
+  await page.locator("#dictionaryCategorySelect").selectOption("actions");
   await expectChineseCharacterInFilteredGrid(page, "打");
 
   await page.locator("#alphabet button[data-letter='B']").click();
