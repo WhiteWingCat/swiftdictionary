@@ -156,7 +156,7 @@ test("dictionary search remains free and returns the complete paginated result s
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("a");
-  const total = Number((await page.locator("#count").textContent()).match(/^[\\d,]+/)[0].replace(/,/g, ""));
+  const total = Number((await page.locator("#count").textContent()).match(/^[\d,]+/)[0].replace(/,/g, ""));
   expect(total).toBeGreaterThan(100);
   await expect(page.locator("#wordGrid .word-card")).toHaveCount(100);
   await expect(page.locator("#nextPage")).toBeEnabled();
@@ -171,7 +171,7 @@ test("word detail Previous and Next cross dictionary pagination in both directio
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("a");
-  const total = Number((await page.locator("#count").textContent()).match(/^[\\d,]+/)[0].replace(/,/g, ""));
+  const total = Number((await page.locator("#count").textContent()).match(/^[\d,]+/)[0].replace(/,/g, ""));
   expect(total).toBeGreaterThan(100);
   await page.locator("#wordGrid .word-card").first().click();
 
