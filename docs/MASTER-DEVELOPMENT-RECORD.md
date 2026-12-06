@@ -18,7 +18,7 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-05 — U3.3.2 is merged and deployed to Production. PR #31 squash-merge commit: `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`. `main` HEAD: `d80ff6f9fc160dee832704590596346be6c10cd7` (README release-status follow-up). Production Cloudflare Pages deployment passed in run `47523308825`; README follow-up deployment passed in run `47523430761`. Production site: `https://swiftdictionary.pages.dev`.
+**Last consolidated:** 2026-12-06 — U3.3.2 remains the current Production release. PR #31 squash-merge commit: `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`. Latest `main` HEAD: `87a8b864350001a6a5ecad364b4f9e715fc3a402` (historical regression workflow scoping). Production Cloudflare Pages site: `https://swiftdictionary.pages.dev`. U3.4 Phase 0 is closed; see the latest checkpoint at the end of this MDR.
 
 **U3.3.2 — Flashcards manual Next round and About disclaimer (released 2026-12-05)**
 - Owner approved the About SwiftDictionary wording and production promotion after personally reviewing the staging preview. PR #31 was squash-merged; no additional code change is pending.
