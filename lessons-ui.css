@@ -321,3 +321,64 @@
 @media(prefers-reduced-motion:reduce){
   #lessonReaderContent .lesson-typed-answer{transition:none!important}
 }
+
+
+/* U3.4 Phase 3 — Lessons hierarchy, collapsible Daily Learning sections and mobile actions. */
+#lessonsPage .learning-banner{
+  border-color:#3d5c88;
+  background:radial-gradient(circle at 88% 12%,rgba(119,158,222,.24),transparent 29%),linear-gradient(125deg,#14243c 0%,#203b63 48%,#111e35 100%);
+}
+#lessonsPage .learning-banner .eyebrow{color:#b6cef4}
+#lessonsPage .learning-banner .page-intro{color:#d3e1f5}
+.daily-learning-section-heading{align-items:flex-start}
+.daily-learning-section-copy{flex:1 1 auto;min-width:0}
+.lessons-help-tip-button{
+  flex:0 0 auto;min-height:42px;padding:9px 14px;border:1px solid #7895c4;border-radius:11px;
+  background:linear-gradient(135deg,#2e4d7b,#1b3153);color:#f4f8ff;font-weight:750;
+  box-shadow:0 4px 0 #0b1729,0 8px 16px #0003;transition:transform .18s,filter .18s,border-color .18s;
+}
+.lessons-help-tip-button:hover{transform:translateY(-2px);filter:brightness(1.12);border-color:#b4c9ec}
+.lessons-help-tip-button:focus-visible{outline:2px solid #c3d8ff;outline-offset:3px}
+.daily-activity-tabs{gap:10px!important}
+.daily-activity-tab{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.daily-activity-tab-label{display:flex;align-items:center;gap:7px;min-width:0}
+.daily-activity-tab-indicator{
+  display:inline-flex;flex:0 0 25px;width:25px;height:25px;align-items:center;justify-content:center;
+  border:1px solid #ffffff55;border-radius:8px;background:#07132638;color:#fff;font-size:1.1rem;line-height:1;
+}
+.daily-activity-tab[aria-expanded="true"] .daily-activity-tab-indicator{background:#ffffff1c}
+.daily-activity-panel[hidden]{display:none!important}
+.daily-activity-panel{animation:lessonDailyPanelEnter .2s ease-out}
+@keyframes lessonDailyPanelEnter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+#lessonAllowance{align-items:center}
+#lessonAllowanceCount{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+#lessonLibrary .lesson-card{min-height:102px}
+#lessonLibrary .lesson-card-main{gap:5px}
+#lessonLibrary .lesson-card .lesson-chip{letter-spacing:.02em}
+#lessonLibrary .lesson-status{justify-self:end}
+#dailyActivityPanel .daily-activity-card-action .primary-button{min-height:44px;padding-inline:18px}
+.lesson-reader-bottom-actions{gap:10px}
+.lesson-reader-bottom-actions .secondary-button{min-height:46px}
+@media(max-width:900px){
+  .daily-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+  .daily-learning-section-heading{flex-direction:column;align-items:stretch;gap:13px}
+  .lessons-help-tip-button{align-self:flex-start;min-width:132px}
+  .daily-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .daily-activity-tab{min-height:48px;padding:10px 11px;font-size:.88rem}
+  .daily-activity-tab-indicator{flex-basis:23px;width:23px;height:23px}
+  .daily-activity-panel{animation:none}
+  .daily-activity-card{align-items:stretch;flex-direction:column;gap:12px}
+  .daily-activity-card-action{width:100%;justify-content:stretch}
+  .daily-activity-card-action .primary-button{width:100%;min-height:46px;white-space:normal}
+  #lessonAllowance{align-items:flex-start}
+  #lessonAllowanceCount{align-self:flex-start;min-width:96px}
+  #lessonLibrary .lesson-card{grid-template-columns:minmax(0,1fr);align-items:start}
+  #lessonLibrary .lesson-status{justify-self:start}
+  .lesson-reader-bottom-actions{display:flex;justify-content:stretch}
+  .lesson-reader-bottom-actions .secondary-button{width:100%;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lessons-help-tip-button,.daily-activity-panel{transition:none;animation:none}
+}
