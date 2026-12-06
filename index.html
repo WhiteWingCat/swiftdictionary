@@ -1751,13 +1751,21 @@
           select.dataset.signature=signature;
         }
         const selectedValue=selected?(kind==="alphabet"?(selected.dataset.letter||"all"):(selected.dataset[key]||"all")):"all";
+        const previousValue=select.value;
+        const previousDisabled=select.disabled;
         select.value=selectedValue;
         select.disabled=!options.length;
         select.setAttribute("aria-label",labels[kind]);
+        if(previousValue!==select.value||previousDisabled!==select.disabled){
+          select.dataset.filterSyncing="true";
+          select.dispatchEvent(new Event("change",{bubbles:true}));
+          delete select.dataset.filterSyncing;
+        }
       }
     }
     for(const [kind,select] of Object.entries(dictionaryFilterSelects)){
       select?.addEventListener("change",()=>{
+        if(select.dataset.filterSyncing==="true")return;
         const source=dictionaryFilterSource(kind),key=dictionaryFilterKey(kind);
         if(!source)return;
         const target=[...source.querySelectorAll("button")].find(button=>(kind==="alphabet"?(button.dataset.letter||"all"):(button.dataset[key]||"all"))===select.value);
