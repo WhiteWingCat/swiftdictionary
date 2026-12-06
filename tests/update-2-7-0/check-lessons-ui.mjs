@@ -30,6 +30,16 @@ assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p13"));
+assert(!css.includes(".daily-activity-tab-indicator{"), "Daily Learning tabs must not style +/- expand/collapse icons.");
+assert(!css.includes(".daily-activity-allowance-track{"), "Daily Learning allowance must not include a gauge or progress track.");
+assert(daily.includes('const cardsLayoutClass="single-column";'));
+assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards.premium") && css.includes("grid-template-columns:minmax(0,1fr)!important"));
+assert(css.includes(".lesson-start-confirm-dialog") && css.includes(".lesson-start-confirm-actions button"));
+assert(css.includes("#dailyActivityReader .daily-discovery-modal"));
+assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-panel[data-activity-theme]"));
+assert(css.includes("--lessons-gradient-deep:linear-gradient(145deg,#1d416f 0%,#142846 55%,#10233f 100%)"));
+for(const purple of ["#40325d","#927abf","#514071","#8871b0","#55427f","#684c91","#3d315f","#4c3a70","#584579","#674d8d","#8060a7","#4b396f","#5a477d","#62477f","#59477e","#8563aa","#594579","#574579","#785a9c","#5d4a82"])assert(!css.toLowerCase().includes(purple),"Lessons stylesheet must not retain purple/violet palette stop "+purple);
+
 assert(featureLoader.includes("daily-learning.js?v=3.4.0-p13"));
 assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r3"));
 assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
@@ -185,7 +195,7 @@ assert(html.includes('id="dictionaryLegacyFilterSources"') && html.includes('id=
 assert(globalSelectors.includes('"dictionaryTopicSelect"') && globalSelectors.includes('"dictionaryCategorySelect"') && globalSelectors.includes('"dictionaryAlphabetSelect"'));
 assert(globalSelectors.includes('label.querySelector("span")'));
 assert(globalSelectors.includes('"lessonTopicFilter"') && globalSelectors.includes('control.select.dataset.placeholder'));
-assert(daily.includes("daily-activity-allowance-top") && !daily.includes("daily-activity-tab-indicator"));
+assert(daily.includes("daily-activity-allowance-top") && !daily.includes('class="daily-activity-tab-indicator"') && daily.includes('querySelectorAll(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")'));
 assert(html.includes("<h1>Dictionary</h1>") && html.includes("Explore words, discover meanings and examples, and build your vocabulary."));
 assert(html.includes("WORD EXPLORER") && html.includes("dataset.learningIntroPage=page"));
 assert(html.includes(".dictionary-filter-pills .sd-language-trigger{") && html.includes(".dictionary-filter-pills .sd-language-listbox{"));
