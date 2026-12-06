@@ -2102,7 +2102,7 @@
         }else{
           dictionaryFiltersPanel.removeAttribute("role");
           dictionaryFiltersPanel.removeAttribute("aria-modal");
-          (dictionaryFiltersPanel.querySelector("#categoryRow button:not([hidden])") || dictionaryFiltersPanel.querySelector("button:not([hidden])"))?.focus();
+          [...dictionaryFiltersPanel.querySelectorAll("button:not([disabled])")].find(button=>button.getClientRects().length)?.focus();
         }
       }else{
         dictionaryFiltersPanel.removeAttribute("role");
