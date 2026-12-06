@@ -23,11 +23,15 @@ async function prepareLessonsShell(page) {
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
 }
 
-test("Lessons help tips are relocated below the hero and remain available while signed out",async({page})=>{
+test("Lessons restores the banner introduction and original question-mark Help & tips control",async({page})=>{
   await prepareLessonsShell(page);
-  const help=page.locator("#lessonsPage > .lessons-help-row [data-learning-help='lessons']");
+  const banner=page.locator("#lessonsPage .lessons-banner");
+  const help=banner.locator('[data-learning-help="lessons"]');
+  await expect(banner).toBeVisible();
+  await expect(page.locator("#lessonsBannerDescription")).toContainText(/Build language skills|通过引导式讲解/);
   await expect(help).toBeVisible();
-  await expect(page.locator("#lessonsPage .learning-banner [data-learning-help='lessons']")).toHaveCount(0);
+  await expect(help).toHaveText("?");
+  await expect(page.locator("#lessonsPage .lessons-help-row")).toHaveCount(0);
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
   await help.click();
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
@@ -119,11 +123,13 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
-      hero:read("#lessonsPage .learning-banner"),
+      hero:read("#lessonsPage .lessons-banner"),
+      sectionStack:read("#lessonsPage .lessons-content-stack"),
       permanent:read("#permanentLessonsPanel"),
       difficulty:read("#permanentLessonsPanel .difficulty-tab"),
       library:read("#lessonLibrary"),
       lessonCard:read("#lessonCards .lesson-card"),
+      dailyTab:read("#dailyActivityGrid .daily-activity-tab"),
       daily:read("#dailyLearningPage"),
       dailyPanel:read("#dailyActivityPanel"),
       reader:read("#lessonReader")
