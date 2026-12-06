@@ -107,7 +107,7 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await page.locator("#dictionaryCategorySelect").selectOption("noun");
   await expect(page.locator('#categoryRow [data-category="noun"]')).toHaveAttribute("aria-pressed","true");
   await page.locator("#dictionaryAlphabetSelect").selectOption("A");
-  await expect(page.locator('#alphabet [data-letter="A"]')).toHaveAttribute("aria-pressed","true');
+  await expect(page.locator('#alphabet [data-letter="A"]')).toHaveAttribute("aria-pressed","true");
 
   await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
   await page.locator("#courseSelectOptions [data-value='ms']").click();
@@ -117,7 +117,7 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await page.locator("#dictionaryTopicSelect").selectOption("daily-life");
   await expect(page.locator('#malayTopicRow [data-malay-category="daily-life"]')).toHaveAttribute("aria-pressed","true");
   await page.locator("#dictionaryCategorySelect").selectOption("noun");
-  await expect(page.locator('#malayPartRow [data-malay-part="noun"]')).toHaveAttribute("aria-pressed","true');
+  await expect(page.locator('#malayPartRow [data-malay-part="noun"]')).toHaveAttribute("aria-pressed","true");
 
   await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
   await page.locator("#courseSelectOptions [data-value='zh']").click();
