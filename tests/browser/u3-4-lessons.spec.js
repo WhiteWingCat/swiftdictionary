@@ -47,23 +47,22 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await expect(panel).toBeVisible();
   await topic.focus(); await page.keyboard.press("Enter");
   const focusDiagnostic=await page.evaluate(()=>({activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName,topicConnected:!!document.querySelector("#dailyTab-daily_topic"),topicExpanded:document.querySelector("#dailyTab-daily_topic")?.getAttribute("aria-expanded"),panelHidden:document.querySelector("#dailyActivityPanel")?.hidden}));
-  console.log("DAILY_FOCUS_DIAGNOSTIC",JSON.stringify(focusDiagnostic));
-  expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic"); console.log("LESSONS_STEP_topic_focus");
+  expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic");
   await expect(topic).toHaveAttribute("aria-expanded","false");
-  await expect(panel).toBeHidden(); console.log("LESSONS_STEP_topic_collapsed");
+  await expect(panel).toBeHidden();
   await application.focus(); await page.keyboard.press("Enter");
   await expect.poll(()=>application.evaluate(el=>document.activeElement===el)).toBe(true);
   await expect(application).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
-  await expect(panel.locator(".daily-activity-heading h3")).toContainText(/Daily Application|每日应用|Aplikasi Harian/); console.log("LESSONS_STEP_application_open");
+  await expect(panel.locator(".daily-activity-heading h3")).toContainText(/Daily Application|每日应用|Aplikasi Harian/);
   await application.click();
   await expect(application).toHaveAttribute("aria-expanded","false");
-  await expect(panel).toBeHidden(); console.log("LESSONS_STEP_application_collapsed");
+  await expect(panel).toBeHidden();
 
   await page.locator("#translationSelect").selectOption("zh");
-  await page.locator("#translationSelect").selectOption("en"); console.log("LESSONS_STEP_translation_en");
+  await page.locator("#translationSelect").selectOption("en");
   await application.click();
-  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application"); console.log("LESSONS_STEP_translation_refreshed");
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
 });
 
 test("Lessons help and collapsible activity controls fit narrow mobile screens",async({page})=>{
