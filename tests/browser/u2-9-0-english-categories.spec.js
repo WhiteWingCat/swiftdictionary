@@ -111,6 +111,7 @@ test("English topic filters remain separate from Chinese character filters", asy
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
+  await expect(page.locator(".word-card .word-name").first()).toBeVisible({timeout:15000});
   const words = await page.locator(".word-card .word-name").allTextContents();
   expect(words.length).toBeGreaterThan(0);
   expect(words.every(word => [...word].length === 1)).toBeTruthy();
