@@ -82,7 +82,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(allowanceStyle.shadow).toBe("none");
   expect(allowanceStyle.padding).toBe("0px");
   expect(allowanceStyle.layout).toBe("row");
-  expect(allowanceStyle.number).toMatch(/^\\d+ \\/ \\d+$/);
+  expect(allowanceStyle.number).toMatch(/^[0-9]+ \/ [0-9]+$/);
   expect(allowanceStyle.label).not.toBe("none");
   expect(allowanceStyle.detail).toBe("none");
   await expect(topic.locator(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")).toHaveCount(0);
