@@ -95,7 +95,7 @@
       || [...control.select.options].find(option => option.value === control.select.value);
     control.value.textContent = selected?.textContent?.trim() || "Select";
     control.trigger.disabled = control.select.disabled || control.select.options.length === 0;
-    control.trigger.setAttribute("aria-label", control.select.getAttribute("aria-label") || captionText || "Select language");
+    control.trigger.setAttribute("aria-label", control.label);
     renderOptions(control);
   }
 
@@ -155,7 +155,7 @@
     listbox.hidden = true;
     wrapper.append(trigger, listbox);
 
-    const control = { select, wrapper, trigger, value, listbox };
+    const control = { select, wrapper, trigger, value, listbox, label: select.getAttribute("aria-label") || captionText || "Select language" };
     controls.set(select.id, control);
 
     trigger.addEventListener("click", () => {
