@@ -81,3 +81,45 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
   expect(layout.helpRight).toBeLessThanOrEqual(layout.viewport);
   expect(layout.tabsWidth).toBeGreaterThan(layout.tabWidth*1.8);
 });
+
+test("Dictionary and Lessons apply their full page-specific gradient surface systems",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  const wordCard=page.locator("#wordGrid .word-card").first();
+  await expect(wordCard).toBeVisible({timeout:15000});
+  const dictionaryStyles=await page.evaluate(()=>{
+    const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
+    return {
+      search:read("#dictionaryPage .search-box"),
+      filters:read("#dictionaryFiltersPanel"),
+      grid:read("#wordGrid"),
+      card:getComputedStyle(document.querySelector("#wordGrid .word-card")).backgroundImage,
+      detail:read("#modalBackdrop .modal"),
+      detailSection:read("#modalBackdrop .detail-section")
+    };
+  });
+  for(const [surface,background] of Object.entries(dictionaryStyles)){
+    expect(background, "Dictionary "+surface+" must use its blue-to-purple gradient").toContain("linear-gradient");
+  }
+
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  const lessonsStyles=await page.evaluate(()=>{
+    const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
+    return {
+      hero:read("#lessonsPage .learning-banner"),
+      permanent:read("#permanentLessonsPanel"),
+      difficulty:read("#permanentLessonsPanel .difficulty-tab"),
+      library:read("#lessonLibrary"),
+      lessonCard:read("#lessonCards .lesson-card"),
+      daily:read("#dailyLearningPage"),
+      dailyPanel:read("#dailyActivityPanel"),
+      reader:read("#lessonReader")
+    };
+  });
+  for(const [surface,background] of Object.entries(lessonsStyles)){
+    expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
+  }
+});
