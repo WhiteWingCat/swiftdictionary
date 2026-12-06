@@ -134,3 +134,18 @@ The shared selector component was extended to the two Dashboard Preferences lang
 - MDR Rule 16 was applied to the U2.6 historical ACL workflow: its PR/push triggers now target actual database/security dependencies rather than broad frontend files. A new short account-deletion static workflow covers `index.html` and client-side deletion changes. The ACL migration suite remains available on database/security changes and manual dispatch. This prevents shell-only updates from repeatedly booting disposable local Supabase.
 - U2.7 Chinese/Lessons and U2.9 English browser suites were retained for this change because the shared language selector is a direct dependency; both passed. The legacy `Workers Builds: swiftdictionary-testing` check remains a retired integration and is not authoritative; Cloudflare Pages preview succeeded.
 - PR #34 remains open/unmerged. No Production/Staging data/schema/configuration or Production deployment was changed.
+
+
+## 10. Follow-up — commit-scoped historical CI triggers
+
+A further CI inspection found that GitHub's PR path filters evaluate the complete changed-file set on every `synchronize` event. Therefore, even a test-only or workflow-only commit caused the U2.7 and U2.9 historical language workflows to rerun because the PR still contained the shared `index.html` change.
+
+Changes:
+- `.github/workflows/update-2-7-0-chinese-dictionary.yml`: added the U3.4 feature branch to push triggers with the same relevant Chinese/lesson dependency paths; PR trigger now runs on opened/reopened/ready-for-review, not every synchronize.
+- `.github/workflows/u2-9-0-dictionary-qa.yml`: added the U3.4 feature branch to its existing relevant push paths; PR trigger now runs on opened/reopened/ready-for-review. Existing workflow_dispatch remains available.
+- `.github/workflows/u3-4-phase1-global-shell.yml`: same initial-PR plus relevant-commit push pattern for the focused Phase 1 browser tests.
+- U2.6 ACL database workflow is already narrowed to actual database/security paths and manual dispatch; the separate account-deletion static workflow remains the fast check for frontend/index changes.
+
+**Evidence:** On current head `441cd5e9c580e5d63078a45bf02df67621fdeb60`, the latest focused U3.4 workflow #47619966727 passed 3/3 Playwright tests. The current check set has only the focused shell workflow, account-deletion static check, Cloudflare build-routing and Cloudflare Pages; no U2.6 ACL database, U2.7 or U2.9 historical suite was repeated for workflow-only commits. U2.7 Chinese/Lessons and U2.9 English suites had already passed against the same app-code head `f50e47e` before later test/CI-only commits.
+
+This is an application-independent CI efficiency correction under MDR Rules 15 and 16. It does not delete or weaken historical tests, and manual revalidation remains available.
