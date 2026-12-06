@@ -39,6 +39,9 @@ jobs:
           node-version: 22
       - name: Check changed source and test syntax
         run: |
+          node --check js/core/global-language-selectors.js
+          node --check english-category-filters.js
+          node --check malay-category-filters.js
           node --check daily-learning.js
           node --check lessons.js
           node --check tests/browser/u3-4-lessons.spec.js
