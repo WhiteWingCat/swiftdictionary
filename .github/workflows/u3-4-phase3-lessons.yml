@@ -9,6 +9,7 @@ on:
     branches: [u3.4-development]
     paths:
       - "index.html"
+      - "malay-category-filters.js"
       - "lessons-ui.css"
       - "daily-learning.js"
       - "lessons.js"
