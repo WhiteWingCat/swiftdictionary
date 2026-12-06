@@ -50,7 +50,7 @@ test("mobile dictionary filters open as an accessible sheet and apply without cl
   expect(geometry.right).toBeLessThanOrEqual(390);
   expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 2);
 
-  await page.locator("#categoryRow [data-category='noun']").click();
+  await page.locator("#dictionaryCategorySelect").selectOption("noun");
   await expect(page.locator("#dictionaryFilterSummary")).toContainText("1 filter applied");
   await page.locator("#applyDictionaryFilters").click();
   await expect(panel).toBeHidden();
@@ -73,8 +73,8 @@ test("clear all resets search, alphabet, saved-word and category filters togethe
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#search").fill("ab");
-  await page.locator("#categoryRow [data-category='verb']").click();
-  await page.locator("#alphabet [data-letter='A']").click();
+  await page.locator("#dictionaryCategorySelect").selectOption("verb");
+  await page.locator("#dictionaryAlphabetSelect").selectOption("A");
   await page.locator("#savedFilter").click();
   await expect(page.locator("#dictionaryFilterSummary")).toContainText("4 filters applied");
 
