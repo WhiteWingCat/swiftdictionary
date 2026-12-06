@@ -34,31 +34,6 @@ on:
       - "tests/cloudflare-build-routing.sh"
       - "tests/update-2-5-0/**"
       - "tests/performance/**"
-  pull_request:
-    branches:
-      - main
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "index.html"
-      - "daily-learning.js"
-      - "lessons.js"
-      - "permanent-lesson-confirmation.js"
-      - "lesson-topic-highlights.js"
-      - "build.sh"
-      - "lessons-ui.css"
-      - "lesson-typing-practice.js"
-      - "quiz-typing-practice.js"
-      - "quiz.js"
-      - "js/**"
-      - "data/**"
-      - "content/**"
-      - "scripts/content/**"
-      - "tests/*.test.cjs"
-      - "tests/*.test.mjs"
-      - "tests/cloudflare-build-routing.sh"
-      - "tests/update-2-5-0/**"
-      - "tests/performance/**"
-      - ".github/workflows/u3-phase1-validation.yml"
   workflow_dispatch:
 
 permissions:
