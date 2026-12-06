@@ -130,7 +130,7 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(17);
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Kehidupan harian");
   await expect(page.locator('#malayTopicRow [data-malay-category="daily-life"]')).toHaveAttribute("aria-pressed","true");
-  await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Kata nama");
   await expect(page.locator('#malayPartRow [data-malay-part="noun"]')).toHaveAttribute("aria-pressed","true");
   await page.locator("#clearDictionaryFilters").click();
   await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("all");
