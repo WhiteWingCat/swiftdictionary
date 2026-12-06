@@ -204,7 +204,7 @@ test("Chinese detail styling preserves pinyin and the stroke-order section on mo
   await page.locator('#wordGrid .word-card[aria-label="Learn 你"]').click();
 
   await expect(page.locator("#modalWord")).toHaveText("你");
-  await expect(page.locator("#modalPronunciation")).toContainText("nǐ");
+  await expect(page.locator("#modalPhonetic")).toContainText("nǐ");
   await expect(page.locator("#structureSection")).toBeVisible();
   await expect(page.locator("#strokeCanvas")).toBeVisible();
   await expect(page.locator("#strokeStatus")).toContainText("Stroke animation is unavailable");
