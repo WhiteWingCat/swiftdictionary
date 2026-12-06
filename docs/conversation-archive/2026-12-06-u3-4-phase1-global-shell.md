@@ -123,3 +123,14 @@ The shared selector component was extended to the two Dashboard Preferences lang
 - Current-head Cloudflare Pages preview: https://u3-4-phase1-global-shell.swiftdictionary.pages.dev/ — Pages check succeeded.
 - Additional current-head checks passed: English dictionary QA #47619319280; Chinese dictionary/Lessons plus U2.7 allowance #47619319274; U2.6 ACL #47619319288; Cloudflare build routing #47619319195.
 - PR #34 remains open and unmerged. No Production/Staging database changes or Production deployment were made.
+
+
+## 9. Follow-up — seven-width responsive checks and CI scope correction
+
+- Expanded the focused responsive test matrix to 320, 375, 390, 760, 768, 1024 and 1440 CSS pixels. It checks document overflow and the right/left viewport bounds of course controls, Premium, account and navigation. It also verifies active navigation gradients are distinct for Lessons, Quiz and Games.
+- Latest dedicated U3.4 workflow: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47619539381 — passed 3/3 Playwright tests on commit `a48be8acca00b0b4125e4604a6ab3497564c509f`.
+- Current feature head advanced to `f50e47e06149f9ad455acf09c07e49f4bd0a8c9f` for CI workflow scoping. The focused U3.4 suite passed on that head; account deletion static workflow #47619652143 passed; U2.7 Chinese/Lessons browser plus allowance #47619651860 passed; U2.9 English QA #47619651865 passed; Cloudflare routing #47619651862 passed; Cloudflare Pages preview check succeeded.
+- Current branch preview URL remains https://u3-4-phase1-global-shell.swiftdictionary.pages.dev/ and the Pages check deployed current head `f50e47e`.
+- MDR Rule 16 was applied to the U2.6 historical ACL workflow: its PR/push triggers now target actual database/security dependencies rather than broad frontend files. A new short account-deletion static workflow covers `index.html` and client-side deletion changes. The ACL migration suite remains available on database/security changes and manual dispatch. This prevents shell-only updates from repeatedly booting disposable local Supabase.
+- U2.7 Chinese/Lessons and U2.9 English browser suites were retained for this change because the shared language selector is a direct dependency; both passed. The legacy `Workers Builds: swiftdictionary-testing` check remains a retired integration and is not authoritative; Cloudflare Pages preview succeeded.
+- PR #34 remains open/unmerged. No Production/Staging data/schema/configuration or Production deployment was changed.
