@@ -5,20 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111318">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.3-games-feedback-04">
+  <meta name="swift-build-revision" content="u3.4-phase1-global-shell-01">
   <title>SwiftDictionary — Everyday English</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #111318;
-      --panel: #191c23;
-      --panel-hover: #20242d;
-      --border: #2d323d;
-      --text: #f3f4f6;
-      --muted: #a1a7b4;
+      /* U3.4 shared design tokens — section components may layer their own identity. */
+      --bg: #10141c;
+      --bg-glow: #172238;
+      --panel: #191f2b;
+      --panel-hover: #222c3b;
+      --panel-raised: #263449;
+      --border: #35445a;
+      --border-strong: #526783;
+      --text: #f3f5fa;
+      --muted: #aab5c5;
       --accent: #a9b9ff;
       --accent-bg: #252e4a;
       --green: #9bd7b3;
+      --focus-ring: #b7caff;
+      --scroll-track: #111722;
+      --scroll-thumb: #45566f;
+      --scroll-thumb-hover: #647d9e;
+      --nav-dictionary: #9bb7f4;
+      --nav-lessons: #75b4ff;
+      --nav-quiz: #d99bea;
+      --nav-games: #f19bc7;
+      --nav-dashboard: #78c9b7;
+      --surface-gradient: linear-gradient(145deg, #1c2635 0%, #171e2a 100%);
       --shadow: 0 18px 55px rgba(0,0,0,.32);
     }
     * { box-sizing: border-box; }
@@ -732,7 +746,80 @@
     .swift-about-actions button{min-height:44px}
     @media(prefers-reduced-motion:no-preference){.swift-about-dialog{animation:swiftAboutEnter .2s ease-out}@keyframes swiftAboutEnter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}}
 
-</style>
+    
+    /* U3.4 Phase 1 — shared shell, section identity and accessible language selectors. */
+    html, body { min-height:100%; }
+    html { scrollbar-color:var(--scroll-thumb) var(--scroll-track); scrollbar-width:thin; }
+    * { scrollbar-color:var(--scroll-thumb) var(--scroll-track); scrollbar-width:thin; }
+    *::-webkit-scrollbar { width:10px; height:10px; }
+    *::-webkit-scrollbar-track { background:var(--scroll-track); }
+    *::-webkit-scrollbar-thumb { border:2px solid var(--scroll-track); border-radius:999px; background:var(--scroll-thumb); }
+    *::-webkit-scrollbar-thumb:hover { background:var(--scroll-thumb-hover); }
+    body { background:radial-gradient(ellipse at 50% -22%,rgba(72,103,158,.19),transparent 48%),linear-gradient(180deg,#111824 0%,var(--bg) 38rem); }
+    header { position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(91,112,143,.38); background:rgba(15,21,31,.94); -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15); box-shadow:0 12px 30px rgba(0,0,0,.2); }
+    .topbar { min-height:72px; gap:clamp(12px,2vw,24px); }
+    .brand { flex:0 0 auto; font-size:1.18rem; letter-spacing:-.04em; }
+    .brand-icon { width:38px; height:38px; border:1px solid rgba(169,185,255,.28); border-radius:13px; background:linear-gradient(145deg,#34466a,#202b42); box-shadow:0 5px 14px #0004; }
+    .top-actions { min-width:0; gap:9px; }
+    .premium-plan-trigger { min-height:42px; padding:8px 14px; border:1px solid #6d6094; border-radius:999px; background:linear-gradient(135deg,#392c57,#25243d); color:#f2eaff; font-weight:750; box-shadow:0 4px 0 #171528,0 8px 16px #0003; }
+    .premium-plan-trigger:hover { border-color:#b29bdc; filter:brightness(1.1); transform:translateY(-1px); }
+    .account-menu-trigger { min-height:44px; border-color:#52647e; background:linear-gradient(145deg,#253349,#1b2637); box-shadow:0 4px 0 #111925,0 8px 16px #0003; }
+    .account-menu { border-color:#536781; background:linear-gradient(150deg,#202c3d,#171f2c); }
+    .primary-nav { gap:9px; padding:8px 0 12px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; }
+    .primary-nav button { min-height:44px; padding:10px 17px; border:1px solid #3c4d65; border-radius:13px; background:linear-gradient(145deg,#263347,#1c2636); color:#d8e1ef; box-shadow:0 4px 0 #101722,0 8px 16px #0003; }
+    .primary-nav button:hover { transform:translateY(-1px); border-color:#647b9c; filter:brightness(1.08); }
+    .primary-nav button[aria-current="page"] { color:#fff; }
+    .primary-nav button[data-page="dictionary"][aria-current="page"] { border-color:var(--nav-dictionary); background:linear-gradient(145deg,#49699f,#2b4168); box-shadow:0 4px 0 #17243a,0 9px 18px #0005; }
+    .primary-nav button[data-page="lessons"][aria-current="page"] { border-color:var(--nav-lessons); background:linear-gradient(145deg,#28669e,#1b3d63); box-shadow:0 4px 0 #102b49,0 9px 18px #0005; }
+    .primary-nav button[data-page="quiz"][aria-current="page"] { border-color:var(--nav-quiz); background:linear-gradient(145deg,#744d91,#482f65); box-shadow:0 4px 0 #2d1d40,0 9px 18px #0005; }
+    .primary-nav button[data-page="flashcards"][aria-current="page"] { border-color:var(--nav-games); background:linear-gradient(145deg,#87466f,#512d60); box-shadow:0 4px 0 #321d40,0 9px 18px #0005; }
+    .primary-nav .nav-icon { width:1.45em; height:1.45em; }
+    .course-controls { gap:8px; }
+    .course-selector-pill { position:relative; min-height:44px; padding:5px 10px 5px 7px; border-color:#465b79; background:linear-gradient(145deg,#202d40,#182333); box-shadow:0 4px 0 #111925,0 8px 16px #0003; }
+    .course-control-icon { background:#2a3c58; }
+    .sd-select-bridge { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; clip-path:inset(50%)!important; white-space:nowrap!important; border:0!important; }
+    .sd-language-trigger { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-width:0; min-height:30px; padding:3px 1px; border:0; background:transparent; color:var(--text); font:inherit; font-size:.88rem; font-weight:750; text-align:left; cursor:pointer; }
+    .sd-language-trigger:focus-visible { outline:3px solid var(--focus-ring); outline-offset:4px; border-radius:6px; }
+    .sd-language-trigger:disabled { opacity:.55; cursor:not-allowed; }
+    .sd-language-value { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .sd-language-caret { flex:0 0 auto; color:#b9c8dd; font-size:.78rem; transition:transform .16s ease; }
+    .sd-language-control.is-open .sd-language-caret { transform:rotate(180deg); }
+    .sd-language-listbox { position:absolute; top:calc(100% + 9px); left:0; z-index:120; display:grid; gap:4px; width:max(100%,205px); max-height:min(60vh,300px); overflow:auto; padding:7px; border:1px solid #536a88; border-radius:14px; background:linear-gradient(155deg,#243249,#171f2d); box-shadow:0 18px 38px #0009; }
+    .sd-language-listbox[hidden] { display:none!important; }
+    .sd-language-option { display:flex; align-items:center; width:100%; min-height:40px; padding:8px 10px; border:1px solid transparent; border-radius:9px; background:transparent; color:#e7edf7; font:inherit; text-align:left; cursor:pointer; }
+    .sd-language-option:hover:not(:disabled),.sd-language-option:focus-visible { border-color:#61799b; background:#ffffff10; outline:none; }
+    .sd-language-option[aria-selected="true"] { border-color:#829ac0; background:#405879; color:#fff; font-weight:800; }
+    .sd-language-option:disabled { opacity:.42; cursor:not-allowed; }
+    .sd-language-option:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
+    body[data-active-section="lessons"] .page-panel#lessonsPage { --section-accent:var(--nav-lessons); }
+    body[data-active-section="quiz"] .page-panel#quizPage { --section-accent:var(--nav-quiz); }
+    body[data-active-section="flashcards"] .page-panel#flashcardsPage { --section-accent:var(--nav-games); }
+    @media(max-width:760px) {
+      .topbar { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:12px 0 10px; }
+      .brand { justify-content:center; }
+      .top-actions { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; }
+      #globalCourseControls.course-controls { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:8px; padding:0; }
+      .course-selector-pill { min-width:0; width:100%; }
+      .course-selector-pill .sd-language-listbox { width:max(100%,190px); }
+      .premium-plan-trigger { min-height:42px; padding:8px 11px; white-space:nowrap; }
+      .account-menu-trigger { padding-right:9px; }
+      .primary-nav { padding-top:7px; padding-bottom:10px; }
+      .primary-nav button { min-height:42px; padding:9px 13px; }
+    }
+    @media(max-width:390px) {
+      .top-actions { grid-template-columns:minmax(0,1fr) auto; }
+      .premium-plan-trigger { grid-column:1; grid-row:2; justify-self:stretch; }
+      .account-menu-wrap { grid-column:2; grid-row:2; }
+      .course-selector-pill { gap:4px; padding-inline:6px; }
+      .course-control-icon { width:23px; height:23px; flex-basis:23px; font-size:.88rem; }
+      .sd-language-trigger { font-size:.8rem; gap:4px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .sd-language-caret { transition:none; }
+      .primary-nav button,.premium-plan-trigger { transition:none; }
+    }
+
+  </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
 </head>
@@ -1116,6 +1203,7 @@
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
+  <script src="js/core/global-language-selectors.js?v=3.4.0-p1"></script>
   <script>
     // Dictionary and lesson catalogues are populated only when their language
     // package is requested. Keep stable lexical handles for legacy feature code.
@@ -1174,6 +1262,7 @@
         if(main)main.value="en";
         if(preference)preference.value="en";
       }
+      window.SwiftGlobalSelectors?.sync();
     }
     syncMalayTargetOptionAvailability();
     document.getElementById("preferenceLearning")?.addEventListener("change",syncMalayTargetOptionAvailability);
@@ -1775,6 +1864,7 @@
       const translationSelect=document.getElementById("translationSelect");
       if(courseSelect)courseSelect.value=course;
       if(translationSelect)translationSelect.value=translationLanguage;
+      window.SwiftGlobalSelectors?.sync();
     }
     updateGlobalCourseControlLabels();
 
@@ -2647,6 +2737,7 @@
       const pendingPageLoads = [];
       if (updateHash && location.hash !== `#${page}`) history.pushState(null, "", `#${page}`);
       Object.entries(pageIds).forEach(([key,id]) => document.getElementById(id).hidden = key !== page);
+      document.body.dataset.activeSection = page === "lessonDetail" ? "lessons" : (page === "profile" || page === "preferences" ? "dashboard" : page);
       pageButtons.forEach(button => {
         if (button.dataset.page === (page === "lessonDetail" ? "lessons" : page)) button.setAttribute("aria-current","page");
         else button.removeAttribute("aria-current");
