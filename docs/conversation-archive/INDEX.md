@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 Lessons stylesheet cache correction and vertical Dictionary filters](2026-12-06-u3-4-lessons-cache-and-filter-column-fix.md) — identifies stale p6/p65 cache keys behind the unchanged Lessons appearance, forces a fresh p7 stylesheet/p66 loader request, and verifies the Dictionary filters as one vertical column with 13/13 focused browser tests.
+
 - [U3.4 Lessons reconstruction and Dictionary filter dropdowns](2026-12-06-u3-4-lessons-reconstruction-and-filter-dropdowns.md) — restores the Lessons banner introduction and question-mark Help & tips control, reconstructs the full Lessons page and converts English/Chinese/Malay Dictionary filters into one aligned column of custom website dropdowns.
 
 - [U3.4 Dictionary, Lessons, navigation and global gradient visual corrections](2026-12-06-u3-4-visual-corrections.md) — restores the complete Dictionary detail palette, strengthens Lessons gradients, aligns English/Malay word grids, styles all four navigation destinations and changes the global backdrop to diagonal.
