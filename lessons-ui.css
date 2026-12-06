@@ -1021,3 +1021,9 @@
   border-color:#d4e5fb!important;
   background:linear-gradient(135deg,#659ed1 0%,#315987 60%,#1b365d 100%)!important;
 }
+
+
+#lessonsPage #dailyActivityGrid .daily-activity-tab.active{
+  border-color:#e0edff!important;
+  background:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
+}
