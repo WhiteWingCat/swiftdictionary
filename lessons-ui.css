@@ -1087,7 +1087,7 @@
 #lessonsPage{
   --lessons-gradient:linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%);
   --lessons-gradient-raised:linear-gradient(135deg,#548ec4 0%,#376a9f 52%,#1b365d 100%);
-  --lessons-gradient-deep:linear-gradient(145deg,#19395f 0%,#172f51 55%,#10233f 100%);
+  --lessons-gradient-deep:linear-gradient(145deg,#1d416f 0%,#142846 55%,#10233f 100%);
   --lessons-outline:#668fbe;
   --lessons-outline-bright:#a9c8ed;
 }
