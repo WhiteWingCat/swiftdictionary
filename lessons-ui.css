@@ -1279,3 +1279,10 @@
   background:var(--lessons-gradient-deep)!important;
   box-shadow:0 6px 16px rgba(0,0,0,.28)!important;
 }
+
+@media(max-width:650px){
+  #lessonsPage #dailyActivityGrid .daily-activity-panel[data-activity-theme]{
+    padding:15px!important;
+    border-radius:0 13px 13px 13px!important;
+  }
+}
