@@ -1200,6 +1200,7 @@
   
     /* Dictionary filters: one aligned column of compact, branded dropdowns. */
     .dictionary-filter-column{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,420px);margin:4px 0 18px}
+    #dictionaryFilterColumn .dictionary-filter-select[hidden]{display:none!important}
     .dictionary-filter-select{position:relative;display:grid;gap:6px;color:#f3f6ff;font-size:.86rem;font-weight:750;letter-spacing:.015em}
     .dictionary-filter-select::after{content:"⌄";position:absolute;right:15px;bottom:10px;color:#dce7ff;font-size:1.15rem;pointer-events:none}
     .dictionary-filter-select select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;padding:11px 42px 11px 14px;border:1px solid #829fd2;border-radius:12px;background:linear-gradient(135deg,#315f91 0%,#344f83 55%,#554579 100%);color:#fff;font-weight:650;box-shadow:0 4px 0 #101c35,0 8px 16px #0003,inset 0 1px #ffffff20;cursor:pointer}
