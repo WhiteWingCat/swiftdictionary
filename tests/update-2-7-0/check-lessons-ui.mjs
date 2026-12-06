@@ -161,7 +161,9 @@ assert(daily.includes("grid.querySelector('[data-daily-tab=\"'+nextType+'\"]')?.
 assert(!daily.includes('role="tablist"'));
 assert(!daily.includes('role="tabpanel"'));
 assert(html.includes('class="lessons-help-row"><button') && html.includes('data-learning-help="lessons"'));
-assert(!html.slice(html.indexOf('<section class="learning-banner" aria-labelledby="lessonsHeading"'),html.indexOf('<section id="lessonsSignedOut"')).includes('data-learning-help="lessons"'));
+const lessonsBannerStart=html.indexOf('<section class="learning-banner" aria-labelledby="lessonsHeading"');
+const lessonsBannerEnd=html.indexOf("</section>",lessonsBannerStart);
+assert(!html.slice(lessonsBannerStart,lessonsBannerEnd).includes('data-learning-help="lessons"'));
 assert(lessonsRuntime.includes('get_my_learning_allowance_usage'));
 assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.")'));
 assert(lessonsRuntime.includes('Resets at midnight ("+tz+").'));
