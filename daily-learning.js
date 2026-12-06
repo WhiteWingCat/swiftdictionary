@@ -1035,7 +1035,7 @@
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
       const discoverySupport=dailyDisplaySupport(content.definitionMs||content.definition,discoveryDefinition);
-      const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,isChineseLearningCourse()?meta.descriptionZh:meta.description);
+      const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,"");
       const preview = type === "daily_discovery" ? '<p class="daily-card-preview">' + esc(discoveryDefinition) + "</p>" + (discoverySupport ? '<p class="daily-translation-line daily-card-translation">' + esc(discoverySupport) + "</p>" : "") : '<p class="daily-card-preview">' + esc(primaryPreview) + "</p>" + selectedTranslation(content);
       return '<article class="daily-activity-card" data-activity-card="' + type + '"' + (discoveryIndex === null ? "" : ' data-discovery-card="' + (discoveryIndex+1) + '"') + ">"
         + '<div class="daily-activity-card-copy"><div class="daily-activity-meta"><span class="daily-activity-tag">' + esc(statusLabel) + "</span>"
