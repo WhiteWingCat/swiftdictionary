@@ -47,11 +47,11 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await topic.focus(); await page.keyboard.press("Enter");
   const focusDiagnostic=await page.evaluate(()=>({activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName,topicConnected:!!document.querySelector("#dailyTab-daily_topic"),topicExpanded:document.querySelector("#dailyTab-daily_topic")?.getAttribute("aria-expanded"),panelHidden:document.querySelector("#dailyActivityPanel")?.hidden}));
   console.log("DAILY_FOCUS_DIAGNOSTIC",JSON.stringify(focusDiagnostic));
-  await expect(topic).toBeFocused(); console.log("LESSONS_STEP_topic_focus");
+  expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic"); console.log("LESSONS_STEP_topic_focus");
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(panel).toBeHidden(); console.log("LESSONS_STEP_topic_collapsed");
   await application.focus(); await page.keyboard.press("Enter");
-  await expect(application).toBeFocused();
+  await expect.poll(()=>application.evaluate(el=>document.activeElement===el)).toBe(true);
   await expect(application).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
   await expect(panel.locator(".daily-activity-heading h3")).toContainText(/Daily Application|每日应用|Aplikasi Harian/); console.log("LESSONS_STEP_application_open");
