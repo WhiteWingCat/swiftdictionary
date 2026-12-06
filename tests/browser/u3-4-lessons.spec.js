@@ -213,6 +213,8 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  const autoHelp=page.locator("#learningIntroBackdrop");
+  if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroClose").click();
   const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p9"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
