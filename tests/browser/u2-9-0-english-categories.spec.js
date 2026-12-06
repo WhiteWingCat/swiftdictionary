@@ -122,6 +122,7 @@ test("English topic filters wrap and remain usable on a narrow mobile viewport",
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#openDictionaryFilters").click();
 
   const topicRow = page.locator("#dictionaryTopicSelect");
   await expect(topicRow).toBeVisible();
@@ -184,7 +185,6 @@ test("Premium comparison page fits a narrow mobile viewport without hiding compa
 test("every English topic category returns entries and keeps pagination scoped to the topic", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
   const topics = page.locator("#dictionaryTopicSelect");
   const labels = [
     "Actions", "Everyday Terms", "Activities", "Places", "People & Relationships",
