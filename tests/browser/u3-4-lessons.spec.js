@@ -196,3 +196,46 @@ test("Dictionary pagination returns the user to the search section",async({page}
     return search.top>=0&&search.top<innerHeight;
   })).toBe(true);
 });
+
+test("U3.4 visual correction keeps the diagonal shell, section navigation and English/Malay Dictionary cards visibly graded",async({page})=>{
+  await prepareLessonsShell(page);
+  const shell=await page.evaluate(()=>{
+    const body=getComputedStyle(document.body).backgroundImage;
+    const header=getComputedStyle(document.querySelector("header")).backgroundImage;
+    const nav=[...document.querySelectorAll(".primary-nav button")].map(button=>({
+      page:button.dataset.page,
+      background:getComputedStyle(button).backgroundImage
+    }));
+    return {body,header,nav};
+  });
+  expect(shell.body).toContain("linear-gradient(135deg");
+  expect(shell.header).toContain("linear-gradient(135deg");
+  expect(shell.nav).toHaveLength(4);
+  for(const item of shell.nav){
+    expect(item.background, item.page+" navigation needs its own section gradient").toContain("linear-gradient");
+  }
+
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
+  for(const course of ["en","ms"]){
+    await page.locator("#courseSelect").selectOption(course);
+    await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
+    const styles=await page.evaluate(()=>{
+      const grid=document.querySelector("#wordGrid"),card=grid.querySelector(".word-card");
+      return {grid:getComputedStyle(grid).backgroundImage,card:getComputedStyle(card).backgroundImage};
+    });
+    expect(styles.grid).toContain("linear-gradient");
+    expect(styles.card).toContain("linear-gradient");
+    expect(styles.card).not.toContain("none");
+  }
+
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
+  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
+  await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  const lessonBackgrounds=await page.evaluate(()=>{
+    const selectors=["#lessonsPage .learning-banner","#permanentLessonsPanel","#lessonLibrary","#lessonCards .lesson-card"];
+    return selectors.map(selector=>getComputedStyle(document.querySelector(selector)).backgroundImage);
+  });
+  for(const background of lessonBackgrounds) expect(background).toContain("linear-gradient");
+});
