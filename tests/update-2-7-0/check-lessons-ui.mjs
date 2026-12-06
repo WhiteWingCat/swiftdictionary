@@ -198,6 +198,7 @@ assert(!daily.includes("dailyLearningIntro:") && !daily.includes("dailyLearningA
 assert(!daily.includes("daily-activity-heading-note") && !daily.includes("panelDescription"));
 
 
+assert(html.includes("#dictionaryPage .hero-banner::before") && html.includes("rgba(29,66,111,.86)"));
 assert(html.includes("U3.4 global backdrop") && html.includes("background-attachment:fixed"));
 assert(html.includes('scrollIntoView({behavior:"smooth",block:"center"})'));
 assert(html.includes("U3.4 responsive shell correction"));
