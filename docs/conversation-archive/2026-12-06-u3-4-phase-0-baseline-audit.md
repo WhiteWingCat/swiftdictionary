@@ -1,7 +1,7 @@
 # U3.4 Phase 0 — Baseline and Feasibility Audit
 
 **Date:** 2026-12-06  
-**Status:** Substantially complete; Phase 0 exit gate remains open  
+**Status:** Phase 0 closed; all exit criteria satisfied; ready for Phase 1  
 **Repository:** `WhiteWingCat/swiftdictionary`  
 **Documentation branch:** `docs/master-development-record`
 
@@ -20,17 +20,17 @@ The detailed evidence, table inventories, achievement source matrix, legal/priva
 - Google avatar metadata exists for all five current Production Auth users, but the existing local `profiles.avatar_icon` is the preferred fallback. Provider images should be optional and privacy-reviewed.
 - Production Supabase advisor warnings: leaked password protection disabled; authenticated execution of `public.confirm_my_age_eligibility()` as SECURITY DEFINER; duplicate indexes on `learning_activity_log`. No fixes were applied.
 - Legal/privacy review found a publication gap: `terms.html` is an explicit placeholder saying Terms are not yet published and data-handling disclosures remain to be confirmed; no separate Privacy Notice link was found in the main footer. Malaysia PDPA and global jurisdiction/cross-border requirements need qualified review before expanded analytics/profile processing.
-- Fresh browser performance measurement is **Blocked / Not Run** because no browser/Playwright execution surface is available in the current tools. Historical U3.2 synthetic metrics are reference only, not a current baseline.
+- Fresh Production landing-page performance measurement is **Passed**: workflow #47617440549 completed 12/12 mobile and 12/12 desktop Lighthouse runs against live build revision `u3.3-games-feedback-04`; artifact #15974038008 was downloaded and inspected. Metrics and limitations are recorded in the Phase 0 report.
 - `data/release-notes.json` still says version 3.3.0 while README identifies Production as 3.3.2; reconcile before U3.4 release.
 
-## Decisions / follow-ups before Phase 1
+## Remaining gates after Phase 0
 
-1. Capture fresh cold/warm desktop and mobile performance data on the exact current commit using the existing on-demand performance workflow or equivalent browser runner.
-2. Record the legal applicability and privacy-notice publication path with qualified advice; no compliance claim is made.
-3. Confirm whether “Perfection” means a single 100-round flawless Endless session or a cumulative 100 correct Endless rounds under the plan's no-red interpretation.
-4. Confirm whether Queen sweep requires zero unanswered items as well as zero incorrect answers.
-5. Reconcile stale What's New version metadata before U3.4 release.
-6. Review the three existing Supabase advisor warnings separately; do not change Production without explicit owner approval.
+1. Obtain qualified legal advice on PDPA applicability, DPO/controller-registration triggers, cross-border transfers and privacy/breach/retention obligations before Phase 5/release; no compliance claim is made.
+2. Publish and verify the Terms and Privacy Notice before release of expanded analytics/profile processing.
+3. Test successful Advanced Flashcards Queen sweep and Endless streak/Perfection unlock paths using controlled Staging sessions in their implementation/verification phase.
+4. Reconcile stale What's New version metadata before U3.4 release.
+5. Review the three existing Supabase advisor warnings separately; do not change Production without explicit owner approval.
+6. Keep the current Production landing-page Lighthouse baseline as the reference; add route-specific performance checks for redesigned areas as warranted.
 
 ## Change boundary
 
@@ -83,3 +83,17 @@ Workflow run #47617440549 has:
 - begun collecting 12 mobile and 12 desktop Lighthouse runs.
 
 The performance artifact has not completed/been inspected yet. PR #33 changes only a GitHub Actions workflow; it does not modify application code, Supabase, or Production. Do not merge it or claim Phase 0 complete until the run and artifact are verified.
+
+
+### Current Production performance capture completed — Phase 0 exit gate passed
+
+The dedicated workflow #47617440549 completed with conclusion `success`. Its single job #145980687794 completed every step, including revision verification, all 24 Lighthouse runs, HTML/asset cache-header capture, metrics summary and artifact upload.
+
+- Exact live revision marker verified before capture: `u3.3-games-feedback-04`.
+- Mobile: 12/12 successful reports. Desktop: 12/12 successful reports.
+- Artifact #15974038008 (`u3-4-phase0-production-lighthouse`) downloaded; 46 files inspected, including every mobile/desktop JSON report and delivery headers.
+- p50 score: 94 mobile / 98 desktop. p50 LCP: 2,532.04 ms mobile / 1,089.16 ms desktop. Full p50/p75 table, asset cache observations and limitations are in `docs/development-plans/U3.4-phase-0-feasibility-report.md`.
+- Lighthouse emitted a few non-fatal Chrome DOM-path diagnostic messages during anchor collection; reports completed and no retry was required.
+- Capture scope is the public landing-page load, not signed-in feature workflows. Feature-specific performance tests remain phase-scoped.
+
+**Phase 0 is CLOSED.** All Phase 0 exit criteria are satisfied and Phase 1 can begin. Privacy/legal counsel and publication of Terms/Privacy Notice remain pre-Phase 5/release gates. Controlled Staging proofs for the two rare achievement success paths remain assigned to the relevant implementation phase. No app source, Production/Staging database, configuration or deployment was modified.
