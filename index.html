@@ -1052,6 +1052,10 @@
       #modalBackdrop.closing .modal{animation-duration:.12s}
     }
 
+  
+    /* U3.4 global backdrop — subdued blue-to-purple gradient behind every section. */
+    body{background:radial-gradient(ellipse at 12% 0%,rgba(52,83,132,.18),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(91,61,119,.14),transparent 34%),linear-gradient(132deg,#101a29 0%,#141a2a 52%,#1b1729 100%);background-attachment:fixed}
+
   </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -2271,8 +2275,8 @@
       chineseCategoryButtons.forEach(item => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
       currentPage = 1; render(); updateDictionaryFilterSummary();
     }));
-    previousPage.addEventListener("click", () => { if (currentPage > 1) { currentPage--; render(); window.scrollTo({top: 0, behavior: "smooth"}); } });
-    nextPage.addEventListener("click", () => { const pageCount = Math.max(1, Math.ceil(filteredWords().length / pageSize)); if (currentPage < pageCount) { currentPage++; render(); window.scrollTo({top: 0, behavior: "smooth"}); } });
+    previousPage.addEventListener("click", () => { if (currentPage > 1) { currentPage--; render(); document.getElementById("search")?.scrollIntoView({behavior:"smooth",block:"center"}); } });
+    nextPage.addEventListener("click", () => { const pageCount = Math.max(1, Math.ceil(filteredWords().length / pageSize)); if (currentPage < pageCount) { currentPage++; render(); document.getElementById("search")?.scrollIntoView({behavior:"smooth",block:"center"}); } });
     savedFilter.addEventListener("click", () => {
       onlySaved = !onlySaved;
       currentPage = 1;
