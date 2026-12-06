@@ -20,6 +20,7 @@ async function prepareLessonsShell(page) {
   await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
 }
 
 test("Lessons help tips are relocated below the hero and remain available while signed out",async({page})=>{
