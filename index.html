@@ -1199,35 +1199,59 @@
     #modalBackdrop .definition-sense { color:#fff !important;background:rgba(21,32,55,.52) !important; }
 
   
-    /* Dictionary filters: four compact, aligned pill controls in one row. */
-    .dictionary-filter-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:9px;width:100%;margin:4px 0 18px}
-    #dictionaryFilterColumn{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:8px;width:100%;min-width:0}
-    #dictionaryFilterColumn:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}
-    #dictionaryFilterColumn>.sd-language-control,#dictionaryFilterColumn>.dictionary-filter-select,#dictionaryFilterColumn>#savedFilter{grid-row:1;min-width:0;width:100%}
-    #dictionaryFilterColumn .sd-language-trigger,#dictionaryFilterColumn #savedFilter{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    #dictionaryFilterColumn .sd-language-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-    #dictionaryFiltersContent,#dictionaryFilterColumn{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-    #dictionaryFilterColumn>*{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-    #dictionaryFilterColumn .sd-language-trigger,#dictionaryFilterColumn #savedFilter{box-sizing:border-box;max-width:100%}
-    .dictionary-filter-pills:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
-    .dictionary-filter-pills>*{width:100%;min-width:0}
-    .dictionary-filter-pills .dictionary-filter-select[hidden]{display:none!important}
-    .dictionary-filter-pills .sd-language-control{position:relative;display:block;min-width:0;width:100%}
+    /* U3.4 owner-approved Dictionary filter pills: one compact horizontal row. */
+    .dictionary-filter-pills,#dictionaryFilterColumn{
+      display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:8px;
+      width:100%;max-width:100%;min-width:0;margin:4px 0 18px;box-sizing:border-box;
+      overflow-x:auto;overflow-y:visible;scrollbar-width:none;overscroll-behavior-x:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    .dictionary-filter-pills::-webkit-scrollbar,#dictionaryFilterColumn::-webkit-scrollbar{display:none}
+    #dictionaryFilterColumn>*{
+      display:block;flex:0 0 auto;width:auto;min-width:0;max-width:none;box-sizing:border-box;
+    }
+    #dictionaryFilterColumn .dictionary-filter-select[hidden]{display:none!important}
+    .dictionary-filter-pills .sd-language-control{position:relative;min-width:0;width:auto}
     .dictionary-filter-pills .sd-language-caption{display:none!important}
-    .dictionary-filter-pills .sd-language-trigger{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #9bbce8;border-radius:999px;background:linear-gradient(135deg,#7fb2e3 0%,#637fb8 55%,#7a5b9c 100%);color:#fff;font-size:.86rem;font-weight:800;line-height:1.15;text-align:center;white-space:normal;box-shadow:0 3px 0 #101c35,0 7px 14px #0003,inset 0 1px #ffffff22}
+    #dictionaryFilterColumn [data-control-for="dictionaryTopicSelect"]{flex-basis:90px}
+    #dictionaryFilterColumn [data-control-for="dictionaryCategorySelect"]{flex-basis:122px}
+    #dictionaryFilterColumn [data-control-for="dictionaryAlphabetSelect"]{flex-basis:104px}
+    #dictionaryFilterColumn #savedFilter{flex:0 0 112px}
+    .dictionary-filter-pills .sd-language-trigger{
+      display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-width:0;min-height:44px;
+      padding:8px 10px;border:1px solid #9bbce8;border-radius:999px;
+      background:linear-gradient(135deg,#7fb2e3 0%,#637fb8 55%,#7a5b9c 100%);
+      color:#fff;font-size:.82rem;font-weight:800;line-height:1.15;text-align:center;white-space:nowrap;
+      box-shadow:0 3px 0 #101c35,0 7px 14px #0003,inset 0 1px #ffffff22;
+    }
     .dictionary-filter-pills .sd-language-trigger:hover:not(:disabled){filter:brightness(1.1);border-color:#d7e7ff}
-    .dictionary-filter-pills .sd-language-value{min-width:0;overflow-wrap:anywhere}
-    .dictionary-filter-pills .sd-language-caret{flex:0 0 auto;color:#e5eeff;font-size:.78rem}
-    .dictionary-filter-pills .sd-language-listbox{top:calc(100% + 7px);left:0;width:max(100%,220px);max-width:min(320px,calc(100vw - 32px));max-height:min(55vh,320px);border-color:#8ca8d5;background:linear-gradient(145deg,#31577f 0%,#3b4f80 54%,#514274 100%);box-shadow:0 18px 34px #0008}
+    .dictionary-filter-pills .sd-language-value{min-width:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+    .dictionary-filter-pills .sd-language-caret{flex:0 0 auto;color:#e5eeff;font-size:.72rem}
+    .dictionary-filter-pills .sd-language-listbox{
+      top:calc(100% + 7px);left:0;width:max(100%,220px);max-width:min(320px,calc(100vw - 32px));
+      max-height:min(55vh,320px);border-color:#8ca8d5;
+      background:linear-gradient(145deg,#31577f 0%,#3b4f80 54%,#514274 100%);box-shadow:0 18px 34px #0008;
+    }
     .dictionary-filter-pills .sd-language-option{min-height:42px;color:#f4f7ff}
     .dictionary-filter-pills .sd-language-option[aria-selected="true"]{border-color:#c1d5f4;background:linear-gradient(135deg,#76a9dc,#657db7 58%,#7b5c9d);color:#fff}
-    #dictionaryPage .dictionary-saved-filter{min-width:0!important}
-    .dictionary-saved-filter{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;padding:8px 10px;text-align:center;white-space:normal;line-height:1.15;border:1px solid #9bbce8!important;border-radius:999px!important;background:linear-gradient(135deg,#7fb2e3 0%,#637fb8 55%,#7a5b9c 100%)!important;color:#fff!important;font-size:.86rem;font-weight:800;box-shadow:0 3px 0 #101c35,0 7px 14px #0003!important}
+    #dictionaryPage .dictionary-saved-filter{
+      display:flex;align-items:center;justify-content:center;flex:0 0 112px;width:112px;min-width:112px;
+      min-height:44px;padding:8px 10px;text-align:center;white-space:nowrap;line-height:1.15;
+      border:1px solid #9bbce8!important;border-radius:999px!important;
+      background:linear-gradient(135deg,#7fb2e3 0%,#637fb8 55%,#7a5b9c 100%)!important;
+      color:#fff!important;font-size:.82rem;font-weight:800;box-shadow:0 3px 0 #101c35,0 7px 14px #0003!important;
+    }
     .dictionary-saved-filter[aria-pressed="true"]{border-color:#e0eaff!important;background:linear-gradient(135deg,#9ac4ed 0%,#728bc4 55%,#8a6cae 100%)!important}
     .dictionary-legacy-filter-sources{display:none!important}
-    @media(max-width:650px){#dictionaryFilterColumn{gap:5px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{min-height:42px;padding:6px 3px;font-size:.67rem}.dictionary-filter-pills .sd-language-caret{font-size:.62rem}.dictionary-filter-pills .sd-language-value{letter-spacing:-.02em}}
-    @media(max-width:360px){#dictionaryFilterColumn{gap:4px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{font-size:.61rem;padding:5px 2px}.dictionary-filter-pills .sd-language-caret{font-size:.58rem}}
+    @media(max-width:650px){
+      #dictionaryFilterColumn{gap:7px;padding-bottom:3px}
+      #dictionaryFilterColumn [data-control-for="dictionaryTopicSelect"]{flex-basis:82px}
+      #dictionaryFilterColumn [data-control-for="dictionaryCategorySelect"]{flex-basis:116px}
+      #dictionaryFilterColumn [data-control-for="dictionaryAlphabetSelect"]{flex-basis:98px}
+      #dictionaryFilterColumn #savedFilter{flex-basis:104px;width:104px;min-width:104px}
+      .dictionary-filter-pills .sd-language-trigger,#dictionaryPage .dictionary-saved-filter{min-height:42px;padding:6px 8px;font-size:.74rem}
+      .dictionary-filter-pills .sd-language-caret{font-size:.64rem}
+    }
 
 </style>
   
@@ -1628,7 +1652,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p72"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p73"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
