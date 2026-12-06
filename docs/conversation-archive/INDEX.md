@@ -2,7 +2,7 @@
 
 ## 2026-12-06
 
-- [U3.4 Phase 0 baseline and feasibility audit](2026-12-06-u3-4-phase-0-baseline-audit.md) — repository architecture, Production/Staging schema, achievement evidence matrix, avatar feasibility, PDPA/privacy review, performance blocker and phase gates.
+- [U3.4 Phase 0 baseline and feasibility audit](2026-12-06-u3-4-phase-0-baseline-audit.md) — repository architecture, Production/Staging schema, achievement evidence matrix, avatar feasibility, PDPA/privacy review, completed 12+12 Production Lighthouse baseline and Phase 0 closure/Phase 1 readiness.
 
 - [U3.4 development plan finalized](2026-12-06-u3-4-development-plan-finalized.md) — phase sequence, acceptance gates, all 20 achievements, analytics/data/privacy requirements and release controls.
 
