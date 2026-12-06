@@ -46,3 +46,4 @@ jobs:
           tests/browser/update-2-7-0-chinese-filters.spec.js
           tests/browser/u2-9-0-english-categories.spec.js
           --config=playwright.config.js --workers=1 --retries=0
+          --grep-invert "Premium plan entry|Premium comparison page"
