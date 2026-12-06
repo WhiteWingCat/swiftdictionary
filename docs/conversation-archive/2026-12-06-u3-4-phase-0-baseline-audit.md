@@ -35,3 +35,10 @@ The detailed evidence, table inventories, achievement source matrix, legal/priva
 ## Change boundary
 
 Read-only investigation only. No application code, database schema/data, migrations, staging configuration, Production configuration or deployment changed.
+
+
+### Follow-up performance artifact inspection
+
+The latest available Lighthouse artifact was downloaded and parsed: 12 mobile and 12 desktop reports. It belongs to workflow run #602, source commit `82a6277f89c217e21791e81a4ef1b198b6c5bcf3`, and its HTML identifies the retired revision `u3.2-phase5-cache-mem-validation-03`. Its p50 scores were 95 mobile / 99 desktop, with mobile LCP p50 2,687 ms and desktop LCP p50 900 ms. These are historical U3.2-preview values, not current Production measurements.
+
+The workflow hardcodes the retired U3.2 preview URL and revision, so re-running it unchanged would not produce a valid U3.3.2 baseline. The analysis container has Chromium but cannot resolve the public Pages hostname; no live-site browser measurement can be captured from this environment. A current-commit-aware workflow/manual capture is required. Phase 0 remains open.
