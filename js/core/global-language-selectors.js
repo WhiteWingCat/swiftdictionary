@@ -1,0 +1,195 @@
+(() => {
+  "use strict";
+
+  const SELECTOR_IDS = ["courseSelect", "translationSelect"];
+  const controls = new Map();
+  let outsideListenerInstalled = false;
+
+  function closeControl(control, restoreFocus = false) {
+    if (!control || control.listbox.hidden) return;
+    control.listbox.hidden = true;
+    control.wrapper.classList.remove("is-open");
+    control.trigger.setAttribute("aria-expanded", "false");
+    if (restoreFocus) control.trigger.focus();
+  }
+
+  function closeAll(except = null) {
+    for (const control of controls.values()) {
+      if (control !== except) closeControl(control);
+    }
+  }
+
+  function focusOption(control, index) {
+    const options = [...control.listbox.querySelectorAll('[role="option"]:not(:disabled)')];
+    if (!options.length) return;
+    const next = Math.max(0, Math.min(options.length - 1, index));
+    options[next].focus();
+  }
+
+  function chooseOption(control, option) {
+    if (!option || option.disabled) return;
+    control.select.value = option.value;
+    control.select.dispatchEvent(new Event("change", { bubbles: true }));
+    syncControl(control);
+    closeControl(control, true);
+  }
+
+  function openControl(control, direction = 1) {
+    if (!control || control.trigger.disabled) return;
+    closeAll(control);
+    control.listbox.hidden = false;
+    control.wrapper.classList.add("is-open");
+    control.trigger.setAttribute("aria-expanded", "true");
+    const options = [...control.listbox.querySelectorAll('[role="option"]:not(:disabled)')];
+    const selectedIndex = options.findIndex(option => option.dataset.value === control.select.value);
+    const target = selectedIndex >= 0 ? selectedIndex : (direction < 0 ? options.length - 1 : 0);
+    focusOption(control, target);
+  }
+
+  function renderOptions(control) {
+    const focusedValue = control.listbox.contains(document.activeElement)
+      ? document.activeElement.dataset.value
+      : null;
+    control.listbox.replaceChildren();
+    [...control.select.options].forEach(option => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "sd-language-option";
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(option.value === control.select.value));
+      item.dataset.value = option.value;
+      item.textContent = option.textContent.trim();
+      item.disabled = option.disabled;
+      item.tabIndex = -1;
+      item.addEventListener("click", () => chooseOption(control, option));
+      item.addEventListener("keydown", event => {
+        const available = [...control.listbox.querySelectorAll('[role="option"]:not(:disabled)')];
+        const index = available.indexOf(item);
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          focusOption(control, index + (event.key === "ArrowDown" ? 1 : -1));
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          focusOption(control, event.key === "Home" ? 0 : available.length - 1);
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          chooseOption(control, option);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeControl(control, true);
+        } else if (event.key === "Tab") {
+          closeControl(control);
+        }
+      });
+      control.listbox.append(item);
+    });
+    if (!control.listbox.hidden && focusedValue) {
+      const index = [...control.listbox.querySelectorAll('[role="option"]')]
+        .findIndex(option => option.dataset.value === focusedValue);
+      if (index >= 0) focusOption(control, index);
+    }
+  }
+
+  function syncControl(control) {
+    const selected = control.select.selectedOptions?.[0]
+      || [...control.select.options].find(option => option.value === control.select.value);
+    control.value.textContent = selected?.textContent?.trim() || "Select";
+    control.trigger.disabled = control.select.disabled || control.select.options.length === 0;
+    control.trigger.setAttribute("aria-label", control.select.getAttribute("aria-label") || "Select language");
+    renderOptions(control);
+  }
+
+  function enhance(select) {
+    if (!select || controls.has(select.id)) return;
+    const label = select.closest("label");
+    if (!label) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = label.className + " sd-language-control";
+    wrapper.dataset.controlFor = select.id;
+
+    const icon = label.querySelector(".course-control-icon");
+    if (icon) wrapper.append(icon);
+    label.replaceWith(wrapper);
+    wrapper.append(select);
+
+    select.classList.add("sd-select-bridge");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "sd-language-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", select.id + "Options");
+    const value = document.createElement("span");
+    value.className = "sd-language-value";
+    const caret = document.createElement("span");
+    caret.className = "sd-language-caret";
+    caret.setAttribute("aria-hidden", "true");
+    caret.textContent = "▾";
+    trigger.append(value, caret);
+
+    const listbox = document.createElement("div");
+    listbox.id = select.id + "Options";
+    listbox.className = "sd-language-listbox";
+    listbox.setAttribute("role", "listbox");
+    listbox.setAttribute("aria-label", select.getAttribute("aria-label") || "Select language");
+    listbox.hidden = true;
+    wrapper.append(trigger, listbox);
+
+    const control = { select, wrapper, trigger, value, listbox };
+    controls.set(select.id, control);
+
+    trigger.addEventListener("click", () => {
+      if (listbox.hidden) openControl(control);
+      else closeControl(control);
+    });
+    trigger.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openControl(control, event.key === "ArrowDown" ? 1 : -1);
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (listbox.hidden) openControl(control);
+        else closeControl(control);
+      } else if (event.key === "Escape") {
+        closeControl(control);
+      }
+    });
+    select.addEventListener("change", () => syncControl(control));
+
+    if (typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver(() => syncControl(control));
+      observer.observe(select, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "label", "title"] });
+    }
+    syncControl(control);
+  }
+
+  function sync() {
+    for (const control of controls.values()) syncControl(control);
+  }
+
+  function init() {
+    SELECTOR_IDS.forEach(id => enhance(document.getElementById(id)));
+    if (!outsideListenerInstalled) {
+      document.addEventListener("pointerdown", event => {
+        for (const control of controls.values()) {
+          if (!control.wrapper.contains(event.target)) closeControl(control);
+        }
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeAll();
+      });
+      outsideListenerInstalled = true;
+    }
+  }
+
+  window.SwiftGlobalSelectors = Object.freeze({ sync, refresh: sync });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
