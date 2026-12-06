@@ -159,6 +159,13 @@ function lessonTopicKey(x){
       return (isChineseCourse() || isMalayCourse()) ? (x.topic_id || "") : lessonField(x,"topic");
     }
     function renderLessons(){
+      const helpTip=el("dailyLearningPage")?.querySelector('[data-learning-help="lessons"]');
+      if(helpTip){
+        const helpLabel=course==="ms"?"Bantuan & petua":translationLanguage==="zh"?"帮助与提示":"Help & tips";
+        helpTip.textContent=helpLabel;
+        helpTip.setAttribute("aria-label",helpLabel+" — Lessons introduction and FAQs");
+        helpTip.title=helpLabel;
+      }
       const lessonsIntro=document.querySelector("#lessonsPage .learning-banner .page-intro");
       if(lessonsIntro){if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.";else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice."; }
       const topic=el("lessonTopicFilter");
@@ -475,15 +482,16 @@ async function loadLessonAllowance(){
         const card=el("lessonAllowance"),note=el("lessonAllowanceNote"),count=el("lessonAllowanceCount");
         card.classList.remove("warning","exhausted");
         const state={known:false,unlimited:false,remaining:null,limit:null,timezone:"UTC"};
+        const setCount=(value,label)=>{count.textContent=value;count.setAttribute("aria-label",label);};
         ls.allowanceKnown=false;ls.allowanceUnlimited=false;ls.allowanceRemaining=null;ls.allowanceLimit=null;
-        if(!currentUser||!supabaseClient){note.textContent="Sign in to view your daily lesson completions.";count.textContent="—";return state;}
-        note.textContent="Checking your daily allowance…";count.textContent="…";
+        if(!currentUser||!supabaseClient){note.textContent="Sign in to view your daily lesson completions.";setCount("—","Sign in to view your daily lesson allowance.");return state;}
+        note.textContent="Checking your daily allowance…";setCount("…","Checking your daily lesson allowance.");
         try{
           const exemption=await supabaseClient.rpc("is_personal_learning_test_access");
           if(exemption.error)throw exemption.error;
           if(exemption.data===true){
             Object.assign(state,{known:true,unlimited:true,remaining:Infinity});
-            count.textContent="Unlimited";
+            setCount("Unlimited","Unlimited daily lesson completions for this account.");
             note.textContent="Personal testing access · Daily lesson limits are disabled for this account only. Activity is still recorded.";
             Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:true,allowanceRemaining:Infinity,allowanceLimit:null});
             return state;
@@ -509,16 +517,16 @@ async function loadLessonAllowance(){
           const max=Number(limitResult.data.daily_limit),used=Number(usedRow.used_count),remaining=Math.max(0,max-used);
           Object.assign(state,{known:true,remaining,limit:max,timezone:tz});
           Object.assign(ls,{allowanceKnown:true,allowanceUnlimited:false,allowanceRemaining:remaining,allowanceLimit:max});
-          count.textContent=remaining+" / "+max;
-          note.textContent=remaining===0?"Daily completion limit reached. Resets at midnight ("+tz+"). Completed lessons remain free to review."
-            :remaining===1?"Only one lesson completion remains today. Resets at midnight ("+tz+")."
-            :"Lesson completions remaining today · Resets at midnight ("+tz+").";
+          setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.");
+          note.textContent=remaining===0?"0 of "+max+" lesson completions remaining today. Resets at midnight ("+tz+"). Completed lessons remain free to review."
+            :remaining===1?"1 of "+max+" lesson completions remaining today. Resets at midnight ("+tz+")."
+            :remaining+" of "+max+" lesson completions remaining today. Resets at midnight ("+tz+").";
           if(p.data?.allowance_timezone&&Date.parse(p.data.allowance_timezone_until||"")>Date.now())note.textContent+=" Your preferred timezone ("+p.data.timezone+") takes effect after this allowance day ends.";
           if(!remaining)card.classList.add("exhausted");else if(remaining===1)card.classList.add("warning");
           return state;
         }catch(error){
           note.textContent="Allowance unavailable. Please refresh or try again.";
-          count.textContent="—";card.classList.add("warning");
+          setCount("—","Daily lesson allowance unavailable.");card.classList.add("warning");
           return state;
         }
       }
