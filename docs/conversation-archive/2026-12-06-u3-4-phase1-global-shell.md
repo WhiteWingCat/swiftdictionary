@@ -109,3 +109,17 @@ The `Workers Builds: swiftdictionary-testing` check concluded failure. This inte
 - Keep Phase 2 Dictionary and later page redesigns out of this batch.
 
 **Phase 1 is still in progress.** This archive records the first verified implementation batch, not Phase 1 completion.
+
+
+## 8. Follow-up — Preferences language selectors and current-head verification
+
+The shared selector component was extended to the two Dashboard Preferences language fields, so all four course/translation selectors now use the same custom control rather than leaving native language dropdowns in Preferences.
+
+- Preference labels are preserved as visible captions and exposed as accessible names on the custom combobox buttons.
+- Preference controls remain compatible with existing values and change listeners; programmatic preference hydration and translation refresh call the shared sync path.
+- Added Playwright coverage that opens Preferences, selects the Chinese–Chinese same-language pair and verifies both displayed values.
+- Latest feature head: `558c797eba5beaaf3f0031257239d44ac12e9555`.
+- Latest focused workflow: https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47619319173 — passed 3/3 tests (job #145986591674).
+- Current-head Cloudflare Pages preview: https://u3-4-phase1-global-shell.swiftdictionary.pages.dev/ — Pages check succeeded.
+- Additional current-head checks passed: English dictionary QA #47619319280; Chinese dictionary/Lessons plus U2.7 allowance #47619319274; U2.6 ACL #47619319288; Cloudflare build routing #47619319195.
+- PR #34 remains open and unmerged. No Production/Staging database changes or Production deployment were made.
