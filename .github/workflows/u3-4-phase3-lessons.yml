@@ -62,9 +62,9 @@ jobs:
           (
             cd "$temp_dir"
             CF_PAGES=1 CF_PAGES_BRANCH=u3.4-development bash build.sh
-            grep -q 'feature-loader.js?v=3.2.1-p72' index.html
-            grep -q 'daily-learning.js?v=3.4.0-p13' js/core/feature-loader.js
-            grep -q 'lessons-ui.css?v=3.4.0-p13' js/core/feature-loader.js
+            grep -q 'feature-loader.js?v=3.2.1-p73' index.html
+            grep -q 'daily-learning.js?v=3.4.0-p14' js/core/feature-loader.js
+            grep -q 'lessons-ui.css?v=3.4.0-p14' js/core/feature-loader.js
           )
       - name: Install focused browser test dependencies
         run: |
