@@ -42,7 +42,8 @@ test("Global course and translation selectors are custom, keyboard accessible an
   const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
   const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
   await expect(courseTrigger).toContainText("English");
-  await expect(translationTrigger).toContainText("English");
+  const initialTranslationLabel = await page.locator("#translationSelect").evaluate(select => select.selectedOptions[0]?.textContent.trim());
+  await expect(translationTrigger).toContainText(initialTranslationLabel);
   await expect(page.locator("#courseSelect")).toHaveAttribute("aria-hidden", "true");
   await expect(page.locator("#translationSelect")).toHaveAttribute("aria-hidden", "true");
   await expect(page.locator("#courseSelect")).toHaveCSS("clip-path", "inset(50%)");
@@ -72,12 +73,15 @@ test("Global course and translation selectors are custom, keyboard accessible an
 test("Malay course disables Malay as its own translation in the custom selector", async ({ page }) => {
   await preparePublicShell(page);
   const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
+  const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
+  await translationTrigger.click();
+  await page.locator('#translationSelectOptions [role="option"][data-value="en"]').click();
   await courseTrigger.click();
   await page.locator('#courseSelectOptions [role="option"][data-value="ms"]').click();
   await expect(page.locator("#courseSelect")).toHaveValue("ms");
   await expect(page.locator('#translationSelectOptions [role="option"][data-value="ms"]')).toBeDisabled();
   await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(page.locator('[data-control-for="translationSelect"] .sd-language-trigger')).toContainText("English");
+  await expect(translationTrigger).toContainText("English");
 });
 
 test("Responsive shared shell keeps selectors, Premium and account actions reachable", async ({ page }) => {
