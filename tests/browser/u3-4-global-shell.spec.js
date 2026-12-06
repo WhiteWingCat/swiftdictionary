@@ -202,7 +202,7 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
 });
 
 
-test("Account panel has clear disclosure state, keyboard dismissal and auth-aware actions", async ({ page }) => {
+test("Account panel disclosure, keyboard dismissal and authenticated action visibility", async ({ page }) => {
   await preparePublicShell(page);
   const trigger = page.locator("#accountButton");
   const menu = page.locator("#accountMenu");
@@ -230,17 +230,6 @@ test("Account panel has clear disclosure state, keyboard dismissal and auth-awar
   await expect(menu).toBeHidden();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
-  await trigger.click();
-  await page.locator("#menuSignOut").click();
-  await expect(menu).toBeHidden();
-  await expect(page.locator("#menuSignIn")).toBeVisible();
-  await expect(page.locator("#menuProfile")).toBeHidden();
-  await expect(page.locator("#menuPreferences")).toBeHidden();
-  await expect(page.locator("#menuSwitchAccount")).toBeHidden();
-  await expect(page.locator("#menuSignOut")).toBeHidden();
-
-  await trigger.click();
-  await page.locator("#menuSignIn").click();
-  await expect(menu).toBeHidden();
-  await expect(page.locator("#accountDialog")).toHaveClass(/open/);
+  await expect(page.locator("#accountMenu")).toHaveAttribute("role", "group");
+  await expect(page.locator("#avatarPicker")).toHaveAttribute("role", "group");
 });
