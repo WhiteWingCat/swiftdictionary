@@ -137,7 +137,6 @@ test("mobile dictionary filters open as an accessible sheet and apply without cl
 test("clear all resets search, alphabet, saved-word and category filters together", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#search").fill("ab");
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Verbs");
   await chooseDictionaryOption(page,"dictionaryAlphabetSelect","A");
@@ -190,7 +189,6 @@ test("word detail navigation follows the filtered results and stops at both boun
 test("applied dictionary filters remain intact when opening and closing word details", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#search").fill("ability");
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
   await page.locator("#applyDictionaryFilters").click();
