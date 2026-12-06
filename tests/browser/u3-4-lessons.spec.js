@@ -66,6 +66,16 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic");
   await expect(topic).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
+  await expect(panel.locator(".daily-activity-allowance-track")).toHaveCount(0);
+  await expect(topic.locator(".daily-activity-tab-indicator")).toHaveCount(0);
+  const activitySizing=await panel.evaluate(node=>{
+    const heading=node.querySelector(".daily-activity-heading"),cards=node.querySelector(".daily-activity-cards"),tab=document.querySelector("#dailyTab-daily_topic");
+    return {headingPadding:getComputedStyle(heading).padding,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
+  });
+  expect(activitySizing.cardColumns,"Daily activity cards must return to the original single-column layout").toBe(1);
+  expect(activitySizing.headingPadding,"Daily activity heading must not add a second framed panel").toBe("0px");
+  if(activitySizing.cardPadding)expect(activitySizing.cardPadding).toBe("16px");
+  expect(activitySizing.tabHeight).toBeLessThanOrEqual(50);
   await page.keyboard.press("Enter");
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(panel).toBeHidden();
@@ -101,6 +111,14 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
   expect(layout.helpLeft).toBeGreaterThanOrEqual(0);
   expect(layout.helpRight).toBeLessThanOrEqual(layout.viewport);
   expect(layout.tabsWidth).toBeGreaterThan(layout.tabWidth*1.8);
+});
+
+test("Dictionary banner uses a general heading and description",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage .hero-banner h1")).toHaveText("Dictionary");
+  await expect(page.locator("#dictionaryPage .hero-banner .eyebrow")).toHaveText("WORD EXPLORER");
+  await expect(page.locator("#dictionaryPage .hero-banner p")).toHaveText("Explore words, discover meanings and examples, and build your vocabulary.");
 });
 
 test("Dictionary filters render as a horizontal pill row across English, Malay and Chinese",async({page})=>{
@@ -191,7 +209,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p7"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p8"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
