@@ -186,7 +186,6 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   await prepareLessonsShell(page);
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
-  await page.locator("#openDictionaryFilters").click();
   const column=page.locator("#dictionaryFilterColumn");
   await expect(column).toBeVisible();
   await expect(column.locator("#savedFilter")).toBeVisible();
@@ -215,15 +214,19 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
   await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-value')).toHaveText("Alphabet");
   await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
+  await expect(page.locator("#openDictionaryFilters")).toBeHidden();
   await page.setViewportSize({width:390,height:844});
+  await expect(page.locator("#dictionaryFiltersPanel")).toBeHidden();
+  await page.locator("#openDictionaryFilters").click();
+  await expect(page.locator("#dictionaryFiltersPanel")).toBeVisible();
   const mobilePillLayout=await column.evaluate(node=>({
     flexWrap:getComputedStyle(node).flexWrap,
     tops:[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top),
     scrollWidth:node.scrollWidth,clientWidth:node.clientWidth
   }));
-  expect(mobilePillLayout.flexWrap).toBe("nowrap");
-  for(const top of mobilePillLayout.tops)expect(Math.abs(top-mobilePillLayout.tops[0])).toBeLessThan(2);
-  expect(mobilePillLayout.scrollWidth).toBeGreaterThanOrEqual(mobilePillLayout.clientWidth);
+  expect(mobilePillLayout.flexWrap).toBe("wrap");
+  expect(new Set(mobilePillLayout.tops.map(top=>Math.round(top))).size).toBeGreaterThan(1);
+  expect(mobilePillLayout.scrollWidth).toBeLessThanOrEqual(mobilePillLayout.clientWidth+1);
   await page.setViewportSize({width:1280,height:800});
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
