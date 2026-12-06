@@ -187,4 +187,13 @@ assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
 assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
 
-console.log("U3.4 Dictionary and Lessons gradient visual contracts passed.");
+
+assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));
+assert(!html.includes('Explore structured lessons at your own pace.'));
+assert(html.includes("What is Daily Learning?") && html.includes("What are Permanent Lessons?"));
+assert(html.includes("每日学习包含哪些活动？") && html.includes("什么是永久课程？"));
+assert(html.includes("Apakah yang terkandung dalam Daily Learning?") && html.includes("Apakah itu Permanent Lessons?"));
+assert(!daily.includes("dailyLearningIntro:") && !daily.includes("dailyLearningAllowanceNote:"));
+assert(!daily.includes("daily-activity-heading-note") && !daily.includes("panelDescription"));
+
+console.log("U3.4 Dictionary and Lessons gradient and Help-tip contracts passed.");
