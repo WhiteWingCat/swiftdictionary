@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const SELECTOR_IDS = ["courseSelect", "translationSelect"];
+  const SELECTOR_IDS = ["courseSelect", "translationSelect", "preferenceLearning", "preferenceTranslation"];
   const controls = new Map();
   let outsideListenerInstalled = false;
 
@@ -95,7 +95,7 @@
       || [...control.select.options].find(option => option.value === control.select.value);
     control.value.textContent = selected?.textContent?.trim() || "Select";
     control.trigger.disabled = control.select.disabled || control.select.options.length === 0;
-    control.trigger.setAttribute("aria-label", control.select.getAttribute("aria-label") || "Select language");
+    control.trigger.setAttribute("aria-label", control.select.getAttribute("aria-label") || captionText || "Select language");
     renderOptions(control);
   }
 
@@ -105,11 +105,25 @@
     if (!label) return;
 
     const wrapper = document.createElement("div");
-    wrapper.className = label.className + " sd-language-control";
+    const captionText = [...label.childNodes]
+      .filter(node => node !== select && node.nodeType === Node.TEXT_NODE)
+      .map(node => node.textContent)
+      .join(" ")
+      .trim();
+    const isPreference = select.id.startsWith("preference");
+    wrapper.className = [label.className, "sd-language-control", isPreference ? "sd-preference-language-control" : ""]
+      .filter(Boolean)
+      .join(" ");
     wrapper.dataset.controlFor = select.id;
 
     const icon = label.querySelector(".course-control-icon");
     if (icon) wrapper.append(icon);
+    else if (captionText) {
+      const caption = document.createElement("span");
+      caption.className = "sd-language-caption";
+      caption.textContent = captionText;
+      wrapper.append(caption);
+    }
     label.replaceWith(wrapper);
     wrapper.append(select);
 
@@ -137,7 +151,7 @@
     listbox.id = select.id + "Options";
     listbox.className = "sd-language-listbox";
     listbox.setAttribute("role", "listbox");
-    listbox.setAttribute("aria-label", select.getAttribute("aria-label") || "Select language");
+    listbox.setAttribute("aria-label", select.getAttribute("aria-label") || captionText || "Select language");
     listbox.hidden = true;
     wrapper.append(trigger, listbox);
 
