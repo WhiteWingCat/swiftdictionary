@@ -42,10 +42,12 @@ test("Dictionary filter pills stay in one horizontal row on desktop and mobile",
   const assertRow=async expected=>{
     const layout=await column.evaluate(node=>{
       const visible=[...node.children].filter(child=>!child.hidden);
-      return {columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,rects:visible.map(child=>{const r=child.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width};})};
+      return {display:getComputedStyle(node).display,flexWrap:getComputedStyle(node).flexWrap,rects:visible.map(child=>{const r=child.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width};}),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
     });
-    expect(layout.columns).toBe(expected);
+    expect(layout.display).toBe("flex");
+    expect(layout.flexWrap).toBe("nowrap");
     expect(layout.rects).toHaveLength(expected);
+    expect(layout.scrollWidth).toBeGreaterThanOrEqual(layout.clientWidth);
     for(const rect of layout.rects)expect(Math.abs(rect.top-layout.rects[0].top)).toBeLessThan(2);
     for(let index=1;index<layout.rects.length;index++)expect(layout.rects[index].left).toBeGreaterThan(layout.rects[index-1].left);
   };
