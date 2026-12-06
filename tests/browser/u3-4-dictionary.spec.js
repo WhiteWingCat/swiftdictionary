@@ -140,7 +140,7 @@ test("Malay dictionary entries remain searchable and detail translations refresh
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("air");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^air$/ })).toHaveCount(1);
-  await page.locator("#wordGrid .word-card").filter({ has: page.locator(".word-name", { hasText: /^air$/ }) }).click();
+  await page.locator('#wordGrid .word-card[aria-label="Learn air"]').click();
   await expect(page.locator("#modalDefinition")).toContainText("Water");
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("水");
