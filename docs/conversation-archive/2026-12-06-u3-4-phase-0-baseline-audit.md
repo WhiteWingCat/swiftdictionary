@@ -75,14 +75,15 @@ No staging test session was created or modified; successful unlock paths remain 
 
 ### Current Production performance capture initiated
 
-Because the old performance workflow is pinned to the retired U3.2 preview, a separate read-only workflow was added on branch chore/u3.4-phase0-performance-baseline and opened as PR #33: https://github.com/WhiteWingCat/swiftdictionary/pull/33.
+Because the old performance workflow was pinned to the retired U3.2 preview, a separate read-only workflow was added on branch `chore/u3.4-phase0-performance-baseline` and opened as PR #33: https://github.com/WhiteWingCat/swiftdictionary/pull/33.
 
-Workflow run #47617440549 has:
-- passed runner/Lighthouse setup;
-- passed exact deployed build verification for u3.3-games-feedback-04 at https://swiftdictionary.pages.dev/;
-- begun collecting 12 mobile and 12 desktop Lighthouse runs.
+Workflow run #47617440549 subsequently completed successfully:
+- exact live build revision `u3.3-games-feedback-04` verified before measurement;
+- 12/12 mobile and 12/12 desktop Lighthouse runs completed;
+- raw artifact #15974038008 downloaded; all 24 reports parsed and inspected;
+- current p50/p75 metrics and cache observations recorded in Section 8.2.
 
-The performance artifact has not completed/been inspected yet. PR #33 changes only a GitHub Actions workflow; it does not modify application code, Supabase, or Production. Do not merge it or claim Phase 0 complete until the run and artifact are verified.
+**Phase 0 is closed.** PR #33 was closed without merging after its one-off measurement completed; its workflow-only change was not added to `main`. It made no application, Supabase or Production deployment changes.
 
 
 ### Current Production performance capture completed — Phase 0 exit gate passed
