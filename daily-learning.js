@@ -1115,14 +1115,47 @@
     const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today","今日剩余"):!isEnabled?dailyUi("Paused in preferences","已在偏好设置中暂停"):!currentUser||!supabaseClient?dailyUi("Sign in to view allowance","登录后查看额度"):dailyUi("Not available on this plan","当前方案暂不可用");
     const allowanceValue=isEnabled&&availableForPlan?Math.max(0,remaining)+" / "+limit:"—";
     const allowanceCount='<aside class="daily-activity-allowance '+(isEnabled&&availableForPlan?allowanceTone:"unavailable")+'" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><div class="daily-activity-allowance-track" aria-hidden="true"><span style="width:'+allowancePercent+'%"></span></div><small>'+esc(allowanceLabel)+'</small></aside>';
-    grid.innerHTML = '<div class="daily-activity-tabs" role="group" aria-label="' + esc(dailyUi("Daily activity sections — select one to expand or collapse","每日活动分区——选择以展开或收起")) + '">' + tabs + '</div><section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="' + type + '" aria-labelledby="dailyTab-' + type + '"' + (dailyTabsCollapsed?" hidden":"") + '><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">' + esc(dailyUi("DAILY ACTIVITY","每日活动")) + '</p><h3>' + esc(panelTitle) + '</h3><p class="daily-activity-heading-note">' + esc(panelDescription) + '</p>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>' + allowanceCount + '</header>' + (isEnabled ? '<div class="daily-activity-cards' + (columns===3?" premium":" free") + '">' + (cards.join("") || '<div class="coming-card"><p>' + esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。")) + "</p></div>") + "</div>" : '<div class="coming-card"><p>' + esc(panelStatus) + "</p></div>") + "</section>";
-    grid.querySelectorAll("[data-daily-tab]").forEach(button => button.addEventListener("click",() => {
-      const nextType=button.dataset.dailyTab;
-      if(nextType===selectedDailyTab) dailyTabsCollapsed=!dailyTabsCollapsed;
-      else { selectedDailyTab=nextType; dailyTabsCollapsed=false; }
-      renderCards();
-      requestAnimationFrame(()=>grid.querySelector('[data-daily-tab="'+nextType+'"]')?.focus({preventScroll:true}));
-    }));
+
+    const tabsContainer=grid.querySelector(".daily-activity-tabs");
+    if(!tabsContainer){
+      grid.insertAdjacentHTML("afterbegin",'<div class="daily-activity-tabs" role="group" aria-label="'+esc(dailyUi("Daily activity sections — select one to expand or collapse","每日活动分区——选择以展开或收起"))+'">'+tabs+'</div>');
+    }else{
+      allTypes.forEach(tabType=>{
+        const button=tabsContainer.querySelector('[data-daily-tab="'+tabType+'"]');
+        if(!button)return;
+        const active=tabType===type,expanded=active&&!dailyTabsCollapsed,enabled=preferences[tabType+"_enabled"]!==false,tabMeta=activityMeta[tabType];
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-expanded",String(expanded));
+        const label=button.querySelector(".daily-activity-tab-label");
+        if(label){
+          label.textContent=translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title;
+          if(!enabled){
+            const paused=document.createElement("span");
+            paused.className="daily-tab-paused";
+            paused.textContent=dailyUi("Paused","已暂停");
+            label.append(paused);
+          }
+        }
+        const indicator=button.querySelector(".daily-activity-tab-indicator");
+        if(indicator)indicator.textContent=expanded?"−":"+";
+      });
+    }
+    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3><p class="daily-activity-heading-note">'+esc(panelDescription)+'</p>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards'+(columns===3?" premium":" free")+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
+    const existingPanel=grid.querySelector("#dailyActivityPanel");
+    if(existingPanel)existingPanel.outerHTML=panelMarkup;
+    else grid.insertAdjacentHTML("beforeend",panelMarkup);
+
+    if(!grid.dataset.dailyTabsBound){
+      grid.addEventListener("click",event=>{
+        const button=event.target.closest("[data-daily-tab]");
+        if(!button||!grid.contains(button))return;
+        const nextType=button.dataset.dailyTab;
+        if(nextType===selectedDailyTab)dailyTabsCollapsed=!dailyTabsCollapsed;
+        else{selectedDailyTab=nextType;dailyTabsCollapsed=false;}
+        renderCards();
+      });
+      grid.dataset.dailyTabsBound="true";
+    }
     grid.querySelectorAll("[data-start-daily]").forEach(button => button.addEventListener("click",() => {
       const entry=contentByKey.get(button.dataset.startDaily+"|"+button.dataset.contentId)||null;
       startDailyActivity(button.dataset.startDaily,button.dataset.discoveryIndex===undefined?0:Number(button.dataset.discoveryIndex),entry?.content||null,button,entry?.session||null);
