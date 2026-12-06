@@ -59,6 +59,11 @@ test("mobile dictionary filters open as an accessible sheet and apply without cl
   expect(geometry.position).toBe("fixed");
   expect(geometry.left).toBeGreaterThanOrEqual(0);
   expect(geometry.right).toBeLessThanOrEqual(390);
+  const filterOverflowDiagnostic=await panel.evaluate(node=>{
+    const describe=el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {id:el.id,className:el.className,rect:{left:r.left,right:r.right,width:r.width},clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,width:s.width,minWidth:s.minWidth,maxWidth:s.maxWidth,boxSizing:s.boxSizing,overflowX:s.overflowX,display:s.display};};
+    return {panel:describe(node),children:[...node.children].map(describe),content:describe(node.querySelector("#dictionaryFiltersContent")),pills:describe(node.querySelector("#dictionaryFilterColumn")),pillsChildren:[...node.querySelectorAll("#dictionaryFilterColumn > *")].map(describe)};
+  });
+  console.log("FILTER_SHEET_DIAGNOSTIC "+JSON.stringify(filterOverflowDiagnostic));
   expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 2);
 
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
