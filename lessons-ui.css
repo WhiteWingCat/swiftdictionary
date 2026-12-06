@@ -1005,3 +1005,19 @@
   #lessonsPage button,#lessonDetailPage button,#dailyActivityReader button,
   #learningIntroBackdrop[data-learning-intro-page="lessons"] button{transition:none!important}
 }
+
+
+#lessonsPage #lessonAllowanceCount{
+  border-color:#a4c2e8!important;
+  background:linear-gradient(135deg,#315f94 0%,#294d7e 55%,#142846 100%)!important;
+  color:#fff!important;box-shadow:0 4px 0 #10233d,0 7px 14px #0003!important;
+}
+#lessonsPage .daily-preferences-card .daily-preference{
+  border-color:#82a8d5!important;
+  background:linear-gradient(135deg,#37699f 0%,#294d7e 55%,#172f51 100%)!important;
+  color:#f6f9ff!important;
+}
+#lessonsPage .daily-preferences-card .daily-preference:has(input:checked){
+  border-color:#d4e5fb!important;
+  background:linear-gradient(135deg,#659ed1 0%,#315987 60%,#1b365d 100%)!important;
+}
