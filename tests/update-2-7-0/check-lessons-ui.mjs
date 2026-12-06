@@ -35,8 +35,8 @@ assert(css.includes("overflow:hidden")); assert(css.includes("min-inline-size:0"
 assert(css.includes("color:#d9e6fb!important")); assert(css.includes("color:#d5e0f0!important"));
 assert(css.includes("prefers-reduced-motion:reduce")); assert(daily.includes("data-activity-theme="));
 assert(daily.includes('reader.classList.add("closing")')); assert(daily.includes("document.body.appendChild(reader)")); assert(daily.includes("daily-activity-allowance-track"));
-assert(daily.includes("dailyUi(meta.description,meta.descriptionZh)"));
-assert(!daily.includes("const resetMessage =") && daily.includes("const panelDescription =")); assert(workflow.includes("check-lessons-ui.mjs"));
+assert(!daily.includes("dailyUi(meta.description,meta.descriptionZh)"));
+assert(!daily.includes("const resetMessage =") && !daily.includes("const panelDescription =")); assert(workflow.includes("check-lessons-ui.mjs"));
 assert(lessonsRuntime.includes("lessonExpandableGroup")); assert(lessonsRuntime.includes("data-lesson-list-toggle")); assert(lessonsRuntime.includes("lesson-question-title")); assert(lessonsRuntime.includes("lesson-answer-options")); assert(css.includes(".lesson-expandable-item[hidden]")); assert(css.includes(".lesson-question-title")); assert(css.includes(".lesson-answer-options.compact"));
 const chineseLessonsSource=fs.readFileSync("data/chinese-lessons.js","utf8");
 const chineseLessons=JSON.parse(chineseLessonsSource.replace(/^window\.SWIFT_CHINESE_LESSONS\s*=\s*/,"").replace(/;\s*$/,""));
@@ -56,9 +56,9 @@ const drawerMotionStart=css.lastIndexOf("/* U2.7.0 owner feedback round 3");
 const drawerMotionBlock=css.slice(drawerMotionStart);
 const normalDrawerRule=drawerMotionBlock.match(/#dailyActivityReader \.daily-activity-modal \{([\s\S]*?)\n\}/)?.[1] || "";
 assert(normalDrawerRule.includes("opacity:1;") && !normalDrawerRule.includes("opacity:.55;"), "Normal-motion drawer should slide without fading the panel itself.");
-assert(html.includes('id="dailyLearningAllowanceNote"'));
-assert(daily.includes("Each activity has one daily allowance shared across English, Simplified Chinese and Malay."));
-assert(daily.includes("每种活动在英语、简体中文和马来语课程之间共用每日额度。"));
+assert(!html.includes('id="dailyLearningAllowanceNote"'));
+assert(html.includes("How are Daily Learning allowances shared?"));
+assert(html.includes("每日学习额度如何共用？"));
 assert(daily.includes('if(!cards.length && scheduled[0]) {') && daily.includes('const replayRow=historicalReplayRows.find(row=>row.content_id===scheduled[0].id)') && daily.includes('cards.push(replayRow?renderCard(scheduled[0],0,true,replayRow):renderCard(scheduled[0],0,false))'), "Daily Discovery must keep a scheduled item visible when the shared allowance was spent in another course.");
 assert(css.includes("animation:none !important"));
 assert(css.includes("transform:translate3d(-100%,0,0) !important") && css.includes("transform:translate3d(0,0,0) !important"));
@@ -76,7 +76,7 @@ assert(daily.includes('snapshot.completedToday || []).filter(row => row.activity
 assert(daily.includes("snapshot.dailyResults || []"),"All-time history remains available to prevent reusing previously completed content.");
 assert(daily.includes('.eq("language_code",language).eq("status","completed")'));
 assert(daily.includes('.eq("language_code",language).eq("status","in_progress")'));
-assert(daily.includes('panelDescription'));
+assert(!daily.includes('panelDescription'));
 assert(daily.includes('item.titleEn'));
 assert(daily.includes('titleEn:"Review: "+(source.titleEn || source.title)'));
 assert(daily.includes('reader.getBoundingClientRect()'));
@@ -124,7 +124,7 @@ assert(lessonsRuntime.includes('b.dataset.lessonId=x.id'),"Lesson cards need a s
 assert(confirmation.includes(".lesson-status.completed,.lesson-status.in-progress"));
 assert(daily.includes("daily-activity-allowance-track"));
 assert(daily.includes("daily-activity-allowance-top"));
-assert(daily.includes("dailyUi(meta.description,meta.descriptionZh)"));
+assert(!daily.includes("dailyUi(meta.description,meta.descriptionZh)"));
 assert(!daily.includes("Your allowance resets at midnight"));
 assert(!daily.includes("You have completed all of today’s"));
 assert(chineseLessonsSource.includes("二零二六年") && !chineseLessonsSource.includes("二〇二六年"));
@@ -136,7 +136,7 @@ assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
-assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p3"));
+assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p5"));
 
 assert(daily.includes(" ? 120 : 500"));
 
@@ -188,7 +188,7 @@ assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
 
 
-assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));
+assert(!html.includes('id="dailyLearningIntro"') && !!html.includes('id="dailyLearningAllowanceNote"'));
 assert(!html.includes('Explore structured lessons at your own pace.'));
 assert(html.includes("What is Daily Learning?") && html.includes("What are Permanent Lessons?"));
 assert(html.includes("每日学习包含哪些活动？") && html.includes("什么是永久课程？"));
