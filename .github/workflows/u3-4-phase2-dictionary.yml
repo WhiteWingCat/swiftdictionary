@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: u3-4-phase2-dictionary-${{ github.ref }}-${{ github.sha }}
+  group: u3-4-phase2-dictionary-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
