@@ -1,6 +1,7 @@
 name: SwiftDictionary U3.4 Phase 3 Lessons
 # Keep this workflow path-scoped to the Lessons files and focused acceptance suite.
 # Run the focused acceptance suite against the latest cumulative U3.4 head.
+# Keep temporary diagnostic output out of committed test runs.
 
 on:
   workflow_dispatch:
