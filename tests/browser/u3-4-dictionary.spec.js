@@ -1,5 +1,14 @@
 const { test, expect } = require("@playwright/test");
 
+async function chooseDictionaryOption(page,id,label){
+  const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const listbox=page.locator(`#${id}Options`);
+  await expect(listbox).toBeVisible();
+  await listbox.getByRole("option",{name:label,exact:true}).click();
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const dismiss = () => {
@@ -50,7 +59,7 @@ test("mobile dictionary filters open as an accessible sheet and apply without cl
   expect(geometry.right).toBeLessThanOrEqual(390);
   expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 2);
 
-  await page.locator("#dictionaryCategorySelect").selectOption("noun");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
   await expect(page.locator("#dictionaryFilterSummary")).toContainText("1 filter applied");
   await page.locator("#applyDictionaryFilters").click();
   await expect(panel).toBeHidden();
@@ -73,8 +82,8 @@ test("clear all resets search, alphabet, saved-word and category filters togethe
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#search").fill("ab");
-  await page.locator("#dictionaryCategorySelect").selectOption("verb");
-  await page.locator("#dictionaryAlphabetSelect").selectOption("A");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Verbs");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","A");
   await page.locator("#savedFilter").click();
   await expect(page.locator("#dictionaryFilterSummary")).toContainText("4 filters applied");
 
