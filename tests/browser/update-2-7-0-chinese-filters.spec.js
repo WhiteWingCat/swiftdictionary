@@ -151,7 +151,7 @@ test("legacy Chinese dictionary entries are included in category filters", async
   await page.goto("/");
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#dictionaryCategorySelect").selectOption("actions");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
 
   await expectChineseCharacterInFilteredGrid(page, "买");
   await expectChineseCharacterInFilteredGrid(page, "卖");
