@@ -59,6 +59,10 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   const topic=page.locator("#dailyTab-daily_topic"),application=page.locator("#dailyTab-daily_application");
   await expect(tabs).toHaveAttribute("role","group");
   await expect(tabs.locator("[data-daily-tab]")).toHaveCount(4);
+  const tabRow=await tabs.evaluate(node=>({display:getComputedStyle(node).display,direction:getComputedStyle(node).flexDirection,wrap:getComputedStyle(node).flexWrap,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth}));
+  expect(tabRow.display).toBe("flex");
+  expect(tabRow.direction).toBe("row");
+  expect(tabRow.wrap).toBe("nowrap");
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(topic).toHaveAttribute("aria-controls","dailyActivityPanel");
   await expect(panel).toBeHidden();
@@ -79,7 +83,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   const activitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),cards=node.querySelector(".daily-activity-cards"),tab=document.querySelector("#dailyTab-daily_topic");
     const panelStyle=getComputedStyle(node),headingStyle=getComputedStyle(heading);
-    return {panelPadding:panelStyle.paddingTop,panelWidth:node.getBoundingClientRect().width,gridWidth:node.parentElement.getBoundingClientRect().width,panelRadii:[panelStyle.borderTopLeftRadius,panelStyle.borderTopRightRadius,panelStyle.borderBottomRightRadius,panelStyle.borderBottomLeftRadius],headingPadding:headingStyle.padding,headingBorder:headingStyle.borderTopWidth,headingMargin:headingStyle.margin,headingBackground:headingStyle.backgroundImage,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
+    return {panelPadding:panelStyle.paddingTop,panelWidth:node.getBoundingClientRect().width,gridWidth:node.parentElement.getBoundingClientRect().width,panelRadii:[panelStyle.borderTopLeftRadius,panelStyle.borderTopRightRadius,panelStyle.borderBottomRightRadius,panelStyle.borderBottomLeftRadius],headingPadding:headingStyle.padding,headingBorder:headingStyle.borderTopWidth,headingMargin:headingStyle.margin,headingBackground:headingStyle.backgroundImage,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardGap:getComputedStyle(cards).rowGap,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
   });
   expect(activitySizing.cardColumns,"Daily activity cards must return to the original single-column layout").toBe(1);
   expect(Math.abs(activitySizing.panelWidth-activitySizing.gridWidth)).toBeLessThan(2);
@@ -89,6 +93,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(activitySizing.panelPadding).toBe("25px");
   expect(activitySizing.panelRadii).toEqual(["0px","17px","17px","17px"]);
   expect(activitySizing.headingMargin).toBe("0px 0px 17px");
+  expect(activitySizing.cardGap).toBe("12px");
   if(activitySizing.cardPadding)expect(activitySizing.cardPadding).toBe("16px");
   expect(activitySizing.tabHeight).toBeLessThanOrEqual(50);
   await page.setViewportSize({width:390,height:844});
