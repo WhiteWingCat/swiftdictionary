@@ -82,7 +82,7 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const layout=await page.evaluate(()=>{
-    const help=document.querySelector("#lessonsPage .lessons-banner [data-learning-help=\\"lessons\\"]").getBoundingClientRect();
+    const help=document.querySelector('#lessonsPage .lessons-banner [data-learning-help="lessons"]').getBoundingClientRect();
     const tabs=document.querySelector("#dailyActivityGrid .daily-activity-tabs").getBoundingClientRect();
     const first=document.querySelector("#dailyTab-daily_topic").getBoundingClientRect();
     return {viewport:innerWidth,document:document.documentElement.scrollWidth,helpLeft:help.left,helpRight:help.right,tabsWidth:tabs.width,tabWidth:first.width};
