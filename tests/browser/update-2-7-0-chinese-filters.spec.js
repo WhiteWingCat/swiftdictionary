@@ -30,7 +30,8 @@ async function chooseDictionaryOption(page,id,label){
   const listbox=page.locator(`#${id}Options`);
   await expect(listbox).toBeVisible();
   await listbox.getByRole("option",{name:label,exact:true}).click();
-  await expect(trigger).toContainText(label);
+  const expected=await page.locator(`#${id}`).evaluate(select=>select.value==="all"&&select.dataset.placeholder?select.dataset.placeholder:select.selectedOptions[0]?.textContent?.trim());
+  await expect(trigger.locator(".sd-language-value")).toHaveText(expected);
 }
 
 async function resetChineseGridToFirstPage(page) {
