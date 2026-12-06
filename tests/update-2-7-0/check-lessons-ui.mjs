@@ -5,6 +5,7 @@ const html=fs.readFileSync("index.html","utf8");
 const css=fs.readFileSync("lessons-ui.css","utf8");
 const daily=fs.readFileSync("daily-learning.js","utf8");
 const featureLoader=fs.readFileSync("js/core/feature-loader.js","utf8");
+const globalSelectors=fs.readFileSync("js/core/global-language-selectors.js","utf8");
 const lessonsRuntime=fs.readFileSync("lessons.js","utf8");
 const englishLessonsSource=fs.readFileSync("data/languages/english-lessons.js","utf8");
 const englishLessonsContext={window:{}};
@@ -169,6 +170,9 @@ assert(html.slice(lessonsBannerStart,lessonsBannerEnd).includes('data-learning-h
 assert(!html.includes("lessons-help-row"));
 assert(html.includes('id="dictionaryFilterColumn"') && html.includes('id="dictionaryTopicSelect"') && html.includes('id="dictionaryCategorySelect"') && html.includes('id="dictionaryAlphabetSelect"'));
 assert(html.includes('id="dictionaryLegacyFilterSources"') && html.includes('id="savedFilter" class="filter-button dictionary-saved-filter"'));
+assert(globalSelectors.includes('"dictionaryTopicSelect"') && globalSelectors.includes('"dictionaryCategorySelect"') && globalSelectors.includes('"dictionaryAlphabetSelect"'));
+assert(globalSelectors.includes('label.querySelector("span")'));
+assert(html.includes(".dictionary-filter-column .sd-language-trigger{") && html.includes(".dictionary-filter-column .sd-language-listbox{"));
 assert(lessonsRuntime.includes('get_my_learning_allowance_usage'));
 assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.")'));
 assert(lessonsRuntime.includes('Resets at midnight ("+tz+").'));
