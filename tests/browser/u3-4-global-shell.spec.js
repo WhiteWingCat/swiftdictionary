@@ -1,0 +1,107 @@
+const { test, expect } = require("@playwright/test");
+
+async function preparePublicShell(page) {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+      const about = document.getElementById("swiftAboutBackdrop");
+      if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
+      const intro = document.getElementById("learningIntroBackdrop");
+      if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded", start, { once: true });
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'
+  }));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: "window.supabase = { createClient: function(){ return { auth: { getSession: async function(){ return { data: { session: null }, error: null }; }, onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; }, signOut: async function(){ return { error: null }; } } }; } };"
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({ timeout: 10000 });
+  await expect.poll(() => page.evaluate(() => window.__swiftDictionaryMock?.getAboutAcknowledgement?.() ?? true), { timeout: 10000 }).toBe(true);
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await page.locator("#swiftMockPanel").evaluate(panel => { panel.style.pointerEvents = "none"; });
+}
+
+test("Global course and translation selectors are custom, keyboard accessible and preserve same-language pairs", async ({ page }) => {
+  await preparePublicShell(page);
+
+  const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
+  const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
+  await expect(courseTrigger).toContainText("English");
+  await expect(translationTrigger).toContainText("English");
+  await expect(page.locator("#courseSelect")).toBeHidden();
+  await expect(page.locator("#translationSelect")).toBeHidden();
+
+  await courseTrigger.click();
+  await expect(page.locator("#courseSelectOptions")).toBeVisible();
+  await page.locator('#courseSelectOptions [role="option"][data-value="zh"]').click();
+  await expect(courseTrigger).toContainText("简体中文");
+  await expect(page.locator("#courseSelect")).toHaveValue("zh");
+
+  await translationTrigger.click();
+  await page.locator('#translationSelectOptions [role="option"][data-value="zh"]').click();
+  await expect(translationTrigger).toContainText("简体中文");
+  await expect(page.locator("#translationSelect")).toHaveValue("zh");
+
+  await courseTrigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#courseSelectOptions")).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#courseSelectOptions [role="option"]:focus")).toHaveAttribute("data-value", "ms");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#courseSelectOptions")).toBeHidden();
+  await expect(courseTrigger).toBeFocused();
+});
+
+test("Malay course disables Malay as its own translation in the custom selector", async ({ page }) => {
+  await preparePublicShell(page);
+  const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
+  await courseTrigger.click();
+  await page.locator('#courseSelectOptions [role="option"][data-value="ms"]').click();
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  await expect(page.locator('#translationSelectOptions [role="option"][data-value="ms"]')).toBeDisabled();
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  await expect(page.locator('[data-control-for="translationSelect"] .sd-language-trigger')).toContainText("English");
+});
+
+test("Responsive shared shell keeps selectors, Premium and account actions reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await preparePublicShell(page);
+  const controls = page.locator("#globalCourseControls");
+  await expect(controls).toBeVisible();
+  await expect(controls.locator(".sd-language-trigger")).toHaveCount(2);
+  await expect(page.locator("#premiumPlanOpen")).toBeVisible();
+  await expect(page.locator("#accountButton")).toBeVisible();
+  const metrics = await page.evaluate(() => {
+    const header = document.querySelector("header").getBoundingClientRect();
+    const actions = document.querySelector(".top-actions").getBoundingClientRect();
+    const nav = document.querySelector(".primary-nav").getBoundingClientRect();
+    return {
+      headerWidth: header.width,
+      actionsRight: actions.right,
+      navRight: nav.right,
+      viewportWidth: innerWidth,
+      horizontalOverflow: document.documentElement.scrollWidth > innerWidth
+    };
+  });
+  expect(metrics.horizontalOverflow).toBe(false);
+  expect(metrics.actionsRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+  expect(metrics.navRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+  await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("body")).toHaveAttribute("data-active-section", "lessons");
+  await expect(page.locator('[data-page="lessons"]')).toHaveAttribute("aria-current", "page");
+});
