@@ -106,7 +106,6 @@ test("word detail navigation follows the filtered results and stops at both boun
   await page.locator("#nextButton").click();
   await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
   await expect(page.locator("#nextButton")).toBeDisabled();
-  await page.locator("#nextButton").click();
   await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
 
   await page.locator("#previousButton").click();
