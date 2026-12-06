@@ -999,6 +999,30 @@
       #dictionaryPagination{gap:8px;padding:10px}
     }
 
+  
+    /* U3.4 responsive shell correction — keep the brand and account together and fit all four destinations without horizontal scrolling. */
+    .account-menu-premium-trigger{display:none!important}
+    @media(max-width:760px){
+      .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 10px;padding:11px 0 9px}
+      .brand{grid-column:1;grid-row:1;justify-content:flex-start;min-width:0;font-size:1rem}
+      .top-actions{display:contents}
+      #globalCourseControls.course-controls{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;padding:0}
+      .account-menu-wrap{grid-column:2;grid-row:1;justify-self:end}
+      #premiumPlanOpen{display:none!important}
+      .account-menu-premium-trigger{display:flex!important}
+      .primary-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;padding:7px 0 10px;scrollbar-width:none}
+      .primary-nav::-webkit-scrollbar{display:none}
+      .primary-nav button{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;width:100%;min-height:54px;padding:7px 3px;font-size:clamp(.64rem,2.2vw,.78rem);line-height:1.1;white-space:nowrap}
+      .primary-nav .nav-icon{font-size:.92rem;width:auto;height:auto}
+    }
+    @media(max-width:390px){
+      .brand{font-size:.94rem}
+      .account-menu-trigger{gap:5px;padding:5px 8px 5px 5px;font-size:.82rem}
+      .account-avatar{width:27px;height:27px}
+      .primary-nav{gap:4px}
+      .primary-nav button{font-size:.62rem;padding-inline:2px}
+    }
+
   </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -1029,6 +1053,7 @@
         <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel">Account</span><span aria-hidden="true">⌄</span></button>
           <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" hidden>
             <div id="accountMenuEmail" class="menu-email">Not signed in</div>
+            <button type="button" id="menuPremiumPlanOpen" class="account-menu-premium-trigger">✦ <span>Premium plan</span></button>
             <div class="menu-divider"></div>
             <div class="menu-email">Choose profile icon</div>
             <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon">
