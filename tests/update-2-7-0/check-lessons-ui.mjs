@@ -29,8 +29,8 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p12"));
-assert(featureLoader.includes("daily-learning.js?v=3.4.0-p9"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p13"));
+assert(featureLoader.includes("daily-learning.js?v=3.4.0-p13"));
 assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r3"));
 assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-heading{"));
@@ -145,9 +145,12 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p12"));
-assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p12"));
-assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p71"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p13"));
+assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p13"));
+assert(build.split("\\n").some(line=>line.includes("daily-learning[.]js")&&line.includes("v=3.4.0-p13")));
+assert(build.split("\\n").some(line=>line.includes("lessons-ui[.]css")&&line.includes("v=3.4.0-p13")));
+assert(build.split("\\n").some(line=>line.includes("feature-loader[.]js")&&line.includes("v=3.2.1-p72")));
+assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p72"));
 
 assert(daily.includes(" ? 120 : 500"));
 
@@ -198,7 +201,7 @@ assert(html.includes(".dictionary-legacy-filter-sources{display:none!important}"
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
-assert(featureLoader.includes("daily-learning.js?v=3.4.0-p9"));
+assert(featureLoader.includes("daily-learning.js?v=3.4.0-p13"));
 assert(featureLoader.includes("lessons.js?v=3.4.0-p3"));
 
 // U3.4 visual acceptance: the page identity must be expressed through its full gradient surface system.
@@ -212,7 +215,7 @@ assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
 assert(css.includes("#lessonsPage .daily-activity-panel{"));
 assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
 assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p12"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p13"));
 
 
 assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));
