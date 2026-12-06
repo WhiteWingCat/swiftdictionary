@@ -39,6 +39,7 @@ The owner reported that the Dictionary filter update was visible but the Lessons
 - Playwright result: **13/13 passed**.
 - Inspected the job logs, not only the green summary. They show successful HTTP 200 requests for `feature-loader.js?v=3.2.1-p66` and `lessons-ui.css?v=3.4.0-p7`.
 - The new browser assertions verified one-column computed grid layout and vertical, aligned geometry for all four Dictionary controls. The Lessons visual test verified the p7 stylesheet was actually requested and computed gradients were present.
+- The Phase 2 Dictionary workflow [#47638616596](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47638616596), triggered by the filter-layout commit `e46ca6b1ee02a5b71fd657b0fc869653820a1792`, also passed **20/20** Dictionary/English/Chinese tests and **7/7** favourites/collections tests. The filter-layout application code was unchanged by later cache-version/test-only commits.
 - No Full Chromium or unrelated historical regression was run. No Supabase schema/data/RLS/RPC/configuration, Production Pages deployment, main merge, PR or new branch was changed.
 
 ## Current state
