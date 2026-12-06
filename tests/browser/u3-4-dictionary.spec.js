@@ -87,7 +87,6 @@ test("clear all resets search, alphabet, saved-word and category filters togethe
 });
 
 test("word detail navigation follows the filtered results and stops at both boundaries", async ({ page }) => {
-  page.on("pageerror", error => console.log("PAGE_ERROR:", error.message));
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("ability");
@@ -150,4 +149,45 @@ test("Malay dictionary entries remain searchable and detail translations refresh
   await page.locator("#translationSelect").selectOption("zh");
   await expect(page.locator("#modalDefinition")).toContainText("水");
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+});
+
+
+test("dictionary search remains free and returns the complete paginated result set", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("a");
+  const total = Number((await page.locator("#count").textContent()).match(/^\\d+/)[0]);
+  expect(total).toBeGreaterThan(100);
+  await expect(page.locator("#wordGrid .word-card")).toHaveCount(100);
+  await expect(page.locator("#nextPage")).toBeEnabled();
+  await expect(page.locator("#premiumPlanDialog")).toBeHidden();
+  await page.locator("#nextPage").click();
+  await expect(page.locator("#pageStatus")).toHaveText(/Page 2 of/);
+  await expect(page.locator("#count")).toContainText(String(total));
+  await expect(page.locator("#premiumPlanDialog")).toBeHidden();
+});
+
+test("word detail Previous and Next cross dictionary pagination in both directions", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("a");
+  const total = Number((await page.locator("#count").textContent()).match(/^\\d+/)[0]);
+  expect(total).toBeGreaterThan(100);
+  await page.locator("#wordGrid .word-card").first().click();
+
+  await page.evaluate(() => {
+    const next = document.getElementById("nextButton");
+    for (let index = 0; index < 99; index++) {
+      if (next.disabled) break;
+      next.click();
+    }
+  });
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 100 of ${total} in the current results`);
+  await page.locator("#nextButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 101 of ${total} in the current results`);
+  await expect(page.locator("#pageStatus")).toHaveText(/Page 2 of/);
+
+  await page.locator("#previousButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 100 of ${total} in the current results`);
+  await expect(page.locator("#pageStatus")).toHaveText(/Page 1 of/);
 });
