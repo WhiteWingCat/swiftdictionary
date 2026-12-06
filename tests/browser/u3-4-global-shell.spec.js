@@ -43,8 +43,10 @@ test("Global course and translation selectors are custom, keyboard accessible an
   const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
   await expect(courseTrigger).toContainText("English");
   await expect(translationTrigger).toContainText("English");
-  await expect(page.locator("#courseSelect")).toBeHidden();
-  await expect(page.locator("#translationSelect")).toBeHidden();
+  await expect(page.locator("#courseSelect")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator("#translationSelect")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator("#courseSelect")).toHaveCSS("clip-path", "inset(50%)");
+  await expect(page.locator("#translationSelect")).toHaveCSS("clip-path", "inset(50%)");
 
   await courseTrigger.click();
   await expect(page.locator("#courseSelectOptions")).toBeVisible();
