@@ -108,6 +108,30 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   expect(metrics.actionsRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
   expect(metrics.navRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
   await page.locator('[data-page="lessons"]').click();
+  await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "lessons");
   await expect(page.locator('[data-page="lessons"]')).toHaveAttribute("aria-current", "page");
+
+  await page.locator('[data-page="quiz"]').click();
+  await expect(page.locator("#quizPage")).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-active-section", "quiz");
+  await expect(page.locator('[data-page="quiz"]')).toHaveAttribute("aria-current", "page");
+
+  await page.locator('[data-page="flashcards"]').click();
+  await expect(page.locator("#flashcardsPage")).toBeVisible();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-active-section", "flashcards");
+  await expect(page.locator('[data-page="flashcards"]')).toHaveAttribute("aria-current", "page");
+
+  await page.locator("#accountButton").click();
+  await expect(page.locator("#accountMenu")).toBeVisible();
+  await page.locator("#menuProfile").click();
+  await expect(page.locator("#profilePage")).toBeVisible();
+  await expect(page.locator("#profileContent")).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-active-section", "dashboard");
+
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#dictionaryPage")).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-active-section", "dictionary");
+  await expect(page.locator('[data-page="dictionary"]')).toHaveAttribute("aria-current", "page");
 });
