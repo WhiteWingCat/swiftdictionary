@@ -64,7 +64,7 @@ jobs:
             CF_PAGES=1 CF_PAGES_BRANCH=u3.4-development bash build.sh
             grep -q 'feature-loader.js?v=3.2.1-p73' index.html
             grep -q 'daily-learning.js?v=3.4.0-p14' js/core/feature-loader.js
-            grep -q 'lessons-ui.css?v=3.4.0-p14' js/core/feature-loader.js
+            grep -q 'lessons-ui.css?v=3.4.0-p15' js/core/feature-loader.js
           )
       - name: Install focused browser test dependencies
         run: |
@@ -92,9 +92,9 @@ jobs:
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p73" -o "$temp_dir/feature-loader.js"
           grep -q 'daily-learning.js?v=3.4.0-p14' "$temp_dir/feature-loader.js"
-          grep -q 'lessons-ui.css?v=3.4.0-p14' "$temp_dir/feature-loader.js"
+          grep -q 'lessons-ui.css?v=3.4.0-p15' "$temp_dir/feature-loader.js"
           curl --fail --silent --show-error --location "$preview/daily-learning.js?v=3.4.0-p14" -o "$temp_dir/daily-learning.js"
-          curl --fail --silent --show-error --location "$preview/lessons-ui.css?v=3.4.0-p14" -o "$temp_dir/lessons-ui.css"
+          curl --fail --silent --show-error --location "$preview/lessons-ui.css?v=3.4.0-p15" -o "$temp_dir/lessons-ui.css"
           grep -q 'numeric-only' "$temp_dir/daily-learning.js"
           grep -q 'daily-activity-allowance-track' "$temp_dir/lessons-ui.css"
           echo "Cloudflare Pages branch preview is serving the expected feature-loader, Lessons JS and CSS assets."
