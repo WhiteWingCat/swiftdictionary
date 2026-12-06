@@ -27,7 +27,7 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p3"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
 assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(lessonsRuntime.includes('class="lesson-key-point lesson-expandable-item"'));
 for(const key of ["daily_topic","daily_application","daily_discovery","daily_revision"])assert(css.includes('.daily-activity-tab[data-daily-tab="'+key+'"]'));
 assert(css.includes("border-bottom-color:var(--daily-theme-bg)")); assert(css.includes("grid-template-columns:repeat(4,minmax(0,1fr))")); assert(css.includes("overflow:visible!important")); assert(css.includes("width:50vw")); assert(css.includes("max-width:1320px")); assert(css.includes("flex-basis:62vw;width:62vw")); assert(css.includes("flex-basis:100vw;width:100vw"));
@@ -135,7 +135,7 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p3"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
 assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p3"));
 
 assert(daily.includes(" ? 120 : 500"));
@@ -183,8 +183,8 @@ assert(css.includes("U3.4 visual correction — consistent blue-to-dark-blue gra
 assert(css.includes("#lessonsPage #permanentLessonsPanel .difficulty-tab{"));
 assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
 assert(css.includes("#lessonsPage .daily-activity-panel{"));
-assert(css.includes("#lessonsPage #lessonReader.lesson-detail-reader{"));
-assert(css.includes("#lessonsPage #lessonReaderContent .lesson-practice-box{"));
+assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
+assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
 
 console.log("U3.4 Dictionary and Lessons gradient visual contracts passed.");
