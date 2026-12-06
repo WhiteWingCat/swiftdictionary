@@ -191,3 +191,28 @@ test("word detail Previous and Next cross dictionary pagination in both directio
   await expect(page.locator("#modalNavigationStatus")).toHaveText(`Word 100 of ${total} in the current results`);
   await expect(page.locator("#pageStatus")).toHaveText(/Page 1 of/);
 });
+
+
+test("Chinese detail styling preserves pinyin and the stroke-order section on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/**", route => route.abort());
+  await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/**", route => route.abort());
+  await page.goto("/");
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator('#search').fill("你");
+  await page.locator('#wordGrid .word-card[aria-label="Learn 你"]').click();
+
+  await expect(page.locator("#modalWord")).toHaveText("你");
+  await expect(page.locator("#modalPronunciation")).toContainText("nǐ");
+  await expect(page.locator("#structureSection")).toBeVisible();
+  await expect(page.locator("#strokeCanvas")).toBeVisible();
+  await expect(page.locator("#strokeStatus")).toContainText("Stroke animation is unavailable");
+  const bounds = await page.locator("#structureSection").evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return { left: rect.left, right: rect.right, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
+  });
+  expect(bounds.left).toBeGreaterThanOrEqual(0);
+  expect(bounds.right).toBeLessThanOrEqual(390);
+  expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth + 2);
+});
