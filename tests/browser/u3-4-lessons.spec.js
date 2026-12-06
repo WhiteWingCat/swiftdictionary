@@ -52,6 +52,8 @@ test("Lessons restores the banner introduction and original question-mark Help &
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p13"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p13"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
   const topic=page.locator("#dailyTab-daily_topic"),application=page.locator("#dailyTab-daily_application");
@@ -67,8 +69,9 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic");
   await expect(topic).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
-  await expect(panel.locator(".daily-activity-allowance-track")).toHaveCount(0);
-  await expect(topic.locator(".daily-activity-tab-indicator")).toHaveCount(0);
+  await expect(panel.locator(".daily-activity-allowance-track,[role=progressbar],progress,meter")).toHaveCount(0);
+  await expect(topic.locator(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")).toHaveCount(0);
+  expect(await topic.innerText()).not.toMatch(/[+−]/);
   const activitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),cards=node.querySelector(".daily-activity-cards"),tab=document.querySelector("#dailyTab-daily_topic");
     const panelStyle=getComputedStyle(node),headingStyle=getComputedStyle(heading);
@@ -231,7 +234,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
   if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroClose").click();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p12"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p13"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
@@ -280,6 +283,19 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   expect(promptBackground).toContain("rgb(20, 40, 70)");
   const promptButtonBackground=await helpDialog.locator("#learningIntroDismiss").evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(promptButtonBackground).toContain("rgb(27, 54, 93)");
+  const drawerGradients=await page.evaluate(()=>{
+    const reader=document.getElementById("dailyActivityReader");
+    const old=reader.innerHTML;
+    reader.innerHTML='<section class="daily-activity-modal"><div class="daily-discovery-modal"><button type="button">Close</button></div></section>';
+    const modal=getComputedStyle(reader.querySelector(".daily-activity-modal")).backgroundImage;
+    const discovery=getComputedStyle(reader.querySelector(".daily-discovery-modal")).backgroundImage;
+    const button=getComputedStyle(reader.querySelector("button")).backgroundImage;
+    reader.innerHTML=old;
+    return {modal,discovery,button};
+  });
+  for(const [name,background] of Object.entries(drawerGradients)){
+    expect(background,"Daily Activity "+name+" must use the blue-to-dark-blue gradient").toContain("rgb(20, 40, 70)");
+  }
   await page.locator("#learningIntroClose").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
   const confirmation=page.locator(".lesson-start-confirm-dialog");
