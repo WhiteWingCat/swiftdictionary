@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 Dictionary, Lessons, navigation and global gradient visual corrections](2026-12-06-u3-4-visual-corrections.md) — restores the complete Dictionary detail palette, strengthens Lessons gradients, aligns English/Malay word grids, styles all four navigation destinations and changes the global backdrop to diagonal.
+
 - [U3.4 Dictionary and Lessons gradient correction](2026-12-06-u3-4-dictionary-lessons-gradient-correction.md) — owner-prioritized gradient requirement, full Dictionary blue-to-purple and Lessons blue-to-dark-blue surface corrections, cache revision and focused verification.
 
 - [U3.4 Phase 3 Lessons redesign](2026-12-06-u3-4-phase3-lessons.md) — Lessons visual hierarchy and help relocation, accessible collapsible Daily Learning sections, server-derived numeric allowance labels, mobile actions, 7/7 focused browser verification and Pages preview.
