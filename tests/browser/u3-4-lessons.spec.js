@@ -137,9 +137,9 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   expect(filterLayout.items,"Topic, All Categories, Alphabet and Saved Words must be four pills").toHaveLength(4);
   for(const item of filterLayout.items)expect(Math.abs(item.top-filterLayout.items[0].top)).toBeLessThan(2);
   for(let index=1;index<filterLayout.items.length;index++)expect(filterLayout.items[index].left).toBeGreaterThan(filterLayout.items[index-1].left);
-  await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toHaveText("Topic");
-  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-trigger')).toHaveText("All Categories");
-  await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-trigger')).toHaveText("Alphabet");
+  await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topic");
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
+  await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-value')).toHaveText("Alphabet");
   await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
   await page.setViewportSize({width:390,height:844});
   const mobilePillTops=await column.evaluate(node=>[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top));
