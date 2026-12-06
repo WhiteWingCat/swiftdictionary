@@ -42,7 +42,7 @@ test("English topic filters combine with headword search and preserve POS filter
   await expect(page.locator("#count")).toHaveText("0 words");
 
   await page.locator("#search").fill("accretion");
-  await topics.getByRole("button", { name: "Science & Technology" }).click();
+  await topics.selectOption({label:"Science & Technology"});
   await expect(page.locator("#count")).toHaveText("1 word");
   await expect(page.locator(".word-card .word-name")).toHaveText("accretion");
 
@@ -176,7 +176,7 @@ test("every English topic category returns entries and keeps pagination scoped t
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#openDictionaryFilters").click();
-  const topics = page.locator("#englishTopicCategoryRow");
+  const topics = page.locator("#dictionaryTopicSelect");
   const labels = [
     "Actions", "Everyday Terms", "Activities", "Places", "People & Relationships",
     "Science & Technology", "History & Culture", "Nature & Environment",
