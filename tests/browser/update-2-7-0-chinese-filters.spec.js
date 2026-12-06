@@ -92,7 +92,7 @@ test("switching back to English restores the English alphabet and part-of-speech
   await page.goto("/");
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#alphabet button[data-letter='B']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
   await page.locator("#courseSelect").selectOption("en");
 
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Alphabet");
@@ -132,7 +132,7 @@ test("Chinese category and pinyin filters combine", async ({ page }) => {
   await page.locator("#dictionaryCategorySelect").selectOption("actions");
   await expectChineseCharacterInFilteredGrid(page, "打");
 
-  await page.locator("#alphabet button[data-letter='B']").click();
+  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
   await expectChineseCharacterInFilteredGrid(page, "帮");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "打" })).toHaveCount(0);
 });
@@ -140,7 +140,7 @@ test("legacy Chinese dictionary entries are included in category filters", async
   await page.goto("/");
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#chineseCategoryRow button[data-chinese-category='actions']").click();
+  await page.locator("#dictionaryCategorySelect").selectOption("actions");
 
   await expectChineseCharacterInFilteredGrid(page, "买");
   await expectChineseCharacterInFilteredGrid(page, "卖");
