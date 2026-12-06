@@ -2,7 +2,7 @@
 
 ## 2026-12-06
 
-- [U3.4 Lessons reconstruction and Dictionary filter dropdowns](2026-12-06-u3-4-lessons-reconstruction-and-filter-dropdowns.md) — restores the Lessons banner introduction and question-mark Help & tips control, reconstructs the full Lessons page and converts English/Chinese/Malay Dictionary filters into one aligned dropdown column.
+- [U3.4 Lessons reconstruction and Dictionary filter dropdowns](2026-12-06-u3-4-lessons-reconstruction-and-filter-dropdowns.md) — restores the Lessons banner introduction and question-mark Help & tips control, reconstructs the full Lessons page and converts English/Chinese/Malay Dictionary filters into one aligned column of custom website dropdowns.
 
 - [U3.4 Dictionary, Lessons, navigation and global gradient visual corrections](2026-12-06-u3-4-visual-corrections.md) — restores the complete Dictionary detail palette, strengthens Lessons gradients, aligns English/Malay word grids, styles all four navigation destinations and changes the global backdrop to diagonal.
 
