@@ -74,7 +74,17 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await expect(topic).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
   await expect(panel.locator(".daily-activity-allowance-track,[role=progressbar],progress,meter")).toHaveCount(0);
-  await expect(panel.locator('[data-allowance-display="numeric-only"]')).toBeVisible();
+  const allowance=panel.locator('[data-allowance-display="numeric-only"]');
+  await expect(allowance).toBeVisible();
+  const allowanceStyle=await allowance.evaluate(node=>({border:getComputedStyle(node).borderTopWidth,background:getComputedStyle(node).backgroundImage,shadow:getComputedStyle(node).boxShadow,padding:getComputedStyle(node).padding,layout:getComputedStyle(node).flexDirection,number:node.querySelector("strong")?.textContent?.trim(),label:getComputedStyle(node.querySelector(".daily-activity-allowance-label")).display,detail:getComputedStyle(node.querySelector("small")).display}));
+  expect(allowanceStyle.border,"Daily allowance must not be rendered as a gauge/card").toBe("0px");
+  expect(allowanceStyle.background).toBe("none");
+  expect(allowanceStyle.shadow).toBe("none");
+  expect(allowanceStyle.padding).toBe("0px");
+  expect(allowanceStyle.layout).toBe("row");
+  expect(allowanceStyle.number).toMatch(/^\\d+ \\/ \\d+$/);
+  expect(allowanceStyle.label).not.toBe("none");
+  expect(allowanceStyle.detail).toBe("none");
   await expect(topic.locator(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")).toHaveCount(0);
   expect(await topic.innerText()).not.toMatch(/[+−]/);
   const tabPseudo=await topic.evaluate(node=>({before:getComputedStyle(node,"::before").content,after:getComputedStyle(node,"::after").content}));
