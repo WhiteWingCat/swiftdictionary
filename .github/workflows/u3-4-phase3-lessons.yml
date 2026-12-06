@@ -52,6 +52,20 @@ jobs:
           node tests/update-2-7-0/check-lessons-ui.mjs
           node tests/update-2-7-0/check-chinese-lessons.mjs
           node --test tests/lesson-typed-content.test.cjs tests/lesson-typing-practice.test.cjs tests/malay-lesson-translation-coverage.test.mjs
+      - name: Exercise the actual Cloudflare preview asset rewrite
+        run: |
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          mkdir -p "$temp_dir/js/core"
+          cp build.sh index.html supabase-config.js "$temp_dir/"
+          cp js/core/feature-loader.js "$temp_dir/js/core/"
+          (
+            cd "$temp_dir"
+            CF_PAGES=1 CF_PAGES_BRANCH=u3.4-development bash build.sh
+            grep -q 'feature-loader.js?v=3.2.1-p72' index.html
+            grep -q 'daily-learning.js?v=3.4.0-p13' js/core/feature-loader.js
+            grep -q 'lessons-ui.css?v=3.4.0-p13' js/core/feature-loader.js
+          )
       - name: Install focused browser test dependencies
         run: |
           npm init -y
