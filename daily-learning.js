@@ -1101,16 +1101,13 @@
     }
     const tabs = allTypes.map(tabType => {
       const tabMeta=activityMeta[tabType],active=tabType===type,expanded=active&&!dailyTabsCollapsed,enabled=preferences[tabType+"_enabled"]!==false;
-      return '<button type="button" class="daily-activity-tab' + (active ? " active" : "") + '" id="dailyTab-' + tabType + '" aria-expanded="' + expanded + '" aria-controls="dailyActivityPanel" data-daily-tab="' + tabType + '"><span class="daily-activity-tab-label">' + esc(translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title) + (enabled?"":'<span class="daily-tab-paused">' + esc(dailyUi("Paused","已暂停")) + "</span>") + '</span><span class="daily-activity-tab-indicator" aria-hidden="true">' + (expanded?"−":"+") + "</span></button>";
+      return '<button type="button" class="daily-activity-tab' + (active ? " active" : "") + '" id="dailyTab-' + tabType + '" aria-expanded="' + expanded + '" aria-controls="dailyActivityPanel" data-daily-tab="' + tabType + '"><span class="daily-activity-tab-label">' + esc(translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title) + (enabled?"":'<span class="daily-tab-paused">' + esc(dailyUi("Paused","已暂停")) + "</span>") + '</span></button>';
     }).join("");
     const panelTitle=translationLanguage==="zh"?meta.titleZh:meta.title;
     const columns=snapshot.plan==="premium"?3:1;
-    const allowanceRatio=Number.isFinite(Number(remaining))&&Number(limit)>0?Math.max(0,Number(remaining))/Number(limit):0;
-    const allowanceTone=remaining<=0?"exhausted":allowanceRatio<=1/3?"low":allowanceRatio<=2/3?"medium":"healthy";
-    const allowancePercent=Number.isFinite(Number(remaining))&&Number(limit)>0?Math.round(Math.max(0,Number(remaining))/Number(limit)*100):0;
     const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today","今日剩余"):!isEnabled?dailyUi("Paused in preferences","已在偏好设置中暂停"):!currentUser||!supabaseClient?dailyUi("Sign in to view allowance","登录后查看额度"):dailyUi("Not available on this plan","当前方案暂不可用");
     const allowanceValue=isEnabled&&availableForPlan?Math.max(0,remaining)+" / "+limit:"—";
-    const allowanceCount='<aside class="daily-activity-allowance '+(isEnabled&&availableForPlan?allowanceTone:"unavailable")+'" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><div class="daily-activity-allowance-track" aria-hidden="true"><span style="width:'+allowancePercent+'%"></span></div><small>'+esc(allowanceLabel)+'</small></aside>';
+    const allowanceCount='<aside class="daily-activity-allowance" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><small>'+esc(allowanceLabel)+'</small></aside>';
 
     const tabsContainer=grid.querySelector(".daily-activity-tabs");
     if(!tabsContainer){
@@ -1132,8 +1129,7 @@
             label.append(paused);
           }
         }
-        const indicator=button.querySelector(".daily-activity-tab-indicator");
-        if(indicator)indicator.textContent=expanded?"−":"+";
+
       });
     }
     const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards'+(columns===3?" premium":" free")+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
