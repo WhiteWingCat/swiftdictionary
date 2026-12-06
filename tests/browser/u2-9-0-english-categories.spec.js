@@ -134,11 +134,6 @@ test("English topic filters wrap and remain usable on a narrow mobile viewport",
     clientWidth: node.clientWidth,
     scrollWidth: node.scrollWidth
   }));
-  const topicOverflowDiagnostic=await panel.evaluate(node=>{
-    const describe=el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {id:el.id,className:el.className,rect:{left:r.left,right:r.right,width:r.width},clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,width:s.width,minWidth:s.minWidth,maxWidth:s.maxWidth,boxSizing:s.boxSizing,overflowX:s.overflowX,display:s.display};};
-    return {panel:describe(node),children:[...node.children].map(describe),pills:describe(node.querySelector("#dictionaryFilterColumn")),pillsChildren:[...node.querySelectorAll("#dictionaryFilterColumn > *")].map(describe)};
-  });
-  console.log("TOPIC_MOBILE_DIAGNOSTIC "+JSON.stringify(topicOverflowDiagnostic));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 2);
 
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Places");
