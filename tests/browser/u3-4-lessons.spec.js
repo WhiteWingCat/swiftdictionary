@@ -213,6 +213,10 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
+  const lessonTopicTrigger=page.locator('[data-control-for="lessonTopicFilter"] .sd-language-trigger');
+  await expect(lessonTopicTrigger,"Lessons topic selector must use the custom website dropdown").toBeVisible();
+  const lessonTopicTriggerBackground=await lessonTopicTrigger.evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(lessonTopicTriggerBackground).toContain("rgb(27, 54, 93)");
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
