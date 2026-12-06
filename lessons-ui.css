@@ -616,3 +616,185 @@
 }
 
 /* U3.4 visual-review pass: cache revision p5 includes the complete blue-purple Lessons palette; selector contract corrected. */
+
+/* U3.4 owner correction — reconstructed Lessons page composition.
+   This is a page-level layout system, not a recolour of the Daily Learning banner. */
+#lessonsPage.lessons-page-shell{display:block;min-width:0}
+#lessonsPage .lessons-banner{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;
+  min-height:190px;margin:0 0 24px;padding:clamp(24px,4vw,42px);
+  border:1px solid rgba(190,211,255,.78)!important;border-radius:24px;
+  background:
+    radial-gradient(circle at 88% 8%,rgba(190,203,255,.3),transparent 27%),
+    radial-gradient(circle at 10% 100%,rgba(73,153,220,.22),transparent 35%),
+    linear-gradient(135deg,#245b91 0%,#31528d 48%,#62477f 100%)!important;
+  box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.17)!important;
+}
+#lessonsPage .lessons-banner-copy{min-width:0;max-width:760px}
+#lessonsPage .lessons-banner .eyebrow{margin:0 0 8px;color:#d0e5ff!important;font-size:.78rem;letter-spacing:.16em}
+#lessonsPage .lessons-banner h1{margin:0 0 9px;color:#fff;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.025em;text-shadow:0 3px 12px rgba(0,0,0,.32)}
+#lessonsPage .lessons-banner .page-intro{max-width:680px;margin:0;color:#f0f5ff!important;font-size:1.02rem;line-height:1.65;text-shadow:0 1px 3px rgba(0,0,0,.42)}
+#lessonsPage .learning-banner-actions{align-self:center}
+#lessonsPage .lessons-help-tip-button{
+  display:grid;place-items:center;flex:0 0 50px;width:50px;height:50px;min-width:50px;min-height:50px;
+  padding:0;border:1px solid #d5e4ff!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#75a8dc 0%,#587fc0 52%,#8060a7 100%)!important;
+  color:#fff!important;font-size:1.45rem;font-weight:900;line-height:1;
+  box-shadow:0 5px 0 rgba(13,27,52,.8),0 11px 22px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.28)!important;
+  transition:transform .18s ease,filter .18s ease;
+}
+#lessonsPage .lessons-help-tip-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#lessonsPage .lessons-help-tip-button:focus-visible{outline:3px solid #e4edff;outline-offset:4px}
+#lessonsPage .lessons-content-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:0 0 34px}
+#lessonsPage .lessons-content-panel{
+  position:relative;min-width:0;overflow:hidden;padding:clamp(20px,3vw,30px);
+  border:1px solid rgba(174,201,247,.68)!important;border-radius:22px;
+  background:
+    radial-gradient(circle at 100% 0,rgba(179,196,255,.19),transparent 30%),
+    linear-gradient(135deg,#234f82 0%,#2c4779 48%,#4c3a70 100%)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13)!important;
+}
+#lessonsPage .lessons-section-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:0 0 17px;padding:0 0 16px;border-bottom:1px solid rgba(205,221,255,.28)
+}
+#lessonsPage .lessons-section-heading .eyebrow{margin:0 0 5px;color:#c8dcff!important;font-size:.73rem;font-weight:850;letter-spacing:.15em}
+#lessonsPage .lessons-section-heading h2{margin:0;color:#fff;font-size:clamp(1.35rem,2.4vw,1.75rem);letter-spacing:-.015em;text-shadow:0 2px 8px #0004}
+#lessonsPage .lessons-status-copy{margin:0 0 16px;color:#edf4ff!important;text-shadow:0 1px 3px #0005}
+#lessonsPage #dailyActivityGrid{margin:18px 0 0}
+#lessonsPage #dailyActivityGrid .daily-activity-tabs{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;
+  overflow:visible;border:0;margin:0 0 18px;padding:0
+}
+#lessonsPage #dailyActivityGrid .daily-activity-tab{
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:58px;
+  padding:12px 14px;border:1px solid rgba(193,216,255,.65)!important;border-radius:14px!important;
+  background:linear-gradient(135deg,#3976ad 0%,#365b95 55%,#59477e 100%)!important;
+  color:#fff!important;font-weight:800;text-align:center;
+  box-shadow:0 5px 0 rgba(13,27,52,.72),0 10px 18px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.14)!important;
+  transition:transform .16s ease,filter .16s ease,border-color .16s ease;
+}
+#lessonsPage #dailyActivityGrid .daily-activity-tab:hover{transform:translateY(-2px);filter:brightness(1.1)}
+#lessonsPage #dailyActivityGrid .daily-activity-tab.active{
+  border-color:#e3edff!important;background:linear-gradient(135deg,#75a5d8 0%,#5b79bb 52%,#8563aa 100%)!important;
+  box-shadow:0 0 0 1px #fff2 inset,0 5px 0 rgba(13,27,52,.75),0 12px 22px #0005!important
+}
+#lessonsPage #dailyActivityGrid .daily-activity-panel{
+  padding:clamp(16px,2.5vw,24px);border:1px solid rgba(197,216,255,.62)!important;border-radius:17px;
+  background:linear-gradient(135deg,#315f91 0%,#344f83 54%,#594579 100%)!important;
+  box-shadow:0 10px 24px #0004,inset 0 1px #ffffff17
+}
+#lessonsPage #dailyActivityGrid .daily-activity-heading h3{color:#fff;font-size:1.28rem}
+#lessonsPage #dailyActivityGrid .daily-activity-heading-note,
+#lessonsPage #dailyActivityGrid .daily-activity-card p,
+#lessonsPage #dailyActivityGrid .daily-activity-tag{color:#eaf1ff}
+#lessonsPage #dailyActivityGrid .daily-activity-count{
+  border-color:#a9c4eb;background:linear-gradient(135deg,#244a78,#3c4779);color:#fff;
+  box-shadow:0 5px 14px #0003
+}
+#lessonsPage #dailyActivityGrid .daily-activity-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lessonsPage #dailyActivityGrid .daily-activity-card,
+#lessonsPage #dailyActivityGrid .coming-card,
+#lessonsPage #dailyActivityGrid .daily-preferences-card{
+  min-width:0;padding:18px;border:1px solid rgba(184,208,248,.62)!important;border-radius:15px;
+  background:linear-gradient(140deg,#386b9f 0%,#315487 55%,#574579 100%)!important;
+  color:#f7f9ff;box-shadow:0 7px 0 rgba(13,27,52,.55),0 12px 22px #0003,inset 0 1px #ffffff15
+}
+#lessonsPage #dailyActivityGrid .daily-activity-card h2,
+#lessonsPage #dailyActivityGrid .daily-activity-card h3,
+#lessonsPage #dailyActivityGrid .coming-card h2{color:#fff}
+#lessonsPage #dailyActivityGrid .daily-activity-card .primary-button,
+#lessonsPage #dailyActivityGrid .daily-activity-card-action .primary-button{
+  border:1px solid #c0d6f5;background:linear-gradient(135deg,#78a9dc,#526eae 58%,#785a9c);
+  color:#fff;box-shadow:0 4px 0 #172947,0 8px 14px #0004
+}
+#lessonsPage #permanentLessonsPanel .difficulty-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:0 0 18px;padding:8px;border:1px solid rgba(183,207,249,.48);border-radius:16px;
+  background:linear-gradient(135deg,#1d416f,#293e70 55%,#3d315f);
+  box-shadow:inset 0 1px #ffffff13,0 8px 18px #0003
+}
+#lessonsPage #permanentLessonsPanel .difficulty-tab{
+  min-height:48px;border:1px solid #829fd2;border-radius:11px;
+  background:linear-gradient(135deg,#37699f,#315487 52%,#584579);
+  color:#f5f8ff;font-weight:800;box-shadow:0 4px 0 #172947,0 7px 13px #0003
+}
+#lessonsPage #permanentLessonsPanel .difficulty-tab.active{
+  border-color:#e0eaff;background:linear-gradient(135deg,#6498cc 0%,#536fb0 52%,#8060a7 100%);
+  color:#fff;box-shadow:0 0 0 1px #ffffff22 inset,0 4px 0 #172947,0 9px 16px #0004
+}
+#lessonsPage #lessonLibrary{
+  padding:18px;border:1px solid rgba(183,207,249,.56);border-radius:17px;
+  background:linear-gradient(145deg,#1c3d67 0%,#243f70 52%,#3d315f 100%)!important;
+  box-shadow:inset 0 1px #ffffff12,0 10px 22px #0003
+}
+#lessonsPage #lessonAllowance{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  margin:0 0 18px;padding:15px 18px;border:1px solid #a9c4eb;border-radius:13px;
+  background:linear-gradient(135deg,#3b75aa 0%,#385d96 55%,#5d4a82 100%)!important;
+  box-shadow:0 7px 16px #0003,inset 0 1px #ffffff18
+}
+#lessonsPage #lessonAllowance strong{display:block;color:#fff;font-size:1rem}
+#lessonsPage #lessonAllowance small{display:block;margin-top:3px;color:#eaf2ff}
+#lessonsPage #lessonAllowanceCount{min-width:90px;padding:8px 12px;border:1px solid #c0d6f5;border-radius:10px;background:#1b3158;color:#fff;font-size:1.2rem;font-weight:850}
+#lessonsPage .lesson-library-toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);align-items:end;gap:14px;
+  margin:0 0 16px;padding:0 0 15px;border-bottom:1px solid #ffffff2b
+}
+#lessonsPage #lessonDifficultySummary,#lessonsPage #lessonProgressSummary{color:#e5edff}
+#lessonsPage .lesson-library-filters{display:grid;gap:5px}
+#lessonsPage .lesson-filter{display:grid;gap:6px;color:#eaf2ff;font-size:.84rem;font-weight:750}
+#lessonsPage #lessonTopicFilter{
+  width:100%;min-height:46px;padding:10px 38px 10px 12px;appearance:none;
+  border:1px solid #91b3df;border-radius:11px;
+  background:linear-gradient(135deg,#315f91,#344f83 55%,#594579);color:#fff;
+  box-shadow:0 4px 0 #172947,0 7px 13px #0003
+}
+#lessonsPage #lessonTopicFilter option{background:#202d49;color:#fff}
+#lessonsPage #lessonCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#lessonsPage #lessonCards .lesson-card{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;min-width:0;min-height:132px;
+  padding:18px;border:1px solid rgba(183,207,249,.72)!important;border-radius:15px;
+  background:linear-gradient(135deg,#3b70a5 0%,#315487 52%,#584579 100%)!important;
+  color:#fff;box-shadow:0 6px 0 rgba(13,27,52,.65),0 11px 18px #0003,inset 0 1px #ffffff18;
+  text-align:left;transition:transform .17s ease,filter .17s ease,border-color .17s ease
+}
+#lessonsPage #lessonCards .lesson-card:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1);border-color:#e1ebff!important}
+#lessonsPage #lessonCards .lesson-card:disabled{opacity:.72;filter:saturate(.7)}
+#lessonsPage #lessonCards .lesson-card-main{display:grid;gap:7px;min-width:0}
+#lessonsPage #lessonCards .lesson-chip{width:max-content;max-width:100%;padding:4px 9px;border:1px solid #b7cef0;border-radius:999px;background:#182f53;color:#eaf2ff;font-size:.73rem;font-weight:800}
+#lessonsPage #lessonCards .lesson-card h3{margin:0;color:#fff;font-size:1.08rem;line-height:1.35}
+#lessonsPage #lessonCards .lesson-card p{margin:0;color:#e8efff;line-height:1.5}
+#lessonsPage #lessonCards .lesson-status{flex:0 0 auto;padding:6px 9px;border:1px solid #a9c4eb;border-radius:999px;background:#1b365b;color:#fff;font-size:.76rem;font-weight:800}
+#lessonsPage #lessonCards .lesson-status.completed{border-color:#8dd6ae;background:#18533f;color:#dcffeb}
+#lessonsPage #lessonCards .lesson-status.in-progress{border-color:#e5c78a;background:#654a27;color:#fff0cc}
+#lessonsPage .learning-auth-card,#lessonsPage .learning-course-unavailable{
+  border:1px solid #9bbbe6;background:linear-gradient(135deg,#315f91,#344f83 55%,#594579);
+  color:#fff;box-shadow:0 14px 30px #0004
+}
+#lessonsPage .learning-auth-card p,#lessonsPage .learning-course-unavailable p{color:#edf4ff}
+@media(max-width:800px){
+  #lessonsPage #dailyActivityGrid .daily-activity-cards,
+  #lessonsPage #lessonCards{grid-template-columns:minmax(0,1fr)}
+  #lessonsPage #dailyActivityGrid .daily-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  #lessonsPage .lessons-banner{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:22px 18px;min-height:160px}
+  #lessonsPage .lessons-help-tip-button{width:44px;height:44px;min-width:44px;min-height:44px}
+  #lessonsPage .lessons-content-panel{padding:17px 14px;border-radius:18px}
+  #lessonsPage #permanentLessonsPanel .difficulty-tabs{gap:6px;padding:6px}
+  #lessonsPage #permanentLessonsPanel .difficulty-tab{min-height:46px;padding:8px 4px;font-size:.88rem}
+  #lessonsPage #lessonLibrary{padding:13px}
+  #lessonsPage .lesson-library-toolbar{grid-template-columns:minmax(0,1fr);gap:9px}
+  #lessonsPage #lessonCards .lesson-card{align-items:flex-start;flex-direction:column;min-height:0;padding:15px}
+  #lessonsPage #lessonCards .lesson-status{align-self:flex-start}
+  #lessonsPage #dailyActivityGrid .daily-activity-tabs{gap:8px!important}
+  #lessonsPage #dailyActivityGrid .daily-activity-tab{min-height:52px;padding:10px 7px;font-size:.88rem}
+  #lessonsPage #dailyActivityGrid .daily-activity-panel{padding:14px}
+  #lessonsPage #lessonAllowance{align-items:flex-start;flex-direction:column}
+  #lessonsPage #lessonAllowanceCount{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  #lessonsPage .lessons-help-tip-button,#lessonsPage #dailyActivityGrid .daily-activity-tab,#lessonsPage #lessonCards .lesson-card{transition:none}
+}
+
