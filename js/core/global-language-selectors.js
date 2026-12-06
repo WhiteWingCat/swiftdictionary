@@ -120,7 +120,7 @@
     wrapper.dataset.controlFor = select.id;
 
     const icon = label.querySelector(".course-control-icon");
-    const captionElement = label.querySelector(".dictionary-filter-select > span");
+    const captionElement = label.querySelector("span");
     if (icon) wrapper.append(icon);
     else if (captionElement) {
       captionElement.classList.add("sd-language-caption");
