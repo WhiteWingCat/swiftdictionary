@@ -171,7 +171,7 @@ assert(css.includes('.lessons-help-row{display:flex;justify-content:flex-end'));
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
-assert(featureLoader.includes("daily-learning.js?v=3.4.0-p3"));
+assert(featureLoader.includes("daily-learning.js?v=3.4.0-p4"));
 assert(featureLoader.includes("lessons.js?v=3.4.0-p3"));
 
 // U3.4 visual acceptance: the page identity must be expressed through its full gradient surface system.
