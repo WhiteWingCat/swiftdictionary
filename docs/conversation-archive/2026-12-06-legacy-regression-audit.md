@@ -15,7 +15,7 @@ The application tree contains 498 entries. Historical release tests, migration f
 
 The main avoidable delay was CI trigger scope, not a single unused application script:
 
-- `u3-phase1-validation.yml` automatically ran the complete Playwright/Chromium suite for qualifying PRs and repeated one Flashcards styling test ten times. The complete Chromium job is now restricted to manual dispatch; the narrower architecture/content job remains path-triggered.
+- `u3-phase1-validation.yml` automatically ran the complete Playwright/Chromium suite for qualifying PRs and repeated one Flashcards styling test ten times. The entire historical U3 Phase 1 workflow (including its broad architecture/content suite and Full Chromium job) is now manual-dispatch/on-demand only; it is not a generic PR gate.
 - `u3-2-performance-baseline.yml` ran a Lighthouse comparison on every PR to main despite being a U3.2 performance-branch comparison. Its PR trigger was removed; its historical performance-branch push and manual trigger remain.
 - `u3-2-targeted-browser-regression.yml` ran legacy U3.2 browser checks on every PR to main. Its broad PR trigger was removed; historical branch and manual triggers remain.
 - `update-2-3-0-allowance-test.yml` ran a large historical local-Supabase/PostgreSQL migration suite for every PR. Its broad PR trigger was removed; its original branch and manual triggers remain.
