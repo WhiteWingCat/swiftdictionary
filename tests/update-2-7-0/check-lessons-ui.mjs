@@ -32,7 +32,7 @@ for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCar
 assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p8"));
 assert(featureLoader.includes("daily-learning.js?v=3.4.0-p9"));
 assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r3"));
-assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards{grid-template-columns:minmax(0,1fr)!important"));
+assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-heading{"));
 assert(css.includes("#learningIntroBackdrop[data-learning-intro-page=\"lessons\"] .learning-intro-dialog"));
 assert(confirmation.includes("linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)"));
@@ -182,7 +182,7 @@ assert(globalSelectors.includes('label.querySelector("span")'));
 assert(globalSelectors.includes('"lessonTopicFilter"') && globalSelectors.includes('control.select.dataset.placeholder'));
 assert(daily.includes("daily-activity-allowance-top") && !daily.includes("daily-activity-tab-indicator"));
 assert(html.includes("<h1>Dictionary</h1>") && html.includes("Explore words, discover meanings and examples, and build your vocabulary."));
-assert(html.includes("WORD EXPLORER") && html.includes("data-learning-intro-page=page"));
+assert(html.includes("WORD EXPLORER") && html.includes("dataset.learningIntroPage=page"));
 assert(html.includes(".dictionary-filter-pills .sd-language-trigger{") && html.includes(".dictionary-filter-pills .sd-language-listbox{"));
 assert(html.includes(".dictionary-filter-pills:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))"));
 assert(html.includes("border-radius:999px") && html.includes("Saved Words"));
