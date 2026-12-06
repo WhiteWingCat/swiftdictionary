@@ -2,7 +2,9 @@
 
 ## 2026-12-06
 
-- [U3.4 Lessons stylesheet cache correction and vertical Dictionary filters](2026-12-06-u3-4-lessons-cache-and-filter-column-fix.md) — identifies stale p6/p65 cache keys behind the unchanged Lessons appearance, forces a fresh p7 stylesheet/p66 loader request, and verifies the Dictionary filters as one vertical column with 13/13 focused browser tests.
+- [U3.4 Dictionary and Lessons full owner correction](2026-12-06-u3-4-dictionary-lessons-full-owner-correction.md) — corrects the earlier vertical-filter misinterpretation to the approved horizontal pill row, fixes Pages cache rewrite mismatch, removes Daily Learning gauge/icons, restores compact single-column activity sizing and applies blue-to-dark-navy styling across Lessons panels/buttons/prompts; focused Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
+
+- [U3.4 Lessons stylesheet cache correction and vertical Dictionary filters — interim historical record](2026-12-06-u3-4-lessons-cache-and-filter-column-fix.md) — records the earlier cache diagnosis and the now-superseded vertical-filter interpretation; see the newer full owner-correction archive for the final horizontal pill layout and p13/p72 cache fix.
 
 - [U3.4 Lessons reconstruction and Dictionary filter dropdowns](2026-12-06-u3-4-lessons-reconstruction-and-filter-dropdowns.md) — restores the Lessons banner introduction and question-mark Help & tips control, reconstructs the full Lessons page and converts English/Chinese/Malay Dictionary filters into one aligned column of custom website dropdowns.
 
