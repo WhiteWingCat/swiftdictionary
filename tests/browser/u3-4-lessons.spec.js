@@ -103,7 +103,7 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
   expect(layout.tabsWidth).toBeGreaterThan(layout.tabWidth*1.8);
 });
 
-test("Dictionary filters use one aligned dropdown column across English, Malay and Chinese",async({page})=>{
+test("Dictionary filters render as a horizontal pill row across English, Malay and Chinese",async({page})=>{
   await prepareLessonsShell(page);
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
@@ -111,17 +111,21 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   const column=page.locator("#dictionaryFilterColumn");
   await expect(column).toBeVisible();
   await expect(column.locator("#savedFilter")).toBeVisible();
-  const filterLayout=await column.evaluate(node=>({
-    columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,
-    items:[...node.children].map(child=>{const rect=child.getBoundingClientRect();return {top:rect.top,left:rect.left,width:rect.width};})
-  }));
-  expect(filterLayout.columns,"Dictionary filter controls must use one column").toBe(1);
-  expect(filterLayout.items,"Topic, category, alphabet and Saved words must be four stacked controls").toHaveLength(4);
-  for(let index=1;index<filterLayout.items.length;index++){
-    expect(filterLayout.items[index].top).toBeGreaterThan(filterLayout.items[index-1].top);
-    expect(Math.abs(filterLayout.items[index].left-filterLayout.items[0].left)).toBeLessThan(2);
-    expect(Math.abs(filterLayout.items[index].width-filterLayout.items[0].width)).toBeLessThan(2);
-  }
+  const filterLayout=await column.evaluate(node=>{
+    const visible=[...node.children].filter(child=>!child.hidden);
+    return {columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,items:visible.map(child=>{const rect=child.getBoundingClientRect();return {top:rect.top,left:rect.left,width:rect.width};})};
+  });
+  expect(filterLayout.columns,"Dictionary filters must appear in one horizontal row").toBe(4);
+  expect(filterLayout.items,"Topic, All Categories, Alphabet and Saved Words must be four pills").toHaveLength(4);
+  for(const item of filterLayout.items)expect(Math.abs(item.top-filterLayout.items[0].top)).toBeLessThan(2);
+  for(let index=1;index<filterLayout.items.length;index++)expect(filterLayout.items[index].left).toBeGreaterThan(filterLayout.items[index-1].left);
+  await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toHaveText("Topic");
+  await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-trigger')).toHaveText("All Categories");
+  await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-trigger')).toHaveText("Alphabet");
+  await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
+  await page.setViewportSize({width:390,height:844});
+  const mobilePillTops=await column.evaluate(node=>[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top));
+  for(const top of mobilePillTops)expect(Math.abs(top-mobilePillTops[0])).toBeLessThan(2);
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Actions");
@@ -154,6 +158,10 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(12);
+  const chinesePills=await column.evaluate(node=>({columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,items:[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect())}));
+  expect(chinesePills.columns).toBe(3);
+  expect(chinesePills.items).toHaveLength(3);
+  for(const rect of chinesePills.items)expect(Math.abs(rect.top-chinesePills.items[0].top)).toBeLessThan(2);
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
   await expect(page.locator('#chineseCategoryRow [data-chinese-category="actions"]')).toHaveAttribute("aria-pressed","true");
 });
