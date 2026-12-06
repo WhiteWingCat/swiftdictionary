@@ -1201,6 +1201,9 @@
   
     /* Dictionary filters: four compact, aligned pill controls in one row. */
     .dictionary-filter-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:9px;width:100%;margin:4px 0 18px}
+    #dictionaryFiltersContent,#dictionaryFilterColumn{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+    #dictionaryFilterColumn>*{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+    #dictionaryFilterColumn .sd-language-trigger,#dictionaryFilterColumn #savedFilter{box-sizing:border-box;max-width:100%}
     .dictionary-filter-pills:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
     .dictionary-filter-pills>*{width:100%;min-width:0}
     .dictionary-filter-pills .dictionary-filter-select[hidden]{display:none!important}
