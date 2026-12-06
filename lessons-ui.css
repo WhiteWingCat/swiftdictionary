@@ -1027,3 +1027,41 @@
   border-color:#e0edff!important;
   background:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
 }
+
+
+/* Final safety net: no Lessons button or dropdown option may fall back to a non-themed control. */
+#lessonsPage button:not(.sd-language-option),
+#lessonDetailPage button,
+#dailyActivityReader button,
+#learningIntroBackdrop[data-learning-intro-page="lessons"] button{
+  border-color:#a0bee4!important;
+  background:linear-gradient(135deg,#548ec4 0%,#376a9f 52%,#1b365d 100%)!important;
+  color:#fff!important;
+  box-shadow:0 4px 0 #10233d,0 8px 16px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.17)!important;
+}
+#lessonsPage button:not(.sd-language-option):hover:not(:disabled),
+#lessonDetailPage button:hover:not(:disabled),
+#dailyActivityReader button:hover:not(:disabled),
+#learningIntroBackdrop[data-learning-intro-page="lessons"] button:hover:not(:disabled){
+  border-color:#d5e7ff!important;
+  background:linear-gradient(135deg,#659ed1 0%,#4779ad 52%,#203f69 100%)!important;
+}
+#lessonsPage .sd-language-option{
+  min-height:42px;border-color:#82a8d5!important;
+  background:linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)!important;
+  color:#f7faff!important;
+}
+#lessonsPage .sd-language-option:hover:not(:disabled){
+  background:linear-gradient(135deg,#548ec4 0%,#376a9f 52%,#1b365d 100%)!important;
+}
+#lessonsPage .sd-language-option[aria-selected="true"]{
+  border-color:#d4e5fb!important;
+  background:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
+}
+#lessonsPage #dailyActivityGrid .daily-activity-tab.active,
+#lessonsPage #permanentLessonsPanel .difficulty-tab.active{
+  border-color:#e0edff!important;
+  background:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
+}
+#lessonsPage button:disabled,#lessonDetailPage button:disabled,
+#dailyActivityReader button:disabled{opacity:.58;cursor:not-allowed}
