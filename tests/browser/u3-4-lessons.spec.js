@@ -94,6 +94,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   const dictionaryStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
+      globalBackdrop:read("body"),
       search:read("#dictionaryPage .search-box"),
       filters:read("#dictionaryFiltersPanel"),
       grid:read("#wordGrid"),
@@ -174,4 +175,19 @@ test("Dictionary detail navigation is at the top and the mobile detail panel mee
   expect(geometry.modalRight).toBeCloseTo(geometry.viewport,0);
   expect(geometry.previousTop).toBeLessThan(geometry.headBottom);
   expect(geometry.nextTop).toBeLessThan(geometry.headBottom);
+});
+
+test("Dictionary pagination returns the user to the search section",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator('[data-page="dictionary"]').click();
+  await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
+  const next=page.locator("#nextPage");
+  await expect(next).toBeVisible();
+  await expect(next).toBeEnabled();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await next.click();
+  await expect.poll(()=>page.evaluate(()=>{
+    const search=document.querySelector("#dictionaryPage .search-box").getBoundingClientRect();
+    return search.top>=0&&search.top<innerHeight;
+  })).toBe(true);
 });
