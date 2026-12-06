@@ -12,6 +12,7 @@ vm.runInNewContext(englishLessonsSource,englishLessonsContext,{filename:"data/la
 const englishLessons=englishLessonsContext.window.SWIFT_ENGLISH_LESSONS;
 const workflow=fs.readFileSync(".github/workflows/update-2-7-0-chinese-dictionary.yml","utf8");
 const build=fs.readFileSync("build.sh","utf8");
+const premium=fs.readFileSync("premium-plan.js","utf8");
 const startAllowanceMigration=fs.readFileSync("supabase/migrations/20261122143000_update_2_7_0_lesson_start_allowance.sql","utf8");
 const count=(s,p)=>(s.match(p)||[]).length;
 assert.equal(count(html,/id="dailyPreferencesLegend"/g),1);
