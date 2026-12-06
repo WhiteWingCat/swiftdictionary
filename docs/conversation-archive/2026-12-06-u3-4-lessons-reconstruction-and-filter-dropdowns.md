@@ -42,6 +42,7 @@ The prior Help & tips move was misunderstood. The user only wanted detailed Dail
 - Updated the filter UI labels and visibility by selected course. The topic selector is hidden for Chinese; category and alphabet labels adapt to the selected course.
 - Corrected `malay-category-filters.js` to insert its topic/word-class source rows beside the Chinese source row inside the hidden wrapper, rather than incorrectly assuming those rows are direct children of the panel.
 - Exposed English and Malay filter reset APIs and connected them to Clear all so language-specific Topic/Category selections, alphabet, search and Saved words reset together.
+- Extended `js/core/global-language-selectors.js` to enhance the three Dictionary selectors with the existing custom keyboard-accessible trigger/listbox UI. Preserved wrapper IDs and visible captions, styled the dropdown options in the current blue-purple theme, and synchronized selected labels after course changes and Clear all.
 - Added explicit hidden-state styling for the Chinese course's hidden Topic selector.
 
 ## Regression updates
