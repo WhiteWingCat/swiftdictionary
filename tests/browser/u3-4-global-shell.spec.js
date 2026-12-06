@@ -96,8 +96,12 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   const controls = page.locator("#globalCourseControls");
   await expect(controls).toBeVisible();
   await expect(controls.locator(".sd-language-trigger")).toHaveCount(2);
-  await expect(page.locator("#premiumPlanOpen")).toBeVisible();
+  await expect(page.locator("#premiumPlanOpen")).toBeHidden();
   await expect(page.locator("#accountButton")).toBeVisible();
+  await page.locator("#accountButton").click();
+  await expect(page.locator("#accountMenu")).toBeVisible();
+  await expect(page.locator("#menuPremiumPlanOpen")).toBeVisible();
+  await page.locator("#accountButton").click();
   const translationTrigger = controls.locator('[data-control-for="translationSelect"] .sd-language-trigger');
   await translationTrigger.click();
   const translationList = page.locator("#translationSelectOptions");
@@ -118,6 +122,9 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
       headerWidth: header.width,
       actionsRight: actions.right,
       navRight: nav.right,
+      navClientWidth: document.querySelector(".primary-nav").clientWidth,
+      navScrollWidth: document.querySelector(".primary-nav").scrollWidth,
+      navItems: document.querySelectorAll(".primary-nav button").length,
       viewportWidth: innerWidth,
       horizontalOverflow: document.documentElement.scrollWidth > innerWidth
     };
@@ -125,6 +132,8 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   expect(metrics.horizontalOverflow).toBe(false);
   expect(metrics.actionsRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
   expect(metrics.navRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+  expect(metrics.navItems).toBe(4);
+  expect(metrics.navScrollWidth).toBeLessThanOrEqual(metrics.navClientWidth);
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "lessons");
