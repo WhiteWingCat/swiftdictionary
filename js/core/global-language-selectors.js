@@ -120,7 +120,9 @@
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "sd-language-trigger";
+    trigger.setAttribute("role", "combobox");
     trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-autocomplete", "none");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("aria-controls", select.id + "Options");
     const value = document.createElement("span");
