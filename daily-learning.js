@@ -1104,7 +1104,7 @@
       return '<button type="button" class="daily-activity-tab' + (active ? " active" : "") + '" id="dailyTab-' + tabType + '" aria-expanded="' + expanded + '" aria-controls="dailyActivityPanel" data-daily-tab="' + tabType + '"><span class="daily-activity-tab-label">' + esc(translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title) + (enabled?"":'<span class="daily-tab-paused">' + esc(dailyUi("Paused","已暂停")) + "</span>") + '</span></button>';
     }).join("");
     const panelTitle=translationLanguage==="zh"?meta.titleZh:meta.title;
-    const columns=snapshot.plan==="premium"?3:1;
+    const cardsLayoutClass="single-column";
     const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today","今日剩余"):!isEnabled?dailyUi("Paused in preferences","已在偏好设置中暂停"):!currentUser||!supabaseClient?dailyUi("Sign in to view allowance","登录后查看额度"):dailyUi("Not available on this plan","当前方案暂不可用");
     const allowanceValue=isEnabled&&availableForPlan?Math.max(0,remaining)+" / "+limit:"—";
     const allowanceCount='<aside class="daily-activity-allowance" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><small>'+esc(allowanceLabel)+'</small></aside>';
@@ -1116,6 +1116,7 @@
       allTypes.forEach(tabType=>{
         const button=tabsContainer.querySelector('[data-daily-tab="'+tabType+'"]');
         if(!button)return;
+        button.querySelectorAll(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon").forEach(icon=>icon.remove());
         const active=tabType===type,expanded=active&&!dailyTabsCollapsed,enabled=preferences[tabType+"_enabled"]!==false,tabMeta=activityMeta[tabType];
         button.classList.toggle("active",active);
         button.setAttribute("aria-expanded",String(expanded));
@@ -1132,7 +1133,7 @@
 
       });
     }
-    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards'+(columns===3?" premium":" free")+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
+    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards '+cardsLayoutClass+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
     const existingPanel=grid.querySelector("#dailyActivityPanel");
     if(existingPanel)existingPanel.outerHTML=panelMarkup;
     else grid.insertAdjacentHTML("beforeend",panelMarkup);
