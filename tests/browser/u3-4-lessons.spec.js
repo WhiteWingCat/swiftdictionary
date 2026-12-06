@@ -95,6 +95,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
       globalBackdrop:read("body"),
+      banner:getComputedStyle(document.querySelector("#dictionaryPage .hero-banner"),"::before").backgroundImage,
       search:read("#dictionaryPage .search-box"),
       filters:read("#dictionaryFiltersPanel"),
       grid:read("#wordGrid"),
