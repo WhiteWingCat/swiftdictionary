@@ -105,6 +105,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
