@@ -6,6 +6,7 @@ on:
     branches: [u3.4-development]
     paths:
       - "index.html"
+      - "js/core/global-language-selectors.js"
       - "malay-category-filters.js"
       - "english-category-filters.js"
       - "tests/browser/u3-4-dictionary.spec.js"
