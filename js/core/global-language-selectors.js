@@ -79,6 +79,7 @@
           closeControl(control, true);
         } else if (event.key === "Tab") {
           closeControl(control);
+          control.trigger.focus();
         }
       });
       control.listbox.append(item);
