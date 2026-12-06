@@ -162,12 +162,16 @@ function lessonTopicKey(x){
       const helpTip=el("lessonsPage")?.querySelector('[data-learning-help="lessons"]');
       if(helpTip){
         const helpLabel=course==="ms"?"Bantuan & petua":translationLanguage==="zh"?"帮助与提示":"Help & tips";
-        helpTip.textContent=helpLabel;
+        helpTip.textContent="?";
         helpTip.setAttribute("aria-label",helpLabel+" — Lessons introduction and FAQs");
         helpTip.title=helpLabel;
       }
-      const lessonsIntro=document.querySelector("#lessonsPage .learning-banner .page-intro");
-      if(lessonsIntro){if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan.";else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build English skills through guided explanations, examples and short practice."; }
+      const lessonsIntro=el("lessonsBannerDescription");
+      if(lessonsIntro){
+        if(course==="zh")lessonsIntro.textContent=translationLanguage==="zh"?"通过讲解、例句和练习学习中文。建议使用中文键盘。":"Build Chinese skills through guided explanations, examples and practice. A Chinese keyboard is recommended.";
+        else if(course==="ms")lessonsIntro.textContent="Pelajari Bahasa Melayu melalui penerangan, contoh dan latihan ringkas.";
+        else lessonsIntro.textContent=translationLanguage==="zh"?"通过引导式讲解、示例和简短练习提升英语能力。":"Build language skills through guided explanations, examples and short practice.";
+      }
       const topic=el("lessonTopicFilter");
       const currentLessons=lessons();
       const topics=[...new Set(currentLessons.map(lessonTopicKey).filter(Boolean))];
