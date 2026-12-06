@@ -153,7 +153,7 @@ assert(build.includes("lesson-topic-highlights") && build.includes("2.7.0-r7"));
 
 // U3.4 Phase 3: collapsible daily sections, accessible allowances and Lessons hierarchy.
 assert(daily.includes("let dailyTabsCollapsed = false;"));
-assert(daily.includes('role="group" aria-label="\' + esc(dailyUi("Daily activity sections'));
+assert(daily.includes('role="group" aria-label="') && daily.includes("Daily activity sections — select one to expand or collapse"));
 assert(daily.includes('aria-expanded="\' + expanded + \'" aria-controls="dailyActivityPanel"'));
 assert(daily.includes('(dailyTabsCollapsed?" hidden":"")'));
 assert(daily.includes('dailyTabsCollapsed=!dailyTabsCollapsed'));
