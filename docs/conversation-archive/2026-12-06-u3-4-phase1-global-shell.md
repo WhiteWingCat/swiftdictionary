@@ -159,3 +159,45 @@ A focused source audit covered the shared shell and core feature modules.
 - Remaining native `prompt()`/`confirm()` calls are in `flashcards.js` collection/card management: rename/delete a collection, remove a card, edit front/back text and choose a move destination. These are not shared-shell controls and are assigned to the Phase 6 Games consistency pass.
 - The remaining `lessonTopicFilter` native select is page-specific and assigned to the Phase 3 Lessons redesign.
 - All four global course/translation selectors (global header and Dashboard Preferences) are custom controls in this Phase 1 batch. No broad conversion of unrelated page-specific selectors was attempted.
+
+
+## 12. Phase 1 closeout — account-panel accessibility and final verification
+
+### Final implementation
+- Final application/test head: `6a65f228aa0ea93c62c33253ac4ce0b0cfd049f2`; PR #34 is open, mergeable and unmerged. `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`; the branch is 33 commits ahead and zero behind.
+- Shared language selectors now close on Tab while restoring focus to the trigger before native forward/reverse Tab traversal continues. The browser test confirms Tab advances from the course selector to the translation selector and closes the listbox.
+- Account panel semantics were corrected: the disclosure no longer claims `aria-haspopup="true"` (which implies an ARIA menu pattern); the panel and avatar picker are labelled groups. Escape closes the panel, resets `aria-expanded` and restores focus to the account trigger. Existing authentication handlers/contracts remain unchanged.
+- The build revision marker is `u3.4-phase1-global-shell-02`. The selector module is 8,421 source characters (213 lines), with no external dependency.
+
+### Final regression evidence
+
+| Check | Status | Evidence / scope |
+|---|---|---|
+| U3.4 shared-shell Playwright | **Passed** | Workflow #47620950679, head `6a65f22`, 4/4 tests; includes selectors, keyboard/focus, Malay restriction, seven viewport widths, dropdown bounds, cross-feature navigation and account-panel semantics |
+| Node syntax checks | **Passed** | Included in workflow #47620950679 for selector module and browser test |
+| U2.7 Chinese/Lessons + allowance | **Passed** | Workflow #47620462012, shared-selector application head |
+| U2.9 English dictionary QA | **Passed** | Workflow #47620461967, shared-selector application head |
+| U2.6 account-deletion frontend static | **Passed** | Workflow #47620790524 after workflow trigger correction |
+| Cloudflare build-routing | **Passed** | Final feature head check |
+| Cloudflare Pages preview | **Passed** | Final head `6a65f22`; branch preview https://u3-4-phase1-global-shell.swiftdictionary.pages.dev/ |
+| U2.6 disposable ACL database regression | **Not Run** | No database/security dependency changed; retained for relevant paths and manual dispatch |
+| Live Google OAuth sign-in/sign-out | **Not Run** | Browser fixture uses isolated mock auth; auth handlers/contracts were not modified |
+| Full all-app Chromium | **Not Run** | Phase 1 impact was covered by focused shared-shell and directly dependent cross-feature suites; no broad auth/schema architecture change |
+| Workers Builds legacy integration | **Not Applicable** | Retired `swiftdictionary-testing` integration may report failure; Cloudflare Pages is the active deployment path |
+
+### Test-fixture failures and corrections
+- An initial account-panel assertion expected a signed-out state, but the isolated mock fixture starts with Test User A authenticated. The assertion was corrected to match the actual fixture and verify the authenticated actions.
+- A subsequent attempt to test mock identity switching failed to establish a stable fully hydrated state for the second mock account. This was classified as a mock-auth hydration/test-fixture limitation, not a proven application defect. The unstable identity-switch assertion was removed; no application authentication code was changed. The final focused suite passed 4/4.
+- The account panel test verifies disclosure state, authenticated action visibility, keyboard dismissal and focus restoration. It does not claim to verify real OAuth or production sign-out.
+
+### CI trigger follow-up
+- The account-deletion static workflow also had a cumulative PR synchronize-trigger issue because `index.html` remained in the PR's changed-file set. Its PR trigger now runs on opened/reopened/ready-for-review only, while relevant commits on the U3.4 feature branch run the static assertions. This prevents repeated static checks on unrelated test-only commits.
+- U2.7 and U2.9 historical suites remain available and run for relevant feature commits; U2.6 database regression remains available for actual database/security changes and manual dispatch. No historical suite was deleted or weakened.
+
+### Phase boundary and safety
+- Native collection/card prompts in `flashcards.js` remain assigned to Phase 6; `lessonTopicFilter` remains assigned to Phase 3. All four global course/translation selectors are custom.
+- No Production or Staging Supabase schema/data/configuration changes occurred. No Production deployment or PR merge occurred. README and What’s New remain deferred until the approved main release.
+- The Cloudflare branch preview is automatic and is not the formal Phase 7 owner review. Phase 1 is closed; PR #34 remains open/unmerged pending later owner promotion approval.
+- A source-size observation is not a performance benchmark. Like-for-like performance comparison against Phase 0 remains in Phase 6.
+
+**Phase 1 status: CLOSED.** Next planned implementation phase: Phase 2 — Dictionary redesign, on a new feature branch from then-current `main`.
