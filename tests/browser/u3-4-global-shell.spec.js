@@ -196,7 +196,7 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
 });
 
 
-test("Account panel has clear disclosure state, keyboard dismissal and correct signed-out actions", async ({ page }) => {
+test("Account panel has clear disclosure state, keyboard dismissal and auth-aware actions", async ({ page }) => {
   await preparePublicShell(page);
   const trigger = page.locator("#accountButton");
   const menu = page.locator("#accountMenu");
@@ -207,11 +207,11 @@ test("Account panel has clear disclosure state, keyboard dismissal and correct s
   await page.keyboard.press("Enter");
   await expect(menu).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#menuSignIn")).toBeVisible();
-  await expect(page.locator("#menuProfile")).toBeHidden();
-  await expect(page.locator("#menuPreferences")).toBeHidden();
-  await expect(page.locator("#menuSwitchAccount")).toBeHidden();
-  await expect(page.locator("#menuSignOut")).toBeHidden();
+  await expect(page.locator("#menuSignIn")).toBeHidden();
+  await expect(page.locator("#menuProfile")).toBeVisible();
+  await expect(page.locator("#menuPreferences")).toBeVisible();
+  await expect(page.locator("#menuSwitchAccount")).toBeVisible();
+  await expect(page.locator("#menuSignOut")).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
@@ -223,6 +223,15 @@ test("Account panel has clear disclosure state, keyboard dismissal and correct s
   await page.locator("#dictionaryPage h1").click({ force: true });
   await expect(menu).toBeHidden();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+  await trigger.click();
+  await page.locator("#menuSignOut").click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator("#menuSignIn")).toBeVisible();
+  await expect(page.locator("#menuProfile")).toBeHidden();
+  await expect(page.locator("#menuPreferences")).toBeHidden();
+  await expect(page.locator("#menuSwitchAccount")).toBeHidden();
+  await expect(page.locator("#menuSignOut")).toBeHidden();
 
   await trigger.click();
   await page.locator("#menuSignIn").click();
