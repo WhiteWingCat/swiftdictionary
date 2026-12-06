@@ -52,8 +52,8 @@ test("Lessons restores the banner introduction and original question-mark Help &
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
-  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p13"]')).toHaveCount(1);
-  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p13"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p14"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p14"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
   const topic=page.locator("#dailyTab-daily_topic"),application=page.locator("#dailyTab-daily_application");
@@ -70,15 +70,22 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await expect(topic).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
   await expect(panel.locator(".daily-activity-allowance-track,[role=progressbar],progress,meter")).toHaveCount(0);
+  await expect(panel.locator('[data-allowance-display="numeric-only"]')).toBeVisible();
   await expect(topic.locator(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon")).toHaveCount(0);
   expect(await topic.innerText()).not.toMatch(/[+−]/);
+  const tabPseudo=await topic.evaluate(node=>({before:getComputedStyle(node,"::before").content,after:getComputedStyle(node,"::after").content}));
+  expect(tabPseudo.before).toBe("none");
+  expect(tabPseudo.after).toBe("none");
   const activitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),cards=node.querySelector(".daily-activity-cards"),tab=document.querySelector("#dailyTab-daily_topic");
     const panelStyle=getComputedStyle(node),headingStyle=getComputedStyle(heading);
-    return {panelPadding:panelStyle.paddingTop,panelRadii:[panelStyle.borderTopLeftRadius,panelStyle.borderTopRightRadius,panelStyle.borderBottomRightRadius,panelStyle.borderBottomLeftRadius],headingPadding:headingStyle.padding,headingMargin:headingStyle.margin,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
+    return {panelPadding:panelStyle.paddingTop,panelWidth:node.getBoundingClientRect().width,gridWidth:node.parentElement.getBoundingClientRect().width,panelRadii:[panelStyle.borderTopLeftRadius,panelStyle.borderTopRightRadius,panelStyle.borderBottomRightRadius,panelStyle.borderBottomLeftRadius],headingPadding:headingStyle.padding,headingBorder:headingStyle.borderTopWidth,headingMargin:headingStyle.margin,headingBackground:headingStyle.backgroundImage,cardColumns:getComputedStyle(cards).gridTemplateColumns.split(" ").length,cardPadding:cards.firstElementChild?getComputedStyle(cards.firstElementChild).padding:null,tabHeight:tab.getBoundingClientRect().height};
   });
   expect(activitySizing.cardColumns,"Daily activity cards must return to the original single-column layout").toBe(1);
+  expect(Math.abs(activitySizing.panelWidth-activitySizing.gridWidth)).toBeLessThan(2);
   expect(activitySizing.headingPadding,"Daily activity heading must not add a second framed panel").toBe("0px");
+  expect(activitySizing.headingBorder).toBe("0px");
+  expect(activitySizing.headingBackground).toBe("none");
   expect(activitySizing.panelPadding).toBe("25px");
   expect(activitySizing.panelRadii).toEqual(["0px","17px","17px","17px"]);
   expect(activitySizing.headingMargin).toBe("0px 0px 17px");
@@ -92,7 +99,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   });
   expect(mobileActivitySizing.padding).toBe("15px");
   expect(mobileActivitySizing.radii).toEqual(["0px","13px","13px","13px"]);
-  expect(mobileActivitySizing.headingDirection).toBe("column");
+  expect(mobileActivitySizing.headingDirection).toBe("row");
   expect(mobileActivitySizing.tabHeight).toBeLessThanOrEqual(46);
   await page.setViewportSize({width:1280,height:800});
   await page.keyboard.press("Enter");
@@ -150,19 +157,38 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   await expect(column.locator("#savedFilter")).toBeVisible();
   const filterLayout=await column.evaluate(node=>{
     const visible=[...node.children].filter(child=>!child.hidden);
-    return {columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,items:visible.map(child=>{const rect=child.getBoundingClientRect();return {top:rect.top,left:rect.left,width:rect.width};})};
+    const trigger=node.querySelector(".sd-language-trigger");
+    const saved=node.querySelector("#savedFilter");
+    return {
+      display:getComputedStyle(node).display,
+      flexWrap:getComputedStyle(node).flexWrap,
+      items:visible.map(child=>{const rect=child.getBoundingClientRect();return {top:rect.top,left:rect.left,width:rect.width};}),
+      triggerRadius:trigger&&getComputedStyle(trigger).borderRadius,
+      savedRadius:saved&&getComputedStyle(saved).borderRadius,
+      labels:[...node.querySelectorAll(".sd-language-value")].map(el=>el.textContent.trim())
+    };
   });
-  expect(filterLayout.columns,"Dictionary filters must appear in one horizontal row").toBe(4);
+  expect(filterLayout.display,"Dictionary filters must be rendered as a horizontal pill row").toBe("flex");
+  expect(filterLayout.flexWrap,"Dictionary filter pills must remain on one row").toBe("nowrap");
   expect(filterLayout.items,"Topic, All Categories, Alphabet and Saved Words must be four pills").toHaveLength(4);
   for(const item of filterLayout.items)expect(Math.abs(item.top-filterLayout.items[0].top)).toBeLessThan(2);
   for(let index=1;index<filterLayout.items.length;index++)expect(filterLayout.items[index].left).toBeGreaterThan(filterLayout.items[index-1].left);
+  expect(filterLayout.triggerRadius).toBe("999px");
+  expect(filterLayout.savedRadius).toBe("999px");
+  expect(filterLayout.labels).toEqual(["Topic","All Categories","Alphabet"]);
   await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topic");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
   await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-value')).toHaveText("Alphabet");
   await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
   await page.setViewportSize({width:390,height:844});
-  const mobilePillTops=await column.evaluate(node=>[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top));
-  for(const top of mobilePillTops)expect(Math.abs(top-mobilePillTops[0])).toBeLessThan(2);
+  const mobilePillLayout=await column.evaluate(node=>({
+    flexWrap:getComputedStyle(node).flexWrap,
+    tops:[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect().top),
+    scrollWidth:node.scrollWidth,clientWidth:node.clientWidth
+  }));
+  expect(mobilePillLayout.flexWrap).toBe("nowrap");
+  for(const top of mobilePillLayout.tops)expect(Math.abs(top-mobilePillLayout.tops[0])).toBeLessThan(2);
+  expect(mobilePillLayout.scrollWidth).toBeGreaterThanOrEqual(mobilePillLayout.clientWidth);
   await page.setViewportSize({width:1280,height:800});
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
@@ -196,8 +222,9 @@ test("Dictionary filters render as a horizontal pill row across English, Malay a
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(12);
-  const chinesePills=await column.evaluate(node=>({columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,items:[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect())}));
-  expect(chinesePills.columns).toBe(3);
+  const chinesePills=await column.evaluate(node=>({display:getComputedStyle(node).display,flexWrap:getComputedStyle(node).flexWrap,items:[...node.children].filter(child=>!child.hidden).map(child=>child.getBoundingClientRect())}));
+  expect(chinesePills.display).toBe("flex");
+  expect(chinesePills.flexWrap).toBe("nowrap");
   expect(chinesePills.items).toHaveLength(3);
   for(const rect of chinesePills.items)expect(Math.abs(rect.top-chinesePills.items[0].top)).toBeLessThan(2);
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
@@ -235,7 +262,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
   if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroClose").click();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p13"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p14"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
