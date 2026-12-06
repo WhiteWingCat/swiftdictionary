@@ -60,3 +60,14 @@ Official sources:
 - [Cross-Border Transfer Guidelines](https://www.pdp.gov.my/en/akta/personal-data-protection-guidelines-on-cross-border-transfer-of-personal-data-cbpdt/)
 
 Decision: privacy/legal gate remains open. Do not expand tracking or add remote avatar requests pending qualified review.
+
+
+### Follow-up staging evidence and achievement RPC validation
+
+A read-only aggregate query against the separate Staging project found one completed Advanced Flashcards Recall session in sentence presentation mode, but it had 9 incorrect and 1 unanswered item; it is not a clean achievement example. Staging has no EducationTile Endless sessions or attempts. Production also has no examples of either target mode.
+
+The Production complete_my_flashcard_game_impl RPC treats unanswered cards as mistakes, records both counts, and returns the existing result for duplicate completion requests. Thus Queen sweep can be enforced using a completed Advanced session with zero incorrect and zero unanswered items across any supported recall presentation (word, definition, translation, mixed, sentence).
+
+The Production EducationTile RPC sets Endless target rounds to 100, increments successful_rounds only on correct attempts, increments mistake_count on incorrect/red tiles, and stores ordered attempt records. The finalized plan's cumulative Perfection and within-session streak semantics map directly to those server-owned records.
+
+No staging test session was created or modified; successful unlock paths remain a later controlled staging test.
