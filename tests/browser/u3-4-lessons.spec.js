@@ -232,7 +232,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   expect(await page.locator("#lessonsPage .lessons-content-stack").evaluate(node=>getComputedStyle(node).display)).toBe("grid");
   for(const [surface,background] of Object.entries(lessonsStyles)){
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
-    expect(background, "Lessons "+surface+" must end in a dark-blue stop, not purple or magenta").toMatch(/rgb\\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\\)/);
+    expect(background, "Lessons "+surface+" must end in a dark-blue stop, not purple or magenta").toMatch(/rgb\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\)/);
   }
   await page.locator('#lessonsPage [data-learning-help="lessons"]').click();
   const helpDialog=page.locator("#learningIntroBackdrop");
