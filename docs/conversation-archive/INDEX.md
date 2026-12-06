@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 Dictionary and Lessons follow-up — inline filters and numeric allowance](2026-12-06-u3-4-dictionary-lessons-inline-filters-and-allowance.md) — restores inline desktop Dictionary pills, a non-scrolling mobile filter sheet, exact English/Malay/Chinese pill sets, plain numeric allowance styling, Lessons CSS p15 cache invalidation and verified Phase 2/3 browser plus Pages preview checks.
+
 - [U3.4 Dictionary and Lessons follow-up, plan audit and verified corrections](2026-12-06-u3-4-dictionary-lessons-follow-up.md) — full re-audit of the approved Dictionary/Lessons plan, horizontal filter pills, numeric-only allowance, icon-free compact Daily Learning layout, complete blue-to-dark-blue Lessons styling, p73/p14 cache invalidation and focused Phase 2/3 browser evidence.
 
 - [U3.4 Dictionary and Lessons full owner correction](2026-12-06-u3-4-dictionary-lessons-full-owner-correction.md) — corrects the earlier vertical-filter misinterpretation to the approved horizontal pill row, fixes Pages cache rewrite mismatch, removes Daily Learning gauge/icons, restores compact single-column activity sizing and applies blue-to-dark-navy styling across Lessons panels/buttons/prompts; focused Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
