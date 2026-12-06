@@ -93,6 +93,42 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
   expect(layout.tabsWidth).toBeGreaterThan(layout.tabWidth*1.8);
 });
 
+test("Dictionary filters use one aligned dropdown column across English, Malay and Chinese",async({page})=>{
+  await prepareLessonsShell(page);
+  await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
+  await page.locator("#openDictionaryFilters").click();
+  const column=page.locator("#dictionaryFilterColumn");
+  await expect(column).toBeVisible();
+  await expect(column.locator("#savedFilter")).toBeVisible();
+  await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
+  await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
+  await page.locator("#dictionaryTopicSelect").selectOption({label:"Actions"});
+  await expect(page.locator('#englishTopicCategoryRow [data-english-category="Actions"]')).toHaveAttribute("aria-pressed","true");
+  await page.locator("#dictionaryCategorySelect").selectOption("noun");
+  await expect(page.locator('#categoryRow [data-category="noun"]')).toHaveAttribute("aria-pressed","true");
+  await page.locator("#dictionaryAlphabetSelect").selectOption("A");
+  await expect(page.locator('#alphabet [data-letter="A"]')).toHaveAttribute("aria-pressed","true');
+
+  await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
+  await page.locator("#courseSelectOptions [data-value='ms']").click();
+  await expect(page.locator("#dictionaryTopicSelectLabel")).toHaveText("Topik");
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Golongan kata");
+  await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(17);
+  await page.locator("#dictionaryTopicSelect").selectOption("daily-life");
+  await expect(page.locator('#malayTopicRow [data-malay-category="daily-life"]')).toHaveAttribute("aria-pressed","true");
+  await page.locator("#dictionaryCategorySelect").selectOption("noun");
+  await expect(page.locator('#malayPartRow [data-malay-part="noun"]')).toHaveAttribute("aria-pressed","true');
+
+  await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
+  await page.locator("#courseSelectOptions [data-value='zh']").click();
+  await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
+  await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
+  await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(12);
+  await page.locator("#dictionaryCategorySelect").selectOption("actions");
+  await expect(page.locator('#chineseCategoryRow [data-chinese-category="actions"]')).toHaveAttribute("aria-pressed","true");
+});
+
 test("Dictionary and Lessons apply their full page-specific gradient surface systems",async({page})=>{
   await prepareLessonsShell(page);
   await page.locator('[data-page="dictionary"]').click();
