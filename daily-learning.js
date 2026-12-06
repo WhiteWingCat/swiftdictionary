@@ -375,7 +375,7 @@
   let preferences = Object.fromEntries(preferenceKeys.map(key => [key, true]));
   let selectedDailyTab = "daily_topic";
   // Keep disclosure state across language/allowance refreshes without rebuilding the tab controls.
-  let dailyTabsCollapsed = false;
+  let dailyTabsCollapsed = true;
   let snapshot = { timezone:"UTC", day:"", plan:"free", limits:{}, completed:{}, completedToday:[], openSessions:[], dailyResults:[], content:{} };
   let readerState = null;
   let readerStateUserId = null;
