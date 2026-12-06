@@ -36,6 +36,10 @@ test("mobile dictionary filters open as an accessible sheet and apply without cl
   await expect(panel).toHaveAttribute("role", "dialog");
   await expect(panel).toHaveAttribute("aria-modal", "true");
   await expect(page.locator("#closeDictionaryFilters")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#applyDictionaryFilters")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#closeDictionaryFilters")).toBeFocused();
 
   const geometry = await panel.evaluate(node => {
     const rect = node.getBoundingClientRect();
@@ -110,4 +114,35 @@ test("word detail navigation follows the filtered results and stops at both boun
   await page.locator("#previousButton").click();
   await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
   await expect(page.locator("#previousButton")).toBeDisabled();
+});
+
+
+test("applied dictionary filters remain intact when opening and closing word details", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#openDictionaryFilters").click();
+  await page.locator("#search").fill("ability");
+  await page.locator("#categoryRow [data-category='noun']").click();
+  await page.locator("#applyDictionaryFilters").click();
+  const countBefore = await page.locator("#count").textContent();
+  await page.locator("#wordGrid .word-card").first().click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await page.locator("#closeButton").click();
+  await expect(page.locator("#search")).toHaveValue("ability");
+  await expect(page.locator("#categoryRow [data-category='noun']")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#count")).toHaveText(countBefore);
+});
+
+test("Malay dictionary entries remain searchable and detail translations refresh", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#courseSelect").selectOption("ms");
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("air");
+  await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: /^air$/ })).toHaveCount(1);
+  await page.locator("#wordGrid .word-card").filter({ has: page.locator(".word-name", { hasText: /^air$/ }) }).click();
+  await expect(page.locator("#modalDefinition")).toContainText("Water");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(page.locator("#modalDefinition")).toContainText("水");
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
 });
