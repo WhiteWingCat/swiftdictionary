@@ -1,9 +1,9 @@
 # U3.4 Phase 3 — Lessons redesign
 
 **Date:** 2026-12-06  
-**Status:** In progress  
+**Status:** Complete  
 **Implementation branch:** `u3.4-development`  
-**Current application checkpoint:** `862d40c9da2273b9a87f5110c4316e11b1cf9f43`
+**Current branch head:** `95b19e6a31c372482347d1cca7522c52f7779ab1`
 
 ## Branch discipline
 
@@ -30,12 +30,15 @@ The owner reiterated the minimal-branch rule: U3.4 phases must continue on the s
 
 ## Verification checkpoint
 
-Workflow #47624846295 initially failed because a new static test included the help row in its banner-only assertion. The assertion boundary was corrected. Workflow #47624976728 passed source syntax and static/content contracts; existing Chinese lesson checks and 12 typed-content/practice unit tests completed successfully. The first browser attempt had two test-only locator mistakes (checking a whole modal for title text instead of the title element, and selecting multiple h3 elements instead of the activity heading); these selectors were corrected in the current head. The corrected browser workflow is pending at this checkpoint.
-
-Cloudflare Pages successfully deployed commit `862d40c` to `https://35008887.swiftdictionary.pages.dev`. This is a development preview, not Production deployment or owner acceptance.
-
-No Supabase schema, data, RLS, RPC or configuration changes were made. No Staging data was changed. No Production deployment occurred. README and What's New remain deferred until the final U3.4 release.
+- Clean current-head workflow #47626130924 passed **7/7 Playwright browser tests**: four shared-shell regressions and three Lessons-specific tests covering relocated help while signed out, keyboard collapse/expand with preserved focus, translation refresh, and narrow mobile layout.
+- Source syntax and static/runtime contracts passed.
+- Existing Chinese Lessons checks passed.
+- Twelve typed-content/practice unit tests passed.
+- The first focus regression run was blocked by the automatically displayed Lessons introduction overlay retaining focus on its Close button. The browser fixture now closes that automatic overlay before exercising keyboard controls; the application tab controls themselves preserve focus by retaining their DOM nodes.
+- Cloudflare Pages deployed the exact clean verification head `95b19e6` successfully to `https://9758762c.swiftdictionary.pages.dev`; stable branch preview: `https://u3-4-development.swiftdictionary.pages.dev/`.
+- The retired Workers Builds integration continues to report an unrelated build in progress/failure; it is not an active hosting path. Cloudflare Pages is the active preview and passed.
+- No Supabase schema, data, RLS, RPC or configuration changes were made. No Staging data changed. No Production deployment occurred. README and What's New remain deferred until the final U3.4 release.
 
 ## Next work
 
-Inspect the corrected current-head browser workflow results. If all pass, review remaining Phase 3 acceptance criteria and perform only any necessary focused regressions. Continue Phase 4 on `u3.4-development`; do not create another phase branch.
+Continue Phase 4 from `u3.4-development` at the latest branch head. Do not create another phase branch or merge any partial U3.4 work to `main`. Open one consolidated U3.4 release PR only after all phases and release gates are complete.
