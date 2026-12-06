@@ -1121,7 +1121,7 @@
       if(nextType===selectedDailyTab) dailyTabsCollapsed=!dailyTabsCollapsed;
       else { selectedDailyTab=nextType; dailyTabsCollapsed=false; }
       renderCards();
-      grid.querySelector('[data-daily-tab="'+nextType+'"]')?.focus();
+      requestAnimationFrame(()=>grid.querySelector('[data-daily-tab="'+nextType+'"]')?.focus({preventScroll:true}));
     }));
     grid.querySelectorAll("[data-start-daily]").forEach(button => button.addEventListener("click",() => {
       const entry=contentByKey.get(button.dataset.startDaily+"|"+button.dataset.contentId)||null;
