@@ -204,4 +204,9 @@ assert(html.includes("grid-template-columns:repeat(4,minmax(0,1fr))") && html.in
 assert(html.includes("grid-column:1;grid-row:1") && html.includes("grid-column:2;grid-row:1"));
 assert(premium.includes('getElementById("menuPremiumPlanOpen")') && premium.includes("triggers.forEach"));
 
-console.log("U3.4 Dictionary, Lessons, Help-tip and responsive shell contracts passed.");
+
+assert(html.includes('class="modal-word-navigation"') && html.includes('id="previousButton"') && html.includes('id="nextButton"'));
+assert(!html.includes('<button id="previousButton" class="secondary-button" type="button">← Previous</button>'));
+assert(html.includes("justify-content:flex-end!important") && html.includes("dictionaryDetailSlideIn"));
+
+console.log("U3.4 Dictionary detail, Lessons, Help-tip and responsive shell contracts passed.");
