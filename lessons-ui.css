@@ -1407,18 +1407,24 @@
   background:var(--lessons-gradient-raised)!important;color:#f7faff!important;
   box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.1)!important;
 }
+/* The allowance is a compact numeric readout, never a gauge or a separate card. */
 #lessonsPage #dailyActivityGrid .daily-activity-allowance{
-  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;gap:2px!important;
-  width:auto!important;min-width:96px!important;max-width:none!important;
-  padding:7px 9px!important;border:1px solid var(--lessons-outline)!important;border-radius:10px!important;
-  background:var(--lessons-gradient-deep)!important;box-shadow:0 5px 12px rgba(0,0,0,.24)!important;
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;gap:8px!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;white-space:nowrap!important;
 }
 #lessonsPage #dailyActivityGrid .daily-activity-allowance-top{
-  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;
+  display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:7px!important;
 }
-#lessonsPage #dailyActivityGrid .daily-activity-allowance-label{font-size:.62rem!important}
-#lessonsPage #dailyActivityGrid .daily-activity-allowance strong{font-size:1.08rem!important}
+#lessonsPage #dailyActivityGrid .daily-activity-allowance-label{
+  color:#dceaff!important;font-size:.68rem!important;font-weight:800!important;letter-spacing:.06em!important;
+}
+#lessonsPage #dailyActivityGrid .daily-activity-allowance strong{
+  color:#fff!important;font-size:1.08rem!important;line-height:1.2!important;font-variant-numeric:tabular-nums!important;
+}
+#lessonsPage #dailyActivityGrid .daily-activity-allowance small{display:none!important}
 #lessonsPage #dailyActivityGrid .daily-activity-allowance-track,
 #lessonsPage #dailyActivityGrid [role="progressbar"],
 #lessonsPage #dailyActivityGrid progress,
