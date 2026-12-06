@@ -153,3 +153,24 @@ test("Mobile shell keeps title and account aligned, fits four navigation items a
   await expect(page.locator("#menuPremiumPlanOpen")).toBeVisible();
   await expect(page.locator("#premiumPlanOpen")).toBeHidden();
 });
+
+test("Dictionary detail navigation is at the top and the mobile detail panel meets the right edge",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await prepareLessonsShell(page);
+  await page.locator('[data-page="dictionary"]').click();
+  const word=page.locator("#wordGrid .word-card").first();
+  await expect(word).toBeVisible({timeout:15000});
+  await word.click();
+  await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
+  await expect(page.locator("#modalBackdrop .modal-head #previousButton")).toBeVisible();
+  await expect(page.locator("#modalBackdrop .modal-head #nextButton")).toBeVisible();
+  const geometry=await page.evaluate(()=>{
+    const modal=document.querySelector("#modalBackdrop .modal").getBoundingClientRect();
+    const previous=document.querySelector("#previousButton").getBoundingClientRect();
+    const next=document.querySelector("#nextButton").getBoundingClientRect();
+    return {modalLeft:modal.left,modalRight:modal.right,previousTop:previous.top,nextTop:next.top,headBottom:document.querySelector("#modalBackdrop .modal-head").getBoundingClientRect().bottom,viewport:innerWidth};
+  });
+  expect(geometry.modalRight).toBeCloseTo(geometry.viewport,0);
+  expect(geometry.previousTop).toBeLessThan(geometry.headBottom);
+  expect(geometry.nextTop).toBeLessThan(geometry.headBottom);
+});
