@@ -1062,6 +1062,129 @@
     #dictionaryPage .hero-banner::before{background:linear-gradient(108deg,rgba(29,66,111,.86) 0%,rgba(47,62,117,.68) 52%,rgba(68,49,112,.42) 100%)}
     #dictionaryPage .hero-banner-content .eyebrow{color:#d9e8ff}
 
+  
+    /* U3.4 visual correction — diagonal global atmosphere, complete section navigation,
+       and the Dictionary surfaces that were still using the legacy grey treatment. */
+    body {
+      background:
+        radial-gradient(ellipse at 8% 4%, rgba(78,139,220,.20), transparent 38%),
+        radial-gradient(ellipse at 92% 88%, rgba(143,91,198,.18), transparent 42%),
+        linear-gradient(135deg,#101c35 0%,#172b49 34%,#282044 70%,#1a1932 100%) fixed !important;
+      background-attachment:fixed !important;
+    }
+    header {
+      background:linear-gradient(135deg,rgba(18,34,59,.96) 0%,rgba(29,39,70,.94) 52%,rgba(48,34,72,.94) 100%) !important;
+      border-bottom-color:rgba(157,180,239,.34) !important;
+      box-shadow:0 12px 32px rgba(4,8,20,.32),inset 0 1px rgba(255,255,255,.06) !important;
+    }
+    .brand,.brand span,.brand strong { color:#fff; text-shadow:0 2px 7px rgba(0,0,0,.42); }
+    .brand-icon { background:linear-gradient(135deg,#4d79b8,#55417e) !important;border-color:#9bb9ed !important; }
+
+    /* Navigation is a first-class part of the shared redesign, not a later-phase item. */
+    .primary-nav { gap:10px !important; padding:9px 0 13px !important; }
+    .primary-nav button {
+      flex:1 1 0 !important; min-width:0; min-height:48px; justify-content:center;
+      border:1px solid rgba(191,210,255,.42) !important; border-radius:14px !important;
+      color:#fff !important; font-weight:800;
+      box-shadow:0 5px 0 rgba(5,12,27,.62),0 10px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.16) !important;
+      text-shadow:0 1px 3px rgba(0,0,0,.42);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease !important;
+    }
+    .primary-nav button[data-page="dictionary"] { background:linear-gradient(135deg,#477bb8 0%,#315889 55%,#34446f 100%) !important; }
+    .primary-nav button[data-page="lessons"] { background:linear-gradient(135deg,#3285a5 0%,#28678f 52%,#293e70 100%) !important; }
+    .primary-nav button[data-page="quiz"] { background:linear-gradient(135deg,#7657a7 0%,#57427f 54%,#34335f 100%) !important; }
+    .primary-nav button[data-page="flashcards"] { background:linear-gradient(135deg,#a45188 0%,#754477 52%,#40345f 100%) !important; }
+    .primary-nav button:hover { transform:translateY(-2px) !important;filter:brightness(1.14) saturate(1.08); }
+    .primary-nav button[aria-current="page"] {
+      border-color:#e0eaff !important;filter:brightness(1.13) saturate(1.12);
+      box-shadow:0 5px 0 rgba(5,12,27,.72),0 12px 24px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px rgba(255,255,255,.28) !important;
+    }
+    .primary-nav .nav-icon { filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)); }
+    @media(max-width:720px) {
+      .primary-nav { display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px !important;overflow:visible !important; }
+      .primary-nav button { width:100%;padding:9px 4px !important;gap:4px;flex:none !important;font-size:.83rem; }
+      .primary-nav .nav-icon { font-size:1rem; }
+    }
+    @media(max-width:380px) {
+      .primary-nav button { font-size:.76rem;padding:8px 2px !important; }
+    }
+
+    /* English and Malay word grids: clear light-blue -> indigo -> purple card identity. */
+    #dictionaryPage #wordGrid:not(.character-grid) {
+      gap:11px;
+      padding:12px;
+      border:1px solid rgba(151,177,236,.42);
+      border-radius:19px;
+      background:linear-gradient(135deg,rgba(40,70,112,.56),rgba(42,47,91,.50) 58%,rgba(76,48,104,.48));
+      box-shadow:0 12px 28px rgba(3,8,20,.28),inset 0 1px rgba(255,255,255,.09);
+    }
+    #dictionaryPage #wordGrid:not(.character-grid) .word-card {
+      min-height:70px;padding:13px 14px;border:1px solid rgba(171,195,248,.48);
+      border-radius:13px;
+      background:linear-gradient(135deg,#3b6597 0%,#344c7c 48%,#554071 100%);
+      box-shadow:0 5px 0 rgba(9,16,35,.42),0 9px 18px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.14);
+      color:#fff;
+    }
+    #dictionaryPage #wordGrid:not(.character-grid) .word-card .word-name { color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.42); }
+    #dictionaryPage #wordGrid:not(.character-grid) .word-card:hover {
+      border-color:#d4e2ff;background:linear-gradient(135deg,#527fb6 0%,#465e96 48%,#765394 100%);
+      box-shadow:0 7px 0 rgba(9,16,35,.42),0 13px 23px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.2);
+    }
+    #dictionaryPage #wordGrid:not(.character-grid) .word-card:focus-visible { outline:3px solid #d6e4ff;outline-offset:3px; }
+    @media(max-width:650px) {
+      #dictionaryPage #wordGrid:not(.character-grid) { padding:8px;gap:8px; }
+    }
+
+    /* Restore the older detail modules within the current Dictionary visual language. */
+    #modalBackdrop .detail-section {
+      border-color:rgba(153,180,239,.42) !important;
+      background:linear-gradient(135deg,rgba(45,68,105,.78),rgba(38,48,87,.76) 58%,rgba(69,46,91,.72)) !important;
+      box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);
+    }
+    #modalBackdrop .detail-section h3 { color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.45); }
+    #modalBackdrop .visual-lesson,#modalBackdrop .stroke-lesson {
+      border-color:rgba(163,190,245,.5) !important;
+      background:linear-gradient(135deg,#355b8b 0%,#2c416f 52%,#4b386d 100%) !important;
+      box-shadow:0 7px 18px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12);
+    }
+    #modalBackdrop .visual-glyph {
+      background:linear-gradient(145deg,#456fa5,#55437e) !important;color:#fff !important;
+      border:1px solid rgba(202,219,255,.4);
+      text-shadow:0 2px 7px rgba(0,0,0,.42);
+    }
+    #modalBackdrop .visual-part {
+      border-color:#9bb9ed !important;
+      background:linear-gradient(135deg,#426fa7,#5c4787) !important;color:#fff !important;
+      box-shadow:0 3px 8px rgba(0,0,0,.2);
+    }
+    #modalBackdrop .tense-grid { gap:10px; }
+    #modalBackdrop .tense-card {
+      min-height:90px;border:1px solid rgba(186,204,250,.52) !important;border-radius:13px;
+      background:linear-gradient(135deg,#416fa7 0%,#345887 55%,#4a467f 100%) !important;
+      box-shadow:0 5px 0 rgba(9,16,35,.35),0 9px 18px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.14);
+      color:#fff !important;
+    }
+    #modalBackdrop .tense-card:nth-child(2) { background:linear-gradient(135deg,#3b6599,#3d4f83 58%,#574477) !important; }
+    #modalBackdrop .tense-card:nth-child(3) { background:linear-gradient(135deg,#456b9f,#4b4a86 52%,#704b86) !important; }
+    #modalBackdrop .tense-card strong { color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.4); }
+    #modalBackdrop .stroke-canvas { border:2px solid rgba(193,211,250,.72);box-shadow:0 5px 14px rgba(0,0,0,.25); }
+    #modalBackdrop .stroke-controls button {
+      border-color:#91addd !important;background:linear-gradient(135deg,#426b9d,#4b4078) !important;
+      color:#fff !important;box-shadow:0 3px 0 rgba(7,14,30,.5),0 6px 12px rgba(0,0,0,.2);
+    }
+    #modalBackdrop .stroke-controls button:disabled { opacity:.48; }
+    #modalBackdrop .definition,#modalBackdrop .sense-examples,#modalBackdrop .example-list,
+    #modalBackdrop .example-list li,#modalBackdrop .tip,#modalBackdrop .stroke-status,
+    #modalBackdrop .stroke-fallback,#modalBackdrop .detail-section p,
+    #modalBackdrop .detail-section li,#modalBackdrop .tense-card,
+    #dictionaryPage .page-intro,#dictionaryPage .count,#dictionaryPage .section-head,
+    #dictionaryPage .dictionary-loading-status {
+      color:#fff !important;
+      text-shadow:0 1px 3px rgba(0,0,0,.48);
+    }
+    #modalBackdrop .example-list li { background:rgba(20,31,54,.55) !important;border-left-color:#b5caff !important; }
+    #modalBackdrop .definition-sense { color:#fff !important;background:rgba(21,32,55,.52) !important; }
+
   </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
