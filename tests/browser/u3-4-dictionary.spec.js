@@ -191,7 +191,7 @@ test("applied dictionary filters remain intact when opening and closing word det
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
   await page.locator("#search").fill("ability");
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
-  await page.locator("#applyDictionaryFilters").click();
+  await expect(page.locator("#dictionaryFiltersPanel")).toBeVisible();
   const countBefore = await page.locator("#count").textContent();
   await page.locator("#wordGrid .word-card").first().click();
   await expect(page.locator("#modalBackdrop")).toHaveClass(/open/);
