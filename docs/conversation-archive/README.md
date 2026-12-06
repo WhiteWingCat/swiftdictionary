@@ -461,3 +461,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [2026-12-03 — U3.3 six feedback fixes and regression pass](2026-12-03-u3-3-six-feedback-fixes-and-regression-pass.md) — fixes EducationTile translations/Pinyin, Word Recall heading styling, Flashcards result return/save handling, staging Games completion exemption, Recent Games pagination, and Malay Weak Memory cross-course loading. Static validation and all 69 browser tests pass; exact tested commit deployed to Cloudflare Pages for owner retesting.
 
 - `2026-12-04-u3-3-production-migration-and-merge.md` — owner approval, Live Supabase migration record, production review gate, release-note updates and merge checklist.
+
+
+## 2026-12-06 — U3.4 Phase 1 shared shell closeout
+
+- [U3.4 Phase 1 — global shell, selectors and accessibility](2026-12-06-u3-4-phase1-global-shell.md) — records final shared-shell implementation, responsive and keyboard selector behaviour, account-panel accessibility, focused 4/4 Playwright evidence, cross-feature historical regressions, CI trigger scoping, Cloudflare Pages preview, test-fixture limitations and the Phase 1 closeout/Phase 2 handoff.
