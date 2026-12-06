@@ -208,6 +208,7 @@ test("Chinese detail styling preserves pinyin and the stroke-order section on mo
   await expect(page.locator("#structureSection")).toBeVisible();
   await expect(page.locator("#strokeCanvas")).toBeVisible();
   await expect(page.locator("#strokeStatus")).toContainText("Stroke animation is unavailable");
+  await expect.poll(() => page.locator("#structureSection").evaluate(node => node.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0);
   const bounds = await page.locator("#structureSection").evaluate(node => {
     const rect = node.getBoundingClientRect();
     return { left: rect.left, right: rect.right, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
