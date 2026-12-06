@@ -1,0 +1,37 @@
+# U3.4 Phase 0 — Baseline and Feasibility Audit
+
+**Date:** 2026-12-06  
+**Status:** Substantially complete; Phase 0 exit gate remains open  
+**Repository:** `WhiteWingCat/swiftdictionary`  
+**Documentation branch:** `docs/master-development-record`
+
+The detailed evidence, table inventories, achievement source matrix, legal/privacy risk review, performance limitation, regression map and exit checklist are recorded in:
+
+- `docs/development-plans/U3.4-phase-0-feasibility-report.md`
+
+## Main findings
+
+- Current production source is U3.3.2. Main latest commit observed: `87a8b864350001a6a5ecad364b4f9e715fc3a402`; no open PRs were returned.
+- Production Supabase `pzymiesazmpyvnfvsbsc` is in `ap-northeast-1`; staging `ivatvkfrtifgfheeaelj` is in `ap-southeast-1`. Both are ACTIVE_HEALTHY. No environment was modified.
+- App shell and Dashboard live in `index.html`; the feature loader lazy-loads Lessons, Daily Learning, Quiz and combined Flashcards/Games. Content loader already scopes assets by course and feature.
+- Production tables already support all achievement source families: completed lesson progress, daily sessions, saved words/collections, completed Quiz sessions, Flashcards session summaries/items, and EducationTile session/attempt records.
+- Production aggregate inventory: 20 English, 17 Chinese and 72 Malay Permanent Lessons; 33 completed daily sessions; 58 saved words; 39 collection items; 4 completed Quiz sessions; 11 completed Flashcards sessions; 7 EducationTile sessions (2 won, 1 lost, 4 abandoned).
+- All 36 inspected Production public/private application tables have RLS enabled. Existing account-scoped policies/RPC guards provide a foundation for secure aggregation.
+- Google avatar metadata exists for all five current Production Auth users, but the existing local `profiles.avatar_icon` is the preferred fallback. Provider images should be optional and privacy-reviewed.
+- Production Supabase advisor warnings: leaked password protection disabled; authenticated execution of `public.confirm_my_age_eligibility()` as SECURITY DEFINER; duplicate indexes on `learning_activity_log`. No fixes were applied.
+- Legal/privacy review found a publication gap: `terms.html` is an explicit placeholder saying Terms are not yet published and data-handling disclosures remain to be confirmed; no separate Privacy Notice link was found in the main footer. Malaysia PDPA and global jurisdiction/cross-border requirements need qualified review before expanded analytics/profile processing.
+- Fresh browser performance measurement is **Blocked / Not Run** because no browser/Playwright execution surface is available in the current tools. Historical U3.2 synthetic metrics are reference only, not a current baseline.
+- `data/release-notes.json` still says version 3.3.0 while README identifies Production as 3.3.2; reconcile before U3.4 release.
+
+## Decisions / follow-ups before Phase 1
+
+1. Capture fresh cold/warm desktop and mobile performance data on the exact current commit using the existing on-demand performance workflow or equivalent browser runner.
+2. Record the legal applicability and privacy-notice publication path with qualified advice; no compliance claim is made.
+3. Confirm whether “Perfection” means a single 100-round flawless Endless session or a cumulative 100 correct Endless rounds under the plan's no-red interpretation.
+4. Confirm whether Queen sweep requires zero unanswered items as well as zero incorrect answers.
+5. Reconcile stale What's New version metadata before U3.4 release.
+6. Review the three existing Supabase advisor warnings separately; do not change Production without explicit owner approval.
+
+## Change boundary
+
+Read-only investigation only. No application code, database schema/data, migrations, staging configuration, Production configuration or deployment changed.
