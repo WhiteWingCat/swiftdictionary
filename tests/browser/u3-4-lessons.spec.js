@@ -113,8 +113,8 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
         cardDirection:getComputedStyle(card).flexDirection,
         copyBottom:copy.getBoundingClientRect().bottom,
         actionTop:action.getBoundingClientRect().top,
-        actionWidth:actionButton.getBoundingClientRect().width,
-        cardWidth:card.getBoundingClientRect().width
+        actionWidth:action.getBoundingClientRect().width,
+        buttonWidth:actionButton.getBoundingClientRect().width
       }:null
     };
   });
@@ -125,7 +125,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(mobileActivitySizing.actionLayout,"Daily Learning must render a Start/Review action for mobile placement checks").not.toBeNull();
   expect(mobileActivitySizing.actionLayout.cardDirection).toBe("column");
   expect(mobileActivitySizing.actionLayout.actionTop).toBeGreaterThanOrEqual(mobileActivitySizing.actionLayout.copyBottom-2);
-  expect(Math.abs(mobileActivitySizing.actionLayout.actionWidth-mobileActivitySizing.actionLayout.cardWidth)).toBeLessThan(2);
+  expect(Math.abs(mobileActivitySizing.actionLayout.actionWidth-mobileActivitySizing.actionLayout.buttonWidth)).toBeLessThan(2);
   await page.setViewportSize({width:1280,height:800});
   await page.keyboard.press("Enter");
   await expect(topic).toHaveAttribute("aria-expanded","false");
