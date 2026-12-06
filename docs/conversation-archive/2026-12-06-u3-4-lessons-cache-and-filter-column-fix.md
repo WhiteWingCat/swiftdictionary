@@ -1,5 +1,7 @@
 # U3.4 — Lessons stylesheet cache correction and vertical Dictionary filters
 
+> **Historical/interim record — superseded by [U3.4 Dictionary and Lessons full owner correction](2026-12-06-u3-4-dictionary-lessons-full-owner-correction.md).** The earlier interpretation that Dictionary filters should be a vertical stack was incorrect. The owner's explicit final example requires one horizontal row: Topic, All Categories, Alphabet, Saved Words (Chinese omits Topic). The p7/p66 cache checkpoint recorded here was also superseded by the later p13/p72 build/loader alignment.
+
 **Date:** 2026-12-06  
 **Implementation branch:** `u3.4-development`  
 **Application head:** `4c7e94b0291a235e7b99dd29f62f47a1442cddc2`  
@@ -42,7 +44,7 @@ The owner reported that the Dictionary filter update was visible but the Lessons
 - The Phase 2 Dictionary workflow [#47638616596](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47638616596), triggered by the filter-layout commit `e46ca6b1ee02a5b71fd657b0fc869653820a1792`, also passed **20/20** Dictionary/English/Chinese tests and **7/7** favourites/collections tests. The filter-layout application code was unchanged by later cache-version/test-only commits.
 - No Full Chromium or unrelated historical regression was run. No Supabase schema/data/RLS/RPC/configuration, Production Pages deployment, main merge, PR or new branch was changed.
 
-## Current state
+## Historical checkpoint status\n\nThis file preserves the interim investigation and its test evidence only. Do not use its vertical filter layout, p7/p66 asset versions or branch-head count as current implementation guidance. The later full owner-correction archive is the source of truth for the final Dictionary/Lessons design and verification.\n\n## Current state
 
 - `u3.4-development` head: `4c7e94b0291a235e7b99dd29f62f47a1442cddc2`, 223 commits ahead and 0 behind `main`.
 - Production `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
