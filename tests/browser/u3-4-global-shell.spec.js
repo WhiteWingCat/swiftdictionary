@@ -232,4 +232,9 @@ test("Account panel disclosure, keyboard dismissal and authenticated action visi
 
   await expect(page.locator("#accountMenu")).toHaveAttribute("role", "group");
   await expect(page.locator("#avatarPicker")).toHaveAttribute("role", "group");
+
+  await page.locator("#swiftMockUser").selectOption("mock-user-b");
+  await expect(page.locator("#accountMenuEmail")).toContainText("test-user-b@swiftdictionary.invalid");
+  await expect(page.locator("#menuProfile")).toBeVisible();
+  await expect(page.locator("#menuSignOut")).toBeVisible();
 });
