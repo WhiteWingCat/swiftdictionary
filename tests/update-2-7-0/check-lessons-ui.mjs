@@ -198,6 +198,8 @@ assert(!daily.includes("dailyLearningIntro:") && !daily.includes("dailyLearningA
 assert(!daily.includes("daily-activity-heading-note") && !daily.includes("panelDescription"));
 
 
+assert(html.includes("U3.4 global backdrop") && html.includes("background-attachment:fixed"));
+assert(html.includes('scrollIntoView({behavior:"smooth",block:"center"})'));
 assert(html.includes("U3.4 responsive shell correction"));
 assert(html.includes('id="menuPremiumPlanOpen"') && html.includes('premium-plan.js?v=2.9.0-p4'));
 assert(html.includes("grid-template-columns:repeat(4,minmax(0,1fr))") && html.includes("overflow:visible;padding:7px 0 10px"));
