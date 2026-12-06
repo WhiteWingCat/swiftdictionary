@@ -30,7 +30,7 @@ The prior Help & tips move was misunderstood. The user only wanted detailed Dail
 
 ## Dictionary dropdown reconstruction
 
-- Replaced the visible multi-row button filter presentation with a single vertically aligned `#dictionaryFilterColumn` containing:
+- Replaced the visible multi-row button filter presentation with a single vertically aligned `#dictionaryFilterColumn` containing custom keyboard-accessible website dropdowns (the shared trigger/listbox UI, not native browser popup menus):
   1. Topic
   2. Category / Part of speech
   3. Alphabet / Pinyin initial
@@ -55,15 +55,15 @@ The prior Help & tips move was misunderstood. The user only wanted detailed Dail
 
 ## Verification
 
-- Latest Phase 3 Lessons/shared-shell workflow: **47636486011 — passed**. Static/runtime/content contracts passed and focused Playwright browser tests passed **13/13** on application source head `c3b7305997e57375bf48fcf1e1e808b61213ce04`. The only subsequent commit before the latest branch head changed a Chinese browser-test assertion, not application source.
-- Latest Phase 2 Dictionary/language workflow: **47636669457 — passed** on exact latest head `bac4ab028cae16c0a31743d1437b80b9e5b31841`: Dictionary/English/Chinese regressions **20/20 passed** and favourites/collections **7/7 passed**.
-- Cloudflare Pages deployment for exact latest head `bac4ab028cae16c0a31743d1437b80b9e5b31841`: **success**. Preview URL: `https://389a6103.swiftdictionary.pages.dev`; stable branch preview: `https://u3-4-development.swiftdictionary.pages.dev`.
+- Latest Phase 3 Lessons/shared-shell workflow: **47637510752 — passed**. Static/runtime/content contracts passed and focused Playwright browser tests passed **13/13** with the custom Dictionary dropdown UI.
+- Latest Phase 2 Dictionary/language workflow: **47637525458 — passed** on exact latest head `16b39acb8b9e58bf1eb500b10bec1200c78f90f4`: Dictionary/English/Chinese regressions **20/20 passed** and favourites/collections **7/7 passed**.
+- Cloudflare Pages deployment for exact latest head `16b39acb8b9e58bf1eb500b10bec1200c78f90f4`: **success**. Preview URL: `https://1d645362.swiftdictionary.pages.dev`; stable branch preview: `https://u3-4-development.swiftdictionary.pages.dev`.
 - A legacy Workers Builds check for `swiftdictionary-testing` appeared and failed; this is the disconnected/unused integration documented in the standing rules. It is not the active Pages deployment and was not used or treated as a blocker.
 - No Full Chromium or unrelated historical regression was run. The relevant focused browser suites, static contracts and affected language/favourites suites were run.
 
 ## Current state
 
-- Latest application branch head: `bac4ab028cae16c0a31743d1437b80b9e5b31841`.
-- `u3.4-development` is 196 commits ahead of `main`, 0 behind. Production `main` remains unchanged at `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+- Latest application branch head: `16b39acb8b9e58bf1eb500b10bec1200c78f90f4`.
+- `u3.4-development` is 218 commits ahead of `main`, 0 behind. Production `main` remains unchanged at `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 - No additional development branch, PR, main merge, Production deployment or Supabase modification.
 - Phase 4 remains blocked until the owner reviews the latest Pages preview on desktop and mobile and explicitly accepts the Dictionary and Lessons appearance.
