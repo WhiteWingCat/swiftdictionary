@@ -68,6 +68,12 @@ test("Global course and translation selectors are custom, keyboard accessible an
   await page.keyboard.press("Escape");
   await expect(page.locator("#courseSelectOptions")).toBeHidden();
   await expect(courseTrigger).toBeFocused();
+
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#courseSelectOptions")).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#courseSelectOptions")).toBeHidden();
+  await expect(translationTrigger).toBeFocused();
 });
 
 test("Malay course disables Malay as its own translation in the custom selector", async ({ page }) => {
