@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feature/update-2-6-0-legal-privacy-security"
+      - "u3.4-phase1-global-shell"
     paths:
       - "index.html"
       - "account-deletion.js"
@@ -11,7 +12,7 @@ on:
       - ".github/workflows/update-2-6-0-account-deletion-static.yml"
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
+    types: [opened, reopened, ready_for_review]
     paths:
       - "index.html"
       - "account-deletion.js"
