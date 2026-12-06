@@ -1262,9 +1262,13 @@
         margin:10px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
         background:transparent!important;box-shadow:none!important;animation:none!important;
       }
-      #dictionaryFiltersPanel .dictionary-filter-heading,
-      #dictionaryFiltersPanel .dictionary-filter-actions{display:none!important}
-      #dictionaryFiltersPanel #dictionaryFilterColumn{margin:4px 0 18px!important}
+      #dictionaryFiltersPanel .dictionary-filter-heading{display:none!important}
+      #dictionaryFiltersPanel .dictionary-filter-actions{
+        display:flex!important;justify-content:flex-start!important;margin:0 0 14px!important;
+        padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+      }
+      #dictionaryFiltersPanel #applyDictionaryFilters{display:none!important}
+      #dictionaryFiltersPanel #dictionaryFilterColumn{margin:4px 0 12px!important}
     }
     @media(max-width:650px){
       #dictionaryFilterColumn{
