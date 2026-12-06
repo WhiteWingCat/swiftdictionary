@@ -1373,7 +1373,7 @@
       const all = document.createElement("button");
       all.type = "button"; all.className = "letter active"; all.textContent = "All";
       all.setAttribute("aria-pressed", "true");
-      all.addEventListener("click", () => { activeLetter = ""; currentPage = 1; updateLetterButtons(); render(); });
+      all.addEventListener("click", () => { activeLetter = ""; currentPage = 1; updateLetterButtons(); render(); updateDictionaryFilterSummary(); });
       alphabet.appendChild(all);
       const searchIndex = ensureDictionarySearchIndex();
       letters.forEach(letter => {
@@ -1389,7 +1389,7 @@
         button.addEventListener("click", () => {
           activeLetter = activeLetter === letter ? "" : letter;
           currentPage = 1;
-          updateLetterButtons(); render();
+          updateLetterButtons(); render(); updateDictionaryFilterSummary();
         });
         alphabet.appendChild(button);
       });
@@ -1958,7 +1958,7 @@
       savedFilter.textContent="☆ Saved words";
       search.value="";
       search.placeholder=isChineseCourse()?"搜索汉字或拼音（可不标声调）…":"Search a word...";
-      currentPage=1;makeAlphabet();updateLetterButtons();
+      currentPage=1;makeAlphabet();updateLetterButtons();updateDictionaryFilterSummary();
       categoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
       chineseCategoryButtons.forEach((b,i)=>{const active=i===0;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
       if (!document.getElementById("dictionaryPage")?.hidden) {
