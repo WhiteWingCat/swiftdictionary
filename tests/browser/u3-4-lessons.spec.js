@@ -55,7 +55,9 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await page.keyboard.press("Enter");
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(panel).toBeHidden();
-  await application.focus(); await page.keyboard.press("Enter");
+  await application.focus();
+  await expect.poll(()=>application.evaluate(el=>document.activeElement===el)).toBe(true);
+  await page.keyboard.press("Enter");
   await expect.poll(()=>application.evaluate(el=>document.activeElement===el)).toBe(true);
   await expect(application).toHaveAttribute("aria-expanded","true");
   await expect(panel).toBeVisible();
