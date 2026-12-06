@@ -1199,27 +1199,24 @@
     #modalBackdrop .definition-sense { color:#fff !important;background:rgba(21,32,55,.52) !important; }
 
   
-    /* Dictionary filters: one aligned column of compact, branded dropdowns. */
-    .dictionary-filter-column{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,420px);margin:4px 0 18px}
-    #dictionaryFilterColumn>*{grid-column:1/-1;width:100%;min-width:0}
-    #dictionaryFilterColumn .dictionary-filter-select[hidden]{display:none!important}
-    .dictionary-filter-select{position:relative;display:grid;gap:6px;color:#f3f6ff;font-size:.86rem;font-weight:750;letter-spacing:.015em}
-    .dictionary-filter-select::after{display:none}
-    .dictionary-filter-column .sd-language-control{position:relative;display:grid;gap:6px;width:100%;min-width:0;color:#f3f6ff;font-size:.86rem;font-weight:750}
-    .dictionary-filter-column .sd-language-caption{color:#f3f6ff;font-size:.86rem;font-weight:750;letter-spacing:.015em}
-    .dictionary-filter-column .sd-language-trigger{width:100%;min-height:48px;padding:11px 14px;border:1px solid #829fd2;border-radius:12px;background:linear-gradient(135deg,#315f91 0%,#344f83 55%,#554579 100%);color:#fff;font-size:.94rem;font-weight:700;box-shadow:0 4px 0 #101c35,0 8px 16px #0003,inset 0 1px #ffffff20}
-    .dictionary-filter-column .sd-language-trigger:hover:not(:disabled){filter:brightness(1.08)}
-    .dictionary-filter-column .sd-language-caret{color:#e5eeff;font-size:.9rem}
-    .dictionary-filter-column .sd-language-listbox{top:calc(100% + 7px);width:100%;max-height:min(55vh,320px);border-color:#8ca8d5;background:linear-gradient(145deg,#31577f 0%,#2c426f 54%,#483765 100%);box-shadow:0 18px 34px #0008}
-    .dictionary-filter-column .sd-language-option{min-height:42px;color:#f4f7ff}
-    .dictionary-filter-column .sd-language-option[aria-selected="true"]{border-color:#c1d5f4;background:linear-gradient(135deg,#5a8fc0,#4b639b 58%,#76568f);color:#fff}
-    .dictionary-filter-select select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;padding:11px 42px 11px 14px;border:1px solid #829fd2;border-radius:12px;background:linear-gradient(135deg,#315f91 0%,#344f83 55%,#554579 100%);color:#fff;font-weight:650;box-shadow:0 4px 0 #101c35,0 8px 16px #0003,inset 0 1px #ffffff20;cursor:pointer}
-    .dictionary-filter-select select:focus-visible{outline:2px solid #d5e3ff;outline-offset:3px}
-    .dictionary-filter-select select option{background:#202d49;color:#fff}
-    .dictionary-saved-filter{width:100%;min-height:46px;text-align:left;border:1px solid #a5bee9!important;border-radius:12px!important;background:linear-gradient(135deg,#477fb5 0%,#3c6196 52%,#674d8d 100%)!important;color:#fff!important;box-shadow:0 4px 0 #101c35,0 8px 16px #0003!important}
-    .dictionary-saved-filter[aria-pressed="true"]{border-color:#e0eaff!important;background:linear-gradient(135deg,#6498cc 0%,#536fb0 52%,#8060a7 100%)!important}
+    /* Dictionary filters: four compact, aligned pill controls in one row. */
+    .dictionary-filter-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:9px;width:100%;margin:4px 0 18px}
+    .dictionary-filter-pills>*{width:100%;min-width:0}
+    .dictionary-filter-pills .dictionary-filter-select[hidden]{display:none!important}
+    .dictionary-filter-pills .sd-language-control{position:relative;display:block;min-width:0;width:100%}
+    .dictionary-filter-pills .sd-language-caption{display:none!important}
+    .dictionary-filter-pills .sd-language-trigger{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #9bbce8;border-radius:999px;background:linear-gradient(135deg,#477fb5 0%,#315987 54%,#1b365d 100%);color:#fff;font-size:.86rem;font-weight:800;line-height:1.15;text-align:center;white-space:normal;box-shadow:0 3px 0 #101c35,0 7px 14px #0003,inset 0 1px #ffffff22}
+    .dictionary-filter-pills .sd-language-trigger:hover:not(:disabled){filter:brightness(1.1);border-color:#d7e7ff}
+    .dictionary-filter-pills .sd-language-value{min-width:0;overflow-wrap:anywhere}
+    .dictionary-filter-pills .sd-language-caret{flex:0 0 auto;color:#e5eeff;font-size:.78rem}
+    .dictionary-filter-pills .sd-language-listbox{top:calc(100% + 7px);left:0;width:max(100%,220px);max-width:min(320px,calc(100vw - 32px));max-height:min(55vh,320px);border-color:#8ca8d5;background:linear-gradient(145deg,#315f91 0%,#294d7e 54%,#142846 100%);box-shadow:0 18px 34px #0008}
+    .dictionary-filter-pills .sd-language-option{min-height:42px;color:#f4f7ff}
+    .dictionary-filter-pills .sd-language-option[aria-selected="true"]{border-color:#c1d5f4;background:linear-gradient(135deg,#5a8fc0,#315987 62%,#1b365d);color:#fff}
+    .dictionary-saved-filter{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;padding:8px 10px;text-align:center;white-space:normal;line-height:1.15;border:1px solid #9bbce8!important;border-radius:999px!important;background:linear-gradient(135deg,#477fb5 0%,#315987 54%,#1b365d 100%)!important;color:#fff!important;font-size:.86rem;font-weight:800;box-shadow:0 3px 0 #101c35,0 7px 14px #0003!important}
+    .dictionary-saved-filter[aria-pressed="true"]{border-color:#e0eaff!important;background:linear-gradient(135deg,#6498cc 0%,#3d6499 58%,#1b365d 100%)!important}
     .dictionary-legacy-filter-sources{display:none!important}
-    @media(max-width:650px){.dictionary-filter-column{width:100%;gap:10px}.dictionary-filter-select select{min-height:50px}}
+    @media(max-width:650px){.dictionary-filter-pills{gap:6px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{min-height:44px;padding:7px 6px;font-size:.74rem}.dictionary-filter-pills .sd-language-caret{font-size:.68rem}}
+    @media(max-width:360px){.dictionary-filter-pills{gap:4px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{font-size:.68rem;padding:6px 4px}}
 
 </style>
   
@@ -1276,8 +1273,8 @@
 
   <main class="wrap">
     <div id="dictionaryPage" aria-busy="true">
-    <section class="hero-banner" aria-label="Nature landscape banner">
-      <div class="hero-banner-content"><div class="eyebrow">English &amp; 简体中文 · Made clear</div><h1>SwiftDictionary</h1><p>Explore vocabulary, pinyin, meanings, examples, and character structure in one clean learning space.</p></div>
+    <section class="hero-banner" aria-label="Dictionary introduction">
+      <div class="hero-banner-content"><div class="eyebrow">WORD EXPLORER</div><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div>
     </section>
     <section class="hero">
       <div class="search-row">
@@ -1291,11 +1288,11 @@
       <section id="dictionaryFiltersPanel" class="dictionary-filter-panel" hidden aria-labelledby="dictionaryFiltersTitle">
           <div class="dictionary-filter-heading"><div><h2 id="dictionaryFiltersTitle">Dictionary filters</h2><p id="dictionaryFilterSummary" class="dictionary-filter-summary" aria-live="polite">No filters applied</p></div><button id="closeDictionaryFilters" class="icon-button dictionary-filter-close" type="button" aria-label="Close dictionary filters">×</button></div>
           <div id="dictionaryFiltersContent">
-            <div id="dictionaryFilterColumn" class="dictionary-filter-column" aria-label="Dictionary filter selections">
+            <div id="dictionaryFilterColumn" class="dictionary-filter-pills" aria-label="Dictionary filter selections">
               <label class="dictionary-filter-select" id="dictionaryTopicSelectWrap"><span id="dictionaryTopicSelectLabel">Topic</span><select id="dictionaryTopicSelect" aria-label="Filter by topic"><option value="all">All topics</option></select></label>
               <label class="dictionary-filter-select" id="dictionaryCategorySelectWrap"><span id="dictionaryCategorySelectLabel">Category</span><select id="dictionaryCategorySelect" aria-label="Filter by category"><option value="all">All categories</option></select></label>
               <label class="dictionary-filter-select" id="dictionaryAlphabetSelectWrap"><span id="dictionaryAlphabetSelectLabel">Alphabet</span><select id="dictionaryAlphabetSelect" aria-label="Filter by alphabet"><option value="all">All</option></select></label>
-              <button id="savedFilter" class="filter-button dictionary-saved-filter" type="button" aria-pressed="false">☆ Saved words</button>
+              <button id="savedFilter" class="filter-button dictionary-saved-filter" type="button" aria-label="Filter to saved words" aria-pressed="false">Saved Words</button>
             </div>
             <div id="dictionaryLegacyFilterSources" class="dictionary-legacy-filter-sources" aria-hidden="true">
               <div id="categoryRow" class="category-row" aria-label="Filter by part of speech">
@@ -1620,7 +1617,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p66"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p67"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -1733,6 +1730,7 @@
         const source=dictionaryFilterSource(kind);
         const key=dictionaryFilterKey(kind);
         if(label)label.textContent=labels[kind];
+        if(select)select.dataset.placeholder=kind==="category"?(course==="ms"?"Semua kategori":"All Categories"):labels[kind];
         if(wrap)wrap.hidden=kind==="topic"&&course==="zh";
         if(kind==="category"&&wrap)wrap.hidden=!source;
         if(!select)continue;
@@ -4356,13 +4354,14 @@
         :translationLanguage==="ms"&&malayIntroCopy[page]?malayIntroCopy[page]
         :learningIntroCopy[page];if(!data)return;
       learningIntroCurrentPage=page;
+      quizEl("learningIntroBackdrop").dataset.learningIntroPage=page;
       quizEl("learningIntroTitle").textContent=data.title;
       const faqHeading=translationLanguage==="zh"?"常见问题":translationLanguage==="ms"?"Soalan lazim":"Frequently asked questions";
       quizEl("learningIntroContent").innerHTML='<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3>'+data.faqs.map(([q,a])=>'<h3>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p>').join("");
       quizEl("learningIntroBackdrop").hidden=false;
       quizEl("learningIntroClose").focus();
     }
-    function learningIntroClose(){quizEl("learningIntroBackdrop").hidden=true;learningIntroCurrentPage=null;}
+    function learningIntroClose(){quizEl("learningIntroBackdrop").hidden=true;delete quizEl("learningIntroBackdrop").dataset.learningIntroPage;learningIntroCurrentPage=null;}
     async function learningIntroSaveDismissal(page){
       const key=page;
       learningIntroDismissed.add(key);
