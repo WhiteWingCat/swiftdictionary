@@ -544,3 +544,73 @@
   #lessonsPage #lessonLibrary .lesson-card{padding:14px}
 }
 
+
+/* U3.4 owner visual-review correction: make the Lessons identity visibly blue-to-purple
+   across its complete learning journey, not merely dark-blue panels. */
+#lessonsPage{
+  --lessons-gradient:linear-gradient(135deg,#285f9c 0%,#31538d 43%,#55427f 100%);
+  --lessons-gradient-raised:linear-gradient(135deg,#3978b2 0%,#3d609b 48%,#684c91 100%);
+  --lessons-gradient-deep:linear-gradient(135deg,#1d416f 0%,#293e70 52%,#3d315f 100%);
+  --lessons-outline:#829fd2;
+  --lessons-outline-bright:#b3c9f1;
+}
+#lessonsPage .learning-banner,
+#lessonsPage .lesson-daily-section,
+#lessonsPage #permanentLessonsPanel.permanent-lessons-panel{
+  background:radial-gradient(circle at 92% 4%,rgba(177,199,255,.22),transparent 30%),
+    linear-gradient(135deg,#234f82 0%,#2c4779 48%,#4c3a70 100%) !important;
+  border-color:rgba(176,201,248,.62) !important;
+  box-shadow:0 16px 36px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.12) !important;
+}
+#lessonsPage #lessonLibrary,
+#lessonsPage #lessonAllowance,
+#lessonsPage #lessonLibrary .lesson-card,
+#lessonsPage .daily-activity-panel,
+#lessonsPage .daily-activity-cards .daily-activity-card,
+#lessonsPage .daily-activity-cards .coming-card,
+#lessonsPage .daily-preferences-card{
+  border-color:rgba(176,201,248,.58) !important;
+  background:linear-gradient(135deg,#37699f 0%,#315487 48%,#584579 100%) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.12) !important;
+}
+#lessonsPage .daily-activity-tabs .daily-activity-tab,
+#lessonsPage #permanentLessonsPanel .difficulty-tab,
+#lessonsPage .lessons-help-tip-button{
+  border-color:#a5bee9 !important;
+  background:linear-gradient(135deg,#477fb5 0%,#3c6196 52%,#674d8d 100%) !important;
+  color:#fff !important;
+  box-shadow:0 4px 0 rgba(12,20,42,.65),0 9px 18px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.17) !important;
+}
+#lessonsPage .daily-activity-tabs .daily-activity-tab.active,
+#lessonsPage #permanentLessonsPanel .difficulty-tab.active{
+  border-color:#e0eaff !important;
+  background:linear-gradient(135deg,#6498cc 0%,#536fb0 52%,#8060a7 100%) !important;
+}
+#lessonDetailPage #lessonReader.lesson-detail-reader,
+#dailyActivityReader .daily-activity-modal,
+#dailyActivityReader .daily-discovery-modal{
+  border-color:rgba(176,201,248,.68) !important;
+  background:radial-gradient(circle at 94% 0,rgba(177,199,255,.2),transparent 30%),
+    linear-gradient(135deg,#285486 0%,#2c4779 52%,#4b396f 100%) !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.12) !important;
+}
+#lessonDetailPage #lessonReaderContent .lesson-key-point,
+#lessonDetailPage #lessonReaderContent .lesson-example,
+#lessonDetailPage #lessonReaderContent .lesson-breakdown-sentence,
+#lessonDetailPage #lessonReaderContent .lesson-question-title,
+#lessonDetailPage #lessonReaderContent .lesson-question,
+#lessonDetailPage #lessonReaderContent .lesson-practice-box,
+#dailyActivityReader .daily-translation,
+#dailyActivityReader .daily-reader-example,
+#dailyActivityReader .daily-examples-box,
+#dailyActivityReader .daily-question{
+  border-color:rgba(183,207,249,.58) !important;
+  background:linear-gradient(135deg,#3b6da2 0%,#34588c 52%,#5a477d 100%) !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.1) !important;
+}
+#lessonsPage .page-intro,#lessonsPage .lesson-daily-section p,
+#lessonsPage #lessonLibrary p,#lessonDetailPage #lessonReaderContent p,
+#dailyActivityReader .daily-activity-modal p{
+  color:#f0f5ff;
+  text-shadow:0 1px 3px rgba(0,0,0,.38);
+}
