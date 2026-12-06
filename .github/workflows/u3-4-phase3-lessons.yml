@@ -71,6 +71,33 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
+      - name: Verify the deployed Cloudflare Pages branch preview and feature assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          deployed=0
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --location --max-time 15 "$preview/?verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
+              if grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
+                deployed=1
+                break
+              fi
+            fi
+            echo "Preview not yet serving expected commit assets (attempt $attempt/24)."
+            sleep 10
+          done
+          test "$deployed" -eq 1
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p73" -o "$temp_dir/feature-loader.js"
+          grep -q 'daily-learning.js?v=3.4.0-p14' "$temp_dir/feature-loader.js"
+          grep -q 'lessons-ui.css?v=3.4.0-p14' "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/daily-learning.js?v=3.4.0-p14" -o "$temp_dir/daily-learning.js"
+          curl --fail --silent --show-error --location "$preview/lessons-ui.css?v=3.4.0-p14" -o "$temp_dir/lessons-ui.css"
+          grep -q 'numeric-only' "$temp_dir/daily-learning.js"
+          grep -q 'daily-activity-allowance-track' "$temp_dir/lessons-ui.css"
+          echo "Cloudflare Pages branch preview is serving the expected feature-loader, Lessons JS and CSS assets."
       - name: Run focused Lessons and shared-shell browser regressions
         env:
           CI: "true"
