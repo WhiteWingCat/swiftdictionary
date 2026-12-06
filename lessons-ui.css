@@ -379,7 +379,7 @@
 #lessonsPage{
   --lessons-gradient:linear-gradient(135deg,#214b7b 0%,#1d3c68 48%,#142846 100%);
   --lessons-gradient-raised:linear-gradient(135deg,#315f94 0%,#294d7e 52%,#1d365d 100%);
-  --lessons-gradient-deep:linear-gradient(145deg,#19395f 0%,#172f51 55%,#10233f 100%);
+  --lessons-gradient-deep:linear-gradient(145deg,#1d416f 0%,#142846 55%,#10233f 100%);
   --lessons-outline:#668fbe;
   --lessons-outline-bright:#8eb4e4;
   --lessons-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
