@@ -1107,7 +1107,7 @@
     const cardsLayoutClass="single-column";
     const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today","今日剩余"):!isEnabled?dailyUi("Paused in preferences","已在偏好设置中暂停"):!currentUser||!supabaseClient?dailyUi("Sign in to view allowance","登录后查看额度"):dailyUi("Not available on this plan","当前方案暂不可用");
     const allowanceValue=isEnabled&&availableForPlan?Math.max(0,remaining)+" / "+limit:"—";
-    const allowanceCount='<aside class="daily-activity-allowance" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><small>'+esc(allowanceLabel)+'</small></aside>';
+    const allowanceCount='<aside class="daily-activity-allowance" data-allowance-display="numeric-only" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><small>'+esc(allowanceLabel)+'</small></aside>';
 
     const tabsContainer=grid.querySelector(".daily-activity-tabs");
     if(!tabsContainer){
