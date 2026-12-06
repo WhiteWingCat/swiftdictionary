@@ -45,7 +45,9 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(topic).toHaveAttribute("aria-controls","dailyActivityPanel");
   await expect(panel).toBeHidden();
-  await topic.focus(); await page.keyboard.press("Enter");
+  await topic.focus();
+  await expect.poll(()=>topic.evaluate(el=>document.activeElement===el)).toBe(true);
+  await page.keyboard.press("Enter");
   const focusDiagnostic=await page.evaluate(()=>({activeId:document.activeElement?.id,activeTag:document.activeElement?.tagName,topicConnected:!!document.querySelector("#dailyTab-daily_topic"),topicExpanded:document.querySelector("#dailyTab-daily_topic")?.getAttribute("aria-expanded"),panelHidden:document.querySelector("#dailyActivityPanel")?.hidden}));
   expect(focusDiagnostic.activeId).toBe("dailyTab-daily_topic");
   await expect(topic).toHaveAttribute("aria-expanded","true");
