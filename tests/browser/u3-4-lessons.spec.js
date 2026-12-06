@@ -127,3 +127,29 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
   }
 });
+
+test("Mobile shell keeps title and account aligned, fits four navigation items and nests Premium in the account menu",async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await prepareLessonsShell(page);
+  const layout=await page.evaluate(()=>{
+    const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width};};
+    const nav=document.querySelector(".primary-nav");
+    return {
+      brand:rect(".brand"),account:rect("#accountButton"),nav:rect(".primary-nav"),
+      navClientWidth:nav.clientWidth,navScrollWidth:nav.scrollWidth,
+      buttons:[...nav.querySelectorAll("button")].map(button=>{const r=button.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width};}),
+      documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth
+    };
+  });
+  expect(Math.abs(layout.brand.top-layout.account.top)).toBeLessThan(8);
+  expect(layout.buttons).toHaveLength(4);
+  expect(layout.navScrollWidth).toBeLessThanOrEqual(layout.navClientWidth);
+  expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+  for(const button of layout.buttons){
+    expect(button.left).toBeGreaterThanOrEqual(layout.nav.left);
+    expect(button.right).toBeLessThanOrEqual(layout.nav.right+1);
+  }
+  await page.locator("#accountButton").click();
+  await expect(page.locator("#menuPremiumPlanOpen")).toBeVisible();
+  await expect(page.locator("#premiumPlanOpen")).toBeHidden();
+});
