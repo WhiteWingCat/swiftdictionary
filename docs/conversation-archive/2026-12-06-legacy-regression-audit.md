@@ -57,3 +57,10 @@ The standing MDR now contains Rule 16, **Historical regression suites must not r
 - The Cloudflare Pages preview check for the workflow-only PR completed successfully. The Full Chromium job was observed as **Skipped** for the PR event, as intended.
 - No runtime application source, Supabase schema/data, production secrets or application features were changed.
 - Historical suites remain available manually or on their original feature branches; they are no longer generic checks for unrelated PRs.
+
+
+## Additional platform finding — GitHub Pages
+
+The merge commit also triggered GitHub's built-in **pages build and deployment** workflow (`dynamic/pages/pages-build-deployment`). Its build and deploy jobs completed successfully. This is separate from the Cloudflare Pages check, which also completed successfully.
+
+The repository's GitHub Pages publishing setting therefore appears to remain enabled, despite the standing project rule that Cloudflare Pages is the only production hosting platform. The available GitHub connection does not expose a Pages settings/unpublish action, so this setting could not be disabled in this session. Owner follow-up is required in repository **Settings → Pages** to unpublish/disable the GitHub Pages site. No GitHub Pages content or configuration was intentionally changed by this audit.
