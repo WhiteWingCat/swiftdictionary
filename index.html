@@ -1201,6 +1201,12 @@
   
     /* Dictionary filters: four compact, aligned pill controls in one row. */
     .dictionary-filter-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:9px;width:100%;margin:4px 0 18px}
+    #dictionaryFilterColumn{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:8px;width:100%;min-width:0}
+    #dictionaryFilterColumn:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    #dictionaryFilterColumn>.sd-language-control,#dictionaryFilterColumn>.dictionary-filter-select,#dictionaryFilterColumn>#savedFilter{grid-row:1;min-width:0;width:100%}
+    #dictionaryFilterColumn .sd-language-trigger,#dictionaryFilterColumn #savedFilter{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #dictionaryFilterColumn .sd-language-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
     #dictionaryFiltersContent,#dictionaryFilterColumn{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
     #dictionaryFilterColumn>*{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
     #dictionaryFilterColumn .sd-language-trigger,#dictionaryFilterColumn #savedFilter{box-sizing:border-box;max-width:100%}
@@ -1220,8 +1226,8 @@
     .dictionary-saved-filter{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;padding:8px 10px;text-align:center;white-space:normal;line-height:1.15;border:1px solid #9bbce8!important;border-radius:999px!important;background:linear-gradient(135deg,#7fb2e3 0%,#637fb8 55%,#7a5b9c 100%)!important;color:#fff!important;font-size:.86rem;font-weight:800;box-shadow:0 3px 0 #101c35,0 7px 14px #0003!important}
     .dictionary-saved-filter[aria-pressed="true"]{border-color:#e0eaff!important;background:linear-gradient(135deg,#9ac4ed 0%,#728bc4 55%,#8a6cae 100%)!important}
     .dictionary-legacy-filter-sources{display:none!important}
-    @media(max-width:650px){.dictionary-filter-pills{gap:6px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{min-height:44px;padding:7px 6px;font-size:.74rem}.dictionary-filter-pills .sd-language-caret{font-size:.68rem}}
-    @media(max-width:360px){.dictionary-filter-pills{gap:4px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{font-size:.68rem;padding:6px 4px}}
+    @media(max-width:650px){#dictionaryFilterColumn{gap:5px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{min-height:42px;padding:6px 3px;font-size:.67rem}.dictionary-filter-pills .sd-language-caret{font-size:.62rem}.dictionary-filter-pills .sd-language-value{letter-spacing:-.02em}}
+    @media(max-width:360px){#dictionaryFilterColumn{gap:4px}.dictionary-filter-pills .sd-language-trigger,.dictionary-saved-filter{font-size:.61rem;padding:5px 2px}.dictionary-filter-pills .sd-language-caret{font-size:.58rem}}
 
 </style>
   
@@ -1294,9 +1300,9 @@
           <div class="dictionary-filter-heading"><div><h2 id="dictionaryFiltersTitle">Dictionary filters</h2><p id="dictionaryFilterSummary" class="dictionary-filter-summary" aria-live="polite">No filters applied</p></div><button id="closeDictionaryFilters" class="icon-button dictionary-filter-close" type="button" aria-label="Close dictionary filters">×</button></div>
           <div id="dictionaryFiltersContent">
             <div id="dictionaryFilterColumn" class="dictionary-filter-pills" aria-label="Dictionary filter selections">
-              <label class="dictionary-filter-select" id="dictionaryTopicSelectWrap"><span id="dictionaryTopicSelectLabel">Topic</span><select id="dictionaryTopicSelect" aria-label="Filter by topic"><option value="all">All topics</option></select></label>
-              <label class="dictionary-filter-select" id="dictionaryCategorySelectWrap"><span id="dictionaryCategorySelectLabel">Category</span><select id="dictionaryCategorySelect" aria-label="Filter by category"><option value="all">All categories</option></select></label>
-              <label class="dictionary-filter-select" id="dictionaryAlphabetSelectWrap"><span id="dictionaryAlphabetSelectLabel">Alphabet</span><select id="dictionaryAlphabetSelect" aria-label="Filter by alphabet"><option value="all">All</option></select></label>
+              <label class="dictionary-filter-select" id="dictionaryTopicSelectWrap"><span id="dictionaryTopicSelectLabel">Topic</span><select id="dictionaryTopicSelect" data-placeholder="Topic" aria-label="Filter by topic"><option value="all">All topics</option></select></label>
+              <label class="dictionary-filter-select" id="dictionaryCategorySelectWrap"><span id="dictionaryCategorySelectLabel">Category</span><select id="dictionaryCategorySelect" data-placeholder="All Categories" aria-label="Filter by category"><option value="all">All categories</option></select></label>
+              <label class="dictionary-filter-select" id="dictionaryAlphabetSelectWrap"><span id="dictionaryAlphabetSelectLabel">Alphabet</span><select id="dictionaryAlphabetSelect" data-placeholder="Alphabet" aria-label="Filter by alphabet"><option value="all">All</option></select></label>
               <button id="savedFilter" class="filter-button dictionary-saved-filter" type="button" aria-label="Filter to saved words" aria-pressed="false">Saved Words</button>
             </div>
             <div id="dictionaryLegacyFilterSources" class="dictionary-legacy-filter-sources" aria-hidden="true">
@@ -1622,7 +1628,7 @@
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p71"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p72"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
