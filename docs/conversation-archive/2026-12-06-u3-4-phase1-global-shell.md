@@ -149,3 +149,13 @@ Changes:
 **Evidence:** On current head `441cd5e9c580e5d63078a45bf02df67621fdeb60`, the latest focused U3.4 workflow #47619966727 passed 3/3 Playwright tests. The current check set has only the focused shell workflow, account-deletion static check, Cloudflare build-routing and Cloudflare Pages; no U2.6 ACL database, U2.7 or U2.9 historical suite was repeated for workflow-only commits. U2.7 Chinese/Lessons and U2.9 English suites had already passed against the same app-code head `f50e47e` before later test/CI-only commits.
 
 This is an application-independent CI efficiency correction under MDR Rules 15 and 16. It does not delete or weaken historical tests, and manual revalidation remains available.
+
+
+## 11. Remaining native UI inventory and phase ownership
+
+A focused source audit covered the shared shell and core feature modules.
+
+- No browser-native `window.alert`, `window.confirm` or `window.prompt` calls were found in `index.html`, `js/core/ui-notifications.js`, `favorite-collections.js`, `account-deletion.js`, `premium-plan.js`, `lessons.js`, `daily-learning.js`, `quiz.js` or `games.js`.
+- Remaining native `prompt()`/`confirm()` calls are in `flashcards.js` collection/card management: rename/delete a collection, remove a card, edit front/back text and choose a move destination. These are not shared-shell controls and are assigned to the Phase 6 Games consistency pass.
+- The remaining `lessonTopicFilter` native select is page-specific and assigned to the Phase 3 Lessons redesign.
+- All four global course/translation selectors (global header and Dashboard Preferences) are custom controls in this Phase 1 batch. No broad conversion of unrelated page-specific selectors was attempted.
