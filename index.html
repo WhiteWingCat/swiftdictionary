@@ -122,10 +122,24 @@
     .learning-banner .learning-help-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}
     .learning-banner .secondary-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}
     .category-button,.filter-button,.secondary-button,.difficulty-tabs button,.quiz-session-top button,.quiz-question-actions button,.quiz-results-actions button{box-shadow:0 3px 0 #0004,0 6px 12px #0002;font-weight:700}
-    .dictionary-filter-panel{width:100%;box-sizing:border-box;margin:12px 0 0;padding:18px;border:1px solid #3a4558;border-radius:16px;background:var(--panel);box-shadow:0 10px 24px #0003;animation:dictionaryFilterExpand .18s ease-out}
-    .dictionary-filter-panel[hidden]{display:none}
-    .dictionary-filter-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .dictionary-filter-panel{position:relative;z-index:1;width:100%;box-sizing:border-box;margin:12px 0 0;padding:18px;border:1px solid #3a4558;border-radius:16px;background:var(--panel);box-shadow:0 10px 24px #0003;animation:dictionaryFilterExpand .18s ease-out}
+    .dictionary-filter-panel[hidden],.dictionary-filter-scrim[hidden]{display:none}
+    .dictionary-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
     .dictionary-filter-heading h2{margin:0;font-size:1.05rem}
+    .dictionary-filter-summary{margin:3px 0 0;color:var(--muted);font-size:.82rem}
+    .dictionary-filter-close{display:none;flex:0 0 auto}
+    .dictionary-filter-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:8px;border-top:1px solid var(--border)}
+    .dictionary-filter-scrim{display:none}
+    @media(max-width:650px){
+      .dictionary-filter-scrim:not([hidden]){display:block;position:fixed;inset:0;z-index:1190;background:rgba(5,8,14,.72);backdrop-filter:blur(5px)}
+      .dictionary-filter-panel{position:fixed;z-index:1191;inset:auto 0 0;width:100%;max-height:min(82dvh,760px);overflow-y:auto;margin:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-bottom:0;box-shadow:0 -18px 55px #0008;overscroll-behavior:contain}
+      .dictionary-filter-close{display:inline-flex}
+      .dictionary-filter-actions{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 -16px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--panel);box-shadow:0 -8px 18px #0003}
+      #dictionaryFiltersContent .category-row{gap:9px}
+      #dictionaryFiltersContent .category-button,#dictionaryFiltersContent #savedFilter{min-height:42px}
+      #dictionaryFiltersContent .alphabet{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+      #dictionaryFiltersContent .alphabet .letter{min-width:0;padding:9px 3px}
+    }
     #dictionaryFiltersContent{display:grid;gap:14px}
     #dictionaryFiltersContent .category-row{display:flex;flex-wrap:wrap;gap:8px}
     #dictionaryFiltersContent .category-row[hidden]{display:none}
@@ -289,7 +303,14 @@
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 27px 0 14px; }
     .section-head h2 { font-size: 1.1rem; margin: 0; letter-spacing: -.02em; }
     .count { color: var(--muted); font-size: .88rem; }
-    .word-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding-bottom: 18px; }
+    .word-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding-bottom: 18px; }
+    .word-card{min-height:64px;padding:12px 14px;border-radius:13px;background:linear-gradient(145deg,#1c2635,#171f2b);border-color:#35445a}
+    .word-card:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+    .modal-footer{align-items:center;flex-wrap:wrap}
+    .modal-navigation-status{flex:1 0 100%;order:3;text-align:center;color:var(--muted);font-size:.84rem}
+    .modal-footer button:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.45)}
+    @media(max-width:900px){.word-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:650px){.word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word-card{min-height:58px}.modal-footer{display:grid;grid-template-columns:1fr 1fr}.modal-navigation-status{grid-column:1/-1;grid-row:2}}
     html { scrollbar-gutter: stable; }
     .word-grid.dictionary-grid-pending {
       min-height: max(360px, calc(100vh - 585px + 1px));
@@ -889,8 +910,9 @@
         </label>
         <button id="openDictionaryFilters" class="filter-button" type="button" aria-expanded="false" aria-controls="dictionaryFiltersPanel" disabled>☷ Filters</button>
       </div>
+      <div id="dictionaryFiltersScrim" class="dictionary-filter-scrim" hidden></div>
       <section id="dictionaryFiltersPanel" class="dictionary-filter-panel" hidden aria-labelledby="dictionaryFiltersTitle">
-          <div class="dictionary-filter-heading"><h2 id="dictionaryFiltersTitle">Dictionary filters</h2></div>
+          <div class="dictionary-filter-heading"><div><h2 id="dictionaryFiltersTitle">Dictionary filters</h2><p id="dictionaryFilterSummary" class="dictionary-filter-summary" aria-live="polite">No filters applied</p></div><button id="closeDictionaryFilters" class="icon-button dictionary-filter-close" type="button" aria-label="Close dictionary filters">×</button></div>
           <div id="dictionaryFiltersContent">
             <div id="categoryRow" class="category-row" aria-label="Filter by part of speech">
               <button class="category-button active" type="button" data-category="all" aria-pressed="true">All categories</button>
@@ -917,6 +939,7 @@
             <button id="savedFilter" class="filter-button" type="button" aria-pressed="false">☆ Saved words</button>
             <div id="chinesePinyinFilterLabel" class="filter-group-label" hidden>Pinyin A–Z</div>
             <nav id="alphabet" class="alphabet" aria-label="Filter words by first letter"></nav>
+            <div class="dictionary-filter-actions"><button id="clearDictionaryFilters" class="secondary-button" type="button">Clear all</button><button id="applyDictionaryFilters" class="primary-button" type="button">Apply filters</button></div>
           </div>
       </section>
     </section>
@@ -1146,6 +1169,7 @@
         <div class="modal-footer">
           <button id="previousButton" class="secondary-button" type="button">← Previous</button>
           <button id="nextButton" class="primary-button" type="button">Next word →</button>
+          <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
         </div>
       </div>
     </article>
@@ -1800,6 +1824,7 @@
       updateSaveButton();
       document.getElementById("previousButton").hidden = dashboardFavoriteModal;
       document.getElementById("nextButton").hidden = dashboardFavoriteModal;
+      syncWordNavigation();
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
       document.getElementById("closeButton").focus();
@@ -1849,19 +1874,29 @@
         collectionButton.title = currentUser ? "Add this saved word to collections" : "Sign in to organise saved words into collections";
       }
     }
+    function syncWordNavigation(list = filteredWords()) {
+      const index = activeWord ? list.findIndex(item => item.word === activeWord.word) : -1;
+      const previous = document.getElementById("previousButton");
+      const next = document.getElementById("nextButton");
+      const status = document.getElementById("modalNavigationStatus");
+      previous.disabled = index <= 0;
+      next.disabled = index < 0 || index >= list.length - 1;
+      status.textContent = index >= 0 ? `Word ${index + 1} of ${list.length} in the current results` : "";
+    }
     function moveWord(direction) {
       const list = filteredWords();
-      if (!list.length) return;
-      let index = list.findIndex(item => item.word === activeWord.word);
-      index = (index + direction + list.length) % list.length;
-      const targetPage = Math.floor(index / pageSize) + 1;
+      if (!list.length || !activeWord) return;
+      const index = list.findIndex(item => item.word === activeWord.word);
+      const nextIndex = index + direction;
+      if (index < 0 || nextIndex < 0 || nextIndex >= list.length) return;
+      const targetPage = Math.floor(nextIndex / pageSize) + 1;
       if (targetPage !== currentPage) {
         currentPage = targetPage;
         render();
-        const target = [...grid.querySelectorAll(".word-card")].find(button => button.getAttribute("aria-label") === `Learn ${list[index].word}`);
-        openWord(list[index], target || document.getElementById("closeButton"));
+        const target = [...grid.querySelectorAll(".word-card")].find(button => button.getAttribute("aria-label") === `Learn ${list[nextIndex].word}`);
+        openWord(list[nextIndex], target || document.getElementById("closeButton"));
       } else {
-        openWord(list[index], document.activeElement);
+        openWord(list[nextIndex], document.activeElement);
       }
     }
     function updateGlobalCourseControlLabels() {
@@ -2013,16 +2048,16 @@
       rememberCoursePreferences();
       showPreferenceRefreshToast("translation");
     });
-    search.addEventListener("input", () => { currentPage = 1; render(); });
+    search.addEventListener("input", () => { currentPage = 1; render(); updateDictionaryFilterSummary(); });
     categoryButtons.forEach(button => button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
       categoryButtons.forEach(item => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
-      currentPage = 1; render();
+      currentPage = 1; render(); updateDictionaryFilterSummary();
     }));
     chineseCategoryButtons.forEach(button => button.addEventListener("click", () => {
       activeChineseCategory = button.dataset.chineseCategory;
       chineseCategoryButtons.forEach(item => { const active = item === button; item.classList.toggle("active", active); item.setAttribute("aria-pressed", String(active)); });
-      currentPage = 1; render();
+      currentPage = 1; render(); updateDictionaryFilterSummary();
     }));
     previousPage.addEventListener("click", () => { if (currentPage > 1) { currentPage--; render(); window.scrollTo({top: 0, behavior: "smooth"}); } });
     nextPage.addEventListener("click", () => { const pageCount = Math.max(1, Math.ceil(filteredWords().length / pageSize)); if (currentPage < pageCount) { currentPage++; render(); window.scrollTo({top: 0, behavior: "smooth"}); } });
@@ -2032,16 +2067,66 @@
       savedFilter.setAttribute("aria-pressed", String(onlySaved));
       savedFilter.textContent = onlySaved ? "★ Showing saved" : "☆ Saved words";
       render();
+      updateDictionaryFilterSummary();
     });
     const dictionaryFiltersPanel=document.getElementById("dictionaryFiltersPanel");
     const dictionaryFiltersButton=document.getElementById("openDictionaryFilters");
+    const dictionaryFiltersScrim=document.getElementById("dictionaryFiltersScrim");
+    const dictionaryFilterSummary=document.getElementById("dictionaryFilterSummary");
+    const dictionaryFilterClose=document.getElementById("closeDictionaryFilters");
+    const dictionaryFilterApply=document.getElementById("applyDictionaryFilters");
+    const dictionaryFilterClear=document.getElementById("clearDictionaryFilters");
+    function activeDictionaryFilterCount(){
+      return Number(Boolean(search.value.trim()))+Number(Boolean(activeLetter))+Number(onlySaved)
+        +(isChineseCourse()?Number(activeChineseCategory!=="all"):Number(activeCategory!=="all"));
+    }
+    function updateDictionaryFilterSummary(){
+      const total=activeDictionaryFilterCount();
+      dictionaryFilterSummary.textContent=total? `${total} filter${total===1?"":"s"} applied` : "No filters applied";
+      dictionaryFiltersButton.textContent=total? `☷ Filters · ${total}`:"☷ Filters";
+    }
     function toggleDictionaryFilters(force){
       const open=typeof force==="boolean"?force:dictionaryFiltersPanel.hidden;
       dictionaryFiltersPanel.hidden=!open;
+      dictionaryFiltersScrim.hidden=!open;
       dictionaryFiltersButton.setAttribute("aria-expanded",String(open));
+      if(open){
+        if(window.matchMedia("(max-width: 650px)").matches){
+          dictionaryFiltersPanel.setAttribute("role","dialog");
+          dictionaryFiltersPanel.setAttribute("aria-modal","true");
+        }else{
+          dictionaryFiltersPanel.removeAttribute("role");
+          dictionaryFiltersPanel.removeAttribute("aria-modal");
+        }
+        dictionaryFilterClose.focus();
+      }else{
+        dictionaryFiltersPanel.removeAttribute("role");
+        dictionaryFiltersPanel.removeAttribute("aria-modal");
+        dictionaryFiltersButton.focus();
+      }
+    }
+    function clearDictionaryFilters(){
+      search.value="";
+      activeLetter="";
+      activeCategory="all";
+      activeChineseCategory="all";
+      onlySaved=false;
+      savedFilter.setAttribute("aria-pressed","false");
+      savedFilter.textContent="☆ Saved words";
+      categoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+      chineseCategoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+      currentPage=1;
+      updateLetterButtons();
+      render();
+      updateDictionaryFilterSummary();
     }
     dictionaryFiltersButton.addEventListener("click",()=>toggleDictionaryFilters());
+    dictionaryFilterClose.addEventListener("click",()=>toggleDictionaryFilters(false));
+    dictionaryFilterApply.addEventListener("click",()=>toggleDictionaryFilters(false));
+    dictionaryFiltersScrim.addEventListener("click",()=>toggleDictionaryFilters(false));
+    dictionaryFilterClear.addEventListener("click",clearDictionaryFilters);
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!dictionaryFiltersPanel.hidden)toggleDictionaryFilters(false);});
+    updateDictionaryFilterSummary();
     document.getElementById("closeButton").addEventListener("click", closeModal);
     // The dimmed backdrop intentionally blocks the word grid while the detail drawer is open.
     backdrop.addEventListener("click", event => { if (event.target === backdrop) event.preventDefault(); });
