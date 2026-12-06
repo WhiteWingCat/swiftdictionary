@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- [U3.4 Phase 0 baseline and feasibility audit](2026-12-06-u3-4-phase-0-baseline-audit.md) — repository architecture, Production/Staging schema, achievement evidence matrix, avatar feasibility, PDPA/privacy review, performance blocker and phase gates.
+
 - [U3.4 development plan finalized](2026-12-06-u3-4-development-plan-finalized.md) — phase sequence, acceptance gates, all 20 achievements, analytics/data/privacy requirements and release controls.
 
 - [Legacy regression and CI trigger audit](2026-12-06-legacy-regression-audit.md) — identified broad historical PR triggers and expensive full-browser/performance checks; documented the manual-only and path-scoped exclusions while preserving tests.
