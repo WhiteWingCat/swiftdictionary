@@ -2674,7 +2674,7 @@
       activeChineseCategory="all";
       onlySaved=false;
       savedFilter.setAttribute("aria-pressed","false");
-      savedFilter.textContent="☆ Saved words";
+      savedFilter.textContent="Saved Words";
       categoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
       chineseCategoryButtons.forEach((button,index)=>{const active=index===0;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
       window.SWIFT_ENGLISH_CATEGORY_FILTERS?.reset?.();
@@ -3734,7 +3734,7 @@
         search.placeholder = isChineseCourse() ? "搜索汉字或拼音（可不标声调）…" : "Search a word...";
         activeLetter = ""; activeCategory = "all"; activeChineseCategory = "all"; onlySaved = false; currentPage = 1;
         savedFilter.setAttribute("aria-pressed","false");
-        savedFilter.textContent = "☆ Saved words";
+        savedFilter.textContent = "Saved Words";
         makeAlphabet(); updateLetterButtons(); render();
         await syncCurrentCourseFromCloud({mergeLocal:false});
       }
@@ -3996,7 +3996,7 @@
           document.getElementById("categoryRow").hidden = isChineseCourse();
           grid.classList.toggle("character-grid", isChineseCourse());
           search.placeholder = isChineseCourse() ? "搜索汉字或拼音（可不标声调）…" : "Search a word...";
-          if (courseChanged) { activeLetter=""; activeCategory="all"; activeChineseCategory="all"; onlySaved=false; savedFilter.setAttribute("aria-pressed","false"); savedFilter.textContent="☆ Saved words"; currentPage=1; makeAlphabet(); updateLetterButtons(); render(); }
+          if (courseChanged) { activeLetter=""; activeCategory="all"; activeChineseCategory="all"; onlySaved=false; savedFilter.setAttribute("aria-pressed","false"); savedFilter.textContent="Saved Words"; currentPage=1; makeAlphabet(); updateLetterButtons(); render(); }
         }
         // The first public Dictionary request may have started with the
         // localStorage course before the account's saved preference arrived.
