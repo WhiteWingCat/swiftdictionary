@@ -23,6 +23,15 @@ test.beforeEach(async ({ page }) => {
   }));
   await page.route("https://*.supabase.co/**", route => route.abort());
 });
+async function chooseDictionaryOption(page,id,label){
+  const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const listbox=page.locator(`#${id}Options`);
+  await expect(listbox).toBeVisible();
+  await listbox.getByRole("option",{name:label,exact:true}).click();
+}
+
 async function resetChineseGridToFirstPage(page) {
   const previous = page.locator("#previousPage");
   for (let i = 0; i < 10 && await previous.isEnabled(); i++) await previous.click();
@@ -71,11 +80,11 @@ test("Chinese dictionary filters by pinyin initial and keeps cards character-onl
   await page.locator("#courseSelect").selectOption("zh");
 
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
-  await expect(page.locator("#dictionaryAlphabetSelect")).toBeVisible();
+  await expect(page.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-trigger')).toBeVisible();
   await expect(page.locator("#dictionaryAlphabetSelect option[value='B']")).toBeEnabled();
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","B");
   const filteredCount = await page.locator("#wordGrid .word-card").count();
   expect(filteredCount).toBeGreaterThan(0);
   await expect(page.locator("#wordGrid .word-card .pinyin-line")).toHaveCount(0);
@@ -92,13 +101,13 @@ test("switching back to English restores the English alphabet and part-of-speech
   await page.goto("/");
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
-  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","B");
   await page.locator("#courseSelect").selectOption("en");
 
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Alphabet");
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Part of speech");
   await expect(page.locator("#dictionaryAlphabetSelect option[value='H']")).toBeEnabled();
-  await page.locator("#dictionaryAlphabetSelect").selectOption("H");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","H");
   const visibleWords = await page.locator("#wordGrid .word-card .word-name").allTextContents();
   expect(visibleWords.length).toBeGreaterThan(0);
   expect(visibleWords.every(word => word.toUpperCase().startsWith("H"))).toBeTruthy();
@@ -109,17 +118,17 @@ test("polyphonic characters are discoverable under each pinyin initial", async (
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("H");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","H");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "会" })).toHaveCount(1);
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("K");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","K");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "会" })).toHaveCount(1);
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("C");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","C");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "朝" })).toHaveCount(1);
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "曾" })).toHaveCount(1);
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("Z");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","Z");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "朝" })).toHaveCount(1);
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "曾" })).toHaveCount(1);
 });
@@ -129,12 +138,12 @@ test("Chinese category and pinyin filters combine", async ({ page }) => {
   await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
-  await page.locator("#dictionaryCategorySelect").selectOption("actions");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
   await expect(page.locator("#dictionaryCategorySelect")).toHaveValue("actions");
   await expect(page.locator('#chineseCategoryRow [data-chinese-category="actions"]')).toHaveAttribute("aria-pressed","true");
   await expectChineseCharacterInFilteredGrid(page, "打");
 
-  await page.locator("#dictionaryAlphabetSelect").selectOption("B");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","B");
   await expectChineseCharacterInFilteredGrid(page, "帮");
   await expect(page.locator("#wordGrid .word-card .word-name").filter({ hasText: "打" })).toHaveCount(0);
 });
