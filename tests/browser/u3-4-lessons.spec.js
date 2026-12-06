@@ -1,5 +1,14 @@
 const { test, expect } = require("@playwright/test");
 
+async function chooseDictionaryOption(page,id,label){
+  const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const listbox=page.locator(`#${id}Options`);
+  await expect(listbox).toBeVisible();
+  await listbox.getByRole("option",{name:label,exact:true}).click();
+}
+
 async function prepareLessonsShell(page) {
   await page.addInitScript(() => {
     const dismiss = () => {
@@ -103,11 +112,11 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await expect(column.locator("#savedFilter")).toBeVisible();
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
-  await page.locator("#dictionaryTopicSelect").selectOption({label:"Actions"});
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Actions");
   await expect(page.locator('#englishTopicCategoryRow [data-english-category="Actions"]')).toHaveAttribute("aria-pressed","true");
-  await page.locator("#dictionaryCategorySelect").selectOption("noun");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
   await expect(page.locator('#categoryRow [data-category="noun"]')).toHaveAttribute("aria-pressed","true");
-  await page.locator("#dictionaryAlphabetSelect").selectOption("A");
+  await chooseDictionaryOption(page,"dictionaryAlphabetSelect","A");
   await expect(page.locator('#alphabet [data-letter="A"]')).toHaveAttribute("aria-pressed","true");
   await page.locator("#clearDictionaryFilters").click();
   await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("all");
@@ -119,9 +128,9 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await expect(page.locator("#dictionaryTopicSelectLabel")).toHaveText("Topik");
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Golongan kata");
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(17);
-  await page.locator("#dictionaryTopicSelect").selectOption("daily-life");
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Kehidupan harian");
   await expect(page.locator('#malayTopicRow [data-malay-category="daily-life"]')).toHaveAttribute("aria-pressed","true");
-  await page.locator("#dictionaryCategorySelect").selectOption("noun");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Nouns");
   await expect(page.locator('#malayPartRow [data-malay-part="noun"]')).toHaveAttribute("aria-pressed","true");
   await page.locator("#clearDictionaryFilters").click();
   await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("all");
@@ -133,7 +142,7 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(12);
-  await page.locator("#dictionaryCategorySelect").selectOption("actions");
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
   await expect(page.locator('#chineseCategoryRow [data-chinese-category="actions"]')).toHaveAttribute("aria-pressed","true");
 });
 
