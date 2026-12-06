@@ -6,8 +6,6 @@ on:
     branches:
       - feature/update-2-3-0-allowance-foundation
       - feature/update-2-3-1-bug-fix-and-changes
-  pull_request:
-    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
