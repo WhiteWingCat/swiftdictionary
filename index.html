@@ -791,6 +791,10 @@
     .sd-language-option[aria-selected="true"] { border-color:#829ac0; background:#405879; color:#fff; font-weight:800; }
     .sd-language-option:disabled { opacity:.42; cursor:not-allowed; }
     .sd-language-option:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
+    .sd-preference-language-control { position:relative; display:grid; gap:6px; min-width:0; color:var(--muted); font-size:.9rem; }
+    .sd-language-caption { color:var(--muted); font-size:.9rem; font-weight:650; }
+    .sd-preference-language-control .sd-language-trigger { min-height:42px; padding:10px 11px; border:1px solid var(--border); border-radius:9px; background:#11151d; color:var(--text); font-size:.9rem; font-weight:650; }
+    .sd-preference-language-control .sd-language-listbox { top:calc(100% + 5px); }
     body[data-active-section="lessons"] .page-panel#lessonsPage { --section-accent:var(--nav-lessons); }
     body[data-active-section="quiz"] .page-panel#quizPage { --section-accent:var(--nav-quiz); }
     body[data-active-section="flashcards"] .page-panel#flashcardsPage { --section-accent:var(--nav-games); }
@@ -1959,6 +1963,7 @@
       syncMalayTargetOptionAvailability();
       selector.value=translationLanguage;
       document.getElementById("preferenceTranslation").value=translationLanguage;
+      window.SwiftGlobalSelectors?.sync();
       const chineseCourse=isChineseCourse();
       document.getElementById("lessonBack").textContent=!chineseCourse&&translationLanguage==="zh"?"← 返回课程列表":"← Back to lessons";
       const lessonsPage=document.getElementById("lessonsPage");
