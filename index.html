@@ -1197,7 +1197,20 @@
     #modalBackdrop .example-list li { background:rgba(20,31,54,.55) !important;border-left-color:#b5caff !important; }
     #modalBackdrop .definition-sense { color:#fff !important;background:rgba(21,32,55,.52) !important; }
 
-  </style>
+  
+    /* Dictionary filters: one aligned column of compact, branded dropdowns. */
+    .dictionary-filter-column{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,420px);margin:4px 0 18px}
+    .dictionary-filter-select{position:relative;display:grid;gap:6px;color:#f3f6ff;font-size:.86rem;font-weight:750;letter-spacing:.015em}
+    .dictionary-filter-select::after{content:"⌄";position:absolute;right:15px;bottom:10px;color:#dce7ff;font-size:1.15rem;pointer-events:none}
+    .dictionary-filter-select select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;padding:11px 42px 11px 14px;border:1px solid #829fd2;border-radius:12px;background:linear-gradient(135deg,#315f91 0%,#344f83 55%,#554579 100%);color:#fff;font-weight:650;box-shadow:0 4px 0 #101c35,0 8px 16px #0003,inset 0 1px #ffffff20;cursor:pointer}
+    .dictionary-filter-select select:focus-visible{outline:2px solid #d5e3ff;outline-offset:3px}
+    .dictionary-filter-select select option{background:#202d49;color:#fff}
+    .dictionary-saved-filter{width:100%;min-height:46px;text-align:left;border:1px solid #a5bee9!important;border-radius:12px!important;background:linear-gradient(135deg,#477fb5 0%,#3c6196 52%,#674d8d 100%)!important;color:#fff!important;box-shadow:0 4px 0 #101c35,0 8px 16px #0003!important}
+    .dictionary-saved-filter[aria-pressed="true"]{border-color:#e0eaff!important;background:linear-gradient(135deg,#6498cc 0%,#536fb0 52%,#8060a7 100%)!important}
+    .dictionary-legacy-filter-sources{display:none!important}
+    @media(max-width:650px){.dictionary-filter-column{width:100%;gap:10px}.dictionary-filter-select select{min-height:50px}}
+
+</style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
 </head>
@@ -1267,31 +1280,38 @@
       <section id="dictionaryFiltersPanel" class="dictionary-filter-panel" hidden aria-labelledby="dictionaryFiltersTitle">
           <div class="dictionary-filter-heading"><div><h2 id="dictionaryFiltersTitle">Dictionary filters</h2><p id="dictionaryFilterSummary" class="dictionary-filter-summary" aria-live="polite">No filters applied</p></div><button id="closeDictionaryFilters" class="icon-button dictionary-filter-close" type="button" aria-label="Close dictionary filters">×</button></div>
           <div id="dictionaryFiltersContent">
-            <div id="categoryRow" class="category-row" aria-label="Filter by part of speech">
-              <button class="category-button active" type="button" data-category="all" aria-pressed="true">All categories</button>
-              <button class="category-button" type="button" data-category="noun" aria-pressed="false">Nouns</button>
-              <button class="category-button" type="button" data-category="verb" aria-pressed="false">Verbs</button>
-              <button class="category-button" type="button" data-category="adjective" aria-pressed="false">Adjectives</button>
-              <button class="category-button" type="button" data-category="adverb" aria-pressed="false">Adverbs</button>
-              <button class="category-button" type="button" data-category="other" aria-pressed="false">Other / multiple uses</button>
+            <div id="dictionaryFilterColumn" class="dictionary-filter-column" aria-label="Dictionary filter selections">
+              <label class="dictionary-filter-select" id="dictionaryTopicSelectWrap"><span id="dictionaryTopicSelectLabel">Topic</span><select id="dictionaryTopicSelect" aria-label="Filter by topic"><option value="all">All topics</option></select></label>
+              <label class="dictionary-filter-select" id="dictionaryCategorySelectWrap"><span id="dictionaryCategorySelectLabel">Category</span><select id="dictionaryCategorySelect" aria-label="Filter by category"><option value="all">All categories</option></select></label>
+              <label class="dictionary-filter-select" id="dictionaryAlphabetSelectWrap"><span id="dictionaryAlphabetSelectLabel">Alphabet</span><select id="dictionaryAlphabetSelect" aria-label="Filter by alphabet"><option value="all">All</option></select></label>
+              <button id="savedFilter" class="filter-button dictionary-saved-filter" type="button" aria-pressed="false">☆ Saved words</button>
             </div>
-            <div id="chineseCategoryRow" class="category-row" aria-label="Filter Chinese characters by category" hidden>
-              <button class="category-button active" type="button" data-chinese-category="all" aria-pressed="true">All categories</button>
-              <button class="category-button" type="button" data-chinese-category="actions" aria-pressed="false">Actions</button>
-              <button class="category-button" type="button" data-chinese-category="expressions" aria-pressed="false">Expressions</button>
-              <button class="category-button" type="button" data-chinese-category="communication" aria-pressed="false">Communication</button>
-              <button class="category-button" type="button" data-chinese-category="people" aria-pressed="false">People</button>
-              <button class="category-button" type="button" data-chinese-category="objects" aria-pressed="false">Objects</button>
-              <button class="category-button" type="button" data-chinese-category="nature" aria-pressed="false">Nature</button>
-              <button class="category-button" type="button" data-chinese-category="places" aria-pressed="false">Places</button>
-              <button class="category-button" type="button" data-chinese-category="time-numbers" aria-pressed="false">Time &amp; Numbers</button>
-              <button class="category-button" type="button" data-chinese-category="emotions-states" aria-pressed="false">Emotions &amp; States</button>
-              <button class="category-button" type="button" data-chinese-category="descriptions" aria-pressed="false">Descriptions</button>
-              <button class="category-button" type="button" data-chinese-category="grammar-function" aria-pressed="false">Grammar &amp; Function</button>
+            <div id="dictionaryLegacyFilterSources" class="dictionary-legacy-filter-sources" aria-hidden="true">
+              <div id="categoryRow" class="category-row" aria-label="Filter by part of speech">
+                <button class="category-button active" type="button" data-category="all" aria-pressed="true">All categories</button>
+                <button class="category-button" type="button" data-category="noun" aria-pressed="false">Nouns</button>
+                <button class="category-button" type="button" data-category="verb" aria-pressed="false">Verbs</button>
+                <button class="category-button" type="button" data-category="adjective" aria-pressed="false">Adjectives</button>
+                <button class="category-button" type="button" data-category="adverb" aria-pressed="false">Adverbs</button>
+                <button class="category-button" type="button" data-category="other" aria-pressed="false">Other / multiple uses</button>
+              </div>
+              <div id="chineseCategoryRow" class="category-row" aria-label="Filter Chinese characters by category" hidden>
+                <button class="category-button active" type="button" data-chinese-category="all" aria-pressed="true">All categories</button>
+                <button class="category-button" type="button" data-chinese-category="actions" aria-pressed="false">Actions</button>
+                <button class="category-button" type="button" data-chinese-category="expressions" aria-pressed="false">Expressions</button>
+                <button class="category-button" type="button" data-chinese-category="communication" aria-pressed="false">Communication</button>
+                <button class="category-button" type="button" data-chinese-category="people" aria-pressed="false">People</button>
+                <button class="category-button" type="button" data-chinese-category="objects" aria-pressed="false">Objects</button>
+                <button class="category-button" type="button" data-chinese-category="nature" aria-pressed="false">Nature</button>
+                <button class="category-button" type="button" data-chinese-category="places" aria-pressed="false">Places</button>
+                <button class="category-button" type="button" data-chinese-category="time-numbers" aria-pressed="false">Time &amp; Numbers</button>
+                <button class="category-button" type="button" data-chinese-category="emotions-states" aria-pressed="false">Emotions &amp; States</button>
+                <button class="category-button" type="button" data-chinese-category="descriptions" aria-pressed="false">Descriptions</button>
+                <button class="category-button" type="button" data-chinese-category="grammar-function" aria-pressed="false">Grammar &amp; Function</button>
+              </div>
+              <div id="chinesePinyinFilterLabel" class="filter-group-label" hidden>Pinyin A–Z</div>
+              <nav id="alphabet" class="alphabet" aria-label="Filter words by first letter"></nav>
             </div>
-            <button id="savedFilter" class="filter-button" type="button" aria-pressed="false">☆ Saved words</button>
-            <div id="chinesePinyinFilterLabel" class="filter-group-label" hidden>Pinyin A–Z</div>
-            <nav id="alphabet" class="alphabet" aria-label="Filter words by first letter"></nav>
             <div class="dictionary-filter-actions"><button id="clearDictionaryFilters" class="secondary-button" type="button">Clear all</button><button id="applyDictionaryFilters" class="primary-button" type="button">Apply filters</button></div>
           </div>
       </section>
@@ -1313,25 +1333,29 @@
     </section>
     </div>
 
-    <section id="lessonsPage" class="page-panel" hidden aria-labelledby="lessonsHeading">
-      <section class="learning-banner" aria-labelledby="lessonsHeading"><div><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1></div></section>
-      <div class="lessons-help-row"><button type="button" class="lessons-help-tip-button" data-learning-help="lessons" aria-label="Lessons introduction and FAQs" title="Introduction and FAQs">Help &amp; tips</button></div>
+    <section id="lessonsPage" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
+      <section class="learning-banner lessons-banner" aria-labelledby="lessonsHeading">
+        <div class="lessons-banner-copy"><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1><p class="page-intro" id="lessonsBannerDescription">Build language skills through guided explanations, examples and short practice.</p></div>
+        <div class="learning-banner-actions"><button type="button" class="lessons-help-tip-button" data-learning-help="lessons" aria-label="Help &amp; tips — Lessons introduction and FAQs" title="Help &amp; tips">?</button></div>
+      </section>
       <section id="lessonsSignedOut" class="learning-auth-card" hidden><h2>Sign in to use Lessons</h2><p>Your lesson progress and Daily Learning activity are saved securely to your account, so you can continue across devices.</p><button id="lessonsSignIn" class="learning-auth-button" type="button">Sign in</button></section>
       <div id="lessonsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Lessons are coming soon</h2><p>There is currently no Chinese learning course available in Lessons. Switch your learning course to English to continue with the available lessons. Your translation-language preference is separate and will be preserved.</p></div>
-      <section id="dailyLearningPage" class="lesson-daily-section" aria-labelledby="dailyLearningHeading">
-        <div class="daily-learning-section-heading"><div class="daily-learning-section-copy"><p class="eyebrow" id="dailyLearningEyebrow">DAILY PRACTICE</p><h2 id="dailyLearningHeading">Daily Learning</h2></div></div>
-        <p id="dailyLearningStatus" role="status" aria-live="polite" class="page-intro">Sign in to save daily activity progress across devices.</p>
-        <div id="dailyActivityGrid" class="daily-activity-grid"></div><article id="dailyActivityReader" class="daily-reader-card" hidden></article>
-      </section>
-      <section id="permanentLessonsPanel" class="permanent-lessons-panel" aria-labelledby="permanentLessonsHeading">
-        <div class="permanent-lessons-heading"><div><p class="eyebrow">COURSE LIBRARY</p><h2 id="permanentLessonsHeading">Permanent Lessons</h2></div></div>
-        <div class="difficulty-tabs" role="group" aria-label="Lesson difficulty"><button class="difficulty-tab active" data-difficulty="beginner">Beginner</button><button class="difficulty-tab" data-difficulty="intermediate">Intermediate</button><button class="difficulty-tab" data-difficulty="advanced">Advanced</button></div>
-        <div id="lessonLibrary">
-          <div id="lessonAllowance" class="lesson-allowance" aria-live="polite"><div><strong>Daily lesson allowance</strong><small id="lessonAllowanceNote">Sign in to view your daily lesson completions.</small></div><span id="lessonAllowanceCount" class="lesson-allowance-count">—</span></div>
-          <div class="lesson-library-toolbar"><p id="lessonDifficultySummary" class="lesson-muted"></p><div class="lesson-library-filters"><label class="lesson-filter">Topic <select id="lessonTopicFilter"><option value="all">All topics</option></select></label><span id="lessonProgressSummary" class="lesson-muted"></span></div></div>
-          <div id="lessonCards" class="lesson-card-grid"></div>
-        </div>
-      </section>
+      <div class="lessons-content-stack">
+        <section id="dailyLearningPage" class="lesson-daily-section lessons-content-panel" aria-labelledby="dailyLearningHeading">
+          <div class="daily-learning-section-heading lessons-section-heading"><div class="daily-learning-section-copy"><p class="eyebrow" id="dailyLearningEyebrow">DAILY PRACTICE</p><h2 id="dailyLearningHeading">Daily Learning</h2></div></div>
+          <p id="dailyLearningStatus" role="status" aria-live="polite" class="page-intro lessons-status-copy">Sign in to save daily activity progress across devices.</p>
+          <div id="dailyActivityGrid" class="daily-activity-grid"></div><article id="dailyActivityReader" class="daily-reader-card" hidden></article>
+        </section>
+        <section id="permanentLessonsPanel" class="permanent-lessons-panel lessons-content-panel" aria-labelledby="permanentLessonsHeading">
+          <div class="permanent-lessons-heading lessons-section-heading"><div><p class="eyebrow">COURSE LIBRARY</p><h2 id="permanentLessonsHeading">Permanent Lessons</h2></div></div>
+          <div class="difficulty-tabs" role="group" aria-label="Lesson difficulty"><button class="difficulty-tab active" data-difficulty="beginner">Beginner</button><button class="difficulty-tab" data-difficulty="intermediate">Intermediate</button><button class="difficulty-tab" data-difficulty="advanced">Advanced</button></div>
+          <div id="lessonLibrary">
+            <div id="lessonAllowance" class="lesson-allowance" aria-live="polite"><div><strong>Daily lesson allowance</strong><small id="lessonAllowanceNote">Sign in to view your daily lesson completions.</small></div><span id="lessonAllowanceCount" class="lesson-allowance-count">—</span></div>
+            <div class="lesson-library-toolbar"><p id="lessonDifficultySummary" class="lesson-muted"></p><div class="lesson-library-filters"><label class="lesson-filter">Topic <select id="lessonTopicFilter"><option value="all">All topics</option></select></label><span id="lessonProgressSummary" class="lesson-muted"></span></div></div>
+            <div id="lessonCards" class="lesson-card-grid"></div>
+          </div>
+        </section>
+      </div>
     </section>
     <section id="lessonDetailPage" class="page-panel lesson-detail-page" hidden aria-labelledby="lessonDetailHeading">
       <article id="lessonReader" class="lesson-detail-reader"><button id="lessonBack" class="secondary-button">← Back to lessons</button><div id="lessonReaderContent"></div></article>
@@ -1667,6 +1691,79 @@
     const chineseCategoryButtons = [...document.querySelectorAll("#chineseCategoryRow .category-button")];
     const chineseCategoryRow = document.getElementById("chineseCategoryRow");
     const chinesePinyinFilterLabel = document.getElementById("chinesePinyinFilterLabel");
+    // Visible dropdown controls mirror the existing filter buttons. The legacy
+    // buttons remain the single source of filter behaviour and are hidden from
+    // presentation, so language-specific filtering and saved-word semantics stay intact.
+    const dictionaryFilterSelects = {
+      topic:document.getElementById("dictionaryTopicSelect"),
+      category:document.getElementById("dictionaryCategorySelect"),
+      alphabet:document.getElementById("dictionaryAlphabetSelect")
+    };
+    function dictionaryFilterSource(kind){
+      if(kind==="topic")return course==="en"?document.getElementById("englishTopicCategoryRow"):course==="ms"?document.getElementById("malayTopicRow"):null;
+      if(kind==="category")return course==="zh"?chineseCategoryRow:course==="ms"?document.getElementById("malayPartRow"):categoryRow;
+      return alphabet;
+    }
+    function dictionaryFilterKey(kind){
+      if(kind==="topic")return course==="en"?"englishCategory":"malayCategory";
+      if(kind==="category")return course==="zh"?"chineseCategory":course==="ms"?"malayPart":"category";
+      return "letter";
+    }
+    function refreshDictionaryFilterSelects(){
+      const labels={
+        topic:course==="ms"?"Topik":"Topic",
+        category:course==="zh"?"Character category":course==="ms"?"Golongan kata":"Part of speech",
+        alphabet:course==="zh"?"Pinyin initial":"Alphabet"
+      };
+      for(const kind of ["topic","category","alphabet"]){
+        const select=dictionaryFilterSelects[kind];
+        const wrap=document.getElementById("dictionary"+kind[0].toUpperCase()+kind.slice(1)+"SelectWrap");
+        const label=document.getElementById("dictionary"+kind[0].toUpperCase()+kind.slice(1)+"SelectLabel");
+        const source=dictionaryFilterSource(kind);
+        const key=dictionaryFilterKey(kind);
+        if(label)label.textContent=labels[kind];
+        if(wrap)wrap.hidden=kind==="topic"&&course==="zh";
+        if(kind==="category"&&wrap)wrap.hidden=!source;
+        if(!select)continue;
+        const buttons=source?[...source.querySelectorAll("button")]:[];
+        const selected=buttons.find(button=>button.getAttribute("aria-pressed")==="true"||button.classList.contains("active"));
+        const options=buttons.map(button=>({
+          value:kind==="alphabet"?(button.dataset.letter||"all"):(button.dataset[key]||"all"),
+          label:button.textContent.trim(),
+          disabled:button.disabled
+        }));
+        const signature=options.map(option=>option.value+"|"+option.label+"|"+option.disabled).join(";");
+        if(select.dataset.signature!==signature){
+          select.replaceChildren(...options.map(option=>{
+            const node=document.createElement("option");
+            node.value=option.value;node.textContent=option.label;node.disabled=option.disabled;
+            return node;
+          }));
+          select.dataset.signature=signature;
+        }
+        const selectedValue=selected?(kind==="alphabet"?(selected.dataset.letter||"all"):(selected.dataset[key]||"all")):"all";
+        select.value=selectedValue;
+        select.disabled=!options.length;
+        select.setAttribute("aria-label",labels[kind]);
+      }
+    }
+    for(const [kind,select] of Object.entries(dictionaryFilterSelects)){
+      select?.addEventListener("change",()=>{
+        const source=dictionaryFilterSource(kind),key=dictionaryFilterKey(kind);
+        if(!source)return;
+        const target=[...source.querySelectorAll("button")].find(button=>(kind==="alphabet"?(button.dataset.letter||"all"):(button.dataset[key]||"all"))===select.value);
+        if(target&&!target.disabled)target.click();
+        refreshDictionaryFilterSelects();
+      });
+    }
+    const dictionaryFilterSources=document.getElementById("dictionaryLegacyFilterSources");
+    if(dictionaryFilterSources&&typeof MutationObserver!=="undefined"){
+      const filterSourceObserver=new MutationObserver(refreshDictionaryFilterSelects);
+      filterSourceObserver.observe(dictionaryFilterSources,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed","class","hidden","disabled"]});
+    }
+    window.addEventListener("swiftdictionary:course-changed",refreshDictionaryFilterSelects);
+    refreshDictionaryFilterSelects();
+
     const previousPage = document.getElementById("previousPage");
     const nextPage = document.getElementById("nextPage");
     const pageStatus = document.getElementById("pageStatus");
