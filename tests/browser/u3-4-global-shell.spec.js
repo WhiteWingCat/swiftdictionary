@@ -142,6 +142,22 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(page.locator("#profileContent")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "dashboard");
 
+  await page.locator("#accountButton").click();
+  await page.locator("#menuPreferences").click();
+  await expect(page.locator("#preferencesPage")).toBeVisible();
+  const preferenceLearningTrigger = page.locator('[data-control-for="preferenceLearning"] .sd-language-trigger');
+  const preferenceTranslationTrigger = page.locator('[data-control-for="preferenceTranslation"] .sd-language-trigger');
+  await expect(preferenceLearningTrigger).toHaveAttribute("aria-label", "Learning language");
+  await expect(preferenceTranslationTrigger).toHaveAttribute("aria-label", "Translation language");
+  await preferenceLearningTrigger.click();
+  await page.locator('#preferenceLearningOptions [role="option"][data-value="zh"]').click();
+  await preferenceTranslationTrigger.click();
+  await page.locator('#preferenceTranslationOptions [role="option"][data-value="zh"]').click();
+  await expect(page.locator("#preferenceLearning")).toHaveValue("zh");
+  await expect(page.locator("#preferenceTranslation")).toHaveValue("zh");
+  await expect(preferenceLearningTrigger).toContainText("简体中文");
+  await expect(preferenceTranslationTrigger).toContainText("简体中文");
+
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#dictionaryPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "dictionary");
