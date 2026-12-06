@@ -173,4 +173,18 @@ assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
 assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
 assert(featureLoader.includes("daily-learning.js?v=3.4.0-p3"));
 assert(featureLoader.includes("lessons.js?v=3.4.0-p3"));
-console.log("U3.4 Phase 3 Lessons layout, collapsible daily sections, allowance and mobile-action contracts passed.");
+
+// U3.4 visual acceptance: the page identity must be expressed through its full gradient surface system.
+assert(html.includes("U3.4 Dictionary visual correction"));
+assert(html.includes("#dictionaryFiltersPanel{") && html.includes("linear-gradient(145deg,#2b4b76"));
+assert(html.includes("#wordGrid .word-card{") && html.includes("linear-gradient(140deg,#416b9d"));
+assert(html.includes("#modalBackdrop .detail-section{") && html.includes("linear-gradient(135deg,#355b89"));
+assert(css.includes("U3.4 visual correction — consistent blue-to-dark-blue gradient identity"));
+assert(css.includes("#lessonsPage #permanentLessonsPanel .difficulty-tab{"));
+assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
+assert(css.includes("#lessonsPage .daily-activity-panel{"));
+assert(css.includes("#lessonsPage #lessonReader.lesson-detail-reader{"));
+assert(css.includes("#lessonsPage #lessonReaderContent .lesson-practice-box{"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p4"));
+
+console.log("U3.4 Dictionary and Lessons gradient visual contracts passed.");
