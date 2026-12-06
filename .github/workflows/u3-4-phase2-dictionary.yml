@@ -39,15 +39,9 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
-      - name: Run U3.4 Dictionary acceptance and affected existing regressions
+      - name: Run U3.4 Dictionary and affected language regressions
         env:
           CI: "true"
-        run: >-
-          npx playwright test
-          tests/browser/u3-4-dictionary.spec.js
-          tests/browser/update-2-7-0-chinese-filters.spec.js
-          tests/browser/u2-9-0-english-categories.spec.js
-          tests/browser/u2-9-0-favorite-collections.spec.js
-          --config=playwright.config.js --workers=1 --retries=0
-          --grep "Your Collections folders expand inline|folders reorder by dragging|Your Collections remain account-isolated|Your Collections can add and open Malay saved words|Dictionary detail panel shows Add to collection|Collection word cards preserve Favorite grid width|Collection and Favorite disclosure panels"
-          --grep-invert "Premium plan entry|Premium comparison page"
+        run: |
+          npx playwright test tests/browser/u3-4-dictionary.spec.js tests/browser/update-2-7-0-chinese-filters.spec.js tests/browser/u2-9-0-english-categories.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep-invert "Premium plan entry|Premium comparison page"
+          npx playwright test tests/browser/u2-9-0-favorite-collections.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "Your Collections folders expand inline|folders reorder by dragging|Your Collections remain account-isolated|Your Collections can add and open Malay saved words|Dictionary detail panel shows Add to collection|Collection word cards preserve Favorite grid width|Collection and Favorite disclosure panels"
