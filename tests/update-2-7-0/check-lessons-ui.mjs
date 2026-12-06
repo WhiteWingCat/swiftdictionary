@@ -57,7 +57,7 @@ assert(css.includes("#learningIntroBackdrop[data-learning-intro-page=\"lessons\"
 assert(css.includes("linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)"), "Lessons surfaces must use the blue-to-dark-blue palette.");
 assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(lessonsRuntime.includes('class="lesson-key-point lesson-expandable-item"'));
 for(const key of ["daily_topic","daily_application","daily_discovery","daily_revision"])assert(css.includes('.daily-activity-tab[data-daily-tab="'+key+'"]'));
-assert(css.includes("border-bottom-color:var(--daily-theme-bg)")); assert(css.includes("grid-template-columns:repeat(4,minmax(0,1fr))")); assert(css.includes("overflow:visible!important")); assert(css.includes("width:50vw")); assert(css.includes("max-width:1320px")); assert(css.includes("flex-basis:62vw;width:62vw")); assert(css.includes("flex-basis:100vw;width:100vw"));
+assert(css.includes("border-bottom-color:var(--daily-theme-bg)")); assert(css.includes("display:flex!important;flex-flow:row nowrap!important")); assert(css.includes("overflow-x:auto!important")); assert(css.includes("width:50vw")); assert(css.includes("max-width:1320px")); assert(css.includes("flex-basis:62vw;width:62vw")); assert(css.includes("flex-basis:100vw;width:100vw"));
 assert(css.includes("overflow:hidden")); assert(css.includes("min-inline-size:0"));
 assert(css.includes("color:#d9e6fb!important")); assert(css.includes("color:#d5e0f0!important"));
 assert(css.includes("prefers-reduced-motion:reduce")); assert(daily.includes("data-activity-theme="));
