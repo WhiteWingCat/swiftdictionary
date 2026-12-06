@@ -48,3 +48,12 @@ This does not mean the associated product features are exempt from testing. If a
 ## Documentation
 
 The standing MDR now contains Rule 16, **Historical regression suites must not run for unrelated changes**, following Rule 15, **Risk-based regression and efficient verification**.
+
+
+## CI optimization closeout
+
+- CI workflow trigger changes were reviewed in PR [#32](https://github.com/WhiteWingCat/swiftdictionary/pull/32).
+- PR #32 was merged into `main` as `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+- The Cloudflare Pages preview check for the workflow-only PR completed successfully. The Full Chromium job was observed as **Skipped** for the PR event, as intended.
+- No runtime application source, Supabase schema/data, production secrets or application features were changed.
+- Historical suites remain available manually or on their original feature branches; they are no longer generic checks for unrelated PRs.
