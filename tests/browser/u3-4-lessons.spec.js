@@ -217,7 +217,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
   if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroClose").click();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p11"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p12"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
@@ -236,7 +236,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   const lessonTopicOption=page.locator("#lessonTopicFilterOptions [role=option]").first();
   await expect(lessonTopicOption).toHaveCount(1);
   const lessonTopicOptionBackground=await lessonTopicOption.evaluate(node=>getComputedStyle(node).backgroundImage);
-  expect(lessonTopicOptionBackground).toContain("rgb(20, 40, 70)");
+  expect(lessonTopicOptionBackground).toContain("rgb(27, 54, 93)");
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
