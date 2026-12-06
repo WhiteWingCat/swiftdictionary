@@ -7,6 +7,18 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - "account-deletion.js"
+      - "supabase/functions/delete-account/**"
+      - "supabase/migrations/**"
+      - "supabase/tests/update_2_6_0_*.sql"
+      - "supabase-config.js"
+      - "build.sh"
+      - "terms.html"
+      - "index.html"
+      - "tests/cloudflare-build-routing.sh"
+      - "tests/update-2-6-0/**"
+      - ".github/workflows/cloudflare-build-routing.yml"
 
 permissions:
   contents: read
