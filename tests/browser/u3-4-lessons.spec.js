@@ -227,6 +227,16 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(lessonTopicTrigger).toHaveCount(1);
   const lessonTopicTriggerBackground=await lessonTopicTrigger.evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(lessonTopicTriggerBackground).toContain("rgb(27, 54, 93)");
+  const visibleLessonButtons=await page.locator("#lessonsPage button:visible").evaluateAll(nodes=>nodes.map(node=>({label:node.textContent.trim(),background:getComputedStyle(node).backgroundImage})));
+  expect(visibleLessonButtons.length).toBeGreaterThan(0);
+  for(const button of visibleLessonButtons){
+    expect(button.background,"Every visible Lessons button must use the section gradient: "+button.label).toContain("linear-gradient");
+    expect(button.background,"Every visible Lessons button must end in dark blue: "+button.label).toMatch(/rgb\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\)/);
+  }
+  const lessonTopicOption=page.locator("#lessonTopicFilterOptions [role=option]").first();
+  await expect(lessonTopicOption).toHaveCount(1);
+  const lessonTopicOptionBackground=await lessonTopicOption.evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(lessonTopicOptionBackground).toContain("rgb(20, 40, 70)");
   const lessonsStyles=await page.evaluate(()=>{
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
