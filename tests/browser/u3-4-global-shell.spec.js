@@ -63,7 +63,7 @@ test("Global course and translation selectors are custom, keyboard accessible an
   await page.keyboard.press("ArrowDown");
   await expect(page.locator("#courseSelectOptions")).toBeVisible();
   await page.keyboard.press("ArrowDown");
-  await expect(page.locator("#courseSelectOptions [role="option"]:focus")).toHaveAttribute("data-value", "ms");
+  await expect(page.locator('#courseSelectOptions [role="option"]:focus')).toHaveAttribute("data-value", "ms");
   await page.keyboard.press("Escape");
   await expect(page.locator("#courseSelectOptions")).toBeHidden();
   await expect(courseTrigger).toBeFocused();
