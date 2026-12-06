@@ -1,0 +1,108 @@
+const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const dismiss = () => {
+      const release = document.getElementById("swiftReleaseBackdrop");
+      if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
+    };
+    const observer = new MutationObserver(dismiss);
+    const start = () => {
+      observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      dismiss();
+    };
+    if (document.documentElement) start();
+    else document.addEventListener("DOMContentLoaded", start, { once: true });
+  });
+  await page.route("**/supabase-config.js", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: 'window.SWIFT_SUPABASE_CONFIG = { url: "", anonKey: "" };'
+  }));
+  await page.route("https://*.supabase.co/**", route => route.abort());
+});
+
+test("mobile dictionary filters open as an accessible sheet and apply without clipping", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+
+  const trigger = page.locator("#openDictionaryFilters");
+  const panel = page.locator("#dictionaryFiltersPanel");
+  const scrim = page.locator("#dictionaryFiltersScrim");
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await expect(scrim).toBeVisible();
+  await expect(panel).toHaveAttribute("role", "dialog");
+  await expect(panel).toHaveAttribute("aria-modal", "true");
+  await expect(page.locator("#closeDictionaryFilters")).toBeFocused();
+
+  const geometry = await panel.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    return { position: getComputedStyle(node).position, left: rect.left, right: rect.right, width: node.clientWidth, scrollWidth: node.scrollWidth };
+  });
+  expect(geometry.position).toBe("fixed");
+  expect(geometry.left).toBeGreaterThanOrEqual(0);
+  expect(geometry.right).toBeLessThanOrEqual(390);
+  expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.width + 2);
+
+  await page.locator("#categoryRow [data-category='noun']").click();
+  await expect(page.locator("#dictionaryFilterSummary")).toContainText("1 filter applied");
+  await page.locator("#applyDictionaryFilters").click();
+  await expect(panel).toBeHidden();
+  await expect(scrim).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toContainText("1");
+
+  await trigger.click();
+  await page.locator("#clearDictionaryFilters").click();
+  await expect(page.locator("#dictionaryFilterSummary")).toHaveText("No filters applied");
+  await expect(page.locator("#categoryRow [data-category='all']")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#categoryRow [data-category='noun']")).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#applyDictionaryFilters").click();
+  await expect(trigger).not.toContainText("·");
+});
+
+test("clear all resets search, alphabet, saved-word and category filters together", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#openDictionaryFilters").click();
+  await page.locator("#search").fill("ab");
+  await page.locator("#categoryRow [data-category='verb']").click();
+  await page.locator("#alphabet [data-letter='A']").click();
+  await page.locator("#savedFilter").click();
+  await expect(page.locator("#dictionaryFilterSummary")).toContainText("4 filters applied");
+
+  await page.locator("#clearDictionaryFilters").click();
+  await expect(page.locator("#search")).toHaveValue("");
+  await expect(page.locator("#categoryRow [data-category='all']")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#alphabet .letter").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#savedFilter")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#dictionaryFilterSummary")).toHaveText("No filters applied");
+});
+
+test("word detail navigation follows the filtered results and stops at both boundaries", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("ability");
+  await expect(page.locator("#count")).toContainText("word");
+  await page.locator("#wordGrid .word-card").first().click();
+
+  await expect(page.locator("#modalWord")).toHaveText("ability");
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 1 in the current results");
+  await expect(page.locator("#previousButton")).toBeDisabled();
+  await expect(page.locator("#nextButton")).toBeDisabled();
+
+  await page.locator("#closeButton").click();
+  await page.locator("#search").fill("ab");
+  await page.locator("#wordGrid .word-card").first().click();
+  await expect(page.locator("#previousButton")).toBeDisabled();
+  await expect(page.locator("#nextButton")).toBeEnabled();
+  await page.locator("#nextButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(/Word 2 of/);
+  await expect(page.locator("#previousButton")).toBeEnabled();
+  await page.locator("#previousButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText(/Word 1 of/);
+  await expect(page.locator("#previousButton")).toBeDisabled();
+});
