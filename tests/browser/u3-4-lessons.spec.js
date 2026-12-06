@@ -111,6 +111,17 @@ test("Dictionary filters use one aligned dropdown column across English, Malay a
   const column=page.locator("#dictionaryFilterColumn");
   await expect(column).toBeVisible();
   await expect(column.locator("#savedFilter")).toBeVisible();
+  const filterLayout=await column.evaluate(node=>({
+    columns:getComputedStyle(node).gridTemplateColumns.split(" ").length,
+    items:[...node.children].map(child=>{const rect=child.getBoundingClientRect();return {top:rect.top,left:rect.left,width:rect.width};})
+  }));
+  expect(filterLayout.columns,"Dictionary filter controls must use one column").toBe(1);
+  expect(filterLayout.items,"Topic, category, alphabet and Saved words must be four stacked controls").toHaveLength(4);
+  for(let index=1;index<filterLayout.items.length;index++){
+    expect(filterLayout.items[index].top).toBeGreaterThan(filterLayout.items[index-1].top);
+    expect(Math.abs(filterLayout.items[index].left-filterLayout.items[0].left)).toBeLessThan(2);
+    expect(Math.abs(filterLayout.items[index].width-filterLayout.items[0].width)).toBeLessThan(2);
+  }
   await expect.poll(()=>page.locator("#dictionaryTopicSelect option").count()).toBe(11);
   await expect(page.locator("#dictionaryCategorySelect option")).toHaveCount(6);
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Actions");
@@ -172,6 +183,8 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
 
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p7"]');
+  await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   const lessonsStyles=await page.evaluate(()=>{
