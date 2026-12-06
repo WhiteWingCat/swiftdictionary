@@ -1,4 +1,5 @@
 name: SwiftDictionary U3.4 Phase 3 Lessons
+# Keep this workflow path-scoped to the Lessons files and focused acceptance suite.
 
 on:
   workflow_dispatch:
