@@ -1253,6 +1253,34 @@
       .dictionary-filter-pills .sd-language-caret{font-size:.64rem}
     }
 
+    /* U3.4: desktop keeps the compact filters inline; mobile uses the accessible sheet. */
+    @media(min-width:651px){
+      #dictionaryPage #openDictionaryFilters{display:none!important}
+      #dictionaryFiltersPanel[hidden]{display:block!important}
+      #dictionaryFiltersPanel{
+        position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;
+        margin:10px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+        background:transparent!important;box-shadow:none!important;animation:none!important;
+      }
+      #dictionaryFiltersPanel .dictionary-filter-heading,
+      #dictionaryFiltersPanel .dictionary-filter-actions{display:none!important}
+      #dictionaryFiltersPanel #dictionaryFilterColumn{margin:4px 0 18px!important}
+    }
+    @media(max-width:650px){
+      #dictionaryFilterColumn{
+        display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+        gap:8px!important;overflow:visible!important;overflow-x:visible!important;
+      }
+      #dictionaryFilterColumn>*,
+      #dictionaryFilterColumn [data-control-for="dictionaryTopicSelect"],
+      #dictionaryFilterColumn [data-control-for="dictionaryCategorySelect"],
+      #dictionaryFilterColumn [data-control-for="dictionaryAlphabetSelect"],
+      #dictionaryFilterColumn #savedFilter{
+        flex:1 1 calc(50% - 8px)!important;width:auto!important;min-width:0!important;
+      }
+      #dictionaryFilterColumn #savedFilter{max-width:none!important}
+    }
+
 </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
