@@ -123,17 +123,22 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "lessons");
   await expect(page.locator('[data-page="lessons"]')).toHaveAttribute("aria-current", "page");
+  const lessonsNavBackground = await page.locator('[data-page="lessons"]').evaluate(el => getComputedStyle(el).backgroundImage);
 
   await page.locator('[data-page="quiz"]').click();
   await expect(page.locator("#quizPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "quiz");
   await expect(page.locator('[data-page="quiz"]')).toHaveAttribute("aria-current", "page");
+  const quizNavBackground = await page.locator('[data-page="quiz"]').evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(quizNavBackground).not.toBe(lessonsNavBackground);
 
   await page.locator('[data-page="flashcards"]').click();
   await expect(page.locator("#flashcardsPage")).toBeVisible();
   await expect(page.locator("#gamesHub")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "flashcards");
   await expect(page.locator('[data-page="flashcards"]')).toHaveAttribute("aria-current", "page");
+  const gamesNavBackground = await page.locator('[data-page="flashcards"]').evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(gamesNavBackground).not.toBe(quizNavBackground);
 
   await page.locator("#accountButton").click();
   await expect(page.locator("#accountMenu")).toBeVisible();
@@ -162,4 +167,27 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(page.locator("#dictionaryPage")).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-active-section", "dictionary");
   await expect(page.locator('[data-page="dictionary"]')).toHaveAttribute("aria-current", "page");
+
+  for (const width of [320, 375, 390, 760, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+    const layout = await page.evaluate(() => {
+      const rect = selector => {
+        const bounds = document.querySelector(selector).getBoundingClientRect();
+        return { left: bounds.left, right: bounds.right, width: bounds.width };
+      };
+      return {
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: innerWidth,
+        controls: rect("#globalCourseControls"),
+        premium: rect("#premiumPlanOpen"),
+        account: rect("#accountButton"),
+        nav: rect(".primary-nav")
+      };
+    });
+    expect(layout.documentWidth, `document overflow at ${width}px`).toBeLessThanOrEqual(width);
+    for (const key of ["controls", "premium", "account", "nav"]) {
+      expect(layout[key].left, `${key} left overflow at ${width}px`).toBeGreaterThanOrEqual(-1);
+      expect(layout[key].right, `${key} right overflow at ${width}px`).toBeLessThanOrEqual(width + 1);
+    }
+  }
 });
