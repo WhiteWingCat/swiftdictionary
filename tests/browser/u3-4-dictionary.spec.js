@@ -33,46 +33,61 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://*.supabase.co/**", route => route.abort());
 });
 
-test("Dictionary filter pills stay in one horizontal row on desktop and mobile",async({page})=>{
+test("Dictionary filters stay inline on desktop and fit inside the mobile filter sheet",async({page})=>{
   await page.goto("/");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
-  await page.locator("#openDictionaryFilters").click();
-  const column=page.locator("#dictionaryFilterColumn");
+  const panel=page.locator("#dictionaryFiltersPanel"),trigger=page.locator("#openDictionaryFilters"),column=page.locator("#dictionaryFilterColumn");
+  await expect(panel).toBeVisible();
+  await expect(trigger).toBeHidden();
   await expect(column).toBeVisible();
-  const assertRow=async expected=>{
-    const layout=await column.evaluate(node=>{
+  const layout=async expected=>{
+    const result=await column.evaluate(node=>{
       const visible=[...node.children].filter(child=>!child.hidden);
-      return {display:getComputedStyle(node).display,flexWrap:getComputedStyle(node).flexWrap,rects:visible.map(child=>{const r=child.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width};}),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
+      return {display:getComputedStyle(node).display,wrap:getComputedStyle(node).flexWrap,rects:visible.map(child=>{const r=child.getBoundingClientRect();return {top:r.top,left:r.left,right:r.right,width:r.width};}),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,left:node.getBoundingClientRect().left,right:node.getBoundingClientRect().right};
     });
-    expect(layout.display).toBe("flex");
-    expect(layout.flexWrap).toBe("nowrap");
-    expect(layout.rects).toHaveLength(expected);
-    expect(layout.scrollWidth).toBeGreaterThanOrEqual(layout.clientWidth);
-    for(const rect of layout.rects)expect(Math.abs(rect.top-layout.rects[0].top)).toBeLessThan(2);
-    for(let index=1;index<layout.rects.length;index++)expect(layout.rects[index].left).toBeGreaterThan(layout.rects[index-1].left);
+    expect(result.display).toBe("flex");
+    expect(result.rects).toHaveLength(expected);
+    expect(result.scrollWidth).toBeLessThanOrEqual(result.clientWidth+1);
+    for(const rect of result.rects){expect(rect.left).toBeGreaterThanOrEqual(result.left-1);expect(rect.right).toBeLessThanOrEqual(result.right+1);}
+    return result;
   };
-  await assertRow(4);
+  const desktop=await layout(4);
+  expect(desktop.wrap).toBe("nowrap");
+  for(const rect of desktop.rects)expect(Math.abs(rect.top-desktop.rects[0].top)).toBeLessThan(2);
   await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topic");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
   await expect(column.locator('[data-control-for="dictionaryAlphabetSelect"] .sd-language-value')).toHaveText("Alphabet");
   await expect(column.locator("#savedFilter")).toHaveText("Saved Words");
+
   await page.setViewportSize({width:390,height:844});
-  await assertRow(4);
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  const mobile=await layout(4);
+  expect(mobile.wrap).toBe("wrap");
+  expect(new Set(mobile.rects.map(rect=>Math.round(rect.top))).size).toBeGreaterThan(1);
+
   await page.setViewportSize({width:1280,height:800});
+  await expect(panel).toBeVisible();
+  await expect(trigger).toBeHidden();
   await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
   await page.locator("#courseSelectOptions [data-value='ms']").click();
   await expect(page.locator("#dictionaryTopicSelectLabel")).toHaveText("Topik");
   await expect(column.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-value')).toHaveText("Topik");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("Semua kategori");
-  await assertRow(4);
+  const malay=await layout(4);
+  expect(malay.wrap).toBe("nowrap");
   await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
   await page.locator("#courseSelectOptions [data-value='zh']").click();
   await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
   await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
   await expect(column.locator('[data-control-for="dictionaryCategorySelect"] .sd-language-value')).toHaveText("All Categories");
-  await assertRow(3);
+  const chinese=await layout(3);
+  expect(chinese.wrap).toBe("nowrap");
+  for(const rect of chinese.rects)expect(Math.abs(rect.top-chinese.rects[0].top)).toBeLessThan(2);
 });
-
+ 
 test("mobile dictionary filters open as an accessible sheet and apply without clipping", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
