@@ -90,19 +90,24 @@ test("word detail navigation follows the filtered results and stops at both boun
   await page.locator("#wordGrid .word-card").first().click();
 
   await expect(page.locator("#modalWord")).toHaveText("ability");
-  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 1 in the current results");
-  await expect(page.locator("#previousButton")).toBeDisabled();
-  await expect(page.locator("#nextButton")).toBeDisabled();
-
-  await page.locator("#closeButton").click();
-  await page.locator("#search").fill("ab");
-  await page.locator("#wordGrid .word-card").first().click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
   await expect(page.locator("#previousButton")).toBeDisabled();
   await expect(page.locator("#nextButton")).toBeEnabled();
+
   await page.locator("#nextButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText(/Word 2 of/);
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
   await expect(page.locator("#previousButton")).toBeEnabled();
+  await expect(page.locator("#nextButton")).toBeEnabled();
+
+  await page.locator("#nextButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
+  await expect(page.locator("#nextButton")).toBeDisabled();
+  await page.locator("#nextButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 3 of 3 in the current results");
+
   await page.locator("#previousButton").click();
-  await expect(page.locator("#modalNavigationStatus")).toHaveText(/Word 1 of/);
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 2 of 3 in the current results");
+  await page.locator("#previousButton").click();
+  await expect(page.locator("#modalNavigationStatus")).toHaveText("Word 1 of 3 in the current results");
   await expect(page.locator("#previousButton")).toBeDisabled();
 });
