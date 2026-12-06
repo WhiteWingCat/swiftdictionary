@@ -157,7 +157,7 @@ assert(daily.includes('role="group" aria-label="\' + esc(dailyUi("Daily activity
 assert(daily.includes('aria-expanded="\' + expanded + \'" aria-controls="dailyActivityPanel"'));
 assert(daily.includes('(dailyTabsCollapsed?" hidden":"")'));
 assert(daily.includes('dailyTabsCollapsed=!dailyTabsCollapsed'));
-assert(daily.includes("requestAnimationFrame(()=>grid.querySelector"));
+assert(daily.includes('const tabsContainer=grid.querySelector(".daily-activity-tabs")') && daily.includes('if(!grid.dataset.dailyTabsBound)') && daily.includes('grid.addEventListener("click",event=>'));
 assert(!daily.includes('role="tablist"'));
 assert(!daily.includes('role="tabpanel"'));
 assert(html.includes('class="lessons-help-row"><button') && html.includes('data-learning-help="lessons"'));
