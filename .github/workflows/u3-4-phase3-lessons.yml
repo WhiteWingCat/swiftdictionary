@@ -1,0 +1,58 @@
+name: SwiftDictionary U3.4 Phase 3 Lessons
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "lessons-ui.css"
+      - "daily-learning.js"
+      - "lessons.js"
+      - "js/core/feature-loader.js"
+      - "build.sh"
+      - "tests/browser/u3-4-lessons.spec.js"
+      - "tests/update-2-7-0/check-lessons-ui.mjs"
+      - ".github/workflows/u3-4-phase3-lessons.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-4-phase3-lessons-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check changed source and test syntax
+        run: |
+          node --check daily-learning.js
+          node --check lessons.js
+          node --check tests/browser/u3-4-lessons.spec.js
+          node --check tests/update-2-7-0/check-lessons-ui.mjs
+          bash -n build.sh
+      - name: Validate existing Lessons content and runtime contracts
+        run: |
+          node tests/update-2-7-0/check-lessons-ui.mjs
+          node tests/update-2-7-0/check-chinese-lessons.mjs
+          node --test tests/lesson-typed-content.test.cjs tests/lesson-typing-practice.test.cjs tests/malay-lesson-translation-coverage.test.mjs
+      - name: Install focused browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Lessons and shared-shell browser regressions
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-4-global-shell.spec.js
+          --config=playwright.config.js --workers=1 --retries=0
