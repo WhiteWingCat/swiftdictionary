@@ -443,10 +443,10 @@
   border-color:#779ac4;background:linear-gradient(135deg,#1b3a60,#203c63);color:#edf5ff;
 }
 #lessonsPage #lessonLibrary .lesson-status.completed{
-  border-color:#78b995;background:linear-gradient(135deg,#1c684b,#174c3d);color:#d5f8e3;
+  border-color:#668fbe;background:linear-gradient(135deg,#315f94,#142846);color:#f3f8ff;
 }
 #lessonsPage #lessonLibrary .lesson-status.in-progress{
-  border-color:#d0ad70;background:linear-gradient(135deg,#76552b,#533e2a);color:#fff0cc;
+  border-color:#668fbe;background:linear-gradient(135deg,#315f94,#142846);color:#f3f8ff;
 }
 #lessonsPage .daily-activity-tabs .daily-activity-tab{
   border:1px solid #668fbe;border-radius:13px;
@@ -757,7 +757,7 @@
 #lessonsPage #lessonCards .lesson-card p{margin:0;color:#e8efff;line-height:1.5}
 #lessonsPage #lessonCards .lesson-status{flex:0 0 auto;padding:6px 9px;border:1px solid #a9c4eb;border-radius:999px;background:#1b365b;color:#fff;font-size:.76rem;font-weight:800}
 #lessonsPage #lessonCards .lesson-status.completed{border-color:#8dd6ae;background:#18533f;color:#dcffeb}
-#lessonsPage #lessonCards .lesson-status.in-progress{border-color:#e5c78a;background:#654a27;color:#fff0cc}
+#lessonsPage #lessonCards .lesson-status.in-progress{border-color:#e5c78a;background:#654a27;color:#f3f8ff}
 #lessonsPage .learning-auth-card,#lessonsPage .learning-course-unavailable{
   border:1px solid #9bbbe6;background:linear-gradient(135deg,#315f91,#344f83 55%,#172f51);
   color:#fff;box-shadow:0 14px 30px #0004
