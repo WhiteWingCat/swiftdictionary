@@ -207,14 +207,14 @@ assert(daily.includes("daily-activity-allowance-top") && !daily.includes('class=
 assert(html.includes("<h1>Dictionary</h1>") && html.includes("Explore words, discover meanings and examples, and build your vocabulary."));
 assert(html.includes("WORD EXPLORER") && html.includes("dataset.learningIntroPage=page"));
 assert(html.includes(".dictionary-filter-pills .sd-language-trigger{") && html.includes(".dictionary-filter-pills .sd-language-listbox{"));
-assert(html.includes(".dictionary-filter-pills:has(#dictionaryTopicSelectWrap[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))"));
+assert(html.includes(".dictionary-filter-pills,#dictionaryFilterColumn{") && html.includes("display:flex!important;flex-flow:row nowrap!important"));
 assert(html.includes("border-radius:999px") && html.includes("Saved Words"));
 assert(lessonsRuntime.includes('get_my_learning_allowance_usage'));
 assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.")'));
 assert(lessonsRuntime.includes('Resets at midnight ("+tz+").'));
 assert(css.includes("#lessonsPage .lessons-banner{") && css.includes("#lessonsPage .lessons-content-stack{") && css.includes("#lessonsPage #lessonCards .lesson-card{"));
 assert(css.includes("#lessonsPage .lessons-help-tip-button{") && css.includes("#lessonsPage #permanentLessonsPanel .difficulty-tabs{"));
-assert(html.includes(".dictionary-filter-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))"));
+assert(html.includes(".dictionary-filter-pills,#dictionaryFilterColumn{") && html.includes("overflow-x:auto;overflow-y:visible"));
 assert(html.includes(".dictionary-legacy-filter-sources{display:none!important}"));
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
