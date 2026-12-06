@@ -35,7 +35,7 @@ assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r3"));
 assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-heading{"));
 assert(css.includes("#learningIntroBackdrop[data-learning-intro-page=\"lessons\"] .learning-intro-dialog"));
-assert(confirmation.includes("linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)"));
+
 assert(css.includes("linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)"), "Lessons surfaces must use the blue-to-dark-blue palette.");
 assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(lessonsRuntime.includes('class="lesson-key-point lesson-expandable-item"'));
 for(const key of ["daily_topic","daily_application","daily_discovery","daily_revision"])assert(css.includes('.daily-activity-tab[data-daily-tab="'+key+'"]'));
@@ -111,6 +111,7 @@ assert(chineseLessonsWithBreakdown.length>=7,"Context-relevant Chinese lessons s
 const confirmation=fs.readFileSync("permanent-lesson-confirmation.js","utf8");
 const topicHighlights=fs.readFileSync("lesson-topic-highlights.js","utf8");
 new vm.Script(confirmation,{filename:"permanent-lesson-confirmation.js"});
+assert(confirmation.includes("linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%)"), "Lesson allowance confirmation prompt must use the blue-to-dark-blue palette.");
 new vm.Script(topicHighlights,{filename:"lesson-topic-highlights.js"});
 assert(topicHighlights.includes('["Choose a, an or the", ["a", "an", "the"]]'));
 assert(topicHighlights.includes("lesson-topic-highlight"));
