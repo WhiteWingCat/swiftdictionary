@@ -18,7 +18,6 @@ on:
       - "index.html"
       - "tests/cloudflare-build-routing.sh"
       - "tests/update-2-6-0/**"
-      - ".github/workflows/cloudflare-build-routing.yml"
 
 permissions:
   contents: read
