@@ -303,6 +303,12 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
     expect(background, "Lessons "+surface+" must end in a dark-blue stop, not purple or magenta").toMatch(/rgb\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\)/);
   }
+  const allDailyTabGradients=await page.locator("#dailyActivityGrid .daily-activity-tab").evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundImage));
+  expect(allDailyTabGradients).toHaveLength(4);
+  for(const [index,background] of allDailyTabGradients.entries()){
+    expect(background,"Daily Learning tab "+index+" must use a blue-to-dark-blue gradient").toContain("rgb(27, 54, 93)");
+    expect(background).not.toContain("rgb(122, 91, 156)");
+  }
   await page.locator('#lessonsPage [data-learning-help="lessons"]').click();
   const helpDialog=page.locator("#learningIntroBackdrop");
   await expect(helpDialog).toBeVisible();
@@ -324,6 +330,16 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   expect(drawerGradients.modal).toContain("rgb(20, 40, 70)");
   expect(drawerGradients.discovery).toContain("rgb(20, 40, 70)");
   expect(drawerGradients.button).toContain("rgb(27, 54, 93)");
+  const readerProbe=await page.evaluate(()=>{
+    const host=document.querySelector("#lessonReaderContent");
+    const button=document.createElement("button");button.type="button";button.textContent="Reader action";button.dataset.uiStyleProbe="reader-button";
+    const question=document.createElement("div");question.className="lesson-question";question.dataset.uiStyleProbe="reader-question";
+    host.append(button,question);
+    const result={button:getComputedStyle(button).backgroundImage,question:getComputedStyle(question).backgroundImage};
+    button.remove();question.remove();return result;
+  });
+  expect(readerProbe.button).toContain("rgb(27, 54, 93)");
+  expect(readerProbe.question).toContain("rgb(20, 40, 70)");
   await page.locator("#learningIntroClose").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
   const confirmation=page.locator(".lesson-start-confirm-dialog");
