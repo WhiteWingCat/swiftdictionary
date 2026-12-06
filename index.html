@@ -1763,6 +1763,7 @@
           delete select.dataset.filterSyncing;
         }
       }
+      window.SwiftGlobalSelectors?.sync();
     }
     for(const [kind,select] of Object.entries(dictionaryFilterSelects)){
       select?.addEventListener("change",()=>{
