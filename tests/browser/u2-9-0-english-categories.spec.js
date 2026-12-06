@@ -30,6 +30,7 @@ async function chooseDictionaryOption(page,id,label){
   const listbox=page.locator(`#${id}Options`);
   await expect(listbox).toBeVisible();
   await listbox.getByRole("option",{name:label,exact:true}).click();
+  await expect(trigger).toContainText(label);
 }
 
 test("English topic filters combine with headword search and preserve POS filters", async ({ page }) => {
