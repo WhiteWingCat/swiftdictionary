@@ -224,13 +224,33 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
       dailyTab:read("#dailyActivityGrid .daily-activity-tab"),
       daily:read("#dailyLearningPage"),
       dailyPanel:read("#dailyActivityPanel"),
-      reader:read("#lessonReader")
+      reader:read("#lessonReader"),
+      helpButton:read("#lessonsPage .lessons-help-tip-button"),
+      allowance:read("#lessonsPage #lessonAllowance")
     };
   });
   expect(await page.locator("#lessonsPage .lessons-content-stack").evaluate(node=>getComputedStyle(node).display)).toBe("grid");
   for(const [surface,background] of Object.entries(lessonsStyles)){
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
+    expect(background, "Lessons "+surface+" must end in a dark-blue stop, not purple or magenta").toMatch(/rgb\\((20, 40, 70|27, 54, 93|23, 47, 81|16, 35, 63)\\)/);
   }
+  await page.locator('#lessonsPage [data-learning-help="lessons"]').click();
+  const helpDialog=page.locator("#learningIntroBackdrop");
+  await expect(helpDialog).toBeVisible();
+  await expect(helpDialog).toHaveAttribute("data-learning-intro-page","lessons");
+  const promptBackground=await helpDialog.locator(".learning-intro-dialog").evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(promptBackground).toContain("rgb(20, 40, 70)");
+  const promptButtonBackground=await helpDialog.locator("#learningIntroDismiss").evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(promptButtonBackground).toContain("rgb(27, 54, 93)");
+  await page.locator("#learningIntroClose").click();
+  await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
+  const confirmation=page.locator(".lesson-start-confirm-dialog");
+  await expect(confirmation).toBeVisible();
+  const confirmationBackground=await confirmation.evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(confirmationBackground).toContain("rgb(20, 40, 70)");
+  const confirmationButton=await confirmation.locator('[data-confirm="yes"]').evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(confirmationButton).toContain("rgb(27, 54, 93)");
+  await confirmation.locator('[data-confirm="no"]').click();
 });
 
 test("Mobile shell keeps title and account aligned, fits four navigation items and nests Premium in the account menu",async({page})=>{
