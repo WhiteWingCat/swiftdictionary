@@ -115,6 +115,8 @@
     wrapper.className = [label.className, "sd-language-control", isPreference ? "sd-preference-language-control" : ""]
       .filter(Boolean)
       .join(" ");
+    wrapper.id = label.id;
+    wrapper.hidden = label.hidden;
     wrapper.dataset.controlFor = select.id;
 
     const icon = label.querySelector(".course-control-icon");
