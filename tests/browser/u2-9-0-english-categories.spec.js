@@ -51,7 +51,7 @@ test("English topic filters combine with headword search and preserve POS filter
   await expect(page.locator("#count")).toHaveText("0 words");
 
   await page.locator("#search").fill("accretion");
-  await topics.selectOption({label:"Science & Technology"});
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Science & Technology");
   await expect(page.locator("#count")).toHaveText("1 word");
   await expect(page.locator(".word-card .word-name")).toHaveText("accretion");
 
