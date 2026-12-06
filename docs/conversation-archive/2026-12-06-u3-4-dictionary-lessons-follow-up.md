@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06  
 **Application branch:** `u3.4-development`  
-**Verified application head:** `78a3fa43c62b9f521d38da497c95cc2c87767709`  
+**Verified application head:** `78b0130130f46577477c7e81e74f42f326a281a1`  
 **Production baseline:** `main` at `87a8b864350001a6a5ecad364b4f9e715fc3a402`
 
 ## Owner feedback
@@ -72,7 +72,7 @@ The approved Dictionary specification was checked against the source and focused
 
 ## Verification evidence
 
-- Phase 3 workflow [#47648362091](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47648362091) passed syntax checks, Lessons static/runtime/content contracts, the actual `build.sh` preview-asset rewrite exercise and **14/14** focused Playwright tests.
+- Phase 3 workflow [#47648674649](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47648674649) passed syntax checks, Lessons static/runtime/content contracts, the actual `build.sh` preview-asset rewrite exercise and **14/14** focused Playwright tests. The final pass additionally asserts the Daily Learning tabs use the original compact horizontal row and the activity-card spacing remains 12px.
 - Phase 3 logs confirm HTTP 200 requests for `feature-loader.js?v=3.2.1-p73`, `lessons-ui.css?v=3.4.0-p14` and `daily-learning.js?v=3.4.0-p14`.
 - Phase 2 workflow [#47648061962](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47648061962) passed **21/21** Dictionary/English/Chinese browser tests, including the horizontal pill row on desktop/mobile and all three courses, plus **7/7** favourites/collections tests.
 - Intermediate CI failures were not ignored: logs identified stale static assertions that still expected grid-based filters, four-column Daily Learning tabs or two-column activity cards. Those assertions were corrected to test the approved flex-row and single-column requirements; the final current-head Phase 3 and focused Phase 2 runs passed.
@@ -80,7 +80,7 @@ The approved Dictionary specification was checked against the source and focused
 
 ## Current state and release gate
 
-- `u3.4-development` head: `78a3fa43c62b9f521d38da497c95cc2c87767709`, 324 commits ahead and 0 behind `main`.
+- `u3.4-development` head: `78b0130130f46577477c7e81e74f42f326a281a1`, 325 commits ahead and 0 behind `main`.
 - Production `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 - No main merge, PR, new branch, Production deployment or Supabase change occurred.
 - The GitHub Pages-build rewrite and browser asset requests are verified. The actual Cloudflare Pages deployment for this exact commit is **not independently confirmed**; do not claim the owner preview has refreshed until deployment is verified.
