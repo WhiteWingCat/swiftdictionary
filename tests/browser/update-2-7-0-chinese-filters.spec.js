@@ -53,7 +53,6 @@ async function expectChineseCharacterInFilteredGrid(page, character) {
 
 test("Chinese grid contains 725 unique single-character cards across all pages", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
 
@@ -78,7 +77,6 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
 
 test("Chinese dictionary filters by pinyin initial and keeps cards character-only", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
   await expect(page.locator("#dictionaryAlphabetSelectLabel")).toHaveText("Pinyin initial");
@@ -101,7 +99,6 @@ test("Chinese dictionary filters by pinyin initial and keeps cards character-onl
 
 test("switching back to English restores the English alphabet and part-of-speech filters", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
   await chooseDictionaryOption(page,"dictionaryAlphabetSelect","B");
   await page.locator("#courseSelect").selectOption("en");
@@ -117,7 +114,6 @@ test("switching back to English restores the English alphabet and part-of-speech
 
 test("polyphonic characters are discoverable under each pinyin initial", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
   await chooseDictionaryOption(page,"dictionaryAlphabetSelect","H");
@@ -137,7 +133,6 @@ test("polyphonic characters are discoverable under each pinyin initial", async (
 
 test("Chinese category and pinyin filters combine", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
 
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
@@ -151,7 +146,6 @@ test("Chinese category and pinyin filters combine", async ({ page }) => {
 });
 test("legacy Chinese dictionary entries are included in category filters", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#openDictionaryFilters").click();
   await page.locator("#courseSelect").selectOption("zh");
   await chooseDictionaryOption(page,"dictionaryCategorySelect","Actions");
 

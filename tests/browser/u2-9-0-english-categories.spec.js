@@ -37,7 +37,6 @@ async function chooseDictionaryOption(page,id,label){
 test("English topic filters combine with headword search and preserve POS filters", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
   const topics = page.locator("#dictionaryTopicSelect");
   await expect(page.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toBeVisible();
   await expect.poll(()=>topics.locator("option").count()).toBe(11);
@@ -104,7 +103,6 @@ test("Simplified Chinese translation switching refreshes an open multi-sense Eng
 test("English topic filters remain separate from Chinese character filters", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
   await expect(page.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toBeVisible();
   await chooseDictionaryOption(page,"dictionaryTopicSelect","Science & Technology");
   await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("Science & Technology");
@@ -124,7 +122,6 @@ test("English topic filters wrap and remain usable on a narrow mobile viewport",
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
 
   const topicRow = page.locator("#dictionaryTopicSelect");
   await expect(topicRow).toBeVisible();
