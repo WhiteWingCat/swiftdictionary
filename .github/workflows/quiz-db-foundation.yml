@@ -28,7 +28,6 @@ on:
       - "tests/update-2-6-0/**"
       - "content/quiz/**"
       - "scripts/quiz/**"
-      - ".github/workflows/quiz-db-foundation.yml"
   workflow_dispatch:
 
 permissions:
