@@ -330,6 +330,7 @@
 }
 #lessonsPage .learning-banner .eyebrow{color:#b6cef4}
 #lessonsPage .learning-banner .page-intro{color:#d3e1f5}
+.lessons-help-row{display:flex;justify-content:flex-end;margin:-10px 0 18px}
 .daily-learning-section-heading{align-items:flex-start}
 .daily-learning-section-copy{flex:1 1 auto;min-width:0}
 .lessons-help-tip-button{
@@ -363,8 +364,8 @@
   .daily-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:650px){
-  .daily-learning-section-heading{flex-direction:column;align-items:stretch;gap:13px}
-  .lessons-help-tip-button{align-self:flex-start;min-width:132px}
+  .lessons-help-row{margin:-8px 0 14px}
+  .lessons-help-tip-button{min-height:44px;min-width:132px}
   .daily-activity-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
   .daily-activity-tab{min-height:48px;padding:10px 11px;font-size:.88rem}
   .daily-activity-tab-indicator{flex-basis:23px;width:23px;height:23px}
