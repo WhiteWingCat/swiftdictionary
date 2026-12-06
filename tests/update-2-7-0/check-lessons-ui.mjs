@@ -210,6 +210,7 @@ assert(premium.includes('getElementById("menuPremiumPlanOpen")') && premium.incl
 
 assert(html.includes('class="modal-word-navigation"') && html.includes('id="previousButton"') && html.includes('id="nextButton"'));
 assert(!html.includes('<button id="previousButton" class="secondary-button" type="button">← Previous</button>'));
+assert(html.includes("position:fixed;top:0;right:0;bottom:0;left:auto"));
 assert(html.includes("justify-content:flex-end!important") && html.includes("dictionaryDetailFadeIn"));
 
 console.log("U3.4 Dictionary detail, Lessons, Help-tip and responsive shell contracts passed.");
