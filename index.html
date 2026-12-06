@@ -1023,6 +1023,35 @@
       .primary-nav button{font-size:.62rem;padding-inline:2px}
     }
 
+  
+    /* U3.4 Dictionary detail navigation — Previous/Next controls live in the panel header. */
+    #modalBackdrop .modal-head{align-items:center}
+    #modalBackdrop .modal-head-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:8px}
+    #modalBackdrop .modal-word-navigation{display:flex;align-items:center;gap:6px}
+    #modalBackdrop .modal-word-navigation button{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:5px 10px;border:1px solid #a7c0e8;border-radius:9px;background:linear-gradient(135deg,#426fa5,#594b83);color:#fff;font-size:1.12rem;font-weight:850;line-height:1;box-shadow:0 4px 0 #172642,0 8px 15px #0003}
+    #modalBackdrop .modal-word-navigation button:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.55)}
+    #modalBackdrop .modal-footer{justify-content:flex-end}
+    #modalBackdrop .modal-footer #modalNavigationStatus{margin-left:auto}
+    @media(max-width:650px){
+      #modalBackdrop{justify-content:flex-end!important;align-items:stretch}
+      #modalBackdrop .modal{
+        width:min(88vw,560px);min-width:0;height:100dvh;max-height:100dvh;margin:0 0 0 auto;
+        border:1px solid #86a8dc;border-right:0;border-radius:16px 0 0 16px;
+        transform:translateX(100%);animation:dictionaryDetailSlideIn .22s ease-out forwards;
+      }
+      #modalBackdrop.closing .modal{animation:dictionaryDetailSlideOut .22s ease-in forwards}
+      #modalBackdrop .modal-head{gap:10px;padding:17px 15px 13px}
+      #modalBackdrop .modal-head-actions{gap:7px}
+      #modalBackdrop .modal-word-navigation button{min-width:36px;min-height:36px}
+      #modalBackdrop .modal-content{padding:17px 14px 25px}
+    }
+    @keyframes dictionaryDetailSlideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+    @keyframes dictionaryDetailSlideOut{from{transform:translateX(0)}to{transform:translateX(100%)}}
+    @media(prefers-reduced-motion:reduce){
+      #modalBackdrop .modal{animation-duration:.12s}
+      #modalBackdrop.closing .modal{animation-duration:.12s}
+    }
+
   </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -1328,10 +1357,16 @@
           <div id="modalWordTranslation" class="modal-word-translation" hidden></div>
           <div id="modalPhonetic" class="modal-pronunciation"></div>
         </div>
-        <div class="modal-actions">
-          <button id="saveButton" class="icon-button" type="button" aria-label="Save word">☆</button>
-          <button id="collectionAddButton" class="icon-button" type="button" aria-label="Add to collection" title="Add to collection" hidden>▤</button>
-          <button id="closeButton" class="icon-button" type="button" aria-label="Close word details">×</button>
+        <div class="modal-head-actions">
+          <div class="modal-word-navigation" aria-label="Navigate between words">
+            <button id="previousButton" class="secondary-button" type="button" aria-label="Previous word" title="Previous word">‹</button>
+            <button id="nextButton" class="primary-button" type="button" aria-label="Next word" title="Next word">›</button>
+          </div>
+          <div class="modal-actions">
+            <button id="saveButton" class="icon-button" type="button" aria-label="Save word">☆</button>
+            <button id="collectionAddButton" class="icon-button" type="button" aria-label="Add to collection" title="Add to collection" hidden>▤</button>
+            <button id="closeButton" class="icon-button" type="button" aria-label="Close word details">×</button>
+          </div>
         </div>
       </div>
       <div class="modal-content">
@@ -1346,8 +1381,6 @@
         <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related words</h3><div id="modalRelated" class="tip"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
-          <button id="previousButton" class="secondary-button" type="button">← Previous</button>
-          <button id="nextButton" class="primary-button" type="button">Next word →</button>
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
         </div>
       </div>
