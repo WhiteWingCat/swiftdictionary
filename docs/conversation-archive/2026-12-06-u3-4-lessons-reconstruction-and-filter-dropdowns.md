@@ -1,5 +1,7 @@
 # U3.4 Lessons reconstruction and Dictionary filter dropdowns
 
+> **Historical implementation checkpoint — the vertical Dictionary filter arrangement recorded here is superseded.** The final owner-approved layout is a horizontal row of Topic, All Categories, Alphabet and Saved Words (Chinese omits Topic). See [U3.4 Dictionary and Lessons full owner correction](2026-12-06-u3-4-dictionary-lessons-full-owner-correction.md) for the current design, cache/build fix and final verification.
+
 **Date:** 2026-12-06  
 **Owner request:** Restore the original Lessons banner Help & tips control and short description; fully redesign Lessons rather than recolour only Daily Learning; convert Dictionary Topic, Category, Alphabet and language-specific filters into one aligned dropdown column, with Saved words included.
 
