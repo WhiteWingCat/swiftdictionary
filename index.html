@@ -851,12 +851,12 @@
           <label class="course-selector-wrap course-selector-pill" for="translationSelect"><span class="course-control-icon" aria-hidden="true">🌐</span><select id="translationSelect" aria-label="Translation language"><option value="en">English</option><option value="zh">简体中文</option><option value="ms">Bahasa Melayu</option></select></label>
         </div>
         <button id="premiumPlanOpen" class="secondary-button premium-plan-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="premiumPlanDialog">Premium plan</button>
-        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel">Account</span><span aria-hidden="true">⌄</span></button>
-          <div id="accountMenu" class="account-menu" hidden>
+        <div class="account-menu-wrap"><button id="accountButton" class="account-menu-trigger" type="button" aria-expanded="false" aria-controls="accountMenu"><span id="accountAvatar" class="account-avatar" aria-hidden="true">🐦</span><span id="accountButtonLabel">Account</span><span aria-hidden="true">⌄</span></button>
+          <div id="accountMenu" class="account-menu" role="group" aria-label="Account options" hidden>
             <div id="accountMenuEmail" class="menu-email">Not signed in</div>
             <div class="menu-divider"></div>
             <div class="menu-email">Choose profile icon</div>
-            <div id="avatarPicker" class="avatar-picker" aria-label="Choose profile icon">
+            <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose profile icon">
               <button type="button" class="avatar-choice" data-avatar="🐦" aria-label="Bird icon" aria-pressed="true">🐦</button><button type="button" class="avatar-choice" data-avatar="🐱" aria-label="Cat icon" aria-pressed="false">🐱</button><button type="button" class="avatar-choice" data-avatar="🦊" aria-label="Fox icon" aria-pressed="false">🦊</button><button type="button" class="avatar-choice" data-avatar="🐼" aria-label="Panda icon" aria-pressed="false">🐼</button><button type="button" class="avatar-choice" data-avatar="🐸" aria-label="Frog icon" aria-pressed="false">🐸</button><button type="button" class="avatar-choice" data-avatar="🦉" aria-label="Owl icon" aria-pressed="false">🦉</button><button type="button" class="avatar-choice" data-avatar="🐢" aria-label="Turtle icon" aria-pressed="false">🐢</button><button type="button" class="avatar-choice" data-avatar="🦋" aria-label="Butterfly icon" aria-pressed="false">🦋</button><button type="button" class="avatar-choice" data-avatar="🌿" aria-label="Leaf icon" aria-pressed="false">🌿</button><button type="button" class="avatar-choice" data-avatar="⭐" aria-label="Star icon" aria-pressed="false">⭐</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Moon icon" aria-pressed="false">🌙</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Flower icon" aria-pressed="false">🌸</button>
             </div>
             <div class="menu-divider"></div>
@@ -2545,7 +2545,7 @@
     updateAvatarDisplay();
     accountButton.addEventListener("click",()=>{ if(accountMenu.hidden) openAccountMenu(); else closeAccountMenu(); });
     document.addEventListener("click",event=>{ if(!event.target.closest(".account-menu-wrap")) closeAccountMenu(); });
-    document.addEventListener("keydown",event=>{ if(event.key==="Escape") closeAccountMenu(); });
+    document.addEventListener("keydown",event=>{ if(event.key==="Escape"&&!accountMenu.hidden){ closeAccountMenu(); accountButton.focus(); } });
     document.getElementById("avatarPicker").addEventListener("click",async event=>{
       const choice=event.target.closest("[data-avatar]"); if(!choice) return;
       selectedAvatar=choice.dataset.avatar; updateAvatarDisplay();
