@@ -95,6 +95,7 @@ test("Lessons help and collapsible activity controls fit narrow mobile screens",
 
 test("Dictionary filters use one aligned dropdown column across English, Malay and Chinese",async({page})=>{
   await prepareLessonsShell(page);
+  await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#wordGrid .word-card").first()).toBeVisible({timeout:15000});
   await page.locator("#openDictionaryFilters").click();
   const column=page.locator("#dictionaryFilterColumn");
@@ -160,7 +161,6 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     const read=selector=>getComputedStyle(document.querySelector(selector)).backgroundImage;
     return {
       hero:read("#lessonsPage .lessons-banner"),
-      sectionStack:read("#lessonsPage .lessons-content-stack"),
       permanent:read("#permanentLessonsPanel"),
       difficulty:read("#permanentLessonsPanel .difficulty-tab"),
       library:read("#lessonLibrary"),
@@ -171,6 +171,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
       reader:read("#lessonReader")
     };
   });
+  expect(await page.locator("#lessonsPage .lessons-content-stack").evaluate(node=>getComputedStyle(node).display)).toBe("grid");
   for(const [surface,background] of Object.entries(lessonsStyles)){
     expect(background, "Lessons "+surface+" must use its blue-to-dark-blue gradient").toContain("linear-gradient");
   }
