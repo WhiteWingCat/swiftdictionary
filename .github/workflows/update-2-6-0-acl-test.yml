@@ -8,30 +8,20 @@ on:
       - "supabase/migrations/**"
       - "supabase/tests/update_2_6_0_*.sql"
       - "supabase/functions/delete-account/**"
-      - "account-deletion.js"
-      - "index.html"
       - "supabase-config.js"
       - "build.sh"
-      - "flashcards.js"
-      - "daily-learning.js"
-      - "terms.html"
       - "tests/update-2-6-0/**"
-      - ".github/workflows/update-2-6-0-acl-test.yml"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - "supabase/migrations/**"
       - "supabase/tests/update_2_6_0_*.sql"
       - "supabase/functions/delete-account/**"
-      - "account-deletion.js"
-      - "index.html"
       - "supabase-config.js"
       - "build.sh"
-      - "flashcards.js"
-      - "daily-learning.js"
-      - "terms.html"
       - "tests/update-2-6-0/**"
-      - ".github/workflows/update-2-6-0-acl-test.yml"
+
+  workflow_dispatch:
 
 permissions:
   contents: read
