@@ -1037,16 +1037,16 @@
       #modalBackdrop .modal{
         width:min(88vw,560px);min-width:0;height:100dvh;max-height:100dvh;margin:0 0 0 auto;
         border:1px solid #86a8dc;border-right:0;border-radius:16px 0 0 16px;
-        transform:translateX(100%);animation:dictionaryDetailSlideIn .22s ease-out forwards;
+        transform:none!important;animation:dictionaryDetailFadeIn .18s ease-out both;
       }
-      #modalBackdrop.closing .modal{animation:dictionaryDetailSlideOut .22s ease-in forwards}
+      #modalBackdrop.closing .modal{transform:none!important;animation:dictionaryDetailFadeOut .14s ease-in both}
       #modalBackdrop .modal-head{gap:10px;padding:17px 15px 13px}
       #modalBackdrop .modal-head-actions{gap:7px}
       #modalBackdrop .modal-word-navigation button{min-width:36px;min-height:36px}
       #modalBackdrop .modal-content{padding:17px 14px 25px}
     }
-    @keyframes dictionaryDetailSlideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
-    @keyframes dictionaryDetailSlideOut{from{transform:translateX(0)}to{transform:translateX(100%)}}
+    @keyframes dictionaryDetailFadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes dictionaryDetailFadeOut{from{opacity:1}to{opacity:0}}
     @media(prefers-reduced-motion:reduce){
       #modalBackdrop .modal{animation-duration:.12s}
       #modalBackdrop.closing .modal{animation-duration:.12s}
