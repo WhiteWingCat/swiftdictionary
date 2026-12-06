@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06  
 **Application branch:** `u3.4-development`  
-**Verified application head:** `78b0130130f46577477c7e81e74f42f326a281a1`  
+**Verified application head:** `89a28d2f2093e4de57a9230f97dcd393694e33b2`  
 **Production baseline:** `main` at `87a8b864350001a6a5ecad364b4f9e715fc3a402`
 
 ## Owner feedback
@@ -38,7 +38,7 @@ The approved Dictionary specification was checked against the source and focused
 - Allowance is server-derived numeric remaining/limit information with reset explanation only. No gauge, track, progress bar, `progress`, or `meter` element is rendered.
 - Restore the original compact horizontal activity-tab row, original panel/header spacing, full-width single-column activity cards and 16px card padding. Do not add a second framed heading panel or enlarge cards into two columns.
 - Use the blue-to-dark-blue gradient system across the Lessons banner, content panels, Permanent Lessons, difficulty controls, topic selector, library/cards/statuses, allowance, Daily Learning tabs/panel/cards/preferences, reader, explanations, examples, practice questions, answer/feedback/completion states, Help & tips dialog, lesson-start confirmation, activity drawer and discovery modal. Purple, magenta, violet, green or brown theme gradients are not used for Lessons.
-- All Lessons buttons and dropdown controls use the blue gradient and matching border/shadow treatment. Mobile layout remains responsive and preserves action access.
+- All Lessons buttons and dropdown controls use the blue gradient and matching border/shadow treatment. On mobile, Start Activity and Review completed content actions move beneath the relevant activity content instead of remaining on the right; desktop placement remains unchanged.
 - Existing Lessons content, allowances, resume/progress, translations, Chinese pinyin and activity behaviour are preserved.
 
 ## Root causes and corrections
@@ -72,7 +72,7 @@ The approved Dictionary specification was checked against the source and focused
 
 ## Verification evidence
 
-- Phase 3 workflow [#47648674649](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47648674649) passed syntax checks, Lessons static/runtime/content contracts, the actual `build.sh` preview-asset rewrite exercise and **14/14** focused Playwright tests. The final pass additionally asserts the Daily Learning tabs use the original compact horizontal row and the activity-card spacing remains 12px.
+- Phase 3 workflow [#47649043303](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47649043303) passed syntax checks, Lessons static/runtime/content contracts, the actual `build.sh` preview-asset rewrite exercise and **14/14** focused Playwright tests. The final pass additionally asserts the Daily Learning tabs use the original compact horizontal row, activity-card spacing remains 12px, and mobile Start Activity/Review actions appear beneath the content.
 - Phase 3 logs confirm HTTP 200 requests for `feature-loader.js?v=3.2.1-p73`, `lessons-ui.css?v=3.4.0-p14` and `daily-learning.js?v=3.4.0-p14`.
 - Phase 2 workflow [#47648061962](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47648061962) passed **21/21** Dictionary/English/Chinese browser tests, including the horizontal pill row on desktop/mobile and all three courses, plus **7/7** favourites/collections tests.
 - Intermediate CI failures were not ignored: logs identified stale static assertions that still expected grid-based filters, four-column Daily Learning tabs or two-column activity cards. Those assertions were corrected to test the approved flex-row and single-column requirements; the final current-head Phase 3 and focused Phase 2 runs passed.
@@ -80,7 +80,7 @@ The approved Dictionary specification was checked against the source and focused
 
 ## Current state and release gate
 
-- `u3.4-development` head: `78b0130130f46577477c7e81e74f42f326a281a1`, 325 commits ahead and 0 behind `main`.
+- `u3.4-development` head: `89a28d2f2093e4de57a9230f97dcd393694e33b2`, 327 commits ahead and 0 behind `main`.
 - Production `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 - No main merge, PR, new branch, Production deployment or Supabase change occurred.
 - The GitHub Pages-build rewrite and browser asset requests are verified. The actual Cloudflare Pages deployment for this exact commit is **not independently confirmed**; do not claim the owner preview has refreshed until deployment is verified.
