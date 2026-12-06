@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06  
 **Implementation branch:** `u3.4-development`  
-**Application head at checkpoint:** `29b88b3ea0c8d52b596f9149a3f18a38e1afb8c7`  
+**Application head at checkpoint:** `69cc1ba7aa27bc755c4a58519006b7dde3afc554`  
 **Production baseline:** `main` at `87a8b864350001a6a5ecad364b4f9e715fc3a402`
 
 ## Owner feedback and decisions
@@ -43,17 +43,18 @@ All application changes remain on the single cumulative `u3.4-development` branc
 
 - Source edits were made through the GitHub repository API; no local browser session was available in this task.
 - Workflow `47632871474` on intermediate head `93426880f7bcf3278960b29750e8de87d5a042c6` **Failed** in the existing static Lessons contract check. The failure was a stale test assertion expecting `lessons-ui.css?v=3.4.0-p4` after the intentional cache bump to p5. Source syntax checks passed; browser tests were skipped because the static step stopped the job.
-- Corrected the stale contract to p5.
-- Follow-up focused workflow runs `47632950927` and `47632978505` were queued/in progress at archive checkpoint; their outcomes must be checked before claiming automated validation complete.
+- Corrected the stale contract to p5. The next browser run exposed a test-fixture selector pointing to a lesson-card node that was not rendered in the signed-out mock; this was a test-only fixture error, not an application defect. The assertion was narrowed to always-rendered Lessons surfaces.
+- Focused workflow `47633180356` passed source syntax, Lessons runtime/content contracts and **12/12 focused Playwright tests** on head `5225e3081239e581084cda515db4942c6ccee026`. The run includes the new diagonal shell, section navigation, English/Malay grid and Lessons surface checks.
+- Latest-head workflows `47633197985` (Lessons/shared shell) and `47633198010` (Dictionary and affected language/favourites regressions) were still in progress at this update; confirm their final outcomes before closing the checkpoint.
 - New browser assertions cover the intended visual styles, but they do not substitute for the owner's visual review at desktop and narrow mobile sizes.
 - No Full Chromium or unrelated historical regression was run; this is a focused CSS/global-shell change. No Supabase, data, RLS, RPC, account or Production behaviour was changed.
 
 ## Current state and recovery
 
 - Branch: `u3.4-development`
-- Head: `29b88b3ea0c8d52b596f9149a3f18a38e1afb8c7`
+- Head: `69cc1ba7aa27bc755c4a58519006b7dde3afc554`
 - `main` remains unchanged at `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
-- Branch is 160 commits ahead and 0 behind main at this checkpoint.
+- Branch is 164 commits ahead and 0 behind main at this checkpoint.
 - Do not merge partial U3.4 work or deploy to Production.
 - Confirm the focused workflow results, Pages preview deployment for this exact head, and inspect desktop/mobile rendering before asking the owner for visual acceptance.
 - Phase 4 remains blocked until the owner accepts Dictionary and Lessons appearance. Continue on the same cumulative branch.
