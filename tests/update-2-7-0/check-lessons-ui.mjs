@@ -27,7 +27,7 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert(featureLoader.includes("lessons-ui.css?v=3.1.0-p4"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p3"));
 assert.match(html, /dailyLearningPage"\)\.hidden=!lessonsSignedIn/); assert(lessonsRuntime.includes('class="lesson-key-point lesson-expandable-item"'));
 for(const key of ["daily_topic","daily_application","daily_discovery","daily_revision"])assert(css.includes('.daily-activity-tab[data-daily-tab="'+key+'"]'));
 assert(css.includes("border-bottom-color:var(--daily-theme-bg)")); assert(css.includes("grid-template-columns:repeat(4,minmax(0,1fr))")); assert(css.includes("overflow:visible!important")); assert(css.includes("width:50vw")); assert(css.includes("max-width:1320px")); assert(css.includes("flex-basis:62vw;width:62vw")); assert(css.includes("flex-basis:100vw;width:100vw"));
@@ -149,3 +149,26 @@ assert(topicHighlights.includes("const curatedTopics ="));
 assert(!topicHighlights.includes("createTreeWalker(root, NodeFilter.SHOW_TEXT"));
 
 assert(build.includes("lesson-topic-highlights") && build.includes("2.7.0-r7"));
+
+
+// U3.4 Phase 3: collapsible daily sections, accessible allowances and Lessons hierarchy.
+assert(daily.includes("let dailyTabsCollapsed = false;"));
+assert(daily.includes('role="group" aria-label="\' + esc(dailyUi("Daily activity sections'));
+assert(daily.includes('aria-expanded="\' + expanded + \'" aria-controls="dailyActivityPanel"'));
+assert(daily.includes('(dailyTabsCollapsed?" hidden":"")'));
+assert(daily.includes('dailyTabsCollapsed=!dailyTabsCollapsed'));
+assert(daily.includes("grid.querySelector('[data-daily-tab=\"'+nextType+'\"]')?.focus()"));
+assert(!daily.includes('role="tablist"'));
+assert(!daily.includes('role="tabpanel"'));
+assert(html.includes('class="lessons-help-row"><button') && html.includes('data-learning-help="lessons"'));
+assert(!html.slice(html.indexOf('<section class="learning-banner" aria-labelledby="lessonsHeading"'),html.indexOf('<section id="lessonsSignedOut"')).includes('data-learning-help="lessons"'));
+assert(lessonsRuntime.includes('get_my_learning_allowance_usage'));
+assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.")'));
+assert(lessonsRuntime.includes('Resets at midnight ("+tz+").'));
+assert(css.includes('.lessons-help-row{display:flex;justify-content:flex-end'));
+assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
+assert(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important'));
+assert(css.includes('.daily-activity-card-action .primary-button{width:100%;min-height:46px'));
+assert(featureLoader.includes("daily-learning.js?v=3.4.0-p3"));
+assert(featureLoader.includes("lessons.js?v=3.4.0-p3"));
+console.log("U3.4 Phase 3 Lessons layout, collapsible daily sections, allowance and mobile-action contracts passed.");
