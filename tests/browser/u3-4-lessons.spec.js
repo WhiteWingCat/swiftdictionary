@@ -30,7 +30,7 @@ test("Lessons help tips are relocated below the hero and remain available while 
   if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
   await help.click();
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
-  await expect(page.locator("#learningIntroTitle")).toMatch(/Welcome to Lessons|欢迎使用课程学习|Selamat Datang ke Pelajaran/);
+  await expect(page.locator("#learningIntroTitle")).toHaveText(/Welcome to Lessons|欢迎使用课程学习|Selamat Datang ke Pelajaran/);
 });
 
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
@@ -56,6 +56,11 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   await application.click();
   await expect(application).toHaveAttribute("aria-expanded","false");
   await expect(panel).toBeHidden();
+
+  await page.locator("#translationSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("en");
+  await application.click();
+  await expect(panel.locator(".daily-activity-heading h3")).toHaveText("Daily Application");
 });
 
 test("Lessons help and collapsible activity controls fit narrow mobile screens",async({page})=>{
