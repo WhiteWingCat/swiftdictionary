@@ -1,5 +1,9 @@
 # SwiftDictionary conversation archive index
 
+## 2026-12-06
+
+- [Risk-based regression rule and U3.4 planning approval](2026-12-06-risk-based-regression-rule-and-u3-4-planning.md) — owner-approved permanent risk-based regression policy, Full Chromium retry discipline, U3.4 planning approval and global browser-interface requirement.
+
 This index lists the most recent development-session records. The Master Development Record remains the source of truth for standing rules and current project status.
 
 ## 2026-12-05
