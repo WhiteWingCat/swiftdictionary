@@ -33,6 +33,9 @@ jobs:
           node-version: 22
       - name: Check focused test syntax
         run: |
+          node --check js/core/global-language-selectors.js
+          node --check english-category-filters.js
+          node --check malay-category-filters.js
           node --check tests/browser/u3-4-dictionary.spec.js
           node --check tests/browser/update-2-7-0-chinese-filters.spec.js
           node --check tests/browser/u2-9-0-english-categories.spec.js
