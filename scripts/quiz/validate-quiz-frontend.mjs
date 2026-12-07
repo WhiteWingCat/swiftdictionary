@@ -279,6 +279,9 @@ for (const internalLabel of [
 if (html.includes('id="quizRefresh"') || quiz.includes('quizEl("quizRefresh")') || quiz.includes('set("#quizRefresh"')) {
   throw new Error("The obsolete Quiz Refresh control must remain removed.");
 }
+if (!quiz.includes('Teruskan Kuiz anda') || !quiz.includes('Sejarah Kuiz') || !quiz.includes('Semak jawapan')) {
+  throw new Error("New Quiz resume and history labels must include Malay localization.");
+}
 if (!html.includes('id="quizActiveMeta"') || !quiz.includes("function quizRenderActiveSession") ||
     !quiz.includes("quiz-history-entry") || !quiz.includes("quiz-history-review-button")) {
   throw new Error("The redesigned Continue your Quiz and Quiz History interfaces are incomplete.");
