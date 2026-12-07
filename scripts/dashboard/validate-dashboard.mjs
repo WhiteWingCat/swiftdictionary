@@ -35,6 +35,10 @@ assert(!/supabaseClient|\.rpc\(|\.from\(|localStorage|fetch\(|avatar_url|insert\
   "The Dashboard presentation module must remain read-only and must not add tracking, persistence or remote avatar requests.");
 assert(html.includes('select("id",{count:"exact",head:true})'));
 assert(html.includes('eq("activity_type","quiz")')&&html.includes("quizActivityAvailable"),"Course Quiz analytics must use completed, course-tagged activity records.");
+const dashboardPayload=html.slice(html.indexOf("window.SwiftDictionaryDashboard?.render"),html.indexOf("document.getElementById("profileWelcome")",html.indexOf("window.SwiftDictionaryDashboard?.render")));
+assert(dashboardPayload.includes("savedWordCount:")&&dashboardPayload.includes("quizCompletedCount:")&&dashboardPayload.includes("flashcardCompletedCount:")&&dashboardPayload.includes("endlessSessionIds:"));
+for(const rawField of ["savedWords:","quizRows:","flashcardRows:","gameRows:"])assert(!dashboardPayload.includes(rawField),"Dashboard module must receive derived aggregates, not raw "+rawField+" records.");
+
 assert(html.includes('favorite_collection_items'));
 assert(html.includes('questions:(result.data?.questions||[]).map(question=>({is_correct:question.is_correct===true}))'));
 console.log("Dashboard validation passed: legacy summary cards removed; progress, course/date analytics, Practice Insights and 30 course-aware achievement panels are wired through a lazy read-only module; no new tracking, persistence or remote avatar processing was added.");
