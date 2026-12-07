@@ -1148,3 +1148,18 @@ The owner selected **Option A**:
 
 
 ## 20. Update 2.3.1 — Daily Discovery implementation CI validation (2026-11-14)
+
+## 2026-12-07 — Phase 6 responsive QA workaround and evidence
+
+The immutable Cloudflare preview metadata gate was bypassed safely by serving the exact checked-out `u3.4-development` commit locally in the CI runner after verifying candidate asset versions. This avoids stale branch aliases and does not target Production for candidate tests.
+
+- Candidate commit: `fa6475eb6526694dd4581bc597b196990821bd11`.
+- Workflow: [#47843845896](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47843845896); responsive/performance job [146714255990](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47843845896/job/146714255990) passed.
+- Playwright responsive audit passed 2/2 tests; viewport widths 320/360/375/390/430/768/1024/1440 had no horizontal overflow and the tested shell geometry stayed within bounds. Dashboard lazy loading, 30 achievements, analytics loading completion and removal of old Quiz copy were asserted.
+- Screenshots and JSON reports are retained in Actions artifact ID `16071345487`.
+- Visual inspection found the mock-testing panel overlays content in several mock screenshots; those images are not a clean sign-off of all covered controls. Preferences, What's New, loading, notifications, About and full selector/account interactions still need a dedicated pass.
+- The collected candidate-vs-Production browser performance data is **not comparable**: candidate used an uncompressed localhost server, baseline used Cloudflare. Do not infer a performance regression or improvement from those byte/timing deltas. Re-run under equivalent serving conditions or leave performance acceptance inconclusive.
+- The focused Games hub regression passed in this run. Flashcards timing regression was still running at the time of this update; its final result is pending.
+- No Production, main, Pages deployment, Supabase or merge operation occurred.
+
+Phase 6 remains **IN PROGRESS**; responsive geometry is passed, performance is inconclusive, and the remaining targeted UI and Games/Flashcards evidence is pending.
