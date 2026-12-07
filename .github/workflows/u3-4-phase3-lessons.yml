@@ -99,6 +99,8 @@ jobs:
           curl --fail --silent --show-error --location "$preview/lessons-ui.css?v=3.4.0-p18" -o "$temp_dir/lessons-ui.css"
           grep -q 'numeric-only' "$temp_dir/daily-learning.js"
           grep -q 'daily-activity-allowance-track' "$temp_dir/lessons-ui.css"
+          grep -q 'text-shadow:0 2px 3px rgba(0,0,0,.72)' "$temp_dir/lessons-ui.css"
+          grep -q 'grid-template-columns:minmax(0,1fr)' "$temp_dir/lessons-ui.css"
           echo "Cloudflare Pages branch preview is serving the expected feature-loader, Lessons JS and CSS assets."
       - name: Run focused Lessons and shared-shell browser regressions
         env:
