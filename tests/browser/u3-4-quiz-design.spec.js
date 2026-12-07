@@ -179,5 +179,25 @@ test("Quiz introduction guide uses its dedicated prompt and action treatment", a
     button: getComputedStyle(el.querySelector("#learningIntroDismiss")).backgroundImage,
     faq: getComputedStyle(el.querySelector(".learning-intro-faq")).backgroundImage
   }));
-  for (const key of Object.keys(style)) expect(style[key]).toContain("linear-gradient");
+  expect(style.backdrop).toContain("radial-gradient");
+  for (const key of ["panel","button","faq"]) expect(style[key]).toContain("linear-gradient");
+});
+
+test("Quiz allowance confirmations use the Quiz-specific dialog and button treatment", async ({ page }) => {
+  await loadQuizLayout(page);
+  await page.addScriptTag({ path: path.resolve(__dirname, "../../permanent-lesson-confirmation.js") });
+  await page.evaluate(() => {
+    window.__quizConfirmResult = null;
+    window.__quizConfirmPromise = window.showLearningAllowanceConfirmation("Starting this Quiz uses one daily allowance.", {
+      theme: "quiz", title: "Ready to begin?", confirmLabel: "Start Quiz", cancelLabel: "Not now"
+    }).then(value => { window.__quizConfirmResult = value; });
+  });
+  const dialog = page.locator(".lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("h2")).toHaveText("Ready to begin?");
+  await expect(dialog.locator("p:last-of-type")).toContainText("one daily allowance");
+  const buttonBackground = await dialog.locator('[data-confirm="yes"]').evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(buttonBackground).toContain("linear-gradient");
+  await dialog.locator('[data-confirm="no"]').click();
+  await expect.poll(() => page.evaluate(() => window.__quizConfirmResult)).toBe(false);
 });
