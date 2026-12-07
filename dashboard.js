@@ -141,7 +141,8 @@
     }
     const bars=activity.buckets.map(b=>'<div class="dashboard-progress-bar-column"><span class="dashboard-progress-bar-value">'+b.count+'</span><div class="dashboard-progress-bar-track"><span style="height:'+Math.max(2,b.count/max*100)+'%"></span></div><span class="dashboard-progress-bar-label">'+esc(b.label)+'</span></div>').join("");
     const table=activity.buckets.map(b=>'<tr><th scope="row">'+esc(b.label)+'</th><td>'+b.count+'</td></tr>').join("");
-    host.innerHTML='<div class="dashboard-progress-chart" role="img" aria-label="'+esc(copy.progress)+': '+activity.filtered.length+' completed activities">'+bars+'</div><p class="dashboard-chart-summary">'+esc(copy.progressSummary.replace("{count}",String(activity.filtered.length)))+'</p><details class="dashboard-chart-data"><summary>'+esc(copy.progress)+' — '+esc(copy.completed)+'</summary><table><thead><tr><th>'+esc(copy.period)+'</th><th>'+esc(copy.completed)+'</th></tr></thead><tbody>'+table+'</tbody></table></details>';
+    const sampleNote=n(data.activityTotal)>rows.length?text(lang,"sample",{shown:rows.length,total:n(data.activityTotal)}):"";
+    host.innerHTML='<div class="dashboard-progress-chart" role="img" aria-label="'+esc(copy.progress)+': '+activity.filtered.length+' completed activities">'+bars+'</div><p class="dashboard-chart-summary">'+esc(copy.progressSummary.replace("{count}",String(activity.filtered.length)))+'</p>'+(sampleNote?'<p class="dashboard-data-note">'+esc(sampleNote)+'</p>':'')+'<details class="dashboard-chart-data"><summary>'+esc(copy.progress)+' — '+esc(copy.completed)+'</summary><table><thead><tr><th>'+esc(copy.period)+'</th><th>'+esc(copy.completed)+'</th></tr></thead><tbody>'+table+'</tbody></table></details>';
   }
   function renderAnalytics(host,data,filters){
     if(!host)return;
