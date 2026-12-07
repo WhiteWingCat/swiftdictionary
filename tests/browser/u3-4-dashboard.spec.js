@@ -14,14 +14,14 @@ const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
 const profileMarkup=indexHtml.slice(profileStart,profileEnd)
   .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
   .replace('<div id="profileContent" hidden>','<div id="profileContent">');
-const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p77";
+const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p78";
 
 async function loadDashboard(page,width=1280){
   await page.setViewportSize({width,height:900});
   await page.setContent('<!doctype html><html><head><base href="http://127.0.0.1:4173/">'+appStyles+'</head><body>'+profileMarkup+'</body></html>');
   await page.addScriptTag({url:featureLoaderUrl});
   await page.evaluate(()=>window.SwiftDictionaryFeatureLoader.load("dashboard"));
-  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p5"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p6"]')).toHaveCount(1);
   await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p6"]')).toHaveCount(1);
   await page.evaluate(()=>{
     const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString();
