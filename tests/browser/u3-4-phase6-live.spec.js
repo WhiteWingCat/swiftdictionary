@@ -39,6 +39,7 @@ async function openSite(page,base,width,height,mock=false){
   await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
   await page.waitForLoadState("load",{timeout:5000}).catch(()=>{});
   await page.waitForTimeout(1200);
+  expect(pageErrors,base+" uncaught startup page errors").toEqual([]);
   return {base,elapsed:Date.now()-start,pageErrors};
 }
 async function geometry(page){
