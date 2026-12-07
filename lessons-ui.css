@@ -1732,3 +1732,10 @@
 #dailyActivityReader .daily-discovery-modal{
   background:linear-gradient(135deg,#244b78 0%,#1b3b65 48%,#142846 100%)!important;
 }
+
+
+/* Activity-reader actions retain the established dark-blue button endpoint. */
+#dailyActivityReader .daily-activity-modal button,
+#dailyActivityReader .daily-discovery-modal button{
+  background-image:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%)!important;
+}
