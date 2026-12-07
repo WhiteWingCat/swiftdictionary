@@ -10,6 +10,7 @@ on:
       - "dashboard-ui.css"
       - "ui-polish.css"
       - "js/core/**"
+      - "mock-testing.js"
       - "tests/browser/u3-4-phase6-live.spec.js"
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/update-2-5-0-flashcards.spec.js"
@@ -63,7 +64,7 @@ jobs:
                       self.current = None
           parser = InlineScripts()
           parser.feed(Path("index.html").read_text(encoding="utf-8"))
-          Path("/tmp/swift-index-inline.mjs").write_text("\n;\n".join(parser.blocks), encoding="utf-8")
+          Path("/tmp/swift-index-inline.mjs").write_text("\\n;\\n".join(parser.blocks), encoding="utf-8")
           print(f"Extracted {len(parser.blocks)} executable inline scripts")
           PY
           node --check /tmp/swift-index-inline.mjs
@@ -92,7 +93,8 @@ jobs:
         run: |
           npm init -y
           npm install --no-save @playwright/test
-          npx playwright install --with      - name: Verify the immutable Pages deployment serves the tested revision assets
+          npx playwright install --with-deps chromium
+      - name: Verify the immutable Pages deployment serves the tested revision assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -145,7 +147,6 @@ else:
           grep -q 'formatRecentTimestamp' "$d/games.js"
           curl --connect-timeout 10 --max-time 20 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
           grep -q 'u3-4-development.swiftdictionary.pages.dev' "$d/mock-testing.js"
-ck-testing.js"
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
           CI: "true"
