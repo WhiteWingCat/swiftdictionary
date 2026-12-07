@@ -40,7 +40,7 @@ test("Quiz browser code sends typed answers only through the authenticated RPC a
   const loader = fs.readFileSync(path.join(root,"js/core/feature-loader.js"),"utf8");
   assert.ok(loader.includes('"quiz-typing-practice.js?v=3.1.0-p6"'));
   assert.ok(loader.includes('"quiz.js?v=3.4.0-p5"'));
-  assert.ok(loader.includes('"quiz-ui.css?v=3.4.0-p1"'));
+  assert.ok(loader.includes('"quiz-ui.css?v=3.4.0-p2"'));
   assert.doesNotMatch(html, /<script[^>]+src=["\']quiz-typing-practice\.js/);
   assert.ok(quiz.includes('quizCall("save_my_quiz_typed_answer"'));
   assert.ok(quiz.includes('data-quiz-typed-save'));
