@@ -186,11 +186,52 @@
     const filtered=rows.filter(r=>filter==="all"||(filter==="unlocked"&&r.unlocked)||(filter==="progress"&&r.available&&!r.unlocked&&r.progress>0)||(filter==="locked"&&r.available&&!r.unlocked&&r.progress===0));
     const unlocked=rows.filter(r=>r.unlocked).length;
     const cards=filtered.map(r=>{
-      const status=!r.available?copy.unavailable:r.unlocked?copy.unlocked:r.progress>0?copy.inProgress:copy.locked;
       const percent=r.available?Math.round(r.progress/r.target*100):0;
-      return '<article class="dashboard-achievement-card'+(r.unlocked?' is-unlocked':'')+'"><div class="dashboard-achievement-top"><span class="dashboard-achievement-symbol" aria-hidden="true">'+(r.unlocked?'✓':'✦')+'</span><span class="dashboard-achievement-status">'+esc(status)+'</span></div><h4>'+esc(r.title)+'</h4><p>'+esc(r.description)+'</p><div class="dashboard-achievement-progress"><div class="dashboard-achievement-progress-label"><span>'+esc(copy.progressLabel)+'</span><strong>'+(r.available?esc(r.progress)+' '+esc(copy.of)+' '+esc(r.target):'—')+'</strong></div><div class="dashboard-achievement-track"'+(r.available?' role="progressbar" aria-valuemin="0" aria-valuemax="'+r.target+'" aria-valuenow="'+r.progress+'" aria-label="'+esc(r.title)+' '+esc(copy.progressLabel)+'"':' aria-hidden="true"')+'><span style="width:'+percent+'%"></span></div></div>'+(r.note?'<small class="dashboard-achievement-note">'+esc(r.note)+'</small>':'')+'</article>';
+      const accessibleState=!r.available?copy.unavailable:r.unlocked?copy.unlocked:r.progress>0?copy.inProgress:copy.locked;
+      return '<article class="dashboard-achievement-card'+(r.unlocked?' is-unlocked':'')+'" aria-label="'+esc(r.title)+'. '+esc(accessibleState)+'."><div class="dashboard-achievement-top"><span class="dashboard-achievement-symbol" aria-hidden="true">'+(r.unlocked?'✓':'✦')+'</span><span class="dashboard-achievement-course-mark" aria-hidden="true">'+(r.unlocked?'✓':'✧')+'</span></div><h4>'+esc(r.title)+'</h4><p>'+esc(r.description)+'</p><div class="dashboard-achievement-progress"><div class="dashboard-achievement-progress-label"><span>'+esc(copy.progressLabel)+'</span><strong>'+(r.available?esc(r.progress)+' '+esc(copy.of)+' '+esc(r.target):'—')+'</strong></div><div class="dashboard-achievement-track"'+(r.available?' role="progressbar" aria-valuemin="0" aria-valuemax="'+r.target+'" aria-valuenow="'+r.progress+'" aria-label="'+esc(r.title)+' '+esc(copy.progressLabel)+'"':' aria-hidden="true"')+'><span style="width:'+percent+'%"></span></div></div>'+(r.note?'<small class="dashboard-achievement-note">'+esc(r.note)+'</small>':'')+'</article>';
     }).join("");
     host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div><div class="dashboard-achievement-cards">'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>')+'</div>';
+  }
+  const gameFilters={flashcard:{course:"all",range:"90"},educationtile:{course:"all",range:"90"}};
+  function gameDate(row){return row.completed_at||row.created_at||row.started_at||row.finished_at||null;}
+  function gameCourse(row){return row.learning_language_code||row.learning_language||row.language_code||"en";}
+  function renderGameAnalytics(kind){
+    if(!state)return;
+    const isFlash=kind==="flashcard",rows=(isFlash?state.flashcardRows:state.educationTileRows)||[];
+    const filters=gameFilters[kind],host=document.getElementById(isFlash?"dashboardFlashcardTrend":"dashboardEducationTileTrend");
+    const filtered=rows.filter(row=>(filters.course==="all"||gameCourse(row)===filters.course)&&withinDays(gameDate(row),filters.range==="all"?null:Number(filters.range),state.timezone));
+    const attempts=filtered.reduce((sum,row)=>sum+(isFlash?n(row.words_seen):n(row.correct_count??row.rounds)+n(row.incorrect_count)),0);
+    const correct=filtered.reduce((sum,row)=>sum+(isFlash?n(row.correct_count):n(row.correct_count??row.rounds)),0);
+    const mistakes=filtered.reduce((sum,row)=>sum+n(row.incorrect_count),0);
+    const accuracy=attempts?Math.round(correct/attempts*100):null;
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
+    if(isFlash){
+      set("dashboardFlashcardGames",filtered.length);set("dashboardFlashcardAttempts",filtered.reduce((sum,row)=>sum+n(row.words_seen),0));
+      set("dashboardFlashcardAccuracy",accuracy===null?"—":accuracy+"%");
+    }else{
+      const rounds=filtered.reduce((sum,row)=>sum+n(row.correct_count??row.rounds),0),wins=filtered.filter(row=>row.status==="won").length;
+      set("dashboardEducationTileGames",filtered.length);set("dashboardEducationTileRounds",rounds);
+      set("dashboardEducationTileMistakes",mistakes);set("dashboardEducationTileAccuracy",accuracy===null?"—":accuracy+"%");
+      set("dashboardEducationTileWinRate",filtered.length?Math.round(wins/filtered.length*100)+"%":"—");
+      const pairs=new Map();filtered.forEach(row=>{const key=gameCourse(row)+"|"+(row.translation_language_code||"en");pairs.set(key,(pairs.get(key)||0)+1);});
+      const pairHost=document.getElementById("dashboardEducationTilePairs");
+      if(pairHost)pairHost.innerHTML=[...pairs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([key,count])=>{const [learning,translation]=key.split("|");return '<span class="dashboard-educationtile-pair">'+esc(courseName(learning,state.translationLanguage||"en"))+' → '+esc(courseName(translation,state.translationLanguage||"en"))+' <strong>'+count+'</strong></span>';}).join("")||'<p class="muted-note">No completed EducationTile games match these filters.</p>';
+      set("dashboardEducationTileStatus",filtered.length?"Showing "+filtered.length+" completed EducationTile games in the selected period.":"No completed EducationTile games match these filters.");
+    }
+    if(host){
+      const latest=[...filtered].sort((a,b)=>Date.parse(gameDate(b)||0)-Date.parse(gameDate(a)||0)).slice(0,8).reverse();
+      const bars=latest.map(row=>{
+        const total=isFlash?n(row.words_seen):n(row.correct_count??row.rounds)+n(row.incorrect_count),good=isFlash?n(row.correct_count):n(row.correct_count??row.rounds);
+        const pct=total?Math.round(good/total*100):0,label=formatDate(gameDate(row),state.translationLanguage||"en",state.timezone);
+        return '<div class="dashboard-mini-bar-column" title="'+esc(label)+': '+pct+'%"><strong>'+pct+'%</strong><span class="dashboard-mini-bar-track"><i style="height:'+Math.max(2,pct)+'%"></i></span><small>'+esc(label)+'</small></div>';
+      }).join("");
+      host.innerHTML=bars?'<div class="dashboard-mini-bars" role="img" aria-label="'+(isFlash?"Flashcards":"EducationTile")+' accuracy across recent completed sessions">'+bars+'</div>':'<p class="dashboard-chart-empty">No completed sessions match these filters.</p>';
+    }
+  }
+  function renderPracticeTopics(host,practice){
+    if(!host)return;
+    const rows=(practice?.topicStats||[]).slice(0,6);
+    host.innerHTML=rows.length?'<div class="dashboard-practice-topic-bars">'+rows.map(row=>'<div class="dashboard-practice-topic-row"><div><strong>'+esc(row.label)+'</strong><span>'+row.accuracy+'% · '+row.questions+' questions</span></div><div class="dashboard-practice-topic-track"><i class="'+(row.accuracy<70?"is-low":row.accuracy<85?"is-mid":"is-high")+'" style="width:'+Math.max(2,Math.min(100,row.accuracy))+'%"></i></div></div>').join("")+'</div>':'<p class="dashboard-chart-empty">More scored practice is needed before topic comparisons are meaningful.</p>';
   }
   let state=null,stateVersion=0,achievementFilter="all",progressFilters={course:"all",range:"365"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
   function bindFilterButtons(root,selector,onChange,current){
@@ -207,6 +248,8 @@
     renderBarChart(root?.querySelector("#dashboardLearningProgress"),state.activityRows,progressFilters,state);
     renderAnalytics(root?.querySelector("#dashboardLessonsQuizAnalytics"),state,analyticsFilters);
     renderAchievements(root?.querySelector("#dashboardAchievementsGrid"),state,achievementFilter);
+    renderGameAnalytics("flashcard");renderGameAnalytics("educationtile");
+    renderPracticeTopics(root?.querySelector("#dashboardPracticeTopicChart"),state.practice||{});
     const practice=root?.querySelector("#dashboardPracticeSummary");
     if(practice){
       const p=state.practice||{};
@@ -214,6 +257,7 @@
       const extras=[];
       if(p.topics>0)extras.push(text(lang,"practiceTopics",{count:p.topics}));
       if(p.retries>0)extras.push(text(lang,"practiceRetries",{count:p.retries}));
+      if(p.trendDelta!==null&&p.trendDelta!==undefined)extras.push(p.trendDelta>2?"Recent accuracy is improving.":p.trendDelta< -2?"Recent accuracy has dipped; use the review recommendations below.":"Recent accuracy is holding steady.");
       practice.textContent=[summary,...extras].filter(Boolean).join(" ");
     }
   }
@@ -249,6 +293,8 @@
     bindFilterButtons(root,"[data-dashboard-progress-filter]",(group,value)=>{progressFilters[group]=value;renderBarChart(root.querySelector("#dashboardLearningProgress"),state?.activityRows,progressFilters,state||{});},progressFilters);
     bindFilterButtons(root,"[data-dashboard-analytics-filter]",(group,value)=>{analyticsFilters[group]=value;renderAnalytics(root.querySelector("#dashboardLessonsQuizAnalytics"),state||{},analyticsFilters);},analyticsFilters);
     bindFilterButtons(root,"[data-dashboard-achievement-filter]",(_,value)=>{achievementFilter=value;renderAchievements(root.querySelector("#dashboardAchievementsGrid"),state||{},achievementFilter);}, {filter:achievementFilter});
+    bindFilterButtons(root,"[data-dashboard-flashcard-filter]",(group,value)=>{gameFilters.flashcard[group]=value;renderGameAnalytics("flashcard");},gameFilters.flashcard);
+    bindFilterButtons(root,"[data-dashboard-educationtile-filter]",(group,value)=>{gameFilters.educationtile[group]=value;renderGameAnalytics("educationtile");},gameFilters.educationtile);
   }
   function renderDashboard(data){
     init();
