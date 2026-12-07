@@ -63,7 +63,7 @@ jobs:
           done
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/quiz.js?v=3.4.0-p5" -o "$temp_dir/quiz.js"
-          curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p1" -o "$temp_dir/quiz-ui.css"
+          curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p2" -o "$temp_dir/quiz-ui.css"
           curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p74" -o "$temp_dir/feature-loader.js"
           grep -q 'data-quiz-select' "$temp_dir/quiz.js"
           grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
