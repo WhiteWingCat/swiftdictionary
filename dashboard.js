@@ -143,6 +143,7 @@
   }
   function renderBarChart(host,rows,filters,data){
     if(!host)return;
+    rows=Array.isArray(rows)?rows:[];filters=filters||{};data=data||{};
     const lang=data.translationLanguage||"en",copy=UI[lang]||UI.en,activity=aggregateActivity(rows,{...filters,lang}),max=Math.max(1,...activity.buckets.map(b=>b.count));
     if(!activity.filtered.length){
       const uncertain=n(data.activityTotal)>rows.length&&filters.course!=="all";
