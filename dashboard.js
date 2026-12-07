@@ -1,0 +1,216 @@
+/* SwiftDictionary U3.4 — on-demand Dashboard analytics and achievement presentation.
+ * Read-only presentation layer. It never writes analytics or achievement state.
+ */
+(() => {
+  "use strict";
+
+  const COURSES = Object.freeze([
+    {code:"en",name:"English",lessons:20,advancedLessons:6},
+    {code:"zh",name:"简体中文",lessons:17,advancedLessons:5},
+    {code:"ms",name:"Bahasa Melayu",lessons:72,advancedLessons:24}
+  ]);
+  const UI = {
+    en:{allCourses:"All courses",last30:"30 days",last90:"90 days",last365:"365 days",allTime:"All time",progress:"Learning activity",noActivity:"No completed learning activity in this period.",sample:"Showing the latest {shown} of {total} completed activity records. Older records are not included in this chart.",period:"Period",completed:"Completed",lessons:"Lessons",quizzes:"Quizzes",latest:"Latest completion",noRecords:"No completed records match these filters.",historyLimit:"Based on the latest {count} completed records.",all:"All",unlocked:"Unlocked",inProgress:"In progress",locked:"Locked",unavailable:"Data unavailable",achievements:"Achievements",achievementIntro:"Progress is calculated from completed learning records. No raw answers are stored by this Dashboard.",of:"of",progressLabel:"Progress",checkEndless:"Checking Endless session results…",endlessLimited:"Only the latest 50 completed Games sessions are available in this view.",flashcardLimited:"Only the latest 30 completed Flashcards sessions are available in this view.",noEndless:"No completed Endless sessions found.",recentStreak:"Streak checked against completed Endless session reviews.",progressSummary:"Across the selected period, {count} completed learning activities were recorded.",practiceSummary:"Across your latest {sessions} practice summaries, you answered {correct} of {questions} questions correctly ({accuracy}%).",practiceEmpty:"Complete lessons, Daily Learning or Quiz sessions to build evidence-based Practice Insights.",practiceTopics:"{count} topics currently need review.",practiceRetries:"{count} retry attempts were recorded in the recent practice sample.",empty:"No data yet"},
+    zh:{allCourses:"所有课程",last30:"近 30 天",last90:"近 90 天",last365:"近 365 天",allTime:"全部时间",progress:"学习活动",noActivity:"此期间没有已完成的学习活动。",sample:"显示最近 {shown} 条已完成活动记录中的 {total} 条。图表不包含更早的记录。",period:"期间",completed:"已完成",lessons:"课程",quizzes:"测验",latest:"最近完成",noRecords:"没有符合这些筛选条件的已完成记录。",historyLimit:"根据最近 {count} 条已完成记录。",all:"全部",unlocked:"已解锁",inProgress:"进行中",locked:"未解锁",unavailable:"数据不可用",achievements:"成就",achievementIntro:"进度根据已完成的学习记录计算。此 Dashboard 不会储存原始答案。",of:"/",progressLabel:"进度",checkEndless:"正在检查 Endless 游戏记录…",endlessLimited:"此视图仅提供最近 50 场已完成游戏。",flashcardLimited:"此视图仅提供最近 30 场已完成闪卡游戏。",noEndless:"未找到已完成的 Endless 游戏。",recentStreak:"连续答对次数根据已完成的 Endless 游戏复核记录计算。",progressSummary:"所选期间共记录 {count} 项已完成学习活动。",practiceSummary:"在最近 {sessions} 次练习摘要中，你答对了 {correct}/{questions} 题（{accuracy}%）。",practiceEmpty:"完成课程、每日学习或测验后，即可建立有依据的练习分析。",practiceTopics:"目前有 {count} 个主题需要复习。",practiceRetries:"最近的练习记录中共有 {count} 次重试。",empty:"暂无数据"},
+    ms:{allCourses:"Semua kursus",last30:"30 hari",last90:"90 hari",last365:"365 hari",allTime:"Sepanjang masa",progress:"Aktiviti pembelajaran",noActivity:"Tiada aktiviti pembelajaran yang selesai dalam tempoh ini.",sample:"Memaparkan {shown} daripada {total} rekod aktiviti selesai yang terkini. Rekod lebih lama tidak disertakan dalam carta ini.",period:"Tempoh",completed:"Selesai",lessons:"Pelajaran",quizzes:"Kuiz",latest:"Penyelesaian terkini",noRecords:"Tiada rekod selesai yang sepadan dengan penapis ini.",historyLimit:"Berdasarkan {count} rekod selesai terkini.",all:"Semua",unlocked:"Dibuka",inProgress:"Sedang berjalan",locked:"Dikunci",unavailable:"Data tidak tersedia",achievements:"Pencapaian",achievementIntro:"Kemajuan dikira daripada rekod pembelajaran yang selesai. Dashboard ini tidak menyimpan jawapan mentah.",of:"daripada",progressLabel:"Kemajuan",checkEndless:"Menyemak keputusan sesi Endless…",endlessLimited:"Paparan ini hanya menyediakan 50 sesi Games selesai yang terkini.",flashcardLimited:"Paparan ini hanya menyediakan 30 sesi Flashcards selesai yang terkini.",noEndless:"Tiada sesi Endless selesai ditemui.",recentStreak:"Rentetan jawapan betul disemak daripada ulasan sesi Endless yang selesai.",progressSummary:"Sebanyak {count} aktiviti pembelajaran selesai direkodkan dalam tempoh pilihan.",practiceSummary:"Dalam {sessions} ringkasan latihan terkini, anda menjawab {correct} daripada {questions} soalan dengan betul ({accuracy}%).",practiceEmpty:"Selesaikan pelajaran, Pembelajaran Harian atau Kuiz untuk membina Wawasan Latihan berdasarkan rekod sebenar.",practiceTopics:"{count} topik kini memerlukan ulang kaji.",practiceRetries:"{count} percubaan semula direkodkan dalam sampel latihan terkini.",empty:"Belum ada data"}
+  };
+  const TITLES = {
+    en:["Rookie {course}","Starting a habit","Punctuality","Dedication","Educated {course}","{course} Master","I love these words","Become a collector","What is Quiz?","Test your {course} knowledge","Is Mayo an instrument?","Squid the Squiz","Advanced {course} Knowledges","Pick a tile!","It's my turn to play the game","Can't spell oil without Toilet","Where's the Cheese?","Queen sweep","I'm on a roll!","Perfection"],
+    zh:["初学者 {course}","养成习惯","准时学习","坚持不懈","学有所成 {course}","{course} 大师","我喜欢这些词","收藏家","什么是测验？","测试你的 {course} 知识","蛋黄酱是乐器吗？","Squid the Squiz","高级 {course} 知识","选一块拼图！","轮到我玩游戏了","Can't spell oil without Toilet","奶酪在哪里？","完美闪卡","连胜！","完美表现"],
+    ms:["Pemula {course}","Mula membina tabiat","Ketepatan masa","Dedikasi","Berilmu {course}","Pakar {course}","Saya suka perkataan ini","Menjadi pengumpul","Apakah itu Kuiz?","Uji pengetahuan {course} anda","Adakah Mayo alat muzik?","Squid the Squiz","Pengetahuan Lanjutan {course}","Pilih satu jubin!","Giliran saya bermain permainan","Can't spell oil without Toilet","Di manakah keju?","Queen sweep","Saya sedang cemerlang!","Kesempurnaan"]
+  };
+  const DESCRIPTIONS = {
+    en:["Complete 10 Permanent Lessons in {course}.","Complete 10 Daily Learning activities in total.","Complete 30 Daily Learning activities in total.","Complete 70 Daily Learning activities in total.","Complete 20 Permanent Lessons in {course}.","Complete every currently published Permanent Lesson in {course}.","Favourite 10 unique words across all courses.","Add a favourited word to a collection folder.","Complete your first Quiz.","Complete 10 Quizzes in {course}.","Complete one Flashcards game.","Complete 5 Advanced-difficulty Quizzes across any courses.","Complete every Advanced Permanent Lesson in {course}.","Complete one EducationTile game.","Complete 10 Flashcards and/or EducationTile games.","Favourite 30 unique words across all courses.","Complete 30 Quizzes.","Complete one Advanced Flashcards Recall game with zero incorrect or unanswered cards.","Achieve 50 consecutive correct answers within one EducationTile Endless session.","Complete 100 successful EducationTile Endless rounds without red tiles."],
+    zh:["完成 10 节 {course} 永久课程。","累计完成 10 项每日学习活动。","累计完成 30 项每日学习活动。","累计完成 70 项每日学习活动。","完成 20 节 {course} 永久课程。","完成目前发布的全部 {course} 永久课程。","在所有课程中收藏 10 个不同的词语。","将已收藏的词语加入收藏夹。","首次完成测验。","完成 10 次 {course} 测验。","完成一场闪卡游戏。","完成 5 次任意课程的高级难度测验。","完成 {course} 的全部高级永久课程。","完成一场 EducationTile 游戏。","完成 10 场闪卡和/或 EducationTile 游戏。","在所有课程中收藏 30 个不同的词语。","完成 30 次测验。","完成一场高级闪卡游戏，且没有答错或未作答的卡片。","在同一场 EducationTile Endless 游戏中连续答对 50 题。","在没有红色错误格的情况下，累计完成 100 轮 EducationTile Endless。"],
+    ms:["Selesaikan 10 Pelajaran Kekal dalam {course}.","Selesaikan 10 aktiviti Pembelajaran Harian secara keseluruhan.","Selesaikan 30 aktiviti Pembelajaran Harian secara keseluruhan.","Selesaikan 70 aktiviti Pembelajaran Harian secara keseluruhan.","Selesaikan 20 Pelajaran Kekal dalam {course}.","Selesaikan semua Pelajaran Kekal {course} yang diterbitkan pada masa ini.","Kegemarkan 10 perkataan unik merentas semua kursus.","Tambahkan perkataan kegemaran ke dalam folder koleksi.","Selesaikan Kuiz pertama anda.","Selesaikan 10 Kuiz dalam {course}.","Selesaikan satu permainan Flashcards.","Selesaikan 5 Kuiz tahap Lanjutan merentas mana-mana kursus.","Selesaikan semua Pelajaran Kekal Lanjutan dalam {course}.","Selesaikan satu permainan EducationTile.","Mainkan 10 permainan Flashcards dan/atau EducationTile.","Kegemarkan 30 perkataan unik merentas semua kursus.","Selesaikan 30 Kuiz.","Selesaikan satu permainan Flashcards Lanjutan tanpa jawapan salah atau tidak dijawab.","Dapatkan 50 jawapan betul berturut-turut dalam satu sesi EducationTile Endless.","Selesaikan 100 pusingan EducationTile Endless tanpa jubin merah."]
+  };
+  const text = (lang,key,vars={}) => String((UI[lang]||UI.en)[key]||UI.en[key]||key).replace(/\{(\w+)\}/g,(_,name)=>vars[name]??"");
+  const esc = value => String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const n = value => Number.isFinite(Number(value))?Math.max(0,Number(value)):0;
+  const courseName = (code,lang) => lang==="zh"?(code==="zh"?"简体中文":code==="ms"?"马来语":"英语"):lang==="ms"?(code==="zh"?"Bahasa Cina":code==="ms"?"Bahasa Melayu":"Bahasa Inggeris"):(COURSES.find(c=>c.code===code)?.name||code);
+  const dateKey = (value,timezone) => {
+    if(!value)return "";
+    try{return new Intl.DateTimeFormat("en-CA",{timeZone:timezone||"UTC",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));}
+    catch{return new Date(value).toISOString().slice(0,10);}
+  };
+  const withinDays = (value,days,timezone) => {
+    if(!days)return true;
+    const key=dateKey(value,timezone),today=dateKey(Date.now(),timezone);
+    if(!key||!today)return false;
+    const d=new Date(today+"T00:00:00Z"),start=new Date(d);start.setUTCDate(start.getUTCDate()-days+1);
+    return key>=start.toISOString().slice(0,10)&&key<=today;
+  };
+  const courseVariants = [0,4,5,9,12];
+  function achievementRows(data){
+    const lang=data.translationLanguage||"en",rows=[],lessons=data.lessonRows||[],quizzes=data.quizRows||[],games=data.gameRows||[],flashcards=data.flashcardRows||[];
+    const lessonSet=new Set(lessons.map(r=>(r.learning_language||r.learning_language_code||"en")+"|"+r.lesson_id));
+    const lessonCount=code=>[...lessonSet].filter(key=>key.startsWith(code+"|")).length;
+    const advancedCount=code=>lessons.filter(r=>(r.learning_language||r.learning_language_code||"en")===code&&r.difficulty==="advanced").map(r=>r.lesson_id).filter(Boolean).filter((id,i,a)=>a.indexOf(id)===i).length;
+    const completedQuizzes=quizzes.filter(r=>r.status==="completed");
+    const daily=data.dailyCount;
+    const favCount=new Set((data.savedWords||[]).map(r=>(r.course||"en")+"|"+String(r.word||"").normalize("NFC"))).size;
+    const gameRows=games.filter(r=>r.game==="flashcard"||r.game==="educationtile");
+    const flashRows=flashcards;
+    const endless=games.filter(r=>r.game==="educationtile"&&r.mode==="endless");
+    const add=(id,title,description,progress,target,available=true,note="")=>{
+      const safeProgress=available&&progress!==null?Math.min(target,n(progress)):null;
+      rows.push({id,title,description,progress:safeProgress,target,available:available&&progress!==null,unlocked:available&&progress!==null&&safeProgress>=target,note});
+    };
+    const addCourse=(baseId,templateIndex,code,progress,target,available,note)=>{
+      const c=COURSES.find(x=>x.code===code),title=(TITLES[lang]||TITLES.en)[templateIndex].replace("{course}",courseName(code,lang));
+      const description=(DESCRIPTIONS[lang]||DESCRIPTIONS.en)[templateIndex].replaceAll("{course}",courseName(code,lang));
+      add(baseId+"-"+code,title,description,progress,target,available,note);
+    };
+    for(const c of COURSES){
+      const count=lessonCount(c.code),adv=advancedCount(c.code),valid=data.lessonAvailable!==false;
+      addCourse("rookie",0,c.code,count,10,valid);
+      addCourse("educated",4,c.code,count,20,valid);
+      addCourse("master",5,c.code,count,c.lessons,valid);
+      addCourse("quiz-course",9,c.code,completedQuizzes.filter(q=>q.learning_language_code===c.code).length,10,data.quizAvailable!==false);
+      addCourse("advanced-master",12,c.code,adv,c.advancedLessons,valid);
+    }
+    add("daily-10",TITLES[lang][1],DESCRIPTIONS[lang][1],daily,10,data.dailyAvailable!==false);
+    add("daily-30",TITLES[lang][2],DESCRIPTIONS[lang][2],daily,30,data.dailyAvailable!==false);
+    add("daily-70",TITLES[lang][3],DESCRIPTIONS[lang][3],daily,70,data.dailyAvailable!==false);
+    add("favourite-10",TITLES[lang][6],DESCRIPTIONS[lang][6],favCount,10,data.savedWordsAvailable!==false);
+    add("collector",TITLES[lang][7],DESCRIPTIONS[lang][7],data.collectionItemCount,1,data.collectionsAvailable!==false);
+    add("first-quiz",TITLES[lang][8],DESCRIPTIONS[lang][8],completedQuizzes.length,1,data.quizAvailable!==false);
+    add("flashcards-first",TITLES[lang][10],DESCRIPTIONS[lang][10],gameRows.filter(r=>r.game==="flashcard").length,1,data.gamesAvailable!==false);
+    add("advanced-quizzes",TITLES[lang][11],DESCRIPTIONS[lang][11],completedQuizzes.filter(q=>q.difficulty==="advanced").length,5,data.quizAvailable!==false);
+    add("educationtile-first",TITLES[lang][13],DESCRIPTIONS[lang][13],gameRows.filter(r=>r.game==="educationtile").length,1,data.gamesAvailable!==false);
+    add("games-10",TITLES[lang][14],DESCRIPTIONS[lang][14],gameRows.length,10,data.gamesAvailable!==false,gameRows.length>=50?text(lang,"historyLimit",{count:50}):"");
+    add("favourite-30",TITLES[lang][15],DESCRIPTIONS[lang][15],favCount,30,data.savedWordsAvailable!==false);
+    add("quiz-30",TITLES[lang][16],DESCRIPTIONS[lang][16],completedQuizzes.length,30,data.quizAvailable!==false);
+    const queen=flashRows.some(r=>r.difficulty==="advanced"&&n(r.incorrect_count)===0&&n(r.unanswered_count)===0);
+    add("queen-sweep",TITLES[lang][17],DESCRIPTIONS[lang][17],queen?1:0,1,data.flashcardsAvailable!==false&&!(flashRows.length>=30&&!queen),flashRows.length>=30&&!queen?text(lang,"flashcardLimited"): "");
+    const streak=data.endlessStreak;
+    add("endless-streak",TITLES[lang][18],DESCRIPTIONS[lang][18],streak,50,data.endlessReviewsAvailable===true,
+      data.endlessReviewsAvailable===true?(endless.length>=50?text(lang,"endlessLimited"):text(lang,"recentStreak")):text(lang,"checkEndless"));
+    const endlessRounds=endless.reduce((sum,r)=>sum+n(r.rounds),0);
+    add("endless-perfection",TITLES[lang][19],DESCRIPTIONS[lang][19],endlessRounds,100,data.gamesAvailable!==false,
+      endless.length>=50&&endlessRounds<100?text(lang,"endlessLimited"):"");
+    return rows;
+  }
+  function maxCorrectStreak(questions){
+    let best=0,current=0;
+    for(const q of questions||[]){if(q.is_correct===true){current++;best=Math.max(best,current);}else current=0;}
+    return best;
+  }
+  function buildBuckets(range,timezone){
+    const today=dateKey(Date.now(),timezone),end=new Date(today+"T00:00:00Z"),buckets=[];
+    const weekly=range==="30"||range==="90",count=range==="30"?6:range==="90"?6:6;
+    const span=range==="30"?5:range==="90"?15:30;
+    for(let i=count-1;i>=0;i--){
+      const finish=new Date(end);finish.setUTCDate(finish.getUTCDate()-i*span);
+      const start=new Date(finish);start.setUTCDate(start.getUTCDate()-(span-1));
+      const keyStart=start.toISOString().slice(0,10),keyEnd=finish.toISOString().slice(0,10);
+      const label=weekly?new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(start)+"–"+new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(finish):new Intl.DateTimeFormat("en",{month:"short",year:"2-digit",timeZone:"UTC"}).format(finish);
+      buckets.push({start:keyStart,end:keyEnd,label,count:0});
+    }
+    return buckets;
+  }
+  function aggregateActivity(rows,{course="all",range="180",timezone="UTC"}={}){
+    const days=range==="all"?null:Number(range),filtered=(rows||[]).filter(r=>(course==="all"||r.language_code===course)&&withinDays(r.created_at,days,timezone));
+    const bucketRange=range==="all"?"365":range,buckets=buildBuckets(bucketRange,timezone);
+    for(const row of filtered){const key=dateKey(row.created_at,timezone);const bucket=buckets.find(b=>key>=b.start&&key<=b.end);if(bucket)bucket.count++;}
+    return {filtered,buckets};
+  }
+  function formatDate(value,lang,timezone){
+    if(!value)return "—";
+    try{return new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ms"?"ms-MY":"en-US",{dateStyle:"medium",timeZone:timezone||"UTC"}).format(new Date(value));}
+    catch{return "—";}
+  }
+  function renderBarChart(host,rows,filters,data){
+    if(!host)return;
+    const lang=data.translationLanguage||"en",copy=UI[lang]||UI.en,activity=aggregateActivity(rows,filters),max=Math.max(1,...activity.buckets.map(b=>b.count));
+    if(!activity.filtered.length){
+      host.innerHTML='<p class="dashboard-chart-empty">'+esc(copy.noActivity)+'</p><p class="dashboard-chart-summary">'+esc(copy.progressSummary.replace("{count}","0"))+'</p>';
+      return;
+    }
+    const bars=activity.buckets.map(b=>'<div class="dashboard-progress-bar-column"><span class="dashboard-progress-bar-value">'+b.count+'</span><div class="dashboard-progress-bar-track"><span style="height:'+Math.max(2,b.count/max*100)+'%"></span></div><span class="dashboard-progress-bar-label">'+esc(b.label)+'</span></div>').join("");
+    const table=activity.buckets.map(b=>'<tr><th scope="row">'+esc(b.label)+'</th><td>'+b.count+'</td></tr>').join("");
+    host.innerHTML='<div class="dashboard-progress-chart" role="img" aria-label="'+esc(copy.progress)+': '+activity.filtered.length+' completed activities">'+bars+'</div><p class="dashboard-chart-summary">'+esc(copy.progressSummary.replace("{count}",String(activity.filtered.length)))+'</p><details class="dashboard-chart-data"><summary>'+esc(copy.progress)+' — '+esc(copy.completed)+'</summary><table><thead><tr><th>'+esc(copy.period)+'</th><th>'+esc(copy.completed)+'</th></tr></thead><tbody>'+table+'</tbody></table></details>';
+  }
+  function renderAnalytics(host,data,filters){
+    if(!host)return;
+    const lang=data.translationLanguage||"en",copy=UI[lang]||UI.en,days=filters.range==="all"?null:Number(filters.range),course=filters.course;
+    const lessons=(data.lessonRows||[]).filter(r=>(course==="all"||(r.learning_language||r.learning_language_code)===course)&&withinDays(r.completed_at,days,data.timezone));
+    const quizzes=(data.quizRows||[]).filter(r=>r.status==="completed"&&(course==="all"||r.learning_language_code===course)&&withinDays(r.completed_at,days,data.timezone));
+    const courses=course==="all"?COURSES:COURSES.filter(c=>c.code===course);
+    const body=courses.map(c=>{
+      const ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.learning_language_code===c.code);
+      const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.completed_at)].filter(Boolean).sort().pop();
+      return '<tr><th scope="row">'+esc(courseName(c.code,lang))+'</th><td>'+((data.lessonAvailable===false)?"—":ls.length)+'</td><td>'+((data.quizAvailable===false)?"—":qs.length)+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
+    }).join("");
+    const notes=[];
+    if((data.lessonRows||[]).length>=500)notes.push(text(lang,"historyLimit",{count:500}));
+    if((data.quizRows||[]).length>=100)notes.push(text(lang,"historyLimit",{count:100}));
+    host.innerHTML='<table class="dashboard-analytics-table"><thead><tr><th scope="col">Course</th><th scope="col">'+esc(copy.lessons)+'</th><th scope="col">'+esc(copy.quizzes)+'</th><th scope="col">'+esc(copy.latest)+'</th></tr></thead><tbody>'+body+'</tbody></table>'+(notes.length?'<p class="dashboard-data-note">'+esc(notes.join(" "))+'</p>':'');
+  }
+  function renderAchievements(host,summary,filter){
+    if(!host)return;
+    const lang=summary.translationLanguage||"en",copy=UI[lang]||UI.en,rows=achievementRows(summary);
+    const filtered=rows.filter(r=>filter==="all"||(filter==="unlocked"&&r.unlocked)||(filter==="progress"&&r.available&&!r.unlocked&&r.progress>0)||(filter==="locked"&&r.available&&!r.unlocked&&r.progress===0));
+    const unlocked=rows.filter(r=>r.unlocked).length;
+    const cards=filtered.map(r=>{
+      const status=!r.available?copy.unavailable:r.unlocked?copy.unlocked:r.progress>0?copy.inProgress:copy.locked;
+      const percent=r.available?Math.round(r.progress/r.target*100):0;
+      return '<article class="dashboard-achievement-card'+(r.unlocked?' is-unlocked':'')+'"><div class="dashboard-achievement-top"><span class="dashboard-achievement-symbol" aria-hidden="true">'+(r.unlocked?'✓':'✦')+'</span><span class="dashboard-achievement-status">'+esc(status)+'</span></div><h4>'+esc(r.title)+'</h4><p>'+esc(r.description)+'</p><div class="dashboard-achievement-progress"><div class="dashboard-achievement-progress-label"><span>'+esc(copy.progressLabel)+'</span><strong>'+(r.available?esc(r.progress)+' '+esc(copy.of)+' '+esc(r.target):'—')+'</strong></div><div class="dashboard-achievement-track"'+(r.available?' role="progressbar" aria-valuemin="0" aria-valuemax="'+r.target+'" aria-valuenow="'+r.progress+'" aria-label="'+esc(r.title)+' '+esc(copy.progressLabel)+'"':' aria-hidden="true"')+'><span style="width:'+percent+'%"></span></div></div>'+(r.note?'<small class="dashboard-achievement-note">'+esc(r.note)+'</small>':'')+'</article>';
+    }).join("");
+    host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div>'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>');
+  }
+  let state=null,achievementFilter="all",progressFilters={course:"all",range:"180"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
+  function bindFilterButtons(root,selector,onChange,current){
+    root.querySelectorAll(selector).forEach(button=>button.addEventListener("click",()=>{
+      const group=button.dataset.filterGroup,value=button.dataset.filterValue;
+      onChange(group,value);
+      root.querySelectorAll(selector).forEach(other=>{if(other.dataset.filterGroup===group){const active=other===button;other.setAttribute("aria-pressed",active?"true":"false");}});
+      current[group]=value;
+    }));
+  }
+  function render(){
+    if(!state)return;
+    const root=document.getElementById("profileContent"),lang=state.translationLanguage||"en";
+    renderBarChart(root?.querySelector("#dashboardLearningProgress"),state.activityRows,progressFilters,state);
+    renderAnalytics(root?.querySelector("#dashboardLessonsQuizAnalytics"),state,analyticsFilters);
+    renderAchievements(root?.querySelector("#dashboardAchievementsGrid"),state,achievementFilter);
+    const practice=root?.querySelector("#dashboardPracticeSummary");
+    if(practice){
+      const p=state.practice||{};
+      practice.textContent=p.questions?text(lang,"practiceSummary",{sessions:p.sessions,correct:p.correct,questions:p.questions,accuracy:p.accuracy}):text(lang,"practiceEmpty");
+      const extras=[];
+      if(p.topics>0)extras.push(text(lang,"practiceTopics",{count:p.topics}));
+      if(p.retries>0)extras.push(text(lang,"practiceRetries",{count:p.retries}));
+      practice.dataset.detail=extras.join(" ");
+    }
+  }
+  function onTabChange(tab){
+    if(!state)return;
+    if(tab==="achievements"&&typeof state.loadEndlessReviews==="function"&&!endlessLoad){
+      endlessLoad=Promise.resolve(state.loadEndlessReviews((state.gameRows||[]).filter(r=>r.game==="educationtile"&&r.mode==="endless").map(r=>r.session_id))).then(result=>{
+        if(!result||result.error){state.endlessReviewsAvailable=false;state.endlessStreak=null;return;}
+        state.endlessStreak=Math.max(0,...result.map(item=>maxCorrectStreak(item.questions||[])));
+        state.endlessReviewsAvailable=true;
+        renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);
+      }).catch(()=>{state.endlessReviewsAvailable=false;state.endlessStreak=null;renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);});
+      renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);
+    }
+  }
+  function init(){
+    const root=document.getElementById("profileContent");if(!root||root.dataset.dashboardUiBound==="true")return;
+    root.dataset.dashboardUiBound="true";
+    bindFilterButtons(root,"[data-dashboard-progress-filter]",(group,value)=>{progressFilters[group]=value;renderBarChart(root.querySelector("#dashboardLearningProgress"),state?.activityRows,progressFilters,state||{});},progressFilters);
+    bindFilterButtons(root,"[data-dashboard-analytics-filter]",(group,value)=>{analyticsFilters[group]=value;renderAnalytics(root.querySelector("#dashboardLessonsQuizAnalytics"),state||{},analyticsFilters);},analyticsFilters);
+    bindFilterButtons(root,"[data-dashboard-achievement-filter]",(_,value)=>{achievementFilter=value;renderAchievements(root.querySelector("#dashboardAchievementsGrid"),state||{},achievementFilter);}, {filter:achievementFilter});
+  }
+  function renderDashboard(data){
+    init();
+    state={...data};
+    endlessLoad=null;
+    render();
+    onTabChange(window.__swiftDashboardActiveTab||"progress");
+  }
+  const api=Object.freeze({render:renderDashboard,onTabChange,achievementRows,maxCorrectStreak,aggregateActivity,COURSES});
+  if(typeof window!=="undefined")window.SwiftDictionaryDashboard=api;
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})();
