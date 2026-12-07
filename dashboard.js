@@ -48,6 +48,8 @@
     const lessonCount=code=>[...lessonSet].filter(key=>key.startsWith(code+"|")).length;
     const advancedCount=code=>lessons.filter(r=>(r.learning_language||r.learning_language_code||"en")===code&&r.difficulty==="advanced").map(r=>r.lesson_id).filter(Boolean).filter((id,i,a)=>a.indexOf(id)===i).length;
     const completedQuizzes=quizzes.filter(r=>r.status==="completed");
+    const advancedQuizCount=completedQuizzes.filter(q=>q.difficulty==="advanced").length;
+    const advancedQuizAvailable=data.quizAvailable!==false&&!(completedQuizzes.length>=100&&advancedQuizCount<5);
     const daily=data.dailyCount;
     const favCount=new Set((data.savedWords||[]).map(r=>(r.course||"en")+"|"+String(r.word||"").normalize("NFC"))).size;
     const gameRows=games.filter(r=>r.game==="flashcard"||r.game==="educationtile");
@@ -79,19 +81,23 @@
     add("favourite-10",TITLES[lang][6],DESCRIPTIONS[lang][6],favCount,10,data.savedWordsAvailable!==false);
     add("collector",TITLES[lang][7],DESCRIPTIONS[lang][7],data.collectionItemCount,1,data.collectionsAvailable!==false);
     add("first-quiz",TITLES[lang][8],DESCRIPTIONS[lang][8],completedQuizzes.length,1,data.quizAvailable!==false);
-    add("flashcards-first",TITLES[lang][10],DESCRIPTIONS[lang][10],gameRows.filter(r=>r.game==="flashcard").length,1,data.gamesAvailable!==false);
-    add("advanced-quizzes",TITLES[lang][11],DESCRIPTIONS[lang][11],completedQuizzes.filter(q=>q.difficulty==="advanced").length,5,data.quizAvailable!==false);
-    add("educationtile-first",TITLES[lang][13],DESCRIPTIONS[lang][13],gameRows.filter(r=>r.game==="educationtile").length,1,data.gamesAvailable!==false);
+    const flashcardGameCount=flashRows.length;
+    add("flashcards-first",TITLES[lang][10],DESCRIPTIONS[lang][10],flashcardGameCount,1,data.gamesAvailable!==false&&!(flashcardGameCount===0&&gameRows.length>=50));
+    add("advanced-quizzes",TITLES[lang][11],DESCRIPTIONS[lang][11],advancedQuizCount,5,advancedQuizAvailable);
+    const educationTileGameCount=gameRows.filter(r=>r.game==="educationtile").length;
+    add("educationtile-first",TITLES[lang][13],DESCRIPTIONS[lang][13],educationTileGameCount,1,data.gamesAvailable!==false&&!(educationTileGameCount===0&&gameRows.length>=50));
     add("games-10",TITLES[lang][14],DESCRIPTIONS[lang][14],gameRows.length,10,data.gamesAvailable!==false,gameRows.length>=50?text(lang,"historyLimit",{count:50}):"");
     add("favourite-30",TITLES[lang][15],DESCRIPTIONS[lang][15],favCount,30,data.savedWordsAvailable!==false);
     add("quiz-30",TITLES[lang][16],DESCRIPTIONS[lang][16],completedQuizzes.length,30,data.quizAvailable!==false);
     const queen=flashRows.some(r=>r.difficulty==="advanced"&&n(r.incorrect_count)===0&&n(r.unanswered_count)===0);
     add("queen-sweep",TITLES[lang][17],DESCRIPTIONS[lang][17],queen?1:0,1,data.flashcardsAvailable!==false&&!(flashRows.length>=30&&!queen),flashRows.length>=30&&!queen?text(lang,"flashcardLimited"): "");
     const streak=data.endlessStreak;
-    add("endless-streak",TITLES[lang][18],DESCRIPTIONS[lang][18],streak,50,data.endlessReviewsAvailable===true,
-      data.endlessReviewsAvailable===true?(games.length>=50?text(lang,"endlessLimited"):text(lang,"recentStreak")):text(lang,"checkEndless"));
+    const streakAvailable=data.endlessReviewsAvailable===true&&(games.length<50||n(streak)>=50);
+    add("endless-streak",TITLES[lang][18],DESCRIPTIONS[lang][18],streak,50,streakAvailable,
+      data.endlessReviewsAvailable===true?(games.length>=50&&n(streak)<50?text(lang,"endlessLimited"):text(lang,"recentStreak")):text(lang,"checkEndless"));
     const endlessRounds=endless.reduce((sum,r)=>sum+n(r.rounds),0);
-    add("endless-perfection",TITLES[lang][19],DESCRIPTIONS[lang][19],endlessRounds,100,data.gamesAvailable!==false,
+    const perfectionAvailable=data.gamesAvailable!==false&&(endlessRounds>=100||games.length<50||endless.length>0);
+    add("endless-perfection",TITLES[lang][19],DESCRIPTIONS[lang][19],endlessRounds,100,perfectionAvailable,
       games.length>=50&&endlessRounds<100?text(lang,"endlessLimited"):"");
     return rows;
   }
