@@ -57,7 +57,7 @@ jobs:
           deployed=0
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --location --max-time 15 "$preview/?dashboard-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
-              if grep -q 'data-dashboard-tab="achievements"' "$temp_dir/index.html" && ! grep -q 'id="totalActivity"' "$temp_dir/index.html" && ! grep -q 'id="todayActivity"' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p75' "$temp_dir/index.html"; then
+              if grep -q 'data-dashboard-tab="achievements"' "$temp_dir/index.html" && ! grep -q 'id="totalActivity"' "$temp_dir/index.html" && ! grep -q 'id="todayActivity"' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p76' "$temp_dir/index.html"; then
                 deployed=1
                 break
               fi
@@ -68,7 +68,7 @@ jobs:
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/dashboard.js?v=3.4.0-p1" -o "$temp_dir/dashboard.js"
           curl --fail --silent --show-error --location "$preview/dashboard-ui.css?v=3.4.0-p1" -o "$temp_dir/dashboard-ui.css"
-          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p75" -o "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p76" -o "$temp_dir/feature-loader.js"
           grep -q 'achievementRows' "$temp_dir/dashboard.js"
           grep -q 'dashboard-progress-chart' "$temp_dir/dashboard-ui.css"
           grep -q 'dashboard.js?v=3.4.0-p1' "$temp_dir/feature-loader.js"
