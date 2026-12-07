@@ -93,6 +93,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await expect(page.locator("#accountMenu")).toBeVisible();
   await page.locator("#menuProfile").click();
   await expect(page.locator("#profilePage")).toBeVisible();
+  await expect(page.locator("#totalActivity,#todayActivity,#activeLanguageCount,#activeLanguagesList")).toHaveCount(0);
   await page.screenshot({path:path.join(out,"candidate-dashboard-mobile.png"),fullPage:true,animations:"disabled"});
   await page.setViewportSize({width:390,height:844});
   expect(opened.pageErrors,"uncaught browser errors: "+opened.pageErrors.join("\n")).toEqual([]);
@@ -103,9 +104,13 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
   test.skip(!candidate||!baseline,"comparison URLs not supplied");
   const rows=[];
   for(const [name,url] of [["baseline",baseline],["candidate",candidate]]){
-    for(const profile of [{width:390,height:844,name:"mobile"},{width:1440,height:900,name:"desktop"}]){
+    for(const profile of [{width:390,height:844,name:"mobile",cpu:4,latency:150,download:1.47*1024*1024/8},{width:1440,height:900,name:"desktop",cpu:1,latency:40,download:10*1024*1024/8}]){
       const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
       const page=await context.newPage();
+      const cdp=await context.newCDPSession(page);
+      await cdp.send("Network.enable");
+      await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.latency,downloadThroughput:profile.download,uploadThroughput:profile.download/4,connectionType:profile.name==="mobile"?"cellular3g":"wifi"});
+      await cdp.send("Emulation.setCPUThrottlingRate",{rate:profile.cpu});
       await openSite(page,url,profile.width,profile.height);
       rows.push(await vitals(page,name+"-"+profile.name+"-cold"));
       await page.reload({waitUntil:"domcontentloaded"});
