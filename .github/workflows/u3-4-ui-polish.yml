@@ -51,5 +51,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: u3-4-ui-polish-live-preview-screenshots
-          path: test-results/*live*.png
+          path: test-results/
           if-no-files-found: warn
