@@ -17,11 +17,16 @@ assert(html.includes('id="dashboardPracticeSummary"'));
 assert(!html.includes('id="profileSignOut"'),"Dashboard must not duplicate sign-out; account-menu sign-out remains the shared account action.");
 assert(html.includes('id="dashboardPracticeTopicChart"')&&html.includes('id="dashboardFlashcardTrend"')&&html.includes('id="dashboardEducationTileTrend"'));
 assert(dashboard.includes("function renderGameAnalytics")&&dashboard.includes("function renderPracticeTopics"));
+assert(dashboard.includes("function renderPracticeTrend"));
+assert(dashboard.includes("dashboard-course-completion-chart")&&dashboard.includes("dashboard-practice-session-row"));
+assert(html.includes('id="dashboardPracticeTrend"')&&!html.includes('id="practiceChart"'),"Practice Insights must use session bars, not the legacy gauge.");
+assert(css.includes("data-dashboard-tab=history")&&css.includes("data-dashboard-tab=favourites")&&css.includes("data-dashboard-tab=analytics"));
+
 assert(!dashboard.includes('class="dashboard-achievement-status"'),"Achievement cards must not render visible locked/unlocked/progress labels.");
 assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
-assert(loader.includes('dashboard-ui.css?v=3.4.0-p2'));
-assert(loader.includes('dashboard.js?v=3.4.0-p4'));
+assert(loader.includes('dashboard-ui.css?v=3.4.0-p3'));
+assert(loader.includes('dashboard.js?v=3.4.0-p5'));
 assert(html.includes('feature-loader.js?v=3.2.1-p76'));
 assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p76'));
 assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
