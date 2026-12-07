@@ -34,6 +34,30 @@ jobs:
         run: |
           node scripts/quiz/validate-quiz-frontend.mjs
           node --test tests/quiz-typing-content.test.cjs tests/quiz-typing-advanced-content.test.cjs tests/quiz-typing-translation-content.test.cjs tests/quiz-typing-integration.test.cjs
+      - name: Verify Cloudflare Pages branch preview serves the Quiz redesign
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          deployed=0
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --location --max-time 15 "$preview/?quiz-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
+              if grep -q 'Test your knowledge' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
+                deployed=1
+                break
+              fi
+            fi
+            echo "Quiz preview not yet serving expected revision (attempt $attempt/24)."
+            sleep 10
+          done
+          test "$deployed" -eq 1
+          curl --fail --silent --show-error --location "$preview/quiz.js?v=3.2.1-p4" -o "$temp_dir/quiz.js"
+          grep -q 'data-quiz-select' "$temp_dir/quiz.js"
+          grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
+          grep -q '.quiz-difficulty-picker' "$temp_dir/index.html"
+          echo "Cloudflare Pages branch preview serves the updated Quiz heading, runtime and difficulty navigation."
       - name: Install focused browser dependencies
         run: |
           npm init -y
