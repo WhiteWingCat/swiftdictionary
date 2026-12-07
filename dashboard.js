@@ -200,11 +200,27 @@
     const isFlash=kind==="flashcard",rows=(isFlash?state.flashcardAnalyticsRows:state.educationTileAnalyticsRows)||[];
     const filters=gameFilters[kind],host=document.getElementById(isFlash?"dashboardFlashcardTrend":"dashboardEducationTileTrend");
     const filtered=rows.filter(row=>(filters.course==="all"||gameCourse(row)===filters.course)&&withinDays(gameDate(row),filters.range==="all"?null:Number(filters.range),state.timezone));
+    const available=isFlash?state.flashcardsAvailable!==false:state.gamesAvailable!==false;
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
+    if(!available){
+      const unavailable="Statistics are temporarily unavailable. Please try again later.";
+      if(isFlash){
+        set("dashboardFlashcardGames","—");set("dashboardFlashcardAttempts","—");set("dashboardFlashcardAccuracy","—");
+        set("dashboardFlashcardStatus",unavailable);
+      }else{
+        set("dashboardEducationTileGames","—");set("dashboardEducationTileRounds","—");set("dashboardEducationTileMistakes","—");
+        set("dashboardEducationTileAccuracy","—");set("dashboardEducationTileWinRate","—");
+        set("dashboardEducationTileStatus",unavailable);
+        const pairHost=document.getElementById("dashboardEducationTilePairs");
+        if(pairHost)pairHost.innerHTML='<p class="dashboard-chart-empty">'+esc(unavailable)+'</p>';
+      }
+      if(host)host.innerHTML='<p class="dashboard-chart-empty">'+esc(unavailable)+'</p>';
+      return;
+    }
     const attempts=filtered.reduce((sum,row)=>sum+(isFlash?n(row.words_seen):n(row.correct_count??row.rounds)+n(row.incorrect_count)),0);
     const correct=filtered.reduce((sum,row)=>sum+(isFlash?n(row.correct_count):n(row.correct_count??row.rounds)),0);
     const mistakes=filtered.reduce((sum,row)=>sum+n(row.incorrect_count),0);
     const accuracy=attempts?Math.round(correct/attempts*100):null;
-    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
     if(isFlash){
       set("dashboardFlashcardGames",filtered.length);set("dashboardFlashcardAttempts",filtered.reduce((sum,row)=>sum+n(row.words_seen),0));
       set("dashboardFlashcardAccuracy",accuracy===null?"—":accuracy+"%");
