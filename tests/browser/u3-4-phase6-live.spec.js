@@ -1,0 +1,119 @@
+const {test,expect}=require("@playwright/test");
+const fs=require("node:fs");
+const path=require("node:path");
+const candidate=process.env.SWIFT_PHASE6_CANDIDATE_URL;
+const baseline=process.env.SWIFT_PHASE6_BASELINE_URL;
+const out=path.resolve("test-results/u3-4-phase6");
+fs.mkdirSync(out,{recursive:true});
+test.setTimeout(180000);
+async function openSite(page,base,width,height){
+  const pageErrors=[];
+  page.on("pageerror",error=>pageErrors.push(error.stack||error.message));
+  await page.setViewportSize({width,height});
+  await page.addInitScript(()=>{
+    const dismiss=()=>{
+      const release=document.getElementById("swiftReleaseBackdrop");
+      if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
+      const about=document.getElementById("swiftAboutBackdrop");
+      if(about&&!about.hidden)document.getElementById("swiftAboutAcknowledge")?.click();
+      const intro=document.getElementById("learningIntroBackdrop");
+      if(intro&&!intro.hidden)document.getElementById("learningIntroDismiss")?.click();
+    };
+    const observer=new MutationObserver(dismiss);
+    const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
+    if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
+    window.__phase6Vitals={lcp:0,cls:0,longTasks:0,longTaskCount:0};
+    try{
+      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__phase6Vitals.cls+=e.value;}).observe({type:"layout-shift",buffered:true});
+      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__phase6Vitals.lcp=e.startTime;}).observe({type:"largest-contentful-paint",buffered:true});
+      new PerformanceObserver(list=>{for(const e of list.getEntries()){window.__phase6Vitals.longTasks+=e.duration;window.__phase6Vitals.longTaskCount++;}}).observe({type:"longtask",buffered:true});
+    }catch(_){}
+  });
+  await page.route("**/supabase-config.js*",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG={url:"https://swift-phase6.invalid",anonKey:"preview-mock-key"};'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2*",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange:cb=>{queueMicrotask(()=>cb("INITIAL_SESSION",null));return{data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({error:null})}})};'}));
+  await page.route("https://*.supabase.co/**",route=>route.abort());
+  const start=Date.now();
+  const response=await page.goto(base+"/?u34-phase6="+Date.now(),{waitUntil:"domcontentloaded"});
+  expect(response&&response.ok(),base+" failed to serve the application").toBeTruthy();
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
+  await page.waitForFunction(()=>!!window.SwiftGlobalSelectors,{timeout:25000});
+  await page.waitForTimeout(1200);
+  return {base,elapsed:Date.now()-start,pageErrors};
+}
+async function geometry(page){
+  return page.evaluate(()=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+    const ids=[".brand",".account-menu-wrap","#globalCourseControls",".primary-nav","#dictionaryPage .section-banner","#lessonsPage .section-banner","#quizPage .section-banner","#gamesHub .games-hero","#profilePage .dashboard-hero-banner"];
+    const bounds={};for(const selector of ids){const e=document.querySelector(selector);if(e&&!e.closest("[hidden]"))bounds[selector]=rect(e);}
+    return {viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,bounds};
+  });
+}
+async function vitals(page,label){
+  return page.evaluate(label=>{
+    const nav=performance.getEntriesByType("navigation")[0];
+    const resources=performance.getEntriesByType("resource");
+    const local=resources.filter(e=>{try{return new URL(e.name).origin===location.origin}catch(_){return false}});
+    const sum=(rows,key)=>rows.reduce((n,e)=>n+(Number(e[key])||0),0);
+    const memory=performance.memory?{usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit}:null;
+    return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),vitals:window.__phase6Vitals||null,memory};
+  },label);
+}
+async function visit(page,selector,visibleSelector){
+  const started=performance.now();
+  await page.locator(selector).click();
+  await expect(page.locator(visibleSelector)).toBeVisible({timeout:30000});
+  await page.waitForTimeout(500);
+  return page.evaluate(started=>performance.now()-started,started);
+}
+test("Phase 6 rendered responsive audit and screenshots on the current Pages preview",async({page})=>{
+  test.skip(!candidate,"candidate preview URL not supplied");
+  const opened=await openSite(page,candidate,390,844);
+  const reports=[];
+  for(const width of [320,360,375,390,430,768,1024,1440]){
+    await page.setViewportSize({width,height:width<500?844:900});
+    await page.waitForTimeout(100);
+    const g=await geometry(page);
+    expect(g.documentWidth,"horizontal overflow at "+width+"px: "+JSON.stringify(g)).toBeLessThanOrEqual(width);
+    for(const [selector,r] of Object.entries(g.bounds)){
+      expect(r.left,selector+" clipped left at "+width+"px").toBeGreaterThanOrEqual(-1);
+      expect(r.right,selector+" clipped right at "+width+"px").toBeLessThanOrEqual(width+1);
+    }
+    reports.push(g);
+    if(width===390||width===1440)await page.screenshot({path:path.join(out,"candidate-dictionary-"+width+".png"),fullPage:true,animations:"disabled"});
+  }
+  const routeTimes={};
+  routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
+  await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
+  routeTimes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
+  await page.screenshot({path:path.join(out,"candidate-quiz-mobile.png"),fullPage:true,animations:"disabled"});
+  routeTimes.games=await visit(page,'[data-page="flashcards"]',"#flashcardsPage");
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
+  await page.screenshot({path:path.join(out,"candidate-games-mobile.png"),fullPage:true,animations:"disabled"});
+  await page.locator("#accountButton").click();
+  await expect(page.locator("#accountMenu")).toBeVisible();
+  await page.locator("#menuProfile").click();
+  await expect(page.locator("#profilePage")).toBeVisible();
+  await page.screenshot({path:path.join(out,"candidate-dashboard-mobile.png"),fullPage:true,animations:"disabled"});
+  await page.setViewportSize({width:390,height:844});
+  expect(opened.pageErrors,"uncaught browser errors: "+opened.pageErrors.join("\n")).toEqual([]);
+  const report={base:candidate,viewportChecks:reports,routeTimesMs:routeTimes,performance:await vitals(page,"candidate-after-route-checks")};
+  fs.writeFileSync(path.join(out,"candidate-responsive.json"),JSON.stringify(report,null,2));
+});
+test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
+  test.skip(!candidate||!baseline,"comparison URLs not supplied");
+  const rows=[];
+  for(const [name,url] of [["baseline",baseline],["candidate",candidate]]){
+    for(const profile of [{width:390,height:844,name:"mobile"},{width:1440,height:900,name:"desktop"}]){
+      const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
+      const page=await context.newPage();
+      await openSite(page,url,profile.width,profile.height);
+      rows.push(await vitals(page,name+"-"+profile.name+"-cold"));
+      await page.reload({waitUntil:"domcontentloaded"});
+      await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
+      await page.waitForTimeout(900);
+      rows.push(await vitals(page,name+"-"+profile.name+"-warm"));
+      await context.close();
+    }
+  }
+  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baseline,candidate,rows,method:"Read-only unauthenticated Chromium lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
+});
