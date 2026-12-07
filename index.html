@@ -3054,6 +3054,24 @@ Lessons and Quiz use one text anchor and size. */
       if (!supabaseClient || !currentUser) return;
       const accountIdAtStart = currentUser.id;
       const stillSameAccount = () => currentUser?.id === accountIdAtStart;
+
+      // The Dashboard renderer and its stylesheet are lazy-loaded. Load them
+      // before collecting/rendering profile analytics; otherwise the optional
+      // render call below can silently run before the module exists, leaving
+      // the initial "Loading…" placeholders on screen indefinitely.
+      try {
+        await window.SwiftDictionaryFeatureLoader.load("dashboard");
+      } catch (error) {
+        console.error("[SwiftDictionary] Dashboard presentation assets could not be loaded:", error);
+        const unavailable = "Dashboard visualisations are temporarily unavailable. Please refresh and try again.";
+        ["dashboardLearningProgress","dashboardLessonsQuizAnalytics","dashboardPracticeTrend","dashboardPracticeTopicChart","dashboardFlashcardTrend","dashboardEducationTileTrend"].forEach(id => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = unavailable;
+        });
+        return;
+      }
+      if (!stillSameAccount()) return;
+
       // A profile read can finish after the learner changes a language selector.
       // Snapshot the selection version so stale account data cannot overwrite that newer choice.
       const preferenceSelectionVersionAtStart = coursePreferenceSelectionVersion;
