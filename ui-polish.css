@@ -223,7 +223,7 @@ body #swiftDictionaryToast[data-kind=warning]{
 /* Standalone Feedback, Terms and Dictionary Data Sources pages */
 body.sd-standalone-page{
   min-height:100vh;
-  background:radial-gradient(ellipse at 50% -18%,#304d7d 0%,transparent 48%),#10141c;
+  background:#10141c;
   color:#f5f8ff;
 }
 .sd-standalone-page header,.sd-standalone-page .top{
