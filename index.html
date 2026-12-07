@@ -3373,7 +3373,7 @@ Lessons and Quiz use one text anchor and size. */
         const practiceTopicStats=dashboardAnalytics?.aggregatePracticeTopics?.(practiceRows,formatTopicName)||[];
         const practiceTrendDelta=dashboardAnalytics?.comparePracticeTrend?.(recentPractice)?.delta??null;
         const practiceDetailText = recentPractice.length
-          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. Topic comparisons use recent first-attempt results. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
+          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
           : "No scored practice has been recorded yet. Complete a lesson, Daily Learning activity or Quiz to build your learning insights.";
         document.getElementById("practiceInsightsDetails").textContent = practiceDetailText + (dailyPracticeUnavailable ? " Daily activity practice data will appear after the matching server update is applied." : "");
 
