@@ -100,6 +100,12 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.setViewportSize({width:390,height:844});
   const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
   expect(initialAssets.filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name))).toEqual([]);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:path.join(out,"candidate-dictionary-mobile-top-viewport.png"),animations:"disabled"});
+  await page.evaluate(()=>window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-innerHeight)));
+  await page.waitForTimeout(100);
+  await page.screenshot({path:path.join(out,"candidate-dictionary-mobile-mid-viewport.png"),animations:"disabled"});
+  await page.evaluate(()=>window.scrollTo(0,0));
   const routeTimes={};
   routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
   await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
@@ -119,6 +125,9 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await waitForPageReady(page);
   await expect(page.locator("#profileContent")).toBeVisible({timeout:20000});
   await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card")).toHaveCount(30,{timeout:30000});
+  const loadedDashboardAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
+  expect(loadedDashboardAssets.some(name=>/dashboard\.js/i.test(name))).toBe(true);
+  expect(loadedDashboardAssets.some(name=>/dashboard-ui\.css/i.test(name))).toBe(true);
   await expect(page.locator("#totalActivity,#todayActivity,#activeLanguageCount,#activeLanguagesList")).toHaveCount(0);
   const dashboardWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
   expect(dashboardWidth,"Dashboard horizontal overflow").toBeLessThanOrEqual(390);
