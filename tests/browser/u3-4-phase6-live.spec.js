@@ -85,6 +85,9 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
   await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
+  const quizCopy=await page.locator("#quizPage").innerText();
+  expect(quizCopy).not.toContain("Choose your challenge");
+  expect(quizCopy).not.toContain("Test your knowledge");
   await page.screenshot({path:path.join(out,"candidate-quiz-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.games=await visit(page,'[data-page="flashcards"]',"#flashcardsPage");
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
