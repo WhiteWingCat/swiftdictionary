@@ -374,4 +374,4 @@
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
 
-/* U3.4 Dashboard renderer cache revision p7: quiz review and achievement icon polish. */
+/* U3.4 Dashboard renderer cache revision p8: resilient achievement language and render guard. */
