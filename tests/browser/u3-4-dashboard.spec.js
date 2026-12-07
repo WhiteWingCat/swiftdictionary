@@ -129,8 +129,15 @@ test("truncated analytics samples show lower bounds or unavailable, never false 
 test("Dashboard layout remains within the mobile viewport",async({page})=>{
   await loadDashboard(page,390);
   await page.setViewportSize({width:390,height:844});
-  const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns}));
-  expect(metrics.scroll).toBeLessThanOrEqual(metrics.width);
+  const metrics=await page.evaluate(()=>({
+    width:innerWidth,scroll:document.documentElement.scrollWidth,
+    cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns,
+    offenders:[...document.querySelectorAll("#profilePage *")].map(node=>{
+      const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
+      return {tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,overflowX:style.overflowX};
+    }).filter(item=>item.right>innerWidth+1||item.left< -1||item.scrollWidth>item.clientWidth+2).sort((a,b)=>b.right-a.right).slice(0,18)
+  }));
+  expect(metrics.scroll,JSON.stringify(metrics.offenders)).toBeLessThanOrEqual(metrics.width);
   expect(metrics.cards.split(" ").length).toBe(1);
 });
 
