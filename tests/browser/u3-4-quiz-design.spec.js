@@ -169,25 +169,26 @@ test("Quiz history, Continue your Quiz, question panels and buttons use the new 
   for (const key of Object.keys(values)) expect(values[key]).toContain("linear-gradient");
 });
 
-test("Quiz answer review removes the header backing strip and presents four distinct answer cards", async ({ page }) => {
+test("Quiz answer review has no question/status backing strip and uses four distinct answer cards", async ({ page }) => {
   await loadQuizLayout(page);
   await page.locator("#quizPage").evaluate(root => {
     const result = document.createElement("section");
     result.className = "quiz-results-card";
-    result.innerHTML = '<article class="quiz-review-question"><header class="quiz-review-question-head"><span>QUESTION 1</span><span class="quiz-review-result-pill is-correct">Correct</span></header><h3>Which character represents one of the twelve divisions of a year in a date?</h3><div class="quiz-review-options"><div class="quiz-review-option"><span class="quiz-review-option-letter">A</span><div class="quiz-review-option-copy"><strong>年</strong><small>Year</small></div></div><div class="quiz-review-option"><span class="quiz-review-option-letter">B</span><div class="quiz-review-option-copy"><strong>日</strong><small>Day</small></div></div><div class="quiz-review-option"><span class="quiz-review-option-letter">C</span><div class="quiz-review-option-copy"><strong>时</strong><small>Hour; time</small></div></div><div class="quiz-review-option correct"><span class="quiz-review-option-letter">D</span><div class="quiz-review-option-copy"><strong>月</strong><small>Month</small></div><span class="quiz-review-option-status">✓ Correct</span></div></div></article>';
+    result.innerHTML = '<article class="quiz-review-question"><div class="quiz-review-question-meta"><span class="quiz-review-question-number">QUESTION 1</span><span class="quiz-review-result-pill is-correct">Correct</span></div><h3>Which character represents one of the twelve divisions of a year in a date?</h3><div class="quiz-review-answer-cards" role="list" aria-label="Answer options"><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">A</span><div class="quiz-review-answer-copy"><strong>年</strong><small>Year</small></div></div><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">B</span><div class="quiz-review-answer-copy"><strong>日</strong><small>Day</small></div></div><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">C</span><div class="quiz-review-answer-copy"><strong>时</strong><small>Hour; time</small></div></div><div class="quiz-review-answer-card is-correct" role="listitem"><span class="quiz-review-answer-letter">D</span><div class="quiz-review-answer-copy"><strong>月</strong><small>Month</small></div><span class="quiz-review-answer-status">✓ Correct</span></div></div></article>';
     root.append(result);
   });
-  const header = await page.locator(".quiz-review-question-head").evaluate(el => ({
+  await expect(page.locator(".quiz-review-question-meta header")).toHaveCount(0);
+  const meta = await page.locator(".quiz-review-question-meta").evaluate(el => ({
     background: getComputedStyle(el).backgroundColor,
     image: getComputedStyle(el).backgroundImage,
     border: getComputedStyle(el).borderTopWidth,
     shadow: getComputedStyle(el).boxShadow
   }));
-  expect(header.background).toBe("rgba(0, 0, 0, 0)");
-  expect(header.image).toBe("none");
-  expect(header.border).toBe("0px");
-  expect(header.shadow).toBe("none");
-  const options = page.locator(".quiz-review-option");
+  expect(meta.background).toBe("rgba(0, 0, 0, 0)");
+  expect(meta.image).toBe("none");
+  expect(meta.border).toBe("0px");
+  expect(meta.shadow).toBe("none");
+  const options = page.locator(".quiz-review-answer-card");
   await expect(options).toHaveCount(4);
   const styles = await options.evaluateAll(nodes => nodes.map(el => ({
     background: getComputedStyle(el).backgroundImage,
@@ -196,11 +197,11 @@ test("Quiz answer review removes the header backing strip and presents four dist
   })));
   for (const style of styles) {
     expect(style.background).toContain("linear-gradient");
-    expect(style.borderRadius).toBe("14px");
+    expect(style.borderRadius).toBe("16px");
+    expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(68);
   }
   expect(await options.nth(3).evaluate(el => getComputedStyle(el).borderColor)).not.toBe(await options.nth(0).evaluate(el => getComputedStyle(el).borderColor));
 });
-
 test("Quiz introduction guide uses its dedicated prompt and action treatment", async ({ page }) => {
   await loadQuizLayout(page);
   const dialog = page.locator("#learningIntroBackdrop .learning-intro-dialog");
