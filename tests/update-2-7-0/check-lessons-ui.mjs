@@ -197,7 +197,7 @@ assert(daily.includes('dailyTabsCollapsed=!dailyTabsCollapsed'));
 assert(daily.includes('const tabsContainer=grid.querySelector(".daily-activity-tabs")') && daily.includes('if(!grid.dataset.dailyTabsBound)') && daily.includes('grid.addEventListener("click",event=>'));
 assert(!daily.includes('role="tablist"'));
 assert(!daily.includes('role="tabpanel"'));
-assert(html.includes('class="learning-banner lessons-banner"') && html.includes('id="lessonsBannerDescription"'));
+assert(html.includes('class="learning-banner lessons-banner section-banner"') && html.includes('id="lessonsBannerDescription"'));
 assert(html.includes('class="lessons-help-tip-button" data-learning-help="lessons"') && html.includes('>?</button>'));
 const lessonsBannerStart=html.indexOf('<section class="learning-banner lessons-banner"');
 const lessonsBannerEnd=html.indexOf("</section>",lessonsBannerStart);
