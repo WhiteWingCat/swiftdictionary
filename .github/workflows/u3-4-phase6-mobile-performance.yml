@@ -13,6 +13,7 @@ on:
       - "tests/browser/u3-4-phase6-live.spec.js"
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "playwright.live.config.js"
       - ".github/workflows/u3-4-phase6-mobile-performance.yml"
   workflow_dispatch:
 permissions:
