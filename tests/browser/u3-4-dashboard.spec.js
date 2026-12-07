@@ -90,7 +90,7 @@ test("late Endless review results cannot update a newly loaded account state",as
       translationLanguage:"en",lessonRows:[],quizRows:[],quizActivityRows:[],quizActivityTotal:0,quizActivityAvailable:true,
       savedWords:[],collectionItemCount:0,dailyCount:0,flashcardRows:[],gameRows:[{game:"educationtile",mode:"endless",session_id:"previous-account",rounds:1}],
       lessonAvailable:true,quizAvailable:true,savedWordsAvailable:true,collectionsAvailable:true,dailyAvailable:true,
-      flashcardsAvailable:true,gamesAvailable:true,loadEndlessReviews:()=>oldReview
+      flashcardsAvailable:true,gamesAvailable:true,endlessReviewsAvailable:true,endlessStreak:0,loadEndlessReviews:()=>oldReview
     };
     window.SwiftDictionaryDashboard.render(initial);
     window.SwiftDictionaryDashboard.onTabChange("achievements");
