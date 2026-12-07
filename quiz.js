@@ -149,7 +149,7 @@
       }
       const page=quizPageState.historyPage||0,visible=quizPageState.history.slice(page*10,page*10+10);
       host.innerHTML=visible.map(row=>{
-        const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":"en-US"):quizT("Completed","已完成");
+        const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":"en-US"):quizT("Completed","已完成");
         const difficultyLabel=quizT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty);
         const score=Number(row.percentage)||0,correct=Number(row.correct_count)||0,total=Number(row.question_count)||0;
         return '<article class="quiz-history-entry"><div class="quiz-history-entry-copy"><div class="quiz-history-entry-topline"><span class="quiz-history-difficulty">'+quizEscape(difficultyLabel)+'</span><span class="quiz-history-question-count">'+quizEscape(total)+' '+quizEscape(quizT("questions","道题"))+'</span></div><strong class="quiz-history-entry-date">'+quizEscape(date)+'</strong><span class="quiz-history-entry-detail">'+quizEscape(correct)+' / '+quizEscape(total)+' '+quizEscape(quizT("correct answers","答对"))+'</span></div><div class="quiz-history-entry-result"><div class="quiz-history-score-pill"><strong>'+quizEscape(score)+'%</strong><span>'+quizEscape(quizT("accuracy","正确率"))+'</span></div><button type="button" class="quiz-history-review-button" data-quiz-review="'+quizEscape(row.session_id)+'" aria-label="'+quizEscape(quizT("Review answers for ","复习答案：")+difficultyLabel+" · "+date)+'">'+quizEscape(quizT("Review answers","查看答案"))+' <span aria-hidden="true">→</span></button></div></article>';
@@ -339,7 +339,7 @@
       const requestedTranslation=translationSelector.value||translationLanguage||"en";
       const requestedUserId=currentUser?.id||null;
       const warning=quizTypingT("Starting this Quiz uses one daily Quiz allowance immediately. The allowance will not be refunded if you later abandon the session.","开始这场测验会立即使用一次每日测验额度。即使之后放弃测验，此额度也不会退还。要继续吗？","Memulakan Kuiz ini akan menggunakan satu kuota Kuiz harian serta-merta. Kuota tidak akan dikembalikan jika anda meninggalkan sesi kemudian.");
-      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizT("The confirmation dialog could not be loaded. Please refresh before starting the Quiz.","确认对话框无法加载，请刷新页面后再开始测验。"),true);return;}
+      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizTypingT("The confirmation dialog could not be loaded. Please reopen Quiz and try again.","确认对话框无法加载，请重新打开测验后再试。","Dialog pengesahan tidak dapat dimuatkan. Buka semula Kuiz dan cuba lagi."),true);return;}
       const confirmed=await window.showLearningAllowanceConfirmation(warning,{theme:"quiz",title:quizTypingT("Ready to begin?","准备开始测验？","Bersedia untuk bermula?"),confirmLabel:quizTypingT("Start Quiz","开始测验","Mula Kuiz"),cancelLabel:quizTypingT("Not now","暂不开始","Bukan sekarang")});
       if(!confirmed)return;
       if(currentUser?.id!==requestedUserId){quizStatus(quizT("Your account changed while the Quiz was waiting for confirmation. Please try again.","等待确认期间账户发生变化，请重试。"),true);return;}
@@ -372,7 +372,7 @@
       const sessionId=s.session_id,userId=currentUser?.id||null,translationCode=quizEffectiveTranslationCode(s),useChinese=translationCode==="zh";
       const submitWarning=quizTypingT("Submit this Quiz and finish your attempt? You can review your answers afterwards, but you cannot change them.","确定提交并结束本次测验吗？提交后你可以查看答案，但不能再更改作答。","Hantar Kuiz ini untuk menamatkan percubaan anda? Anda boleh menyemak jawapan selepas itu, tetapi tidak boleh mengubahnya.");
       if(typeof window.showLearningAllowanceConfirmation!=="function"){
-        quizStatus(useChinese?"确认对话框无法加载，请刷新页面后再提交。":"The confirmation dialog could not be loaded. Please refresh before submitting.",true);
+        quizStatus(quizTypingT("The confirmation dialog could not be loaded. Please reopen Quiz and try again.","确认对话框无法加载，请重新打开测验后再试。","Dialog pengesahan tidak dapat dimuatkan. Buka semula Kuiz dan cuba lagi."),true);
         return;
       }
       const confirmed=await window.showLearningAllowanceConfirmation(submitWarning,{
@@ -451,8 +451,8 @@
     }
     async function quizAbandon(){
       const s=quizPageState.session;if(!s)return;
-      const warning=quizT("Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today.","放弃这次尚未完成的测验？你的答案不会计分，今天也无法再次使用这些题目。");
-      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizT("The confirmation dialog could not be loaded. Please refresh before abandoning the Quiz.","确认对话框无法加载，请刷新页面后再放弃测验。"),true);return;}
+      const warning=quizTypingT("Abandon this unfinished Quiz? Your answers will not be scored. The questions will remain unavailable for reuse today.","放弃这次尚未完成的测验？你的答案不会计分，今天也无法再次使用这些题目。","Tinggalkan Kuiz yang belum selesai ini? Jawapan anda tidak akan diberi markah dan soalan ini tidak boleh digunakan semula hari ini.");
+      if(typeof window.showLearningAllowanceConfirmation!=="function"){quizStatus(quizTypingT("The confirmation dialog could not be loaded. Please reopen Quiz and try again.","确认对话框无法加载，请重新打开测验后再试。","Dialog pengesahan tidak dapat dimuatkan. Buka semula Kuiz dan cuba lagi."),true);return;}
       const confirmed=await window.showLearningAllowanceConfirmation(warning,{theme:"quiz",title:quizTypingT("Leave this Quiz?","离开本次测验？","Tinggalkan Kuiz ini?"),confirmLabel:quizTypingT("Abandon Quiz","放弃测验","Tinggalkan Kuiz"),cancelLabel:quizTypingT("Keep Quiz","继续测验","Teruskan Kuiz")});
       if(!confirmed)return;
       try{quizStatus("Saving your decision…");const {error}=await quizCall("abandon_my_quiz",{p_session_id:s.session_id});if(error)throw error;quizPageState.session=null;quizPageState.sessionView=false;await quizLoadHome();}
