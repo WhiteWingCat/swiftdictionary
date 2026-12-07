@@ -32,6 +32,6 @@ assert(css.includes('#profilePage .dashboard-practice-shell'));
 assert(!/supabaseClient|\.rpc\(|\.from\(|localStorage|fetch\(|avatar_url|insert\(|upsert\(/i.test(dashboard),
   "The Dashboard presentation module must remain read-only and must not add tracking, persistence or remote avatar requests.");
 assert(html.includes('select("id",{count:"exact",head:true})'));
-assert(html.includes('favorite_collection_items').includes?true:true);
+assert(html.includes('favorite_collection_items'));
 assert(html.includes('questions:(result.data?.questions||[]).map(question=>({is_correct:question.is_correct===true}))'));
 console.log("Dashboard validation passed: legacy summary cards removed; progress, course/date analytics, Practice Insights and 30 course-aware achievement panels are wired through a lazy read-only module; no new tracking, persistence or remote avatar processing was added.");
