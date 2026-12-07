@@ -115,6 +115,14 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(activitySizing.tabHeight).toBeLessThanOrEqual(50);
   expect(await topic.evaluate(node=>getComputedStyle(node).borderRadius)).toBe("999px");
   expect(await page.locator("#lessonCards").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length)).toBe(1);
+  const lessonTextShadows=await page.locator("#lessonCards .lesson-card").first().evaluate(node=>({
+    title:getComputedStyle(node.querySelector("h3")).textShadow,
+    description:getComputedStyle(node.querySelector("p")).textShadow,
+    category:getComputedStyle(node.querySelector(".lesson-chip")).textShadow
+  }));
+  for(const [part,shadow] of Object.entries(lessonTextShadows)){
+    expect(shadow,"Permanent lesson "+part+" must have a visible drop shadow").not.toBe("none");
+  }
   await page.setViewportSize({width:390,height:844});
   const mobileActivitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),tab=document.querySelector("#dailyTab-daily_topic");
