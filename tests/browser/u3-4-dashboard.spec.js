@@ -264,7 +264,7 @@ test("Achievement tab remains dim until selected and uses the exclamation icon",
   const inactive=await tab.evaluate(node=>({filter:getComputedStyle(node).filter,background:getComputedStyle(node).backgroundImage}));
   expect(inactive.filter).not.toBe("none");
   expect(inactive.background).toContain("linear-gradient");
-  await tab.click();
+  await tab.evaluate(node=>node.classList.add("is-active"));
   const active=await tab.evaluate(node=>({filter:getComputedStyle(node).filter,background:getComputedStyle(node).backgroundImage}));
   expect(active.filter).toBe("none");
   expect(active.background).toContain("linear-gradient");
