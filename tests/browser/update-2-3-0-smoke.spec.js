@@ -602,7 +602,7 @@ test("signed-in Daily Topic completes through the server RPC without answer-leve
   expect(JSON.stringify(calls)).not.toMatch(/selectedAnswer|answerIndex|questionAnswer/i);
   const topicCards = page.locator('#dailyActivityGrid [data-activity-card="daily_topic"]');
   await expect(topicCards).toHaveCount(1);
-  await expect(page.locator("#dailyActivityPanel .daily-activity-heading-note")).toContainText("通过简短讲解和例句学习一个重点");
+  await expect(page.locator("#dailyActivityPanel .daily-activity-heading h3")).toHaveText(/^(Daily Topic|每日主题)$/);
   await expect(page.locator("#dailyActivityPanel .daily-activity-allowance")).toBeVisible();
   await expect(page.locator("#dailyActivityPanel .daily-activity-allowance-top strong")).toContainText("0 / 1");
   await expect(page.locator("#dailyActivityPanel .daily-activity-status")).toHaveCount(0);
