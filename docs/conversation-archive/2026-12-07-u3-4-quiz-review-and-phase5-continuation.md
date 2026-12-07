@@ -50,7 +50,7 @@ The owner supplied a Quiz answer-review screenshot and requested:
 ## Outstanding acceptance and safety boundary
 
 - Phase 5 Dashboard owner visual review remains pending.
-- Full-history achievement proof remains limited by the existing bounded sources. The UI discloses these limits and does not claim false zeroes. A durable achievement snapshot/ledger is not implemented.
+- Full-history achievement proof remains limited by the existing bounded sources. The UI discloses these limits and does not claim false zeroes. A durable achievement snapshot/ledger is not implemented; without it, an unlocked achievement can become unprovable after its source falls outside the bounded history and display as unavailable, so the catalogue's no-revocation/snapshot requirement remains open.
 - The Phase 0 Malaysia/international legal and privacy gate remains open. Any persistent achievement state or analytics expansion requires the separate privacy review and explicit database/migration approval.
 - No Production or Staging Supabase project, schema, data, RLS, RPC or configuration was modified. No main merge, Production Pages deployment, release PR, README or What's New update occurred.
 - Phase 5 remains in progress; Phase 6 has not started.
