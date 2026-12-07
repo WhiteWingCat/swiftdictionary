@@ -3416,8 +3416,17 @@ Lessons and Quiz use one text anchor and size. */
           collectionItemCount:collectionItemsQ.error?null:collectionItemsQ.count,
           dailyCount:dailyActivityCountQ.error?null:dailyActivityCountQ.count,
           flashcardCompletedCount:flashcardHistory.length,
-          flashcardRows:flashcardHistory,
-          educationTileRows:educationTileGames,
+          flashcardAnalyticsRows:flashcardHistory.map(row=>({
+            completed_at:row.completed_at||null,created_at:row.created_at||null,started_at:row.started_at||null,
+            learning_language_code:row.learning_language_code||row.learning_language||row.course||null,
+            words_seen:Number(row.words_seen)||0,correct_count:Number(row.correct_count)||0,incorrect_count:Number(row.incorrect_count)||0
+          })),
+          educationTileAnalyticsRows:educationTileGames.map(row=>({
+            completed_at:row.completed_at||null,created_at:row.created_at||null,started_at:row.started_at||null,
+            learning_language_code:row.learning_language_code||null,translation_language_code:row.translation_language_code||null,
+            correct_count:Number(row.correct_count??row.rounds)||0,rounds:Number(row.rounds)||0,
+            incorrect_count:Number(row.incorrect_count)||0,status:row.status||null
+          })),
           queenSweepComplete:flashcardHistory.some(row=>row.difficulty==="advanced"&&Number(row.incorrect_count)===0&&Number(row.unanswered_count)===0),
           flashcardHistoryTruncated:flashcardHistory.length>=100,
           gameCount:gamesRecentQ.error?null:(gamesRecentQ.data?.items||[]).length,
