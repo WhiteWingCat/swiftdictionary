@@ -1,3 +1,4 @@
+# U3.4: focused authenticated Quiz and Daily Learning smoke contracts.
 # U3.4: recheck authenticated Quiz and collapsed Daily Learning tabs against disposable local Supabase.
 # U3.4 runs the same isolated Auth/RPC and authenticated Chromium Quiz suite.
 name: Quiz database foundation
