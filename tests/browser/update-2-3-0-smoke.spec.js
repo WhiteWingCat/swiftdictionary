@@ -564,6 +564,7 @@ test("signed-in Daily Topic completes through the server RPC without answer-leve
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
   await expect(page.locator("#dailyLearningPage")).toBeVisible();
+  await page.locator('[data-daily-tab="daily_topic"]').click();
   const start = page.locator('#dailyActivityGrid [data-start-daily="daily_topic"]');
   await expect(start).toBeEnabled();
   await page.evaluate(() => window.installSwiftAllowanceNotifications?.());
@@ -1718,6 +1719,7 @@ test("Daily Learning resets completed content and allowance automatically at loc
   await page.locator('[data-page="lessons"]').click();
   await waitForDailyLearning(page);
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  await page.locator('[data-daily-tab="daily_topic"]').click();
   const startButton=page.locator('#dailyActivityGrid [data-activity-card="daily_topic"] [data-start-daily="daily_topic"]').first();
   await expect(startButton).toBeVisible();
   const contentId=await startButton.getAttribute("data-content-id");
