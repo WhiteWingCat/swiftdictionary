@@ -223,3 +223,61 @@
   #profilePage .dashboard-mini-bars{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){#profilePage .dashboard-tab{transition:none}#profilePage .dashboard-tab:hover{transform:none}}
+
+
+/* Owner visual correction: these are Dashboard analytics panels, not the Games route. */
+#profilePage #dashboardFlashcardSection{
+  border:1px solid #829bd0;
+  border-radius:20px;
+  padding:clamp(18px,2.6vw,26px);
+  background:
+    radial-gradient(circle at 92% 0,#c48be633,transparent 38%),
+    linear-gradient(145deg,#192f50 0%,#24385f 54%,#3c315f 100%);
+  box-shadow:0 14px 32px #0006,inset 0 1px #ffffff25;
+}
+#profilePage #dashboardFlashcardSection .dashboard-section-heading .eyebrow{color:#e4b6ec}
+#profilePage #dashboardFlashcardSection .dashboard-section-heading h3{color:#fff;text-shadow:0 2px 6px #0009}
+#profilePage #dashboardFlashcardSection .dashboard-section-heading p:not(.eyebrow){color:#dce5f7}
+#profilePage #dashboardFlashcardSection .stat-card{
+  border:1px solid #849ac4;
+  border-radius:15px;
+  background:linear-gradient(140deg,#284c76 0%,#34446f 68%,#4b3a69 100%);
+  box-shadow:0 5px 0 #121c32,0 10px 19px #0005,inset 0 1px #ffffff25;
+}
+#profilePage #dashboardFlashcardSection .stat-card strong{color:#fff;text-shadow:0 2px 5px #0008}
+#profilePage #dashboardFlashcardSection .stat-card span{color:#dce6f8}
+#profilePage #dashboardFlashcardSection .dashboard-flashcard-weak-card{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  margin-top:18px;padding:20px 22px;
+  border:1px solid #b69bdf;border-radius:18px;
+  background:
+    radial-gradient(circle at 95% 0,#d5a1f044,transparent 44%),
+    linear-gradient(125deg,#294d78 0%,#3d477b 58%,#59406f 100%);
+  box-shadow:0 7px 0 #17233c,0 13px 25px #0006,inset 0 1px #ffffff30;
+}
+#profilePage #dashboardFlashcardSection .dashboard-weak-memory-heading{min-width:0;flex:1 1 360px}
+#profilePage #dashboardFlashcardSection .dashboard-weak-memory-heading h4{margin:2px 0 8px;color:#fff;font-size:1.2rem;font-weight:900;text-shadow:0 2px 5px #0009}
+#profilePage #dashboardFlashcardSection .dashboard-weak-memory-heading .eyebrow{margin:0 0 7px;color:#c6efd9;font-size:.7rem;font-weight:900;letter-spacing:.13em}
+#profilePage #dashboardFlashcardSection .dashboard-weak-memory-heading p:not(.eyebrow){margin:0;color:#e6edfb;line-height:1.55}
+#profilePage #dashboardFlashcardSection .dashboard-flashcard-review-button{
+  flex:0 0 auto;min-height:44px;padding:11px 18px;border:1px solid #d0b3f0;border-radius:12px;
+  background:linear-gradient(120deg,#477fba,#6259a7 62%,#86509b);
+  color:#fff;font-weight:900;box-shadow:0 4px 0 #202c4a,0 9px 17px #0006,inset 0 1px #ffffff30;
+}
+#profilePage #dashboardFlashcardTrend{border:1px solid #718bb8;border-radius:16px;background:linear-gradient(135deg,#142c4a,#252f59);padding:16px}
+#profilePage #dashboardEducationTileSection{
+  border:1px solid #8c9fd0;border-radius:20px;
+  background:radial-gradient(circle at 94% 0,#a68ce833,transparent 40%),linear-gradient(145deg,#1a3558,#293b66 58%,#3d315f);
+  box-shadow:0 14px 32px #0006,inset 0 1px #ffffff25;
+}
+#profilePage #dashboardEducationTileSection .stat-card{border:1px solid #8b9bc9;border-radius:15px;background:linear-gradient(140deg,#284c76,#3c426f 68%,#4d3a69);box-shadow:0 5px 0 #121c32,0 10px 19px #0005}
+#profilePage #dashboardEducationTileSection .stat-card strong{color:#fff;text-shadow:0 2px 5px #0008}
+#profilePage #dashboardEducationTileSection .stat-card span{color:#dce6f8}
+#profilePage .dashboard-practice-trend-panel{border-color:#8299c5;background:radial-gradient(circle at 96% 0,#8fa5dc22,transparent 45%),linear-gradient(135deg,#142d4c,#25365d 68%,#352e58)}
+#profilePage .dashboard-practice-session-row{padding:9px 0;border-bottom:1px solid #ffffff18}
+#profilePage .dashboard-practice-session-row:last-child{border-bottom:0}
+#profilePage .dashboard-practice-session-track{height:14px}
+@media(max-width:650px){
+  #profilePage #dashboardFlashcardSection .dashboard-flashcard-weak-card{align-items:stretch;flex-direction:column}
+  #profilePage #dashboardFlashcardSection .dashboard-flashcard-review-button{width:100%}
+}
