@@ -3119,11 +3119,11 @@ Lessons and Quiz use one text anchor and size. */
         if (!stillSameAccount()) return;
         await ensureProfileRows();
         if (!stillSameAccount()) return;
-        const dashboardQuery = (query,fallback) => dashboardVisible ? query : Promise.resolve(fallback);
+        const dashboardQuery = (queryFactory,fallback) => dashboardVisible ? queryFactory() : Promise.resolve(fallback);
         const [profileInitialQ,prefsInitialQ,activityInitialQ,quizActivityQ,entitlementQ,limitsQ,lessonPracticeQ,practiceAttemptsQ,lessonProgressQ,dailyPracticeInitialQ,savedWordsQ,dailyActivityCountQ,collectionItemsQ,allowanceUsageQ,personalTestQ,quizHistoryQ,quizAvailabilityQ,flashcardAllowanceQ,flashcardDataQ,gamesRecentQ] = await Promise.all([
           supabaseClient.from("profiles").select("display_name,avatar_icon").eq("user_id",accountIdAtStart).maybeSingle(),
           supabaseClient.from("user_preferences").select("learning_language,translation_language,timezone,allowance_timezone,allowance_timezone_until").eq("user_id",accountIdAtStart).maybeSingle(),
-          dashboardQuery(supabaseClient.from("learning_activity_log").select("activity_type,event_type,language_code,created_at",{count:"exact"})
+          dashboardQuery(()=>supabaseClient.from("learning_activity_log").select("activity_type,event_type,language_code,created_at",{count:"exact"})
             .eq("user_id",accountIdAtStart).eq("event_type","completed")
             .order("created_at",{ascending:false}).limit(1000),{data:[],error:null,count:0}),
           dashboardQuery(supabaseClient.from("learning_activity_log").select("language_code,created_at",{count:"exact"})
@@ -3143,8 +3143,8 @@ Lessons and Quiz use one text anchor and size. */
           dashboardQuery(supabaseClient.rpc("get_my_quiz_history",{p_limit:100}),{data:[],error:null}),
           dashboardQuery(supabaseClient.rpc("get_my_quiz_availability"),{data:null,error:null}),
           dashboardQuery(supabaseClient.rpc("get_my_flashcard_allowance"),{data:null,error:null}),
-          dashboardQuery(Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error})),{data:null,error:null}),
-          dashboardQuery(Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:50})).catch(error=>({data:{items:[]},error})),{data:{items:[]},error:null})
+          dashboardQuery(()=>Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error})),{data:null,error:null}),
+          dashboardQuery(()=>Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:50})).catch(error=>({data:{items:[]},error})),{data:{items:[]},error:null})
         ]);
         if (!stillSameAccount()) return;
         let profileQ=profileInitialQ;
