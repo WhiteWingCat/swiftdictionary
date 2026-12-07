@@ -36,10 +36,10 @@ jobs:
           preview="https://u3-4-development.swiftdictionary.pages.dev"
           d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
           curl -fsSL "$preview/?ui-polish=$GITHUB_SHA" -o "$d/index.html"
-          grep -q 'ui-polish.css?v=3.4.0-p2' "$d/index.html"
-          curl -fsSL "$preview/ui-polish.css?v=3.4.0-p2&verify=$GITHUB_SHA" -o "$d/ui-polish.css"
+          grep -q 'ui-polish.css?v=3.4.0-p3' "$d/index.html"
+          curl -fsSL "$preview/ui-polish.css?v=3.4.0-p3&verify=$GITHUB_SHA" -o "$d/ui-polish.css"
           grep -q '#globalCourseControls' "$d/ui-polish.css"
-          for p in premium-plan.html feedback.html terms.html data-sources.html; do curl -fsSL "$preview/$p?verify=$GITHUB_SHA" -o "$d/$p"; grep -q 'ui-polish.css?v=3.4.0-p2' "$d/$p"; done
+          for p in premium-plan.html feedback.html terms.html data-sources.html; do curl -fsSL "$preview/$p?verify=$GITHUB_SHA" -o "$d/$p"; grep -q 'ui-polish.css?v=3.4.0-p3' "$d/$p"; done
       - name: Verify actual Cloudflare Pages rendering in Chromium
         env:
           CI: "true"

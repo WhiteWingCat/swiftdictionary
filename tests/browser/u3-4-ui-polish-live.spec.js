@@ -16,7 +16,7 @@ async function openLiveApp(page){
 const bg=async(locator)=>locator.evaluate(e=>getComputedStyle(e).backgroundImage);
 test("LIVE preview: selectors, Account, Preferences, loading, About, What's New and notifications",async({page})=>{
  await openLiveApp(page);
- const cssLink=page.locator('link[href*="ui-polish.css?v=3.4.0-p2"]');await expect(cssLink).toHaveCount(1);
+ const cssLink=page.locator('link[href*="ui-polish.css?v=3.4.0-p3"]');await expect(cssLink).toHaveCount(1);
  const course=page.locator('#globalCourseControls [data-control-for="courseSelect"] .sd-language-trigger');await course.click();
  const courseList=page.locator("#courseSelectOptions");await expect(courseList).toBeVisible();expect(await bg(courseList)).toContain("linear-gradient");
  await page.locator('#courseSelectOptions [data-value="zh"]').click();await expect(course).toContainText("简体中文");
@@ -24,6 +24,7 @@ test("LIVE preview: selectors, Account, Preferences, loading, About, What's New 
  const parent=page.locator("#globalCourseControls");expect(await bg(parent)).toContain("linear-gradient");
  const premiumTrigger=page.locator("#premiumPlanOpen");expect(await bg(premiumTrigger)).toContain("linear-gradient");
  await page.locator("#accountButton").click();const menu=page.locator("#accountMenu");await expect(menu).toBeVisible();expect(await bg(menu)).toContain("linear-gradient");
+ await page.locator("#menuSignIn").click();const accountDialog=page.locator("#accountDialog");await expect(accountDialog).toHaveClass(/open/);expect(await bg(accountDialog.locator(".modal"))).toContain("linear-gradient");expect(await bg(accountDialog.locator("#googleSignIn"))).toContain("linear-gradient");expect(await bg(accountDialog.locator(".account-status"))).toContain("linear-gradient");await page.locator("#accountClose").click();await expect(accountDialog).not.toHaveClass(/open/);await page.locator("#accountButton").click();
  // The live preview is deliberately signed out. Reveal only the existing Preferences panel in this isolated visual test; do not simulate sign-in or invoke any account action.
  await page.locator("#preferencesPage").evaluate(e=>e.hidden=false);await expect(page.locator("#preferencesPage")).toBeVisible();
  const card=page.locator("#preferencesPage .profile-card").first();expect(await bg(card)).toContain("linear-gradient");

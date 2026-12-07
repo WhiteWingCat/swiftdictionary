@@ -110,3 +110,21 @@ body #swiftDictionaryToast[data-kind=warning]{border-color:#8a7443!important;bac
 #accountMenu{border-color:var(--border-strong);background:var(--sd-polish-surface);box-shadow:0 20px 48px #0009,inset 0 1px #ffffff0b}
 #accountMenu .avatar-choice{border-color:var(--border-strong);background:var(--sd-polish-raised);color:var(--text)}
 #accountMenu .avatar-choice[aria-pressed=true]{border-color:#91acd5;background:linear-gradient(145deg,#405f89,#293f60)}
+
+/* U3.4 p3: the Account sign-in dialog and legacy Premium information dialog use the same global panel system. */
+body #accountDialog.modal-backdrop,body #premiumPlanDialog.modal-backdrop{background:#070b12d9;backdrop-filter:blur(12px) saturate(.84);-webkit-backdrop-filter:blur(12px) saturate(.84)}
+#accountDialog .modal,#premiumPlanDialog .premium-plan-modal{border:1px solid var(--border-strong);background:var(--sd-polish-surface);color:var(--text);box-shadow:0 28px 90px #000b,inset 0 1px #ffffff0d}
+#accountDialog .modal h2,#premiumPlanDialog .premium-plan-modal h2{color:var(--text)}
+#accountDialog .modal p,#premiumPlanDialog .premium-plan-modal p{color:#c7d2e3;line-height:1.65}
+#accountDialog .modal .icon-button,#premiumPlanDialog .premium-plan-modal .icon-button{border:1px solid var(--border-strong);background:var(--sd-polish-raised);color:var(--text);box-shadow:0 3px 0 #101824,0 6px 12px #0004}
+#accountDialog #googleSignIn,#premiumPlanDialog .premium-plan-actions .primary-button{border:1px solid #91acd5;background:linear-gradient(145deg,#405f89,#293f60);color:#fff;box-shadow:0 4px 0 #17243a,0 8px 16px #0005}
+#accountDialog #signOutButton,#premiumPlanDialog .premium-plan-actions .secondary-button{border:1px solid var(--border-strong);background:var(--sd-polish-raised);color:var(--text);box-shadow:0 3px 0 #101824,0 6px 12px #0004}
+#accountDialog .account-status,#accountDialog .tip{border:1px solid var(--border-strong);border-radius:12px;background:var(--sd-polish-raised);color:#c7d2e3;padding:12px 14px}
+#premiumPlanDialog .premium-plan-header{border-bottom:1px solid var(--border)}
+#premiumPlanDialog .premium-plan-card{border:1px solid var(--border-strong);border-radius:14px;background:var(--sd-polish-raised);color:var(--text);box-shadow:0 8px 22px #0003,inset 0 1px #ffffff08}
+#premiumPlanDialog .premium-plan-card h3{color:var(--text)}
+#premiumPlanDialog .premium-plan-card p,#premiumPlanDialog .premium-plan-card li{color:#c7d2e3}
+#premiumPlanDialog .premium-plan-note{border:1px solid #806b45;border-radius:12px;background:linear-gradient(145deg,#3c3425,#29251f);color:#eadfca;padding:13px 15px}
+#premiumPlanDialog .premium-plan-note strong{color:#fff0ce}
+#premiumPlanDialog .premium-plan-actions{border-top:1px solid var(--border);padding-top:14px}
+#accountDialog :focus-visible,#premiumPlanDialog :focus-visible{outline:3px solid #b7caff;outline-offset:3px}
