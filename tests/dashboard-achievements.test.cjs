@@ -137,6 +137,26 @@ test("bounded histories never turn missing older achievements into locked zeroes
   }
 });
 
+test("Dashboard chart date buckets follow the selected translation language",()=>{
+  const zh=dashboard.aggregateActivity([],{course:"all",range:"30",timezone:"UTC",lang:"zh"});
+  const ms=dashboard.aggregateActivity([],{course:"all",range:"30",timezone:"UTC",lang:"ms"});
+  assert.ok(zh.buckets.some(bucket=>bucket.label.includes("月")));
+  assert.ok(!zh.buckets.some(bucket=>/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/.test(bucket.label)));
+  assert.ok(!ms.buckets.some(bucket=>/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/.test(bucket.label)));
+});
+
+test("Dashboard course analytics localizes its table and bounded-history note",()=>{
+  const host={innerHTML:""};
+  dashboard.renderAnalytics(host,{
+    translationLanguage:"zh",timezone:"UTC",lessonRows:[],
+    quizActivityRows:[{language_code:"zh",created_at:new Date().toISOString()}],
+    quizActivityTotal:1001,lessonAvailable:true,quizActivityAvailable:true
+  },{course:"all",range:"all"});
+  assert.ok(host.innerHTML.includes("课程"));
+  assert.ok(host.innerHTML.includes("测验"));
+  assert.ok(host.innerHTML.includes("最近 1 条已完成测验活动记录"));
+});
+
 test("course/date chart aggregation excludes other courses and out-of-range activity",()=>{
   const now=new Date(),within=new Date(now.getTime()-2*86400000).toISOString(),outside=new Date(now.getTime()-40*86400000).toISOString();
   const rows=[
