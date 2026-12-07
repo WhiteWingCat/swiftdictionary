@@ -110,7 +110,46 @@ jobs:
               -o "$d/check-runs.json"
             preview="$(jq -r '[.check_runs[] | select((.name | ascii_downcase | contains("cloudflare")) and (.output.summary // "" | length > 0)) | .output.summary] | join("\\n")' "$d/check-runs.json" \
               | grep -Eo 'https://[a-z0-9-]+[.]swiftdictionary[.]pages[.]dev' \
-              | grep -vE 'u3-4-development|swiftdictionary-testing|swiftdictionary[.]pages[.]dev' \
+              | grep -vE '^https://(u3-4-development|swiftdictionary-testing|swiftdictionary)[.]pages[.]dev              | head -n 1 || true)"
+            if [ -n "$preview" ] \
+              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
+              && grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html" \
+              && grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html" \
+              && grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html" \
+              && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' "$d/index.html" \
+              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js" \
+              && grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js" \
+              && grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js" \
+              && grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"; then
+              ready=true
+              echo "Candidate immutable preview $preview serves the expected revision assets for $GITHUB_SHA (attempt $attempt)"
+              echo "SWIFT_PHASE6_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              break
+            fi
+            echo "Waiting for this commit's immutable Cloudflare Pages preview (attempt $attempt/30)"
+            sleep 10
+          done
+          if [ "$ready" != true ]; then
+            echo "Could not resolve or verify the immutable Pages preview for $GITHUB_SHA"
+            exit 1
+          fi
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/games.js?v=3.3.0-p68&verify=$GITHUB_SHA" -o "$d/games.js"
+          grep -q 'formatRecentTimestamp' "$d/games.js"
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
+          grep -q 'u3-4-development.swiftdictionary.pages.dev' "$d/mock-testing.js"
+      - name: Render and inspect responsive mobile/tablet/desktop layouts
+        env:
+          CI: "true"
+          SWIFT_PHASE6_BASELINE_URL: https://swiftdictionary.pages.dev
+        run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
+      - name: Preserve rendered screenshots and performance measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-4-phase6-mobile-performance-${{ github.sha }}
+          path: test-results/
+          if-no-files-found: warn
+ \
               | head -n 1 || true)"
             if [ -n "$preview" ] \
               && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
