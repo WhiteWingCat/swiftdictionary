@@ -93,57 +93,39 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
-      - name: Verify the candidate Pages preview serves the tested revision assets
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Serve the exact checked-out candidate commit locally
         run: |
           set -euo pipefail
-          d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
-          preview=""
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
+          echo $! >/tmp/swift-phase6-http.pid
+          candidate=http://127.0.0.1:4173
           ready=false
           for attempt in $(seq 1 30); do
-            # Cloudflare's branch alias can lag behind a successful deployment.
-            # Resolve this commit's immutable Pages preview from its check-run summary.
-            curl --connect-timeout 10 --max-time 20 -fsSL \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $GITHUB_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
-              -o "$d/check-runs.json"
-            preview="$(jq -r '[.check_runs[] | [.name, (.details_url // ""), (.output.title // ""), (.output.summary // ""), (.html_url // "")] | join(" ")] | join(" ")' "$d/check-runs.json" \
-              | grep -Eo 'https://[a-z0-9-]+[.]swiftdictionary[.]pages[.]dev' \
-              | grep -vE '^https://(u3-4-development|swiftdictionary-testing|swiftdictionary)[.]pages[.]dev$' \
-              | head -n 1 || true)"
-            if [ -z "$preview" ] && [ "$attempt" -eq 1 ]; then
-              echo "Cloudflare check-run metadata available for this commit:"
-              jq -r '.check_runs[] | select((.name | ascii_downcase | contains("cloudflare"))) | [.name, (.details_url // ""), (.output.title // ""), (.output.summary // "")] | @tsv' "$d/check-runs.json" || true
-            fi
-            if [ -n "$preview" ] \
-              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
-              && grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html" \
-              && grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html" \
-              && grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html" \
-              && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' "$d/index.html" \
-              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js" \
-              && grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js" \
-              && grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js" \
-              && grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"; then
+            if curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-index.html \
+              && grep -q 'ui-polish.css?v=3.4.0-p9' /tmp/swift-phase6-index.html \
+              && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-index.html \
+              && grep -q 'mock-testing.js?v=2.8.0-r4' /tmp/swift-phase6-index.html \
+              && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' /tmp/swift-phase6-index.html \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/js/core/feature-loader.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-loader.js \
+              && grep -q 'dashboard.js?v=3.4.0-p8' /tmp/swift-phase6-loader.js \
+              && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-loader.js \
+              && grep -q 'flashcards.js?v=3.2.1-p57' /tmp/swift-phase6-loader.js \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/games.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-games.js \
+              && grep -q 'formatRecentTimestamp' /tmp/swift-phase6-games.js \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/mock-testing.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-mock.js \
+              && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-mock.js; then
               ready=true
-              echo "Candidate immutable preview $preview serves the expected revision assets for $GITHUB_SHA (attempt $attempt)"
-              echo "SWIFT_PHASE6_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              echo "Local candidate server serves the exact checked-out commit $GITHUB_SHA (attempt $attempt)"
+              echo "SWIFT_PHASE6_CANDIDATE_URL=$candidate" >> "$GITHUB_ENV"
               break
             fi
-            echo "Waiting for this commit's immutable Cloudflare Pages preview (attempt $attempt/30)"
-            sleep 10
+            sleep 2
           done
           if [ "$ready" != true ]; then
-            echo "Could not resolve or verify the immutable Pages preview for $GITHUB_SHA"
+            cat /tmp/swift-phase6-http.log || true
+            echo "Local candidate failed exact-revision asset verification"
             exit 1
           fi
-          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/games.js?v=3.3.0-p68&verify=$GITHUB_SHA" -o "$d/games.js"
-          grep -q 'formatRecentTimestamp' "$d/games.js"
-          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
-          grep -q 'u3-4-development.swiftdictionary.pages.dev' "$d/mock-testing.js"
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
           CI: "true"
