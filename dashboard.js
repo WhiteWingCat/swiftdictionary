@@ -144,7 +144,7 @@
   function renderBarChart(host,rows,filters,data){
     if(!host)return;
     rows=Array.isArray(rows)?rows:[];filters=filters||{};data=data||{};
-    const lang=data.translationLanguage||"en",copy=UI[lang]||UI.en,activity=aggregateActivity(rows,{...filters,lang}),max=Math.max(1,...activity.buckets.map(b=>b.count));
+    const lang=data.translationLanguage||"en",copy=UI[lang]||UI.en,activity=aggregateActivity(rows,{...filters,lang,timezone:data.timezone}),max=Math.max(1,...activity.buckets.map(b=>b.count));
     if(!activity.filtered.length){
       const uncertain=n(data.activityTotal)>rows.length&&filters.course!=="all";
       host.innerHTML='<p class="dashboard-chart-empty">'+esc(uncertain?copy.sampleEmptyCourse:copy.noActivity)+'</p>'+(uncertain?'<p class="dashboard-data-note">'+esc(text(lang,"sample",{shown:rows.length,total:n(data.activityTotal)}))+'</p>':'<p class="dashboard-chart-summary">'+esc(copy.progressSummary.replace("{count}","0"))+'</p>');
