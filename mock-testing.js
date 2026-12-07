@@ -19,7 +19,8 @@
   const SELECTION_GENERATION_KEY = STORAGE_PREFIX + "selection-generation";
   const host = String(location.hostname || "").toLowerCase();
   const requested = new URLSearchParams(location.search).get(ACTIVATION_PARAM) === "1";
-  if (!requested || !PREVIEW_HOSTS.has(host) || host === "swiftdictionary-testing.pages.dev") return;
+  const isImmutablePagesPreview = /^[a-f0-9]{8}\.swiftdictionary\.pages\.dev$/.test(host);
+  if (!requested || (!PREVIEW_HOSTS.has(host) && !isImmutablePagesPreview) || host === "swiftdictionary-testing.pages.dev") return;
 
   const nativeGet = Storage.prototype.getItem;
   const nativeSet = Storage.prototype.setItem;
