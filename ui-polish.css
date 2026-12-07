@@ -72,3 +72,8 @@ body.sd-premium-page .premium-page{background:transparent}
 .sd-feedback-page .status{color:#cbd7e8}
 @media(max-width:600px){.sd-feedback-page .actions{display:grid;grid-template-columns:1fr}.sd-feedback-page .actions button{width:100%}.sd-standalone-page main{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.sd-standalone-page *,.swift-about-dialog,.swift-release-dialog{animation:none!important;transition:none!important}}
+
+/* Keep long attribution strings and licence identifiers inside narrow standalone layouts. */
+.sd-standalone-page main,.sd-standalone-page .wrap,.sd-standalone-page section{min-width:0;max-width:100%}
+.sd-standalone-page p,.sd-standalone-page li,.sd-standalone-page code,.sd-standalone-page pre,.sd-standalone-page .license{overflow-wrap:anywhere;word-break:break-word}
+.sd-standalone-page pre,.sd-standalone-page .license{white-space:pre-wrap}
