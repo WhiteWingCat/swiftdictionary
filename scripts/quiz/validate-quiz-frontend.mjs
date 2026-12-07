@@ -33,6 +33,15 @@ for (const selector of [
     throw new Error("Required Quiz/Dashboard styling must remain inside the main stylesheet: " + selector);
   }
 }
+for (const selector of [".quiz-difficulty-picker", ".quiz-difficulty-tab", ".quiz-difficulty-detail-heading"]) {
+  if (!pageCss.includes(selector)) throw new Error("Phase 4 Quiz difficulty navigation styling is missing: " + selector);
+}
+if (!quiz.includes("data-quiz-select") || !quiz.includes("quizPageState.selectedDifficulty")) {
+  throw new Error("Phase 4 Quiz single-panel difficulty selection is incomplete.");
+}
+if (!pageCss.includes("linear-gradient(120deg,#315e91 0%,#5d4b88 58%,#963f83 100%)")) {
+  throw new Error("Phase 4 Quiz blue-to-magenta selected-difficulty palette is missing.");
+}
 if (!flashcards.includes(":is(#flashcardsPage,.games-flashcards-dialog) .flash-mode[data-mode=translation]{background:#bd762e")) {
   throw new Error("Translation Recall must retain its orange visual treatment.");
 }
