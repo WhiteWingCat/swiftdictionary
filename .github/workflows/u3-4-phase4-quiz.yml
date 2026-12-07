@@ -6,6 +6,11 @@ on:
     paths:
       - "index.html"
       - "quiz.js"
+      - "quiz-ui.css"
+      - "games.js"
+      - "permanent-lesson-confirmation.js"
+      - "js/core/feature-loader.js"
+      - "build.sh"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
       - "scripts/quiz/validate-quiz-frontend.mjs"
@@ -44,7 +49,7 @@ jobs:
           deployed=0
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --location --max-time 15 "$preview/?quiz-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
-              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
+              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p74' "$temp_dir/index.html" && ! grep -q 'id="quizRefresh"' "$temp_dir/index.html" && ! grep -q 'id="flashcardsHeading"' "$temp_dir/index.html"; then
                 deployed=1
                 break
               fi
@@ -53,11 +58,16 @@ jobs:
             sleep 10
           done
           test "$deployed" -eq 1
-          curl --fail --silent --show-error --location "$preview/quiz.js?v=3.2.1-p4" -o "$temp_dir/quiz.js"
+          curl --fail --silent --show-error --location "$preview/quiz.js?v=3.4.0-p5" -o "$temp_dir/quiz.js"
+          curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p1" -o "$temp_dir/quiz-ui.css"
           grep -q 'data-quiz-select' "$temp_dir/quiz.js"
           grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
-          grep -q '.quiz-difficulty-picker' "$temp_dir/index.html"
-          echo "Cloudflare Pages branch preview serves the updated Quiz heading, runtime and difficulty navigation."
+          grep -q '.quiz-difficulty-picker' "$temp_dir/quiz-ui.css"
+          grep -q '.quiz-history-entry' "$temp_dir/quiz-ui.css"
+          grep -q 'quizRenderActiveSession' "$temp_dir/quiz.js"
+          grep -q 'quiz-history-review-button' "$temp_dir/quiz.js"
+          grep -q 'quizPageHeading' <(curl --fail --silent --show-error --location "$preview/games.js?v=3.3.0-p67")
+          echo "Cloudflare Pages branch preview serves the Quiz UI stylesheet/runtime, removed Refresh control, redesigned history/resume surfaces and single Games heading."
       - name: Install focused browser dependencies
         run: |
           npm init -y
