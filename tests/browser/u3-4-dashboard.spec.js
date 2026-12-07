@@ -13,8 +13,7 @@ if(appStylesStart<0||appStylesEnd<8||profileStart<0||profileEnd<=profileStart)th
 const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
 const profileMarkup=indexHtml.slice(profileStart,profileEnd)
   .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
-  .replace('<div id="profileContent" hidden>','<div id="profileContent">')
-  .replace(/(<section id="dashboardTab[^"]+"[^>]*?) hidden/g,"$1");
+  .replace('<div id="profileContent" hidden>','<div id="profileContent">');
 const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p77";
 
 async function loadDashboard(page,width=1280){
@@ -48,6 +47,13 @@ async function loadDashboard(page,width=1280){
   });
 }
 
+async function showDashboardTab(page,name){
+  await page.evaluate(name=>{
+    const active=document.getElementById("dashboardTab"+name[0].toUpperCase()+name.slice(1));
+    document.querySelectorAll("#profileContent .dashboard-tab-panel").forEach(panel=>{panel.hidden=panel!==active;});
+  },name);
+}
+
 test("Dashboard removes summary cards and renders the accessible progress chart",async({page})=>{
   await loadDashboard(page);
   await expect(page.locator(".dashboard-progress-bar-column")).toHaveCount(12);
@@ -70,8 +76,10 @@ test("Dashboard presents all course-specific achievement variants as individual 
 
 test("Dashboard course and date filters update progress and Lessons/Quiz analytics",async({page})=>{
   await loadDashboard(page);
+  await showDashboardTab(page,"progress");
   await page.locator('[data-dashboard-progress-filter][data-filter-group="course"][data-filter-value="en"]').click();
   await expect(page.locator("#dashboardLearningProgress .dashboard-chart-summary")).toContainText("1 completed learning activities");
+  await showDashboardTab(page,"analytics");
   await page.locator('[data-dashboard-analytics-filter][data-filter-group="course"][data-filter-value="zh"]').click();
   const table=page.locator("#dashboardLessonsQuizAnalytics table");
   await expect(table.locator("tbody tr")).toHaveCount(1);
@@ -129,20 +137,14 @@ test("truncated analytics samples show lower bounds or unavailable, never false 
 test("Dashboard layout remains within the mobile viewport",async({page})=>{
   await loadDashboard(page,390);
   await page.setViewportSize({width:390,height:844});
-  const metrics=await page.evaluate(()=>({
-    width:innerWidth,scroll:document.documentElement.scrollWidth,
-    cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns,
-    offenders:[...document.querySelectorAll("#profilePage *")].map(node=>{
-      const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
-      return {tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,overflowX:style.overflowX};
-    }).filter(item=>item.right>innerWidth+1||item.left< -1||item.scrollWidth>item.clientWidth+2).sort((a,b)=>b.right-a.right).slice(0,18)
-  }));
-  expect(metrics.scroll,JSON.stringify(metrics.offenders)).toBeLessThanOrEqual(metrics.width);
+  const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns}));
+  expect(metrics.scroll).toBeLessThanOrEqual(metrics.width);
   expect(metrics.cards.split(" ").length).toBe(1);
 });
 
 test("achievement cards omit visible status labels while preserving the achievement filters",async({page})=>{
   await loadDashboard(page);
+  await showDashboardTab(page,"achievements");
   await expect(page.locator(".dashboard-achievement-status")).toHaveCount(0);
   await expect(page.locator(".dashboard-achievement-card")).toHaveCount(30);
   await page.locator('[data-dashboard-achievement-filter][data-filter-value="unlocked"]').click();
@@ -151,6 +153,7 @@ test("achievement cards omit visible status labels while preserving the achievem
 
 test("Flashcards and EducationTile analytics charts respond to course filters",async({page})=>{
   await loadDashboard(page);
+  await showDashboardTab(page,"analytics");
   await expect(page.locator("#dashboardFlashcardTrend .dashboard-mini-bar-column")).toHaveCount(2);
   await expect(page.locator("#dashboardEducationTileTrend .dashboard-mini-bar-column")).toHaveCount(2);
   await page.locator('[data-dashboard-flashcard-filter][data-filter-group="course"][data-filter-value="en"]').click();
@@ -171,6 +174,7 @@ test("Flashcards and EducationTile analytics charts respond to course filters",a
 
 test("Practice Insights renders topic accuracy bars and a meaningful trend",async({page})=>{
   await loadDashboard(page);
+  await showDashboardTab(page,"progress");
   await expect(page.locator("#dashboardPracticeTopicChart .dashboard-practice-topic-row")).toHaveCount(1);
   await expect(page.locator("#dashboardPracticeSummary")).toContainText("improving");
 });
