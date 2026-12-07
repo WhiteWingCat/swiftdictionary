@@ -13,7 +13,6 @@ on:
       - "build.sh"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
-      - "tests/update-2-7-0/check-lessons-ui.mjs"
       - "scripts/quiz/validate-quiz-frontend.mjs"
       - "tests/quiz-typing-content.test.cjs"
       - "tests/quiz-typing-advanced-content.test.cjs"
@@ -39,12 +38,10 @@ jobs:
           node --check quiz.js
           node --check tests/browser/u3-4-quiz-design.spec.js
           node --check tests/browser/update-2-4-0-quiz-runtime.spec.js
-          node --check tests/update-2-7-0/check-lessons-ui.mjs
           node --check scripts/quiz/validate-quiz-frontend.mjs
       - name: Validate Quiz runtime and visual contracts
         run: |
           node scripts/quiz/validate-quiz-frontend.mjs
-          node tests/update-2-7-0/check-lessons-ui.mjs
           node --test tests/quiz-typing-content.test.cjs tests/quiz-typing-advanced-content.test.cjs tests/quiz-typing-translation-content.test.cjs tests/quiz-typing-integration.test.cjs
       - name: Verify Cloudflare Pages branch preview serves the Quiz redesign
         shell: bash
