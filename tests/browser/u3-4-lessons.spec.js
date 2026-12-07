@@ -376,7 +376,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   expect(drawerActionStyles.headerBackground).toBe("none");
   expect(drawerActionStyles.headerPosition).toBe("static");
   expect(drawerActionStyles.footerDisplay).toBe("flex");
-  expect(drawerActionStyles.footerGap).toBe("14px");
+  expect(drawerActionStyles.footerGap).toBe("16px");
   const drawerGradients=await page.evaluate(()=>{
     const reader=document.getElementById("dailyActivityReader");
     const old=reader.innerHTML;
