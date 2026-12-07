@@ -67,6 +67,7 @@ test("Dashboard course and date filters update progress and Lessons/Quiz analyti
   const table=page.locator("#dashboardLessonsQuizAnalytics table");
   await expect(table.locator("tbody tr")).toHaveCount(1);
   await expect(table.locator("tbody tr")).toContainText("简体中文");
+  await expect(table.locator("tbody tr td:nth-child(3)")).toHaveText("1");
 });
 
 test("late Endless review results cannot update a newly loaded account state",async({page})=>{
@@ -91,6 +92,27 @@ test("late Endless review results cannot update a newly loaded account state",as
   await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
   await page.evaluate(()=>window.resolveOldEndless());
   await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
+});
+
+test("truncated analytics samples show lower bounds or unavailable, never false zeroes",async({page})=>{
+  await loadDashboard(page);
+  await page.evaluate(()=>{
+    const now=new Date().toISOString();
+    window.SwiftDictionaryDashboard.render({
+      translationLanguage:"en",timezone:"UTC",activityRows:[],activityTotal:1500,
+      lessonRows:Array.from({length:500},(_,i)=>({learning_language:"en",lesson_id:"lesson-"+i,difficulty:"beginner",completed_at:now})),
+      quizRows:[],quizActivityRows:Array.from({length:1000},(_,i)=>({language_code:"en",created_at:now})),
+      quizActivityTotal:1200,quizActivityAvailable:true,quizAvailable:true,lessonAvailable:true,
+      savedWords:[],savedWordsAvailable:true,collectionItemCount:0,collectionsAvailable:true,
+      dailyCount:0,dailyAvailable:true,flashcardRows:[],flashcardsAvailable:true,gameRows:[],gamesAvailable:true,
+      practice:{sessions:0,correct:0,questions:0,accuracy:0,topics:0,retries:0}
+    });
+  });
+  const rows=page.locator("#dashboardLessonsQuizAnalytics tbody tr");
+  await expect(rows.filter({hasText:"English"}).locator("td:nth-child(2)")).toHaveText("≥500");
+  await expect(rows.filter({hasText:"English"}).locator("td:nth-child(3)")).toHaveText("≥1000");
+  await expect(rows.filter({hasText:"简体中文"}).locator("td:nth-child(2)")).toHaveText("—");
+  await expect(rows.filter({hasText:"简体中文"}).locator("td:nth-child(3)")).toHaveText("—");
 });
 
 test("Dashboard layout remains within the mobile viewport",async({page})=>{
