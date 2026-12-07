@@ -6,6 +6,13 @@ async function chooseDictionaryOption(page,id,label){
   await trigger.click();
   const listbox=page.locator(`#${id}Options`);
   await expect(listbox).toBeVisible();
+  const dropdownGeometry=await listbox.evaluate(node=>{const r=node.getBoundingClientRect();return {position:getComputedStyle(node).position,zIndex:Number(getComputedStyle(node).zIndex),top:r.top,bottom:r.bottom,left:r.left,right:r.right,viewportWidth:innerWidth,viewportHeight:innerHeight};});
+  expect(dropdownGeometry.position).toBe("fixed");
+  expect(dropdownGeometry.zIndex).toBeGreaterThan(1200);
+  expect(dropdownGeometry.top).toBeGreaterThanOrEqual(0);
+  expect(dropdownGeometry.bottom).toBeLessThanOrEqual(dropdownGeometry.viewportHeight);
+  expect(dropdownGeometry.left).toBeGreaterThanOrEqual(0);
+  expect(dropdownGeometry.right).toBeLessThanOrEqual(dropdownGeometry.viewportWidth);
   await listbox.getByRole("option",{name:label,exact:true}).click();
   const expected=await page.locator(`#${id}`).evaluate(select=>select.value==="all"&&select.dataset.placeholder?select.dataset.placeholder:select.selectedOptions[0]?.textContent?.trim());
   await expect(trigger.locator(".sd-language-value")).toHaveText(expected);
