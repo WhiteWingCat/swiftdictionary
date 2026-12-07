@@ -13,7 +13,8 @@ if(appStylesStart<0||appStylesEnd<8||profileStart<0||profileEnd<=profileStart)th
 const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
 const profileMarkup=indexHtml.slice(profileStart,profileEnd)
   .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
-  .replace('<div id="profileContent" hidden>','<div id="profileContent">');
+  .replace('<div id="profileContent" hidden>','<div id="profileContent">')
+  .replace(/(<section id="dashboardTab[^"]+"[^>]*?) hidden/g,"$1");
 const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p77";
 
 async function loadDashboard(page,width=1280){
