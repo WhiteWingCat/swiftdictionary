@@ -321,3 +321,97 @@
 }
 
 /* U3.4 Dashboard visual cache revision p6: mobile grid containment. */
+
+
+/* U3.4 Phase 5 owner follow-up: Dashboard visual reconstruction p7. */
+#profilePage .dashboard-tab[data-dashboard-tab=achievements]{background:linear-gradient(120deg,#303a50,#292d43);border-color:#4b5874;color:#aebbd2;filter:saturate(.58) brightness(.78);box-shadow:0 4px 0 #090f1c,0 7px 14px #0003}
+#profilePage .dashboard-tab[data-dashboard-tab=achievements].is-active{background:linear-gradient(120deg,#8b5baa,#bd5b9d);border-color:#d39bd1;color:#fff;filter:none;box-shadow:0 2px 0 #0004,0 8px 18px #0004}
+#profilePage .dashboard-tab[data-dashboard-tab=achievements] .dashboard-tab-icon{background:#ffffff16;font-weight:950;font-size:1.2rem}
+
+/* Favorite Words: rebuild the legacy compact word grid as Dashboard tiles. */
+#profilePage #dashboardTabFavourites>.profile-card{margin:0;padding:clamp(18px,2.8vw,28px);border:1px solid #657da5;border-radius:19px;background:radial-gradient(circle at 92% 0,#d28bd522,transparent 38%),linear-gradient(145deg,#1d3858,#253553 58%,#3c2c50);color:#f4f6ff;box-shadow:0 13px 30px #0004,inset 0 1px #ffffff18}
+#profilePage #dashboardTabFavourites>.profile-card h3{color:#fff;text-shadow:0 2px 5px #0005}
+#profilePage #dashboardTabFavourites>.profile-card>.muted-note{color:#d0d9ec}
+#profilePage #dashboardTabFavourites details{margin-top:12px;border:1px solid #657da5;border-radius:14px;background:linear-gradient(135deg,#172b46,#222e4c 65%,#332b4b);overflow:hidden}
+#profilePage #dashboardTabFavourites details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 15px;color:#f5f3ff;font-weight:850;cursor:pointer;list-style:none}
+#profilePage #dashboardTabFavourites details>summary::-webkit-details-marker{display:none}
+#profilePage #dashboardTabFavourites details>summary::after{content:"＋";color:#e7b9e5;font-size:1.1rem}
+#profilePage #dashboardTabFavourites details[open]>summary::after{content:"−"}
+#profilePage #dashboardTabFavourites .favorite-word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:10px;padding:14px;margin:0;min-width:0}
+#profilePage #dashboardTabFavourites .favorite-word-grid .word-card{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;min-height:58px;padding:12px 14px;border:1px solid #7085aa;border-radius:13px;background:linear-gradient(135deg,#294b70,#39416a 65%,#55385f);color:#fff;box-shadow:0 4px 0 #101a2b,0 8px 15px #0003;text-align:left;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+#profilePage #dashboardTabFavourites .favorite-word-grid .word-card:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 6px 0 #101a2b,0 12px 20px #0004}
+#profilePage #dashboardTabFavourites .favorite-word-grid .word-name{min-width:0;overflow-wrap:anywhere;font-weight:850}
+#profilePage #dashboardTabFavourites .favorite-word-grid .saved-mark{color:#f2b9e7;flex:0 0 auto}
+#profilePage #dashboardTabFavourites .favorite-word-grid.character-grid{grid-template-columns:repeat(auto-fill,minmax(72px,88px))}
+#profilePage #dashboardTabFavourites .favorite-word-grid.character-grid .word-card{aspect-ratio:1/1;justify-content:center;text-align:center;font-size:1.35rem}
+
+/* Your Collections is mounted beside Favorite Words by the existing collection feature. */
+#profilePage #swiftFavoriteCollections{margin:16px 0 0!important;padding:clamp(18px,2.8vw,28px)!important;border:1px solid #657da5!important;border-radius:19px!important;background:radial-gradient(circle at 94% 0,#d28bd522,transparent 38%),linear-gradient(145deg,#1d3858,#253553 58%,#3c2c50)!important;color:#f4f6ff!important;box-shadow:0 13px 30px #0004,inset 0 1px #ffffff18!important}
+#profilePage #swiftFavoriteCollections h3{color:#fff;text-shadow:0 2px 5px #0005}
+#profilePage #swiftFavoriteCollections .fc-muted{color:#d0d9ec}
+#profilePage #swiftFavoriteCollections .fc-folder-card{border:1px solid #667da3;border-radius:14px;background:linear-gradient(135deg,#1a304d,#29375a 68%,#3b3154);box-shadow:0 5px 14px #0003}
+#profilePage #swiftFavoriteCollections .fc-folder-toggle{color:#fff}
+#profilePage #swiftFavoriteCollections .fc-folder-caret{color:#e8b8e5}
+#profilePage #swiftFavoriteCollections .fc-folder-count{color:#c5d1e5}
+#profilePage #swiftFavoriteCollections .fc-folder-toggle:hover{background:#ffffff0c}
+#profilePage #swiftFavoriteCollections .fc-expanded-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:9px;padding:12px;border-top:1px solid #ffffff20}
+#profilePage #swiftFavoriteCollections .fc-expanded-grid.character-grid{grid-template-columns:repeat(auto-fill,minmax(72px,88px))}
+#profilePage #swiftFavoriteCollections .fc-word-open{align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:11px 13px;border:1px solid #7085aa;border-radius:12px;background:linear-gradient(135deg,#294b70,#39416a 65%,#55385f);color:#fff;box-shadow:0 4px 0 #101a2b,0 8px 14px #0003}
+#profilePage #swiftFavoriteCollections .fc-expanded-grid.character-grid .fc-word-open{aspect-ratio:1/1;justify-content:center;font-size:1.3rem}
+
+/* Collection create/rename dialog: match the Dashboard gradient surfaces. */
+body:has(#profilePage #swiftFavoriteCollections) .fc-overlay{background:#080d19c9;backdrop-filter:blur(9px)}
+.fc-dialog{border:1px solid #788ab4!important;border-radius:20px!important;background:radial-gradient(circle at 92% 0,#d28bd526,transparent 42%),linear-gradient(145deg,#203a5a,#293451 60%,#44304f)!important;color:#f6f5ff!important;box-shadow:0 25px 80px #0008!important}
+.fc-dialog h2{color:#fff;text-shadow:0 2px 5px #0005}
+.fc-dialog p{color:#d0d9ec!important}
+.fc-dialog label{color:#f0e7f5}
+.fc-dialog input[type=text]{border:1px solid #7589b2!important;border-radius:12px!important;background:#131f32!important;color:#fff!important;box-shadow:inset 0 2px 5px #0004}
+.fc-dialog .fc-primary{border-color:#d19bd2!important;background:linear-gradient(120deg,#8b5baa,#bd5b9d)!important;color:#fff!important;box-shadow:0 4px 0 #25172f,0 9px 18px #0004!important}
+.fc-dialog .fc-button:not(.fc-primary){border-color:#7589b2!important;background:#243650!important;color:#e9eafa!important}
+
+/* Quiz answers to revisit: individual review cards rather than legacy list rows. */
+#profilePage .dashboard-quiz-review-panel{margin-top:18px;padding:clamp(16px,2.4vw,22px);border:1px solid #7887ad;border-radius:17px;background:radial-gradient(circle at 95% 0,#d28bd51f,transparent 40%),linear-gradient(145deg,#192f4c,#252f50 62%,#392b4a);box-shadow:0 12px 26px #0004,inset 0 1px #ffffff18}
+#profilePage .dashboard-quiz-review-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#profilePage .dashboard-quiz-review-heading .eyebrow{margin:0 0 4px;color:#e2b8e1;font-size:.68rem;font-weight:900;letter-spacing:.14em}
+#profilePage .dashboard-quiz-review-heading h4{margin:0;color:#fff;font-size:1.08rem}
+#profilePage .dashboard-quiz-review-heading p:last-child{margin:5px 0 0;color:#cbd6e9;font-size:.88rem}
+#profilePage .dashboard-quiz-review-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #c38bc3;border-radius:12px;background:#a45a9b35;color:#f1c6eb;font-size:1.3rem;font-weight:950}
+#profilePage .practice-quiz-wrong-list{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+#profilePage .practice-quiz-wrong-list>li:not(.muted-note){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;border:1px solid #61799e;border-radius:13px;background:linear-gradient(135deg,#243e5e,#2c3555 68%,#44304e);color:#f4f6ff;box-shadow:0 5px 0 #101827,0 9px 16px #0003}
+#profilePage .practice-quiz-wrong-copy{display:grid;gap:6px;min-width:0}
+#profilePage .practice-quiz-wrong-copy strong{color:#fff;line-height:1.45;text-shadow:0 1px 3px #0005}
+#profilePage .practice-quiz-wrong-copy small{color:#d2b8df;font-size:.78rem;font-weight:750}
+#profilePage .practice-quiz-wrong-list .secondary-button,#profilePage .practice-quiz-wrong-list .practice-review-unavailable{width:auto;max-width:100%;padding:9px 12px;border:1px solid #c18bca;border-radius:11px;background:linear-gradient(120deg,#8053a4,#a74c8e);color:#fff;box-shadow:0 4px 0 #24172f,0 8px 14px #0004;font-weight:800}
+#profilePage .practice-quiz-wrong-list>li.muted-note{padding:12px;color:#cbd6e9}
+
+/* Daily History and Daily Allowance share the Dashboard gradient language. */
+#profilePage .dashboard-history-shell,#profilePage #dashboardTabProgress>.profile-card{margin:0;padding:clamp(18px,2.8vw,28px);border:1px solid #657da5;border-radius:19px;background:radial-gradient(circle at 94% 0,#d28bd522,transparent 38%),linear-gradient(145deg,#1d3858,#253553 58%,#3c2c50);color:#f4f6ff;box-shadow:0 13px 30px #0004,inset 0 1px #ffffff18}
+#profilePage .dashboard-history-shell h3,#profilePage #dashboardTabProgress>.profile-card h3{color:#fff;text-shadow:0 2px 5px #0005}
+#profilePage .dashboard-history-shell .muted-note,#profilePage #dashboardTabProgress>.profile-card .muted-note{color:#d0d9ec}
+#profilePage .dashboard-history-group{padding:15px;border:1px solid #637ba3;border-radius:15px;background:linear-gradient(135deg,#1a304d,#283655 68%,#3a3051);box-shadow:0 7px 18px #0003}
+#profilePage .dashboard-history-group>header{border-color:#ffffff24}
+#profilePage .dashboard-history-group-icon{border:1px solid #8397bb;background:#ffffff12;color:#edc0e9}
+#profilePage .dashboard-history-row,#profilePage .dashboard-history-group .dashboard-history-row{padding:12px;border:1px solid #526b90;border-radius:12px;background:linear-gradient(135deg,#263f60,#303958 72%,#40304f);color:#f4f6ff;box-shadow:0 4px 0 #101827,0 8px 14px #0003}
+#profilePage .dashboard-history-row-main small{color:#c6d2e6}
+#profilePage .dashboard-history-kind{border-color:#7287ad;color:#e7c4e6;background:#ffffff0b}
+#profilePage .dashboard-history-actions .secondary-button{border:1px solid #b78ac4;border-radius:10px;background:linear-gradient(120deg,#704b9a,#9b4b86);color:#fff;box-shadow:0 4px 0 #24172f,0 8px 14px #0004}
+#profilePage .dashboard-allowance-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#profilePage .dashboard-allowance-card{grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:10px;padding:15px;border:1px solid #647ba0;border-radius:14px;background:linear-gradient(135deg,#1a304d,#283655 68%,#3a3051);color:#f4f6ff;box-shadow:0 7px 18px #0003}
+#profilePage .dashboard-allowance-card strong{color:#f4f6ff;line-height:1.45}
+#profilePage .dashboard-allowance-card b{color:#edbce6;font-size:1.05rem}
+#profilePage .dashboard-allowance-card small{color:#c7d2e6}
+#profilePage .dashboard-allowance-progress-track{height:9px;background:#101a2b;border:1px solid #5b7092}
+#profilePage .dashboard-allowance-progress-track span{background:linear-gradient(90deg,#77a9e7,#bd75c5,#e28cb9)}
+#profilePage .dashboard-allowance-card.is-complete{border-color:#80b7a0;background:linear-gradient(135deg,#1c443f,#254e4a 70%,#343e56)}
+#profilePage .dashboard-allowance-card.is-unavailable{filter:saturate(.6);opacity:.76}
+#profilePage .dashboard-achievement-card{position:relative}
+#profilePage .dashboard-achievement-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid #c28fc7;background:#a354a22b;color:#f1c8ec;font-size:1.25rem;font-weight:950}
+@media(max-width:620px){
+  #profilePage .practice-quiz-wrong-list>li:not(.muted-note){grid-template-columns:minmax(0,1fr)}
+  #profilePage .practice-quiz-wrong-list .secondary-button{width:100%}
+  #profilePage #dashboardTabFavourites .favorite-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #profilePage #dashboardTabFavourites .favorite-word-grid.character-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+  #profilePage #swiftFavoriteCollections .fc-expanded-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* U3.4 Dashboard visual cache revision p7: owner follow-up reconstruction. */
