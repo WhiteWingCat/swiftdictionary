@@ -49,7 +49,7 @@ assert(css.includes("--lessons-gradient-deep:linear-gradient(145deg,#1d416f 0%,#
 for(const purple of ["#40325d","#927abf","#514071","#8871b0","#55427f","#684c91","#3d315f","#4c3a70","#584579","#674d8d","#8060a7","#4b396f","#5a477d","#62477f","#59477e","#8563aa","#594579","#574579","#785a9c","#5d4a82"])assert(!css.toLowerCase().includes(purple),"Lessons stylesheet must not retain purple/violet palette stop "+purple);
 
 assert(featureLoader.includes("daily-learning.js?v=3.4.0-p14"));
-assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r3"));
+assert(featureLoader.includes("permanent-lesson-confirmation.js?v=2.8.0-r4"));
 assert(/#lessonsPage #dailyActivityGrid \.daily-activity-cards\s*\{\s*grid-template-columns:minmax\(0,1fr\)!important/.test(css));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-heading{"));
 assert(css.includes("#learningIntroBackdrop[data-learning-intro-page=\"lessons\"] .learning-intro-dialog"));
