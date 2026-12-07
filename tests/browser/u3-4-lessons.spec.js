@@ -138,9 +138,10 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
     };
   });
   expect(mobileActivitySizing.padding).toBe("15px");
-  expect(mobileActivitySizing.radii).toEqual(["0px","13px","13px","13px"]);
+  expect(mobileActivitySizing.radii).toEqual(["16px","16px","16px","16px"]);
   expect(mobileActivitySizing.headingDirection).toBe("row");
   expect(mobileActivitySizing.tabHeight).toBeLessThanOrEqual(46);
+  expect(await topic.evaluate(node=>getComputedStyle(node).borderRadius)).toBe("999px");
   expect(mobileActivitySizing.actionLayout,"Daily Learning must render a Start/Review action for mobile placement checks").not.toBeNull();
   expect(mobileActivitySizing.actionLayout.cardDirection).toBe("column");
   expect(mobileActivitySizing.actionLayout.actionTop).toBeGreaterThanOrEqual(mobileActivitySizing.actionLayout.copyBottom-2);
