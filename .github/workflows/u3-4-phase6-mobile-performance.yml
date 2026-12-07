@@ -99,12 +99,12 @@ jobs:
           d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
           ready=false
           for attempt in $(seq 1 18); do
-            if curl -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
+            if curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
               && grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html" \
               && grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html" \
               && grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html" \
               && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' "$d/index.html" \
-              && curl -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js" \
+              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js" \
               && grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js" \
               && grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js" \
               && grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"; then
@@ -119,9 +119,9 @@ jobs:
             echo "Candidate preview did not publish the expected revision assets"
             exit 1
           fi
-          curl -fsSL "$preview/games.js?v=3.3.0-p68&verify=$GITHUB_SHA" -o "$d/games.js"
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/games.js?v=3.3.0-p68&verify=$GITHUB_SHA" -o "$d/games.js"
           grep -q 'formatRecentTimestamp' "$d/games.js"
-          curl -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
           grep -q 'u3-4-development.swiftdictionary.pages.dev' "$d/mock-testing.js"
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
