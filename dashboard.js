@@ -194,10 +194,10 @@
   }
   const gameFilters={flashcard:{course:"all",range:"90"},educationtile:{course:"all",range:"90"}};
   function gameDate(row){return row.completed_at||row.created_at||row.started_at||row.finished_at||null;}
-  function gameCourse(row){return row.learning_language_code||row.learning_language||row.language_code||"en";}
+  function gameCourse(row){return row.learning_language_code||row.learning_language||row.language_code||row.course||"";}
   function renderGameAnalytics(kind){
     if(!state)return;
-    const isFlash=kind==="flashcard",rows=(isFlash?state.flashcardRows:state.educationTileRows)||[];
+    const isFlash=kind==="flashcard",rows=(isFlash?state.flashcardAnalyticsRows:state.educationTileAnalyticsRows)||[];
     const filters=gameFilters[kind],host=document.getElementById(isFlash?"dashboardFlashcardTrend":"dashboardEducationTileTrend");
     const filtered=rows.filter(row=>(filters.course==="all"||gameCourse(row)===filters.course)&&withinDays(gameDate(row),filters.range==="all"?null:Number(filters.range),state.timezone));
     const attempts=filtered.reduce((sum,row)=>sum+(isFlash?n(row.words_seen):n(row.correct_count??row.rounds)+n(row.incorrect_count)),0);
