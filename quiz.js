@@ -41,6 +41,7 @@
     function quizApplyPageTranslation(){
       const page=quizEl("quizPage");if(!page)return;
       const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
+      const set3=(selector,en,zh,ms)=>{const node=page.querySelector(selector);if(node)node.textContent=quizTypingT(en,zh,ms);};
       set(".learning-banner .eyebrow","Knowledge check","知识测验");
       const sessionLabel=page.querySelector(".quiz-session-label");if(sessionLabel)sessionLabel.textContent=quizT("IN PROGRESS","进行中");
       set("#quizHeading","Quiz","测验");
@@ -52,8 +53,10 @@
       set("#quizSignIn","Sign in","登录");
       const help=page.querySelector('[data-learning-help="quiz"]');
       if(help){help.setAttribute("aria-label",quizT("Quiz introduction and FAQs","测验介绍与常见问题"));help.title=quizT("Introduction and FAQs","介绍与常见问题");}
-      set("#quizActiveCard h2","Continue your Quiz","继续测验");
-      set("#quizResume","Resume Quiz","继续测验");
+      set3("#quizActiveCard .quiz-active-eyebrow","SESSION IN PROGRESS","正在进行","正在进行中");
+      set3("#quizActiveCard h2","Continue your Quiz","继续测验","Teruskan Kuiz anda");
+      set3("#quizActiveDescription","Pick up where you left off. Your saved answers are ready.","从上次中断的位置继续。已保存的答案会保留。","Sambung dari tempat anda berhenti. Jawapan yang disimpan sedia untuk diteruskan.");
+      set3("#quizResume","Continue Quiz","继续测验","Teruskan Kuiz");
       set(".quiz-difficulty-heading h2","Choose a difficulty","选择难度");
       set(".quiz-difficulty-heading > div > p","Each session contains a fixed set of mixed-topic questions.","每次测验包含固定数量的多主题问题。");
       set(".quiz-allowance-card > div > strong","Daily Quiz allowance","每日测验额度");
@@ -65,9 +68,9 @@
       set("#quizAbandon","Abandon Quiz","放弃测验");
       set("#quizResultsHome","← Back to Quiz","← 返回测验");
       const headings=page.querySelectorAll("#quizHome .profile-card h2");
-      if(headings.length>=3)headings[2].textContent=quizT("Quiz history","测验记录");
+      if(headings.length>=3)headings[2].textContent=quizTypingT("Quiz history","测验记录","Sejarah Kuiz");
       const historyIntro=page.querySelector("#quizHistory")?.closest(".profile-card")?.querySelector(".quiz-section-heading p");
-      if(historyIntro)historyIntro.textContent=quizT("Your completed sessions and scores.","查看已完成的测验和成绩。");
+      if(historyIntro)historyIntro.textContent=quizTypingT("Your completed sessions and scores.","查看已完成的测验和成绩。","Lihat sesi yang telah selesai dan markah anda.");
       const allowance=page.querySelector("#quizAllowanceNote");
       if(allowance&&!quizPageState.availability)allowance.textContent=quizT("Allowance resets at midnight in your configured timezone.","每日额度会在你设置的时区午夜重置。");
     }
@@ -92,11 +95,11 @@
       if(!card)return;
       if(!session?.session_id){card.hidden=true;return;}
       card.hidden=false;
-      const difficulty=quizT(quizDifficultyLabels[session.difficulty]||session.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[session.difficulty]||session.difficulty);
+      const difficulty=quizTypingT(quizDifficultyLabels[session.difficulty]||session.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[session.difficulty]||session.difficulty,({beginner:"Permulaan",intermediate:"Pertengahan",advanced:"Lanjutan"})[session.difficulty]||session.difficulty);
       const total=Number(session.question_count)||session.questions?.length||0;
       const position=Math.min(Math.max(1,Number(session.current_position)||1),Math.max(1,total));
       const answered=(session.questions||[]).filter(q=>window.SwiftQuizTyping?.isAnswered(q)||q.selected_option_id).length;
-      const parts=[difficulty,total?quizT("Question "+position+" of "+total,"第 "+position+" 题，共 "+total+" 题"):"",quizT(answered+" answered","已作答 "+answered+" 题")].filter(Boolean);
+      const parts=[difficulty,total?quizTypingT("Question "+position+" of "+total,"第 "+position+" 题，共 "+total+" 题","Soalan "+position+" daripada "+total):"",quizTypingT(answered+" answered","已作答 "+answered+" 题","Telah dijawab: "+answered)].filter(Boolean);
       quizEl("quizActiveMeta").textContent=parts.join("  ·  ");
     }
     function quizRenderAvailability(data){
@@ -106,7 +109,7 @@
       if(Number(a.daily_limit)>=2147483647){quizEl("quizAllowanceText").textContent="Unlimited · Staging QA";quizEl("quizAllowanceNote").textContent="Account-specific staging test access. Production limits are unchanged.";}else{quizEl("quizAllowanceText").textContent=quizT((a.remaining_count??0)+" of "+(a.daily_limit??0)+" remaining",(a.remaining_count??0)+" / "+(a.daily_limit??0)+" 今日剩余");quizEl("quizAllowanceNote").textContent=quizT("Plan: "+(data.plan_code||"free")+" · Resets at midnight ("+(data.timezone||"your timezone")+")","方案："+((data.plan_code||"free")==="premium"?"高级方案":"免费方案")+" · 每日额度于 "+(data.timezone||"你的时区")+" 午夜重置");}
       const active=!!data.active_session_id;
       quizEl("quizActiveCard").hidden=!active;
-      if(active)quizEl("quizActiveDescription").textContent=quizT("Pick up where you left off. Your saved answers are ready.","从上次中断的位置继续。已保存的答案会保留。");
+      if(active)quizEl("quizActiveDescription").textContent=quizTypingT("Pick up where you left off. Your saved answers are ready.","从上次中断的位置继续。已保存的答案会保留。","Sambung dari tempat anda berhenti. Jawapan yang disimpan sedia untuk diteruskan.");
       const list=data.difficulties||[];
       const chineseCourse=data.learning_language_code==="zh";
       const malayCourse=data.learning_language_code==="ms";
@@ -144,16 +147,16 @@
       quizPageState.historyPage=Math.min(quizPageState.historyPage||0,Math.max(0,Math.ceil(quizPageState.history.length/10)-1));
       const host=quizEl("quizHistory");
       if(!quizPageState.history.length){
-        host.innerHTML='<div class="quiz-history-empty"><span class="quiz-history-empty-mark" aria-hidden="true">✓</span><div><strong>'+quizEscape(quizT("Your Quiz history starts here","测验记录会显示在这里"))+'</strong><p>'+quizEscape(quizT("Complete your first session to see your scores and review your answers.","完成第一场测验后，即可查看成绩并复习答案。"))+'</p></div></div>';
+        host.innerHTML='<div class="quiz-history-empty"><span class="quiz-history-empty-mark" aria-hidden="true">✓</span><div><strong>'+quizEscape(quizTypingT("Your Quiz history starts here","测验记录会显示在这里","Sejarah Kuiz anda bermula di sini"))+'</strong><p>'+quizEscape(quizTypingT("Complete your first session to see your scores and review your answers.","完成第一场测验后，即可查看成绩并复习答案。","Selesaikan sesi pertama anda untuk melihat markah dan menyemak jawapan."))+'</p></div></div>';
         return;
       }
       const page=quizPageState.historyPage||0,visible=quizPageState.history.slice(page*10,page*10+10);
       host.innerHTML=visible.map(row=>{
-        const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":"en-US"):quizT("Completed","已完成");
-        const difficultyLabel=quizT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty);
+        const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":translationLanguage==="ms"?"ms-MY":"en-US"):quizTypingT("Completed","已完成","Selesai");
+        const difficultyLabel=quizTypingT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty,({beginner:"Permulaan",intermediate:"Pertengahan",advanced:"Lanjutan"})[row.difficulty]||row.difficulty);
         const score=Number(row.percentage)||0,correct=Number(row.correct_count)||0,total=Number(row.question_count)||0;
-        return '<article class="quiz-history-entry"><div class="quiz-history-entry-copy"><div class="quiz-history-entry-topline"><span class="quiz-history-difficulty">'+quizEscape(difficultyLabel)+'</span><span class="quiz-history-question-count">'+quizEscape(total)+' '+quizEscape(quizT("questions","道题"))+'</span></div><strong class="quiz-history-entry-date">'+quizEscape(date)+'</strong><span class="quiz-history-entry-detail">'+quizEscape(correct)+' / '+quizEscape(total)+' '+quizEscape(quizT("correct answers","答对"))+'</span></div><div class="quiz-history-entry-result"><div class="quiz-history-score-pill"><strong>'+quizEscape(score)+'%</strong><span>'+quizEscape(quizT("accuracy","正确率"))+'</span></div><button type="button" class="quiz-history-review-button" data-quiz-review="'+quizEscape(row.session_id)+'" aria-label="'+quizEscape(quizT("Review answers for ","复习答案：")+difficultyLabel+" · "+date)+'">'+quizEscape(quizT("Review answers","查看答案"))+' <span aria-hidden="true">→</span></button></div></article>';
-      }).join("")+(quizPageState.history.length>10?'<nav class="quiz-history-pagination" aria-label="'+quizEscape(quizT("Quiz history pages","测验记录分页"))+'">'+(page>0?'<button type="button" class="quiz-pagination-button" data-quiz-history-prev>← '+quizEscape(quizT("Previous","上一页"))+'</button>':'')+((page+1)*10<quizPageState.history.length?'<button type="button" class="quiz-pagination-button" data-quiz-history-next>'+quizEscape(quizT("Next","下一页"))+' →</button>':'')+'</nav>':'');
+        return '<article class="quiz-history-entry"><div class="quiz-history-entry-copy"><div class="quiz-history-entry-topline"><span class="quiz-history-difficulty">'+quizEscape(difficultyLabel)+'</span><span class="quiz-history-question-count">'+quizEscape(total)+' '+quizEscape(quizTypingT("questions","道题","soalan"))+'</span></div><strong class="quiz-history-entry-date">'+quizEscape(date)+'</strong><span class="quiz-history-entry-detail">'+quizEscape(correct)+' / '+quizEscape(total)+' '+quizEscape(quizTypingT("correct answers","答对","jawapan betul"))+'</span></div><div class="quiz-history-entry-result"><div class="quiz-history-score-pill"><strong>'+quizEscape(score)+'%</strong><span>'+quizEscape(quizTypingT("accuracy","正确率","ketepatan"))+'</span></div><button type="button" class="quiz-history-review-button" data-quiz-review="'+quizEscape(row.session_id)+'" aria-label="'+quizEscape(quizTypingT("Review answers for ","复习答案：","Semak jawapan untuk ")+difficultyLabel+" · "+date)+'">'+quizEscape(quizTypingT("Review answers","查看答案","Semak jawapan"))+' <span aria-hidden="true">→</span></button></div></article>';
+      }).join("")+(quizPageState.history.length>10?'<nav class="quiz-history-pagination" aria-label="'+quizEscape(quizTypingT("Quiz history pages","测验记录分页","Halaman sejarah Kuiz"))+'">'+(page>0?'<button type="button" class="quiz-pagination-button" data-quiz-history-prev>← '+quizEscape(quizTypingT("Previous","上一页","Sebelumnya"))+'</button>':'')+((page+1)*10<quizPageState.history.length?'<button type="button" class="quiz-pagination-button" data-quiz-history-next>'+quizEscape(quizTypingT("Next","下一页","Seterusnya"))+' →</button>':'')+'</nav>':'');
       host.querySelector("[data-quiz-history-next]")?.addEventListener("click",()=>{quizPageState.historyPage++;quizRenderHistory(quizPageState.history);});
       host.querySelector("[data-quiz-history-prev]")?.addEventListener("click",()=>{quizPageState.historyPage=Math.max(0,quizPageState.historyPage-1);quizRenderHistory(quizPageState.history);});
     }
