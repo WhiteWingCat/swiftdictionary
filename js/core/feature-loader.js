@@ -34,7 +34,7 @@
       scripts: Object.freeze(["favorite-collections.js?v=3.2.1-p3"])
     }),
     dashboard: Object.freeze({
-      styles: Object.freeze(["dashboard-ui.css?v=3.4.0-p5"]),
+      styles: Object.freeze(["dashboard-ui.css?v=3.4.0-p6"]),
       scripts: Object.freeze(["dashboard.js?v=3.4.0-p6"])
     }),
     strokeOrder: Object.freeze({
