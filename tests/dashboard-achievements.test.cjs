@@ -195,6 +195,7 @@ test("Practice Insights compares the latest five scored summaries with the previ
   assert.equal(trend.latestAccuracy,90);
   assert.equal(trend.previousAccuracy,60);
   assert.equal(trend.delta,30);
+  assert.equal(dashboard.comparePracticeTrend(rows.slice(0,9)).delta,null);
   assert.equal(dashboard.comparePracticeTrend(rows.slice(0,5)).delta,null);
 });
 
