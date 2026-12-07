@@ -124,7 +124,6 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play EducationTile");
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
-  await expect(page.locator("#gamesHub .games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
@@ -219,7 +218,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.evaluate(() => {
     window.__swiftDictionaryMock.seedFlashcardData({history:[{
       id:"mock-flashcard-history-a",mode:"word",difficulty:"beginner",status:"completed",
-      started_at:new Date().toISOString(),completed_at:new Date().toISOString(),words_seen:2,correct_count:1,incorrect_count:1,
+      started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh",words_seen:2,correct_count:1,incorrect_count:1,
       review_items:[{position:1,recall_mode:"word",mode:"word",is_correct:false,prompt:"Choose the matching word",
         card:{word:"hello"},options:[{text:"hello"},{text:"world"}],correct_option_index:0,selected_option_index:1}]
     }]});
@@ -230,7 +229,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
         rounds:3,
         mistake_count:1,
         status:"won",
-        completed_at:new Date().toISOString()
+        completed_at:new Date().toISOString(),
+        learning_language_code:"en",
+        translation_language_code:"zh"
       }]
     });
   });
@@ -241,6 +242,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(educationTileRecentRow).toContainText("EducationTile");
   await expect(flashcardsRecentRow).toContainText("Flashcards");
   console.log("recent-history checkpoint: both rows located");
+  await expect(page.locator(".games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await flashcardsRecentRow.locator("[data-flashcard-review]").click();
   await expect(page.locator(".flash-game-review-modal")).toBeVisible();
   console.log("recent-history checkpoint: flashcard review open");
