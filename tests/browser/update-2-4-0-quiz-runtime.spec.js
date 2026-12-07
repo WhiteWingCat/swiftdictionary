@@ -179,8 +179,10 @@ async function openQuiz(page, session) {
   await expect(page.locator("#quizPage")).toBeVisible({ timeout: 20000 });
   try {
     await expect(page.locator("#quizHome")).toBeVisible({ timeout: 20000 });
-    await expect(page.locator(".quiz-home-hero")).toBeVisible();
-    await expect(page.locator(".quiz-home-hero h2")).toHaveText(/^(Test your knowledge|检验你的知识)$/);
+    await expect(page.locator("#quizPage .quiz-banner")).toBeVisible();
+    await expect(page.locator(".quiz-home-hero")).toHaveCount(0);
+    await expect(page.locator(".quiz-home-benefits")).toHaveCount(0);
+    await expect(page.locator("#quizRefresh")).toHaveCount(0);
     await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-tab")).toHaveCount(3);
     await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-option")).toHaveCount(1);
     await expect(page.locator(".quiz-difficulty-tab[aria-pressed=true]")).toHaveText(/^(Beginner|初级)$/);
@@ -714,7 +716,7 @@ test("Quiz overview follows translation preference and selector changes preserve
   await openQuiz(page, freeSession);
   await expect(page.locator("#quizHeading")).toHaveText("Quiz");
   await expect(page.locator("#quizPage .learning-banner .page-intro")).toContainText("Test your understanding");
-  await expect(page.locator("#quizRefresh")).toHaveText("Refresh");
+  await expect(page.locator("#quizRefresh")).toHaveCount(0);
   await expect(page.locator(".quiz-difficulty-heading h2")).toHaveText("Choose a difficulty");
   await expect(page.locator("#quizDifficultyGrid .quiz-difficulty-option h3").first()).toHaveText("Beginner");
   await page.locator('[data-quiz-select="intermediate"]').click();
@@ -754,7 +756,7 @@ test("Translation changes on the Quiz overview do not auto-open an unfinished se
   await expect(page.locator("#quizHome")).toBeVisible();
   await expect(page.locator("#quizHeading")).toHaveText("测验");
   await expect(page.locator("#quizPage .learning-banner .page-intro")).toContainText("通过不同主题的问题检验你的理解");
-  await expect(page.locator("#quizRefresh")).toHaveText("刷新");
+  await expect(page.locator("#quizRefresh")).toHaveCount(0);
   await expect(page.locator(".quiz-difficulty-heading h2")).toHaveText("选择难度");
   await expect(page.locator("#quizDifficultyGrid .quiz-difficulty-option h3").first()).toHaveText("初级");
   await startQuiz(page,"beginner");
@@ -864,8 +866,9 @@ test("Chinese Quiz choices do not reveal answers through English translations or
 });
 test("Quiz overview and active test use the redesigned layout and directional transitions",async({page})=>{
   await openQuiz(page,freeSession);
-  await expect(page.locator(".quiz-home-hero")).toBeVisible();
-  await expect(page.locator(".quiz-home-benefits span")).toHaveCount(3);
+  await expect(page.locator("#quizPage .quiz-banner")).toBeVisible();
+  await expect(page.locator(".quiz-home-hero")).toHaveCount(0);
+  await expect(page.locator(".quiz-home-benefits")).toHaveCount(0);
   await page.evaluate(()=>{
     window.__quizScreenAnimations=[];
     document.getElementById("quizSession").addEventListener("animationstart",event=>window.__quizScreenAnimations.push(event.animationName));
