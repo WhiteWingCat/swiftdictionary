@@ -290,10 +290,10 @@ if (!quiz.includes('theme:"quiz"') || !confirmationScript.includes('labels.theme
   throw new Error("Quiz-specific introduction and confirmation prompt treatments are incomplete.");
 }
 if (!html.includes('id="quizHome"') || html.includes("quiz-home-hero") || html.includes("YOUR NEXT CHALLENGE") ||
-    !quiz.includes('class="quiz-question-card"') || !html.includes("quizSlideFromRight") || !html.includes("quizSlideFromLeft")) {
+    !quiz.includes('class="quiz-question-card"') || !quizCss.includes("quizSlideFromRight") || !quizCss.includes("quizSlideFromLeft")) {
   throw new Error("The streamlined Quiz home, active test UI or directional question transitions are missing.");
 }
-if (!html.includes("quiz-screen-enter") || !applicationSource.includes("quizAnimateScreen(element)") ||
+if (!quizCss.includes("quiz-screen-enter") || !applicationSource.includes("quizAnimateScreen(element)") ||
     !applicationSource.includes("function quizRenderSession(transitionDirection=null)") ||
     !applicationSource.includes('quizRenderSession(direction)') ||
     !applicationSource.includes('data-dashboard-daily-quiz-review') ||
