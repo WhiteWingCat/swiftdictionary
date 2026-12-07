@@ -86,10 +86,10 @@
     add("queen-sweep",TITLES[lang][17],DESCRIPTIONS[lang][17],queen?1:0,1,data.flashcardsAvailable!==false&&!(flashRows.length>=30&&!queen),flashRows.length>=30&&!queen?text(lang,"flashcardLimited"): "");
     const streak=data.endlessStreak;
     add("endless-streak",TITLES[lang][18],DESCRIPTIONS[lang][18],streak,50,data.endlessReviewsAvailable===true,
-      data.endlessReviewsAvailable===true?(endless.length>=50?text(lang,"endlessLimited"):text(lang,"recentStreak")):text(lang,"checkEndless"));
+      data.endlessReviewsAvailable===true?(games.length>=50?text(lang,"endlessLimited"):text(lang,"recentStreak")):text(lang,"checkEndless"));
     const endlessRounds=endless.reduce((sum,r)=>sum+n(r.rounds),0);
     add("endless-perfection",TITLES[lang][19],DESCRIPTIONS[lang][19],endlessRounds,100,data.gamesAvailable!==false,
-      endless.length>=50&&endlessRounds<100?text(lang,"endlessLimited"):"");
+      games.length>=50&&endlessRounds<100?text(lang,"endlessLimited"):"");
     return rows;
   }
   function maxCorrectStreak(questions){
