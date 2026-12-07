@@ -428,6 +428,7 @@ body:has(#profilePage #swiftFavoriteCollections) .fc-overlay{background:#080d19c
 #profilePage .dashboard-tab[data-dashboard-tab=achievements]{background:linear-gradient(135deg,var(--tab-a),var(--tab-b));border-color:var(--tab-edge);color:#fff;filter:saturate(.72) brightness(.82)}
 #profilePage .dashboard-tab[data-dashboard-tab=achievements]:hover{filter:saturate(.9) brightness(1.04)}
 #profilePage .dashboard-tab[data-dashboard-tab=achievements].is-active{background:linear-gradient(135deg,var(--tab-a),var(--tab-b));border-color:#fff;color:#fff;filter:none}
+#profilePage .dashboard-tab[data-dashboard-tab=achievements].is-active:hover{filter:none}
 @media(max-width:650px){
   #profilePage #dashboardTabFavourites .favorite-word-grid.character-grid{grid-template-columns:repeat(auto-fill,minmax(48px,56px))}
   #profilePage #swiftFavoriteCollections .fc-expanded-grid.character-grid{grid-template-columns:repeat(auto-fill,minmax(48px,56px))}
@@ -435,4 +436,4 @@ body:has(#profilePage #swiftFavoriteCollections) .fc-overlay{background:#080d19c
   #profilePage #swiftFavoriteCollections .fc-expanded-grid.character-grid .fc-word-open{max-width:56px}
 }
 
-/* U3.4 Dashboard visual cache revision p8. */
+/* U3.4 Dashboard visual cache revision p9. */
