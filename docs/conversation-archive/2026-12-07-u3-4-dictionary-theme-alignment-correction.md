@@ -33,10 +33,12 @@ Reinspected the live Dictionary page CSS in `index.html`. The principal visual r
 ## Recovery point and release boundary
 
 - Application branch: `u3.4-development`
-- Latest known app commit: `3b9f5d3e1a3274884bfed72525e9e6342226769a`
+- Latest known app commit: `79d400152dcfdb3c3df6c266f096de781de125de`
 - Shared stylesheet: `ui-polish.css?v=3.4.0-p8`
 - Documentation branch: `docs/master-development-record`
 - Production `main`, Production Pages, Supabase, Staging/Production data and payment behavior were not changed.
 - Phase 6 has not started. Phase 5 and the existing release gates remain active.
 
 - The p7 local browser run caught a stale test expectation, not a rendering defect: the test required a linear-gradient body background. The Dictionary page itself uses solid `#10141c` as the global canvas, so standalone pages now use that exact colour and the browser checks assert the solid canvas while continuing to check gradient panels/cards. p8 is the final cache revision for this correction.
+
+- Live verification update: workflow 47820890261 passed local browser tests 2/2 and live Pages asset checks. Its first live Chromium test passed the main shell surfaces and mobile overflow; the standalone-page test stopped on two stale body-background assertions expecting a radial/linear gradient. Updated those assertions to the Dictionary canvas's solid `rgb(16, 20, 28)`. Follow-up workflow 47821084111 is running; no live visual acceptance claim until it completes.
