@@ -199,7 +199,7 @@ assert(!daily.includes('role="tablist"'));
 assert(!daily.includes('role="tabpanel"'));
 assert(html.includes('class="learning-banner lessons-banner section-banner"') && html.includes('id="lessonsBannerDescription"'));
 assert(html.includes('class="lessons-help-tip-button" data-learning-help="lessons"') && html.includes('>?</button>'));
-const lessonsBannerStart=html.indexOf('<section class="learning-banner lessons-banner"');
+const lessonsBannerStart=html.indexOf('<section class="learning-banner lessons-banner section-banner"');
 const lessonsBannerEnd=html.indexOf("</section>",lessonsBannerStart);
 assert(html.slice(lessonsBannerStart,lessonsBannerEnd).includes('data-learning-help="lessons"'));
 assert(!html.includes("lessons-help-row"));
