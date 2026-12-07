@@ -118,6 +118,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   routeTimes.games=await visit(page,'[data-page="flashcards"]',"#flashcardsPage");
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:30000});
   await waitForPageReady(page);
+  await expect(page.locator(".games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await page.screenshot({path:path.join(out,"candidate-games-mobile.png"),fullPage:true,animations:"disabled"});
   await page.locator("#accountButton").click();
   await expect(page.locator("#accountMenu")).toBeVisible();
