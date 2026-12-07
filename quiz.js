@@ -81,6 +81,7 @@
     }
     function quizShowHome(){
       quizPageState.sessionView=false;document.body.classList.remove("quiz-focused");
+      quizRenderActiveSession(quizPageState.session);
       const home=quizEl("quizHome");
       home.hidden=false;quizEl("quizSession").hidden=true;quizEl("quizResults").hidden=true;
       quizEl("quizSignedOut").hidden=true;
