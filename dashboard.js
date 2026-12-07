@@ -248,7 +248,7 @@
     const sorted=[...(rows||[])].sort((a,b)=>Date.parse(b.practice_at||0)-Date.parse(a.practice_at||0));
     const accuracy=items=>{const questions=items.reduce((sum,row)=>sum+n(row.question_count),0);return questions?Math.round(items.reduce((sum,row)=>sum+n(row.correct_count),0)/questions*100):null;};
     const latest=accuracy(sorted.slice(0,5)),previous=accuracy(sorted.slice(5,10));
-    return {latestAccuracy:latest,previousAccuracy:previous,delta:latest!==null&&previous!==null?latest-previous:null};
+    return {latestAccuracy:latest,previousAccuracy:previous,delta:sorted.length>=10&&latest!==null&&previous!==null?latest-previous:null};
   }
   function aggregatePracticeTopics(rows,labelForTopic=id=>id){
     const byTopic=new Map();
