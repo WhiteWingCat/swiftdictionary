@@ -11,7 +11,7 @@ async function loadQuizLayout(page) {
     <style>${style}</style>
     <section id="quizPage">
       <section class="quiz-home">
-        <div class="quiz-home-hero"><h2>Choose your challenge</h2></div>
+        <div class="quiz-home-hero"><h2>Test your knowledge</h2></div>
         <div class="quiz-difficulty-card">
           <div class="quiz-difficulty-grid">
             <div class="quiz-difficulty-picker" role="group" aria-label="Choose difficulty">
