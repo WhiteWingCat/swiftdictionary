@@ -21,6 +21,15 @@ async function loadDashboard(page,width=1280){
       <div id="dashboardAchievementsGrid"></div>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
+      <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
+      <div id="dashboardPracticeTopicChart"></div>
+      <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
+      <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
+      <button data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
+      <button data-dashboard-dashboard-flashcard-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
+      <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
+      <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">Chinese</button>
+      <button data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
       <p id="dashboardPracticeSummary"></p>
     </div></section>`);
   await page.addScriptTag({path:dashboardJs});
@@ -36,9 +45,10 @@ async function loadDashboard(page,width=1280){
       quizAvailable:true,lessonAvailable:true,
       savedWords:[{course:"en",word:"apple"}],savedWordsAvailable:true,
       collectionItemCount:0,collectionsAvailable:true,dailyCount:2,dailyAvailable:true,
-      flashcardRows:[{difficulty:"beginner",incorrect_count:0,unanswered_count:0}],flashcardsAvailable:true,
+      flashcardRows:[{difficulty:"beginner",incorrect_count:1,unanswered_count:0,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{difficulty:"beginner",incorrect_count:2,unanswered_count:0,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(12)}],flashcardsAvailable:true,
+      educationTileRows:[{game:"educationtile",mode:"beginner",session_id:"e1",rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)}],
       gameRows:[{game:"flashcard",mode:"recall",session_id:"f1",rounds:10},{game:"educationtile",mode:"beginner",session_id:"e1",rounds:10}],gamesAvailable:true,
-      practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2}
+      practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2,topicStats:[{label:"Vocabulary",accuracy:65,questions:10}],trendDelta:4}
     });
   });
 }
@@ -89,9 +99,10 @@ test("late Endless review results cannot update a newly loaded account state",as
     });
     window.SwiftDictionaryDashboard.onTabChange("achievements");
   });
-  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
+  const streakCard=page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"});
+  await expect(streakCard).toHaveAttribute("aria-label",/Locked/);
   await page.evaluate(()=>window.resolveOldEndless());
-  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
+  await expect(streakCard).toHaveAttribute("aria-label",/Locked/);
 });
 
 test("truncated analytics samples show lower bounds or unavailable, never false zeroes",async({page})=>{
@@ -121,4 +132,30 @@ test("Dashboard layout remains within the mobile viewport",async({page})=>{
   const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns}));
   expect(metrics.scroll).toBeLessThanOrEqual(metrics.width);
   expect(metrics.cards.split(" ").length).toBe(1);
+});
+
+test("achievement cards omit visible status labels while preserving the achievement filters",async({page})=>{
+  await loadDashboard(page);
+  await expect(page.locator(".dashboard-achievement-status")).toHaveCount(0);
+  await expect(page.locator(".dashboard-achievement-card")).toHaveCount(30);
+  await page.locator('[data-dashboard-achievement-filter][data-filter-value="unlocked"]').click();
+  await expect(page.locator('[data-dashboard-achievement-filter][data-filter-value="unlocked"]')).toHaveAttribute("aria-pressed","true");
+});
+
+test("Flashcards and EducationTile analytics charts respond to course filters",async({page})=>{
+  await loadDashboard(page);
+  await expect(page.locator("#dashboardFlashcardTrend .dashboard-mini-bar-column")).toHaveCount(2);
+  await expect(page.locator("#dashboardEducationTileTrend .dashboard-mini-bar-column")).toHaveCount(1);
+  await page.locator('[data-dashboard-flashcard-filter][data-filter-group="course"][data-filter-value="en"]').click();
+  await expect(page.locator("#dashboardFlashcardGames")).toHaveText("1");
+  await expect(page.locator("#dashboardFlashcardAccuracy")).toHaveText("90%");
+  await page.locator('[data-dashboard-educationtile-filter][data-filter-group="course"][data-filter-value="zh"]').click();
+  await expect(page.locator("#dashboardEducationTileGames")).toHaveText("1");
+  await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("80%");
+});
+
+test("Practice Insights renders topic accuracy bars and a meaningful trend",async({page})=>{
+  await loadDashboard(page);
+  await expect(page.locator("#dashboardPracticeTopicChart .dashboard-practice-topic-row")).toHaveCount(1);
+  await expect(page.locator("#dashboardPracticeSummary")).toContainText("improving");
 });
