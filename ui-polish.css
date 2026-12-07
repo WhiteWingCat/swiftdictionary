@@ -41,6 +41,8 @@
 }
 
 /* Account menu, avatar picker and sign-in modal */
+.premium-plan-trigger{border:1px solid #9bb8e5;background:var(--sd-dict-action);color:#fff;box-shadow:0 4px 0 #172642,0 8px 15px #0004}
+.premium-plan-trigger:hover{border-color:#d2e2ff;filter:brightness(1.1)}
 .account-menu-trigger{
   border:1px solid var(--sd-dict-border-bright);background:var(--sd-dict-panel);
   color:#fff;box-shadow:0 4px 0 #172642,0 8px 16px #0004;
