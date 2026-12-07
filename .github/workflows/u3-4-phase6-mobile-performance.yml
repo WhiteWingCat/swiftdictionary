@@ -117,8 +117,8 @@ elif run.get("conclusion")!="success":
  print((run.get("output") or {}).get("summary") or "")
 else:
  summary=(run.get("output") or {}).get("summary") or ""
- urls=re.findall(r"https://[a-z0-9-]+\\.swiftdictionary\\.pages\\.dev",summary)
- url=next((u for u in urls if not re.search(r"https://(?:u3-4-development|swiftdictionary)\\.swiftdictionary\\.pages\\.dev",u)),None)
+ urls=re.findall(r"https://[a-z0-9-]+[.]swiftdictionary[.]pages[.]dev",summary)
+ url=next((u for u in urls if not re.search(r"https://(?:u3-4-development|swiftdictionary)[.]swiftdictionary[.]pages[.]dev",u)),None)
  print("ready:"+url if url else "failed: immutable preview URL missing from successful Pages deployment check")
 ')"
             case "$probe" in
