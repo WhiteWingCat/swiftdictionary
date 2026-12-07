@@ -66,11 +66,11 @@ jobs:
             sleep 10
           done
           test "$deployed" -eq 1
-          curl --fail --silent --show-error --location "$preview/dashboard.js?v=3.4.0-p1" -o "$temp_dir/dashboard.js"
-          curl --fail --silent --show-error --location "$preview/dashboard-ui.css?v=3.4.0-p1" -o "$temp_dir/dashboard-ui.css"
+          curl --fail --silent --show-error --location "$preview/dashboard.js?v=3.4.0-p2" -o "$temp_dir/dashboard.js"
+          curl --fail --silent --show-error --location "$preview/dashboard-ui.css?v=3.4.0-p2" -o "$temp_dir/dashboard-ui.css"
           curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p76" -o "$temp_dir/feature-loader.js"
           grep -q 'achievementRows' "$temp_dir/dashboard.js"
           grep -q 'dashboard-progress-chart' "$temp_dir/dashboard-ui.css"
-          grep -q 'dashboard.js?v=3.4.0-p1' "$temp_dir/feature-loader.js"
-          grep -q 'dashboard-ui.css?v=3.4.0-p1' "$temp_dir/feature-loader.js"
+          grep -q 'dashboard.js?v=3.4.0-p2' "$temp_dir/feature-loader.js"
+          grep -q 'dashboard-ui.css?v=3.4.0-p2' "$temp_dir/feature-loader.js"
           echo "Cloudflare Pages branch preview serves the lazy Dashboard analytics/achievement assets and updated feature loader."
