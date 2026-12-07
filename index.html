@@ -3061,7 +3061,6 @@ Lessons and Quiz use one text anchor and size. */
       const content = document.getElementById("profileContent");
       signedOut.hidden = true; content.hidden = false;
       setDashboardTab(activeDashboardTab);
-      document.getElementById("profileEmail").textContent = currentUser.email || "Signed-in account";
       try {
         await preferenceWriteQueue;
         if (!stillSameAccount()) return;
