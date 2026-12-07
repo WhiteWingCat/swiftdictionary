@@ -124,6 +124,7 @@ test("Games destination lazily loads the Games hub and keeps signed-out game acc
   await expect(page.locator(".educationtile-overlay")).toContainText("How to play EducationTile");
   await page.locator(".educationtile-overlay [data-close]").click();
   await expect(page.locator("#gamesHub .games-recent")).toBeVisible();
+  await expect(page.locator("#gamesHub .games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await expect(page.locator("#flashcardsBackToGames")).toBeHidden();
   await page.locator('#gamesHub [data-action="flashcards"]').click();
   await expect(page.locator(".games-flashcards-overlay")).toBeVisible();
