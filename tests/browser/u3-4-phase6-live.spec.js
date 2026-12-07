@@ -81,7 +81,10 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     reports.push(g);
     if(width===390||width===1440)await page.screenshot({path:path.join(out,"candidate-dictionary-"+width+".png"),fullPage:true,animations:"disabled"});
   }
-  await page.setViewportSize({width:390,height:844});\n  const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));\n  expect(initialAssets.filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name))).toEqual([]);\n  const routeTimes={};
+  await page.setViewportSize({width:390,height:844});
+  const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
+  expect(initialAssets.filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name))).toEqual([]);
+  const routeTimes={};
   routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
   await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
