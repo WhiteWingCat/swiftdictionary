@@ -473,3 +473,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [U3.4 Phase 1 — global shell, selectors and accessibility](2026-12-06-u3-4-phase1-global-shell.md) — records final shared-shell implementation, responsive and keyboard selector behaviour, account-panel accessibility, focused 4/4 Playwright evidence, cross-feature historical regressions, CI trigger scoping, Cloudflare Pages preview, test-fixture limitations and the Phase 1 closeout/Phase 2 handoff.
 
 - [2026-12-07 — U3.4 Lessons category-pill correction and Phase 4 Quiz start](2026-12-07-u3-4-phase3-pill-and-phase4-quiz-start.md) — records the permanent Lessons bilingual pill sizing correction, remaining Phase 3 gradient verification, owner approval to begin Phase 4, the Quiz difficulty selector and blue-to-magenta redesign, and focused browser/static verification.
+
+
+## 2026-12-07 — U3.4 Phase 5 closeout and Phase 6 kickoff
+
+- [U3.4 Phase 5 closeout and Phase 6 mobile/performance kickoff](2026-12-07-u3-4-phase5-closeout-and-phase6-mobile-performance.md) — owner closes Phase 5 and opens Phase 6; records accepted Dashboard/achievement implementation, bounded-history and privacy release gates, mandatory actual mobile screenshot review, responsive defect checks and desktop/mobile performance comparison against Phase 0. No Production or Supabase changes.
