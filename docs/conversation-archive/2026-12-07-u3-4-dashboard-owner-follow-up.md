@@ -1,0 +1,64 @@
+# 2026-12-07 — U3.4 Dashboard owner follow-up
+
+**Application repository:** `WhiteWingCat/swiftdictionary`  
+**Application branch:** `u3.4-development`  
+**Verified application head:** `603313a73c57819536e7f75bbc5aec11de340c1a`  
+**Preview:** https://u3-4-development.swiftdictionary.pages.dev/
+
+## Owner direction
+
+The owner reviewed the Dashboard and requested:
+- A more meaningful Practice Insights presentation.
+- Updated EducationTile Insights and Weak Memory colours to match the Dashboard's blue/indigo/purple identity.
+- No visual changes to Games.
+- Removal of the Dashboard sign-out interface.
+- Removal of visible “In progress”, “Locked” and “Unlocked” labels from Achievement cards while retaining achievement filters.
+- More useful statistics that behave like the Lessons & Quiz analytics, including bar charts where appropriate.
+
+## Implemented
+
+- **Practice Insights:** Added topic-level accuracy bars based on recent first-attempt aggregates and a recent-versus-previous practice accuracy comparison. The summary now communicates improving, declining or steady performance when enough evidence exists. Existing topic review recommendations and Quiz missed-question links remain.
+- **EducationTile Insights:** Rebuilt the Dashboard panel with its blue/indigo/purple gradient, statistic cards, course/date filters, session accuracy bar chart and course-pair summary.
+- **Flashcards Insights / Weak Memory:** Rebuilt the Dashboard Flashcards statistics panel with the same Dashboard visual identity, course/date filters and recall-accuracy chart. Weak Memory is now presented as a dedicated gradient panel with a clear review action. The existing review action and review-items source remain unchanged.
+- **Achievements:** Removed visible status text from every achievement card. Progress values/bars, individual card panels, accessible status description and the All / In progress / Unlocked / Locked filter remain.
+- **Account UI:** Removed the redundant Dashboard Account/sign-out panel and its Dashboard-only sign-out handler. The global account-menu sign-out action remains available. Removed the now-unused Dashboard profile-email target reference.
+- **Dashboard visual system:** Updated Dashboard-only tab, filter, card, chart, shadow and border styles to the blue/indigo/purple palette. All added selectors are scoped under `#profilePage`; Games route styles and gameplay code were not changed.
+- **Privacy/data boundary:** The renderer receives only minimal per-session statistical summaries for Flashcards and EducationTile, not raw answer text, session IDs or complete history objects. Practice topic chart data is also aggregate-only. No new tracking, persistence, Supabase migration, schema/RLS/RPC/configuration change or remote avatar processing was introduced.
+- **Lazy assets:** Dashboard CSS and JS advanced to p2 in the feature loader and Cloudflare Pages build rewrite. Games asset versions were not changed.
+
+## Changed application files
+
+- `index.html`
+- `dashboard.js`
+- `dashboard-ui.css`
+- `js/core/feature-loader.js`
+- `build.sh`
+- `scripts/dashboard/validate-dashboard.mjs`
+- `tests/browser/u3-4-dashboard.spec.js`
+- `.github/workflows/u3-4-phase5-dashboard.yml`
+
+## Verification
+
+Final workflow [#47791466264](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47791466264) passed on commit `603313a73c57819536e7f75bbc5aec11de340c1a`:
+- JavaScript/test syntax and build-shell syntax checks: **Passed**.
+- Dashboard static, privacy and data contract validation: **Passed**.
+- Achievement/data Node tests: **14/14 passed**.
+- Focused Chromium Dashboard browser tests: **9/9 passed**. Coverage includes progress chart, 30 achievement instances, Lessons/Quiz filters, stale Endless review protection, bounded-history disclosures, mobile overflow, absence of visible achievement status labels, Flashcards/EducationTile chart filters and Practice Insights topic/trend rendering.
+- Cloudflare Pages branch preview asset verification: **Passed**. The preview serves Dashboard JS/CSS p2 and feature-loader p76.
+- Cloudflare Pages branch build for the same commit: **Passed**.
+
+## Failed attempts and corrections
+
+1. Workflow #47791118125 stopped at the privacy validator because the first chart implementation passed raw `flashcardRows` into the renderer. This was corrected by passing only minimal `flashcardAnalyticsRows` and `educationTileAnalyticsRows` aggregates; the validator then passed.
+2. Workflow #47791293820 passed static validation and **14/14** Node tests, but one of nine browser tests failed because its isolated DOM fixture omitted the metric elements that the production Dashboard markup contains. The fixture was completed with the missing metric targets. This was a test-fixture defect, not a runtime Dashboard defect.
+3. Final workflow #47791466264 passed all nine browser tests and the Pages preview verification.
+
+## Outstanding gates and safety boundary
+
+- Phase 5 remains **in progress** pending the owner's visual review of the exact preview and the Phase 0 Malaysia/international legal/privacy gate.
+- The achievement no-revocation/snapshot requirement remains open: current bounded history sources can make older achievement evidence unavailable. No persistent ledger was added.
+- No Production or Staging Supabase project, schema, data, RLS, RPC or configuration was modified.
+- No main merge, Production Pages deployment, release PR, README or What's New release update occurred.
+- Games remains visually and functionally untouched by this Dashboard follow-up.
+
+**Recovery point:** application branch `u3.4-development` at `603313a73c57819536e7f75bbc5aec11de340c1a`. The next step is owner review of the exact U3.4 branch preview; do not merge or deploy to Production without the applicable release gates and explicit owner approval.
