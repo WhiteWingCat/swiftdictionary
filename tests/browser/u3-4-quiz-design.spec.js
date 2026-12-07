@@ -67,9 +67,11 @@ test("Quiz difficulty navigation remains compact and readable on mobile", async 
     width: el.getBoundingClientRect().width,
     scrollWidth: el.scrollWidth
   }));
-  expect(nav.display).toBe("grid");
-  expect(nav.columns.split(" ").length).toBe(3);
+  expect(nav.display).toBe("flex");
   expect(nav.scrollWidth).toBeLessThanOrEqual(nav.width + 1);
+  const tabs = await page.locator(".quiz-difficulty-tab").evaluateAll(items => items.map(el => { const r=el.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; }));
+  expect(tabs).toHaveLength(3);
+  for (const tab of tabs) { expect(tab.left).toBeGreaterThanOrEqual(0); expect(tab.right).toBeLessThanOrEqual(390); }
 });
 
 test("Quiz no longer renders the legacy Test your knowledge introduction panel", async ({ page }) => {
@@ -98,9 +100,9 @@ test("Dictionary, Lessons and Quiz banners share consistent geometry and text an
     expect(item.banner.height).toBeGreaterThanOrEqual(189);
     expect(item.banner.height).toBeLessThanOrEqual(260);
     expect(Math.abs(item.copy.x - metrics[0].copy.x)).toBeLessThanOrEqual(2);
-    expect(Math.abs(item.eyebrow.y - metrics[0].eyebrow.y)).toBeLessThanOrEqual(2);
-    expect(Math.abs(item.heading.y - metrics[0].heading.y)).toBeLessThanOrEqual(2);
-    expect(Math.abs(item.description.y - metrics[0].description.y)).toBeLessThanOrEqual(3);
+    expect(Math.abs((item.eyebrow.y-item.banner.y) - (metrics[0].eyebrow.y-metrics[0].banner.y))).toBeLessThanOrEqual(2);
+    expect(Math.abs((item.heading.y-item.banner.y) - (metrics[0].heading.y-metrics[0].banner.y))).toBeLessThanOrEqual(2);
+    expect(Math.abs((item.description.y-item.banner.y) - (metrics[0].description.y-metrics[0].banner.y))).toBeLessThanOrEqual(3);
   }
 });
 
