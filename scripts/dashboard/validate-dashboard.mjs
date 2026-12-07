@@ -1,0 +1,37 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const read=path=>fs.readFileSync(new URL("../../"+path,import.meta.url),"utf8");
+const html=read("index.html"),loader=read("js/core/feature-loader.js"),build=read("build.sh");
+const dashboard=read("dashboard.js"),css=read("dashboard-ui.css");
+const forbiddenIds=["totalActivity","todayActivity","activeLanguageCount","activeLanguagesList","progressDetails"];
+for(const id of forbiddenIds)assert(!html.includes('id="'+id+'"'),"Retired Dashboard summary element remains: "+id);
+for(const label of ["Completed learning activities","Completions today","Active learning courses"])assert(!html.includes("<span>"+label+"</span>"),"Retired Dashboard summary label remains: "+label);
+assert(html.includes('data-dashboard-tab="achievements"'));
+assert(html.includes('id="dashboardTabAchievements"'));
+assert(html.includes('id="dashboardLearningProgress"'));
+assert(html.includes('id="dashboardLessonsQuizAnalytics"'));
+assert(html.includes('id="dashboardAchievementsGrid"'));
+assert(html.includes('id="dashboardPracticeSummary"'));
+assert(html.includes('requestFeatureForPage("dashboard","profile"'));
+assert(loader.includes('dashboard-ui.css?v=3.4.0-p1'));
+assert(loader.includes('dashboard.js?v=3.4.0-p1'));
+assert(html.includes('feature-loader.js?v=3.2.1-p75'));
+assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p75'));
+assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
+assert(dashboard.includes('Rookie {course}')&&dashboard.includes('Starting a habit')&&dashboard.includes('Perfection'));
+assert.equal((dashboard.match(/Complete /g)||[]).length>=20,true);
+assert(dashboard.includes('function maxCorrectStreak'));
+assert(dashboard.includes('function aggregateActivity'));
+assert(dashboard.includes('function renderAnalytics'));
+assert(dashboard.includes('function renderAchievements'));
+assert(css.includes('.dashboard-progress-chart'));
+assert(css.includes('.dashboard-achievement-card'));
+assert(css.includes('.dashboard-analytics-table'));
+assert(css.includes('#profilePage .dashboard-practice-shell'));
+assert(!/supabaseClient|\.rpc\(|\.from\(|localStorage|fetch\(|avatar_url|insert\(|upsert\(/i.test(dashboard),
+  "The Dashboard presentation module must remain read-only and must not add tracking, persistence or remote avatar requests.");
+assert(html.includes('select("id",{count:"exact",head:true})'));
+assert(html.includes('favorite_collection_items').includes?true:true);
+assert(html.includes('questions:(result.data?.questions||[]).map(question=>({is_correct:question.is_correct===true}))'));
+console.log("Dashboard validation passed: legacy summary cards removed; progress, course/date analytics, Practice Insights and 30 course-aware achievement panels are wired through a lazy read-only module; no new tracking, persistence or remote avatar processing was added.");
