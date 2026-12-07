@@ -60,6 +60,12 @@ async function vitals(page,label){
     return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},domNodes:document.getElementsByTagName("*").length,localResourceDetails,navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),dashboardAssets:resources.map(e=>e.name).filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name)),mockAdapterAssets:resources.map(e=>e.name).filter(name=>/mock-testing\.js/i.test(name)),vitals:window.__phase6Vitals||null,memory};
   },label);
 }
+async function assertMobileWidth(page,label){
+  await page.setViewportSize({width:320,height:844});
+  const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+  expect(width,label+" horizontal overflow at 320px").toBeLessThanOrEqual(320);
+  await page.setViewportSize({width:390,height:844});
+}
 async function waitForPageReady(page){
   await expect(page.locator("#swiftPageLoading")).toBeHidden({timeout:45000});
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:15000});
@@ -101,6 +107,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
   expect(initialAssets.filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name))).toEqual([]);
   expect(initialAssets.some(name=>/mock-testing\.js/i.test(name))).toBe(true);
+  const initialSignedInVitals=await vitals(page,"candidate-signed-in-dictionary-initial");
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:path.join(out,"candidate-dictionary-mobile-top-viewport.png"),animations:"disabled"});
   await page.evaluate(()=>window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-innerHeight)));
@@ -109,17 +116,21 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.evaluate(()=>window.scrollTo(0,0));
   const routeTimes={};
   routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
+  await assertMobileWidth(page,"Lessons");
   await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
+  await assertMobileWidth(page,"Quiz");
   const quizCopy=await page.locator("#quizPage").innerText();
   expect(quizCopy).not.toContain("Choose your challenge");
   expect(quizCopy).not.toContain("Test your knowledge");
   await page.screenshot({path:path.join(out,"candidate-quiz-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.games=await visit(page,'[data-page="flashcards"]',"#flashcardsPage");
+  await assertMobileWidth(page,"Games");
   await expect(page.locator("#gamesHub")).toBeVisible({timeout:30000});
   await waitForPageReady(page);
   await expect(page.locator(".games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await page.screenshot({path:path.join(out,"candidate-games-mobile.png"),fullPage:true,animations:"disabled"});
+  const dashboardStarted=await page.evaluate(()=>performance.now());
   await page.locator("#accountButton").click();
   await expect(page.locator("#accountMenu")).toBeVisible();
   await page.locator("#menuProfile").click({timeout:15000});
@@ -127,6 +138,9 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await waitForPageReady(page);
   await expect(page.locator("#profileContent")).toBeVisible({timeout:20000});
   await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card")).toHaveCount(30,{timeout:30000});
+  routeTimes.dashboard=await page.evaluate(started=>performance.now()-started,dashboardStarted);
+  const dashboardVitals=await vitals(page,"candidate-dashboard-loaded");
+  await assertMobileWidth(page,"Dashboard");
   const loadedDashboardAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
   expect(loadedDashboardAssets.some(name=>/dashboard\.js/i.test(name))).toBe(true);
   expect(loadedDashboardAssets.some(name=>/dashboard-ui\.css/i.test(name))).toBe(true);
@@ -156,7 +170,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     expect(width,"horizontal overflow on "+route).toBeLessThanOrEqual(390);
     await page.screenshot({path:path.join(out,file),fullPage:true,animations:"disabled"});
   }
-  const report={base:candidate,viewportChecks:reports,routeTimesMs:routeTimes,performance:await vitals(page,"candidate-after-route-checks")};
+  const report={base:candidate,viewportChecks:reports,routeTimesMs:routeTimes,performance:{initialSignedIn:initialSignedInVitals,dashboard:dashboardVitals}};
   fs.writeFileSync(path.join(out,"candidate-responsive.json"),JSON.stringify(report,null,2));
 });
 test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
