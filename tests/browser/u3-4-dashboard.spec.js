@@ -14,15 +14,15 @@ const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
 const profileMarkup=indexHtml.slice(profileStart,profileEnd)
   .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
   .replace('<div id="profileContent" hidden>','<div id="profileContent">');
-const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p79";
+const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p80";
 
 async function loadDashboard(page,width=1280){
   await page.setViewportSize({width,height:900});
   await page.setContent('<!doctype html><html><head><base href="http://127.0.0.1:4173/">'+appStyles+'</head><body>'+profileMarkup+'</body></html>');
   await page.addScriptTag({url:featureLoaderUrl});
   await page.evaluate(()=>window.SwiftDictionaryFeatureLoader.load("dashboard"));
-  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p7"]')).toHaveCount(1);
-  await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p7"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p8"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p8"]')).toHaveCount(1);
   await page.evaluate(()=>{
     const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString();
     window.SwiftDictionaryDashboard.render({
@@ -69,6 +69,7 @@ test("Dashboard removes summary cards and renders the accessible progress chart"
 test("Dashboard presents all course-specific achievement variants as individual panels",async({page})=>{
   await loadDashboard(page);
   await expect(page.locator(".dashboard-achievement-card")).toHaveCount(30);
+  await expect(page.locator(".dashboard-achievement-card h4").filter({hasText:"Perfection"})).toHaveCount(1);
   await expect(page.locator(".dashboard-achievement-card h4").filter({hasText:"Rookie English"})).toHaveCount(1);
   await expect(page.locator(".dashboard-achievement-card h4").filter({hasText:"Rookie 简体中文"})).toHaveCount(1);
   await expect(page.locator(".dashboard-achievement-card h4").filter({hasText:"Rookie Bahasa Melayu"})).toHaveCount(1);
@@ -203,6 +204,40 @@ test("Practice Insights removes Topic to review and renders the redesigned Quiz 
   await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-course-mark")).toHaveCount(0);
 });
 
+
+test("Chinese saved-word tiles are compact and Dashboard tab symbols are centered",async({page})=>{
+  await loadDashboard(page);
+  await page.locator("#favoriteChineseGrid").evaluate(host=>{
+    host.innerHTML='<button class="word-card"><span class="word-name">蘋</span></button>';
+  });
+  const chineseTile=await page.locator("#favoriteChineseGrid .word-card").evaluate(node=>{
+    const r=node.getBoundingClientRect(),s=getComputedStyle(node);
+    return {width:r.width,height:r.height,display:s.display,align:s.alignItems,justify:s.justifyContent};
+  });
+  expect(chineseTile.width).toBeLessThanOrEqual(62);
+  expect(Math.abs(chineseTile.width-chineseTile.height)).toBeLessThanOrEqual(1);
+  const icons=await page.locator(".dashboard-tab-icon").evaluateAll(nodes=>nodes.map(node=>{
+    const s=getComputedStyle(node);
+    return {display:s.display,align:s.alignItems,justify:s.justifyContent,lineHeight:s.lineHeight,textAlign:s.textAlign};
+  }));
+  for(const icon of icons){
+    expect(icon.display).toBe("flex");
+    expect(icon.align).toBe("center");
+    expect(icon.justify).toBe("center");
+    expect(icon.lineHeight).not.toBe("normal");
+    expect(icon.textAlign).toBe("center");
+  }
+  const achievement=await page.locator('[data-dashboard-tab="achievements"]').evaluate(node=>{
+    const s=getComputedStyle(node);return {background:s.backgroundImage,border:s.borderTopColor,filter:s.filter};
+  });
+  const favourites=await page.locator('[data-dashboard-tab="favourites"]').evaluate(node=>{
+    const s=getComputedStyle(node);return {border:s.borderTopColor};
+  });
+  expect(achievement.background).toContain("linear-gradient");
+  expect(achievement.border).not.toBe("rgba(0, 0, 0, 0)");
+  expect(favourites.border).not.toBe("rgba(0, 0, 0, 0)");
+  expect(achievement.filter).not.toBe("none");
+});
 
 test("Dashboard tabs use five distinct gradient identities with outlines and shadows",async({page})=>{
   await loadDashboard(page);
