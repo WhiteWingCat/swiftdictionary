@@ -373,3 +373,5 @@
   if(typeof window!=="undefined")window.SwiftDictionaryDashboard=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
+
+/* U3.4 Dashboard renderer cache revision p6: paired with feature-loader p77. */
