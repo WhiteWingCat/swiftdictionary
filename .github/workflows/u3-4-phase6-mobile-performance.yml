@@ -1,0 +1,90 @@
+name: SwiftDictionary U3.4 Phase 6 mobile and performance QA
+on:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "games.js"
+      - "flashcards.js"
+      - "dashboard.js"
+      - "dashboard-ui.css"
+      - "ui-polish.css"
+      - "js/core/**"
+      - "tests/browser/u3-4-phase6-live.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - ".github/workflows/u3-4-phase6-mobile-performance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: u3-4-phase6-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  focused-games-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate test and build syntax
+        run: |
+          node --check games.js
+          node --check flashcards.js
+          node --check tests/browser/u3-3-games-hub.spec.js
+          node --check tests/browser/update-2-5-0-flashcards.spec.js
+          node --check tests/browser/u3-4-phase6-live.spec.js
+          bash -n build.sh
+      - name: Install Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run EducationTile and Games hub regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-3-games-hub.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Run Flashcards timing, transition and mobile regressions
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "five-second answer feedback|Next round manually|five seconds of feedback|Mobile Flashcards Recall|separate five-second feedback"
+  live-mobile-and-performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Verify the candidate Pages preview serves the tested revision assets
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+          curl -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html"
+          grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html"
+          grep -q 'feature-loader.js?v=3.2.1-p80' "$d/index.html"
+          curl -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p80&verify=$GITHUB_SHA" -o "$d/feature-loader.js"
+          grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js"
+          grep -q 'games.js?v=3.3.0-p67' "$d/feature-loader.js"
+          grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"
+      - name: Render and inspect responsive mobile/tablet/desktop layouts
+        env:
+          CI: "true"
+          SWIFT_PHASE6_CANDIDATE_URL: https://u3-4-development.swiftdictionary.pages.dev
+          SWIFT_PHASE6_BASELINE_URL: https://swiftdictionary.pages.dev
+        run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
+      - name: Preserve rendered screenshots and performance measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-4-phase6-mobile-performance-${{ github.sha }}
+          path: test-results/u3-4-phase6/
+          if-no-files-found: warn
