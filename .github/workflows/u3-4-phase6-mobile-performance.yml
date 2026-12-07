@@ -99,11 +99,11 @@ jobs:
           d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
           curl -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html"
           grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html"
-          grep -q 'feature-loader.js?v=3.2.1-p80' "$d/index.html"
+          grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html"
           grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html"
-          curl -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p80&verify=$GITHUB_SHA" -o "$d/feature-loader.js"
+          curl -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js"
           grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js"
-          grep -q 'games.js?v=3.3.0-p67' "$d/feature-loader.js"
+          grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js"
           grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
