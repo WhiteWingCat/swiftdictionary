@@ -43,7 +43,7 @@
       const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
       set(".learning-banner .eyebrow","Knowledge check","知识测验");
       set(".quiz-home-kicker","YOUR NEXT CHALLENGE","开始下一场挑战");
-      set(".quiz-home-hero h2","Choose your challenge","选择你的挑战");
+      set(".quiz-home-hero h2","Test your knowledge","检验你的知识");
       set(".quiz-home-hero > div > p:nth-of-type(2)","Build confidence through a focused set of mixed-topic questions. Take your time, move between questions and review every answer when you finish.","通过多主题问题巩固知识。你可以按自己的节奏作答、切换题目，并在完成后查看所有答案。");
       const benefitLabels=page.querySelectorAll(".quiz-home-benefits span");
       if(benefitLabels.length===3){benefitLabels[0].textContent=quizT("Untimed sessions","不限时测验");benefitLabels[1].textContent=quizT("Save and resume","保存并继续");benefitLabels[2].textContent=quizT("Full answer review","完整答案复习");}
