@@ -123,6 +123,20 @@ test("EducationTile Endless streak is evaluated within a single session",()=>{
   assert.equal(rows.find(r=>r.id==="endless-streak").unlocked,true);
 });
 
+test("bounded histories never turn missing older achievements into locked zeroes",()=>{
+  const data=base();
+  data.quizRows=Array.from({length:100},(_,i)=>({status:"completed",difficulty:"beginner",session_id:"q"+i}));
+  data.gameRows=Array.from({length:50},(_,i)=>({game:"flashcard",mode:"recall",session_id:"f"+i,rounds:10}));
+  data.flashcardRows=Array.from({length:30},(_,i)=>({difficulty:"beginner",incorrect_count:1,unanswered_count:0}));
+  data.endlessReviewsAvailable=true;data.endlessStreak=0;
+  const rows=dashboard.achievementRows(data);
+  for(const id of ["advanced-quizzes","educationtile-first","endless-streak","queen-sweep"]){
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.available,false,id+" must disclose its bounded history window");
+    assert.equal(row.progress,null,id+" must not claim a zero count");
+  }
+});
+
 test("course/date chart aggregation excludes other courses and out-of-range activity",()=>{
   const now=new Date(),within=new Date(now.getTime()-2*86400000).toISOString(),outside=new Date(now.getTime()-40*86400000).toISOString();
   const rows=[
