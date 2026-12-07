@@ -35,7 +35,7 @@
     }),
     dashboard: Object.freeze({
       styles: Object.freeze(["dashboard-ui.css?v=3.4.0-p2"]),
-      scripts: Object.freeze(["dashboard.js?v=3.4.0-p2"])
+      scripts: Object.freeze(["dashboard.js?v=3.4.0-p3"])
     }),
     strokeOrder: Object.freeze({
       scripts: Object.freeze(["https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"])
