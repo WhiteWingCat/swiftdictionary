@@ -1646,3 +1646,36 @@
 #dailyActivityReader .daily-activity-modal li{
   text-shadow:0 2px 3px rgba(0,0,0,.72),0 1px 1px rgba(0,0,0,.55)!important;
 }
+
+
+/* U3.4 rendered-browser correction: enforce a single visual lesson column and dark-blue button endpoint. */
+#lessonsPage #lessonCards.lesson-card-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  width:100%!important;
+  gap:12px!important;
+}
+#lessonsPage #lessonCards.lesson-card-grid > .lesson-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  background-color:#142846!important;
+  background-image:linear-gradient(115deg,#477eae 0%,#315f91 55%,#142846 100%)!important;
+}
+#lessonsPage #lessonCards .lesson-card .lesson-status,
+#lessonsPage #lessonCards .lesson-card .lesson-chip{
+  text-shadow:0 2px 3px rgba(0,0,0,.72),0 1px 1px rgba(0,0,0,.55)!important;
+}
+#lessonsPage button,
+#lessonDetailPage button,
+#dailyActivityReader .daily-activity-modal button,
+#learningIntroBackdrop[data-learning-intro-page="lessons"] button{
+  background-color:#142846!important;
+  background-image:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#142846 100%)!important;
+  text-shadow:0 2px 3px rgba(0,0,0,.72),0 1px 1px rgba(0,0,0,.55)!important;
+}
