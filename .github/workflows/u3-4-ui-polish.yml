@@ -2,7 +2,7 @@ name: SwiftDictionary U3.4 Shared UI Polish
 on:
   push:
     branches: [u3.4-development]
-    paths: ["index.html","ui-polish.css","premium-plan.html","terms.html","feedback.html","data-sources.html","tests/u3-4-ui-polish-static.test.mjs","tests/browser/u3-4-ui-polish.spec.js",".github/workflows/u3-4-ui-polish.yml"]
+    paths: ["index.html","ui-polish.css","premium-plan.html","terms.html","feedback.html","data-sources.html","tests/u3-4-ui-polish-static.test.mjs","tests/browser/u3-4-ui-polish.spec.js","tests/browser/u3-4-ui-polish-live.spec.js","playwright.live.config.js",".github/workflows/u3-4-ui-polish.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
         with: {node-version: 22}
       - run: |
           node --check tests/browser/u3-4-ui-polish.spec.js
+          node --check tests/browser/u3-4-ui-polish-live.spec.js
+          node --check playwright.live.config.js
           node --test tests/u3-4-ui-polish-static.test.mjs
           bash -n build.sh
       - run: |
@@ -38,3 +40,16 @@ jobs:
           curl -fsSL "$preview/ui-polish.css?v=3.4.0-p2&verify=$GITHUB_SHA" -o "$d/ui-polish.css"
           grep -q '#globalCourseControls' "$d/ui-polish.css"
           for p in premium-plan.html feedback.html terms.html data-sources.html; do curl -fsSL "$preview/$p?verify=$GITHUB_SHA" -o "$d/$p"; grep -q 'ui-polish.css?v=3.4.0-p2' "$d/$p"; done
+      - name: Verify actual Cloudflare Pages rendering in Chromium
+        env:
+          CI: "true"
+          SWIFT_LIVE_BASE_URL: https://u3-4-development.swiftdictionary.pages.dev
+          GITHUB_SHA: ${{ github.sha }}
+        run: npx playwright test tests/browser/u3-4-ui-polish-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
+      - name: Save actual preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-4-ui-polish-live-preview-screenshots
+          path: test-results/*live*.png
+          if-no-files-found: warn
