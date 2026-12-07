@@ -81,7 +81,7 @@ jobs:
           deployed=0
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --location --max-time 15 "$preview/?verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
-              if grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
+              if grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html" && grep -q 'global-language-selectors.js?v=3.4.0-p2' "$temp_dir/index.html"; then
                 deployed=1
                 break
               fi
@@ -91,6 +91,8 @@ jobs:
           done
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p73" -o "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/js/core/global-language-selectors.js?v=3.4.0-p2" -o "$temp_dir/global-language-selectors.js"
+          grep -q 'function positionListbox(control)' "$temp_dir/global-language-selectors.js"
           grep -q 'daily-learning.js?v=3.4.0-p14' "$temp_dir/feature-loader.js"
           grep -q 'lessons-ui.css?v=3.4.0-p16' "$temp_dir/feature-loader.js"
           curl --fail --silent --show-error --location "$preview/daily-learning.js?v=3.4.0-p14" -o "$temp_dir/daily-learning.js"
