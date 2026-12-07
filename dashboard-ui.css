@@ -43,7 +43,7 @@
 #profilePage .dashboard-data-note{margin:12px 0 0;color:#e7c9e5;font-size:.82rem;line-height:1.5}
 #profilePage .dashboard-achievement-summary{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;color:#e7d7ef}
 #profilePage .dashboard-achievement-summary strong{color:#f4c3e6;font-size:1.45rem;font-weight:900;text-shadow:0 2px 5px #0006}
-#profilePage .dashboard-achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#profilePage .dashboard-achievement-grid{display:block}#profilePage .dashboard-achievement-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 #profilePage .dashboard-achievement-card{
   display:flex;flex-direction:column;min-width:0;min-height:205px;padding:16px;border:1px solid #687da4;border-radius:16px;
   background:linear-gradient(145deg,#243f62 0%,#283451 62%,#3e2c50 100%);
@@ -68,12 +68,12 @@
 #profilePage .dashboard-practice-shell .stat-card strong{color:#f0b5dc;text-shadow:0 2px 4px #0006}
 #profilePage .dashboard-practice-shell .stat-card span{color:#e1e7f4}
 #profilePage .dashboard-practice-shell .review-topics-heading{color:#f0c8e8}
-@media(max-width:900px){#profilePage .dashboard-achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#profilePage .dashboard-achievement-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
   #profilePage .dashboard-tab-bar{grid-template-columns:repeat(5,minmax(118px,1fr));overflow-x:auto;padding:0 0 8px;scrollbar-width:thin}
   #profilePage .dashboard-progress-chart{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:14px 8px}
   #profilePage .dashboard-progress-bar-column{height:158px;grid-template-rows:18px 1fr 30px}
-  #profilePage .dashboard-achievement-grid{grid-template-columns:1fr}
+  #profilePage .dashboard-achievement-cards{grid-template-columns:1fr}
   #profilePage .dashboard-section-heading{flex-direction:column}
   #profilePage .dashboard-analytics-table{display:block;overflow-x:auto;white-space:nowrap}
   #profilePage .dashboard-filter-row{gap:6px}
