@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const shell = read("index.html"), skin = read("ui-polish.css");
 test("shell loads consolidated Dictionary theme with cache-busted stylesheet", () => {
-  assert.match(shell, /ui-polish\\.css\\?v=3\\.4\\.0-p9/);
-  assert.match(shell, /u3\\.4-ui-polish-09/);
+  assert.match(shell, /ui-polish\.css\?v=3\.4\.0-p9/);
+  assert.match(shell, /u3\.4-ui-polish-09/);
 });
 test("shared stylesheet uses the actual Dictionary page palette", () => {
   for (const q of [
@@ -34,7 +34,7 @@ test("all requested shared and standalone surfaces are themed", () => {
 });
 test("all standalone pages use the p9 shared stylesheet revision", () => {
   for (const p of ["premium-plan.html", "feedback.html", "terms.html", "data-sources.html"])
-    assert.match(read(p), /ui-polish\\.css\\?v=3\\.4\\.0-p9/);
+    assert.match(read(p), /ui-polish\.css\?v=3\.4\.0-p9/);
 });
 test("feedback dropdown and original form controls remain", () => {
   const s = read("feedback.html");
