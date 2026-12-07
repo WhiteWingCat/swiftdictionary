@@ -2,7 +2,7 @@
 
 **Application repository:** `WhiteWingCat/swiftdictionary`  
 **Application branch:** `u3.4-development`  
-**Current application branch head:** `e392009017fd74455d034b5bd292d9f38e024a3e`  
+**Current application branch head:** `91f3b769b39616fd8d8fad4c71c20613d986495d`  
 **Preview:** [U3.4 branch preview](https://u3-4-development.swiftdictionary.pages.dev/)
 
 ## Owner direction
@@ -19,7 +19,7 @@ The owner supplied a screenshot of the completed Quiz answer-review panel. They 
 - Correct and selected-wrong answers have distinct green and red treatments; ordinary options remain visually neutral.
 - Mobile option spacing and reduced-motion behaviour are included.
 - The Quiz stylesheet cache is `quiz-ui.css?v=3.4.0-p3`; `build.sh`, feature loader and the focused regression fixtures were updated.
-- Phase 4 workflow [#47784335035](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784335035) passed syntax/static/runtime checks, Cloudflare Pages preview asset verification and **10/10** focused Chromium checks, including the new review-header/answer-card regression.
+- Phase 4 workflow [#47786690032](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47786690032) passed syntax/static/runtime checks, Cloudflare Pages preview asset verification, **34/34** Quiz frontend Node checks and **11/11** focused Chromium checks, including the new mobile review-header/answer-card regression.
 
 ## Phase 5 Dashboard implementation started
 
@@ -50,14 +50,14 @@ The owner supplied a screenshot of the completed Quiz answer-review panel. They 
 
 ## Verification
 
-- Phase 5 workflow [#47784335047](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784335047) passed Dashboard source/syntax and static privacy/data checks, **11/11** Node unit tests, **4/4** focused Chromium browser tests, and Cloudflare Pages branch-preview verification for the lazy Dashboard JS/CSS and feature-loader p75.
+- Phase 5 workflow [#47786468542](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47786468542) passed Dashboard source/syntax and static privacy/data checks, **13/13** Node unit tests, **6/6** focused Chromium browser tests, and Cloudflare Pages branch-preview verification for the lazy Dashboard JS/CSS and feature-loader p75.
 - Phase 4 workflow [#47782993302](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47782993302) passed **10/10** focused Chromium Quiz checks, including the new transparent review header and answer-card redesign.
-- Phase 3 workflow [#47784335264](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784335264) passed **18/18** Node checks and **15/15** focused Chromium checks. Several stale test assumptions exposed by the shared loader update were corrected: CSS whitespace matching, the old p73 loader expectation and a hard-coded English prompt label that failed when the browser selected Chinese. These were test-contract corrections, not Dictionary/Lessons application defects. Phase 2 workflow [#47784334972](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784334972) passed **21/21** Dictionary/language regressions and **7/7** favourites/collection checks. Disposable local Supabase workflow [#47784334989](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784334989) passed Auth/RPC, Quiz content, Flashcards/Preferences, Lessons allowance and security-advisor checks using its own temporary local stack.
+- Phase 3 workflow [#47786165216](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47786165216) passed **18/18** Node checks and **15/15** focused Chromium checks. Several stale test assumptions exposed by the shared loader update were corrected: CSS whitespace matching, the old p73 loader expectation and a hard-coded English prompt label that failed when the browser selected Chinese. These were test-contract corrections, not Dictionary/Lessons application defects. Phase 2 workflow [#47784334972](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784334972) passed **21/21** Dictionary/language regressions and **7/7** favourites/collection checks. Disposable local Supabase workflow [#47784334989](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47784334989) passed Auth/RPC, Quiz content, Flashcards/Preferences, Lessons allowance and security-advisor checks using its own temporary local stack.
 
 ## Remaining Phase 5 acceptance and release gates
 
 - Owner visual review of the Dashboard preview remains required.
-- Some authoritative source endpoints are intentionally bounded (Quiz history 100, Quiz activity 1,000, Flashcards 100, Games 50). The UI discloses or marks incomplete evidence rather than inventing an all-time zero. A reviewed read-only aggregate may be needed if the owner requires exact historical unlock proof beyond these existing windows.
+- Some authoritative source endpoints are intentionally bounded (Quiz history 100, Quiz activity 1,000, Flashcards 100, Games 50). The UI discloses or marks incomplete evidence rather than inventing an all-time zero. Without a persistent achievement ledger, an unlocked achievement may become unprovable after its source session falls outside the bounded history; it then displays as unavailable, so the no-revocation/catalogue-snapshot requirement remains open. A reviewed read-only aggregate may be needed if the owner requires exact historical unlock proof beyond these existing windows.
 - No persistent achievement snapshot/ledger has been implemented. If content-catalogue growth must never revoke an earned “Master” snapshot, that persistence requires separate design, legal review and migration approval.
 - The Phase 0 legal/privacy gate remains open before persistent analytics or release: confirm the controller/operator and applicable jurisdictions with qualified counsel; publish a Privacy Notice; assess processor/cross-border arrangements; complete a DPIA-style review; and define retention/deletion semantics.
 - Phase 5 is **in progress, not complete**. Phase 6 has not started.
