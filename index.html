@@ -3387,8 +3387,17 @@ Lessons and Quiz use one text anchor and size. */
               return '<li><div class="practice-quiz-wrong-copy"><strong>'+escapeHTML(item.prompt_learning||"Missed Quiz question")+'</strong><small>'+escapeHTML(formatTopicName(item.topic_id))+'</small></div>'+lessonAction+'</li>';
             }).join("")
           : '<li class="muted-note">'+(quizReviewFailureCount ? "Some recent Quiz reviews could not be loaded." : recentQuizHistoryRows.length ? "No incorrect answers in your five most recent completed Quizzes." : "Complete a Quiz to see missed questions and their related lessons.")+'</li>';
+        const practiceTopicStats=[...byTopic.entries()].map(([topicId,entries])=>{
+          const questions=entries.reduce((sum,row)=>sum+Number(row.question_count),0);
+          const correct=entries.reduce((sum,row)=>sum+Number(row.correct_count),0);
+          return {topicId,label:formatTopicName(topicId),questions,accuracy:questions?Math.round(correct/questions*100):0};
+        }).filter(row=>row.questions>=3).sort((a,b)=>a.accuracy-b.accuracy||b.questions-a.questions).slice(0,6);
+        const newestFive=recentPractice.slice(0,5),previousFive=recentPractice.slice(5,10);
+        const practiceAccuracyOf=rows=>{const q=rows.reduce((sum,row)=>sum+Number(row.question_count),0);return q?Math.round(rows.reduce((sum,row)=>sum+Number(row.correct_count),0)/q*100):null;};
+        const newestAccuracy=practiceAccuracyOf(newestFive),previousAccuracy=practiceAccuracyOf(previousFive);
+        const practiceTrendDelta=newestAccuracy!==null&&previousAccuracy!==null?newestAccuracy-previousAccuracy:null;
         const practiceDetailText = recentPractice.length
-          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. The five most recent Quizzes are checked for weak topics and missed questions; missed questions link to their source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
+          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. Topic comparisons use recent first-attempt results; recommendations explain whether accuracy or the review interval triggered them. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
           : "No scored practice has been recorded yet. Complete a lesson, Daily Learning activity or Quiz to build your learning insights.";
         document.getElementById("practiceInsightsDetails").textContent = practiceDetailText + (dailyPracticeUnavailable ? " Daily activity practice data will appear after the matching server update is applied." : "");
 
@@ -3408,6 +3417,8 @@ Lessons and Quiz use one text anchor and size. */
           collectionItemCount:collectionItemsQ.error?null:collectionItemsQ.count,
           dailyCount:dailyActivityCountQ.error?null:dailyActivityCountQ.count,
           flashcardCompletedCount:flashcardHistory.length,
+          flashcardRows:flashcardHistory,
+          educationTileRows:educationTileGames,
           queenSweepComplete:flashcardHistory.some(row=>row.difficulty==="advanced"&&Number(row.incorrect_count)===0&&Number(row.unanswered_count)===0),
           flashcardHistoryTruncated:flashcardHistory.length>=100,
           gameCount:gamesRecentQ.error?null:(gamesRecentQ.data?.items||[]).length,
@@ -3425,7 +3436,8 @@ Lessons and Quiz use one text anchor and size. */
           practice:{
             sessions:recentPractice.length,correct:recentCorrect,questions:recentQuestions,
             accuracy:accuracyPercent,topics:Number(document.getElementById("practiceTopicsDue").textContent)||0,
-            retries:recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0)
+            retries:recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0),
+            topicStats:practiceTopicStats,trendDelta:practiceTrendDelta
           },
           loadEndlessReviews:async ids=>{
             if(!ids.length)return [];
