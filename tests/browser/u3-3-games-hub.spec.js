@@ -788,7 +788,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#dashboardEducationTileMistakes")).toHaveText("1");
   await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("75%");
   await expect(page.locator("#dashboardEducationTileWinRate")).toHaveText("100%");
-  await expect(page.locator("#dashboardEducationTileSection")).toContainText("Unlike Daily History");
+  await expect(page.locator("#dashboardEducationTileSection")).toContainText("Track successful rounds, accuracy and outcomes across your completed challenges.");
   const weakCard=page.locator("#profilePage .dashboard-flashcard-weak-card");
   const weakButton=page.locator("#profilePage .dashboard-flashcard-review-button");
   await expect(weakCard).toHaveCSS("background-image",/linear-gradient/);
