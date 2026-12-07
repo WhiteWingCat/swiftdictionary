@@ -38,7 +38,7 @@ assert(css.includes("data-dashboard-tab=history")&&css.includes("data-dashboard-
 assert(!dashboard.includes('class="dashboard-achievement-status"'),"Achievement cards must not render visible locked/unlocked/progress labels.");
 assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
-assert(loader.includes('dashboard-ui.css?v=3.4.0-p8'));
+assert(loader.includes('dashboard-ui.css?v=3.4.0-p9'));
 assert(loader.includes('dashboard.js?v=3.4.0-p8'));
 assert(html.includes('feature-loader.js?v=3.2.1-p80')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
 assert(loader.includes('dashboard.js?v=3.4.0-p8'));
