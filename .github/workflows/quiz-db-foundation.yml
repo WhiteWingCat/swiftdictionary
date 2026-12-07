@@ -1,3 +1,4 @@
+# U3.4 runs the same isolated Auth/RPC and authenticated Chromium Quiz suite.
 name: Quiz database foundation
 
 on:
