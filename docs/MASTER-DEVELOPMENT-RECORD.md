@@ -1163,3 +1163,5 @@ The immutable Cloudflare preview metadata gate was bypassed safely by serving th
 - No Production, main, Pages deployment, Supabase or merge operation occurred.
 
 Phase 6 remains **IN PROGRESS**; responsive geometry is passed, performance is inconclusive, and the remaining targeted UI and Games/Flashcards evidence is pending.
+
+**Follow-up test-harness correction (2026-12-07):** The expanded shared-shell test commit `0e2e3e458709ce1d3ac230b0d16f60219b309758` failed the Node syntax gate because a newline escape was inserted literally in the Playwright source. This was corrected in `5cc7599f10dadddfda17230e17bcc6876e4d2313`. The corrected commit is the current `u3.4-development` head. A fresh workflow run for the corrected head has not yet been observed; therefore the expanded Preferences/What's New/About/notification/loading/selector assertions remain **not yet validated**. The prior run's responsive tests passed, but that result does not cover this later test change.
