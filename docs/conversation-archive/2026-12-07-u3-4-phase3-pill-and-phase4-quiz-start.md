@@ -20,7 +20,7 @@ Work remains on the cumulative `u3.4-development` branch.
 - Added a focused static-layout Playwright spec and a Phase 4 workflow. Updated authenticated runtime test expectations/helpers to select a difficulty before starting.
 
 ## Verification
-- Phase 4 workflows `47758551886`, `47759063949` and `47759100314`: passed source/test syntax, Quiz frontend runtime/visual contracts, four Quiz typing-content/integration suites, and **2/2** focused Chromium layout tests (desktop and mobile). The later runtime-test helper was adapted to select a difficulty tab before invoking Start. The current preview-verification workflow is pending.
+- Phase 4 workflows `47758551886`, `47759063949` and `47759100314`: passed source/test syntax, Quiz frontend runtime/visual contracts, four Quiz typing-content/integration suites, and **2/2** focused Chromium layout tests (desktop and mobile). The later runtime-test helper was adapted to select a difficulty tab before invoking Start. Preview verification workflow `47759251153` passed on the updated branch. It confirmed the new Quiz heading, lazy-loaded Quiz runtime and difficulty-navigation styles are served by Cloudflare Pages; **2/2** desktop/mobile Chromium layout tests passed.
 - Phase 3 pill assertion passed in run `47758495908`; overall run failed at a separate activity-reader gradient assertion. The endpoint was corrected and p24 verification is in progress.
 - No production deployment, main merge, Supabase schema/data/RLS/RPC/configuration changes, or staging data changes.
 
