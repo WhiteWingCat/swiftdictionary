@@ -312,3 +312,5 @@ body.sd-standalone-page{
     animation:none!important;transition:none!important;
   }
 }
+
+/* p6 canonical palette verification: selectors, account, preferences, dialogs and standalone pages share these tokens. */
