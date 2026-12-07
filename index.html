@@ -3386,15 +3386,9 @@ Lessons and Quiz use one text anchor and size. */
               return '<li><div class="practice-quiz-wrong-copy"><strong>'+escapeHTML(item.prompt_learning||"Missed Quiz question")+'</strong><small>'+escapeHTML(formatTopicName(item.topic_id))+'</small></div>'+lessonAction+'</li>';
             }).join("")
           : '<li class="muted-note">'+(quizReviewFailureCount ? "Some recent Quiz reviews could not be loaded." : recentQuizHistoryRows.length ? "No incorrect answers in your five most recent completed Quizzes." : "Complete a Quiz to see missed questions and their related lessons.")+'</li>';
-        const practiceTopicStats=[...byTopic.entries()].map(([topicId,entries])=>{
-          const questions=entries.reduce((sum,row)=>sum+Number(row.question_count),0);
-          const correct=entries.reduce((sum,row)=>sum+Number(row.correct_count),0);
-          return {topicId,label:formatTopicName(topicId),questions,accuracy:questions?Math.round(correct/questions*100):0};
-        }).filter(row=>row.questions>=3).sort((a,b)=>a.accuracy-b.accuracy||b.questions-a.questions).slice(0,6);
-        const newestFive=recentPractice.slice(0,5),previousFive=recentPractice.slice(5,10);
-        const practiceAccuracyOf=rows=>{const q=rows.reduce((sum,row)=>sum+Number(row.question_count),0);return q?Math.round(rows.reduce((sum,row)=>sum+Number(row.correct_count),0)/q*100):null;};
-        const newestAccuracy=practiceAccuracyOf(newestFive),previousAccuracy=practiceAccuracyOf(previousFive);
-        const practiceTrendDelta=newestAccuracy!==null&&previousAccuracy!==null?newestAccuracy-previousAccuracy:null;
+        const dashboardAnalytics=window.SwiftDictionaryDashboard;
+        const practiceTopicStats=dashboardAnalytics?.aggregatePracticeTopics?.(practiceRows,formatTopicName)||[];
+        const practiceTrendDelta=dashboardAnalytics?.comparePracticeTrend?.(recentPractice)?.delta??null;
         const practiceDetailText = recentPractice.length
           ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. Topic comparisons use recent first-attempt results; recommendations explain whether accuracy or the review interval triggered them. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
           : "No scored practice has been recorded yet. Complete a lesson, Daily Learning activity or Quiz to build your learning insights.";
