@@ -20,15 +20,22 @@ assert(dashboard.includes("function renderGameAnalytics")&&dashboard.includes("f
 assert(dashboard.includes("function renderPracticeTrend"));
 assert(dashboard.includes("dashboard-course-completion-chart")&&dashboard.includes("dashboard-practice-session-row"));
 assert(html.includes('id="dashboardPracticeTrend"')&&!html.includes('id="practiceChart"'),"Practice Insights must use session bars, not the legacy gauge.");
+assert(!html.includes('id="practiceTopicsDue"')&&!html.includes('id="practiceReviewTopics"')&&!html.includes("Topics to review"),"Deprecated Topic to review UI must be removed.");
+assert(html.includes('class="dashboard-quiz-review-panel"')&&css.includes(".dashboard-quiz-review-panel"),"Quiz answers to revisit must use the Dashboard review panel.");
+assert(html.includes('dashboard-tab-icon" aria-hidden="true">!</span><span>Achievements</span>'),"Achievement tab must use an exclamation mark.");
+assert(dashboard.includes('dashboard-achievement-symbol" aria-hidden="true">!</span>')&&!dashboard.includes("dashboard-achievement-course-mark"),"Achievement cards must use one exclamation icon and omit the top-right icon.");
+assert(css.includes("#profilePage #dashboardTabFavourites .favorite-word-grid .word-card")&&css.includes("#profilePage #swiftFavoriteCollections .fc-folder-card"),"Favorite Words and Collections must use the new Dashboard tile styling.");
+assert(css.includes(".fc-dialog{")&&css.includes("#profilePage .dashboard-history-group")&&css.includes("#profilePage .dashboard-allowance-card"),"Create Folder, Daily History and Daily Allowance must use the Dashboard design.");
+
 assert(css.includes("data-dashboard-tab=history")&&css.includes("data-dashboard-tab=favourites")&&css.includes("data-dashboard-tab=analytics"));
 
 assert(!dashboard.includes('class="dashboard-achievement-status"'),"Achievement cards must not render visible locked/unlocked/progress labels.");
 assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
-assert(loader.includes('dashboard-ui.css?v=3.4.0-p6'));
-assert(loader.includes('dashboard.js?v=3.4.0-p6'));
-assert(html.includes('feature-loader.js?v=3.2.1-p78')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
-assert(loader.includes('dashboard.js?v=3.4.0-p6'));
+assert(loader.includes('dashboard-ui.css?v=3.4.0-p7'));
+assert(loader.includes('dashboard.js?v=3.4.0-p7'));
+assert(html.includes('feature-loader.js?v=3.2.1-p79')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
+assert(loader.includes('dashboard.js?v=3.4.0-p7'));
 const profileLoadStart=html.indexOf("async function loadProfileData()");
 const rendererLoad=html.indexOf('await window.SwiftDictionaryFeatureLoader.load("dashboard")',profileLoadStart);
 const dashboardDataBuild=html.indexOf("const dashboardAnalytics=window.SwiftDictionaryDashboard",profileLoadStart);
@@ -38,8 +45,8 @@ assert(css.includes("#profilePage .dashboard-tab-panel{")&&css.includes("grid-te
 assert(css.includes("#profilePage #dashboardFlashcardSection .dashboard-flashcard-weak-card")&&css.includes("#profilePage #dashboardEducationTileSection"),
   "Dashboard Flashcards/Weak Memory and EducationTile panels must have explicit visual treatments.");
 
-assert(html.includes('feature-loader.js?v=3.2.1-p78'));
-assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p78')&&build.includes('3.4.0-p6')&&build.includes('3.4.0-p6'),
+assert(html.includes('feature-loader.js?v=3.2.1-p79'));
+assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p79')&&build.includes('3.4.0-p7')&&build.includes('3.4.0-p7'),
   "Pages build rewrite must preserve all three Dashboard cache revisions.");
 assert(browserTests.includes("const profileMarkup=indexHtml.slice(profileStart,profileEnd)")&&browserTests.includes('SwiftDictionaryFeatureLoader.load("dashboard")'),
   "Dashboard browser tests must use the real index.html markup and actual lazy asset loader.");
