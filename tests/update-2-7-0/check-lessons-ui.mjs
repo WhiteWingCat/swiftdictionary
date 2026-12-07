@@ -19,7 +19,7 @@ const count=(s,p)=>(s.match(p)||[]).length;
 assert.equal(count(html,/id="dailyPreferencesLegend"/g),1);
 assert(html.includes('<h1>Dictionary</h1>') && html.includes('<div class="eyebrow">WORD EXPLORER</div>'));
 assert(html.includes('Explore words, discover meanings and examples, and build your vocabulary.'));
-assert(html.includes('.dictionary-filter-pills,#dictionaryFilterColumn{') && html.includes('display:flex!important;flex-flow:row nowrap!important'));
+assert(/\.dictionary-filter-pills,\s*#dictionaryFilterColumn\s*\{[^}]*display:flex!important;flex-flow:row nowrap!important/.test(html), "Dictionary filter pills must remain in one horizontal row.");
 assert(css.includes('#lessonsPage #dailyActivityGrid .daily-activity-tabs{') && css.includes('display:flex!important;flex-flow:row nowrap!important'));
 assert(daily.includes('data-allowance-display="numeric-only"'));
 assert(!daily.includes('daily-activity-allowance-track'), "Daily allowance must be numeric only; no progress gauge markup.");
