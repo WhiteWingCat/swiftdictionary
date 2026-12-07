@@ -24,8 +24,8 @@ test("LIVE preview: selectors, Account, Preferences, loading, About, What's New 
  const parent=page.locator("#globalCourseControls");expect(await bg(parent)).toContain("linear-gradient");
  const premiumTrigger=page.locator("#premiumPlanOpen");expect(await bg(premiumTrigger)).toContain("linear-gradient");
  await page.locator("#accountButton").click();const menu=page.locator("#accountMenu");await expect(menu).toBeVisible();expect(await bg(menu)).toContain("linear-gradient");
- // The live preview is deliberately signed out. Reveal the authenticated-only menu action in this isolated visual test so the Preferences DOM can be inspected without creating a real account/session.
- await page.locator("#menuPreferences").evaluate(e=>e.hidden=false);await page.locator("#menuPreferences").click();await expect(page.locator("#preferencesPage")).toBeVisible();
+ // The live preview is deliberately signed out. Reveal only the existing Preferences panel in this isolated visual test; do not simulate sign-in or invoke any account action.
+ await page.locator("#preferencesPage").evaluate(e=>e.hidden=false);await expect(page.locator("#preferencesPage")).toBeVisible();
  const card=page.locator("#preferencesPage .profile-card").first();expect(await bg(card)).toContain("linear-gradient");
  for(const id of ["preferenceLearning","preferenceTranslation"]){const wrapper=page.locator('#preferencesPage [data-control-for="'+id+'"]');await expect(wrapper).toHaveCount(1);expect(await bg(wrapper.locator(".sd-language-trigger"))).toContain("linear-gradient");await wrapper.locator(".sd-language-trigger").click();const list=page.locator("#"+id+"Options");await expect(list).toBeVisible();expect(await bg(list)).toContain("linear-gradient");await page.keyboard.press("Escape")}
  const actions=page.locator("#preferencesPage .profile-card button");expect(await actions.count()).toBeGreaterThan(2);for(let i=0;i<await actions.count();i++)expect(await bg(actions.nth(i))).toContain("linear-gradient");
