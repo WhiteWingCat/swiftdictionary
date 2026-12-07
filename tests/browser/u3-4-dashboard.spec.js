@@ -4,50 +4,27 @@ const path = require("node:path");
 const dashboardCss = fs.readFileSync(path.resolve(__dirname,"../../dashboard-ui.css"),"utf8");
 const dashboardJs = path.resolve(__dirname,"../../dashboard.js");
 
+const indexHtml = fs.readFileSync(path.resolve(__dirname,"../../index.html"),"utf8");
+const appStylesStart=indexHtml.indexOf("<style>");
+const appStylesEnd=indexHtml.indexOf("</style>",appStylesStart)+8;
+const profileStart=indexHtml.indexOf('<section id="profilePage"');
+const profileEnd=indexHtml.indexOf('<section id="preferencesPage"',profileStart);
+if(appStylesStart<0||appStylesEnd<8||profileStart<0||profileEnd<=profileStart)throw new Error("Could not extract the real Dashboard markup and shared styles from index.html");
+const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
+const profileMarkup=indexHtml.slice(profileStart,profileEnd)
+  .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
+  .replace('<div id="profileContent" hidden>','<div id="profileContent">');
+const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p77";
+
 async function loadDashboard(page,width=1280){
   await page.setViewportSize({width,height:900});
-  await page.setContent(`
-    <style>${dashboardCss}</style>
-    <section id="profilePage"><div id="profileContent">
-      <nav class="dashboard-tab-bar">
-        <button class="dashboard-tab" data-dashboard-tab="favourites">Favourites</button>
-        <button class="dashboard-tab" data-dashboard-tab="progress">Learning Progress</button>
-        <button class="dashboard-tab" data-dashboard-tab="achievements">Achievements</button>
-        <button class="dashboard-tab" data-dashboard-tab="history">Daily History</button>
-        <button class="dashboard-tab" data-dashboard-tab="analytics">Analytics</button>
-      </nav>
-      <div id="dashboardLearningProgress"></div>
-      <button data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All</button>
-      <button data-dashboard-progress-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
-      <button data-dashboard-progress-filter data-filter-group="range" data-filter-value="365" aria-pressed="true">365 days</button>
-      <button data-dashboard-progress-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
-      <div id="dashboardLessonsQuizAnalytics"></div>
-      <button data-dashboard-analytics-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
-      <button data-dashboard-analytics-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">Chinese</button>
-      <button data-dashboard-analytics-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
-      <div id="dashboardAchievementsGrid"></div>
-      <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
-      <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
-      <div id="dashboardFlashcardGames"></div><div id="dashboardFlashcardAttempts"></div><div id="dashboardFlashcardAccuracy"></div><div id="dashboardFlashcardStatus"></div>
-      <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div><div id="dashboardEducationTileStatus"></div>
-            <section id="dashboardFlashcardSection" class="dashboard-flashcard-shell"><div id="dashboardFlashcardTrend"></div><div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><p class="eyebrow">PERSONALISED REVIEW</p><h4>Weak Memory</h4><p id="dashboardFlashcardWeakSummary">48 items to revisit</p></div><button class="dashboard-flashcard-review-button">Review Weak Memory</button></div></section><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
-      <div id="dashboardPracticeTopicChart"></div>
-      <div id="dashboardPracticeTrend"></div><strong id="practiceCorrectCount">0</strong><strong id="practiceIncorrectCount">0</strong>
-      <div class="dashboard-flashcard-weak-card" id="dashboardWeakMemory"></div>
-      <section class="dashboard-educationtile-analytics" id="dashboardEducationTileSection"></section>
-      <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
-      <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
-      <button data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
-      <button data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
-      <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
-      <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">Chinese</button>
-      <button data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
-      <button data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
-      <p id="dashboardPracticeSummary"></p>
-    </div></section>`);
-  await page.addScriptTag({path:dashboardJs});
+  await page.setContent('<!doctype html><html><head><base href="http://127.0.0.1:4173/">'+appStyles+'</head><body>'+profileMarkup+'</body></html>');
+  await page.addScriptTag({url:featureLoaderUrl});
+  await page.evaluate(()=>window.SwiftDictionaryFeatureLoader.load("dashboard"));
+  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p5"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p6"]')).toHaveCount(1);
   await page.evaluate(()=>{
-    const now=Date.now(),day=(n)=>new Date(now-n*86400000).toISOString();
+    const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString();
     window.SwiftDictionaryDashboard.render({
       translationLanguage:"en",timezone:"UTC",
       activityRows:[{language_code:"en",created_at:day(2)},{language_code:"zh",created_at:day(3)}],
