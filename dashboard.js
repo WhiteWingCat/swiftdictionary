@@ -199,11 +199,11 @@
     const practice=root?.querySelector("#dashboardPracticeSummary");
     if(practice){
       const p=state.practice||{};
-      practice.textContent=p.questions?text(lang,"practiceSummary",{sessions:p.sessions,correct:p.correct,questions:p.questions,accuracy:p.accuracy}):text(lang,"practiceEmpty");
+      const summary=p.questions?text(lang,"practiceSummary",{sessions:p.sessions,correct:p.correct,questions:p.questions,accuracy:p.accuracy}):text(lang,"practiceEmpty");
       const extras=[];
       if(p.topics>0)extras.push(text(lang,"practiceTopics",{count:p.topics}));
       if(p.retries>0)extras.push(text(lang,"practiceRetries",{count:p.retries}));
-      practice.dataset.detail=extras.join(" ");
+      practice.textContent=[summary,...extras].filter(Boolean).join(" ");
     }
   }
   function onTabChange(tab){
