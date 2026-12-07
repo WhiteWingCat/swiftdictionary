@@ -21,8 +21,8 @@ async function loadDashboard(page,width=1280){
       <div id="dashboardAchievementsGrid"></div>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
-      <div id="dashboardFlashcardGames"></div><div id="dashboardFlashcardAttempts"></div><div id="dashboardFlashcardAccuracy"></div>
-      <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div>
+      <div id="dashboardFlashcardGames"></div><div id="dashboardFlashcardAttempts"></div><div id="dashboardFlashcardAccuracy"></div><div id="dashboardFlashcardStatus"></div>
+      <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div><div id="dashboardEducationTileStatus"></div>
             <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
       <div id="dashboardPracticeTopicChart"></div>
       <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
@@ -47,8 +47,8 @@ async function loadDashboard(page,width=1280){
       quizAvailable:true,lessonAvailable:true,
       savedWords:[{course:"en",word:"apple"}],savedWordsAvailable:true,
       collectionItemCount:0,collectionsAvailable:true,dailyCount:2,dailyAvailable:true,
-      flashcardAnalyticsRows:[{incorrect_count:1,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{incorrect_count:2,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(12)}],flashcardsAvailable:true,
-      educationTileAnalyticsRows:[{rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)}],
+      flashcardAnalyticsRows:[{incorrect_count:1,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{incorrect_count:2,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(42)}],flashcardsAvailable:true,
+      educationTileAnalyticsRows:[{rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)},{rounds:6,correct_count:6,incorrect_count:4,status:"lost",learning_language_code:"en",translation_language_code:"zh",completed_at:day(42)}],
       gameRows:[{game:"flashcard",mode:"recall",session_id:"f1",rounds:10},{game:"educationtile",mode:"beginner",session_id:"e1",rounds:10}],gamesAvailable:true,
       practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2,topicStats:[{label:"Vocabulary",accuracy:65,questions:10}],trendDelta:4}
     });
@@ -147,11 +147,19 @@ test("achievement cards omit visible status labels while preserving the achievem
 test("Flashcards and EducationTile analytics charts respond to course filters",async({page})=>{
   await loadDashboard(page);
   await expect(page.locator("#dashboardFlashcardTrend .dashboard-mini-bar-column")).toHaveCount(2);
-  await expect(page.locator("#dashboardEducationTileTrend .dashboard-mini-bar-column")).toHaveCount(1);
+  await expect(page.locator("#dashboardEducationTileTrend .dashboard-mini-bar-column")).toHaveCount(2);
   await page.locator('[data-dashboard-flashcard-filter][data-filter-group="course"][data-filter-value="en"]').click();
   await expect(page.locator("#dashboardFlashcardGames")).toHaveText("1");
   await expect(page.locator("#dashboardFlashcardAccuracy")).toHaveText("90%");
   await page.locator('[data-dashboard-educationtile-filter][data-filter-group="course"][data-filter-value="zh"]').click();
+  await expect(page.locator("#dashboardEducationTileGames")).toHaveText("1");
+  await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("80%");
+  await page.locator('[data-dashboard-flashcard-filter][data-filter-group="course"][data-filter-value="all"]').click();
+  await page.locator('[data-dashboard-flashcard-filter][data-filter-group="range"][data-filter-value="30"]').click();
+  await expect(page.locator("#dashboardFlashcardGames")).toHaveText("1");
+  await expect(page.locator("#dashboardFlashcardAccuracy")).toHaveText("90%");
+  await page.locator('[data-dashboard-educationtile-filter][data-filter-group="course"][data-filter-value="all"]').click();
+  await page.locator('[data-dashboard-educationtile-filter][data-filter-group="range"][data-filter-value="30"]').click();
   await expect(page.locator("#dashboardEducationTileGames")).toHaveText("1");
   await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("80%");
 });
@@ -160,4 +168,22 @@ test("Practice Insights renders topic accuracy bars and a meaningful trend",asyn
   await loadDashboard(page);
   await expect(page.locator("#dashboardPracticeTopicChart .dashboard-practice-topic-row")).toHaveCount(1);
   await expect(page.locator("#dashboardPracticeSummary")).toContainText("improving");
+});
+
+
+test("unavailable game analytics remain unavailable instead of displaying false zeroes",async({page})=>{
+  await loadDashboard(page);
+  await page.evaluate(()=>{
+    window.SwiftDictionaryDashboard.render({
+      translationLanguage:"en",timezone:"UTC",
+      flashcardsAvailable:false,gamesAvailable:false,
+      flashcardAnalyticsRows:[],educationTileAnalyticsRows:[],
+      practice:{sessions:0,correct:0,questions:0,accuracy:0,topics:0,retries:0}
+    });
+  });
+  for(const id of ["#dashboardFlashcardGames","#dashboardFlashcardAttempts","#dashboardFlashcardAccuracy","#dashboardEducationTileGames","#dashboardEducationTileRounds","#dashboardEducationTileMistakes","#dashboardEducationTileAccuracy","#dashboardEducationTileWinRate"])
+    await expect(page.locator(id)).toHaveText("—");
+  await expect(page.locator("#dashboardFlashcardTrend")).toContainText("temporarily unavailable");
+  await expect(page.locator("#dashboardEducationTileTrend")).toContainText("temporarily unavailable");
+  await expect(page.locator("#dashboardEducationTilePairs")).toContainText("temporarily unavailable");
 });
