@@ -4,8 +4,8 @@ const path = require("node:path");
 const dashboardCss = fs.readFileSync(path.resolve(__dirname,"../../dashboard-ui.css"),"utf8");
 const dashboardJs = path.resolve(__dirname,"../../dashboard.js");
 
-async function loadDashboard(page){
-  await page.setViewportSize({width:1280,height:900});
+async function loadDashboard(page,width=1280){
+  await page.setViewportSize({width,height:900});
   await page.setContent(`
     <style>${dashboardCss}</style>
     <section id="profilePage"><div id="profileContent">
@@ -69,8 +69,8 @@ test("Dashboard course and date filters update progress and Lessons/Quiz analyti
 });
 
 test("Dashboard layout remains within the mobile viewport",async({page})=>{
+  await loadDashboard(page,390);
   await page.setViewportSize({width:390,height:844});
-  await loadDashboard(page);
   const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns}));
   expect(metrics.scroll).toBeLessThanOrEqual(metrics.width);
   expect(metrics.cards.split(" ").length).toBe(1);
