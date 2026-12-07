@@ -36,7 +36,7 @@ assert(daily.includes("function setDailyPreferenceStatus"));
 assert(daily.includes('byId("dailyPreferencesStatus")'));
 const permanent=html.slice(l0,l1);
 for(const id of ['class="difficulty-tabs"','id="lessonAllowance"','id="lessonCards"'])assert(permanent.includes(id));
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p24"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p25"));
 assert(!css.includes(".daily-activity-tab-indicator{\n  display:inline-flex"), "Daily Learning tabs must not display +/- expand/collapse icons.");
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-tab-indicator{display:none!important}"));
 assert(!css.includes(".daily-activity-allowance-track{"), "Daily Learning allowance must not include a gauge or progress track.");
@@ -168,10 +168,10 @@ assert(css.includes("transition:transform .48s cubic-bezier(.2,.75,.25,1) !impor
 assert(css.includes("#dailyActivityReader.open .daily-activity-modal"));
 assert(css.includes("#dailyActivityReader.closing .daily-activity-modal"));
 assert(css.includes("transition:opacity .12s ease !important") && css.includes("transform:none !important"), "Reduced-motion users should receive a brief fade without the sliding panel.");
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p24"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p25"));
 assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p14"));
 assert(build.split("\n").some(line=>line.includes("daily-learning[.]js")&&line.includes("v=3.4.0-p14")));
-assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css")&&line.includes("v=3.4.0-p24")));
+assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css")&&line.includes("v=3.4.0-p25")));
 assert(build.split("\n").some(line=>line.includes("feature-loader[.]js")&&line.includes("v=3.2.1-p73")));
 assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p73"));
 
@@ -239,7 +239,7 @@ assert(css.includes("#lessonsPage #lessonLibrary .lesson-card{"));
 assert(css.includes("#lessonsPage .daily-activity-panel{"));
 assert(css.includes("#lessonDetailPage #lessonReader.lesson-detail-reader{"));
 assert(css.includes("#lessonDetailPage #lessonReaderContent .lesson-practice-box{"));
-assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p24"));
+assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p25"));
 
 
 assert(!html.includes('id="dailyLearningIntro"') && !html.includes('id="dailyLearningAllowanceNote"'));
