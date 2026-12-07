@@ -14,6 +14,10 @@ on:
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
       - "scripts/quiz/validate-quiz-frontend.mjs"
+      - "tests/quiz-typing-content.test.cjs"
+      - "tests/quiz-typing-advanced-content.test.cjs"
+      - "tests/quiz-typing-translation-content.test.cjs"
+      - "tests/quiz-typing-integration.test.cjs"
       - ".github/workflows/u3-4-phase4-quiz.yml"
 permissions:
   contents: read
