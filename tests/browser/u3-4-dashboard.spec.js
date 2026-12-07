@@ -141,9 +141,13 @@ test("Every Dashboard tab remains within the mobile viewport",async({page})=>{
     await showDashboardTab(page,tab);
     const metrics=await page.evaluate(()=>({
       width:innerWidth,scroll:document.documentElement.scrollWidth,
-      cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns
+      cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns,
+      offenders:[...document.querySelectorAll("#profilePage *")].map(node=>{
+        const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
+        return {tag:node.tagName,id:node.id,className:typeof node.className==="string"?node.className:"",left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,overflowX:style.overflowX};
+      }).filter(item=>item.right>innerWidth+1||item.left< -1||item.scrollWidth>item.clientWidth+2).sort((a,b)=>b.right-a.right).slice(0,16)
     }));
-    expect(metrics.scroll,tab+" tab horizontal overflow").toBeLessThanOrEqual(metrics.width);
+    expect(metrics.scroll,tab+" tab horizontal overflow: "+JSON.stringify(metrics.offenders)).toBeLessThanOrEqual(metrics.width);
     if(tab==="achievements")expect(metrics.cards.split(" ").length).toBe(1);
   }
 });
