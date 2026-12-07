@@ -97,22 +97,33 @@
     for(const q of questions||[]){if(q.is_correct===true){current++;best=Math.max(best,current);}else current=0;}
     return best;
   }
-  function buildBuckets(range,timezone){
+  function buildBuckets(range,timezone,rows=[]){
     const today=dateKey(Date.now(),timezone),end=new Date(today+"T00:00:00Z"),buckets=[];
-    const weekly=range==="30"||range==="90",count=range==="30"?6:range==="90"?6:12;
-    const span=range==="30"?5:range==="90"?15:30;
-    for(let i=count-1;i>=0;i--){
+    if(range==="all"){
+      const years=(rows||[]).map(r=>Number(dateKey(r.created_at,timezone).slice(0,4))).filter(Number.isFinite);
+      const first=Math.max(years.length?Math.min(...years):end.getUTCFullYear(),end.getUTCFullYear()-11);
+      for(let year=first;year<=end.getUTCFullYear();year++)buckets.push({start:year+"-01-01",end:year+"-12-31",label:String(year),count:0});
+      return buckets;
+    }
+    if(range==="365"){
+      for(let i=11;i>=0;i--){
+        const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-i,1));
+        const finish=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0));
+        buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat("en",{month:"short",timeZone:"UTC"}).format(start),count:0});
+      }
+      return buckets;
+    }
+    const span=range==="30"?5:15;
+    for(let i=5;i>=0;i--){
       const finish=new Date(end);finish.setUTCDate(finish.getUTCDate()-i*span);
       const start=new Date(finish);start.setUTCDate(start.getUTCDate()-(span-1));
-      const keyStart=start.toISOString().slice(0,10),keyEnd=finish.toISOString().slice(0,10);
-      const label=weekly?new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(start)+"–"+new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(finish):new Intl.DateTimeFormat("en",{month:"short",year:"2-digit",timeZone:"UTC"}).format(finish);
-      buckets.push({start:keyStart,end:keyEnd,label,count:0});
+      buckets.push({start:start.toISOString().slice(0,10),end:finish.toISOString().slice(0,10),label:new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(start)+"–"+new Intl.DateTimeFormat("en",{month:"short",day:"numeric",timeZone:"UTC"}).format(finish),count:0});
     }
     return buckets;
   }
-  function aggregateActivity(rows,{course="all",range="180",timezone="UTC"}={}){
+  function aggregateActivity(rows,{course="all",range="365",timezone="UTC"}={}){
     const days=range==="all"?null:Number(range),filtered=(rows||[]).filter(r=>(course==="all"||r.language_code===course)&&withinDays(r.created_at,days,timezone));
-    const bucketRange=range==="all"?"365":range,buckets=buildBuckets(bucketRange,timezone);
+    const buckets=buildBuckets(range,timezone,filtered);
     for(const row of filtered){const key=dateKey(row.created_at,timezone);const bucket=buckets.find(b=>key>=b.start&&key<=b.end);if(bucket)bucket.count++;}
     return {filtered,buckets};
   }
@@ -158,7 +169,7 @@
       const percent=r.available?Math.round(r.progress/r.target*100):0;
       return '<article class="dashboard-achievement-card'+(r.unlocked?' is-unlocked':'')+'"><div class="dashboard-achievement-top"><span class="dashboard-achievement-symbol" aria-hidden="true">'+(r.unlocked?'✓':'✦')+'</span><span class="dashboard-achievement-status">'+esc(status)+'</span></div><h4>'+esc(r.title)+'</h4><p>'+esc(r.description)+'</p><div class="dashboard-achievement-progress"><div class="dashboard-achievement-progress-label"><span>'+esc(copy.progressLabel)+'</span><strong>'+(r.available?esc(r.progress)+' '+esc(copy.of)+' '+esc(r.target):'—')+'</strong></div><div class="dashboard-achievement-track"'+(r.available?' role="progressbar" aria-valuemin="0" aria-valuemax="'+r.target+'" aria-valuenow="'+r.progress+'" aria-label="'+esc(r.title)+' '+esc(copy.progressLabel)+'"':' aria-hidden="true"')+'><span style="width:'+percent+'%"></span></div></div>'+(r.note?'<small class="dashboard-achievement-note">'+esc(r.note)+'</small>':'')+'</article>';
     }).join("");
-    host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div>'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>');
+    host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div><div class="dashboard-achievement-cards">'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>')+'</div>';
   }
   let state=null,achievementFilter="all",progressFilters={course:"all",range:"365"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
   function bindFilterButtons(root,selector,onChange,current){
