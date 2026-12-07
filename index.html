@@ -3087,7 +3087,8 @@ Lessons and Quiz use one text anchor and size. */
       if (!supabaseClient || !currentUser) return;
       const accountIdAtStart = currentUser.id;
       const stillSameAccount = () => currentUser?.id === accountIdAtStart;
-      const dashboardVisible = !document.getElementById("profilePage")?.hidden;
+      const profilePage = document.getElementById("profilePage");
+      const dashboardVisible = !!profilePage && !profilePage.hidden;
 
       // Dashboard presentation and analytics are loaded only when its page is
       // active. Authentication on Dictionary still hydrates account preferences
