@@ -655,7 +655,7 @@ Lessons and Quiz use one text anchor and size. */
               <div class="stat-card"><strong id="practiceSummaries">0</strong><span>Recent practice summaries</span></div>
               <div class="stat-card"><strong id="practiceRetries">0</strong><span>Retry attempts</span></div>
             </div>
-            <div class="practice-chart-wrap"><div id="practiceChart" class="practice-chart" role="img" aria-label="No practice data recorded yet"><span id="practiceCorrectSegment" class="practice-correct-segment"></span><span id="practiceIncorrectSegment" class="practice-incorrect-segment"></span></div><div class="practice-chart-legend"><span><i class="legend-dot correct"></i> Correct first attempts: <strong id="practiceCorrectCount">0</strong></span><span><i class="legend-dot incorrect"></i> Incorrect first attempts: <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview"></div><h4 class="review-topics-heading">Topics to review</h4><ul id="practiceReviewTopics" class="review-topic-list"><li class="muted-note">Complete more practice to receive topic recommendations.</li></ul>
+            <div class="dashboard-practice-trend-panel"><div class="dashboard-practice-chart-heading"><div><h4>Recent practice sessions</h4><p>First-attempt accuracy across your 10 latest scored activities</p></div><div class="dashboard-practice-legend"><span><i class="is-correct"></i> Correct</span><span><i class="is-incorrect"></i> Missed</span></div></div><div id="dashboardPracticeTrend" class="dashboard-practice-trend" aria-live="polite"><p class="muted-note">Loading practice performance…</p></div><div class="dashboard-practice-totals"><span>Correct first attempts <strong id="practiceCorrectCount">0</strong></span><span>Missed first attempts <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview"></div><h4 class="review-topics-heading">Topics to review</h4><ul id="practiceReviewTopics" class="review-topic-list"><li class="muted-note">Complete more practice to receive topic recommendations.</li></ul>
             <h4 class="review-topics-heading">Quiz answers to revisit</h4>
             <ul id="practiceQuizWrongAnswers" class="practice-quiz-wrong-list"><li class="muted-note">Complete a Quiz to see missed questions and their related lessons.</li></ul>
             <p id="practiceInsightsDetails" class="muted-note">Practice Insights combines lesson practice, Daily Learning and completed Quiz reviews. Missed Quiz questions can link back to their source lessons.</p><p id="dashboardPracticeSummary" class="muted-note" aria-live="polite"></p>
@@ -3335,9 +3335,7 @@ Lessons and Quiz use one text anchor and size. */
         const incorrectCount = Math.max(0,recentQuestions-recentCorrect);
         document.getElementById("practiceCorrectCount").textContent = recentCorrect;
         document.getElementById("practiceIncorrectCount").textContent = incorrectCount;
-        document.getElementById("practiceCorrectSegment").style.width = recentQuestions ? (recentCorrect/recentQuestions*100)+"%" : "0%";
-        document.getElementById("practiceIncorrectSegment").style.width = recentQuestions ? (incorrectCount/recentQuestions*100)+"%" : "0%";
-        document.getElementById("practiceChart").setAttribute("aria-label",recentQuestions ? recentCorrect+" correct first attempts and "+incorrectCount+" incorrect first attempts out of "+recentQuestions+" questions." : "No practice data recorded yet.");
+        // The Dashboard now renders each scored activity as a readable bar row.
         document.getElementById("practiceSummaries").textContent = recentPractice.length;
         document.getElementById("practiceRetries").textContent = recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0);
         const byTopic = new Map();
@@ -3439,7 +3437,11 @@ Lessons and Quiz use one text anchor and size. */
             sessions:recentPractice.length,correct:recentCorrect,questions:recentQuestions,
             accuracy:accuracyPercent,topics:Number(document.getElementById("practiceTopicsDue").textContent)||0,
             retries:recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0),
-            topicStats:practiceTopicStats,trendDelta:practiceTrendDelta
+            topicStats:practiceTopicStats,trendDelta:practiceTrendDelta,
+            recentRows:recentPractice.map(row=>({
+              practice_at:row.practice_at,correct_count:Number(row.correct_count)||0,
+              question_count:Number(row.question_count)||0,retry_count:Number(row.retry_count)||0
+            }))
           },
           loadEndlessReviews:async ids=>{
             if(!ids.length)return [];
