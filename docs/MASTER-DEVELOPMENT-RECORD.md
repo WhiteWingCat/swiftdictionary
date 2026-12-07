@@ -4962,3 +4962,12 @@ For bug fixes and feature corrections, reconstruct the specific affected script,
 - Scope boundary confirmed: native collection/card prompts in `flashcards.js` remain assigned to Phase 6; `lessonTopicFilter` remains assigned to Phase 3. All four shared course/translation selectors are custom. The selector module is 8,421 source characters (213 lines) with no added third-party dependency. This source-size observation is not a performance benchmark; Phase 6 retains the like-for-like performance comparison against Phase 0.
 
 **Phase 1 exit:** CLOSED. Proceed to Phase 2 only after the next development request/authorization; do not merge PR #34 or change Production as part of this closeout.
+
+
+# 2026-12-07 — U3.4 Phase 3 category-pill correction and Phase 4 Quiz start
+
+The owner approved Phase 4 after reviewing the Dictionary and Lessons preview, and supplied a screenshot requesting more room for the Permanent Lessons category pill's Chinese topic, Pinyin and English translation. The pill now has a 220px desktop minimum (bounded by available width), a 190px mobile minimum, larger padding and clearer line spacing. Lessons asset version is `3.4.0-p24`; its focused pill assertion passed. A separate activity-reader gradient assertion failed in the earlier Phase 3 run; the activity reader's deep-blue endpoint was restored and a clean p24 run was started. Phase 3 is not closed until that run passes.
+
+Phase 4 is ACTIVE on the existing `u3.4-development` branch. Quiz difficulty navigation was reconstructed as three accessible difficulty selector buttons plus one selected challenge panel, replacing three large cards. The approved dark-blue-to-magenta gradient is applied to Quiz hero, difficulty navigation/panel, allowance, session, question and review surfaces. The explicit website allowance-consumption confirmation is preserved; server-side allowance enforcement and existing session/save/resume/submit/abandon/review logic remain unchanged. Runtime expectations were updated and focused layout tests added. Workflow `47758551886` passed syntax, static/runtime contracts, Quiz typing-content suites and **2/2** desktop/mobile Chromium layout tests. This is an initial UI milestone; authenticated end-to-end Quiz flow regression and course/date Lessons/Quiz analytics remain to be implemented and verified. No main merge, production deployment, Supabase schema/data/RLS/RPC/configuration change or staging data change occurred.
+
+Detailed archive: `docs/conversation-archive/2026-12-07-u3-4-phase3-pill-and-phase4-quiz-start.md`.
