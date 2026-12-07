@@ -18,6 +18,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  checks: read
 concurrency:
   group: u3-4-phase6-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
@@ -91,42 +92,63 @@ jobs:
         run: |
           npm init -y
           npm install --no-save @playwright/test
-          npx playwright install --with-deps chromium
-      - name: Verify the candidate Pages preview serves the tested revision assets
+          npx playwright install --with      - name: Verify the immutable Pages deployment serves the tested revision assets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          preview="https://u3-4-development.swiftdictionary.pages.dev"
-          d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
-          ready=false
-          for attempt in $(seq 1 18); do
-            if curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
-              && grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html" \
-              && grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html" \
-              && grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html" \
-              && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' "$d/index.html" \
-              && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js" \
-              && grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js" \
-              && grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js" \
-              && grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"; then
-              ready=true
-              echo "Candidate preview assets match $GITHUB_SHA (attempt $attempt)"
-              break
-            fi
-            echo "Waiting for Cloudflare Pages preview deployment (attempt $attempt/18)"
-            sleep 10
+          api="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100"
+          preview=""
+          for attempt in $(seq 1 36); do
+            response="$(curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${GH_TOKEN}" "$api")"
+            probe="$(printf '%s' "$response" | python3 -c 'import json,re,sys
+data=json.load(sys.stdin)
+runs=[r for r in data.get("check_runs",[]) if r.get("name")=="Cloudflare Pages"]
+if not runs:
+ print("pending")
+ raise SystemExit
+run=max(runs,key=lambda r:r.get("started_at") or "")
+if run.get("status")!="completed":
+ print("pending")
+elif run.get("conclusion")!="success":
+ print("failed: Cloudflare Pages deployment did not succeed")
+ print((run.get("output") or {}).get("summary") or "")
+else:
+ summary=(run.get("output") or {}).get("summary") or ""
+ urls=re.findall(r"https://[a-z0-9-]+\\.swiftdictionary\\.pages\\.dev",summary)
+ url=next((u for u in urls if not re.search(r"https://(?:u3-4-development|swiftdictionary)\\.swiftdictionary\\.pages\\.dev",u)),None)
+ print("ready:"+url if url else "failed: immutable preview URL missing from successful Pages deployment check")
+')"
+            case "$probe" in
+              ready:*) preview="${probe#ready:}"; break ;;
+              failed:*) echo "$probe"; exit 1 ;;
+              *) echo "Waiting for the current commit's Cloudflare Pages deployment check (attempt $attempt/36)"; sleep 5 ;;
+            esac
           done
-          if [ "$ready" != true ]; then
-            echo "Candidate preview did not publish the expected revision assets"
+          if [ -z "$preview" ]; then
+            echo "Cloudflare Pages did not publish an immutable preview URL for $GITHUB_SHA"
             exit 1
           fi
+          echo "Using immutable Pages preview: $preview"
+          echo "SWIFT_PHASE6_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+          d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html"
+          grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html"
+          grep -q 'feature-loader.js?v=3.2.1-p81' "$d/index.html"
+          grep -q 'mock-testing.js?v=2.8.0-r4' "$d/index.html"
+          grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' "$d/index.html"
+          curl --connect-timeout 10 --max-time 20 -fsSL "$preview/js/core/feature-loader.js?v=3.2.1-p81&verify=$GITHUB_SHA" -o "$d/feature-loader.js"
+          grep -q 'dashboard.js?v=3.4.0-p8' "$d/feature-loader.js"
+          grep -q 'games.js?v=3.3.0-p68' "$d/feature-loader.js"
+          grep -q 'flashcards.js?v=3.2.1-p57' "$d/feature-loader.js"
           curl --connect-timeout 10 --max-time 20 -fsSL "$preview/games.js?v=3.3.0-p68&verify=$GITHUB_SHA" -o "$d/games.js"
           grep -q 'formatRecentTimestamp' "$d/games.js"
           curl --connect-timeout 10 --max-time 20 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&verify=$GITHUB_SHA" -o "$d/mock-testing.js"
           grep -q 'u3-4-development.swiftdictionary.pages.dev' "$d/mock-testing.js"
+ck-testing.js"
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
           CI: "true"
-          SWIFT_PHASE6_CANDIDATE_URL: https://u3-4-development.swiftdictionary.pages.dev
           SWIFT_PHASE6_BASELINE_URL: https://swiftdictionary.pages.dev
         run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
       - name: Preserve rendered screenshots and performance measurements
