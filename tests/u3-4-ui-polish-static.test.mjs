@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const shell = read("index.html"), skin = read("ui-polish.css");
 test("shell loads consolidated Dictionary theme with cache-busted stylesheet", () => {
-  assert.match(shell, /ui-polish\.css\?v=3\.4\.0-p6/);
-  assert.match(shell, /u3\.4-ui-polish-06/);
+  assert.match(shell, /ui-polish\.css\?v=3\.4\.0-p7/);
+  assert.match(shell, /u3\.4-ui-polish-07/);
 });
 test("shared stylesheet uses the actual Dictionary page palette", () => {
   for (const q of [
@@ -17,7 +17,7 @@ test("shared stylesheet uses the actual Dictionary page palette", () => {
 });
 test("all requested shared and standalone surfaces are themed", () => {
   for (const q of [
-    "#globalCourseControls", ".sd-language-listbox", ".account-menu", "#accountDialog .modal",
+    "#globalCourseControls", ".sd-language-listbox", ".account-menu", ".premium-plan-trigger", "#accountDialog .modal",
     "#preferencesPage .profile-card", "#preferencesPage .daily-preferences",
     ".sd-premium-page .premium-hero", ".premium-comparison",
     ".swift-auth-loading-card", ".swift-about-dialog", ".swift-release-dialog",
@@ -27,9 +27,9 @@ test("all requested shared and standalone surfaces are themed", () => {
   ]) assert.ok(skin.includes(q), q);
   assert.match(skin, /prefers-reduced-motion/);
 });
-test("all standalone pages use the p6 shared stylesheet revision", () => {
+test("all standalone pages use the p7 shared stylesheet revision", () => {
   for (const p of ["premium-plan.html", "feedback.html", "terms.html", "data-sources.html"])
-    assert.match(read(p), /ui-polish\.css\?v=3\.4\.0-p6/);
+    assert.match(read(p), /ui-polish\.css\?v=3\.4\.0-p7/);
 });
 test("feedback dropdown and original form controls remain", () => {
   const s = read("feedback.html");
