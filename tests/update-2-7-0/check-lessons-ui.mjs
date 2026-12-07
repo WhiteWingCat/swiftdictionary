@@ -213,7 +213,7 @@ assert(html.includes("<h1>Dictionary</h1>") && html.includes("Explore words, dis
 assert(html.includes("WORD EXPLORER") && html.includes("dataset.learningIntroPage=page"));
 assert(html.includes(`id="learningIntroDismiss"`) && !html.includes(`id="learningIntroClose"`));
 assert(html.includes(".dictionary-filter-pills .sd-language-trigger{") && html.includes(".dictionary-filter-pills .sd-language-listbox{") && html.includes("position:fixed;z-index:1300"));
-assert(html.includes(".dictionary-filter-pills,#dictionaryFilterColumn{") && html.includes("display:flex!important;flex-flow:row nowrap!important"));
+assert(/\.dictionary-filter-pills,\s*#dictionaryFilterColumn\s*\{[^}]*display:flex!important;flex-flow:row nowrap!important/.test(html), "Dictionary filter pills must remain in one horizontal row.");
 assert(html.includes("border-radius:999px") && html.includes("Saved Words"));
 assert(lessonsRuntime.includes('get_my_learning_allowance_usage'));
 assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+max+" lesson completions remaining today.")'));
