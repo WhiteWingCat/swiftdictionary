@@ -100,6 +100,20 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.screenshot({path:path.join(out,"candidate-dashboard-mobile.png"),fullPage:true,animations:"disabled"});
   await page.setViewportSize({width:390,height:844});
   expect(opened.pageErrors,"uncaught browser errors: "+opened.pageErrors.join("\n")).toEqual([]);
+  const standalone=[
+    ["premium-plan.html",".premium-hero","candidate-premium-mobile.png"],
+    ["feedback.html","#feedbackForm","candidate-feedback-mobile.png"],
+    ["terms.html","h1","candidate-terms-mobile.png"],
+    ["data-sources.html","h1","candidate-data-sources-mobile.png"]
+  ];
+  for(const [route,selector,file] of standalone){
+    await page.goto(candidate+"/"+route+"?u34-phase6="+Date.now(),{waitUntil:"domcontentloaded"});
+    await expect(page.locator(selector)).toBeVisible({timeout:20000});
+    await page.setViewportSize({width:390,height:844});
+    const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+    expect(width,"horizontal overflow on "+route).toBeLessThanOrEqual(390);
+    await page.screenshot({path:path.join(out,file),fullPage:true,animations:"disabled"});
+  }
   const report={base:candidate,viewportChecks:reports,routeTimesMs:routeTimes,performance:await vitals(page,"candidate-after-route-checks")};
   fs.writeFileSync(path.join(out,"candidate-responsive.json"),JSON.stringify(report,null,2));
 });
