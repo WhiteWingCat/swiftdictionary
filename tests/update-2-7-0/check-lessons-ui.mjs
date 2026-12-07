@@ -172,8 +172,8 @@ assert(featureLoader.includes("lessons-ui.css?v=3.4.0-p25"));
 assert(build.includes("daily-learning[.]js") && build.includes("3.4.0-p14"));
 assert(build.split("\n").some(line=>line.includes("daily-learning[.]js")&&line.includes("v=3.4.0-p14")));
 assert(build.split("\n").some(line=>line.includes("lessons-ui[.]css")&&line.includes("v=3.4.0-p25")));
-assert(build.split("\n").some(line=>line.includes("feature-loader[.]js")&&line.includes("v=3.2.1-p73")));
-assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p73"));
+assert(build.split("\n").some(line=>line.includes("feature-loader[.]js")&&line.includes("v=3.2.1-p75")));
+assert(build.includes("feature-loader[.]js") && build.includes("3.2.1-p75"));
 
 assert(daily.includes(" ? 120 : 500"));
 
