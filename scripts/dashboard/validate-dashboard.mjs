@@ -14,6 +14,7 @@ assert(html.includes('id="dashboardLearningProgress"'));
 assert(html.includes('id="dashboardLessonsQuizAnalytics"'));
 assert(html.includes('id="dashboardAchievementsGrid"'));
 assert(html.includes('id="dashboardPracticeSummary"'));
+assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
 assert(loader.includes('dashboard-ui.css?v=3.4.0-p1'));
 assert(loader.includes('dashboard.js?v=3.4.0-p1'));
