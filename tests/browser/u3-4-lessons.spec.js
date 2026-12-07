@@ -58,7 +58,7 @@ test("Lessons restores the banner introduction and original question-mark Help &
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
-  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p22"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p23"]')).toHaveCount(1);
   await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p14"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
@@ -318,7 +318,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
   if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p22"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p23"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
@@ -524,4 +524,15 @@ test("U3.4 visual correction keeps the diagonal shell, section navigation and En
     return selectors.map(selector=>getComputedStyle(document.querySelector(selector)).backgroundImage);
   });
   for(const background of lessonBackgrounds) expect(background).toContain("linear-gradient");
+});
+
+
+test("permanent lesson category pills provide readable bilingual spacing", async ({ page }) => {
+  const chip = page.locator("#lessonCards .lesson-chip").first();
+  await expect(chip).toBeVisible();
+  const box = await chip.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(180);
+  const styles = await chip.evaluate(el => ({padding:getComputedStyle(el).paddingTop, gap:getComputedStyle(el).rowGap, lineHeight:getComputedStyle(el).lineHeight}));
+  expect(parseFloat(styles.padding)).toBeGreaterThanOrEqual(8);
+  expect(parseFloat(styles.gap)).toBeGreaterThanOrEqual(3);
 });
