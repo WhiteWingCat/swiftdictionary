@@ -75,6 +75,8 @@ test("Quiz difficulty navigation remains compact and readable on mobile", async 
 test("Quiz no longer renders the legacy Test your knowledge introduction panel", async ({ page }) => {
   await loadQuizLayout(page);
   await expect(page.locator("#quizPage .quiz-home-hero")).toHaveCount(0);
+  await expect(page.locator("#quizPage .quiz-banner")).toBeVisible();
+  await expect(page.locator("#quizPage .quiz-banner h1")).toHaveText("Quiz");
   await expect(page.locator("#quizPage .quiz-home-kicker")).toHaveCount(0);
   await expect(page.locator("#quizPage .quiz-home-benefits")).toHaveCount(0);
   await expect(page.locator("#quizPage .quiz-difficulty-tab")).toHaveCount(3);
