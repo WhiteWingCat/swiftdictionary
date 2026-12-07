@@ -89,7 +89,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     mock.seedEducationTileReadiness({available:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}});
     mock.seedEducationTileHistory({rows:[{session_id:"phase6-mobile-educationtile",mode:"beginner",rounds:3,correct_count:3,mistake_count:1,status:"won",completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh"}]});
     mock.seedFlashcardData({reviewItems:[{card_key:"dict:en:hello",mode:"word",incorrect_count:1}],history:[{id:"phase6-mobile-flashcards",mode:"word",difficulty:"beginner",status:"completed",started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh",words_seen:10,correct_count:8,incorrect_count:2}]});
-    document.getElementById("swiftMockPanel").style.pointerEvents="none";
+    document.getElementById("swiftMockPanel").hidden=true;\n    document.getElementById("swiftMockPanel").style.pointerEvents="none";
   });
   const reports=[];
   for(const width of [320,360,375,390,430,768,1024,1440]){
@@ -104,6 +104,40 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     reports.push(g);
     if(width===390||width===1440)await page.screenshot({path:path.join(out,"candidate-dictionary-"+width+".png"),fullPage:true,animations:"disabled"});
   }
+  await page.setViewportSize({width:390,height:844});
+  // Exercise the remaining shared-shell UI with the mock account; keep the mock
+  // controller hidden so it cannot obscure the rendered application surfaces.
+  await page.locator("#courseSelect").selectOption("en");
+  await page.locator("#translationSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("en");
+  await page.locator("#accountButton").click();
+  await expect(page.locator("#accountMenu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#accountMenu")).toBeHidden();
+  await page.locator(".brand").click();
+  await expect(page.locator("#swiftReleaseBackdrop")).toBeVisible({timeout:15000});
+  await expect(page.locator("#swiftReleaseTitle")).toBeVisible();
+  await page.locator(".swift-release-close").click();
+  await expect(page.locator("#swiftReleaseBackdrop")).toBeHidden();
+  await page.locator("#swiftAboutFooterLink").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible();
+  await expect(page.locator("#swiftAboutTitle")).toBeVisible();
+  await page.locator("#swiftAboutClose").click();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
+  await page.evaluate(()=>{
+    if(window.showSwiftDictionaryToast)window.showSwiftDictionaryToast("Phase 6 notification preview","success",1000);
+    const overlay=document.getElementById("swiftPageLoading");
+    overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
+  });
+  await expect(page.locator("#swiftDictionaryToast")).toBeVisible();
+  await expect(page.locator("#swiftPageLoading")).toBeVisible();
+  await page.evaluate(()=>{
+    const overlay=document.getElementById("swiftPageLoading");
+    overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
+  });
+  await page.setViewportSize({width:320,height:844});
+  await expect(page.locator("#swiftDictionaryToast")).toBeVisible();
+  await page.screenshot({path:path.join(out,"candidate-shared-shell-mobile.png"),animations:"disabled"});
   await page.setViewportSize({width:390,height:844});
   const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
   expect(initialAssets.filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name))).toEqual([]);
