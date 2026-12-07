@@ -123,6 +123,19 @@ test("EducationTile Endless streak is evaluated within a single session",()=>{
   assert.equal(rows.find(r=>r.id==="endless-streak").unlocked,true);
 });
 
+test("derived-only achievement payload supports unlocks without passing word or session rows",()=>{
+  const data=base();
+  data.savedWordCount=30;
+  data.quizCompletedCount=30;data.advancedQuizCount=5;data.quizHistoryTruncated=true;
+  data.flashcardCompletedCount=100;data.queenSweepComplete=true;data.flashcardHistoryTruncated=true;
+  data.gameCount=10;data.educationTileGameCount=1;data.endlessSessionIds=["session-1"];
+  data.endlessRounds=100;data.gamesHistoryTruncated=true;data.endlessReviewsAvailable=true;data.endlessStreak=50;
+  const rows=dashboard.achievementRows(data);
+  for(const id of ["favourite-10","favourite-30","first-quiz","quiz-30","advanced-quizzes","flashcards-first","queen-sweep","educationtile-first","games-10","endless-streak","endless-perfection"]){
+    assert.equal(rows.find(r=>r.id===id).unlocked,true,id+" should use the derived aggregate");
+  }
+});
+
 test("bounded histories never turn missing older achievements into locked zeroes",()=>{
   const data=base();
   data.quizRows=Array.from({length:100},(_,i)=>({status:"completed",difficulty:"beginner",session_id:"q"+i}));
