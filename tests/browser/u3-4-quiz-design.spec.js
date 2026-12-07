@@ -42,6 +42,7 @@ async function loadQuizLayout(page) {
         </section>
         <section class="quiz-session-shell"><div class="quiz-session-top"><button class="secondary-button">← Quiz overview</button><span class="quiz-session-label">IN PROGRESS</span></div><div class="quiz-question-card"><div class="quiz-question-card-head"><span class="quiz-question-index">QUESTION 4</span><span class="quiz-question-topic">Vocabulary</span></div><h2 class="quiz-question-prompt">Choose the correct meaning.</h2><div class="quiz-options"><button class="quiz-option" aria-pressed="false"><span class="quiz-option-letter">A</span><span class="quiz-option-copy">First answer</span></button><button class="quiz-option" aria-pressed="true"><span class="quiz-option-letter">B</span><span class="quiz-option-copy">Selected answer</span></button></div></div><div class="quiz-question-actions"><button class="secondary-button">Previous</button><button class="primary-button">Next</button></div><div class="quiz-submit-row"><p>Your answers are saved as you go.</p><div><button class="secondary-button">Abandon Quiz</button><button class="primary-button">Submit Quiz</button></div></div></section>
       </section>
+      <div id="learningIntroBackdrop" class="learning-intro-backdrop" data-learning-intro-page="quiz"><section class="learning-intro-dialog"><p class="eyebrow">QUIZ GUIDE</p><h2>Welcome to Quiz</h2><div id="learningIntroContent"><p>Take your time and review every answer.</p><h3>Frequently asked questions</h3><div class="learning-intro-faq-list"><article class="learning-intro-faq"><h3><span class="learning-intro-faq-number">01</span>Can I resume?</h3><p>Yes, your saved session is available.</p></article></div></div><div class="learning-intro-actions"><button id="learningIntroDismiss">Got it</button></div></section></div>
     </main>`);
 }
 
@@ -170,5 +171,13 @@ test("Quiz history, Continue your Quiz, question panels and buttons use the new 
 
 test("Quiz introduction guide uses its dedicated prompt and action treatment", async ({ page }) => {
   await loadQuizLayout(page);
-  await page.setContent(document.querySelector("html")?.outerHTML || "");
+  const dialog = page.locator("#learningIntroBackdrop .learning-intro-dialog");
+  await expect(dialog).toBeVisible();
+  const style = await page.locator("#learningIntroBackdrop").evaluate(el => ({
+    backdrop: getComputedStyle(el).backgroundImage,
+    panel: getComputedStyle(el.querySelector(".learning-intro-dialog")).backgroundImage,
+    button: getComputedStyle(el.querySelector("#learningIntroDismiss")).backgroundImage,
+    faq: getComputedStyle(el.querySelector(".learning-intro-faq")).backgroundImage
+  }));
+  for (const key of Object.keys(style)) expect(style[key]).toContain("linear-gradient");
 });
