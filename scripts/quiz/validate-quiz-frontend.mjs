@@ -272,9 +272,9 @@ for (const internalLabel of [
     throw new Error("Internal bank/allowance diagnostics must not be rendered in Quiz difficulty cards: " + internalLabel);
   }
 }
-if (!html.includes('class="quiz-home-hero"') || !quiz.includes('class="quiz-question-card"') ||
-    !html.includes("quizSlideFromRight") || !html.includes("quizSlideFromLeft")) {
-  throw new Error("The U2.8.0 Quiz overview and active test UI redesign or directional question transitions are missing.");
+if (!html.includes('id="quizHome"') || html.includes("quiz-home-hero") || html.includes("YOUR NEXT CHALLENGE") ||
+    !quiz.includes('class="quiz-question-card"') || !html.includes("quizSlideFromRight") || !html.includes("quizSlideFromLeft")) {
+  throw new Error("The streamlined Quiz home, active test UI or directional question transitions are missing.");
 }
 if (!html.includes("quiz-screen-enter") || !applicationSource.includes("quizAnimateScreen(element)") ||
     !applicationSource.includes("function quizRenderSession(transitionDirection=null)") ||
