@@ -70,7 +70,7 @@ jobs:
           grep -q '.quiz-history-entry' "$temp_dir/quiz-ui.css"
           grep -q 'quizRenderActiveSession' "$temp_dir/quiz.js"
           grep -q 'quiz-history-review-button' "$temp_dir/quiz.js"
-          grep -q 'quizPageHeading' <(curl --fail --silent --show-error --location "$preview/games.js?v=3.3.0-p67")
+          grep -q 'gamesPageHeading' <(curl --fail --silent --show-error --location "$preview/games.js?v=3.3.0-p67")
           echo "Cloudflare Pages branch preview serves the Quiz UI stylesheet/runtime, removed Refresh control, redesigned history/resume surfaces and single Games heading."
       - name: Install focused browser dependencies
         run: |
