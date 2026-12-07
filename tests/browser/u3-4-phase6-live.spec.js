@@ -6,7 +6,7 @@ const baseline=process.env.SWIFT_PHASE6_BASELINE_URL;
 const out=path.resolve("test-results/u3-4-phase6");
 fs.mkdirSync(out,{recursive:true});
 test.setTimeout(180000);
-async function openSite(page,base,width,height){
+async function openSite(page,base,width,height,mock=false){
   const pageErrors=[];
   page.on("pageerror",error=>pageErrors.push(error.stack||error.message));
   await page.setViewportSize({width,height});
@@ -30,10 +30,10 @@ async function openSite(page,base,width,height){
     }catch(_){}
   });
   await page.route("**/supabase-config.js*",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG={url:"https://swift-phase6.invalid",anonKey:"preview-mock-key"};'}));
-  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2*",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange:cb=>{queueMicrotask(()=>cb("INITIAL_SESSION",null));return{data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({error:null})}})};'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2*",route=>route.fulfill({status:200,contentType:"application/javascript",body:mock?'window.supabase={createClient:function(){return {};}};':'window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange:cb=>{queueMicrotask(()=>cb("INITIAL_SESSION",null));return{data:{subscription:{unsubscribe(){}}}}},signOut:async()=>({error:null})}})};'}));
   await page.route("https://*.supabase.co/**",route=>route.abort());
   const start=Date.now();
-  const response=await page.goto(base+"/?u34-phase6="+Date.now(),{waitUntil:"domcontentloaded"});
+  const response=await page.goto(base+"/?u34-phase6="+Date.now()+(mock?"&swiftMock=1":""),{waitUntil:"domcontentloaded"});
   expect(response&&response.ok(),base+" failed to serve the application").toBeTruthy();
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
   await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
@@ -58,16 +58,30 @@ async function vitals(page,label){
     return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),dashboardAssets:resources.map(e=>e.name).filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name)),vitals:window.__phase6Vitals||null,memory};
   },label);
 }
+async function waitForPageReady(page){
+  await expect(page.locator("#swiftPageLoading")).toBeHidden({timeout:45000});
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:15000});
+}
 async function visit(page,selector,visibleSelector){
-  const started=performance.now();
-  await page.locator(selector).click();
-  await expect(page.locator(visibleSelector)).toBeVisible({timeout:30000});
-  await page.waitForTimeout(500);
+  const started=await page.evaluate(()=>performance.now());
+  await page.locator(selector).click({timeout:15000});
+  await expect(page.locator(visibleSelector)).toBeVisible({timeout:20000});
+  await waitForPageReady(page);
+  await page.waitForTimeout(250);
   return page.evaluate(started=>performance.now()-started,started);
 }
 test("Phase 6 rendered responsive audit and screenshots on the current Pages preview",async({page})=>{
   test.skip(!candidate,"candidate preview URL not supplied");
-  const opened=await openSite(page,candidate,390,844);
+  const opened=await openSite(page,candidate,390,844,true);
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:15000});
+  await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.activeUser()||null)).toBeTruthy();
+  await page.evaluate(()=>{
+    const mock=window.__swiftDictionaryMock;
+    mock.seedEducationTileReadiness({available:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}});
+    mock.seedEducationTileHistory({rows:[{session_id:"phase6-mobile-educationtile",mode:"beginner",rounds:3,correct_count:3,mistake_count:1,status:"won",completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"en"}]});
+    mock.seedFlashcardData({reviewItems:[{card_key:"dict:en:hello",mode:"word",incorrect_count:1}],history:[{id:"phase6-mobile-flashcards",mode:"word",difficulty:"beginner",status:"completed",started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",words_seen:10,correct_count:8,incorrect_count:2}]});
+    document.getElementById("swiftMockPanel").style.display="none";
+  });
   const reports=[];
   for(const width of [320,360,375,390,430,768,1024,1440]){
     await page.setViewportSize({width,height:width<500?844:900});
@@ -93,14 +107,26 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   expect(quizCopy).not.toContain("Test your knowledge");
   await page.screenshot({path:path.join(out,"candidate-quiz-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.games=await visit(page,'[data-page="flashcards"]',"#flashcardsPage");
-  await expect(page.locator("#gamesHub")).toBeVisible({timeout:20000});
+  await expect(page.locator("#gamesHub")).toBeVisible({timeout:30000});
+  await waitForPageReady(page);
   await page.screenshot({path:path.join(out,"candidate-games-mobile.png"),fullPage:true,animations:"disabled"});
   await page.locator("#accountButton").click();
   await expect(page.locator("#accountMenu")).toBeVisible();
-  await page.locator("#menuProfile").click();
-  await expect(page.locator("#profilePage")).toBeVisible();
+  await page.locator("#menuProfile").click({timeout:15000});
+  await expect(page.locator("#profilePage")).toBeVisible({timeout:20000});
+  await waitForPageReady(page);
+  await expect(page.locator("#profileContent")).toBeVisible({timeout:20000});
+  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card")).toHaveCount(30,{timeout:30000});
   await expect(page.locator("#totalActivity,#todayActivity,#activeLanguageCount,#activeLanguagesList")).toHaveCount(0);
-  await page.screenshot({path:path.join(out,"candidate-dashboard-mobile.png"),fullPage:true,animations:"disabled"});
+  const dashboardWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+  expect(dashboardWidth,"Dashboard horizontal overflow").toBeLessThanOrEqual(390);
+  await page.locator("[data-dashboard-tab=achievements]").click();
+  await page.screenshot({path:path.join(out,"candidate-dashboard-achievements-mobile.png"),fullPage:true,animations:"disabled"});
+  await page.locator("[data-dashboard-tab=analytics]").click();
+  for(const selector of ["#dashboardLearningProgress","#dashboardLessonsQuizAnalytics","#dashboardFlashcardTrend","#dashboardEducationTileTrend"]){
+    await expect(page.locator(selector)).not.toContainText(/Loading/i,{timeout:15000});
+  }
+  await page.screenshot({path:path.join(out,"candidate-dashboard-analytics-mobile.png"),fullPage:true,animations:"disabled"});
   await page.setViewportSize({width:390,height:844});
   expect(opened.pageErrors,"uncaught browser errors: "+opened.pageErrors.join("\n")).toEqual([]);
   const standalone=[
