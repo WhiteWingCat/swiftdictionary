@@ -21,7 +21,7 @@ assert(!dashboard.includes('class="dashboard-achievement-status"'),"Achievement 
 assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
 assert(loader.includes('dashboard-ui.css?v=3.4.0-p2'));
-assert(loader.includes('dashboard.js?v=3.4.0-p2'));
+assert(loader.includes('dashboard.js?v=3.4.0-p3'));
 assert(html.includes('feature-loader.js?v=3.2.1-p76'));
 assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p76'));
 assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
