@@ -130,3 +130,96 @@
 #profilePage .dashboard-filter-button[aria-pressed=true]{background:linear-gradient(115deg,#478ac0,#665bb0 60%,#92589e);border-color:#c4b6ec}
 #profilePage .dashboard-filter-button:focus-visible,#profilePage .dashboard-flashcard-review-button:focus-visible{outline:3px solid #d8c5ff;outline-offset:3px}
 @media(max-width:650px){#profilePage .dashboard-mini-bars{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}#profilePage .dashboard-mini-bar-column{height:130px}#profilePage .dashboard-weak-memory-heading{align-items:stretch}#profilePage .dashboard-weak-memory-heading .dashboard-flashcard-review-button{width:100%}}
+
+
+/* U3.4 Dashboard owner correction — reconstructed section identities and charts.
+   All selectors are scoped to #profilePage; the Games route is intentionally untouched. */
+#profilePage .dashboard-tab-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;padding:6px;margin:0 0 20px;border:0;border-radius:18px;background:linear-gradient(145deg,#121b2b,#171b2c);box-shadow:0 10px 26px #0004}
+#profilePage .dashboard-tab{--tab-a:#315f91;--tab-b:#273b66;--tab-edge:#8eb7ec;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:52px;padding:11px 14px;border:1px solid var(--tab-edge);border-radius:14px;background:linear-gradient(135deg,var(--tab-a),var(--tab-b));color:#fff;font-weight:850;letter-spacing:.01em;text-shadow:0 1px 3px #0008;box-shadow:0 4px 0 var(--tab-b),0 9px 17px #0004,inset 0 1px #ffffff30;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+#profilePage .dashboard-tab:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#profilePage .dashboard-tab.is-active{border-color:#fff;color:#fff;box-shadow:0 3px 0 var(--tab-b),0 0 0 2px #ffffff30,0 11px 22px #0005,inset 0 1px #ffffff42}
+#profilePage .dashboard-tab-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid #ffffff60;border-radius:9px;background:#07132655;font-size:1rem;filter:drop-shadow(0 2px 2px #0008)}
+#profilePage .dashboard-tab[data-dashboard-tab=favourites]{--tab-a:#9b7436;--tab-b:#5f482b;--tab-edge:#e7c27c}
+#profilePage .dashboard-tab[data-dashboard-tab=progress]{--tab-a:#367db7;--tab-b:#263e72;--tab-edge:#9cc9f4}
+#profilePage .dashboard-tab[data-dashboard-tab=achievements]{--tab-a:#8150a4;--tab-b:#4b3478;--tab-edge:#d2a4f0}
+#profilePage .dashboard-tab[data-dashboard-tab=history]{--tab-a:#267d78;--tab-b:#20565e;--tab-edge:#8ad8ce}
+#profilePage .dashboard-tab[data-dashboard-tab=analytics]{--tab-a:#405eaa;--tab-b:#30366f;--tab-edge:#aab7f2}
+#profilePage .dashboard-tab-panel{gap:18px}
+#profilePage .dashboard-progress-shell,#profilePage .dashboard-analytics-shell,#profilePage .dashboard-achievements-shell,#profilePage .dashboard-practice-shell,#profilePage .dashboard-flashcard-shell,#profilePage .dashboard-educationtile-analytics,#profilePage .dashboard-history-shell,#profilePage #dashboardTabFavourites>.profile-card{border:1px solid #718cb6;border-radius:20px;padding:clamp(18px,2.8vw,28px);background:radial-gradient(circle at 92% 0,#8e9ff033,transparent 38%),linear-gradient(145deg,#192f4d 0%,#24385f 54%,#332e58 100%);color:#f5f7ff;box-shadow:0 14px 32px #0005,inset 0 1px #ffffff24}
+#profilePage .dashboard-progress-shell{border-color:#78a8d9;background:radial-gradient(circle at 94% 0,#7ec7f533,transparent 36%),linear-gradient(145deg,#173c62,#213f68 58%,#28345d)}
+#profilePage .dashboard-achievements-shell{border-color:#a783c8;background:radial-gradient(circle at 94% 0,#d18be833,transparent 38%),linear-gradient(145deg,#30234c,#3c315f 58%,#4b315c)}
+#profilePage .dashboard-history-shell{border-color:#75b9b0;background:radial-gradient(circle at 94% 0,#78d9c633,transparent 38%),linear-gradient(145deg,#183d49,#1d4b55 58%,#24475b)}
+#profilePage .dashboard-analytics-shell{border-color:#8999d4;background:radial-gradient(circle at 94% 0,#8f9ff033,transparent 38%),linear-gradient(145deg,#1b2e55,#2b3566 58%,#38315e)}
+#profilePage .dashboard-section-heading{margin-bottom:20px}
+#profilePage .dashboard-section-heading .eyebrow{color:#c6d2ff;font-weight:900;letter-spacing:.14em;text-shadow:0 1px 3px #0008}
+#profilePage .dashboard-section-heading h3{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:900;letter-spacing:-.025em;text-shadow:0 2px 6px #0008}
+#profilePage .dashboard-section-heading p:not(.eyebrow){max-width:780px;color:#d9e3f6}
+#profilePage .dashboard-filter-row{gap:9px;margin:0 0 14px}
+#profilePage .dashboard-filter-label{color:#e2eaff;font-weight:900}
+#profilePage .dashboard-filter-button{min-height:39px;padding:8px 14px;border:1px solid #8199c3;border-radius:999px;background:linear-gradient(125deg,#294d79,#3a4677 68%,#50406e);color:#f6f7ff;font-weight:850;box-shadow:0 3px 0 #111b31,0 7px 14px #0004,inset 0 1px #ffffff25}
+#profilePage .dashboard-filter-button[aria-pressed=true]{border-color:#e0c3ff;background:linear-gradient(120deg,#4e8ac4,#6656a0 62%,#94508d);box-shadow:0 3px 0 #252044,0 0 0 2px #c9b5f244,0 8px 15px #0005}
+#profilePage .dashboard-tab-panel .profile-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+#profilePage .dashboard-flashcard-shell,#profilePage .dashboard-educationtile-analytics{border:1px solid #7c9dcc;background:radial-gradient(circle at 95% 0,#90a7f033,transparent 40%),linear-gradient(145deg,#1b3b60,#273b68 60%,#37325e)}
+#profilePage .dashboard-flashcard-shell .stat-card,#profilePage .dashboard-educationtile-analytics .stat-card,#profilePage .dashboard-practice-shell .stat-card{min-height:94px;border:1px solid #819bc5;border-radius:15px;background:linear-gradient(140deg,#244c75,#34416f 70%,#4b3b68);box-shadow:0 5px 0 #121c32,0 10px 19px #0004,inset 0 1px #ffffff22}
+#profilePage .dashboard-flashcard-shell .stat-card strong,#profilePage .dashboard-educationtile-analytics .stat-card strong,#profilePage .dashboard-practice-shell .stat-card strong{color:#fff;font-size:1.55rem;text-shadow:0 2px 5px #0008}
+#profilePage .dashboard-flashcard-shell .stat-card span,#profilePage .dashboard-educationtile-analytics .stat-card span,#profilePage .dashboard-practice-shell .stat-card span{color:#dbe7fa}
+#profilePage .dashboard-flashcard-weak-card{margin-top:18px;padding:20px;border:1px solid #9ca9e0;border-radius:17px;background:radial-gradient(circle at 94% 0,#a4a2ef33,transparent 42%),linear-gradient(135deg,#294d7b,#3c477e 62%,#514477);box-shadow:0 7px 0 #17233c,0 13px 25px #0005,inset 0 1px #ffffff25}
+#profilePage .dashboard-weak-memory-heading h4{color:#fff;font-size:1.2rem;font-weight:900;text-shadow:0 2px 5px #0008}
+#profilePage .dashboard-weak-memory-heading .eyebrow{margin:0 0 6px;color:#c9d5ff;font-size:.7rem;font-weight:900;letter-spacing:.13em}
+#profilePage .dashboard-weak-memory-heading p:not(.eyebrow){max-width:680px;color:#e2eafa}
+#profilePage .dashboard-flashcard-review-button{min-height:42px;padding:10px 17px;border:1px solid #c2d4ff;background:linear-gradient(120deg,#477fba,#5b5da6 65%,#76529a);color:#fff;font-weight:900;box-shadow:0 4px 0 #202c4a,0 9px 17px #0005;text-shadow:0 1px 3px #0007}
+#profilePage .dashboard-educationtile-analytics .dashboard-educationtile-pair{border-color:#9aadd5;background:linear-gradient(120deg,#254c78,#3d4d80 70%,#514779);color:#f4f6ff;box-shadow:0 3px 0 #17233d,0 7px 14px #0004}
+#profilePage .dashboard-mini-chart,#profilePage .dashboard-practice-topic-chart,#profilePage .dashboard-practice-trend-panel{margin:16px 0;padding:17px;border:1px solid #728bb8;border-radius:16px;background:linear-gradient(135deg,#132b49,#252f58);box-shadow:inset 0 1px #ffffff20,0 7px 16px #0003}
+#profilePage .dashboard-mini-bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;gap:10px;min-height:170px}
+#profilePage .dashboard-mini-bar-column{height:150px}
+#profilePage .dashboard-mini-bar-track i{background:linear-gradient(180deg,#b6d9fa,#7d8fd7 58%,#ba8cda);box-shadow:0 0 13px #9ea9ed77}
+#profilePage .dashboard-course-completion-chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 17px;padding:18px;border:1px solid #7f91bf;border-radius:16px;background:linear-gradient(135deg,#142c4c,#252e59);box-shadow:inset 0 1px #ffffff20}
+#profilePage .dashboard-course-bar-group{min-width:0}
+#profilePage .dashboard-course-bar-title{margin-bottom:10px;color:#f5f7ff;font-weight:900;text-align:center}
+#profilePage .dashboard-course-bar-pair{display:flex;justify-content:center;align-items:end;gap:14px;height:165px}
+#profilePage .dashboard-course-bar-item{display:grid;grid-template-rows:18px 1fr 20px;justify-items:center;gap:5px;width:min(46%,74px);height:100%;text-align:center}
+#profilePage .dashboard-course-bar-value{color:#f4eaff;font-size:.76rem;font-weight:900;font-variant-numeric:tabular-nums}
+#profilePage .dashboard-course-bar-track{display:flex;align-items:end;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:9px;background:#0c1a31}
+#profilePage .dashboard-course-bar-track i{display:block;width:65%;min-height:0;border-radius:8px 8px 3px 3px}
+#profilePage .dashboard-course-bar-track i.is-lessons{background:linear-gradient(180deg,#8dc8fa,#477eb9);box-shadow:0 0 12px #65a9e855}
+#profilePage .dashboard-course-bar-track i.is-quizzes{background:linear-gradient(180deg,#d8a7f0,#8c65bc);box-shadow:0 0 12px #b58be855}
+#profilePage .dashboard-course-bar-item small{color:#d3def3;font-size:.69rem}
+#profilePage .dashboard-analytics-table-wrap{overflow-x:auto;border-radius:14px}
+#profilePage .dashboard-analytics-table{background:#152844;border-color:#7287b0}
+#profilePage .dashboard-analytics-table thead th{background:linear-gradient(110deg,#345e8c,#514478)}
+#profilePage .dashboard-practice-chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#profilePage .dashboard-practice-chart-heading h4{margin:0;color:#fff;font-size:1rem;text-shadow:0 2px 4px #0007}
+#profilePage .dashboard-practice-chart-heading p{margin:4px 0 0;color:#cbd8f0;font-size:.82rem}
+#profilePage .dashboard-practice-legend{display:flex;gap:12px;flex-wrap:wrap;color:#dbe5f8;font-size:.75rem;font-weight:800}
+#profilePage .dashboard-practice-legend span{display:inline-flex;align-items:center;gap:6px}
+#profilePage .dashboard-practice-legend i{width:9px;height:9px;border-radius:50%;background:#70b9e9}
+#profilePage .dashboard-practice-legend i.is-incorrect{background:#d28bc7}
+#profilePage .dashboard-practice-trend{display:grid;gap:12px}
+#profilePage .dashboard-practice-session-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;color:#f1f5ff;font-size:.8rem}
+#profilePage .dashboard-practice-session-meta span{color:#cbd7ee;text-align:right}
+#profilePage .dashboard-practice-session-track{display:flex;height:12px;overflow:hidden;border:1px solid #8296bc;border-radius:999px;background:#0e1d35}
+#profilePage .dashboard-practice-session-track i{display:block;height:100%}
+#profilePage .dashboard-practice-session-track .is-correct{background:linear-gradient(90deg,#64c7b3,#6faedc)}
+#profilePage .dashboard-practice-session-track .is-incorrect{background:linear-gradient(90deg,#c47da9,#8e6db7)}
+#profilePage .dashboard-practice-totals{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;color:#d6e2f5;font-size:.8rem}
+#profilePage .dashboard-practice-totals strong{margin-left:5px;color:#fff;font-size:1rem}
+#profilePage .dashboard-practice-topic-row{padding-bottom:4px}
+#profilePage .dashboard-achievement-card{border:1px solid #8c82b8;background:linear-gradient(145deg,#2a3f65,#393965 68%,#4b365f);box-shadow:0 7px 0 #171b31,0 13px 22px #0004,inset 0 1px #ffffff22}
+#profilePage .dashboard-achievement-card.is-unlocked{border-color:#c5a0e4;background:radial-gradient(circle at 100% 0,#d8a2ef2b,transparent 45%),linear-gradient(145deg,#3b5479,#51477c 68%,#67436f)}
+#profilePage .dashboard-achievement-card h4{font-size:1.02rem;letter-spacing:-.01em}
+#profilePage .dashboard-achievement-progress-label{color:#e3eafb}
+#profilePage .dashboard-achievement-track{height:9px;border-color:#8b91bb;background:#111e34}
+#profilePage .dashboard-achievement-track span{background:linear-gradient(90deg,#78b9e6,#a68cde 58%,#d99edb)}
+#profilePage .dashboard-history-row{border-color:#5e9e9b;background:linear-gradient(120deg,#1c4651,#25445a);box-shadow:0 4px 0 #122d37,0 8px 15px #0003}
+#profilePage #dashboardPracticeSummary{border:1px solid #7f96c1;background:linear-gradient(120deg,#1b3e62,#3b3764);color:#f3f5ff}
+@media(max-width:900px){#profilePage .dashboard-tab-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  #profilePage .dashboard-tab-bar{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  #profilePage .dashboard-tab{min-height:48px;padding:9px 10px;font-size:.82rem}
+  #profilePage .dashboard-course-completion-chart{grid-template-columns:1fr;gap:12px}
+  #profilePage .dashboard-course-bar-pair{height:132px}
+  #profilePage .dashboard-practice-session-meta{align-items:flex-start;flex-direction:column;gap:2px}
+  #profilePage .dashboard-practice-session-meta span{text-align:left}
+  #profilePage .dashboard-mini-bars{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){#profilePage .dashboard-tab{transition:none}#profilePage .dashboard-tab:hover{transform:none}}
