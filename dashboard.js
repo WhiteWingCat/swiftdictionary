@@ -53,8 +53,9 @@
     const flashRows=flashcards;
     const endless=games.filter(r=>r.game==="educationtile"&&r.mode==="endless");
     const add=(id,title,description,progress,target,available=true,note="")=>{
-      const safeProgress=available&&progress!==null?Math.min(target,n(progress)):null;
-      rows.push({id,title,description,progress:safeProgress,target,available:available&&progress!==null,unlocked:available&&progress!==null&&safeProgress>=target,note});
+      const hasProgress=progress!==null&&progress!==undefined&&Number.isFinite(Number(progress));
+      const safeProgress=available&&hasProgress?Math.min(target,n(progress)):null;
+      rows.push({id,title,description,progress:safeProgress,target,available:available&&hasProgress,unlocked:available&&hasProgress&&safeProgress>=target,note});
     };
     const addCourse=(baseId,templateIndex,code,progress,target,available,note)=>{
       const c=COURSES.find(x=>x.code===code),title=(TITLES[lang]||TITLES.en)[templateIndex].replace("{course}",courseName(code,lang));
@@ -98,7 +99,7 @@
   }
   function buildBuckets(range,timezone){
     const today=dateKey(Date.now(),timezone),end=new Date(today+"T00:00:00Z"),buckets=[];
-    const weekly=range==="30"||range==="90",count=range==="30"?6:range==="90"?6:6;
+    const weekly=range==="30"||range==="90",count=range==="30"?6:range==="90"?6:12;
     const span=range==="30"?5:range==="90"?15:30;
     for(let i=count-1;i>=0;i--){
       const finish=new Date(end);finish.setUTCDate(finish.getUTCDate()-i*span);
@@ -159,7 +160,7 @@
     }).join("");
     host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div>'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>');
   }
-  let state=null,achievementFilter="all",progressFilters={course:"all",range:"180"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
+  let state=null,achievementFilter="all",progressFilters={course:"all",range:"365"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
   function bindFilterButtons(root,selector,onChange,current){
     root.querySelectorAll(selector).forEach(button=>button.addEventListener("click",()=>{
       const group=button.dataset.filterGroup,value=button.dataset.filterValue;
