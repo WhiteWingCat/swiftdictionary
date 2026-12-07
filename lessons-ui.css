@@ -1469,10 +1469,6 @@
 #lessonDetailPage #lessonReaderContent .lesson-question-feedback,
 #lessonDetailPage #lessonReaderContent .lesson-practice-progress,
 #lessonDetailPage #lessonReaderContent .lesson-finish-note{border-color:var(--lessons-outline)!important;color:#f0f6ff!important}
-#dailyActivityReader .daily-drawer-actions,
-#learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-actions{
-  background:linear-gradient(#294d7e 80%,transparent)!important;
-}
 #learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-dialog h2,
 #learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-dialog h3{color:#fff!important}
 #learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-dialog p,
@@ -1485,4 +1481,28 @@
   #lessonsPage #dailyActivityGrid .daily-activity-tab{flex:1 1 calc(50% - 8px)!important;min-height:44px!important;padding:10px 12px!important;font-size:.86rem!important}
   #lessonsPage #dailyActivityGrid .daily-activity-heading{flex-direction:row!important;align-items:center!important;gap:8px!important;margin:0 0 14px!important}
   #lessonsPage #dailyActivityGrid .daily-activity-allowance{padding:6px 8px!important}
+}
+/* Final layout contract for U3.4 owner review corrections. */
+#dailyActivityReader .daily-drawer-actions{
+  position:static!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:12px!important;padding:0 0 14px!important;margin:0 0 8px!important;
+  background:transparent!important;box-shadow:none!important;
+}
+#learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-actions{
+  position:static!important;display:flex!important;justify-content:flex-end!important;gap:12px!important;
+  margin-top:20px!important;padding:0!important;background:transparent!important;box-shadow:none!important;
+}
+#dailyActivityReader .daily-drawer-footer-actions{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:14px!important;
+  margin:22px 0 6px!important;padding-top:4px!important;
+}
+#dailyActivityReader .daily-drawer-footer-actions button,
+#dailyActivityReader .daily-drawer-actions button{margin:0!important}
+#lessonsPage #lessonCards{grid-template-columns:minmax(0,1fr)!important}
+#lessonsPage .daily-activity-grid,#lessonsPage #dailyActivityGrid,
+#lessonsPage .daily-activity-tabs,#lessonsPage .daily-activity-panel{overflow:visible!important}
+#lessonsPage *,#lessonDetailPage *,
+#dailyActivityReader .daily-activity-modal *,
+#learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-dialog *{
+  text-shadow:0 1px 2px rgba(0,0,0,.48);
 }
