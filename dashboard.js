@@ -168,17 +168,24 @@
     const quizzes=(data.quizActivityRows||[]).filter(r=>(course==="all"||r.language_code===course)&&withinDays(r.created_at,days,data.timezone));
     const courses=course==="all"?COURSES:COURSES.filter(c=>c.code===course);
     const lessonTruncated=(data.lessonRows||[]).length>=500,quizTruncated=n(data.quizActivityTotal)>(data.quizActivityRows||[]).length;
-    const body=courses.map(c=>{
-      const ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.language_code===c.code);
+    const chartRows=courses.map(c=>{
+      const lessonCount=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code).length;
+      const quizCount=quizzes.filter(r=>r.language_code===c.code).length;
+      return {code:c.code,label:courseName(c.code,lang),lessons:lessonCount,quizzes:quizCount};
+    });
+    const maxCount=Math.max(1,...chartRows.flatMap(row=>[row.lessons,row.quizzes]));
+    const chart='<div class="dashboard-course-completion-chart" role="img" aria-label="Completed Lessons and Quiz activities by course">'+chartRows.map(row=>'<div class="dashboard-course-bar-group"><div class="dashboard-course-bar-title">'+esc(row.label)+'</div><div class="dashboard-course-bar-pair"><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.lessons+'</span><span class="dashboard-course-bar-track"><i class="is-lessons" style="height:'+Math.max(row.lessons?3:0,row.lessons/maxCount*100)+'%"></i></span><small>Lessons</small></div><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.quizzes+'</span><span class="dashboard-course-bar-track"><i class="is-quizzes" style="height:'+Math.max(row.quizzes?3:0,row.quizzes/maxCount*100)+'%"></i></span><small>Quiz</small></div></div></div>').join('')+'</div>';
+    const body=chartRows.map((row,index)=>{
+      const c=courses[index],ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.language_code===c.code);
       const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.created_at||r.completed_at)].filter(Boolean).sort().pop();
       const lessonCell=data.lessonAvailable===false||(lessonTruncated&&ls.length===0)?"—":(lessonTruncated?"≥":"")+ls.length;
       const quizCell=data.quizActivityAvailable===false||(quizTruncated&&qs.length===0)?"—":(quizTruncated?"≥":"")+qs.length;
-      return '<tr><th scope="row">'+esc(courseName(c.code,lang))+'</th><td>'+lessonCell+'</td><td>'+quizCell+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
+      return '<tr><th scope="row">'+esc(row.label)+'</th><td>'+lessonCell+'</td><td>'+quizCell+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
     }).join("");
     const notes=[];
     if((data.lessonRows||[]).length>=500)notes.push(text(lang,"historyLimit",{count:500}));
     if(n(data.quizActivityTotal)>(data.quizActivityRows||[]).length)notes.push(text(lang,"quizSample",{count:(data.quizActivityRows||[]).length}));
-    host.innerHTML='<table class="dashboard-analytics-table"><thead><tr><th scope="col">'+esc(copy.course)+'</th><th scope="col">'+esc(copy.lessons)+'</th><th scope="col">'+esc(copy.quizzes)+'</th><th scope="col">'+esc(copy.latest)+'</th></tr></thead><tbody>'+body+'</tbody></table>'+(notes.length?'<p class="dashboard-data-note">'+esc(notes.join(" "))+'</p>':'');
+    host.innerHTML=chart+'<div class="dashboard-analytics-table-wrap"><table class="dashboard-analytics-table"><thead><tr><th scope="col">'+esc(copy.course)+'</th><th scope="col">'+esc(copy.lessons)+'</th><th scope="col">'+esc(copy.quizzes)+'</th><th scope="col">'+esc(copy.latest)+'</th></tr></tbody></table></div>'+(notes.length?'<p class="dashboard-data-note">'+esc(notes.join(" "))+'</p>':'');
   }
   function renderAchievements(host,summary,filter){
     if(!host)return;
@@ -264,6 +271,23 @@
       return {topicId,label:labelForTopic(topicId),questions,accuracy:questions?Math.round(correct/questions*100):0};
     }).filter(row=>row.questions>=3).sort((a,b)=>a.accuracy-b.accuracy||b.questions-a.questions).slice(0,6);
   }
+  function renderPracticeTrend(host,practice,lang,timezone){
+    if(!host)return;
+    const rows=(practice?.recentRows||[]).filter(row=>Number(row.question_count)>0).slice(0,10);
+    const correct=rows.reduce((sum,row)=>sum+n(row.correct_count),0);
+    const questions=rows.reduce((sum,row)=>sum+n(row.question_count),0);
+    const missed=Math.max(0,questions-correct);
+    const totals=document.getElementById("practiceCorrectCount"),missedTotal=document.getElementById("practiceIncorrectCount");
+    if(totals)totals.textContent=String(correct);
+    if(missedTotal)missedTotal.textContent=String(missed);
+    if(!rows.length){host.innerHTML='<p class="dashboard-chart-empty">Complete a lesson, Daily Learning activity or Quiz to see your practice trend.</p>';return;}
+    const bars=rows.slice().reverse().map(row=>{
+      const total=n(row.question_count),good=n(row.correct_count),pct=total?Math.round(good/total*100):0;
+      const label=formatDate(row.practice_at,lang,timezone);
+      return '<div class="dashboard-practice-session-row"><div class="dashboard-practice-session-meta"><strong>'+esc(label)+'</strong><span>'+pct+'% accuracy · '+good+'/'+total+' correct</span></div><div class="dashboard-practice-session-track" role="img" aria-label="'+esc(label)+': '+pct+' percent correct"><i class="is-correct" style="width:'+pct+'%"></i><i class="is-incorrect" style="width:'+(100-pct)+'%"></i></div></div>';
+    }).join("");
+    host.innerHTML='<div class="dashboard-practice-session-bars">'+bars+'</div>';
+  }
   function renderPracticeTopics(host,practice){
     if(!host)return;
     const rows=(practice?.topicStats||[]).slice(0,6);
@@ -285,6 +309,7 @@
     renderAnalytics(root?.querySelector("#dashboardLessonsQuizAnalytics"),state,analyticsFilters);
     renderAchievements(root?.querySelector("#dashboardAchievementsGrid"),state,achievementFilter);
     renderGameAnalytics("flashcard");renderGameAnalytics("educationtile");
+    renderPracticeTrend(root?.querySelector("#dashboardPracticeTrend"),state.practice||{},lang,state.timezone);
     renderPracticeTopics(root?.querySelector("#dashboardPracticeTopicChart"),state.practice||{});
     const practice=root?.querySelector("#dashboardPracticeSummary");
     if(practice){
@@ -340,7 +365,7 @@
     render();
     onTabChange(window.__swiftDashboardActiveTab||"progress");
   }
-  const api=Object.freeze({render:renderDashboard,onTabChange,achievementRows,maxCorrectStreak,aggregateActivity,renderAnalytics,comparePracticeTrend,aggregatePracticeTopics,buildBuckets,COURSES});
+  const api=Object.freeze({render:renderDashboard,onTabChange,achievementRows,maxCorrectStreak,aggregateActivity,renderAnalytics,comparePracticeTrend,aggregatePracticeTopics,renderPracticeTrend,buildBuckets,COURSES});
   if(typeof window!=="undefined")window.SwiftDictionaryDashboard=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
