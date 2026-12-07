@@ -58,7 +58,7 @@ test("Lessons restores the banner introduction and original question-mark Help &
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
   await prepareLessonsShell(page);
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
-  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p19"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p20"]')).toHaveCount(1);
   await expect(page.locator('script[data-swift-feature-script="daily-learning.js?v=3.4.0-p14"]')).toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const tabs=page.locator("#dailyActivityGrid .daily-activity-tabs"),panel=page.locator("#dailyActivityPanel");
@@ -318,7 +318,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
   if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
-  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p19"]');
+  const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p20"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
