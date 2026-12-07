@@ -220,7 +220,7 @@ assert(lessonsRuntime.includes('setCount(remaining+" / "+max,remaining+" of "+ma
 assert(lessonsRuntime.includes('Resets at midnight ("+tz+").'));
 assert(css.includes("#lessonsPage .lessons-banner{") && css.includes("#lessonsPage .lessons-content-stack{") && css.includes("#lessonsPage #lessonCards .lesson-card{"));
 assert(css.includes("#lessonsPage .lessons-help-tip-button{") && css.includes("#lessonsPage #permanentLessonsPanel .difficulty-tabs{"));
-assert(html.includes(".dictionary-filter-pills,#dictionaryFilterColumn{") && html.includes("overflow:visible;scrollbar-width:none;overscroll-behavior:visible;"));
+assert(/\.dictionary-filter-pills,\s*#dictionaryFilterColumn\s*\{[^}]*overflow:visible;scrollbar-width:none;overscroll-behavior:visible;/.test(html), "Dictionary filter pills must preserve their horizontal layout overflow contract.");
 assert(html.includes(".dictionary-legacy-filter-sources{display:none!important}"));
 assert(css.includes('.daily-activity-panel[hidden]{display:none!important}'));
 assert(css.includes("#lessonsPage #dailyActivityGrid .daily-activity-cards.single-column") && css.includes("grid-template-columns:minmax(0,1fr)!important"));
