@@ -607,15 +607,6 @@
 
     /* U2.8.0 Quiz overview and active-test redesign */
     .quiz-home{display:grid;gap:18px}
-    .quiz-home-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,4vw,34px);border:1px solid #3d5278;border-radius:22px;background:radial-gradient(circle at 88% 10%,rgba(135,166,226,.22),transparent 28%),linear-gradient(125deg,#1a2942 0%,#202e49 54%,#172336 100%);box-shadow:0 16px 34px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.07)}
-    .quiz-home-kicker{margin:0 0 8px;color:#aebfe6;font-size:.72rem;font-weight:850;letter-spacing:.14em}
-    .quiz-home-hero h2{margin:0 0 8px;color:#f5f7ff;font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.035em}
-    .quiz-home-hero p{max-width:650px;margin:0;color:#c7d2e8;line-height:1.65}
-    .quiz-home-benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-    .quiz-home-benefits span{padding:6px 10px;border:1px solid #52658a;border-radius:999px;background:#ffffff0b;color:#e1e9fa;font-size:.78rem;font-weight:650}
-    .quiz-home-hero-stat{display:grid;justify-items:center;gap:3px;min-width:116px;padding:17px;border:1px solid #647ba7;border-radius:18px;background:#111c31a8;color:#eaf0ff}
-    .quiz-home-hero-stat strong{font-size:2rem;line-height:1.1;font-weight:900}
-    .quiz-home-hero-stat span{font-size:.72rem;color:#bdcbe5;text-align:center}
     .quiz-difficulty-card{padding:clamp(18px,3vw,26px);border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,#1b202b,#171c26);box-shadow:0 12px 28px rgba(0,0,0,.18)}
     .quiz-difficulty-option{position:relative;overflow:hidden;min-height:225px;padding:22px;border:1px solid #465575;border-radius:18px;background:linear-gradient(155deg,#263552 0%,#1c2940 60%,#172235 100%);box-shadow:0 8px 0 #0e1726,0 14px 22px rgba(0,0,0,.2);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
     .quiz-difficulty-option:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7fa7ed,#b7c9f2 55%,transparent)}
@@ -1357,6 +1348,21 @@
       #quizPage .quiz-difficulty-detail-heading{align-items:flex-start;flex-direction:column}
       #quizPage .quiz-difficulty-option button{width:100%}
     }
+
+    /* U3.4 shared page-banner geometry: Dictionary, Lessons and Quiz use one text anchor and size. */
+    .section-banner{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:190px;margin:18px auto 24px;padding:clamp(24px,4vw,42px);border-radius:24px}
+    #lessonsPage .section-banner,#quizPage .section-banner{margin-top:0}
+    .section-banner .section-banner-copy{min-width:0;max-width:760px}
+    .section-banner .eyebrow{margin:0 0 8px;font-size:.78rem;line-height:1.3;letter-spacing:.16em}
+    .section-banner h1{margin:0 0 9px;font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.025em}
+    .section-banner .page-intro,.section-banner .section-banner-copy>p:not(.eyebrow){max-width:680px;margin:0;font-size:1.02rem;line-height:1.65}
+    .hero-banner.section-banner{min-height:190px}
+    .hero-banner.section-banner .hero-banner-content{max-width:760px;padding:0}
+    #quizPage .quiz-banner{border-color:rgba(210,185,255,.7);background:radial-gradient(circle at 88% 8%,rgba(231,154,235,.3),transparent 28%),linear-gradient(130deg,#172b4c 0%,#293b68 48%,#783f78 100%);box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.14)}
+    #quizPage .quiz-banner .eyebrow{color:#e0d1f6}
+    #quizPage .quiz-banner h1{color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.32)}
+    #quizPage .quiz-banner .page-intro{color:#f0e8fb;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+    @media(max-width:760px){.section-banner{min-height:170px;padding:22px 20px;gap:14px}.section-banner h1{font-size:clamp(1.85rem,7vw,2.35rem)}.section-banner .page-intro,.section-banner .section-banner-copy>p:not(.eyebrow){font-size:.96rem}}
 </style>
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
@@ -1412,8 +1418,8 @@
 
   <main class="wrap">
     <div id="dictionaryPage" aria-busy="true">
-    <section class="hero-banner" aria-label="Dictionary introduction">
-      <div class="hero-banner-content"><div class="eyebrow">WORD EXPLORER</div><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div>
+    <section class="hero-banner section-banner" aria-label="Dictionary introduction">
+      <div class="hero-banner-content section-banner-copy"><div class="eyebrow">WORD EXPLORER</div><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div>
     </section>
     <section class="hero">
       <div class="search-row">
@@ -1481,8 +1487,8 @@
     </div>
 
     <section id="lessonsPage" class="page-panel lessons-page-shell" hidden aria-labelledby="lessonsHeading">
-      <section class="learning-banner lessons-banner" aria-labelledby="lessonsHeading">
-        <div class="lessons-banner-copy"><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1><p class="page-intro" id="lessonsBannerDescription">Build language skills through guided explanations, examples and short practice.</p></div>
+      <section class="learning-banner lessons-banner section-banner" aria-labelledby="lessonsHeading">
+        <div class="lessons-banner-copy section-banner-copy"><p class="eyebrow">LEARNING</p><h1 id="lessonsHeading">Lessons</h1><p class="page-intro" id="lessonsBannerDescription">Build language skills through guided explanations, examples and short practice.</p></div>
         <div class="learning-banner-actions"><button type="button" class="lessons-help-tip-button" data-learning-help="lessons" aria-label="Help &amp; tips — Lessons introduction and FAQs" title="Help &amp; tips">?</button></div>
       </section>
       <section id="lessonsSignedOut" class="learning-auth-card" hidden><h2>Sign in to use Lessons</h2><p>Your lesson progress and Daily Learning activity are saved securely to your account, so you can continue across devices.</p><button id="lessonsSignIn" class="learning-auth-button" type="button">Sign in</button></section>
@@ -1509,14 +1515,13 @@
       <p id="lessonStatus" role="status" aria-live="polite"></p>
     </section>
     <section id="quizPage" class="page-panel" hidden aria-labelledby="quizHeading">
-      <section class="learning-banner" aria-labelledby="quizHeading"><div><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Introduction and FAQs">?</button><button id="quizRefresh" class="secondary-button" type="button">Refresh</button></div></section>
+      <section class="learning-banner section-banner quiz-banner" aria-labelledby="quizHeading"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Introduction and FAQs">?</button><button id="quizRefresh" class="secondary-button" type="button">Refresh</button></div></section>
       <div id="quizChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Quiz is unavailable for this learning language</h2><p>Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.</p></div>
       <p id="quizTranslationNotice" class="quiz-translation-notice" hidden role="status"></p>
       <p id="quizStatus" class="muted-note" role="status" aria-live="polite"></p>
       
       <section id="quizSignedOut" class="coming-card learning-auth-card" hidden><h2>Sign in to use Quiz</h2><p>Your Quiz sessions and progress are saved securely to your account, so you can continue across devices.</p><button id="quizSignIn" class="primary-button learning-auth-button" type="button">Sign in</button></section>
       <section id="quizHome" class="quiz-home" hidden>
-        <div class="quiz-home-hero"><div><p class="quiz-home-kicker">YOUR NEXT CHALLENGE</p><h2>Test your knowledge</h2><p>Build confidence through a focused set of mixed-topic questions. Take your time, move between questions and review every answer when you finish.</p><div class="quiz-home-benefits"><span>Untimed sessions</span><span>Save and resume</span><span>Full answer review</span></div></div><div class="quiz-home-hero-stat"><strong>10–20</strong><span>questions per session</span></div></div>
         <div class="quiz-overview-grid">
           <article class="profile-card quiz-active-card" id="quizActiveCard" hidden><h2>Continue your Quiz</h2><p id="quizActiveDescription">You have an unfinished Quiz.</p><button id="quizResume" class="primary-button" type="button">Resume Quiz</button></article>
         </div>
