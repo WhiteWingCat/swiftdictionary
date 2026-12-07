@@ -6,6 +6,7 @@ const html=read("index.html"),loader=read("js/core/feature-loader.js"),build=rea
 const dashboard=read("dashboard.js"),css=read("dashboard-ui.css");
 const forbiddenIds=["totalActivity","todayActivity","activeLanguageCount","activeLanguagesList","progressDetails"];
 for(const id of forbiddenIds)assert(!html.includes('id="'+id+'"'),"Retired Dashboard summary element remains: "+id);
+for(const selector of [".active-language-list",".active-language-row",".activity-overview{"])assert(!html.includes(selector),"Retired Dashboard summary presentation remains: "+selector);
 for(const label of ["Completed learning activities","Completions today","Active learning courses"])assert(!html.includes("<span>"+label+"</span>"),"Retired Dashboard summary label remains: "+label);
 assert(html.includes('data-dashboard-tab="achievements"'));
 assert(html.includes('id="dashboardTabAchievements"'));
