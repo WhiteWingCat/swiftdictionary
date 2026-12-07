@@ -185,7 +185,7 @@
     const notes=[];
     if((data.lessonRows||[]).length>=500)notes.push(text(lang,"historyLimit",{count:500}));
     if(n(data.quizActivityTotal)>(data.quizActivityRows||[]).length)notes.push(text(lang,"quizSample",{count:(data.quizActivityRows||[]).length}));
-    host.innerHTML=chart+'<div class="dashboard-analytics-table-wrap"><table class="dashboard-analytics-table"><thead><tr><th scope="col">'+esc(copy.course)+'</th><th scope="col">'+esc(copy.lessons)+'</th><th scope="col">'+esc(copy.quizzes)+'</th><th scope="col">'+esc(copy.latest)+'</th></tr></tbody></table></div>'+(notes.length?'<p class="dashboard-data-note">'+esc(notes.join(" "))+'</p>':'');
+    host.innerHTML=chart+'<div class="dashboard-analytics-table-wrap"><table class="dashboard-analytics-table"><thead><tr><th scope="col">'+esc(copy.course)+'</th><th scope="col">'+esc(copy.lessons)+'</th><th scope="col">'+esc(copy.quizzes)+'</th><th scope="col">'+esc(copy.latest)+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+(notes.length?'<p class="dashboard-data-note">'+esc(notes.join(" "))+'</p>':'');
   }
   function renderAchievements(host,summary,filter){
     if(!host)return;
