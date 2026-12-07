@@ -1,0 +1,76 @@
+name: SwiftDictionary U3.4 Phase 5 Dashboard
+on:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "dashboard.js"
+      - "dashboard-ui.css"
+      - "js/core/feature-loader.js"
+      - "build.sh"
+      - "scripts/dashboard/**"
+      - "tests/dashboard-achievements.test.cjs"
+      - "tests/browser/u3-4-dashboard.spec.js"
+      - ".github/workflows/u3-4-phase5-dashboard.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: u3-4-phase5-dashboard-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check Dashboard source and test syntax
+        run: |
+          node --check dashboard.js
+          node --check tests/dashboard-achievements.test.cjs
+          node --check tests/browser/u3-4-dashboard.spec.js
+          node --check scripts/dashboard/validate-dashboard.mjs
+          bash -n build.sh
+      - name: Validate Dashboard privacy, data and visual contracts
+        run: |
+          node scripts/dashboard/validate-dashboard.mjs
+          node --test tests/dashboard-achievements.test.cjs
+      - name: Install focused Chromium browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Dashboard browser checks
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-dashboard.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Verify Cloudflare Pages branch preview serves the lazy Dashboard assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          deployed=0
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --location --max-time 15 "$preview/?dashboard-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
+              if grep -q 'data-dashboard-tab="achievements"' "$temp_dir/index.html" && ! grep -q 'id="totalActivity"' "$temp_dir/index.html" && ! grep -q 'id="todayActivity"' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p75' "$temp_dir/index.html"; then
+                deployed=1
+                break
+              fi
+            fi
+            echo "Dashboard preview not yet serving expected revision (attempt $attempt/24)."
+            sleep 10
+          done
+          test "$deployed" -eq 1
+          curl --fail --silent --show-error --location "$preview/dashboard.js?v=3.4.0-p1" -o "$temp_dir/dashboard.js"
+          curl --fail --silent --show-error --location "$preview/dashboard-ui.css?v=3.4.0-p1" -o "$temp_dir/dashboard-ui.css"
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p75" -o "$temp_dir/feature-loader.js"
+          grep -q 'achievementRows' "$temp_dir/dashboard.js"
+          grep -q 'dashboard-progress-chart' "$temp_dir/dashboard-ui.css"
+          grep -q 'dashboard.js?v=3.4.0-p1' "$temp_dir/feature-loader.js"
+          grep -q 'dashboard-ui.css?v=3.4.0-p1' "$temp_dir/feature-loader.js"
+          echo "Cloudflare Pages branch preview serves the lazy Dashboard analytics/achievement assets and updated feature loader."
