@@ -16,16 +16,16 @@ Reinspected the live Dictionary page CSS in `index.html`. The principal visual r
 
 ## Implementation
 
-- Added a p4/p5 shared override in `ui-polish.css` that promotes the Dictionary page's actual colour and gradient treatments into reusable design tokens.
+- Added a p6 shared override in `ui-polish.css` that promotes the Dictionary page's actual colour and gradient treatments into reusable design tokens.
 - Applied the canonical surfaces, raised controls, outlines, typography contrast and button depth to the global Course/Translation controls and dropdowns, Account menu/sign-in dialog, Preferences cards/fields/toggles/actions, Premium page/comparison table, What's New dialog/sections, loading card, notification pop-outs, About dialog, Feedback form/custom dropdown, Terms and Dictionary Data Sources pages.
 - Preserved distinct semantic colours for success, warning and destructive actions while keeping their component surfaces within the Dictionary palette.
-- Updated stylesheet cache keys to `ui-polish.css?v=3.4.0-p5` in `index.html`, `premium-plan.html`, `feedback.html`, `terms.html` and `data-sources.html`; shell build revision is `u3.4-ui-polish-05`.
+- Updated stylesheet cache keys to `ui-polish.css?v=3.4.0-p6` in `index.html`, `premium-plan.html`, `feedback.html`, `terms.html` and `data-sources.html`; shell build revision is `u3.4-ui-polish-06`.
 - No application behavior, navigation, content, account actions, preference behavior, legal copy, Premium availability, payment behavior or data operations were intentionally changed.
 
 ## Verification status
 
 - Source inspection: **Passed** — canonical Dictionary colour values were extracted from the existing Dictionary page styles and reused in the shared visual layer.
-- Cache-busting source inspection: **Passed** — all five pages reference p5; shell revision is p05.
+- Cache-busting source inspection: **Passed** — all five pages reference p6; shell revision is p05.
 - Automated workflow: **Not yet verified** for this correction.
 - Cloudflare Pages branch preview: **Blocked / Not verified** in this session. The preview endpoint could not be opened through the available web viewer, and the execution environment could not resolve external DNS.
 - Real-browser desktop/mobile visual comparison: **Not yet run**. The owner explicitly requires comparison against the actual Dictionary page before this work can be marked complete. Do not infer visual acceptance from source assertions alone.
@@ -33,8 +33,8 @@ Reinspected the live Dictionary page CSS in `index.html`. The principal visual r
 ## Recovery point and release boundary
 
 - Application branch: `u3.4-development`
-- Latest known app commit: `8230ff55bf241ed64f6768e1fc7ffafe5fbd4ff5`
-- Shared stylesheet: `ui-polish.css?v=3.4.0-p5`
+- Latest known app commit: `644016e83c9c2189f5d3c2a417b9de8661cc7e76`
+- Shared stylesheet: `ui-polish.css?v=3.4.0-p6`
 - Documentation branch: `docs/master-development-record`
 - Production `main`, Production Pages, Supabase, Staging/Production data and payment behavior were not changed.
 - Phase 6 has not started. Phase 5 and the existing release gates remain active.
