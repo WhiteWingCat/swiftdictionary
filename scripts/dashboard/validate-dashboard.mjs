@@ -35,7 +35,7 @@ assert(!/supabaseClient|\.rpc\(|\.from\(|localStorage|fetch\(|avatar_url|insert\
   "The Dashboard presentation module must remain read-only and must not add tracking, persistence or remote avatar requests.");
 assert(html.includes('select("id",{count:"exact",head:true})'));
 assert(html.includes('eq("activity_type","quiz")')&&html.includes("quizActivityAvailable"),"Course Quiz analytics must use completed, course-tagged activity records.");
-const dashboardPayload=html.slice(html.indexOf("window.SwiftDictionaryDashboard?.render"),html.indexOf("document.getElementById("profileWelcome")",html.indexOf("window.SwiftDictionaryDashboard?.render")));
+const dashboardPayload=html.slice(html.indexOf("window.SwiftDictionaryDashboard?.render"),html.indexOf('document.getElementById("profileWelcome")',html.indexOf("window.SwiftDictionaryDashboard?.render")));
 assert(dashboardPayload.includes("savedWordCount:")&&dashboardPayload.includes("quizCompletedCount:")&&dashboardPayload.includes("flashcardCompletedCount:")&&dashboardPayload.includes("endlessSessionIds:"));
 for(const rawField of ["savedWords:","quizRows:","flashcardRows:","gameRows:"])assert(!dashboardPayload.includes(rawField),"Dashboard module must receive derived aggregates, not raw "+rawField+" records.");
 
