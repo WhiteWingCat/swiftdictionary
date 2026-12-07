@@ -2,7 +2,7 @@
 
 ## 2026-12-07
 
-- [U3.4 Phase 5 Dashboard start and Quiz review polish](2026-12-07-u3-4-phase5-dashboard-and-quiz-review-polish.md) — removes the Quiz review status backing strip and redesigns answer cards; starts Phase 5 with a lazy Dashboard progress chart, course/date analytics, Practice Insights and 30 course-aware achievement panels. Phase 5 checks passed 11/11 unit tests and 4/4 browser tests; Phase 4 Quiz checks passed 10/10. Persistent achievement state remains behind the Phase 0 privacy/legal gate.
+- [U3.4 Phase 5 Dashboard start and Quiz review polish](2026-12-07-u3-4-phase5-dashboard-and-quiz-review-polish.md) — removes the Quiz review status backing strip and redesigns answer cards; starts Phase 5 with a lazy Dashboard progress chart, course/date analytics, Practice Insights and 30 course-aware achievement panels. Phase 5 workflow #47784335047 passed 11/11 unit tests and 4/4 browser tests; Phase 4 #47784335035 passed 10/10; Phase 3 #47784335264 passed 18/18 Node and 15/15 browser checks; Phase 2 #47784334972 passed 21/21 plus 7/7 favourites/collections checks. Persistent achievement state remains behind the Phase 0 privacy/legal gate.
 
 - [U3.4 Quiz complete UI reconstruction follow-up](2026-12-07-u3-4-quiz-complete-ui-reconstruction.md) — rebuilds Quiz History, Continue your Quiz, active test panels, all Quiz prompts/buttons, removes Refresh and the duplicate Games introduction, aligns 24px Dictionary/Lessons/Quiz spacing, and lazy-loads the cleaned Quiz stylesheet; Phase 4 static/preview checks and 10/10 focused Chromium tests, including transparent review header and answer-card styling passed.
 
