@@ -324,3 +324,45 @@ body.sd-standalone-page{
 /* p8 keeps the standalone canvas identical to the Dictionary page background. */
 
 /* p8 branch-preview verification uses the same cache revision as the application pages. */
+
+/* p9 owner follow-up: full Dictionary gradient canvas, readable release notes and a refined close control. */
+body.sd-standalone-page{
+  background:var(--sd-dict-panel);
+  background-attachment:fixed;
+}
+.sd-standalone-page header,.sd-standalone-page .top{
+  background:linear-gradient(145deg,#1d3558 0%,#29365f 55%,#342d50 100%);
+  border-bottom-color:#6688c1;
+}
+body .swift-release-dialog .swift-release-intro,
+body .swift-release-dialog .swift-release-section ul,
+body .swift-release-dialog .swift-release-section li,
+body .swift-release-dialog .swift-release-section p{
+  color:#fff;
+  text-shadow:0 1px 2px #101a2b88;
+}
+body .swift-release-dialog .swift-release-section h3{color:#fff}
+body .swift-release-dialog .swift-release-close{
+  display:grid;place-items:center;
+  width:40px;height:40px;flex:0 0 40px;
+  padding:0;border:1px solid #c2d8ff;border-radius:12px;
+  background:var(--sd-dict-action);color:#fff;
+  font:700 1.45rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-shadow:0 1px 2px #101a2b88;
+  box-shadow:0 4px 0 #172642,0 8px 15px #0005,inset 0 1px #ffffff28;
+  cursor:pointer;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+body .swift-release-dialog .swift-release-close:hover{
+  border-color:#e0ebff;filter:brightness(1.14);transform:translateY(-1px);
+  box-shadow:0 5px 0 #172642,0 10px 18px #0006,inset 0 1px #ffffff35;
+}
+body .swift-release-dialog .swift-release-close:active{
+  transform:translateY(2px);box-shadow:0 2px 0 #172642,0 4px 9px #0005;
+}
+body .swift-release-dialog .swift-release-close:focus-visible{
+  outline:3px solid #e0ebff;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  body .swift-release-dialog .swift-release-close{transition:none}
+}
