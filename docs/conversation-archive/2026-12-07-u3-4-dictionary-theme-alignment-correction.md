@@ -16,16 +16,16 @@ Reinspected the live Dictionary page CSS in `index.html`. The principal visual r
 
 ## Implementation
 
-- Added a p7 shared override in `ui-polish.css` that promotes the Dictionary page's actual colour and gradient treatments into reusable design tokens.
+- Added a p8 shared override in `ui-polish.css` that promotes the Dictionary page's actual colour and gradient treatments into reusable design tokens.
 - Applied the canonical surfaces, raised controls, outlines, typography contrast and button depth to the global Course/Translation controls and dropdowns, Account menu/sign-in dialog, Preferences cards/fields/toggles/actions, Premium page/comparison table, What's New dialog/sections, loading card, notification pop-outs, About dialog, Feedback form/custom dropdown, Terms and Dictionary Data Sources pages.
 - Preserved distinct semantic colours for success, warning and destructive actions while keeping their component surfaces within the Dictionary palette.
-- Updated stylesheet cache keys to `ui-polish.css?v=3.4.0-p7` in `index.html`, `premium-plan.html`, `feedback.html`, `terms.html` and `data-sources.html`; shell build revision is `u3.4-ui-polish-07`.
+- Updated stylesheet cache keys to `ui-polish.css?v=3.4.0-p8` in `index.html`, `premium-plan.html`, `feedback.html`, `terms.html` and `data-sources.html`; shell build revision is `u3.4-ui-polish-08`.
 - No application behavior, navigation, content, account actions, preference behavior, legal copy, Premium availability, payment behavior or data operations were intentionally changed.
 
 ## Verification status
 
 - Source inspection: **Passed** — canonical Dictionary colour values were extracted from the existing Dictionary page styles and reused in the shared visual layer.
-- Cache-busting source inspection: **Passed** — all five pages reference p7; shell revision is p05.
+- Cache-busting source inspection: **Passed** — all five pages reference p8; shell revision is p05.
 - Automated workflow: **Not yet verified** for this correction.
 - Cloudflare Pages branch preview: **Blocked / Not verified** in this session. The preview endpoint could not be opened through the available web viewer, and the execution environment could not resolve external DNS.
 - Real-browser desktop/mobile visual comparison: **Not yet run**. The owner explicitly requires comparison against the actual Dictionary page before this work can be marked complete. Do not infer visual acceptance from source assertions alone.
@@ -33,8 +33,10 @@ Reinspected the live Dictionary page CSS in `index.html`. The principal visual r
 ## Recovery point and release boundary
 
 - Application branch: `u3.4-development`
-- Latest known app commit: `7bd321285971c3667e8680f7f319bed1833b1d68`
-- Shared stylesheet: `ui-polish.css?v=3.4.0-p7`
+- Latest known app commit: `3b9f5d3e1a3274884bfed72525e9e6342226769a`
+- Shared stylesheet: `ui-polish.css?v=3.4.0-p8`
 - Documentation branch: `docs/master-development-record`
 - Production `main`, Production Pages, Supabase, Staging/Production data and payment behavior were not changed.
 - Phase 6 has not started. Phase 5 and the existing release gates remain active.
+
+- The p7 local browser run caught a stale test expectation, not a rendering defect: the test required a linear-gradient body background. The Dictionary page itself uses solid `#10141c` as the global canvas, so standalone pages now use that exact colour and the browser checks assert the solid canvas while continuing to check gradient panels/cards. p8 is the final cache revision for this correction.
