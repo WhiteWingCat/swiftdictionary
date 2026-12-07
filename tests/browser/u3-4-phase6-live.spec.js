@@ -36,7 +36,7 @@ async function openSite(page,base,width,height){
   const response=await page.goto(base+"/?u34-phase6="+Date.now(),{waitUntil:"domcontentloaded"});
   expect(response&&response.ok(),base+" failed to serve the application").toBeTruthy();
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
-  await page.waitForFunction(()=>!!window.SwiftGlobalSelectors,{timeout:25000});
+  await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
   await page.waitForTimeout(1200);
   return {base,elapsed:Date.now()-start,pageErrors};
 }
@@ -55,7 +55,7 @@ async function vitals(page,label){
     const local=resources.filter(e=>{try{return new URL(e.name).origin===location.origin}catch(_){return false}});
     const sum=(rows,key)=>rows.reduce((n,e)=>n+(Number(e[key])||0),0);
     const memory=performance.memory?{usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit}:null;
-    return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),vitals:window.__phase6Vitals||null,memory};
+    return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),dashboardAssets:resources.map(e=>e.name).filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name)),vitals:window.__phase6Vitals||null,memory};
   },label);
 }
 async function visit(page,selector,visibleSelector){
@@ -81,7 +81,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     reports.push(g);
     if(width===390||width===1440)await page.screenshot({path:path.join(out,"candidate-dictionary-"+width+".png"),fullPage:true,animations:"disabled"});
   }
-  const routeTimes={};
+  await page.setViewportSize({width:390,height:844});\n  const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));\n  expect(initialAssets.filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name))).toEqual([]);\n  const routeTimes={};
   routeTimes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
   await page.screenshot({path:path.join(out,"candidate-lessons-mobile.png"),fullPage:true,animations:"disabled"});
   routeTimes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
