@@ -3533,7 +3533,13 @@ Lessons and Quiz use one text anchor and size. */
       quizEl("learningIntroBackdrop").dataset.learningIntroPage=page;
       quizEl("learningIntroTitle").textContent=data.title;
       const faqHeading=translationLanguage==="zh"?"常见问题":translationLanguage==="ms"?"Soalan lazim":"Frequently asked questions";
-      quizEl("learningIntroContent").innerHTML='<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3>'+data.faqs.map(([q,a])=>'<h3>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p>').join("");
+      const introContent=page==="quiz"
+        ?'<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3><div class="learning-intro-faq-list">'+data.faqs.map(([q,a],index)=>'<article class="learning-intro-faq"><h3><span class="learning-intro-faq-number">'+String(index+1).padStart(2,"0")+'</span>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p></article>').join("")+'</div>'
+        :'<p>'+escapeHTML(data.intro)+'</p><h3>'+faqHeading+'</h3>'+data.faqs.map(([q,a])=>'<h3>'+escapeHTML(q)+'</h3><p>'+escapeHTML(a)+'</p>').join("");
+      quizEl("learningIntroContent").innerHTML=introContent;
+      const guideEyebrow=quizEl("learningIntroBackdrop").querySelector(".learning-intro-dialog>.eyebrow");
+      if(guideEyebrow)guideEyebrow.textContent=page==="quiz"?(translationLanguage==="zh"?"测验指南":translationLanguage==="ms"?"PANDUAN KUIZ":"QUIZ GUIDE"):(translationLanguage==="zh"?"学习指南":translationLanguage==="ms"?"PANDUAN PEMBELAJARAN":"LEARNING GUIDE");
+      quizEl("learningIntroDismiss").textContent=page==="quiz"?(translationLanguage==="zh"?"知道了":translationLanguage==="ms"?"Faham":"Got it"):(translationLanguage==="zh"?"知道了":translationLanguage==="ms"?"Faham":"Dismiss");
       quizEl("learningIntroBackdrop").hidden=false;
       quizEl("learningIntroDismiss").focus();
     }
