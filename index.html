@@ -825,7 +825,13 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
   <script src="js/core/feature-loader.js?v=3.2.1-p81"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
-  <script src="mock-testing.js?v=2.8.0-r4"></script>
+  <script>
+    // Load the isolated mock adapter only for explicit preview test sessions.
+    // Normal signed-in Dictionary visits never download this test-only script.
+    if (new URLSearchParams(location.search).get("swiftMock") === "1") {
+      document.write('<script src="mock-testing.js?v=2.8.0-r4"><\\/script>');
+    }
+  </script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
   <script src="js/core/global-language-selectors.js?v=3.4.0-p2"></script>
   <script>
