@@ -2,7 +2,7 @@
 
 **Application repository:** `WhiteWingCat/swiftdictionary`  
 **Development branch:** `u3.4-development`  
-**Application branch head:** `85fc973fa0de3b7591eab82788158c5d45a93ddc`  
+**Application branch head:** `7af3f96101cc17edaf888e984d968853d70f133d`  
 **Preview:** [U3.4 branch preview](https://u3-4-development.swiftdictionary.pages.dev/)
 
 ## Owner direction
@@ -26,11 +26,11 @@ The owner supplied updated screenshots of Quiz, Dictionary and Games and asked f
 - **Spacing:** Removed the empty `quiz-overview-grid` wrapper that had added margins even when the resume card was hidden. Quiz banner-to-content and Quiz home section gaps now use 24px, matching Dictionary's panel spacing and the Lessons 24px content-stack gap.
 - **Games:** Removed the duplicate outer page heading and description. The single Games title and description remain in the Games banner.
 - **Stylesheet architecture:** Extracted Quiz-specific rules from the inline main stylesheet into `quiz-ui.css`, loaded only when the Quiz feature is requested. Removed obsolete selectors for the retired Quiz page heading, overview wrapper, old history rows/scores and unused session card. The retired “Test your knowledge” introduction remains absent.
-- **Cache versions:** feature-loader p74; Quiz JS p5; Quiz CSS p2; shared confirmation script r4; Games JS p67. `build.sh` rewrites the corresponding asset versions for Pages output.
+- **Cache versions:** feature-loader p74; Quiz JS p6; Quiz CSS p2; shared confirmation script r4; Games JS p67. `build.sh` rewrites the corresponding asset versions for Pages output.
 
 ## Verification
 
-- Phase 4 workflow [#47777147293](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47777147293) passed source syntax, static/runtime contracts, Cloudflare Pages branch-preview asset checks and **9/9** focused Chromium browser checks.
+- Phase 4 workflow [#47777929502](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47777929502) passed source syntax, static/runtime contracts, Cloudflare Pages branch-preview asset checks and **9/9** focused Chromium browser checks.
 - Browser coverage verifies shared Dictionary/Lessons/Quiz banner geometry, 24px section spacing, mobile viewport overflow, Quiz History/resume/question/answer/button styles, Quiz introduction guide styling and the Quiz-specific confirmation dialog.
 - Cloudflare Pages preview served the expected Quiz CSS p2, Quiz JS p5, feature-loader p74, shared confirmation script r4 and Games JS p67.
 - The existing authenticated Quiz lifecycle suite previously passed 25 scenarios against a fresh disposable local Supabase stack (workflow #47760663127). The UI-follow-up authenticated run [#47777147306](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47777147306) also completed successfully against a fresh disposable local Supabase stack. Its authenticated Chromium Quiz runtime tests, signed-out Flashcards/Preferences regressions, Permanent Lessons allowance notification regression, Chinese Dictionary pinyin/category/course-switching regressions and local Supabase security advisors all passed.
