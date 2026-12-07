@@ -13,6 +13,7 @@ on:
       - feature/update-3.0-phase-0-audit
       - feature/update-3.1-phase-3-lessons
       - feature/update-3.1-phase-4-quiz
+      - u3.4-development
       - feature/update-3.1-phase-5-content
   pull_request:
     branches:
