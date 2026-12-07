@@ -228,6 +228,8 @@ async function openGamesFlashcards(page) {
 
 async function startQuiz(page,difficulty="beginner") {
   const nativeDialogsBefore=page.__quizNativeDialogCount||0;
+  const difficultyTab=page.locator(`[data-quiz-select="${difficulty}"]`);
+  if(await difficultyTab.count() && !(await difficultyTab.getAttribute("aria-pressed")==="true")) await difficultyTab.click();
   await page.locator(`[data-quiz-start="${difficulty}"]`).click();
   const modal=page.locator(".lesson-start-confirm-backdrop");
   await expect(modal).toBeVisible({timeout:10000});
@@ -661,6 +663,7 @@ test("Chinese course enables Chinese Lessons, Quiz and Flashcards", async ({ pag
 test("Premium user has three daily Quiz starts; abandonment does not refund allowance and one active session is enforced", async ({ page }) => {
   await openQuiz(page, premiumSession);
   await expect(page.locator("#quizAllowanceText")).toHaveText("3 / 3 今日剩余");
+  await page.locator('[data-quiz-select="advanced"]').click();
   await expect(page.locator('[data-quiz-start="advanced"]'),
     "Advanced availability diagnostics: " + await page.locator("#quizDifficultyGrid").innerText()
   ).toBeEnabled();
@@ -693,7 +696,7 @@ test("Premium user has three daily Quiz starts; abandonment does not refund allo
   // active session exists. Resume the existing session instead of clicking
   // the intentionally disabled start button. The start already consumed one
   // allowance, and abandoning the session does not refund it.
-  await expect(page.locator('[data-quiz-start="intermediate"]')).toBeDisabled();
+  await expect(page.locator('[data-quiz-select="intermediate"]')).toBeDisabled();
   await page.locator("#quizResume").click();
   await expect(page.locator("#quizSession")).toBeVisible();
   await expect(page.locator("#quizSessionDifficulty")).toHaveText("高级");
