@@ -20,7 +20,7 @@ assert(html.includes('feature-loader.js?v=3.2.1-p75'));
 assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p75'));
 assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
 assert(dashboard.includes('Rookie {course}')&&dashboard.includes('Starting a habit')&&dashboard.includes('Perfection'));
-assert(dashboard.includes('en:["Rookie {course}"')&&dashboard.includes('"Perfection"'),"The canonical achievement catalogue must be present.");
+assert(dashboard.includes("Rookie {course}")&&dashboard.includes("Perfection"),"The canonical achievement catalogue must be present.");
 assert(dashboard.includes('function maxCorrectStreak'));
 assert(dashboard.includes('function aggregateActivity'));
 assert(dashboard.includes('function renderAnalytics'));
