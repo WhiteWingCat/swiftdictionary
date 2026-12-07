@@ -37,7 +37,7 @@ async function openSite(page,base,width,height,mock=false){
   expect(response&&response.ok(),base+" failed to serve the application").toBeTruthy();
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
   await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
-  await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
+  await page.waitForLoadState("load",{timeout:5000}).catch(()=>{});
   await page.waitForTimeout(1200);
   return {base,elapsed:Date.now()-start,pageErrors};
 }
