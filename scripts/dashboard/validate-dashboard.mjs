@@ -25,17 +25,19 @@ assert(css.includes("data-dashboard-tab=history")&&css.includes("data-dashboard-
 assert(!dashboard.includes('class="dashboard-achievement-status"'),"Achievement cards must not render visible locked/unlocked/progress labels.");
 assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date grouping follows your profile timezone."));
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
-assert(loader.includes('dashboard-ui.css?v=3.4.0-p4'));
-assert(loader.includes('dashboard.js?v=3.4.0-p5'));
+assert(loader.includes('dashboard-ui.css?v=3.4.0-p5'));
+assert(loader.includes('dashboard.js?v=3.4.0-p6'));
+assert(html.includes('feature-loader.js?v=3.2.1-p77')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
+assert(loader.includes('dashboard.js?v=3.4.0-p6'));
 const profileLoadStart=html.indexOf("async function loadProfileData()");
 const rendererLoad=html.indexOf('await window.SwiftDictionaryFeatureLoader.load("dashboard")',profileLoadStart);
 const dashboardDataBuild=html.indexOf("const dashboardAnalytics=window.SwiftDictionaryDashboard",profileLoadStart);
 assert(profileLoadStart>=0&&rendererLoad>profileLoadStart&&dashboardDataBuild>rendererLoad,
   "The Dashboard renderer and stylesheet must load before analytics data is rendered.");
-assert(css.includes("#dashboardFlashcardSection .dashboard-flashcard-weak-card")&&css.includes("#dashboardEducationTileSection"),
+assert(css.includes("#profilePage #dashboardFlashcardSection .dashboard-flashcard-weak-card")&&css.includes("#profilePage #dashboardEducationTileSection"),
   "Dashboard Flashcards/Weak Memory and EducationTile panels must have explicit visual treatments.");
 
-assert(html.includes('feature-loader.js?v=3.2.1-p76'));
+assert(html.includes('feature-loader.js?v=3.2.1-p77'));
 assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p76'));
 assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
 assert(dashboard.includes('Rookie {course}')&&dashboard.includes('Starting a habit')&&dashboard.includes('Perfection'));
