@@ -67,7 +67,7 @@
       addCourse("rookie",0,c.code,count,10,valid);
       addCourse("educated",4,c.code,count,20,valid);
       addCourse("master",5,c.code,count,c.lessons,valid);
-      addCourse("quiz-course",9,c.code,completedQuizzes.filter(q=>q.learning_language_code===c.code).length,10,data.quizAvailable!==false);
+      addCourse("quiz-course",9,c.code,completedQuizzes.filter(q=>q.learning_language_code===c.code).length,10,data.quizAvailable!==false&&data.quizCourseAvailable!==false);
       addCourse("advanced-master",12,c.code,adv,c.advancedLessons,valid);
     }
     add("daily-10",TITLES[lang][1],DESCRIPTIONS[lang][1],daily,10,data.dailyAvailable!==false);
@@ -152,7 +152,7 @@
     const body=courses.map(c=>{
       const ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.learning_language_code===c.code);
       const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.completed_at)].filter(Boolean).sort().pop();
-      return '<tr><th scope="row">'+esc(courseName(c.code,lang))+'</th><td>'+((data.lessonAvailable===false)?"—":ls.length)+'</td><td>'+((data.quizAvailable===false)?"—":qs.length)+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
+      return '<tr><th scope="row">'+esc(courseName(c.code,lang))+'</th><td>'+((data.lessonAvailable===false)?"—":ls.length)+'</td><td>'+((data.quizAvailable===false||data.quizCourseAvailable===false)?"—":qs.length)+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
     }).join("");
     const notes=[];
     if((data.lessonRows||[]).length>=500)notes.push(text(lang,"historyLimit",{count:500}));
