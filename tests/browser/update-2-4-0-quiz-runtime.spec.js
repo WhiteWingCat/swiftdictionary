@@ -180,6 +180,7 @@ async function openQuiz(page, session) {
   try {
     await expect(page.locator("#quizHome")).toBeVisible({ timeout: 20000 });
     await expect(page.locator(".quiz-home-hero")).toBeVisible();
+    await expect(page.locator(".quiz-home-hero h2")).toHaveText("Test your knowledge");
     await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-tab")).toHaveCount(3);
     await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-option")).toHaveCount(1);
     await expect(page.locator(".quiz-difficulty-tab[aria-pressed=true]")).toHaveText("Beginner");
