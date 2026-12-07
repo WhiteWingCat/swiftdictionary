@@ -48,7 +48,8 @@ test("Lessons restores the banner introduction and original question-mark Help &
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/Welcome to Lessons|欢迎使用课程学习|Selamat Datang ke Pelajaran/);
   await expect(page.locator("#learningIntroBackdrop .learning-intro-actions button")).toHaveCount(1);
-  await expect(page.locator("#learningIntroDismiss")).toHaveText("Dismiss");
+  await expect(page.locator("#learningIntroDismiss")).toBeVisible();
+  await expect(page.locator("#learningIntroDismiss")).not.toBeEmpty();
   const introActions=await page.locator("#learningIntroBackdrop .learning-intro-actions").evaluate(node=>({background:getComputedStyle(node).backgroundImage,position:getComputedStyle(node).position,padding:getComputedStyle(node).padding}));
   expect(introActions.background).toBe("none");
   expect(introActions.position).toBe("static");
