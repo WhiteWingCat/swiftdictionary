@@ -82,3 +82,57 @@ history and prompt surfaces. */
 #quizPage button:hover,
 #quizPage .quiz-option:hover{transform:none!important}
 }#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-faq h3{display:flex;align-items:flex-start;gap:9px}#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-faq-number{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #b88ab7;border-radius:8px;background:#75487b;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:0}@media(max-width:620px){#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-actions{display:grid}#learningIntroBackdrop[data-learning-intro-page=quiz] #learningIntroDismiss{width:100%}}
+
+/* U3.4 owner follow-up: remove the review header backing strip and give each answer a clearer card treatment. */
+#quizPage .quiz-review-question-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin:0 0 16px;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#d7d9eb;font-size:.76rem;font-weight:850;letter-spacing:.1em;
+}
+#quizPage .quiz-review-result-pill{
+  display:inline-flex;align-items:center;justify-content:center;min-height:27px;
+  padding:5px 11px;border:1px solid #5b9b80;border-radius:999px;
+  background:linear-gradient(120deg,#205c4a,#234d46)!important;
+  color:#d7f7e4!important;font-size:.73rem;font-weight:850;letter-spacing:0;
+  box-shadow:0 3px 8px #071a1b55;
+}
+#quizPage .quiz-review-result-pill.is-incorrect{
+  border-color:#bd7380;background:linear-gradient(120deg,#713d50,#583447)!important;
+  color:#ffe0e6!important;
+}
+#quizPage .quiz-review-question h3{margin:0 0 10px;color:#fff;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.55;text-shadow:0 2px 5px #0006}
+#quizPage .quiz-review-options{display:grid;grid-template-columns:1fr;gap:10px;margin:20px 0 6px}
+#quizPage .quiz-review-option{
+  display:flex;align-items:center;gap:13px;min-height:62px;margin:0;padding:12px 15px;
+  border:1px solid #657b9e;border-radius:14px;
+  background:linear-gradient(115deg,#1d3958 0%,#263653 62%,#37314f 100%)!important;
+  color:#f2f5ff;box-shadow:0 4px 0 #121b2b,0 8px 15px #080d1b3d,inset 0 1px #ffffff12;
+  transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+#quizPage .quiz-review-option-letter{
+  display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;
+  border:1px solid #8195b7;border-radius:10px;
+  background:linear-gradient(145deg,#344d70,#3f3c62);color:#fff;font-size:.78rem;font-weight:900;
+}
+#quizPage .quiz-review-option-copy{display:grid;gap:3px;min-width:0;flex:1;line-height:1.4}
+#quizPage .quiz-review-option-copy strong{color:inherit;font-size:.98rem;font-weight:800;text-shadow:0 1px 3px #0005}
+#quizPage .quiz-review-option-copy small{color:inherit;opacity:.78;font-size:.84rem}
+#quizPage .quiz-review-option-status{flex:0 0 auto;color:#e9edf8;font-size:.76rem;font-weight:850}
+#quizPage .quiz-review-option.correct{
+  border-color:#65b18d;background:linear-gradient(115deg,#1b5143,#204b43 65%,#294c4b)!important;
+  color:#e4fff0;box-shadow:0 4px 0 #12352e,0 8px 16px #061a1855,inset 0 1px #ffffff18;
+}
+#quizPage .quiz-review-option.correct .quiz-review-option-letter{border-color:#8dd4ae;background:#286d59;color:#fff}
+#quizPage .quiz-review-option.chosen-wrong{
+  border-color:#c47783;background:linear-gradient(115deg,#633847,#4b3042 70%,#423049)!important;
+  color:#ffe8ec;box-shadow:0 4px 0 #34202e,0 8px 16px #160a1455;
+}
+#quizPage .quiz-review-option.chosen-wrong .quiz-review-option-letter{border-color:#d99aa3;background:#794554}
+#quizPage .quiz-review-option:not(.correct):not(.chosen-wrong){color:#e4eaf7}
+@media(max-width:620px){
+  #quizPage .quiz-review-question-head{align-items:center;margin-bottom:14px}
+  #quizPage .quiz-review-option{align-items:flex-start;gap:10px;padding:12px}
+  #quizPage .quiz-review-option-status{max-width:92px;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){#quizPage .quiz-review-option{transition:none}}
