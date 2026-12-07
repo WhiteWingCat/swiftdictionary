@@ -16,7 +16,7 @@ async function loadQuizLayout(page) {
         <section class="hero-banner section-banner"><div class="hero-banner-content section-banner-copy"><p class="eyebrow">WORD EXPLORER</p><h1>Dictionary</h1><p>Explore words, discover meanings and examples, and build your vocabulary.</p></div></section>
       </section>
       <section id="lessonsPage" class="lessons-page-shell">
-        <section class="learning-banner lessons-banner section-banner"><div class="lessons-banner-copy section-banner-copy"><p class="eyebrow">LEARNING</p><h1>Lessons</h1><p class="page-intro">Build language skills through guided explanations, examples and short practice.</p></div><div class="learning-banner-actions"><button>?</button></div></section>
+        <section class="learning-banner lessons-banner section-banner"><div class="lessons-banner-copy section-banner-copy"><p class="eyebrow">LEARNING</p><h1>Lessons</h1><p class="page-intro">Build language skills through guided explanations, examples and short practice.</p></div><div class="learning-banner-actions"><button>?</button></div></section><div class="lessons-content-stack"><section class="lesson-daily-section"></section></div>
       </section>
       <section id="quizPage">
         <section class="learning-banner section-banner quiz-banner"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1>Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button>?</button></div></section>
