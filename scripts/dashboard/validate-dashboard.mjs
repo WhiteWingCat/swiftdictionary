@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const read=path=>fs.readFileSync(new URL("../../"+path,import.meta.url),"utf8");
 const html=read("index.html"),loader=read("js/core/feature-loader.js"),build=read("build.sh");
-const dashboard=read("dashboard.js"),css=read("dashboard-ui.css");
+const dashboard=read("dashboard.js"),css=read("dashboard-ui.css"),browserTests=read("tests/browser/u3-4-dashboard.spec.js");
 const forbiddenIds=["totalActivity","todayActivity","activeLanguageCount","activeLanguagesList","progressDetails"];
 for(const id of forbiddenIds)assert(!html.includes('id="'+id+'"'),"Retired Dashboard summary element remains: "+id);
 for(const selector of [".active-language-list",".active-language-row",".activity-overview{"])assert(!html.includes(selector),"Retired Dashboard summary presentation remains: "+selector);
@@ -38,7 +38,11 @@ assert(css.includes("#profilePage #dashboardFlashcardSection .dashboard-flashcar
   "Dashboard Flashcards/Weak Memory and EducationTile panels must have explicit visual treatments.");
 
 assert(html.includes('feature-loader.js?v=3.2.1-p77'));
-assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p76'));
+assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p77')&&build.includes('3.4.0-p6')&&build.includes('3.4.0-p5'),
+  "Pages build rewrite must preserve all three Dashboard cache revisions.");
+assert(browserTests.includes("const profileMarkup=indexHtml.slice(profileStart,profileEnd)")&&browserTests.includes('SwiftDictionaryFeatureLoader.load("dashboard")'),
+  "Dashboard browser tests must use the real index.html markup and actual lazy asset loader.");
+assert(html.includes('id="dashboardFlashcardSection"')&&html.includes('id="dashboardEducationTileSection"')&&html.includes('id="dashboardFlashcardWeakSummary"'));
 assert(build.includes('dashboard-ui[.]css')&&build.includes('dashboard[.]js'));
 assert(dashboard.includes('Rookie {course}')&&dashboard.includes('Starting a habit')&&dashboard.includes('Perfection'));
 assert(dashboard.includes("Rookie {course}")&&dashboard.includes("Perfection"),"The canonical achievement catalogue must be present.");
