@@ -1,7 +1,7 @@
 /* U3.4 shared visual polish: match all shared and standalone UI to the global navy gradient. */
 :root{--sd-polish-surface:var(--surface-gradient,linear-gradient(145deg,#1c2635 0%,#171e2a 100%));--sd-polish-raised:linear-gradient(145deg,var(--panel-raised,#263449),var(--panel-hover,#222c3b))}
 #globalCourseControls.course-controls{border-color:var(--border-strong);background:var(--sd-polish-surface);box-shadow:var(--shadow),inset 0 1px #ffffff0d}
-#globalCourseControls .course-selector-pill{border-color:#97aee738;background:#0c121d7a;color:var(--text)}
+#globalCourseControls .course-selector-pill{border-color:#97aee738;background:var(--sd-polish-raised);color:var(--text);box-shadow:0 3px 0 #101824,0 6px 14px #0004,inset 0 1px #ffffff0b}
 #globalCourseControls .course-control-icon{background:var(--panel-raised);border:1px solid #a9b9ff29}
 #globalCourseControls .sd-language-trigger{color:var(--text)}
 .sd-language-listbox{border-color:var(--border-strong);background:var(--sd-polish-surface);box-shadow:0 18px 42px #0009,inset 0 1px #ffffff0b}
@@ -19,7 +19,7 @@
 #preferencesPage .profile-card h3{color:var(--text)}
 #preferencesPage .preference-form label{color:var(--muted);font-weight:650}
 #preferencesPage .preference-form input,#preferencesPage .preference-form select,#preferencesPage input:not([type=checkbox]),#preferencesPage select:not(.sd-select-bridge){border-color:var(--border-strong);background:var(--panel-hover);color:var(--text)}
-#preferencesPage .sd-preference-language-control .sd-language-trigger{border-color:var(--border-strong);background:var(--panel-hover);color:var(--text)}
+#preferencesPage .sd-preference-language-control .sd-language-trigger{border-color:var(--border-strong);background:var(--sd-polish-raised);color:var(--text);box-shadow:inset 0 1px #ffffff0b}
 #preferencesPage .daily-preferences{border-color:var(--border-strong);background:var(--sd-polish-raised)}
 #preferencesPage .daily-preference{border-color:var(--border);background:#10162199;color:var(--text)}
 #preferencesPage .daily-preference:hover{border-color:#7088aa;background:#2b3b52b8}
@@ -95,3 +95,18 @@ body.sd-premium-page .premium-page{background:transparent}
 .sd-feedback-page .feedback-select-option{width:100%;min-height:40px;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#e8eef8;font:inherit;text-align:left;box-shadow:none}
 .sd-feedback-page .feedback-select-option[aria-selected=true]{border-color:#829ac0;background:#405879;color:#fff;font-weight:750}
 .sd-feedback-page .feedback-select-option:hover,.sd-feedback-page .feedback-select-option:focus-visible{border-color:#61799b;background:#ffffff10;outline:2px solid #b7caff;outline-offset:1px}
+
+/* U3.4 p2: style both account notifications that are mounted at runtime. */
+body #preferenceRefreshToast{border-color:var(--border-strong);background:var(--sd-polish-surface);color:var(--text);box-shadow:0 16px 38px #0008,inset 0 1px #ffffff0b}
+body #preferenceRefreshToast.visible{opacity:1}
+body #swiftDictionaryToast{border-color:var(--border-strong)!important;background:var(--sd-polish-surface)!important;color:var(--text)!important;box-shadow:0 16px 38px #0008,inset 0 1px #ffffff0b!important}
+body #swiftDictionaryToast[data-kind=success]{border-color:#47785f!important;background:linear-gradient(145deg,#244235,#1b3029)!important}
+body #swiftDictionaryToast[data-kind=warning]{border-color:#8a7443!important;background:linear-gradient(145deg,#403722,#2b281f)!important}
+#globalCourseControls .sd-language-listbox{background:var(--sd-polish-surface);border-color:var(--border-strong)}
+#preferencesPage .sd-preference-language-control .sd-language-listbox{background:var(--sd-polish-surface);border-color:var(--border-strong)}
+#preferencesPage .preference-form input:not([type=checkbox]){background:var(--sd-polish-raised);color:var(--text)}
+#preferencesPage .profile-card .secondary-button{border-color:var(--border-strong);background:var(--sd-polish-raised);color:var(--text)}
+#preferencesPage .profile-card .swift-delete-button{border-color:#a36b76;background:linear-gradient(145deg,#69404e,#402d3b);color:#fff}
+#accountMenu{border-color:var(--border-strong);background:var(--sd-polish-surface);box-shadow:0 20px 48px #0009,inset 0 1px #ffffff0b}
+#accountMenu .avatar-choice{border-color:var(--border-strong);background:var(--sd-polish-raised);color:var(--text)}
+#accountMenu .avatar-choice[aria-pressed=true]{border-color:#91acd5;background:linear-gradient(145deg,#405f89,#293f60)}
