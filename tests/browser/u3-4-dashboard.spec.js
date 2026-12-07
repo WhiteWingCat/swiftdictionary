@@ -21,7 +21,7 @@ async function loadDashboard(page,width=1280){
   await page.setContent('<!doctype html><html><head><base href="http://127.0.0.1:4173/">'+appStyles+'</head><body>'+profileMarkup+'</body></html>');
   await page.addScriptTag({url:featureLoaderUrl});
   await page.evaluate(()=>window.SwiftDictionaryFeatureLoader.load("dashboard"));
-  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p8"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p9"]')).toHaveCount(1);
   await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p8"]')).toHaveCount(1);
   await page.evaluate(()=>{
     const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString();
