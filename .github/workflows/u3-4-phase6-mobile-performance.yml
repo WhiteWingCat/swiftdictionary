@@ -87,5 +87,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: u3-4-phase6-mobile-performance-${{ github.sha }}
-          path: test-results/u3-4-phase6/
+          path: test-results/
           if-no-files-found: warn
