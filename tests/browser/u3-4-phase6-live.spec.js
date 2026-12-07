@@ -80,8 +80,8 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.evaluate(()=>{
     const mock=window.__swiftDictionaryMock;
     mock.seedEducationTileReadiness({available:true,question_counts:{Q:30,T:30,L:30,B:30},difficulty_ready:{beginner:true,intermediate:true,advanced:true,endless:true}});
-    mock.seedEducationTileHistory({rows:[{session_id:"phase6-mobile-educationtile",mode:"beginner",rounds:3,correct_count:3,mistake_count:1,status:"won",completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"en"}]});
-    mock.seedFlashcardData({reviewItems:[{card_key:"dict:en:hello",mode:"word",incorrect_count:1}],history:[{id:"phase6-mobile-flashcards",mode:"word",difficulty:"beginner",status:"completed",started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",words_seen:10,correct_count:8,incorrect_count:2}]});
+    mock.seedEducationTileHistory({rows:[{session_id:"phase6-mobile-educationtile",mode:"beginner",rounds:3,correct_count:3,mistake_count:1,status:"won",completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh"}]});
+    mock.seedFlashcardData({reviewItems:[{card_key:"dict:en:hello",mode:"word",incorrect_count:1}],history:[{id:"phase6-mobile-flashcards",mode:"word",difficulty:"beginner",status:"completed",started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh",words_seen:10,correct_count:8,incorrect_count:2}]});
     document.getElementById("swiftMockPanel").style.pointerEvents="none";
   });
   const reports=[];
