@@ -104,20 +104,33 @@
       const list=data.difficulties||[];
       const chineseCourse=data.learning_language_code==="zh";
       const malayCourse=data.learning_language_code==="ms";
-      quizEl("quizDifficultyGrid").innerHTML=list.map(item=>{
-        const label=quizDifficultyLabels[item.difficulty]||item.difficulty;
-        const count=item.difficulty==="beginner"?10:item.difficulty==="intermediate"?15:20;
-        const description=chineseCourse
-          ?(item.difficulty==="beginner"?quizT("Build a foundation in Chinese characters, Pinyin, pronunciation and everyday expressions.","建立汉字、拼音、发音和日常表达的基础。"):item.difficulty==="intermediate"?quizT("Apply Chinese grammar, sentence patterns and common vocabulary in context.","在语境中运用中文语法、句型和常用词汇。"):quizT("Strengthen nuanced vocabulary, complex grammar and natural Chinese expression.","加强对细微词义、复杂语法和自然中文表达的掌握。"))
-          :malayCourse
-            ?(item.difficulty==="beginner"?quizT("Build confidence with everyday Malay vocabulary, greetings and simple sentences.","通过日常马来语词汇、问候语和简单句建立基础。"):item.difficulty==="intermediate"?quizT("Apply Malay affixes, sentence patterns and connected ideas in context.","在语境中运用马来语词缀、句型和衔接表达。"):quizT("Strengthen formal Malay, cohesive writing and evidence-based reasoning.","加强正式马来语、篇章衔接和基于证据的论证。"))
-            :(item.difficulty==="beginner"?quizT("Build confidence with essential vocabulary and the foundations of everyday English.","通过基础词汇和日常英语基础建立信心。"):item.difficulty==="intermediate"?quizT("Apply your knowledge across varied situations, sentence patterns and common expressions.","在不同情境、句型和常见表达中运用所学知识。"):quizT("Stretch your command of English with nuanced vocabulary, complex grammar and demanding contexts.","通过细致词义、复杂语法和高阶语境挑战英语能力。"));
-        const translatedLabel=quizT(label,({beginner:"初级",intermediate:"中级",advanced:"高级"})[item.difficulty]||label);
-        return '<article class="quiz-difficulty-option" data-difficulty="'+quizEscape(item.difficulty)+'" aria-disabled="'+(!item.available)+'"><h3>'+quizEscape(translatedLabel)+'</h3><strong class="quiz-difficulty-count">'+count+quizEscape(quizT(" questions"," 道题"))+'</strong><p>'+quizEscape(description)+'</p><button type="button" class="primary-button" data-quiz-start="'+quizEscape(item.difficulty)+'" '+(!item.available?'disabled':'')+'>'+quizEscape(quizT("Start ","开始")+translatedLabel)+'</button></article>';
-      }).join("");
-      quizEl("quizDifficultyGrid").querySelectorAll("[data-quiz-start]").forEach(button=>{
-        button.addEventListener("click",()=>{if(!button.disabled)quizStart(button.dataset.quizStart);});
-      });
+      const descriptions={
+        beginner:chineseCourse?quizT("Build a foundation in Chinese characters, Pinyin, pronunciation and everyday expressions.","建立汉字、拼音、发音和日常表达的基础。"):malayCourse?quizT("Build confidence with everyday Malay vocabulary, greetings and simple sentences.","通过日常马来语词汇、问候语和简单句建立基础。"):quizT("Build confidence with essential vocabulary and the foundations of everyday English.","通过基础词汇和日常英语基础建立信心。"),
+        intermediate:chineseCourse?quizT("Apply Chinese grammar, sentence patterns and common vocabulary in context.","在语境中运用中文语法、句型和常用词汇。"):malayCourse?quizT("Apply Malay affixes, sentence patterns and connected ideas in context.","在语境中运用马来语词缀、句型和衔接表达。"):quizT("Apply your knowledge across varied situations, sentence patterns and common expressions.","在不同情境、句型和常见表达中运用所学知识。"),
+        advanced:chineseCourse?quizT("Strengthen nuanced vocabulary, complex grammar and natural Chinese expression.","加强对细微词义、复杂语法和自然中文表达的掌握。"):malayCourse?quizT("Strengthen formal Malay, cohesive writing and evidence-based reasoning.","加强正式马来语、篇章衔接和基于证据的论证。"):quizT("Stretch your command of English with nuanced vocabulary, complex grammar and demanding contexts.","通过细致词义、复杂语法和高阶语境挑战英语能力。")
+      };
+      const available=list.filter(item=>item.available);
+      const selected=list.find(item=>item.difficulty===quizPageState.selectedDifficulty&&item.available)||available[0]||list[0];
+      quizPageState.selectedDifficulty=selected?.difficulty||"beginner";
+      const renderSelection=()=>{
+        const item=list.find(row=>row.difficulty===quizPageState.selectedDifficulty)||selected;
+        const label=quizDifficultyLabels[item?.difficulty]||item?.difficulty||"Beginner";
+        const translatedLabel=quizT(label,({beginner:"初级",intermediate:"中级",advanced:"高级"})[item?.difficulty]||label);
+        const count=item?.difficulty==="beginner"?10:item?.difficulty==="intermediate"?15:20;
+        const nav=list.map(row=>{
+          const rowLabel=quizT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty);
+          return '<button type="button" class="quiz-difficulty-tab" data-quiz-select="'+quizEscape(row.difficulty)+'" aria-pressed="'+(row.difficulty===item?.difficulty)+'" '+(!row.available?'disabled':'')+'>'+quizEscape(rowLabel)+'</button>';
+        }).join("");
+        quizEl("quizDifficultyGrid").innerHTML='<div class="quiz-difficulty-picker" role="group" aria-label="'+quizEscape(quizT("Choose difficulty","选择难度"))+'">'+nav+'</div><article class="quiz-difficulty-option" data-difficulty="'+quizEscape(item?.difficulty||"beginner")+'" aria-disabled="'+(!item?.available)+'"><div class="quiz-difficulty-detail-heading"><div><p class="quiz-difficulty-eyebrow">'+quizEscape(quizT("SELECTED CHALLENGE","已选择难度"))+'</p><h3>'+quizEscape(translatedLabel)+'</h3></div><strong class="quiz-difficulty-count">'+count+quizEscape(quizT(" questions"," 道题"))+'</strong></div><p>'+quizEscape(descriptions[item?.difficulty]||"")+'</p><button type="button" class="primary-button" data-quiz-start="'+quizEscape(item?.difficulty||"beginner")+'" '+(!item?.available?'disabled':'')+'>'+quizEscape(quizT("Start ","开始")+translatedLabel)+'</button></article>';
+        quizEl("quizDifficultyGrid").querySelectorAll("[data-quiz-select]").forEach(button=>button.addEventListener("click",()=>{
+          if(button.disabled)return;
+          quizPageState.selectedDifficulty=button.dataset.quizSelect;
+          renderSelection();
+          quizEl("quizDifficultyGrid").querySelector("[data-quiz-select][aria-pressed=true]")?.focus();
+        }));
+        quizEl("quizDifficultyGrid").querySelector("[data-quiz-start]")?.addEventListener("click",event=>{if(!event.currentTarget.disabled)quizStart(event.currentTarget.dataset.quizStart);});
+      };
+      renderSelection();
       quizApplyPageTranslation();
     }
     function quizRenderHistory(rows){
