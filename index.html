@@ -3126,23 +3126,23 @@ Lessons and Quiz use one text anchor and size. */
           dashboardQuery(()=>supabaseClient.from("learning_activity_log").select("activity_type,event_type,language_code,created_at",{count:"exact"})
             .eq("user_id",accountIdAtStart).eq("event_type","completed")
             .order("created_at",{ascending:false}).limit(1000),{data:[],error:null,count:0}),
-          dashboardQuery(supabaseClient.from("learning_activity_log").select("language_code,created_at",{count:"exact"})
+          dashboardQuery(()=>supabaseClient.from("learning_activity_log").select("language_code,created_at",{count:"exact"})
             .eq("user_id",accountIdAtStart).eq("event_type","completed").eq("activity_type","quiz")
             .order("created_at",{ascending:false}).limit(1000),{data:[],error:null,count:0}),
-          dashboardQuery(supabaseClient.from("user_entitlements").select("plan_code,status,valid_from,valid_until").eq("user_id",accountIdAtStart).maybeSingle(),{data:null,error:null}),
-          dashboardQuery(supabaseClient.from("learning_plan_limits").select("plan_code,activity_type,daily_limit,is_enabled"),{data:[],error:null}),
-          dashboardQuery(supabaseClient.from("lesson_practice_results").select("topic_id,learning_language,correct_count,question_count,attempted_at").eq("user_id",accountIdAtStart).order("attempted_at",{ascending:false}).limit(60),{data:[],error:null}),
-          dashboardQuery(supabaseClient.rpc("get_my_lesson_practice_attempts",{p_limit:100}),{data:[],error:null}),
-          dashboardQuery(supabaseClient.from("lesson_progress").select("learning_language,difficulty,lesson_id,status,completed_at,updated_at").eq("user_id",accountIdAtStart).eq("status","completed").order("completed_at",{ascending:false}).limit(500),{data:[],error:null}),
-          dashboardQuery(supabaseClient.from("daily_activity_sessions").select("id,activity_type,language_code,content_id,topic_id,difficulty,status,correct_count,question_count,first_try_correct_count,incorrect_attempt_count,retry_count,completed_at").eq("user_id",accountIdAtStart).eq("status","completed").order("completed_at",{ascending:false}).limit(60),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.from("user_entitlements").select("plan_code,status,valid_from,valid_until").eq("user_id",accountIdAtStart).maybeSingle(),{data:null,error:null}),
+          dashboardQuery(()=>supabaseClient.from("learning_plan_limits").select("plan_code,activity_type,daily_limit,is_enabled"),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.from("lesson_practice_results").select("topic_id,learning_language,correct_count,question_count,attempted_at").eq("user_id",accountIdAtStart).order("attempted_at",{ascending:false}).limit(60),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.rpc("get_my_lesson_practice_attempts",{p_limit:100}),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.from("lesson_progress").select("learning_language,difficulty,lesson_id,status,completed_at,updated_at").eq("user_id",accountIdAtStart).eq("status","completed").order("completed_at",{ascending:false}).limit(500),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.from("daily_activity_sessions").select("id,activity_type,language_code,content_id,topic_id,difficulty,status,correct_count,question_count,first_try_correct_count,incorrect_attempt_count,retry_count,completed_at").eq("user_id",accountIdAtStart).eq("status","completed").order("completed_at",{ascending:false}).limit(60),{data:[],error:null}),
           supabaseClient.from("saved_words").select("course,word").eq("user_id",accountIdAtStart),
-          dashboardQuery(supabaseClient.from("daily_activity_sessions").select("id",{count:"exact",head:true}).eq("user_id",accountIdAtStart).eq("status","completed"),{data:[],error:null,count:0}),
-          dashboardQuery(supabaseClient.from("favorite_collection_items").select("collection_id",{count:"exact",head:true}),{data:[],error:null,count:0}),
-          dashboardQuery(supabaseClient.rpc("get_my_learning_allowance_usage"),{data:[],error:null}),
-          dashboardQuery(supabaseClient.rpc("is_personal_learning_test_access"),{data:false,error:null}),
-          dashboardQuery(supabaseClient.rpc("get_my_quiz_history",{p_limit:100}),{data:[],error:null}),
-          dashboardQuery(supabaseClient.rpc("get_my_quiz_availability"),{data:null,error:null}),
-          dashboardQuery(supabaseClient.rpc("get_my_flashcard_allowance"),{data:null,error:null}),
+          dashboardQuery(()=>supabaseClient.from("daily_activity_sessions").select("id",{count:"exact",head:true}).eq("user_id",accountIdAtStart).eq("status","completed"),{data:[],error:null,count:0}),
+          dashboardQuery(()=>supabaseClient.from("favorite_collection_items").select("collection_id",{count:"exact",head:true}),{data:[],error:null,count:0}),
+          dashboardQuery(()=>supabaseClient.rpc("get_my_learning_allowance_usage"),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.rpc("is_personal_learning_test_access"),{data:false,error:null}),
+          dashboardQuery(()=>supabaseClient.rpc("get_my_quiz_history",{p_limit:100}),{data:[],error:null}),
+          dashboardQuery(()=>supabaseClient.rpc("get_my_quiz_availability"),{data:null,error:null}),
+          dashboardQuery(()=>supabaseClient.rpc("get_my_flashcard_allowance"),{data:null,error:null}),
           dashboardQuery(()=>Promise.resolve(supabaseClient.rpc("get_my_flashcard_data")).catch(error=>({data:null,error})),{data:null,error:null}),
           dashboardQuery(()=>Promise.resolve(supabaseClient.rpc("get_my_games_recent",{p_limit:50})).catch(error=>({data:{items:[]},error})),{data:{items:[]},error:null})
         ]);
