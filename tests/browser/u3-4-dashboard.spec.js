@@ -9,6 +9,13 @@ async function loadDashboard(page,width=1280){
   await page.setContent(`
     <style>${dashboardCss}</style>
     <section id="profilePage"><div id="profileContent">
+      <nav class="dashboard-tab-bar">
+        <button class="dashboard-tab" data-dashboard-tab="favourites">Favourites</button>
+        <button class="dashboard-tab" data-dashboard-tab="progress">Learning Progress</button>
+        <button class="dashboard-tab" data-dashboard-tab="achievements">Achievements</button>
+        <button class="dashboard-tab" data-dashboard-tab="history">Daily History</button>
+        <button class="dashboard-tab" data-dashboard-tab="analytics">Analytics</button>
+      </nav>
       <div id="dashboardLearningProgress"></div>
       <button data-dashboard-progress-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All</button>
       <button data-dashboard-progress-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
@@ -25,6 +32,9 @@ async function loadDashboard(page,width=1280){
       <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div><div id="dashboardEducationTileStatus"></div>
             <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
       <div id="dashboardPracticeTopicChart"></div>
+      <div id="dashboardPracticeTrend"></div><strong id="practiceCorrectCount">0</strong><strong id="practiceIncorrectCount">0</strong>
+      <div class="dashboard-flashcard-weak-card" id="dashboardWeakMemory"></div>
+      <section class="dashboard-educationtile-analytics" id="dashboardEducationTileSection"></section>
       <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
       <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
       <button data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
@@ -51,7 +61,11 @@ async function loadDashboard(page,width=1280){
       flashcardAnalyticsRows:[{incorrect_count:1,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{incorrect_count:2,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(42)}],flashcardsAvailable:true,
       educationTileAnalyticsRows:[{rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)},{rounds:6,correct_count:6,incorrect_count:4,status:"lost",learning_language_code:"en",translation_language_code:"zh",completed_at:day(42)}],
       gameRows:[{game:"flashcard",mode:"recall",session_id:"f1",rounds:10},{game:"educationtile",mode:"beginner",session_id:"e1",rounds:10}],gamesAvailable:true,
-      practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2,topicStats:[{label:"Vocabulary",accuracy:65,questions:10}],trendDelta:4}
+      practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2,topicStats:[{label:"Vocabulary",accuracy:65,questions:10}],trendDelta:4,recentRows:[
+        {practice_at:day(1),correct_count:8,question_count:10},
+        {practice_at:day(2),correct_count:6,question_count:10},
+        {practice_at:day(3),correct_count:9,question_count:10}
+      ]}
     });
   });
 }
@@ -61,6 +75,10 @@ test("Dashboard removes summary cards and renders the accessible progress chart"
   await expect(page.locator(".dashboard-progress-bar-column")).toHaveCount(12);
   await expect(page.locator(".dashboard-chart-summary")).toContainText("2 completed learning activities");
   await expect(page.locator("#dashboardPracticeSummary")).toContainText("8 of 10");
+  await expect(page.locator("#dashboardPracticeTrend .dashboard-practice-session-row")).toHaveCount(3);
+  await expect(page.locator("#practiceCorrectCount")).toHaveText("23");
+  await expect(page.locator("#practiceIncorrectCount")).toHaveText("7");
+  await expect(page.locator("#practiceChart")).toHaveCount(0);
   await expect(page.locator("#totalActivity,#todayActivity,#activeLanguageCount,#activeLanguagesList")).toHaveCount(0);
 });
 
@@ -81,6 +99,7 @@ test("Dashboard course and date filters update progress and Lessons/Quiz analyti
   await expect(table.locator("tbody tr")).toHaveCount(1);
   await expect(table.locator("tbody tr")).toContainText("简体中文");
   await expect(table.locator("tbody tr td:nth-child(3)")).toHaveText("1");
+  await expect(page.locator("#dashboardLessonsQuizAnalytics .dashboard-course-completion-chart .dashboard-course-bar-group")).toHaveCount(1);
 });
 
 test("late Endless review results cannot update a newly loaded account state",async({page})=>{
@@ -171,6 +190,25 @@ test("Practice Insights renders topic accuracy bars and a meaningful trend",asyn
   await expect(page.locator("#dashboardPracticeSummary")).toContainText("improving");
 });
 
+
+test("Dashboard tabs use five distinct gradient identities with outlines and shadows",async({page})=>{
+  await loadDashboard(page);
+  const styles=await page.locator("[data-dashboard-tab]").evaluateAll(nodes=>nodes.map(node=>{
+    const style=getComputedStyle(node);
+    return {a:style.getPropertyValue("--tab-a").trim(),b:style.getPropertyValue("--tab-b").trim(),border:style.borderTopColor,shadow:style.boxShadow};
+  }));
+  expect(new Set(styles.map(item=>item.a+"|"+item.b)).size).toBe(5);
+  for(const item of styles){expect(item.border).not.toBe("rgba(0, 0, 0, 0)");expect(item.shadow).not.toBe("none");}
+});
+
+test("EducationTile Insights and Weak Memory use Dashboard gradients",async({page})=>{
+  await loadDashboard(page);
+  const backgrounds=await page.evaluate(()=>[
+    getComputedStyle(document.querySelector("#dashboardEducationTileSection")).backgroundImage,
+    getComputedStyle(document.querySelector("#dashboardWeakMemory")).backgroundImage
+  ]);
+  for(const background of backgrounds){expect(background).toContain("linear-gradient");}
+});
 
 test("unavailable game analytics remain unavailable instead of displaying false zeroes",async({page})=>{
   await loadDashboard(page);
