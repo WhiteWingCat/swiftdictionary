@@ -180,7 +180,9 @@ async function openQuiz(page, session) {
   try {
     await expect(page.locator("#quizHome")).toBeVisible({ timeout: 20000 });
     await expect(page.locator(".quiz-home-hero")).toBeVisible();
-    await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-option")).toHaveCount(3);
+    await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-tab")).toHaveCount(3);
+    await expect(page.locator(".quiz-difficulty-grid .quiz-difficulty-option")).toHaveCount(1);
+    await expect(page.locator(".quiz-difficulty-tab[aria-pressed=true]")).toHaveText("Beginner");
     await expect(page.locator("#learningIntroBackdrop")).toBeVisible({ timeout: 10000 });
     await page.locator("#learningIntroDismiss").click();
     await expect(page.locator("#learningIntroBackdrop")).toBeHidden();
@@ -710,6 +712,11 @@ test("Quiz overview follows translation preference and selector changes preserve
   await expect(page.locator("#quizRefresh")).toHaveText("Refresh");
   await expect(page.locator(".quiz-difficulty-heading h2")).toHaveText("Choose a difficulty");
   await expect(page.locator("#quizDifficultyGrid .quiz-difficulty-option h3").first()).toHaveText("Beginner");
+  await page.locator('[data-quiz-select="intermediate"]').click();
+  await expect(page.locator("#quizDifficultyGrid .quiz-difficulty-option h3")).toHaveText("Intermediate");
+  await expect(page.locator("#quizDifficultyGrid .quiz-difficulty-count")).toContainText("15");
+  await expect(page.locator('.quiz-difficulty-tab[aria-pressed=true]')).toHaveText("Intermediate");
+  await page.locator('[data-quiz-select="beginner"]').click();
 
   await selectTranslation(page,"zh");
   await expect(page.locator("#preferenceRefreshToast")).toHaveClass(/visible/);
