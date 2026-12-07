@@ -357,3 +357,11 @@ body.sd-standalone-page{
 @media(prefers-reduced-motion:reduce){
   #preferencesPage .profile-card button,.sd-feedback-page .actions button{transition:none}
 }
+
+/* Runtime-mounted release UI/toasts had legacy !important rules; explicitly replace them with p4 Dictionary surfaces. */
+body .swift-release-dialog{border-color:var(--sd-dictionary-border)!important;background:var(--sd-dictionary-panel)!important;color:#f5f8ff!important;box-shadow:0 24px 70px #000a,inset 0 1px #ffffff18!important}
+body .swift-release-section{border-color:#789bd2!important;background:var(--sd-dictionary-panel-raised)!important;color:#f5f8ff!important}
+body .swift-release-done{border-color:#c2d8ff!important;background:linear-gradient(135deg,#426da3,#51457d)!important;color:#fff!important;box-shadow:0 4px 0 #172642,0 8px 15px #0004!important}
+body #swiftDictionaryToast,body #preferenceRefreshToast{border-color:#9bb9e8!important;background:var(--sd-dictionary-panel-raised)!important;color:#fff!important;box-shadow:0 12px 26px #0007,inset 0 1px #ffffff18!important}
+body #swiftDictionaryToast[data-kind=success]{border-color:#75c49b!important;background:linear-gradient(145deg,#285d50,#244b55)!important}
+body #swiftDictionaryToast[data-kind=warning]{border-color:#d4b36c!important;background:linear-gradient(145deg,#69522f,#514274)!important}
