@@ -3208,9 +3208,6 @@ Lessons and Quiz use one text anchor and size. */
           today,timezone:tz,lessonRows:lessonProgressQ.data||[],
           dailyRows:dailyPracticeQ.data||[],
           quizRows:quizHistoryQ.error?[]:(quizHistoryQ.data||[]),
-          quizActivityRows:quizActivityQ.error?[]:(quizActivityQ.data||[]),
-          quizActivityTotal:quizActivityQ.count??0,
-          quizActivityAvailable:!quizActivityQ.error&&(quizActivityQ.data||[]).every(row=>["en","zh","ms"].includes(row.language_code)),
           gamesRows:gamesRecentQ.error?[]:(gamesRecentQ.data?.items||[])
         });
         const flashcardAttempts=flashcardHistory.reduce((sum,row)=>sum+Math.max(0,Number(row.words_seen)||0),0);
