@@ -1725,3 +1725,10 @@
     padding:8px 12px!important;
   }
 }
+
+
+/* Keep the activity reader's gradient endpoint as deep as the other Lessons panels. */
+#dailyActivityReader .daily-activity-modal,
+#dailyActivityReader .daily-discovery-modal{
+  background:linear-gradient(135deg,#244b78 0%,#1b3b65 48%,#142846 100%)!important;
+}
