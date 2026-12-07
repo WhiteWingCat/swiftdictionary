@@ -1506,3 +1506,89 @@
 #learningIntroBackdrop[data-learning-intro-page="lessons"] .learning-intro-dialog *{
   text-shadow:0 1px 2px rgba(0,0,0,.48);
 }
+
+
+/* U3.4 owner screenshot correction — enforce the rendered Lessons layout and surface treatment. */
+#lessonsPage.lessons-page-shell .lessons-banner,
+#lessonsPage.lessons-page-shell #dailyLearningPage,
+#lessonsPage.lessons-page-shell #permanentLessonsPanel,
+#lessonsPage.lessons-page-shell #lessonLibrary,
+#lessonDetailPage #lessonReader.lesson-detail-reader,
+#dailyActivityReader .daily-activity-modal{
+  background:linear-gradient(135deg,#244b78 0%,#1b3b65 48%,#102542 100%)!important;
+  border:1px solid #7198c5!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+#lessonsPage.lessons-page-shell #lessonCards.lesson-card-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+}
+#lessonsPage.lessons-page-shell #lessonCards.lesson-card-grid > .lesson-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  width:100%!important;
+  min-height:74px!important;
+  margin:0!important;
+  border:1px solid #83a9d3!important;
+  border-radius:15px!important;
+  background:linear-gradient(115deg,#477eae 0%,#315f91 55%,#1b3c66 100%)!important;
+  box-shadow:0 6px 0 #10233d,0 10px 20px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.16)!important;
+}
+#lessonsPage.lessons-page-shell #lessonCards.lesson-card-grid > .lesson-card .lesson-chip{
+  text-decoration:none!important;
+  border-bottom:0!important;
+}
+#dailyActivityReader .daily-drawer-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  padding:0!important;
+  margin:0 0 18px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#dailyActivityReader .daily-drawer-actions::before,
+#dailyActivityReader .daily-drawer-actions::after{
+  content:none!important;
+  display:none!important;
+}
+#dailyActivityReader .daily-drawer-actions button{
+  margin:0!important;
+}
+#dailyActivityReader .daily-drawer-footer-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  column-gap:16px!important;
+  row-gap:12px!important;
+  margin:22px 0 6px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#dailyActivityReader .daily-drawer-footer-actions button{
+  flex:0 0 auto!important;
+  margin:0!important;
+  border-radius:12px!important;
+}
+#dailyActivityReader .daily-reader-example,
+#dailyActivityReader .daily-examples-box,
+#dailyActivityReader .daily-translation,
+#dailyActivityReader .daily-question{
+  background:linear-gradient(135deg,#244b78 0%,#1b3b65 52%,#102542 100%)!important;
+  border:1px solid #7198c5!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.12)!important;
+}
+#lessonsPage.lessons-page-shell *,
+#lessonDetailPage #lessonReaderContent *,
+#dailyActivityReader .daily-activity-modal *{
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+}
