@@ -1,0 +1,40 @@
+name: SwiftDictionary U3.4 Shared UI Polish
+on:
+  push:
+    branches: [u3.4-development]
+    paths: ["index.html","ui-polish.css","premium-plan.html","terms.html","feedback.html","data-sources.html","tests/u3-4-ui-polish-static.test.mjs","tests/browser/u3-4-ui-polish.spec.js",".github/workflows/u3-4-ui-polish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: u3-4-ui-polish-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  ui-polish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with: {node-version: 22}
+      - run: |
+          node --check tests/browser/u3-4-ui-polish.spec.js
+          node --test tests/u3-4-ui-polish-static.test.mjs
+          bash -n build.sh
+      - run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Focused UI browser regression
+        env: {CI: "true"}
+        run: npx playwright test tests/browser/u3-4-ui-polish.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Verify Cloudflare Pages branch-preview stylesheet
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          d="$(mktemp -d)"; trap 'rm -rf "$d"' EXIT
+          curl -fsSL "$preview/?ui-polish=$GITHUB_SHA" -o "$d/index.html"
+          grep -q 'ui-polish.css?v=3.4.0-p1' "$d/index.html"
+          curl -fsSL "$preview/ui-polish.css?v=3.4.0-p1&verify=$GITHUB_SHA" -o "$d/ui-polish.css"
+          grep -q '#globalCourseControls' "$d/ui-polish.css"
+          for p in premium-plan.html feedback.html terms.html data-sources.html; do curl -fsSL "$preview/$p?verify=$GITHUB_SHA" -o "$d/$p"; grep -q 'ui-polish.css?v=3.4.0-p1' "$d/$p"; done
