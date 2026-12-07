@@ -320,3 +320,5 @@ body.sd-standalone-page{
 /* Static regression now pins the canonical p6 cache revision. */
 
 /* Final p7 theme revision: visual regression coverage follows this stylesheet contract. */
+
+/* p8 keeps the standalone canvas identical to the Dictionary page background. */
