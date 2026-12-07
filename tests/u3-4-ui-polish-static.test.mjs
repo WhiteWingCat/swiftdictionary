@@ -26,8 +26,11 @@ test("all requested shared and standalone surfaces are themed", () => {
     ".sd-standalone-page .panel"
   ]) assert.ok(skin.includes(q), q);
   assert.match(skin, /prefers-reduced-motion/);
+  assert.match(skin, /background:var\\(--sd-dict-panel\\);\\s*background-attachment:fixed/);
+  assert.match(skin, /swift-release-dialog \\.swift-release-intro[\\s\\S]*color:#fff/);
+  assert.match(skin, /swift-release-dialog \\.swift-release-close[\\s\\S]*border-radius:12px/);
 });
-test("all standalone pages use the p7 shared stylesheet revision", () => {
+test("all standalone pages use the p9 shared stylesheet revision", () => {
   for (const p of ["premium-plan.html", "feedback.html", "terms.html", "data-sources.html"])
     assert.match(read(p), /ui-polish\.css\?v=3\.4\.0-p9/);
 });
