@@ -1,5 +1,9 @@
 # SwiftDictionary conversation archive index
 
+## 2026-12-07
+
+- [U3.4 Dictionary dropdown and Lessons shape correction](2026-12-07-u3-4-dictionary-dropdown-and-lessons-shape-correction.md) — fixes filter dropdown clipping with viewport positioning, removes duplicate intro button and action-row backing box, reshapes Daily Learning tabs/panel, spaces activity footer actions, restores one lesson per row and adds Lessons text shadows; Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
+
 ## 2026-12-06
 
 - [U3.4 Dictionary and Lessons follow-up — inline filters and numeric allowance](2026-12-06-u3-4-dictionary-lessons-inline-filters-and-allowance.md) — restores inline desktop Dictionary pills, a non-scrolling mobile filter sheet, exact English/Malay/Chinese pill sets, plain numeric allowance styling, Lessons CSS p15 cache invalidation and verified Phase 2/3 browser plus Pages preview checks.
