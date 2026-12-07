@@ -31,6 +31,7 @@ async function loadDashboard(page,width=1280){
       <button data-dashboard-flashcard-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
       <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
       <button data-dashboard-educationtile-filter data-filter-group="course" data-filter-value="zh" aria-pressed="false">Chinese</button>
+      <button data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="30" aria-pressed="false">30 days</button>
       <button data-dashboard-educationtile-filter data-filter-group="range" data-filter-value="90" aria-pressed="true">90 days</button>
       <p id="dashboardPracticeSummary"></p>
     </div></section>`);
