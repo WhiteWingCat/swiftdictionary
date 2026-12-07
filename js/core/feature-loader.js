@@ -15,7 +15,7 @@
       styles: Object.freeze(["lessons-ui.css?v=3.4.0-p25"]),
       scripts: Object.freeze([
         "lesson-typing-practice.js?v=3.1.0-p4",
-        "permanent-lesson-confirmation.js?v=2.8.0-r3",
+        "permanent-lesson-confirmation.js?v=2.8.0-r4",
         "lessons.js?v=3.4.0-p3",
         "lesson-topic-highlights.js?v=2.7.0-r7"
       ]),
@@ -23,7 +23,7 @@
     }),
     quiz: Object.freeze({
       styles: Object.freeze(["quiz-ui.css?v=3.4.0-p1"]),
-      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r3", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p5"]),
+      scripts: Object.freeze(["permanent-lesson-confirmation.js?v=2.8.0-r4", "quiz-typing-practice.js?v=3.1.0-p6", "quiz.js?v=3.4.0-p5"]),
       contentFeature: "quiz"
     }),
     flashcards: Object.freeze({
