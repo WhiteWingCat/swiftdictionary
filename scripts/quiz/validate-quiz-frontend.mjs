@@ -34,7 +34,7 @@ for (const selector of [
 for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-difficulty-picker", "#quizPage .quiz-difficulty-tab", "#quizPage .quiz-difficulty-detail-heading", "#quizPage .quiz-history-entry", "#quizPage .quiz-active-card", "#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-dialog"]) {
   if (!quizCss.includes(selector)) throw new Error("On-demand Quiz styling is missing: " + selector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p1") || !featureLoader.includes("quiz.js?v=3.4.0-p5")) {
+if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p2") || !featureLoader.includes("quiz.js?v=3.4.0-p5")) {
   throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
 }
 if (html.includes("<h2>Choose your challenge</h2>") || quiz.includes('set(".quiz-home-hero h2","Choose your challenge"')) {
