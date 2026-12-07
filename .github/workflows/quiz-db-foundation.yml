@@ -18,6 +18,21 @@ on:
       - feature/update-3.1-phase-4-quiz
       - u3.4-development
       - feature/update-3.1-phase-5-content
+    paths:
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "supabase/staging/**"
+      - "supabase/functions/**"
+      - "tests/quiz/**"
+      - "tests/update-2-3-0/**"
+      - "tests/update-2-6-0/**"
+      - "content/quiz/**"
+      - "scripts/quiz/**"
+      - "quiz.js"
+      - "games.js"
+      - "flashcards.js"
+      - "daily-learning.js"
   pull_request:
     branches:
       - main
