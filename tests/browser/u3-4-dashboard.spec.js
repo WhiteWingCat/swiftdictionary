@@ -45,8 +45,8 @@ async function loadDashboard(page,width=1280){
       quizAvailable:true,lessonAvailable:true,
       savedWords:[{course:"en",word:"apple"}],savedWordsAvailable:true,
       collectionItemCount:0,collectionsAvailable:true,dailyCount:2,dailyAvailable:true,
-      flashcardRows:[{difficulty:"beginner",incorrect_count:1,unanswered_count:0,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{difficulty:"beginner",incorrect_count:2,unanswered_count:0,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(12)}],flashcardsAvailable:true,
-      educationTileRows:[{game:"educationtile",mode:"beginner",session_id:"e1",rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)}],
+      flashcardAnalyticsRows:[{incorrect_count:1,words_seen:10,correct_count:9,learning_language_code:"en",completed_at:day(2)},{incorrect_count:2,words_seen:10,correct_count:8,learning_language_code:"zh",completed_at:day(12)}],flashcardsAvailable:true,
+      educationTileAnalyticsRows:[{rounds:8,correct_count:8,incorrect_count:2,status:"won",learning_language_code:"zh",translation_language_code:"en",completed_at:day(3)}],
       gameRows:[{game:"flashcard",mode:"recall",session_id:"f1",rounds:10},{game:"educationtile",mode:"beginner",session_id:"e1",rounds:10}],gamesAvailable:true,
       practice:{sessions:1,correct:8,questions:10,accuracy:80,topics:1,retries:2,topicStats:[{label:"Vocabulary",accuracy:65,questions:10}],trendDelta:4}
     });
