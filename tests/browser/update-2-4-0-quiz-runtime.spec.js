@@ -605,7 +605,8 @@ test("learning introductions are independent per page and help controls reopen t
   await page.locator('[data-learning-help="lessons"]').click();
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText("Welcome to Lessons");
-  await page.locator("#learningIntroClose").click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#learningIntroBackdrop")).toBeHidden();
 
   await page.goto("/#flashcards");
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
