@@ -36,6 +36,9 @@ for (const selector of [
 for (const selector of [".quiz-difficulty-picker", ".quiz-difficulty-tab", ".quiz-difficulty-detail-heading"]) {
   if (!pageCss.includes(selector)) throw new Error("Phase 4 Quiz difficulty navigation styling is missing: " + selector);
 }
+if (html.includes("<h2>Choose your challenge</h2>") || quiz.includes('set(".quiz-home-hero h2","Choose your challenge"')) {
+  throw new Error("The removed Quiz challenge heading must not return.");
+}
 if (!quiz.includes("data-quiz-select") || !quiz.includes("quizPageState.selectedDifficulty")) {
   throw new Error("Phase 4 Quiz single-panel difficulty selection is incomplete.");
 }
