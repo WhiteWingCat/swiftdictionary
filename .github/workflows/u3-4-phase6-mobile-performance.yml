@@ -110,9 +110,10 @@ jobs:
               -H "X-GitHub-Api-Version: 2022-11-28" \
               "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
               -o "$d/check-runs.json"
-            preview="$(jq -r '[.check_runs[] | select((.name | ascii_downcase | contains("cloudflare")) and (.output.summary // "" | length > 0)) | .output.summary] | join(" ")' "$d/check-runs.json" \
+            preview="$(jq -r '[.check_runs[] | select((.name | ascii_downcase | contains("cloudflare")) and ((.output.summary // "") | length > 0)) | .output.summary] | join(" ")' "$d/check-runs.json" \
               | grep -Eo 'https://[a-z0-9-]+[.]swiftdictionary[.]pages[.]dev' \
-              | grep -vE '^https://(u3-4-development|swiftdictionary-testing|swiftdictionary)[.]pages[.]dev
+              | grep -vE '^https://(u3-4-development|swiftdictionary-testing|swiftdictionary)[.]pages[.]dev$' \
+              | head -n 1 || true)"
             if [ -n "$preview" ] \
               && curl --connect-timeout 10 --max-time 20 -fsSL "$preview/?phase6=$GITHUB_SHA" -o "$d/index.html" \
               && grep -q 'ui-polish.css?v=3.4.0-p9' "$d/index.html" \
