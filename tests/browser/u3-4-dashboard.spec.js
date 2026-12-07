@@ -14,15 +14,15 @@ const appStyles=indexHtml.slice(appStylesStart,appStylesEnd);
 const profileMarkup=indexHtml.slice(profileStart,profileEnd)
   .replace('id="profilePage" class="page-panel" hidden','id="profilePage" class="page-panel"')
   .replace('<div id="profileContent" hidden>','<div id="profileContent">');
-const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p78";
+const featureLoaderUrl="http://127.0.0.1:4173/js/core/feature-loader.js?v=3.2.1-p79";
 
 async function loadDashboard(page,width=1280){
   await page.setViewportSize({width,height:900});
   await page.setContent('<!doctype html><html><head><base href="http://127.0.0.1:4173/">'+appStyles+'</head><body>'+profileMarkup+'</body></html>');
   await page.addScriptTag({url:featureLoaderUrl});
   await page.evaluate(()=>window.SwiftDictionaryFeatureLoader.load("dashboard"));
-  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p6"]')).toHaveCount(1);
-  await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p6"]')).toHaveCount(1);
+  await expect(page.locator('link[data-swift-feature-style*="dashboard-ui.css?v=3.4.0-p7"]')).toHaveCount(1);
+  await expect(page.locator('script[data-swift-feature-script*="dashboard.js?v=3.4.0-p7"]')).toHaveCount(1);
   await page.evaluate(()=>{
     const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString();
     window.SwiftDictionaryDashboard.render({
@@ -182,11 +182,25 @@ test("Flashcards and EducationTile analytics charts respond to course filters",a
   await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("80%");
 });
 
-test("Practice Insights renders topic accuracy bars and a meaningful trend",async({page})=>{
+test("Practice Insights removes Topic to review and renders the redesigned Quiz revisit cards",async({page})=>{
   await loadDashboard(page);
   await showDashboardTab(page,"progress");
   await expect(page.locator("#dashboardPracticeTopicChart .dashboard-practice-topic-row")).toHaveCount(1);
   await expect(page.locator("#dashboardPracticeSummary")).toContainText("improving");
+  await expect(page.locator("#practiceTopicsDue")).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"Topics to review"})).toHaveCount(0);
+  await expect(page.locator("#practiceReviewTopics")).toHaveCount(0);
+  await expect(page.locator("#practiceQuizWrongAnswers").locator("xpath=..")).toHaveClass(/dashboard-quiz-review-panel/);
+  await page.locator("#practiceQuizWrongAnswers").evaluate(host=>{
+    host.innerHTML='<li><div class="practice-quiz-wrong-copy"><strong>Which word means to improve gradually?</strong><small>Vocabulary · 80% topic accuracy</small></div><button type="button" class="secondary-button">Review lesson: Vocabulary</button></li>';
+  });
+  const quizCard=await page.locator("#practiceQuizWrongAnswers>li").evaluate(node=>({background:getComputedStyle(node).backgroundImage,borderRadius:getComputedStyle(node).borderRadius,buttonBackground:getComputedStyle(node.querySelector("button")).backgroundImage}));
+  expect(quizCard.background).toContain("linear-gradient");
+  expect(quizCard.borderRadius).not.toBe("0px");
+  expect(quizCard.buttonBackground).toContain("linear-gradient");
+  await expect(page.locator('[data-dashboard-tab="achievements"] .dashboard-tab-icon')).toHaveText("!");
+  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-symbol").first()).toHaveText("!");
+  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-course-mark")).toHaveCount(0);
 });
 
 
@@ -206,6 +220,48 @@ test("Dashboard visualisations render instead of retaining loading placeholders"
   await expect(page.locator("#dashboardPracticeTrend .dashboard-practice-session-row")).toHaveCount(3);
   await expect(page.locator("#dashboardFlashcardTrend")).not.toContainText("Loading");
   await expect(page.locator("#dashboardEducationTileTrend")).not.toContainText("Loading");
+});
+
+test("Favourites, Collections, Create folder, Daily History and Daily Allowance use Dashboard styling",async({page})=>{
+  await loadDashboard(page);
+  await showDashboardTab(page,"favourites");
+  await page.locator("#favoriteEnglishGrid").evaluate(host=>{
+    host.innerHTML='<button class="word-card"><span class="word-name">Resilient</span><span class="saved-mark">★</span></button>';
+  });
+  await page.locator("#dashboardTabFavourites").evaluate(panel=>{
+    const collection=document.createElement("section");
+    collection.id="swiftFavoriteCollections";
+    collection.innerHTML='<div class="fc-folder-card"><div class="fc-folder-head"><button class="fc-folder-toggle"><strong>Vocabulary</strong></button></div></div><div class="fc-expanded-grid"><button class="fc-word-open">Resilient</button></div>';
+    panel.append(collection);
+    const dialog=document.createElement("div");dialog.className="fc-dialog";dialog.innerHTML="<h2>Create a collection</h2>";document.body.append(dialog);
+  });
+  const favorite=await page.locator("#favoriteEnglishGrid .word-card").evaluate(node=>getComputedStyle(node).backgroundImage);
+  const folder=await page.locator("#swiftFavoriteCollections .fc-folder-card").evaluate(node=>getComputedStyle(node).backgroundImage);
+  const collectionWord=await page.locator("#swiftFavoriteCollections .fc-word-open").evaluate(node=>getComputedStyle(node).backgroundImage);
+  const dialog=await page.locator(".fc-dialog").evaluate(node=>getComputedStyle(node).backgroundImage);
+  for(const background of [favorite,folder,collectionWord,dialog])expect(background).toContain("linear-gradient");
+  await showDashboardTab(page,"history");
+  const history=await page.locator(".dashboard-history-shell").evaluate(node=>getComputedStyle(node).backgroundImage);
+  const historyGroup=await page.locator(".dashboard-history-group").first().evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(history).toContain("linear-gradient");
+  expect(historyGroup).toContain("linear-gradient");
+  await showDashboardTab(page,"progress");
+  const allowance=await page.locator("#dashboardTabProgress>.profile-card").evaluate(node=>getComputedStyle(node).backgroundImage);
+  const allowanceCard=await page.locator(".dashboard-allowance-card").first().evaluate(node=>getComputedStyle(node).backgroundImage);
+  expect(allowance).toContain("linear-gradient");
+  expect(allowanceCard).toContain("linear-gradient");
+});
+
+test("Achievement tab remains dim until selected and uses the exclamation icon",async({page})=>{
+  await loadDashboard(page);
+  const tab=page.locator('[data-dashboard-tab="achievements"]');
+  const inactive=await tab.evaluate(node=>({filter:getComputedStyle(node).filter,background:getComputedStyle(node).backgroundImage}));
+  expect(inactive.filter).not.toBe("none");
+  expect(inactive.background).toContain("linear-gradient");
+  await tab.click();
+  const active=await tab.evaluate(node=>({filter:getComputedStyle(node).filter,background:getComputedStyle(node).backgroundImage}));
+  expect(active.filter).toBe("none");
+  expect(active.background).toContain("linear-gradient");
 });
 
 test("EducationTile Insights and Weak Memory use Dashboard gradients",async({page})=>{
