@@ -57,7 +57,7 @@ async function vitals(page,label){
     const sum=(rows,key)=>rows.reduce((n,e)=>n+(Number(e[key])||0),0);
     const memory=performance.memory?{usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit}:null;
     const localResourceDetails=local.map(e=>({path:(()=>{try{return new URL(e.name).pathname}catch(_){return e.name}})(),initiatorType:e.initiatorType||"other",transferSize:e.transferSize,encodedBodySize:e.encodedBodySize}));
-    return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},domNodes:document.getElementsByTagName("*").length,localResourceDetails,navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),dashboardAssets:resources.map(e=>e.name).filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name)),vitals:window.__phase6Vitals||null,memory};
+    return {label,url:location.href,viewport:{width:innerWidth,height:innerHeight},domNodes:document.getElementsByTagName("*").length,localResourceDetails,navigation:nav?{responseStart:nav.responseStart,domContentLoaded:nav.domContentLoadedEventEnd,load:nav.loadEventEnd,transferSize:nav.transferSize,encodedBodySize:nav.encodedBodySize,decodedBodySize:nav.decodedBodySize}:null,requests:resources.length,localRequests:local.length,localTransferBytes:sum(local,"transferSize"),localEncodedBytes:sum(local,"encodedBodySize"),localDecodedBytes:sum(local,"decodedBodySize"),resourceTypes:local.reduce((a,e)=>{const k=e.initiatorType||"other";a[k]=(a[k]||0)+1;return a;},{}),dashboardAssets:resources.map(e=>e.name).filter(name=>/dashboard(?:-ui)?\\.css|dashboard\\.js/i.test(name)),mockAdapterAssets:resources.map(e=>e.name).filter(name=>/mock-testing\.js/i.test(name)),vitals:window.__phase6Vitals||null,memory};
   },label);
 }
 async function waitForPageReady(page){
@@ -100,6 +100,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.setViewportSize({width:390,height:844});
   const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
   expect(initialAssets.filter(name=>/dashboard(?:-ui)?\.css|dashboard\.js/i.test(name))).toEqual([]);
+  expect(initialAssets.some(name=>/mock-testing\.js/i.test(name))).toBe(true);
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:path.join(out,"candidate-dictionary-mobile-top-viewport.png"),animations:"disabled"});
   await page.evaluate(()=>window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-innerHeight)));
@@ -169,7 +170,9 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
       await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.latency,downloadThroughput:profile.download,uploadThroughput:profile.download/4,connectionType:profile.name==="mobile"?"cellular3g":"wifi"});
       await cdp.send("Emulation.setCPUThrottlingRate",{rate:profile.cpu});
       await openSite(page,url,profile.width,profile.height);
-      rows.push(await vitals(page,name+"-"+profile.name+"-cold"));
+      const cold=await vitals(page,name+"-"+profile.name+"-cold");
+      expect(cold.mockAdapterAssets,"mock adapter must not load in normal performance sessions").toEqual([]);
+      rows.push(cold);
       await page.reload({waitUntil:"domcontentloaded"});
       await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
       await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
