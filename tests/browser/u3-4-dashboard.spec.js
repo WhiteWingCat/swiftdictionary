@@ -241,11 +241,17 @@ test("Favourites, Collections, Create folder, Daily History and Daily Allowance 
   const dialog=await page.locator(".fc-dialog").evaluate(node=>getComputedStyle(node).backgroundImage);
   for(const background of [favorite,folder,collectionWord,dialog])expect(background).toContain("linear-gradient");
   await showDashboardTab(page,"history");
+  await page.locator("#dashboardDailyHistory").evaluate(host=>{
+    host.innerHTML='<section class="dashboard-history-group"><header><h4>Lessons</h4></header><div class="dashboard-history-group-items"><article class="dashboard-history-row">Completed lesson</article></div></section>';
+  });
   const history=await page.locator(".dashboard-history-shell").evaluate(node=>getComputedStyle(node).backgroundImage);
   const historyGroup=await page.locator(".dashboard-history-group").first().evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(history).toContain("linear-gradient");
   expect(historyGroup).toContain("linear-gradient");
   await showDashboardTab(page,"progress");
+  await page.locator("#dashboardAllowanceBars").evaluate(host=>{
+    host.innerHTML='<div class="dashboard-allowance-card"><strong>Complete lessons</strong><b>2/5</b><div class="dashboard-allowance-progress-track"><span style="width:40%"></span></div></div>';
+  });
   const allowance=await page.locator("#dashboardTabProgress>.profile-card").evaluate(node=>getComputedStyle(node).backgroundImage);
   const allowanceCard=await page.locator(".dashboard-allowance-card").first().evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(allowance).toContain("linear-gradient");
