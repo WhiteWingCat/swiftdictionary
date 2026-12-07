@@ -13,7 +13,7 @@ const base = () => ({
   gameRows:[],
   lessonAvailable:true,
   quizAvailable:true,
-  quizCourseAvailable:true,
+  quizCourseAvailable:true,quizActivityRows:[],quizActivityTotal:0,quizActivityAvailable:true,
   savedWordsAvailable:true,
   collectionsAvailable:true,
   dailyAvailable:true,
@@ -79,11 +79,27 @@ test("favourite counts deduplicate course-word identity and collection unlock re
 test("course-specific Quiz achievements are unavailable without authoritative course metadata",()=>{
   const data=base();
   data.quizRows=[{status:"completed",difficulty:"advanced"}];
-  data.quizCourseAvailable=false;
+  data.quizActivityAvailable=false;
   const rows=dashboard.achievementRows(data);
   assert.equal(rows.find(r=>r.id==="quiz-course-en").available,false);
   assert.equal(rows.find(r=>r.id==="first-quiz").unlocked,true);
   assert.equal(rows.find(r=>r.id==="advanced-quizzes").progress,1);
+});
+
+test("course Quiz milestone uses completed course-tagged activity records",()=>{
+  const data=base();
+  data.quizActivityRows=Array.from({length:10},(_,i)=>({language_code:"zh",created_at:new Date().toISOString()}));
+  data.quizActivityTotal=10;
+  const rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="quiz-course-zh").progress,10);
+  assert.equal(rows.find(r=>r.id==="quiz-course-zh").unlocked,true);
+  assert.equal(rows.find(r=>r.id==="quiz-course-en").available,true);
+  data.quizActivityTotal=1200;
+  data.quizActivityRows=Array.from({length:1000},(_,i)=>({language_code:i<5?"zh":"en",created_at:new Date().toISOString()}));
+  const truncated=dashboard.achievementRows(data);
+  assert.equal(truncated.find(r=>r.id==="quiz-course-zh").available,false);
+  data.quizActivityRows=Array.from({length:1000},(_,i)=>({language_code:i<10?"zh":"en",created_at:new Date().toISOString()}));
+  assert.equal(dashboard.achievementRows(data).find(r=>r.id==="quiz-course-zh").unlocked,true);
 });
 
 test("Queen sweep requires a completed Advanced Flashcards game with no incorrect or unanswered cards",()=>{
