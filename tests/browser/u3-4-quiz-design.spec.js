@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const source = fs.readFileSync(path.resolve(__dirname, "../../index.html"), "utf8");
-const style = source.match(/<style\\b[^>]*>([\\s\\S]*?)<\\/style\\s*>/i)?.[1];
+const style = source.match(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/i)?.[1];
 if (!style) throw new Error("Could not read the live Quiz stylesheet from index.html.");
 
 async function loadQuizLayout(page) {
