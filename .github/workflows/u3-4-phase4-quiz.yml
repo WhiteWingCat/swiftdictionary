@@ -13,6 +13,7 @@ on:
       - "build.sh"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "tests/update-2-7-0/check-lessons-ui.mjs"
       - "scripts/quiz/validate-quiz-frontend.mjs"
       - "tests/quiz-typing-content.test.cjs"
       - "tests/quiz-typing-advanced-content.test.cjs"
@@ -38,10 +39,13 @@ jobs:
           node --check quiz.js
           node --check tests/browser/u3-4-quiz-design.spec.js
           node --check tests/browser/update-2-4-0-quiz-runtime.spec.js
+      - "tests/update-2-7-0/check-lessons-ui.mjs"
+          node --check tests/update-2-7-0/check-lessons-ui.mjs
           node --check scripts/quiz/validate-quiz-frontend.mjs
       - name: Validate Quiz runtime and visual contracts
         run: |
           node scripts/quiz/validate-quiz-frontend.mjs
+          node tests/update-2-7-0/check-lessons-ui.mjs
           node --test tests/quiz-typing-content.test.cjs tests/quiz-typing-advanced-content.test.cjs tests/quiz-typing-translation-content.test.cjs tests/quiz-typing-integration.test.cjs
       - name: Verify Cloudflare Pages branch preview serves the Quiz redesign
         shell: bash
@@ -64,11 +68,13 @@ jobs:
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/quiz.js?v=3.4.0-p5" -o "$temp_dir/quiz.js"
           curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p1" -o "$temp_dir/quiz-ui.css"
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p74" -o "$temp_dir/feature-loader.js"
           grep -q 'data-quiz-select' "$temp_dir/quiz.js"
           grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
           grep -q '.quiz-difficulty-picker' "$temp_dir/quiz-ui.css"
           grep -q '.quiz-history-entry' "$temp_dir/quiz-ui.css"
           grep -q 'quizRenderActiveSession' "$temp_dir/quiz.js"
+          grep -q 'permanent-lesson-confirmation.js?v=2.8.0-r4' "$temp_dir/feature-loader.js"
           grep -q 'quiz-history-review-button' "$temp_dir/quiz.js"
           grep -q 'gamesPageHeading' <(curl --fail --silent --show-error --location "$preview/games.js?v=3.3.0-p67")
           echo "Cloudflare Pages branch preview serves the Quiz UI stylesheet/runtime, removed Refresh control, redesigned history/resume surfaces and single Games heading."
