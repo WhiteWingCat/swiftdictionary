@@ -3411,7 +3411,7 @@ Lessons and Quiz use one text anchor and size. */
               const batch=await Promise.all(ids.slice(i,i+4).map(session_id=>supabaseClient.rpc("get_my_educationtile_game_review",{p_session_id:session_id})));
               if(!stillSameAccount())return {error:true};
               if(batch.some(result=>result.error))return {error:true};
-              output.push(...batch.map(result=>result.data));
+              output.push(...batch.map(result=>({questions:(result.data?.questions||[]).map(question=>({is_correct:question.is_correct===true}))})));
             }
             return output;
           }
