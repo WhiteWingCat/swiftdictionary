@@ -1203,8 +1203,7 @@
     .dictionary-filter-pills,#dictionaryFilterColumn{
       display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:8px;
       width:100%;max-width:100%;min-width:0;margin:4px 0 18px;box-sizing:border-box;
-      overflow-x:auto;overflow-y:visible;scrollbar-width:none;overscroll-behavior-x:contain;
-      -webkit-overflow-scrolling:touch;
+      overflow:visible;scrollbar-width:none;overscroll-behavior:visible;
     }
     .dictionary-filter-pills::-webkit-scrollbar,#dictionaryFilterColumn::-webkit-scrollbar{display:none}
     #dictionaryFilterColumn>*{
@@ -1228,7 +1227,7 @@
     .dictionary-filter-pills .sd-language-value{min-width:0;white-space:nowrap;overflow:visible;text-overflow:clip}
     .dictionary-filter-pills .sd-language-caret{flex:0 0 auto;color:#e5eeff;font-size:.72rem}
     .dictionary-filter-pills .sd-language-listbox{
-      top:calc(100% + 7px);left:0;width:max(100%,220px);max-width:min(320px,calc(100vw - 32px));
+      position:fixed;z-index:1300;top:calc(100% + 7px);left:0;width:max(100%,220px);max-width:min(320px,calc(100vw - 32px));
       max-height:min(55vh,320px);border-color:#8ca8d5;
       background:linear-gradient(145deg,#31577f 0%,#3b4f80 54%,#514274 100%);box-shadow:0 18px 34px #0008;
     }
