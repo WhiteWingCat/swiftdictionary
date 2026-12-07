@@ -38,7 +38,7 @@ The owner supplied a screenshot of the completed Quiz answer-review panel. They 
 - Implemented all **20 canonical achievement definitions** and their course variants for English, Simplified Chinese and Malay: **30 displayed achievement cards** (five course-template definitions × three courses, plus fifteen global definitions).
 - Progress derives from existing account-scoped completed records: Permanent Lesson progress, exact Daily Learning completed-session count, unique favourites, exact collection-item count, Quiz history/activity, Flashcards history and Games recent sessions.
 - The Endless streak check is deferred until the Achievements tab is opened. It calls the existing account-scoped game-review RPC for recent Endless sessions and passes only `is_correct` booleans to the streak evaluator; raw question/answer content is not retained by the Dashboard module.
-- Bounded histories are not silently treated as complete: a missing Flashcards/Endless result beyond the available 30/50-session window is marked unavailable; Endless successful-round totals are labelled as a recent-session lower bound where applicable.
+- Bounded histories are not silently treated as complete: a missing Flashcards/Endless result beyond the available 100/50-session window is marked unavailable; Endless successful-round totals are labelled as a recent-session lower bound where applicable.
 - The current Chinese catalogue contains 17 Permanent Lessons, so “Educated Chinese” remains 17/20 and the UI explains why it cannot yet unlock. “Master Chinese” uses the current 17-lesson catalogue; Advanced Master uses the audited current advanced-lesson count.
 - The Dashboard uses the existing first-party `profiles.avatar_icon` fallback. No remote Google avatar image request was added.
 
@@ -57,7 +57,7 @@ The owner supplied a screenshot of the completed Quiz answer-review panel. They 
 ## Remaining Phase 5 acceptance and release gates
 
 - Owner visual review of the Dashboard preview remains required.
-- Some authoritative source endpoints are intentionally bounded (Quiz history 100, Quiz activity 1,000, Flashcards 30, Games 50). The UI discloses or marks incomplete evidence rather than inventing an all-time zero. A reviewed read-only aggregate may be needed if the owner requires exact historical unlock proof beyond these existing windows.
+- Some authoritative source endpoints are intentionally bounded (Quiz history 100, Quiz activity 1,000, Flashcards 100, Games 50). The UI discloses or marks incomplete evidence rather than inventing an all-time zero. A reviewed read-only aggregate may be needed if the owner requires exact historical unlock proof beyond these existing windows.
 - No persistent achievement snapshot/ledger has been implemented. If content-catalogue growth must never revoke an earned “Master” snapshot, that persistence requires separate design, legal review and migration approval.
 - The Phase 0 legal/privacy gate remains open before persistent analytics or release: confirm the controller/operator and applicable jurisdictions with qualified counsel; publish a Privacy Notice; assess processor/cross-border arrangements; complete a DPIA-style review; and define retention/deletion semantics.
 - Phase 5 is **in progress, not complete**. Phase 6 has not started.
