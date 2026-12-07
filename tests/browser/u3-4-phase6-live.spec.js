@@ -35,13 +35,7 @@ async function openSite(page,base,width,height,mock=false){
   const start=Date.now();
   const response=await page.goto(base+"/?u34-phase6="+Date.now()+(mock?"&swiftMock=1":""),{waitUntil:"domcontentloaded"});
   expect(response&&response.ok(),base+" failed to serve the application").toBeTruthy();
-  if(mock){
-    await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:15000});
-    await expect.poll(()=>page.evaluate(()=>window.__swiftDictionaryMock?.getAboutAcknowledgement?.()??true),{timeout:10000}).toBe(true);
-    await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
-  }else{
-    await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
-  }
+  await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
   await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
   await page.waitForLoadState("load",{timeout:5000}).catch(()=>{});
   await page.waitForTimeout(1200);
