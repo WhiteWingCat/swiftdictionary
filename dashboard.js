@@ -181,7 +181,7 @@
     }).join("");
     host.innerHTML='<div class="dashboard-achievement-summary"><strong>'+unlocked+' / '+rows.length+'</strong><span>'+esc(copy.unlocked)+'</span></div><div class="dashboard-achievement-cards">'+(cards||'<p class="dashboard-chart-empty">'+esc(copy.empty)+'</p>')+'</div>';
   }
-  let state=null,achievementFilter="all",progressFilters={course:"all",range:"365"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
+  let state=null,stateVersion=0,achievementFilter="all",progressFilters={course:"all",range:"365"},analyticsFilters={course:"all",range:"90"},endlessLoad=null;
   function bindFilterButtons(root,selector,onChange,current){
     root.querySelectorAll(selector).forEach(button=>button.addEventListener("click",()=>{
       const group=button.dataset.filterGroup,value=button.dataset.filterValue;
@@ -208,15 +208,28 @@
   }
   function onTabChange(tab){
     if(!state)return;
-    if(tab==="achievements"&&state.gamesAvailable===false){state.endlessReviewsAvailable=false;state.endlessStreak=null;renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);return;}
-    if(tab==="achievements"&&typeof state.loadEndlessReviews==="function"&&!endlessLoad){
-      endlessLoad=Promise.resolve(state.loadEndlessReviews((state.gameRows||[]).filter(r=>r.game==="educationtile"&&r.mode==="endless").map(r=>r.session_id))).then(result=>{
-        if(!result||result.error){state.endlessReviewsAvailable=false;state.endlessStreak=null;endlessLoad=null;renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);return;}
-        state.endlessStreak=Math.max(0,...result.map(item=>maxCorrectStreak(item.questions||[])));
-        state.endlessReviewsAvailable=true;
-        renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);
-      }).catch(()=>{state.endlessReviewsAvailable=false;state.endlessStreak=null;endlessLoad=null;renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);});
-      renderAchievements(document.getElementById("dashboardAchievementsGrid"),state,achievementFilter);
+    const targetState=state,version=stateVersion;
+    if(tab==="achievements"&&targetState.gamesAvailable===false){
+      targetState.endlessReviewsAvailable=false;targetState.endlessStreak=null;
+      renderAchievements(document.getElementById("dashboardAchievementsGrid"),targetState,achievementFilter);return;
+    }
+    if(tab==="achievements"&&typeof targetState.loadEndlessReviews==="function"&&!endlessLoad){
+      const sessionIds=(targetState.gameRows||[]).filter(r=>r.game==="educationtile"&&r.mode==="endless").map(r=>r.session_id);
+      endlessLoad=Promise.resolve(targetState.loadEndlessReviews(sessionIds)).then(result=>{
+        if(version!==stateVersion||state!==targetState)return;
+        if(!result||result.error){
+          targetState.endlessReviewsAvailable=false;targetState.endlessStreak=null;endlessLoad=null;
+          renderAchievements(document.getElementById("dashboardAchievementsGrid"),targetState,achievementFilter);return;
+        }
+        targetState.endlessStreak=Math.max(0,...result.map(item=>maxCorrectStreak(item.questions||[])));
+        targetState.endlessReviewsAvailable=true;
+        renderAchievements(document.getElementById("dashboardAchievementsGrid"),targetState,achievementFilter);
+      }).catch(()=>{
+        if(version!==stateVersion||state!==targetState)return;
+        targetState.endlessReviewsAvailable=false;targetState.endlessStreak=null;endlessLoad=null;
+        renderAchievements(document.getElementById("dashboardAchievementsGrid"),targetState,achievementFilter);
+      });
+      renderAchievements(document.getElementById("dashboardAchievementsGrid"),targetState,achievementFilter);
     }
   }
   function init(){
@@ -229,6 +242,7 @@
   function renderDashboard(data){
     init();
     state={...data};
+    stateVersion++;
     endlessLoad=null;
     render();
     onTabChange(window.__swiftDashboardActiveTab||"progress");
