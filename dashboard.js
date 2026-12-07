@@ -155,7 +155,7 @@
     const courses=course==="all"?COURSES:COURSES.filter(c=>c.code===course);
     const body=courses.map(c=>{
       const ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.learning_language_code===c.code);
-      const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.completed_at)].filter(Boolean).sort().pop();
+      const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.created_at||r.completed_at)].filter(Boolean).sort().pop();
       return '<tr><th scope="row">'+esc(courseName(c.code,lang))+'</th><td>'+((data.lessonAvailable===false)?"—":ls.length)+'</td><td>'+((data.quizActivityAvailable===false)?"—":(n(data.quizActivityTotal)>(data.quizActivityRows||[]).length?"≥":"")+qs.length)+'</td><td>'+esc(formatDate(latest,lang,data.timezone))+'</td></tr>';
     }).join("");
     const notes=[];
