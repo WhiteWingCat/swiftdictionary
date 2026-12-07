@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- [U3.4 Quiz complete UI reconstruction follow-up](2026-12-07-u3-4-quiz-complete-ui-reconstruction.md) — rebuilds Quiz History, Continue your Quiz, active test panels, all Quiz prompts/buttons, removes Refresh and the duplicate Games introduction, aligns 24px Dictionary/Lessons/Quiz spacing, and lazy-loads the cleaned Quiz stylesheet; Phase 4 static/preview checks and 9/9 focused Chromium tests passed.
+
 - [U3.4 Quiz introduction removal and shared banner alignment](2026-12-07-u3-4-quiz-intro-removal-and-shared-banners.md) — removes the obsolete Quiz “Test your knowledge” interstitial and residual styles, standardises Dictionary/Lessons/Quiz banner geometry and text anchors, and passes Phase 4 5/5, Phase 3 15/15 and Phase 2 21/21 plus 7/7 focused browser regressions.
 
 - [U3.4 Dictionary dropdown and Lessons shape correction](2026-12-07-u3-4-dictionary-dropdown-and-lessons-shape-correction.md) — fixes filter dropdown clipping with viewport positioning, removes duplicate intro button and action-row backing box, reshapes Daily Learning tabs/panel, spaces activity footer actions, restores one lesson per row and adds Lessons text shadows; Phase 3 14/14 and Phase 2 21/21 plus 7/7 passed.
