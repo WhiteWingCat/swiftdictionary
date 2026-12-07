@@ -21,7 +21,9 @@ async function loadDashboard(page,width=1280){
       <div id="dashboardAchievementsGrid"></div>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="all" aria-pressed="true">All</button>
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
-      <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
+      <div id="dashboardFlashcardGames"></div><div id="dashboardFlashcardAttempts"></div><div id="dashboardFlashcardAccuracy"></div>
+      <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div>
+            <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
       <div id="dashboardPracticeTopicChart"></div>
       <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="all" aria-pressed="true">All courses</button>
       <button data-dashboard-flashcard-filter data-filter-group="course" data-filter-value="en" aria-pressed="false">English</button>
