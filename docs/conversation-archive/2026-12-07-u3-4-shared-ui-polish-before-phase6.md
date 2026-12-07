@@ -39,6 +39,8 @@ Final live validation on application head `b5ee12ee83b926f4d2b5b583bf41280fa06e7
 - 2/2 live Chromium regressions against `https://u3-4-development.swiftdictionary.pages.dev` passed.
 - The live suite verifies computed gradient styles and interaction on the deployed selectors, Account menu/sign-in dialog, Preferences cards/fields/dropdowns/actions, loading overlay, About dialog, What's New dialog/sections, notification toast, Premium page, Feedback dropdown/form, Terms and Data Sources; it also checks mobile overflow.
 - The final screenshot artifact is available from [workflow #47817148379](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47817148379), artifact `u3-4-ui-polish-live-preview-screenshots`.
+- Cloudflare Pages deployment check for final branch head `b5ee12ee83b926f4d2b5b583bf41280fa06e73d1` subsequently completed with **Deployed successfully**. The branch preview URL is `https://u3-4-development.swiftdictionary.pages.dev`.
+- The disconnected legacy Workers Builds check for `swiftdictionary-testing` remains red and is not the active hosting path. Two unrelated legacy feature checks also ran because the shell file changed: the Lessons check has a stale assertion for feature-loader revision p76; the Quiz Node tests passed 34/34 but its branch-preview revision polling timed out while the Pages deployment was still in progress. The dedicated UI workflow and active Pages deployment both passed. These unrelated workflow definitions were not changed as part of the visual work.
 
 No Production `main` change, Production Pages deployment, Supabase migration/configuration/data change, or payment behavior was introduced. The active preview remains the branch-specific Cloudflare Pages URL; Production is intentionally unchanged.
 
