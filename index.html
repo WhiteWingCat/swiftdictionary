@@ -563,7 +563,7 @@ Lessons and Quiz use one text anchor and size. */
         <nav class="dashboard-tab-bar" role="tablist" aria-label="Dashboard sections">
           <button type="button" class="dashboard-tab is-active" role="tab" aria-selected="true" aria-controls="dashboardTabFavourites" data-dashboard-tab="favourites"><span class="dashboard-tab-icon" aria-hidden="true">★</span><span>Favourites</span></button>
           <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabProgress" data-dashboard-tab="progress"><span class="dashboard-tab-icon" aria-hidden="true">↗</span><span>Learning Progress</span></button>
-          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">✦</span><span>Achievements</span></button>
+          <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAchievements" data-dashboard-tab="achievements"><span class="dashboard-tab-icon" aria-hidden="true">!</span><span>Achievements</span></button>
           <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabHistory" data-dashboard-tab="history"><span class="dashboard-tab-icon" aria-hidden="true">◷</span><span>Daily History</span></button>
           <button type="button" class="dashboard-tab" role="tab" aria-selected="false" aria-controls="dashboardTabAnalytics" data-dashboard-tab="analytics"><span class="dashboard-tab-icon" aria-hidden="true">▥</span><span>Analytics</span></button>
         </nav>
@@ -648,17 +648,15 @@ Lessons and Quiz use one text anchor and size. */
             <h4 class="review-topics-heading">Recent course pairs</h4><div id="dashboardEducationTilePairs" class="dashboard-educationtile-pairs"><p class="muted-note">EducationTile course-pair statistics will appear here.</p></div>
             <p id="dashboardEducationTileStatus" class="muted-note">Statistics are based on your latest completed EducationTile games.</p>
           </section>
-          <section class="dashboard-practice-shell"><div class="dashboard-section-heading"><div><p class="eyebrow">LEARNING SIGNALS</p><h3>Practice Insights</h3><p>Recent accuracy, retry patterns and topics that may benefit from another review.</p></div></div>
+          <section class="dashboard-practice-shell"><div class="dashboard-section-heading"><div><p class="eyebrow">LEARNING SIGNALS</p><h3>Practice Insights</h3><p>See how your recent practice is progressing and revisit Quiz questions you missed.</p></div></div>
             <div class="profile-grid">
               <div class="stat-card"><strong id="practiceAccuracy">—</strong><span>Recent practice accuracy</span></div>
-              <div class="stat-card"><strong id="practiceTopicsDue">0</strong><span>Topics needing review</span></div>
+              
               <div class="stat-card"><strong id="practiceSummaries">0</strong><span>Recent practice summaries</span></div>
               <div class="stat-card"><strong id="practiceRetries">0</strong><span>Retry attempts</span></div>
             </div>
-            <div class="dashboard-practice-trend-panel"><div class="dashboard-practice-chart-heading"><div><h4>Recent practice sessions</h4><p>First-attempt accuracy across your 10 latest scored activities</p></div><div class="dashboard-practice-legend"><span><i class="is-correct"></i> Correct</span><span><i class="is-incorrect"></i> Missed</span></div></div><div id="dashboardPracticeTrend" class="dashboard-practice-trend" aria-live="polite"><p class="muted-note">Loading practice performance…</p></div><div class="dashboard-practice-totals"><span>Correct first attempts <strong id="practiceCorrectCount">0</strong></span><span>Missed first attempts <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview"></div><h4 class="review-topics-heading">Topics to review</h4><ul id="practiceReviewTopics" class="review-topic-list"><li class="muted-note">Complete more practice to receive topic recommendations.</li></ul>
-            <h4 class="review-topics-heading">Quiz answers to revisit</h4>
-            <ul id="practiceQuizWrongAnswers" class="practice-quiz-wrong-list"><li class="muted-note">Complete a Quiz to see missed questions and their related lessons.</li></ul>
-            <p id="practiceInsightsDetails" class="muted-note">Practice Insights combines lesson practice, Daily Learning and completed Quiz reviews. Missed Quiz questions can link back to their source lessons.</p><p id="dashboardPracticeSummary" class="muted-note" aria-live="polite"></p>
+            <div class="dashboard-practice-trend-panel"><div class="dashboard-practice-chart-heading"><div><h4>Recent practice sessions</h4><p>First-attempt accuracy across your 10 latest scored activities</p></div><div class="dashboard-practice-legend"><span><i class="is-correct"></i> Correct</span><span><i class="is-incorrect"></i> Missed</span></div></div><div id="dashboardPracticeTrend" class="dashboard-practice-trend" aria-live="polite"><p class="muted-note">Loading practice performance…</p></div><div class="dashboard-practice-totals"><span>Correct first attempts <strong id="practiceCorrectCount">0</strong></span><span>Missed first attempts <strong id="practiceIncorrectCount">0</strong></span></div></div><div id="dashboardPracticeTopicChart" class="dashboard-practice-topic-chart" aria-label="Topic accuracy overview"></div><section class="dashboard-quiz-review-panel" aria-labelledby="practiceQuizReviewHeading"><div class="dashboard-quiz-review-heading"><div><p class="eyebrow">TARGETED PRACTICE</p><h4 id="practiceQuizReviewHeading">Quiz answers to revisit</h4><p>Review missed questions and return to the lesson behind them.</p></div><span class="dashboard-quiz-review-mark" aria-hidden="true">!</span></div><ul id="practiceQuizWrongAnswers" class="practice-quiz-wrong-list"><li class="muted-note">Complete a Quiz to see missed questions and their related lessons.</li></ul></section>
+            <p id="practiceInsightsDetails" class="muted-note">Practice Insights combines recent lesson practice, Daily Learning and completed Quiz results. Quiz answers remain private to your account and can link back to their source lessons.</p><p id="dashboardPracticeSummary" class="muted-note" aria-live="polite"></p>
           </section>
         </section>
       </div>
@@ -824,7 +822,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p78"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p79"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -3356,37 +3354,6 @@ Lessons and Quiz use one text anchor and size. */
         // The Dashboard now renders each scored activity as a readable bar row.
         document.getElementById("practiceSummaries").textContent = recentPractice.length;
         document.getElementById("practiceRetries").textContent = recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0);
-        const byTopic = new Map();
-        for (const row of practiceRows) {
-          const entries = byTopic.get(row.topic_id) || [];
-          if (entries.length < 3) entries.push(row);
-          byTopic.set(row.topic_id,entries);
-        }
-        const now = Date.now();
-        const reviewTopics = [];
-        for (const [topicId,entries] of byTopic.entries()) {
-          const questions = entries.reduce((sum,row)=>sum+Number(row.question_count),0);
-          const correct = entries.reduce((sum,row)=>sum+Number(row.correct_count),0);
-          if (questions < 6) continue;
-          const accuracy = correct/questions;
-          const intervalDays = accuracy < 0.65 ? 1 : accuracy < 0.8 ? 3 : accuracy < 0.9 ? 7 : 14;
-          const lastAt = Date.parse(entries[0].practice_at || "");
-          if (!Number.isFinite(lastAt)) continue;
-          const daysSince = Math.max(0,(now-lastAt)/86400000);
-          const weak = accuracy < 0.7;
-          const due = entries.length >= 2 && daysSince >= intervalDays;
-          if (!weak && !due) continue;
-          const reason = weak
-            ? "Recent accuracy is " + Math.round(accuracy*100) + "% across " + entries.length + " attempts; this topic may benefit from another review."
-            : "Your spaced-review interval has passed (" + Math.floor(daysSince) + " days since your last practice).";
-          reviewTopics.push({topicId,accuracy,daysSince,weak,reason});
-        }
-        reviewTopics.sort((a,b)=>(Number(b.weak)-Number(a.weak)) || b.daysSince-a.daysSince || a.accuracy-b.accuracy);
-        document.getElementById("practiceTopicsDue").textContent = reviewTopics.length;
-        const reviewList = document.getElementById("practiceReviewTopics");
-        reviewList.innerHTML = reviewTopics.length
-          ? reviewTopics.slice(0,5).map(item=>'<li><strong>'+escapeHTML(formatTopicName(item.topicId))+'</strong><span>'+escapeHTML(item.reason)+'</span></li>').join("")
-          : '<li class="muted-note">'+(practiceRows.length ? "No topics currently meet the review threshold. Keep practising to maintain your progress." : "Complete more scored practice to receive topic recommendations.")+'</li>';
         const uniqueWrongQuizAnswers = quizWrongAnswerRows
           .sort((a,b)=>Date.parse(b.practice_at||0)-Date.parse(a.practice_at||0))
           .filter((item,index,all)=>all.findIndex(other=>other.session_id===item.session_id&&other.question_id===item.question_id)===index)
@@ -3406,7 +3373,7 @@ Lessons and Quiz use one text anchor and size. */
         const practiceTopicStats=dashboardAnalytics?.aggregatePracticeTopics?.(practiceRows,formatTopicName)||[];
         const practiceTrendDelta=dashboardAnalytics?.comparePracticeTrend?.(recentPractice)?.delta??null;
         const practiceDetailText = recentPractice.length
-          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. Topic comparisons use recent first-attempt results; recommendations explain whether accuracy or the review interval triggered them. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
+          ? "Recent accuracy combines lesson and Daily Learning practice with completed Quiz results. Topic comparisons use recent first-attempt results. The five most recent Quizzes are checked for missed questions, which link back to source lessons. Individual Quiz answers are read only from the account-scoped review and are not copied into separate records."
           : "No scored practice has been recorded yet. Complete a lesson, Daily Learning activity or Quiz to build your learning insights.";
         document.getElementById("practiceInsightsDetails").textContent = practiceDetailText + (dailyPracticeUnavailable ? " Daily activity practice data will appear after the matching server update is applied." : "");
 
