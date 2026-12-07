@@ -187,3 +187,7 @@ body.quiz-focused #profilePage > .dashboard-hero-banner{display:none}.quiz-sessi
  #quizPage .quiz-history-entry,#quizPage button,#quizPage .quiz-option{transition:none!important}
  #quizPage .quiz-history-entry:hover,#quizPage button:hover,#quizPage .quiz-option:hover{transform:none!important}
 }
+
+#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-faq h3{display:flex;align-items:flex-start;gap:9px}
+#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-faq-number{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #b88ab7;border-radius:8px;background:#75487b;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:0}
+@media(max-width:620px){#learningIntroBackdrop[data-learning-intro-page=quiz] .learning-intro-actions{display:grid}#learningIntroBackdrop[data-learning-intro-page=quiz] #learningIntroDismiss{width:100%}}
