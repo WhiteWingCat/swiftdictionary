@@ -527,16 +527,17 @@ Lessons and Quiz use one text anchor and size. */
       <p id="lessonStatus" role="status" aria-live="polite"></p>
     </section>
     <section id="quizPage" class="page-panel" hidden aria-labelledby="quizHeading">
-      <section class="learning-banner section-banner quiz-banner" aria-labelledby="quizHeading"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Introduction and FAQs">?</button><button id="quizRefresh" class="secondary-button" type="button">Refresh</button></div></section>
+      <section class="learning-banner section-banner quiz-banner" aria-labelledby="quizHeading"><div class="section-banner-copy"><p class="eyebrow">KNOWLEDGE CHECK</p><h1 id="quizHeading">Quiz</h1><p class="page-intro">Test your understanding with mixed-topic questions. There is no timer and no pass or fail.</p></div><div class="learning-banner-actions"><button type="button" class="learning-help-button" data-learning-help="quiz" aria-label="Quiz introduction and FAQs" title="Help &amp; tips">?</button></div></section>
       <div id="quizChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Quiz is unavailable for this learning language</h2><p>Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.</p></div>
       <p id="quizTranslationNotice" class="quiz-translation-notice" hidden role="status"></p>
       <p id="quizStatus" class="muted-note" role="status" aria-live="polite"></p>
       
       <section id="quizSignedOut" class="coming-card learning-auth-card" hidden><h2>Sign in to use Quiz</h2><p>Your Quiz sessions and progress are saved securely to your account, so you can continue across devices.</p><button id="quizSignIn" class="primary-button learning-auth-button" type="button">Sign in</button></section>
       <section id="quizHome" class="quiz-home" hidden>
-        <div class="quiz-overview-grid">
-          <article class="profile-card quiz-active-card" id="quizActiveCard" hidden><h2>Continue your Quiz</h2><p id="quizActiveDescription">You have an unfinished Quiz.</p><button id="quizResume" class="primary-button" type="button">Resume Quiz</button></article>
-        </div>
+        <article class="profile-card quiz-active-card" id="quizActiveCard" hidden aria-labelledby="quizActiveHeading">
+          <div class="quiz-active-copy"><p class="quiz-active-eyebrow">SESSION IN PROGRESS</p><h2 id="quizActiveHeading">Continue your Quiz</h2><p id="quizActiveDescription">Your saved answers are ready when you are.</p></div>
+          <div class="quiz-active-actions"><p id="quizActiveMeta" class="quiz-active-meta"></p><button id="quizResume" class="primary-button quiz-resume-button" type="button">Continue Quiz <span aria-hidden="true">→</span></button></div>
+        </article>
         <div class="profile-card quiz-difficulty-card"><div class="quiz-section-heading quiz-difficulty-heading"><div><h2>Choose a difficulty</h2><p class="muted-note">Each session contains a fixed set of mixed-topic questions.</p></div><article class="quiz-allowance-card"><div><strong>Daily Quiz allowance</strong><p id="quizAllowanceText" class="quiz-allowance-number">—</p></div><p id="quizAllowanceNote" class="muted-note">Allowance resets at midnight in your configured timezone.</p></article></div><div id="quizDifficultyGrid" class="quiz-difficulty-grid"></div></div>
         <div class="profile-card quiz-history-shell"><div class="quiz-section-heading"><div><h2>Quiz history</h2><p class="muted-note">Your completed sessions and scores.</p></div></div><div id="quizHistory" class="quiz-history-list"><p class="muted-note">Loading history…</p></div></div>
       </section>
@@ -551,8 +552,7 @@ Lessons and Quiz use one text anchor and size. */
         <div id="quizResultsContent"></div><div class="quiz-results-actions"><button id="quizResultsHome" class="primary-button" type="button">Back to Quiz</button></div>
       </section>
     </section>
-    <section id="flashcardsPage" class="page-panel" hidden aria-labelledby="flashcardsHeading">
-      <div class="learning-page-heading"><div><h1 id="flashcardsHeading">Games</h1><p class="page-intro">Choose a game and build your language skills through focused practice.</p></div></div>
+    <section id="flashcardsPage" class="page-panel" hidden aria-label="Games">
       <div id="flashcardsChineseUnavailable" class="learning-course-unavailable" hidden role="status"><h2>Chinese Flashcards are coming soon</h2><p>There is currently no Chinese learning course available in Flashcards. Switch your learning course to English to continue when Flashcards are released.</p></div>
       <div id="flashcardsApp" class="flash-home" aria-live="polite"></div>
     </section>
