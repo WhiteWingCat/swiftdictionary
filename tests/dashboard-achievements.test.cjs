@@ -127,7 +127,7 @@ test("bounded histories never turn missing older achievements into locked zeroes
   const data=base();
   data.quizRows=Array.from({length:100},(_,i)=>({status:"completed",difficulty:"beginner",session_id:"q"+i}));
   data.gameRows=Array.from({length:50},(_,i)=>({game:"flashcard",mode:"recall",session_id:"f"+i,rounds:10}));
-  data.flashcardRows=Array.from({length:30},(_,i)=>({difficulty:"beginner",incorrect_count:1,unanswered_count:0}));
+  data.flashcardRows=Array.from({length:100},(_,i)=>({difficulty:"beginner",incorrect_count:1,unanswered_count:0}));
   data.endlessReviewsAvailable=true;data.endlessStreak=0;
   const rows=dashboard.achievementRows(data);
   for(const id of ["advanced-quizzes","educationtile-first","endless-streak","queen-sweep"]){
