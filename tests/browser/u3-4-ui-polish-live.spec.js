@@ -16,7 +16,7 @@ async function openLiveApp(page){
 const bg=async(locator)=>locator.evaluate(e=>getComputedStyle(e).backgroundImage);
 test("LIVE preview: selectors, Account, Preferences, loading, About, What's New and notifications",async({page})=>{
  await openLiveApp(page);
- const cssLink=page.locator('link[href*="ui-polish.css?v=3.4.0-p8"]');await expect(cssLink).toHaveCount(1);
+ const cssLink=page.locator('link[href*="ui-polish.css?v=3.4.0-p9"]');await expect(cssLink).toHaveCount(1);
  const course=page.locator('#globalCourseControls [data-control-for="courseSelect"] .sd-language-trigger');await course.click();
  const courseList=page.locator("#courseSelectOptions");await expect(courseList).toBeVisible();expect(await bg(courseList)).toContain("linear-gradient");
  await page.locator('#courseSelectOptions [data-value="zh"]').click();await expect(course).toContainText("简体中文");
