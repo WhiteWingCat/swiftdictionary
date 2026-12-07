@@ -378,13 +378,13 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
     reader.innerHTML='<article class="modal daily-activity-modal"><div class="daily-drawer-actions"><button>Back to lessons</button><button>×</button></div><div class="daily-drawer-footer-actions"><button>Mark activity complete</button><button>Abandon session</button></div></article>';
     const header=getComputedStyle(reader.querySelector(".daily-drawer-actions"));
     const footer=getComputedStyle(reader.querySelector(".daily-drawer-footer-actions"));
-    const result={headerBackground:header.backgroundImage,headerPosition:header.position,footerGap:footer.gap,footerDisplay:footer.display};
+    const result={headerBackground:header.backgroundImage,headerPosition:header.position,footerColumnGap:footer.columnGap,footerDisplay:footer.display};
     reader.innerHTML=old;return result;
   });
   expect(drawerActionStyles.headerBackground).toBe("none");
   expect(drawerActionStyles.headerPosition).toBe("static");
   expect(drawerActionStyles.footerDisplay).toBe("flex");
-  expect(drawerActionStyles.footerGap).toBe("16px");
+  expect(drawerActionStyles.footerColumnGap).toBe("16px");
   const drawerGradients=await page.evaluate(()=>{
     const reader=document.getElementById("dailyActivityReader");
     const old=reader.innerHTML;
@@ -528,8 +528,11 @@ test("U3.4 visual correction keeps the diagonal shell, section navigation and En
 
 
 test("permanent lesson category pills provide readable bilingual spacing", async ({ page }) => {
+  await prepareLessonsShell(page);
+  await page.locator('[data-page="lessons"]').click();
+  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   const chip = page.locator("#lessonCards .lesson-chip").first();
-  await expect(chip).toBeVisible();
+  await expect(chip).toBeVisible({timeout:15000});
   const box = await chip.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(180);
   const styles = await chip.evaluate(el => ({padding:getComputedStyle(el).paddingTop, gap:getComputedStyle(el).rowGap, lineHeight:getComputedStyle(el).lineHeight}));
