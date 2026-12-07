@@ -1299,9 +1299,11 @@
         html += '<p id="dailyPracticeStatus" role="status" aria-live="polite" class="page-intro"></p>';
       }
     }
-    if (!completed && !isQuiz) html += '<button type="button" class="primary-button" data-complete-daily>' + esc(dailyUi("Mark activity complete","标记活动为已完成")) + '</button>';
-    if (!completed) html += '<button type="button" class="secondary-button" data-abandon-daily>' + esc(dailyUi("Abandon session","放弃本次活动")) + '</button>';
-    if (!completed && isQuiz) html += '<button type="button" class="primary-button" data-complete-daily hidden>' + esc(dailyUi("Complete activity","完成活动")) + '</button>';
+    const footerActions=[];
+    if (!completed && !isQuiz) footerActions.push('<button type="button" class="primary-button" data-complete-daily>' + esc(dailyUi("Mark activity complete","标记活动为已完成")) + '</button>');
+    if (!completed) footerActions.push('<button type="button" class="secondary-button" data-abandon-daily>' + esc(dailyUi("Abandon session","放弃本次活动")) + '</button>');
+    if (!completed && isQuiz) footerActions.push('<button type="button" class="primary-button" data-complete-daily hidden>' + esc(dailyUi("Complete activity","完成活动")) + '</button>');
+    if (footerActions.length) html += '<div class="daily-drawer-footer-actions">' + footerActions.join("") + '</div>';
     if (completed) html += '<p class="page-intro">' + esc(dailyUi("This content is already completed. You can revisit it without using another daily allowance.","此内容已完成。你可以免费重温，不会再次消耗每日额度。")) + '</p>';
     if (isDiscovery) html += '</div>';
     reader.innerHTML = '<article class="modal daily-activity-modal' + (isDiscovery ? ' daily-discovery-modal' : '') + '">' + html + '</article>';

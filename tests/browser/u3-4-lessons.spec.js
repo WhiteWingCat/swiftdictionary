@@ -31,7 +31,7 @@ async function prepareLessonsShell(page) {
   await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
-  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
+  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroDismiss").click();
 }
 
 test("Lessons restores the banner introduction and original question-mark Help & tips control",async({page})=>{
@@ -43,10 +43,16 @@ test("Lessons restores the banner introduction and original question-mark Help &
   await expect(help).toBeVisible();
   await expect(help).toHaveText("?");
   await expect(page.locator("#lessonsPage .lessons-help-row")).toHaveCount(0);
-  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroClose").click();
+  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroDismiss").click();
   await help.click();
   await expect(page.locator("#learningIntroBackdrop")).toBeVisible();
   await expect(page.locator("#learningIntroTitle")).toHaveText(/Welcome to Lessons|欢迎使用课程学习|Selamat Datang ke Pelajaran/);
+  await expect(page.locator("#learningIntroBackdrop .learning-intro-actions button")).toHaveCount(1);
+  await expect(page.locator("#learningIntroDismiss")).toHaveText("Dismiss");
+  const introActions=await page.locator("#learningIntroBackdrop .learning-intro-actions").evaluate(node=>({background:getComputedStyle(node).backgroundImage,position:getComputedStyle(node).position,padding:getComputedStyle(node).padding}));
+  expect(introActions.background).toBe("none");
+  expect(introActions.position).toBe("static");
+  expect(introActions.padding).toBe("0px");
 });
 
 test("Daily activity sections collapse and expand accessibly without losing keyboard focus",async({page})=>{
@@ -62,7 +68,7 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   const tabRow=await tabs.evaluate(node=>({display:getComputedStyle(node).display,direction:getComputedStyle(node).flexDirection,wrap:getComputedStyle(node).flexWrap,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth}));
   expect(tabRow.display).toBe("flex");
   expect(tabRow.direction).toBe("row");
-  expect(tabRow.wrap).toBe("nowrap");
+  expect(tabRow.wrap).toBe("wrap");
   await expect(topic).toHaveAttribute("aria-expanded","false");
   await expect(topic).toHaveAttribute("aria-controls","dailyActivityPanel");
   await expect(panel).toBeHidden();
@@ -101,11 +107,14 @@ test("Daily activity sections collapse and expand accessibly without losing keyb
   expect(activitySizing.headingBorder).toBe("0px");
   expect(activitySizing.headingBackground).toBe("none");
   expect(activitySizing.panelPadding).toBe("25px");
-  expect(activitySizing.panelRadii).toEqual(["0px","17px","17px","17px"]);
+  expect(activitySizing.panelRadii).toEqual(["18px","18px","18px","18px"]);
   expect(activitySizing.headingMargin).toBe("0px 0px 17px");
+  expect(await panel.locator(".daily-activity-heading h3").evaluate(node=>getComputedStyle(node).textShadow)).not.toBe("none");
   expect(activitySizing.cardGap).toBe("12px");
   if(activitySizing.cardPadding)expect(activitySizing.cardPadding).toBe("16px");
   expect(activitySizing.tabHeight).toBeLessThanOrEqual(50);
+  expect(await topic.evaluate(node=>getComputedStyle(node).borderRadius)).toBe("999px");
+  expect(await page.locator("#lessonCards").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length)).toBe(1);
   await page.setViewportSize({width:390,height:844});
   const mobileActivitySizing=await panel.evaluate(node=>{
     const heading=node.querySelector(".daily-activity-heading"),tab=document.querySelector("#dailyTab-daily_topic");
@@ -299,7 +308,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   const autoHelp=page.locator("#learningIntroBackdrop");
-  if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroClose").click();
+  if(await autoHelp.isVisible().catch(()=>false))await page.locator("#learningIntroDismiss").click();
   const lessonsStylesheet=page.locator('link[data-swift-feature-style="lessons-ui.css?v=3.4.0-p15"]');
   await expect(lessonsStylesheet,"Lessons must load the cache-busted redesigned stylesheet").toHaveCount(1);
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
@@ -378,7 +387,7 @@ test("Dictionary and Lessons apply their full page-specific gradient surface sys
   });
   expect(readerProbe.button).toContain("rgb(27, 54, 93)");
   expect(readerProbe.question).toContain("rgb(20, 40, 70)");
-  await page.locator("#learningIntroClose").click();
+  await page.locator("#learningIntroDismiss").click();
   await page.evaluate(()=>{void window.showLearningAllowanceConfirmation("Test lesson confirmation");});
   const confirmation=page.locator(".lesson-start-confirm-dialog");
   await expect(confirmation).toBeVisible();

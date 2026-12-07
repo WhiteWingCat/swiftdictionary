@@ -34,16 +34,41 @@
     closeControl(control, true);
   }
 
+  function positionListbox(control) {
+    if (!control || control.listbox.hidden) return;
+    const rect=control.trigger.getBoundingClientRect();
+    const viewportWidth=document.documentElement.clientWidth;
+    const viewportHeight=window.innerHeight;
+    const width=Math.min(Math.max(rect.width,205),viewportWidth-24);
+    const left=Math.max(12,Math.min(rect.left,viewportWidth-width-12));
+    const below=viewportHeight-rect.bottom-12;
+    const above=rect.top-12;
+    const openAbove=below<190&&above>below;
+    const available=Math.max(120,Math.min(300,openAbove?above:below,viewportHeight*.6));
+    control.listbox.style.position="fixed";
+    control.listbox.style.left=left+"px";
+    control.listbox.style.width=width+"px";
+    control.listbox.style.maxWidth=(viewportWidth-24)+"px";
+    control.listbox.style.maxHeight=available+"px";
+    control.listbox.style.top=(openAbove?Math.max(12,rect.top-available-8):Math.min(viewportHeight-available-12,rect.bottom+8))+"px";
+    control.listbox.style.bottom="auto";
+  }
+
   function openControl(control, direction = 1) {
     if (!control || control.trigger.disabled) return;
     closeAll(control);
     control.listbox.hidden = false;
     control.wrapper.classList.add("is-open");
     control.trigger.setAttribute("aria-expanded", "true");
+    positionListbox(control);
     const options = [...control.listbox.querySelectorAll('[role="option"]:not(:disabled)')];
     const selectedIndex = options.findIndex(option => option.dataset.value === control.select.value);
     const target = selectedIndex >= 0 ? selectedIndex : (direction < 0 ? options.length - 1 : 0);
     focusOption(control, target);
+  }
+
+  function repositionOpenControls() {
+    for(const control of controls.values()) if(!control.listbox.hidden) positionListbox(control);
   }
 
   function renderOptions(control) {
@@ -205,6 +230,8 @@
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeAll();
       });
+      document.addEventListener("scroll",repositionOpenControls,true);
+      window.addEventListener("resize",repositionOpenControls);
       outsideListenerInstalled = true;
     }
   }
