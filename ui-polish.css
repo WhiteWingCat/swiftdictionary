@@ -314,3 +314,5 @@ body.sd-standalone-page{
 }
 
 /* p6 canonical palette verification: selectors, account, preferences, dialogs and standalone pages share these tokens. */
+
+/* Static regression now pins the canonical p6 cache revision. */
