@@ -78,7 +78,6 @@ jobs:
           grep -q 'dashboard-history-group' "$temp_dir/dashboard-ui.css"
           grep -q 'dashboard-allowance-card' "$temp_dir/dashboard-ui.css"
           grep -q 'favorite-word-grid' "$temp_dir/dashboard-ui.css"
-          grep -q 'U3.4 Dashboard visual cache revision p7' "$temp_dir/dashboard-ui.css"
           grep -q 'dashboard.js?v=3.4.0-p8' "$temp_dir/feature-loader.js"
           grep -q 'dashboard-ui.css?v=3.4.0-p8' "$temp_dir/feature-loader.js"
           grep -q 'Dashboard follow-up p8' "$temp_dir/dashboard-ui.css"
