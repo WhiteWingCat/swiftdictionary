@@ -69,6 +69,30 @@ test("Dashboard course and date filters update progress and Lessons/Quiz analyti
   await expect(table.locator("tbody tr")).toContainText("简体中文");
 });
 
+test("late Endless review results cannot update a newly loaded account state",async({page})=>{
+  await loadDashboard(page);
+  await page.evaluate(()=>{
+    let resolveOld;
+    const oldReview=new Promise(resolve=>{resolveOld=resolve;});
+    window.resolveOldEndless=()=>resolveOld([{questions:Array.from({length:50},()=>({is_correct:true}))}]);
+    const initial={
+      translationLanguage:"en",lessonRows:[],quizRows:[],quizActivityRows:[],quizActivityTotal:0,quizActivityAvailable:true,
+      savedWords:[],collectionItemCount:0,dailyCount:0,flashcardRows:[],gameRows:[{game:"educationtile",mode:"endless",session_id:"previous-account",rounds:1}],
+      lessonAvailable:true,quizAvailable:true,savedWordsAvailable:true,collectionsAvailable:true,dailyAvailable:true,
+      flashcardsAvailable:true,gamesAvailable:true,loadEndlessReviews:()=>oldReview
+    };
+    window.SwiftDictionaryDashboard.render(initial);
+    window.SwiftDictionaryDashboard.onTabChange("achievements");
+    window.SwiftDictionaryDashboard.render({
+      ...initial,gameRows:[],loadEndlessReviews:async()=>[]
+    });
+    window.SwiftDictionaryDashboard.onTabChange("achievements");
+  });
+  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
+  await page.evaluate(()=>window.resolveOldEndless());
+  await expect(page.locator("#dashboardAchievementsGrid .dashboard-achievement-card").filter({hasText:"I'm on a roll!"}).locator(".dashboard-achievement-status")).toHaveText("Locked");
+});
+
 test("Dashboard layout remains within the mobile viewport",async({page})=>{
   await loadDashboard(page,390);
   await page.setViewportSize({width:390,height:844});
