@@ -30,7 +30,7 @@ async function loadDashboard(page,width=1280){
       <button data-dashboard-achievement-filter data-filter-group="filter" data-filter-value="unlocked" aria-pressed="false">Unlocked</button>
       <div id="dashboardFlashcardGames"></div><div id="dashboardFlashcardAttempts"></div><div id="dashboardFlashcardAccuracy"></div><div id="dashboardFlashcardStatus"></div>
       <div id="dashboardEducationTileGames"></div><div id="dashboardEducationTileRounds"></div><div id="dashboardEducationTileMistakes"></div><div id="dashboardEducationTileAccuracy"></div><div id="dashboardEducationTileWinRate"></div><div id="dashboardEducationTileStatus"></div>
-            <div id="dashboardFlashcardTrend"></div><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
+            <section id="dashboardFlashcardSection" class="dashboard-flashcard-shell"><div id="dashboardFlashcardTrend"></div><div class="dashboard-flashcard-weak-card"><div class="dashboard-weak-memory-heading"><p class="eyebrow">PERSONALISED REVIEW</p><h4>Weak Memory</h4><p id="dashboardFlashcardWeakSummary">48 items to revisit</p></div><button class="dashboard-flashcard-review-button">Review Weak Memory</button></div></section><div id="dashboardEducationTileTrend"></div><div id="dashboardEducationTilePairs"></div>
       <div id="dashboardPracticeTopicChart"></div>
       <div id="dashboardPracticeTrend"></div><strong id="practiceCorrectCount">0</strong><strong id="practiceIncorrectCount">0</strong>
       <div class="dashboard-flashcard-weak-card" id="dashboardWeakMemory"></div>
@@ -201,13 +201,31 @@ test("Dashboard tabs use five distinct gradient identities with outlines and sha
   for(const item of styles){expect(item.border).not.toBe("rgba(0, 0, 0, 0)");expect(item.shadow).not.toBe("none");}
 });
 
+test("Dashboard visualisations render instead of retaining loading placeholders",async({page})=>{
+  await loadDashboard(page);
+  await expect(page.locator("#dashboardPracticeTrend")).not.toContainText("Loading");
+  await expect(page.locator("#dashboardPracticeTrend .dashboard-practice-session-row")).toHaveCount(3);
+  await expect(page.locator("#dashboardFlashcardTrend")).not.toContainText("Loading");
+  await expect(page.locator("#dashboardEducationTileTrend")).not.toContainText("Loading");
+});
+
 test("EducationTile Insights and Weak Memory use Dashboard gradients",async({page})=>{
   await loadDashboard(page);
-  const backgrounds=await page.evaluate(()=>[
-    getComputedStyle(document.querySelector("#dashboardEducationTileSection")).backgroundImage,
-    getComputedStyle(document.querySelector("#dashboardWeakMemory")).backgroundImage
-  ]);
-  for(const background of backgrounds){expect(background).toContain("linear-gradient");}
+  const styles=await page.evaluate(()=>{
+    const weak=document.querySelector("#dashboardFlashcardSection .dashboard-flashcard-weak-card");
+    const flashcards=document.querySelector("#dashboardFlashcardSection");
+    const education=document.querySelector("#dashboardEducationTileSection");
+    return {
+      weakBackground:getComputedStyle(weak).backgroundImage,
+      weakRadius:getComputedStyle(weak).borderRadius,
+      weakDisplay:getComputedStyle(weak).display,
+      flashcardsBackground:getComputedStyle(flashcards).backgroundImage,
+      educationBackground:getComputedStyle(education).backgroundImage
+    };
+  });
+  for(const background of [styles.weakBackground,styles.flashcardsBackground,styles.educationBackground])expect(background).toContain("linear-gradient");
+  expect(styles.weakRadius).not.toBe("0px");
+  expect(styles.weakDisplay).toBe("flex");
 });
 
 test("unavailable game analytics remain unavailable instead of displaying false zeroes",async({page})=>{
