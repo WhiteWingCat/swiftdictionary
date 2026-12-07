@@ -322,3 +322,5 @@ body.sd-standalone-page{
 /* Final p7 theme revision: visual regression coverage follows this stylesheet contract. */
 
 /* p8 keeps the standalone canvas identical to the Dictionary page background. */
+
+/* p8 branch-preview verification uses the same cache revision as the application pages. */
