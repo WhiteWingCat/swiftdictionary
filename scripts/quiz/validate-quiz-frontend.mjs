@@ -37,8 +37,11 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p2") || !featureLoader.includes("quiz.js?v=3.4.0-p6")) {
+if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p3") || !featureLoader.includes("quiz.js?v=3.4.0-p6")) {
   throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
+}
+if (!quizCss.includes(".quiz-review-question-head") || !quizCss.includes("background:transparent!important") || !quizCss.includes(".quiz-review-option.correct") || !quizCss.includes(".quiz-review-options{display:grid;grid-template-columns:1fr")) {
+  throw new Error("Quiz review header backing strip or answer-card redesign is missing.");
 }
 if (html.includes("<h2>Choose your challenge</h2>") || quiz.includes('set(".quiz-home-hero h2","Choose your challenge"')) {
   throw new Error("The removed Quiz challenge heading must not return.");
