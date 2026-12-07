@@ -822,7 +822,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
   <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
-  <script src="js/core/feature-loader.js?v=3.2.1-p79"></script>
+  <script src="js/core/feature-loader.js?v=3.2.1-p80"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p1"></script>
   <script src="mock-testing.js?v=2.8.0-r3"></script>
   <script src="js/core/dictionary-translation-overlay.js?v=3.0.0"></script>
@@ -3420,7 +3420,7 @@ Lessons and Quiz use one text anchor and size. */
           gamesAvailable:!gamesRecentQ.error,
           practice:{
             sessions:recentPractice.length,correct:recentCorrect,questions:recentQuestions,
-            accuracy:accuracyPercent,topics:Number(document.getElementById("practiceTopicsDue").textContent)||0,
+            accuracy:accuracyPercent,
             retries:recentPractice.reduce((sum,row)=>sum+Math.max(0,Number(row.retry_count)||0),0),
             topicStats:practiceTopicStats,trendDelta:practiceTrendDelta,
             recentRows:recentPractice.map(row=>({
@@ -3442,8 +3442,18 @@ Lessons and Quiz use one text anchor and size. */
         });
         document.getElementById("profileWelcome").textContent = `Welcome${profileQ.data?.display_name ? ", "+profileQ.data.display_name : ""}. Here is your learning overview.`;
       } catch (error) {
+        console.error("[SwiftDictionary] Dashboard account data could not be fully loaded:",error);
+        const unavailable = "Statistics are temporarily unavailable. Please refresh and try again.";
+        ["dashboardLearningProgress","dashboardLessonsQuizAnalytics","dashboardPracticeTrend","dashboardPracticeTopicChart","dashboardFlashcardTrend","dashboardEducationTileTrend","dashboardAchievementsGrid"].forEach(id => {
+          const node = document.getElementById(id);
+          if (node) node.innerHTML = '<p class="dashboard-chart-empty">'+escapeHTML(unavailable)+'</p>';
+        });
+        ["dashboardFlashcardGames","dashboardFlashcardAttempts","dashboardFlashcardAccuracy","dashboardEducationTileGames","dashboardEducationTileRounds","dashboardEducationTileMistakes","dashboardEducationTileAccuracy","dashboardEducationTileWinRate"].forEach(id => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = "—";
+        });
         const preferenceStatus = document.getElementById("preferenceStatus");
-        if (preferenceStatus) preferenceStatus.textContent = `Could not load account data: ${error.message}`;
+        if (preferenceStatus) preferenceStatus.textContent = "Some account statistics could not be loaded. Please refresh and try again.";
       }
     }
     document.getElementById("practiceQuizWrongAnswers").addEventListener("click",event=>{
