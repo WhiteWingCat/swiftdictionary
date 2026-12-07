@@ -42,7 +42,7 @@
   };
   const courseVariants = [0,4,5,9,12];
   function achievementRows(data){
-    const lang=data.translationLanguage||"en",rows=[],lessons=data.lessonRows||[],quizzes=data.quizRows||[],games=data.gameRows||[],flashcards=data.flashcardRows||[];
+    const lang=["en","zh","ms"].includes(data.translationLanguage)?data.translationLanguage:"en",rows=[],lessons=data.lessonRows||[],quizzes=data.quizRows||[],games=data.gameRows||[],flashcards=data.flashcardRows||[];
     const lessonSet=new Set(lessons.map(r=>(r.learning_language||r.learning_language_code||"en")+"|"+r.lesson_id));
     const quizActivityRows=data.quizActivityRows||[];
     const lessonCount=code=>[...lessonSet].filter(key=>key.startsWith(code+"|")).length;
@@ -193,7 +193,7 @@
   }
   function renderAchievements(host,summary,filter){
     if(!host)return;
-    const lang=summary.translationLanguage||"en",copy=UI[lang]||UI.en,rows=achievementRows(summary);
+    const lang=["en","zh","ms"].includes(summary.translationLanguage)?summary.translationLanguage:"en",copy=UI[lang]||UI.en,rows=achievementRows(summary);
     const filtered=rows.filter(r=>filter==="all"||(filter==="unlocked"&&r.unlocked)||(filter==="progress"&&r.available&&!r.unlocked&&r.progress>0)||(filter==="locked"&&r.available&&!r.unlocked&&r.progress===0));
     const unlocked=rows.filter(r=>r.unlocked).length;
     const cards=filtered.map(r=>{
