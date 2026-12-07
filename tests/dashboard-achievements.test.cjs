@@ -1,0 +1,120 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const dashboard = require("../dashboard.js");
+
+const base = () => ({
+  translationLanguage:"en",
+  lessonRows:[],
+  quizRows:[],
+  savedWords:[],
+  collectionItemCount:0,
+  dailyCount:0,
+  flashcardRows:[],
+  gameRows:[],
+  lessonAvailable:true,
+  quizAvailable:true,
+  quizCourseAvailable:true,
+  savedWordsAvailable:true,
+  collectionsAvailable:true,
+  dailyAvailable:true,
+  flashcardsAvailable:true,
+  gamesAvailable:true,
+  endlessReviewsAvailable:true,
+  endlessStreak:0
+});
+
+test("all canonical achievement definitions and supported course variants are represented",()=>{
+  const rows=dashboard.achievementRows(base());
+  assert.equal(rows.length,30);
+  for(const code of ["en","zh","ms"]){
+    for(const id of ["rookie","educated","master","quiz-course","advanced-master"])
+      assert.equal(rows.filter(row=>row.id===id+"-"+code).length,1);
+  }
+});
+
+test("daily activity achievements use the exact completed-session aggregate",()=>{
+  const data=base();data.dailyCount=30;
+  const rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="daily-10").unlocked,true);
+  assert.equal(rows.find(r=>r.id==="daily-30").unlocked,true);
+  assert.equal(rows.find(r=>r.id==="daily-70").progress,30);
+  assert.equal(rows.find(r=>r.id==="daily-70").unlocked,false);
+});
+
+test("unavailable source data is never represented as zero progress",()=>{
+  const data=base();data.dailyCount=null;data.dailyAvailable=false;data.lessonAvailable=false;data.collectionsAvailable=false;
+  const rows=dashboard.achievementRows(data);
+  for(const id of ["daily-10","rookie-en","collector"]){
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.available,false);
+    assert.equal(row.progress,null);
+    assert.equal(row.unlocked,false);
+  }
+});
+
+test("permanent lesson progress is unique by course and lesson identity",()=>{
+  const data=base();
+  data.lessonRows=[
+    ...Array.from({length:10},(_,i)=>({learning_language:"en",lesson_id:"en-"+i,difficulty:i<6?"advanced":"beginner"})),
+    {learning_language:"en",lesson_id:"en-0",difficulty:"advanced"}
+  ];
+  const rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="rookie-en").progress,10);
+  assert.equal(rows.find(r=>r.id==="advanced-master-en").progress,6);
+  assert.equal(rows.find(r=>r.id==="master-en").progress,10);
+});
+
+test("favourite counts deduplicate course-word identity and collection unlock requires an item",()=>{
+  const data=base();
+  data.savedWords=[{course:"en",word:"apple"},{course:"en",word:"apple"},{course:"zh",word:"苹果"}];
+  data.collectionItemCount=0;
+  let rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="favourite-10").progress,2);
+  assert.equal(rows.find(r=>r.id==="collector").unlocked,false);
+  data.collectionItemCount=1;
+  rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="collector").unlocked,true);
+});
+
+test("course-specific Quiz achievements are unavailable without authoritative course metadata",()=>{
+  const data=base();
+  data.quizRows=[{status:"completed",difficulty:"advanced"}];
+  data.quizCourseAvailable=false;
+  const rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="quiz-course-en").available,false);
+  assert.equal(rows.find(r=>r.id==="first-quiz").unlocked,true);
+  assert.equal(rows.find(r=>r.id==="advanced-quizzes").progress,1);
+});
+
+test("Queen sweep requires a completed Advanced Flashcards game with no incorrect or unanswered cards",()=>{
+  const data=base();
+  data.flashcardRows=[{difficulty:"advanced",incorrect_count:0,unanswered_count:1}];
+  assert.equal(dashboard.achievementRows(data).find(r=>r.id==="queen-sweep").unlocked,false);
+  data.flashcardRows=[{difficulty:"advanced",incorrect_count:0,unanswered_count:0}];
+  assert.equal(dashboard.achievementRows(data).find(r=>r.id==="queen-sweep").unlocked,true);
+});
+
+test("EducationTile Endless streak is evaluated within a single session",()=>{
+  assert.equal(dashboard.maxCorrectStreak([{is_correct:true},{is_correct:true},{is_correct:false},{is_correct:true}]),2);
+  const data=base();
+  data.gameRows=[{game:"educationtile",mode:"endless",rounds:100,session_id:"one"}];
+  data.endlessStreak=49;
+  let rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="endless-streak").progress,49);
+  assert.equal(rows.find(r=>r.id==="endless-perfection").unlocked,true);
+  data.endlessStreak=50;
+  rows=dashboard.achievementRows(data);
+  assert.equal(rows.find(r=>r.id==="endless-streak").unlocked,true);
+});
+
+test("course/date chart aggregation excludes other courses and out-of-range activity",()=>{
+  const now=new Date(),within=new Date(now.getTime()-2*86400000).toISOString(),outside=new Date(now.getTime()-40*86400000).toISOString();
+  const rows=[
+    {language_code:"en",created_at:within},
+    {language_code:"zh",created_at:within},
+    {language_code:"en",created_at:outside}
+  ];
+  const result=dashboard.aggregateActivity(rows,{course:"en",range:"30",timezone:"UTC"});
+  assert.equal(result.filtered.length,1);
+  assert.equal(result.buckets.reduce((sum,b)=>sum+b.count,0),1);
+});
