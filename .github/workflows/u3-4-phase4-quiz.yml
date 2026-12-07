@@ -39,7 +39,6 @@ jobs:
           node --check quiz.js
           node --check tests/browser/u3-4-quiz-design.spec.js
           node --check tests/browser/update-2-4-0-quiz-runtime.spec.js
-      - "tests/update-2-7-0/check-lessons-ui.mjs"
           node --check tests/update-2-7-0/check-lessons-ui.mjs
           node --check scripts/quiz/validate-quiz-frontend.mjs
       - name: Validate Quiz runtime and visual contracts
