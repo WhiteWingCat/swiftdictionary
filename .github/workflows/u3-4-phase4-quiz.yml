@@ -44,7 +44,7 @@ jobs:
           deployed=0
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --location --max-time 15 "$preview/?quiz-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
-              if grep -q 'Test your knowledge' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
+              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p73' "$temp_dir/index.html"; then
                 deployed=1
                 break
               fi
