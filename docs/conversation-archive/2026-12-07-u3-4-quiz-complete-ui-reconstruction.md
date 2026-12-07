@@ -26,13 +26,13 @@ The owner supplied updated screenshots of Quiz, Dictionary and Games and asked f
 - **Spacing:** Removed the empty `quiz-overview-grid` wrapper that had added margins even when the resume card was hidden. Quiz banner-to-content and Quiz home section gaps now use 24px, matching Dictionary's panel spacing and the Lessons 24px content-stack gap.
 - **Games:** Removed the duplicate outer page heading and description. The single Games title and description remain in the Games banner.
 - **Stylesheet architecture:** Extracted Quiz-specific rules from the inline main stylesheet into `quiz-ui.css`, loaded only when the Quiz feature is requested. Removed obsolete selectors for the retired Quiz page heading, overview wrapper, old history rows/scores and unused session card. The retired “Test your knowledge” introduction remains absent.
-- **Cache versions:** feature-loader p74; Quiz JS p6; Quiz CSS p2; shared confirmation script r4; Games JS p67. `build.sh` rewrites the corresponding asset versions for Pages output.
+- **Cache versions:** feature-loader p75; Quiz JS p6; Quiz CSS p3; shared confirmation script r4; Games JS p67. `build.sh` rewrites the corresponding asset versions for Pages output.
 
 ## Verification
 
-- Phase 4 workflow [#47777929502](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47777929502) passed source syntax, static/runtime contracts, Cloudflare Pages branch-preview asset checks and **9/9** focused Chromium browser checks.
+- Phase 4 workflow [#47782993302](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47782993302) passed source syntax, static/runtime contracts, Cloudflare Pages branch-preview asset checks and **10/10** focused Chromium browser checks.
 - Browser coverage verifies shared Dictionary/Lessons/Quiz banner geometry, 24px section spacing, mobile viewport overflow, Quiz History/resume/question/answer/button styles, Quiz introduction guide styling and the Quiz-specific confirmation dialog.
-- Cloudflare Pages preview served the expected Quiz CSS p2, Quiz JS p5, feature-loader p74, shared confirmation script r4 and Games JS p67.
+- Cloudflare Pages preview served the expected Quiz CSS p2, Quiz JS p6, feature-loader p74, shared confirmation script r4 and Games JS p67.
 - The existing authenticated Quiz lifecycle suite previously passed 25 scenarios against a fresh disposable local Supabase stack (workflow #47760663127). The UI-follow-up authenticated run [#47777147306](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47777147306) also completed successfully against a fresh disposable local Supabase stack. Its authenticated Chromium Quiz runtime tests, signed-out Flashcards/Preferences regressions, Permanent Lessons allowance notification regression, Chinese Dictionary pinyin/category/course-switching regressions and local Supabase security advisors all passed.
 - A Phase 3 workflow triggered by the shared feature-loader/confirmation cache update and stopped at the existing stale Dictionary filter assertion in `tests/update-2-7-0/check-lessons-ui.mjs:22`, before Lessons-specific checks. The Lesson banner and 24px content-stack gap were directly included in the Phase 4 browser spacing fixture. No Dictionary or Lessons feature code was changed in this follow-up.
 
