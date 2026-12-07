@@ -37,7 +37,7 @@ for (const selector of ["#quizPage .quiz-question-card", "#quizPage .quiz-diffic
 for (const obsoleteSelector of [".quiz-home-hero", ".quiz-home-kicker", ".quiz-home-benefits", ".quiz-page-heading", ".quiz-overview-grid", ".quiz-history-row", ".quiz-history-score{", ".quiz-results-score", ".quiz-session-card"]) {
   if (quizCss.includes(obsoleteSelector)) throw new Error("Obsolete Quiz UI styling must be removed: " + obsoleteSelector);
 }
-if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p2") || !featureLoader.includes("quiz.js?v=3.4.0-p5")) {
+if (!featureLoader.includes("quiz-ui.css?v=3.4.0-p2") || !featureLoader.includes("quiz.js?v=3.4.0-p6")) {
   throw new Error("Quiz UI styles and runtime must be loaded on demand with current cache versions.");
 }
 if (html.includes("<h2>Choose your challenge</h2>") || quiz.includes('set(".quiz-home-hero h2","Choose your challenge"')) {
