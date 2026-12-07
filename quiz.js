@@ -42,16 +42,9 @@
       const page=quizEl("quizPage");if(!page)return;
       const set=(selector,en,zh)=>{const node=page.querySelector(selector);if(node)node.textContent=quizT(en,zh);};
       set(".learning-banner .eyebrow","Knowledge check","知识测验");
-      set(".quiz-home-kicker","YOUR NEXT CHALLENGE","开始下一场挑战");
-      set(".quiz-home-hero h2","Test your knowledge","检验你的知识");
-      set(".quiz-home-hero > div > p:nth-of-type(2)","Build confidence through a focused set of mixed-topic questions. Take your time, move between questions and review every answer when you finish.","通过多主题问题巩固知识。你可以按自己的节奏作答、切换题目，并在完成后查看所有答案。");
-      const benefitLabels=page.querySelectorAll(".quiz-home-benefits span");
-      if(benefitLabels.length===3){benefitLabels[0].textContent=quizT("Untimed sessions","不限时测验");benefitLabels[1].textContent=quizT("Save and resume","保存并继续");benefitLabels[2].textContent=quizT("Full answer review","完整答案复习");}
-      const heroStat=page.querySelector(".quiz-home-hero-stat span");if(heroStat)heroStat.textContent=quizT("questions per session","每场题目数");
       const sessionLabel=page.querySelector(".quiz-session-label");if(sessionLabel)sessionLabel.textContent=quizT("IN PROGRESS","进行中");
       set("#quizHeading","Quiz","测验");
       set(".learning-banner .page-intro",course==="zh"?"Practise Chinese with mixed-topic questions. A Chinese keyboard is recommended. There is no timer.":"Test your understanding with mixed-topic questions. There is no timer and no pass or fail.",course==="zh"?"通过不同主题的问题练习中文。建议使用中文键盘。测验没有计时。":"通过不同主题的问题检验你的理解。测验没有计时，也没有通过或不通过的判定。");
-      set("#quizRefresh","Refresh","刷新");
       set("#quizChineseUnavailable h2","Quiz is unavailable for this learning language","当前学习语言暂不提供测验");
       set("#quizChineseUnavailable p","Quiz content for the selected learning language is not available in this build. Your translation-language preference is separate and will be preserved.","当前版本尚未提供所选学习语言的测验内容。翻译语言偏好会独立保留。");
       set("#quizSignedOut h2","Sign in to take a Quiz","登录后开始测验");
@@ -93,6 +86,18 @@
       quizEl("quizSignedOut").hidden=true;
       quizAnimateScreen(home);
     }
+    function quizRenderActiveSession(session){
+      const card=quizEl("quizActiveCard");
+      if(!card)return;
+      if(!session?.session_id){card.hidden=true;return;}
+      card.hidden=false;
+      const difficulty=quizT(quizDifficultyLabels[session.difficulty]||session.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[session.difficulty]||session.difficulty);
+      const total=Number(session.question_count)||session.questions?.length||0;
+      const position=Math.min(Math.max(1,Number(session.current_position)||1),Math.max(1,total));
+      const answered=(session.questions||[]).filter(q=>window.SwiftQuizTyping?.isAnswered(q)||q.selected_option_id).length;
+      const parts=[difficulty,total?quizT("Question "+position+" of "+total,"第 "+position+" 题，共 "+total+" 题"):"",quizT(answered+" answered","已作答 "+answered+" 题")].filter(Boolean);
+      quizEl("quizActiveMeta").textContent=parts.join("  ·  ");
+    }
     function quizRenderAvailability(data){
       data=data&&typeof data==="object"?{...data,learning_language_code:data.learning_language_code||course}:data;
       quizPageState.availability=data;
@@ -100,7 +105,7 @@
       if(Number(a.daily_limit)>=2147483647){quizEl("quizAllowanceText").textContent="Unlimited · Staging QA";quizEl("quizAllowanceNote").textContent="Account-specific staging test access. Production limits are unchanged.";}else{quizEl("quizAllowanceText").textContent=quizT((a.remaining_count??0)+" of "+(a.daily_limit??0)+" remaining",(a.remaining_count??0)+" / "+(a.daily_limit??0)+" 今日剩余");quizEl("quizAllowanceNote").textContent=quizT("Plan: "+(data.plan_code||"free")+" · Resets at midnight ("+(data.timezone||"your timezone")+")","方案："+((data.plan_code||"free")==="premium"?"高级方案":"免费方案")+" · 每日额度于 "+(data.timezone||"你的时区")+" 午夜重置");}
       const active=!!data.active_session_id;
       quizEl("quizActiveCard").hidden=!active;
-      if(active)quizEl("quizActiveDescription").textContent=quizT("You have an unfinished Quiz. Your saved answers are waiting.","你有一份尚未完成的测验，已保存的答案可继续作答。");
+      if(active)quizEl("quizActiveDescription").textContent=quizT("Pick up where you left off. Your saved answers are ready.","从上次中断的位置继续。已保存的答案会保留。");
       const list=data.difficulties||[];
       const chineseCourse=data.learning_language_code==="zh";
       const malayCourse=data.learning_language_code==="ms";
@@ -137,13 +142,17 @@
       quizPageState.history=Array.isArray(rows)?rows:[];
       quizPageState.historyPage=Math.min(quizPageState.historyPage||0,Math.max(0,Math.ceil(quizPageState.history.length/10)-1));
       const host=quizEl("quizHistory");
-      if(!quizPageState.history.length){host.innerHTML='<p class="muted-note">'+quizEscape(quizT("No completed Quizzes yet. Your results will appear here.","目前还没有已完成的测验。完成测验后，成绩会显示在这里。"))+'</p>';return;}
+      if(!quizPageState.history.length){
+        host.innerHTML='<div class="quiz-history-empty"><span class="quiz-history-empty-mark" aria-hidden="true">✓</span><div><strong>'+quizEscape(quizT("Your Quiz history starts here","测验记录会显示在这里"))+'</strong><p>'+quizEscape(quizT("Complete your first session to see your scores and review your answers.","完成第一场测验后，即可查看成绩并复习答案。"))+'</p></div></div>';
+        return;
+      }
       const page=quizPageState.historyPage||0,visible=quizPageState.history.slice(page*10,page*10+10);
       host.innerHTML=visible.map(row=>{
         const date=row.completed_at?new Date(row.completed_at).toLocaleString(translationLanguage==="zh"?"zh-CN":"en-US"):quizT("Completed","已完成");
         const difficultyLabel=quizT(quizDifficultyLabels[row.difficulty]||row.difficulty,({beginner:"初级",intermediate:"中级",advanced:"高级"})[row.difficulty]||row.difficulty);
-        return '<div class="quiz-history-row"><div><strong>'+quizEscape(difficultyLabel)+' · '+quizEscape(row.question_count)+quizEscape(quizT(" questions"," 道题"))+'</strong><small>'+quizEscape(date)+'</small></div><div style="display:flex;align-items:center;gap:12px"><span class="quiz-history-score">'+quizEscape(row.percentage)+'%</span><button type="button" class="secondary-button" data-quiz-review="'+quizEscape(row.session_id)+'">'+quizEscape(quizT("Review","查看"))+'</button></div></div>';
-      }).join("")+(quizPageState.history.length>10?'<div class="quiz-history-pagination">'+(page>0?'<button type="button" class="secondary-button" data-quiz-history-prev>'+quizEscape(quizT("Previous page","上一页"))+'</button>':'')+((page+1)*10<quizPageState.history.length?'<button type="button" class="secondary-button" data-quiz-history-next>'+quizEscape(quizT("Next page","下一页"))+'</button>':'')+'</div>':'');
+        const score=Number(row.percentage)||0,correct=Number(row.correct_count)||0,total=Number(row.question_count)||0;
+        return '<article class="quiz-history-entry"><div class="quiz-history-entry-copy"><div class="quiz-history-entry-topline"><span class="quiz-history-difficulty">'+quizEscape(difficultyLabel)+'</span><span class="quiz-history-question-count">'+quizEscape(total)+' '+quizEscape(quizT("questions","道题"))+'</span></div><strong class="quiz-history-entry-date">'+quizEscape(date)+'</strong><span class="quiz-history-entry-detail">'+quizEscape(correct)+' / '+quizEscape(total)+' '+quizEscape(quizT("correct answers","答对"))+'</span></div><div class="quiz-history-entry-result"><div class="quiz-history-score-pill"><strong>'+quizEscape(score)+'%</strong><span>'+quizEscape(quizT("accuracy","正确率"))+'</span></div><button type="button" class="quiz-history-review-button" data-quiz-review="'+quizEscape(row.session_id)+'" aria-label="'+quizEscape(quizT("Review answers for ","复习答案：")+difficultyLabel+" · "+date)+'">'+quizEscape(quizT("Review answers","查看答案"))+' <span aria-hidden="true">→</span></button></div></article>';
+      }).join("")+(quizPageState.history.length>10?'<nav class="quiz-history-pagination" aria-label="'+quizEscape(quizT("Quiz history pages","测验记录分页"))+'">'+(page>0?'<button type="button" class="quiz-pagination-button" data-quiz-history-prev>← '+quizEscape(quizT("Previous","上一页"))+'</button>':'')+((page+1)*10<quizPageState.history.length?'<button type="button" class="quiz-pagination-button" data-quiz-history-next>'+quizEscape(quizT("Next","下一页"))+' →</button>':'')+'</nav>':'');
       host.querySelector("[data-quiz-history-next]")?.addEventListener("click",()=>{quizPageState.historyPage++;quizRenderHistory(quizPageState.history);});
       host.querySelector("[data-quiz-history-prev]")?.addEventListener("click",()=>{quizPageState.historyPage=Math.max(0,quizPageState.historyPage-1);quizRenderHistory(quizPageState.history);});
     }
@@ -176,12 +185,14 @@
       }
       if(quizPageState.sessionView&&quizPageState.session?.session_id){
         if(active.data?.session_id===quizPageState.session.session_id)quizPageState.session=active.data;
+        quizRenderActiveSession(quizPageState.session);
         quizRenderSession();
         quizStatus("");
         return;
       }
       quizPageState.session=active.data||null;
       quizPageState.sessionView=false;
+      quizRenderActiveSession(quizPageState.session);
       quizShowHome();
       quizStatus("");
     }
@@ -489,7 +500,6 @@
       }catch(error){quizStatus("Quiz is not ready on this environment yet. "+(error.message||""),true);}
       finally{quizPageState.loading=false;}
     }
-    quizEl("quizRefresh").addEventListener("click",()=>{quizPageState.loaded=false;initialiseQuizPage();});
     quizEl("quizSignIn").addEventListener("click",()=>{quizEl("menuSignIn").click();});
 
     quizEl("quizHistory").addEventListener("click",event=>{const button=event.target.closest("[data-quiz-review]");if(button)quizReview(button.dataset.quizReview);});
