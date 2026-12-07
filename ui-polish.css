@@ -128,3 +128,232 @@ body #accountDialog.modal-backdrop,body #premiumPlanDialog.modal-backdrop{backgr
 #premiumPlanDialog .premium-plan-note strong{color:#fff0ce}
 #premiumPlanDialog .premium-plan-actions{border-top:1px solid var(--border);padding-top:14px}
 #accountDialog :focus-visible,#premiumPlanDialog :focus-visible{outline:3px solid #b7caff;outline-offset:3px}
+
+
+/* U3.4 p4 — Dictionary page is the canonical visual reference.
+   Reuse its saturated blue-to-violet panels, raised controls, borders and button depth
+   across every shared and standalone surface instead of applying a separate navy-only theme. */
+:root{
+  --sd-dictionary-panel:linear-gradient(145deg,#1d3558 0%,#29365f 55%,#342d50 100%);
+  --sd-dictionary-panel-raised:linear-gradient(140deg,#355b8a 0%,#3d5285 58%,#514274 100%);
+  --sd-dictionary-control:linear-gradient(120deg,#243f68 0%,#354f82 55%,#443a70 100%);
+  --sd-dictionary-tile:linear-gradient(135deg,#3b6597 0%,#344c7c 48%,#554071 100%);
+  --sd-dictionary-tile-hover:linear-gradient(135deg,#527fb6 0%,#465e96 48%,#765394 100%);
+  --sd-dictionary-border:#6688c1;
+  --sd-dictionary-border-bright:#9bb9e8;
+  --sd-dictionary-shadow:0 5px 0 #172642,0 10px 20px #0004,inset 0 1px #ffffff20;
+}
+/* Global language controls and account surfaces mirror the Dictionary filter panel. */
+#globalCourseControls.course-controls{
+  border:1px solid var(--sd-dictionary-border);border-radius:16px;
+  background:var(--sd-dictionary-panel);box-shadow:0 10px 24px #0004,inset 0 1px #ffffff18;
+}
+#globalCourseControls .course-selector-pill,
+#globalCourseControls .sd-language-trigger,
+#accountMenu,.account-menu,#accountDialog .modal{
+  border-color:var(--sd-dictionary-border-bright);
+  background:var(--sd-dictionary-panel);color:#f5f8ff;
+  box-shadow:0 14px 30px #0005,inset 0 1px #ffffff18;
+}
+#globalCourseControls .course-selector-pill{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);
+  box-shadow:var(--sd-dictionary-shadow);
+}
+#globalCourseControls .course-control-icon{background:#355b8a;border-color:#91addd;color:#fff}
+.sd-language-listbox,#globalCourseControls .sd-language-listbox,
+#preferencesPage .sd-preference-language-control .sd-language-listbox{
+  border:1px solid var(--sd-dictionary-border-bright);border-radius:14px;
+  background:var(--sd-dictionary-panel);color:#f5f8ff;
+  box-shadow:0 18px 42px #0009,inset 0 1px #ffffff18;
+}
+.sd-language-option{color:#f5f8ff}
+.sd-language-option:hover:not(:disabled),.sd-language-option:focus-visible{
+  border-color:#c2d8ff;background:var(--sd-dictionary-panel-raised);color:#fff;
+}
+.sd-language-option[aria-selected=true]{
+  border-color:#d2e2ff;background:var(--sd-dictionary-tile);color:#fff;
+  box-shadow:0 3px 0 #172642,0 7px 14px #0004;
+}
+.account-menu-trigger{
+  border:1px solid var(--sd-dictionary-border-bright);background:var(--sd-dictionary-panel-raised);
+  color:#fff;box-shadow:0 4px 0 #172642,0 8px 16px #0004;
+}
+.account-avatar{background:linear-gradient(135deg,#527db5,#67538f);color:#fff}
+.account-menu button:hover,.account-menu button:focus-visible{background:var(--sd-dictionary-panel-raised);color:#fff}
+.account-menu .account-menu-premium-trigger{border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff}
+#accountDialog .modal, #premiumPlanDialog .premium-plan-modal{
+  border:1px solid var(--sd-dictionary-border-bright);
+  background:var(--sd-dictionary-panel);color:#f5f8ff;
+  box-shadow:0 24px 70px #000a,inset 0 1px #ffffff20;
+}
+#accountDialog .modal h2,#premiumPlanDialog .premium-plan-modal h2{color:#fff}
+#accountDialog .modal p,#premiumPlanDialog .premium-plan-modal p{color:#d7e3f6}
+#accountDialog .modal .icon-button,#premiumPlanDialog .premium-plan-modal .icon-button{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+  box-shadow:0 3px 0 #172642,0 7px 13px #0004;
+}
+#accountDialog #googleSignIn,#premiumPlanDialog .premium-plan-actions .primary-button{
+  border:1px solid #c2d8ff;background:linear-gradient(135deg,#426da3,#51457d);
+  color:#fff;box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+#accountDialog #signOutButton,#premiumPlanDialog .premium-plan-actions .secondary-button{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+  box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+#accountDialog .account-status,#accountDialog .tip{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#f5f8ff;
+}
+/* Preferences: card surfaces, fields, selectors, toggles and every action follow Dictionary. */
+#preferencesPage .profile-card{
+  border:1px solid var(--sd-dictionary-border);border-radius:18px;
+  background:var(--sd-dictionary-panel);color:#f5f8ff;
+  box-shadow:0 14px 32px #0005,inset 0 1px #ffffff18;
+}
+#preferencesPage .profile-card h3,#preferencesPage .profile-card strong{color:#fff}
+#preferencesPage .profile-card p,#preferencesPage .muted-note{color:#d7e3f6}
+#preferencesPage .preference-form label{color:#e5edff}
+#preferencesPage .preference-form input:not([type=checkbox]),
+#preferencesPage .preference-form select,
+#preferencesPage input:not([type=checkbox]),
+#preferencesPage select:not(.sd-select-bridge){
+  border:1px solid #91addd;border-radius:10px;
+  background:var(--sd-dictionary-control);color:#fff;
+  box-shadow:inset 0 1px 3px #101a2b80;
+}
+#preferencesPage input::placeholder{color:#d1def2}
+#preferencesPage .sd-preference-language-control .sd-language-trigger{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+  box-shadow:0 3px 0 #172642,0 7px 13px #0003;
+}
+#preferencesPage .daily-preferences{
+  border:1px solid #789bd2;border-radius:14px;background:var(--sd-dictionary-panel-raised);
+}
+#preferencesPage .daily-preference{
+  border:1px solid #91addd;border-radius:11px;background:#243f68;color:#f5f8ff;
+}
+#preferencesPage .daily-preference:hover{border-color:#d2e2ff;background:#355b8a}
+#preferencesPage .daily-preference input{accent-color:#c2d8ff}
+#preferencesPage .profile-card button,
+#preferencesPage .profile-actions button{
+  border:1px solid #9bb8e5;border-radius:10px;
+  background:linear-gradient(135deg,#426da3,#51457d);color:#fff;
+  box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+#preferencesPage .profile-card button:hover,#preferencesPage .profile-actions button:hover{
+  border-color:#d2e2ff;filter:brightness(1.1);transform:translateY(-1px);
+}
+#preferencesPage .profile-card .secondary-button,
+#preferencesPage .profile-actions .secondary-button{
+  border-color:#91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+}
+#preferencesPage .profile-card .primary-button,
+#preferencesPage .profile-actions .primary-button{
+  border-color:#c2d8ff;background:linear-gradient(135deg,#426da3,#51457d);color:#fff;
+}
+#preferencesPage .swift-delete-card{
+  border:1px solid #98717f;background:linear-gradient(145deg,#3b3049,#292b43);
+}
+#preferencesPage .profile-card .swift-delete-button,
+#preferencesPage .swift-delete-card .swift-delete-button{
+  border-color:#d29aa8;background:linear-gradient(135deg,#815064,#593c60);color:#fff;
+}
+#preferencesPage :focus-visible,#accountDialog :focus-visible{outline:3px solid #d6e4ff;outline-offset:3px}
+/* Premium page uses the Dictionary Explore section panel and word-tile/button gradients. */
+.sd-premium-page .premium-hero,.sd-premium-page .premium-comparison,
+.sd-premium-page .premium-note{
+  border:1px solid var(--sd-dictionary-border);border-radius:18px;
+  background:var(--sd-dictionary-panel);
+  box-shadow:0 14px 34px #0005,inset 0 1px #ffffff18;
+}
+.sd-premium-page .premium-hero{border-radius:20px}
+.sd-premium-page .premium-hero h1,.sd-premium-page .premium-section-heading,
+.sd-premium-page .premium-feature,.sd-premium-page .premium-value strong{color:#fff}
+.sd-premium-page .premium-eyebrow{color:#d2e2ff}
+.sd-premium-page .premium-lead,.sd-premium-page .premium-section-copy,
+.sd-premium-page .premium-feature small,.sd-premium-page .premium-value,
+.sd-premium-page .premium-note{color:#d7e3f6}
+.sd-premium-page .premium-status{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#f5f8ff;
+}
+.sd-premium-page .premium-comparison-head{
+  border-bottom:1px solid #91addd;background:var(--sd-dictionary-panel-raised);
+}
+.sd-premium-page .premium-comparison-head>div{color:#fff}
+.sd-premium-page .premium-comparison-row+.premium-comparison-row{border-top-color:#ffffff35}
+.sd-premium-page .premium-value.premium-tier{background:linear-gradient(145deg,#355b8a66,#51427466)}
+.sd-premium-page .premium-back{
+  border:1px solid #9bb8e5;background:linear-gradient(135deg,#426da3,#51457d);
+  color:#fff;box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+.sd-premium-page .premium-capacity{border-color:#91addd;background:#355b8a;color:#fff}
+/* Dynamic What's New, About, loading and notifications share the same Dictionary panel language. */
+.swift-auth-loading-card,.swift-about-dialog,body .swift-release-dialog{
+  border:1px solid var(--sd-dictionary-border);background:var(--sd-dictionary-panel);
+  color:#f5f8ff;box-shadow:0 24px 70px #000a,inset 0 1px #ffffff18;
+}
+.swift-about-heading h2,.swift-release-dialog h2{color:#fff}
+.swift-about-copy,.swift-release-dialog p{color:#d7e3f6}
+.swift-about-actions .primary-button,body .swift-release-done{
+  border:1px solid #c2d8ff;background:linear-gradient(135deg,#426da3,#51457d);
+  color:#fff;box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+.swift-about-actions .secondary-button{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+}
+body .swift-release-section{
+  border:1px solid #789bd2;background:var(--sd-dictionary-panel-raised);color:#f5f8ff;
+}
+.swift-auth-spinner{border-color:#91addd;border-top-color:#fff}
+body #swiftDictionaryToast,body #preferenceRefreshToast{
+  border:1px solid #9bb9e8;background:var(--sd-dictionary-panel-raised);
+  color:#fff;box-shadow:0 12px 26px #0007,inset 0 1px #ffffff18;
+}
+body #swiftDictionaryToast[data-kind=success]{border-color:#75c49b;background:linear-gradient(145deg,#285d50,#244b55)}
+body #swiftDictionaryToast[data-kind=warning]{border-color:#d4b36c;background:linear-gradient(145deg,#69522f,#514274)}
+/* Feedback, Terms and Data Sources: standalone page content now uses the same panel hierarchy. */
+body.sd-standalone-page{
+  background:radial-gradient(ellipse at 50% -18%,#304d7d 0%,transparent 48%),#10141c!important;
+}
+.sd-standalone-page header,.sd-standalone-page .top{
+  border-bottom:1px solid #526f9f;background:#111824e8;
+}
+.sd-standalone-page .panel,.sd-standalone-page .notice,
+.sd-standalone-page .status,.sd-standalone-page .premium-status,
+.sd-standalone-page .premium-note,.sd-feedback-page form{
+  border:1px solid var(--sd-dictionary-border);border-radius:16px;
+  background:var(--sd-dictionary-panel);color:#f5f8ff;
+  box-shadow:0 12px 28px #0005,inset 0 1px #ffffff18;
+}
+.sd-standalone-page h1,.sd-standalone-page h2,.sd-standalone-page h3{color:#fff}
+.sd-standalone-page p,.sd-standalone-page li,.sd-standalone-page .license{color:#d7e3f6}
+.sd-standalone-page a{color:#d2e2ff}
+.sd-feedback-page .field label{color:#f0f4ff}
+.sd-feedback-page input,.sd-feedback-page select,.sd-feedback-page textarea{
+  border:1px solid #91addd;border-radius:10px;
+  background:var(--sd-dictionary-control);color:#fff;
+}
+.sd-feedback-page input::placeholder,.sd-feedback-page textarea::placeholder{color:#d1def2}
+.sd-feedback-page .notice,.sd-feedback-page .feedback-select-options{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#f5f8ff;
+}
+.sd-feedback-page .feedback-select-trigger{
+  border:1px solid #91addd;background:var(--sd-dictionary-panel-raised);color:#fff;
+  box-shadow:0 3px 0 #172642,0 7px 13px #0003;
+}
+.sd-feedback-page .feedback-select-option{color:#f5f8ff}
+.sd-feedback-page .feedback-select-option[aria-selected=true]{
+  border-color:#d2e2ff;background:var(--sd-dictionary-tile);color:#fff;
+}
+.sd-feedback-page .actions button,.sd-feedback-page .actions button.secondary{
+  border:1px solid #9bb8e5;border-radius:10px;
+  background:linear-gradient(135deg,#426da3,#51457d);color:#fff;
+  box-shadow:0 4px 0 #172642,0 8px 15px #0004;
+}
+.sd-feedback-page .actions button:hover{border-color:#d2e2ff;filter:brightness(1.1);transform:translateY(-1px)}
+.sd-feedback-page .actions button.secondary{background:var(--sd-dictionary-panel-raised)}
+.sd-legal-page .notice{border-color:#789bd2;background:var(--sd-dictionary-panel-raised)}
+.sd-legal-page .notice h2{color:#fff}.sd-legal-page .notice p{color:#f0f4ff}
+.sd-standalone-page :focus-visible{outline:3px solid #d6e4ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  #preferencesPage .profile-card button,.sd-feedback-page .actions button{transition:none}
+}
