@@ -202,6 +202,29 @@ test("Quiz answer review has no question/status backing strip and uses four dist
   }
   expect(await options.nth(3).evaluate(el => getComputedStyle(el).borderColor)).not.toBe(await options.nth(0).evaluate(el => getComputedStyle(el).borderColor));
 });
+test("Quiz answer cards remain readable without horizontal overflow on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await loadQuizLayout(page);
+  await page.locator("#quizPage").evaluate(root => {
+    const result = document.createElement("section");
+    result.innerHTML = '<article class="quiz-review-question"><div class="quiz-review-question-meta"><span class="quiz-review-question-number">QUESTION 1</span><span class="quiz-review-result-pill is-correct">Correct</span></div><h3>Which character represents one of the twelve divisions of a year in a date?</h3><div class="quiz-review-answer-cards" role="list"><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">A</span><div class="quiz-review-answer-copy"><strong>年</strong><small>Year</small></div></div><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">B</span><div class="quiz-review-answer-copy"><strong>日</strong><small>Day</small></div></div><div class="quiz-review-answer-card" role="listitem"><span class="quiz-review-answer-letter">C</span><div class="quiz-review-answer-copy"><strong>时</strong><small>Hour; time</small></div></div><div class="quiz-review-answer-card is-correct" role="listitem"><span class="quiz-review-answer-letter">D</span><div class="quiz-review-answer-copy"><strong>月</strong><small>Month</small></div><span class="quiz-review-answer-status">✓ Correct</span></div></div></article>';
+    root.append(result);
+  });
+  const metrics = await page.locator(".quiz-review-answer-cards").evaluate(el => ({
+    width: el.getBoundingClientRect().width,
+    scrollWidth: el.scrollWidth,
+    cards: [...el.children].map(card => ({
+      width: card.getBoundingClientRect().width,
+      scrollWidth: card.scrollWidth,
+      statusColumn: card.querySelector(".quiz-review-answer-status") ? getComputedStyle(card.querySelector(".quiz-review-answer-status")).gridColumn : null
+    }))
+  }));
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.width + 1);
+  expect(metrics.cards).toHaveLength(4);
+  for (const card of metrics.cards) expect(card.scrollWidth).toBeLessThanOrEqual(card.width + 1);
+  expect(metrics.cards[3].statusColumn).toBe("2");
+});
+
 test("Quiz introduction guide uses its dedicated prompt and action treatment", async ({ page }) => {
   await loadQuizLayout(page);
   const dialog = page.locator("#learningIntroBackdrop .learning-intro-dialog");
