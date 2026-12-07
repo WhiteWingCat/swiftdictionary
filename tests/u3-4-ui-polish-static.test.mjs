@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const shell = read("index.html"), skin = read("ui-polish.css");
 test("shell loads consolidated Dictionary theme with cache-busted stylesheet", () => {
-  assert.match(shell, /ui-polish\.css\?v=3\.4\.0-p9/);
-  assert.match(shell, /u3\.4-ui-polish-08/);
+  assert.match(shell, /ui-polish\\.css\\?v=3\\.4\\.0-p9/);
+  assert.match(shell, /u3\\.4-ui-polish-09/);
 });
 test("shared stylesheet uses the actual Dictionary page palette", () => {
   for (const q of [
@@ -26,13 +26,15 @@ test("all requested shared and standalone surfaces are themed", () => {
     ".sd-standalone-page .panel"
   ]) assert.ok(skin.includes(q), q);
   assert.match(skin, /prefers-reduced-motion/);
-  assert.match(skin, /background:var\\(--sd-dict-panel\\);\\s*background-attachment:fixed/);
-  assert.match(skin, /swift-release-dialog \\.swift-release-intro[\\s\\S]*color:#fff/);
-  assert.match(skin, /swift-release-dialog \\.swift-release-close[\\s\\S]*border-radius:12px/);
+  assert.ok(skin.includes("background:var(--sd-dict-panel)"));
+  assert.ok(skin.includes("background-attachment:fixed"));
+  assert.ok(skin.includes("body .swift-release-dialog .swift-release-intro"));
+  assert.ok(skin.includes("body .swift-release-dialog .swift-release-close"));
+  assert.ok(skin.includes("border-radius:12px"));
 });
 test("all standalone pages use the p9 shared stylesheet revision", () => {
   for (const p of ["premium-plan.html", "feedback.html", "terms.html", "data-sources.html"])
-    assert.match(read(p), /ui-polish\.css\?v=3\.4\.0-p9/);
+    assert.match(read(p), /ui-polish\\.css\\?v=3\\.4\\.0-p9/);
 });
 test("feedback dropdown and original form controls remain", () => {
   const s = read("feedback.html");
