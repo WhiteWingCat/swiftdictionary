@@ -183,3 +183,32 @@ test("course/date chart aggregation excludes other courses and out-of-range acti
   assert.equal(result.filtered.length,1);
   assert.equal(result.buckets.reduce((sum,b)=>sum+b.count,0),1);
 });
+
+
+test("Practice Insights compares the latest five scored summaries with the previous five",()=>{
+  const rows=Array.from({length:10},(_,i)=>({
+    practice_at:new Date(Date.UTC(2026,11,7-i)).toISOString(),
+    question_count:10,
+    correct_count:i<5?9:6
+  }));
+  const trend=dashboard.comparePracticeTrend(rows);
+  assert.equal(trend.latestAccuracy,90);
+  assert.equal(trend.previousAccuracy,60);
+  assert.equal(trend.delta,30);
+  assert.equal(dashboard.comparePracticeTrend(rows.slice(0,5)).delta,null);
+});
+
+test("Practice topic bars use the latest three records and omit under-sampled topics",()=>{
+  const rows=[
+    {topic_id:"vocabulary",question_count:3,correct_count:1,practice_at:"2026-12-07T00:00:00Z"},
+    {topic_id:"vocabulary",question_count:3,correct_count:2,practice_at:"2026-12-06T00:00:00Z"},
+    {topic_id:"vocabulary",question_count:3,correct_count:3,practice_at:"2026-12-05T00:00:00Z"},
+    {topic_id:"vocabulary",question_count:3,correct_count:0,practice_at:"2026-12-04T00:00:00Z"},
+    {topic_id:"grammar",question_count:2,correct_count:2,practice_at:"2026-12-07T00:00:00Z"}
+  ];
+  const topics=dashboard.aggregatePracticeTopics(rows,id=>id.toUpperCase());
+  assert.equal(topics.length,1);
+  assert.equal(topics[0].label,"VOCABULARY");
+  assert.equal(topics[0].questions,9);
+  assert.equal(topics[0].accuracy,67);
+});
