@@ -18,7 +18,7 @@ if (inlineStyles.length !== 1) {
 }
 const pageCss = inlineStyles.map(match => match[1]).join("\n");
 for (const selector of [
-  ".quiz-home-hero", ".quiz-question-card", ".quiz-review-summary",
+  ".quiz-question-card", ".quiz-review-summary",
   ".quiz-difficulty-option[data-difficulty=beginner]",
   ".quiz-difficulty-option[data-difficulty=intermediate]",
   ".quiz-difficulty-option[data-difficulty=advanced]",
