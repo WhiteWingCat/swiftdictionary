@@ -244,6 +244,26 @@
       host.innerHTML=bars?'<div class="dashboard-mini-bars" role="img" aria-label="'+(isFlash?"Flashcards":"EducationTile")+' accuracy across recent completed sessions">'+bars+'</div>':'<p class="dashboard-chart-empty">No completed sessions match these filters.</p>';
     }
   }
+  function comparePracticeTrend(rows){
+    const sorted=[...(rows||[])].sort((a,b)=>Date.parse(b.practice_at||0)-Date.parse(a.practice_at||0));
+    const accuracy=items=>{const questions=items.reduce((sum,row)=>sum+n(row.question_count),0);return questions?Math.round(items.reduce((sum,row)=>sum+n(row.correct_count),0)/questions*100):null;};
+    const latest=accuracy(sorted.slice(0,5)),previous=accuracy(sorted.slice(5,10));
+    return {latestAccuracy:latest,previousAccuracy:previous,delta:latest!==null&&previous!==null?latest-previous:null};
+  }
+  function aggregatePracticeTopics(rows,labelForTopic=id=>id){
+    const byTopic=new Map();
+    for(const row of rows||[]){
+      if(!row.topic_id)continue;
+      const entries=byTopic.get(row.topic_id)||[];
+      if(entries.length<3)entries.push(row);
+      byTopic.set(row.topic_id,entries);
+    }
+    return [...byTopic.entries()].map(([topicId,entries])=>{
+      const questions=entries.reduce((sum,row)=>sum+n(row.question_count),0);
+      const correct=entries.reduce((sum,row)=>sum+n(row.correct_count),0);
+      return {topicId,label:labelForTopic(topicId),questions,accuracy:questions?Math.round(correct/questions*100):0};
+    }).filter(row=>row.questions>=3).sort((a,b)=>a.accuracy-b.accuracy||b.questions-a.questions).slice(0,6);
+  }
   function renderPracticeTopics(host,practice){
     if(!host)return;
     const rows=(practice?.topicStats||[]).slice(0,6);
@@ -320,7 +340,7 @@
     render();
     onTabChange(window.__swiftDashboardActiveTab||"progress");
   }
-  const api=Object.freeze({render:renderDashboard,onTabChange,achievementRows,maxCorrectStreak,aggregateActivity,renderAnalytics,buildBuckets,COURSES});
+  const api=Object.freeze({render:renderDashboard,onTabChange,achievementRows,maxCorrectStreak,aggregateActivity,renderAnalytics,comparePracticeTrend,aggregatePracticeTopics,buildBuckets,COURSES});
   if(typeof window!=="undefined")window.SwiftDictionaryDashboard=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
 })();
