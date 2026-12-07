@@ -7,7 +7,6 @@ const style = source.match(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/i)?.[1];
 if (!style) throw new Error("Could not read the live Quiz stylesheet from index.html.");
 
 async function loadQuizLayout(page) {
-  await page.setViewportSize({ width: 1280, height: 900 });
   await page.setContent(`
     <style>${style}</style>
     <main class="wrap">
@@ -67,7 +66,8 @@ test("Quiz difficulty navigation remains compact and readable on mobile", async 
     width: el.getBoundingClientRect().width,
     scrollWidth: el.scrollWidth
   }));
-  expect(nav.display).toBe("flex");
+  expect(nav.display).toBe("grid");
+  expect(nav.columns.split(" ").length).toBe(3);
   expect(nav.scrollWidth).toBeLessThanOrEqual(nav.width + 1);
   const tabs = await page.locator(".quiz-difficulty-tab").evaluateAll(items => items.map(el => { const r=el.getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}; }));
   expect(tabs).toHaveLength(3);
