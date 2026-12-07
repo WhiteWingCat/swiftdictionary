@@ -171,10 +171,14 @@
     const chartRows=courses.map(c=>{
       const lessonCount=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code).length;
       const quizCount=quizzes.filter(r=>r.language_code===c.code).length;
-      return {code:c.code,label:courseName(c.code,lang),lessons:lessonCount,quizzes:quizCount};
+      const lessonKnown=data.lessonAvailable!==false&&!(lessonTruncated&&lessonCount===0);
+      const quizKnown=data.quizActivityAvailable!==false&&!(quizTruncated&&quizCount===0);
+      return {code:c.code,label:courseName(c.code,lang),lessons:lessonCount,quizzes:quizCount,
+        lessonKnown,quizKnown,lessonLabel:lessonKnown?(lessonTruncated?"≥":"")+lessonCount:"—",
+        quizLabel:quizKnown?(quizTruncated?"≥":"")+quizCount:"—"};
     });
     const maxCount=Math.max(1,...chartRows.flatMap(row=>[row.lessons,row.quizzes]));
-    const chart='<div class="dashboard-course-completion-chart" role="img" aria-label="Completed Lessons and Quiz activities by course">'+chartRows.map(row=>'<div class="dashboard-course-bar-group"><div class="dashboard-course-bar-title">'+esc(row.label)+'</div><div class="dashboard-course-bar-pair"><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.lessons+'</span><span class="dashboard-course-bar-track"><i class="is-lessons" style="height:'+Math.max(row.lessons?3:0,row.lessons/maxCount*100)+'%"></i></span><small>Lessons</small></div><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.quizzes+'</span><span class="dashboard-course-bar-track"><i class="is-quizzes" style="height:'+Math.max(row.quizzes?3:0,row.quizzes/maxCount*100)+'%"></i></span><small>Quiz</small></div></div></div>').join('')+'</div>';
+    const chart='<div class="dashboard-course-completion-chart" role="img" aria-label="Completed Lessons and Quiz activities by course">'+chartRows.map(row=>'<div class="dashboard-course-bar-group"><div class="dashboard-course-bar-title">'+esc(row.label)+'</div><div class="dashboard-course-bar-pair"><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.lessonLabel+'</span><span class="dashboard-course-bar-track"><i class="is-lessons" style="height:'+(row.lessonKnown?Math.max(row.lessons?3:0,row.lessons/maxCount*100):0)+'%"></i></span><small>Lessons</small></div><div class="dashboard-course-bar-item"><span class="dashboard-course-bar-value">'+row.quizLabel+'</span><span class="dashboard-course-bar-track"><i class="is-quizzes" style="height:'+(row.quizKnown?Math.max(row.quizzes?3:0,row.quizzes/maxCount*100):0)+'%"></i></span><small>Quiz</small></div></div></div>').join('')+'</div>';
     const body=chartRows.map((row,index)=>{
       const c=courses[index],ls=lessons.filter(r=>(r.learning_language||r.learning_language_code)===c.code),qs=quizzes.filter(r=>r.language_code===c.code);
       const latest=[...ls.map(r=>r.completed_at),...qs.map(r=>r.created_at||r.completed_at)].filter(Boolean).sort().pop();
