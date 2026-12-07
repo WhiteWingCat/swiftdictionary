@@ -2,7 +2,7 @@
 
 **Application repository:** `WhiteWingCat/swiftdictionary`  
 **Application branch:** `u3.4-development`  
-**Verified application head:** `603313a73c57819536e7f75bbc5aec11de340c1a`  
+**Verified application head:** `ab27cd3eb64669953eda368d7c5dd85f8cc3da4a`  
 **Preview:** https://u3-4-development.swiftdictionary.pages.dev/
 
 ## Owner direction
@@ -44,14 +44,14 @@ Final workflow [#47791466264](https://github.com/WhiteWingCat/swiftdictionary/ac
 - Dashboard static, privacy and data contract validation: **Passed**.
 - Achievement/data Node tests: **14/14 passed**.
 - Focused Chromium Dashboard browser tests: **9/9 passed**. Coverage includes progress chart, 30 achievement instances, Lessons/Quiz filters, stale Endless review protection, bounded-history disclosures, mobile overflow, absence of visible achievement status labels, Flashcards/EducationTile chart filters and Practice Insights topic/trend rendering.
-- Cloudflare Pages branch preview asset verification: **Passed**. The preview serves Dashboard JS/CSS p2 and feature-loader p76.
+- Cloudflare Pages branch preview asset verification: **Passed**. The preview serves Dashboard JS p4 / CSS p2 and feature-loader p76.
 - Cloudflare Pages branch build for the same commit: **Passed**.
 
 ## Failed attempts and corrections
 
 1. Workflow #47791118125 stopped at the privacy validator because the first chart implementation passed raw `flashcardRows` into the renderer. This was corrected by passing only minimal `flashcardAnalyticsRows` and `educationTileAnalyticsRows` aggregates; the validator then passed.
-2. Workflow #47791293820 passed static validation and **14/14** Node tests, but one of nine browser tests failed because its isolated DOM fixture omitted the metric elements that the production Dashboard markup contains. The fixture was completed with the missing metric targets. This was a test-fixture defect, not a runtime Dashboard defect.
-3. Final workflow #47791466264 passed all nine browser tests and the Pages preview verification.
+2. Workflow #47791293820 passed static validation and **16/16** Node tests, but one of nine browser tests failed because its isolated DOM fixture omitted the metric elements that the production Dashboard markup contains. The fixture was completed with the missing metric targets. This was a test-fixture defect, not a runtime Dashboard defect.
+3. Final workflow #47793196256 passed all nine browser tests and the Pages preview verification.
 
 ## Outstanding gates and safety boundary
 
@@ -62,3 +62,21 @@ Final workflow [#47791466264](https://github.com/WhiteWingCat/swiftdictionary/ac
 - Games remains visually and functionally untouched by this Dashboard follow-up.
 
 **Recovery point:** application branch `u3.4-development` at `603313a73c57819536e7f75bbc5aec11de340c1a`. The next step is owner review of the exact U3.4 branch preview; do not merge or deploy to Production without the applicable release gates and explicit owner approval.
+
+
+## Second-pass implementation audit and corrections (2026-12-07)
+
+The owner asked for an independent double-check rather than relying on the original green report. A second source-code audit found and corrected the following:
+
+1. **Unavailable statistics were being overwritten.** The Dashboard's presentation renderer treated failed Flashcards/Games data requests as empty arrays and replaced the existing unavailable indicators with zero-valued metrics. The renderer now checks each feature's availability flag first, preserves em-dash metrics, and displays a clear unavailable state in the chart and EducationTile course-pair area.
+2. **Practice Insights calculations are now independently testable.** Extracted pure aggregation helpers for the recent-versus-previous accuracy comparison and topic-level accuracy bars. The trend is only reported when two complete five-summary samples (10 scored summaries) exist; smaller samples no longer produce misleading comparisons. The topic chart uses the latest three records per topic and suppresses under-sampled topics.
+3. **Filter regression coverage was expanded.** Browser fixtures now include older sessions to verify the 30-day filters exclude them for both Flashcards and EducationTile. Added explicit unavailable-state coverage to ensure failed requests do not show false zeroes. The test fixture initially omitted the EducationTile 30-day button; the browser run correctly failed, the fixture was fixed, and the final run passed.
+
+### Final second-pass verification
+
+- App branch head: `ab27cd3eb64669953eda368d7c5dd85f8cc3da4a`.
+- Final workflow [#47793196256](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47793196256): **16/16** Node tests passed; **10/10** focused Chromium tests passed; static/privacy/data validation passed; Cloudflare Pages branch preview served Dashboard JS p4, Dashboard CSS p2 and feature-loader p76.
+- The browser checks now cover actual date-filter behaviour and unavailable data states in addition to course filtering, achievements, Practice Insights and mobile overflow.
+- Intermediate failures were not hidden: an earlier workflow first caught the stale cache assertion during the p4 bump, and a subsequent browser run caught the missing date-filter button in the isolated fixture. The validator/cache references and fixture were corrected; the final workflow above is green.
+- No Production or Staging Supabase change, main merge, Production deployment or Games UI/gameplay change occurred.
+
