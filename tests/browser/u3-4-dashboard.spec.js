@@ -134,12 +134,18 @@ test("truncated analytics samples show lower bounds or unavailable, never false 
   await expect(rows.filter({hasText:"简体中文"}).locator("td:nth-child(3)")).toHaveText("—");
 });
 
-test("Dashboard layout remains within the mobile viewport",async({page})=>{
+test("Every Dashboard tab remains within the mobile viewport",async({page})=>{
   await loadDashboard(page,390);
   await page.setViewportSize({width:390,height:844});
-  const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns}));
-  expect(metrics.scroll).toBeLessThanOrEqual(metrics.width);
-  expect(metrics.cards.split(" ").length).toBe(1);
+  for(const tab of ["favourites","progress","achievements","history","analytics"]){
+    await showDashboardTab(page,tab);
+    const metrics=await page.evaluate(()=>({
+      width:innerWidth,scroll:document.documentElement.scrollWidth,
+      cards:getComputedStyle(document.querySelector(".dashboard-achievement-cards")).gridTemplateColumns
+    }));
+    expect(metrics.scroll,tab+" tab horizontal overflow").toBeLessThanOrEqual(metrics.width);
+    if(tab==="achievements")expect(metrics.cards.split(" ").length).toBe(1);
+  }
 });
 
 test("achievement cards omit visible status labels while preserving the achievement filters",async({page})=>{
