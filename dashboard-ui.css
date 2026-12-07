@@ -283,3 +283,41 @@
 }
 
 /* U3.4 Dashboard visual cache revision p5: paired with feature-loader p77. */
+
+
+/* Real mobile Dashboard grid sizing: keep analytics tables inside their own scroller. */
+#profilePage .dashboard-tab-panel{
+  grid-template-columns:minmax(0,1fr);
+  min-width:0;
+}
+#profilePage .dashboard-tab-panel>*{
+  min-width:0;
+  max-width:100%;
+}
+#profilePage .dashboard-analytics-shell,
+#profilePage .dashboard-flashcard-shell,
+#profilePage .dashboard-educationtile-analytics,
+#profilePage .dashboard-practice-shell{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#profilePage .dashboard-analytics-table-wrap{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+}
+#profilePage .dashboard-course-completion-chart{
+  width:100%;
+  min-width:0;
+}
+@media(max-width:650px){
+  #profilePage .dashboard-tab-panel .profile-grid{grid-template-columns:minmax(0,1fr)}
+  #profilePage .dashboard-course-completion-chart{grid-template-columns:minmax(0,1fr)}
+  #profilePage .dashboard-analytics-table{table-layout:fixed}
+  #profilePage .dashboard-analytics-table th,
+  #profilePage .dashboard-analytics-table td{overflow-wrap:anywhere}
+}
+
+/* U3.4 Dashboard visual cache revision p6: mobile grid containment. */
