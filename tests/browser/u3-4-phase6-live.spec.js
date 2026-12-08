@@ -312,10 +312,16 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
           return Object.fromEntries(files.map(file=>[file,entries.filter(entry=>entry.name.includes(file)).map(entry=>({startTime:entry.startTime,responseEnd:entry.responseEnd,duration:entry.duration,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}))]));
         });
         rows.push(cold);
+        // Route timings above intentionally visit Lessons, Quiz and Games.
+        // Return to Dictionary before reloading so the warm sample measures
+        // the same initial route as the cold sample, not the last SPA page.
+        await visit(page,'[data-page="dictionary"]',"#dictionaryPage");
         await page.reload({waitUntil:"domcontentloaded"});
         await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
         await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
         await page.waitForTimeout(1000);
+        await expect(page.locator("#dictionaryPage")).toBeVisible();
+        await expect(page.locator("#flashcardsPage")).toBeHidden();
         const warm=await vitals(page,name+"-"+profile.name+"-warm-"+trial);
         expect(warm.dashboardAssets).toEqual([]);
         const warmRoutes={};
