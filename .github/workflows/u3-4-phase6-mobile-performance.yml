@@ -149,7 +149,7 @@ jobs:
             echo "Production candidate did not retain Games p68"
             exit 1
           fi
-          if ! grep -q 'lessons.js?v=3.2.1-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
+          if ! grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
             echo "Production candidate did not retain Lessons p3"
             exit 1
           fi
@@ -161,7 +161,7 @@ jobs:
               && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-preview-index.html \
               && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/js/core/feature-loader.js?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-loader.js \
               && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-preview-loader.js \
-              && grep -q 'lessons.js?v=3.2.1-p3' /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-preview-loader.js \
               && grep -q 'flashcards.js?v=3.2.1-p57' /tmp/swift-phase6-preview-loader.js \
               && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-mock.js \
               && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-preview-mock.js \
