@@ -26,6 +26,7 @@ on:
       - "supabase/functions/**"
       - "tests/quiz/**"
       - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - ".github/workflows/quiz-db-foundation.yml"
       - "tests/update-2-3-0/**"
       - "tests/update-2-6-0/**"
       - "content/quiz/**"
