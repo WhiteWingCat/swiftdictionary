@@ -1286,3 +1286,9 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Run #47960969065 (run 92) passed actual Pages responsive/performance QA, but its DOM diagnostics showed the warm reload restored the last visited SPA route (Games), while the cold sample measured Dictionary. The warm CLS/DOM/LCP values were therefore not like-for-like and must not be used as Dictionary warm-load metrics.
 - Updated the performance test to navigate back to Dictionary before reload and assert Dictionary is visible / Games hidden before collecting warm vitals. Route timings remain separately captured.
 - Commit: `eaf258c4afe3912523ca3641ccc3cadf4a68974d`. Latest acceptance run must complete both Games and Flashcards suites and produce corrected warm metrics.
+
+
+### Consolidated language-refresh notifications
+
+- The run 92 screenshot exposed two simultaneous fixed-bottom notifications: the new shared toast and the separate language-refresh toast, which covered pagination. Updated `showPreferenceRefreshToast` to reuse `showSwiftDictionaryToast`, removed the duplicate element/CSS and added a regression proving language changes create only the shared toast.
+- Commits: `aff27e409008791efa19567951626c587cbeb4d8`, `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`. Latest Phase 6 run must verify the consolidated mobile notification UI.
