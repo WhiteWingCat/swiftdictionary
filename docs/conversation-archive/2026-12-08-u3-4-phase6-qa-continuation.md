@@ -237,3 +237,6 @@ Relevant commits:
 - `a639c50ef0670c8e4ce8ec285a4d706a5a98f585`: long-task attribution diagnostics.
 
 The latest run triggered by `a639c50ef0670c8e4ce8ec285a4d706a5a98f585` is the current performance-investigation run. The Flashcards regression in run 85 was cancelled when the next branch run superseded it; the next run must complete both EducationTile/Games and Flashcards checks before Phase 6 can close.
+
+
+The follow-up performance artifact also showed the notification toast was visually obscuring pagination despite being non-interactive. The compact-width fix and 320px geometry assertion are included in the latest browser run. The final diagnostic payload now additionally records DOM node counts by major app panel, body-level child breakdown, custom language-control/option counts, individual layout-shift source nodes/rectangles and long-task attribution. Latest commit: `2010b6ad92a5815967d53cf0c64565ce23116c77`. This is the current final candidate run to inspect.
