@@ -2,7 +2,6 @@ const {test,expect}=require("@playwright/test");
 const fs=require("node:fs");
 const path=require("node:path");
 const candidate=process.env.SWIFT_PHASE6_CANDIDATE_URL;
-const baseline=process.env.SWIFT_PHASE6_BASELINE_URL;
 const perfCandidate=process.env.SWIFT_PHASE6_PERF_CANDIDATE_URL;
 const perfBaseline=process.env.SWIFT_PHASE6_PERF_BASELINE_URL;
 const out=path.resolve("test-results/u3-4-phase6");
@@ -227,7 +226,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   fs.writeFileSync(path.join(out,"candidate-responsive.json"),JSON.stringify(report,null,2));
 });
 test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
-  test.skip(!perfCandidate||!perfBaseline,"production-build comparison URLs not supplied");
+  test.skip(!perfCandidate||!perfBaseline,"Cloudflare Pages preview and Production URLs not supplied");
   const rows=[];
   expect(new URL(perfCandidate).hostname,"candidate must be the real Cloudflare Pages preview").toBe("u3-4-development.swiftdictionary.pages.dev");
   expect(new URL(perfBaseline).hostname,"baseline must be the real Cloudflare Pages production site").toBe("swiftdictionary.pages.dev");
