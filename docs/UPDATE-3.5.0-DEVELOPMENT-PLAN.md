@@ -3,7 +3,7 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** NOT INITIATED — awaiting owner direction  
+**Phase 2 status:** IN PROGRESS — implementation on u3.5-phase2-dictionary; initial content/UI tranche deployed to branch preview, focused CI passed at c4a81a02c4494f919f6aadf360f7a8b4642d4d96  
 **Implementation status:** Not started  
 **Documentation branch:** `docs/master-development-record`  
 **Next step:** Phase 2 Dictionary implementation, after the owner initiates that phase. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
