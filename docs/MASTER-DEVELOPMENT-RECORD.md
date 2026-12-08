@@ -1190,3 +1190,12 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Follow-up commits: `9e71bed43bd3b4245fc176fdec9a6ae8dc8d1859` (Lessons prompt handling and split performance URLs) and `dfb7219cc035b9966e130470afa48a9d2836061a` (production-built candidate/baseline artifacts).
 - Latest workflow #47957172605 (run 60) was **IN PROGRESS** at this update. No Phase 6 completion claim is made until its final jobs and artifacts are reviewed.
 - Detailed findings: [2026-12-08 Phase 6 QA continuation](conversation-archive/2026-12-08-u3-4-phase6-qa-continuation.md).
+
+
+### Production build mock-loader pruning correction — 2026-12-08
+
+- Phase 6 workflow #47957172605 (run 60) confirmed that both candidate and Phase 0 production builds were created, but the artifact verification found `mock-testing.js` still referenced by the generated HTML.
+- Root cause: the old `build.sh` sed pattern expected a standalone script tag, while the preview loader is emitted within an inline `document.write` string whose closing script tag is escaped. The pattern did not remove that line.
+- Corrected `build.sh` to remove the inline loader source line directly by matching `mock-testing.js`. A focused local check confirmed the line is removed. This is a real Pages production-build hygiene correction consistent with the standing rule that mock tooling must not ship to Production.
+- Fix commit: `f1dbbe462292eb22c68ba6a059a745b47a4ad7b1`. A new Phase 6 run is triggered from this commit; inspect its build verification, browser results and artifacts before closing the phase.
+- The run #60 mobile/performance job failed at the build-artifact verification gate before responsive/performance tests ran. No results from that run are accepted.
