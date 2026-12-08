@@ -133,13 +133,25 @@ jobs:
           (cd /tmp/swift-phase6-candidate-prod && env CF_PAGES=1 CF_PAGES_BRANCH=main \
             SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
             SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_phase6_lab bash build.sh)
+          echo "Production candidate asset markers:"
+          grep -nE 'feature-loader.js|mock-testing.js' /tmp/swift-phase6-candidate-prod/index.html || true
+          grep -nE 'games.js|lessons.js|dashboard.js' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js || true
           if grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod/index.html || [ -f /tmp/swift-phase6-candidate-prod/mock-testing.js ]; then
             echo "Production candidate artifact must exclude mock adapter references and files"
             exit 1
           fi
-          grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-candidate-prod/index.html
-          grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js
-          grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js
+          if ! grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-candidate-prod/index.html; then
+            echo "Production candidate did not retain feature-loader p81"
+            exit 1
+          fi
+          if ! grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
+            echo "Production candidate did not retain Games p68"
+            exit 1
+          fi
+          if ! grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
+            echo "Production candidate did not retain Lessons p3"
+            exit 1
+          fi
           preview=https://u3-4-development.swiftdictionary.pages.dev
           production=https://swiftdictionary.pages.dev
           preview_ready=false
