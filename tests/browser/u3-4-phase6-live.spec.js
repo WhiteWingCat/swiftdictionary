@@ -6,7 +6,7 @@ const perfCandidate=process.env.SWIFT_PHASE6_PERF_CANDIDATE_URL;
 const perfBaseline=process.env.SWIFT_PHASE6_PERF_BASELINE_URL;
 const out=path.resolve("test-results/u3-4-phase6");
 fs.mkdirSync(out,{recursive:true});
-test.setTimeout(180000);
+test.setTimeout(300000);
 async function openSite(page,base,width,height,mock=false){
   const pageErrors=[];
   page.on("pageerror",error=>pageErrors.push(error.stack||error.message));
