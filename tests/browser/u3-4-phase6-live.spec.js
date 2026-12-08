@@ -245,7 +245,7 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
         const coldRoutes={};
         coldRoutes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
         coldRoutes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
-        coldRoutes.games=await visit(page,'[data-page="games"]',"#gamesHub");
+        coldRoutes.games=await visit(page,'[data-page="flashcards']',"#flashcardsPage");
         cold.routeNavigationMs=coldRoutes;
         cold.featureLoadTimings=await page.evaluate(()=>{
           const files=["lessons.js","quiz.js","games.js","flashcards.js","dashboard.js"];
@@ -262,7 +262,7 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
         const warmRoutes={};
         warmRoutes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
         warmRoutes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
-        warmRoutes.games=await visit(page,'[data-page="games"]',"#gamesHub");
+        warmRoutes.games=await visit(page,'[data-page="flashcards']',"#flashcardsPage");
         warm.routeNavigationMs=warmRoutes;
         warm.featureLoadTimings=await page.evaluate(()=>{
           const files=["lessons.js","quiz.js","games.js","flashcards.js","dashboard.js"];
