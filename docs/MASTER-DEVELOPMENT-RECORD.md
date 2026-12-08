@@ -1292,3 +1292,13 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 
 - The run 92 screenshot exposed two simultaneous fixed-bottom notifications: the new shared toast and the separate language-refresh toast, which covered pagination. Updated `showPreferenceRefreshToast` to reuse `showSwiftDictionaryToast`, removed the duplicate element/CSS and added a regression proving language changes create only the shared toast.
 - Commits: `aff27e409008791efa19567951626c587cbeb4d8`, `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`. Latest Phase 6 run must verify the consolidated mobile notification UI.
+
+
+### Final corrected actual Pages responsive/performance pass — run 95
+
+- Run #47962392691 passed the actual Cloudflare responsive/performance job after the warm reload was corrected to measure Dictionary on both cold and warm samples.
+- Candidate LCP medians: mobile 784 ms cold / 764 ms warm; desktop 404 ms cold / 260 ms warm. Production baseline: 572 / 488 / 252 / 236 ms respectively. Candidate CLS session-window medians: ~0.0004 mobile cold/warm and ~0.0081/0.0106 desktop, all below 0.1.
+- Initial transfer is +7.5 KB (~2.4%) and +2 requests; initial DOM +173 nodes. The candidate has 8 custom language controls and zero custom option buttons at initial load. Dashboard assets remain lazy. This is a quantified, documented trade-off for the shared UI and expanded multilingual controls; the page remains sub-1-second LCP with good CLS.
+- Responsive widths, standalone pages, Data Sources wrapping, lazy dropdown behavior, compact notification geometry and consolidated language-refresh toast all passed.
+- Phase 0 baseline confirmed unchanged at `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+- The EducationTile/Games regression passed. The Flashcards timing/transition/mobile suite is the final outstanding acceptance gate and must pass before Phase 6 is marked complete.
