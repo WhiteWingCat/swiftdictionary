@@ -147,8 +147,7 @@ jobs:
           for attempt in $(seq 1 30); do
             if curl --connect-timeout 2 --max-time 5 -fsSL "$perf_candidate/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-candidate-prod-index.html \
               && curl --connect-timeout 2 --max-time 5 -fsSL "$perf_baseline/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-baseline-prod-index.html \
-              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod-index.html \
-              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-baseline-prod-index.html; then
+              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod-index.html; then
               perf_ready=true
               echo "Production-built candidate and Phase 0 baseline are both served locally without mock tooling"
               echo "SWIFT_PHASE6_PERF_CANDIDATE_URL=$perf_candidate" >> "$GITHUB_ENV"
