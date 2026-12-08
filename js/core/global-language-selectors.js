@@ -57,6 +57,9 @@
   function openControl(control, direction = 1) {
     if (!control || control.trigger.disabled) return;
     closeAll(control);
+    // Build option buttons only when a selector is first opened. Keeping all
+    // hidden options out of the initial DOM reduces startup nodes and work.
+    if (!control.listbox.childElementCount) renderOptions(control);
     control.listbox.hidden = false;
     control.wrapper.classList.add("is-open");
     control.trigger.setAttribute("aria-expanded", "true");
@@ -122,7 +125,7 @@
     control.value.textContent = control.select.value === "all" && control.select.dataset.placeholder ? control.select.dataset.placeholder : (selected?.textContent?.trim() || "Select");
     control.trigger.disabled = control.select.disabled || control.select.options.length === 0;
     control.trigger.setAttribute("aria-label", control.label);
-    renderOptions(control);
+    if (control.listbox.childElementCount) renderOptions(control);
   }
 
   function enhance(select) {
