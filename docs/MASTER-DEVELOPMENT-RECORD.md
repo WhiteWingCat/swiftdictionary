@@ -1269,3 +1269,10 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 
 - Latest Phase 6 diagnostics additionally include panel-level DOM counts, body-child breakdown, custom selector/option counts, layout-shift source nodes and long-task attribution. This will identify the remaining warm CLS and initial DOM delta rather than relying on aggregate numbers alone. Commit: `2010b6ad92a5815967d53cf0c64565ce23116c77`.
 - The mobile toast is now constrained to its intrinsic text width and tested at 320px to remain compact and within the viewport.
+
+
+### Lazy selector cross-phase test update
+
+- Phase 3 run #47961194029 passed Lessons runtime/content contracts and actual Pages asset checks, but one focused browser test still expected Lesson topic option buttons to exist while the dropdown was closed. Updated it to open the selector, inspect the options/gradient, then close with Escape. This aligns the test with the intentional lazy-render behavior; no UI behavior was reverted.
+- Commit: `695cc0a5bb09b4b6a094f6e137c8e8239755154f`. Phase 3 rerun pending.
+- Phase 3/4 build guards were also updated to feature-loader p81 and global language selector p3.
