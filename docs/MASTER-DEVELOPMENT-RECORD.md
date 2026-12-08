@@ -18,7 +18,7 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED; Phase 0 read-only audit and Phase 1 requirements/data-contract design are COMPLETE. The Phase 1 archive records the owner's direction to mark AI-assisted linguistic content approved for live-site community review without falsely claiming human review. Dictionary catalogue expansion has now begun in Phase 2 on u3.5-phase2-dictionary; current progress is recorded below. U3.5 application implementation has NOT started; no feature branch, application changes, Staging/Production data writes or Supabase migrations were made.
+**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED; Phase 0 read-only audit and Phase 1 requirements/data-contract design are COMPLETE. The Phase 1 archive records the owner's direction to mark AI-assisted linguistic content approved for live-site community review without falsely claiming human review. Dictionary catalogue expansion has now begun in Phase 2 on u3.5-phase2-dictionary; current progress is recorded below. U3.5 Phase 2 Dictionary implementation is IN PROGRESS on u3.5-phase2-dictionary (latest head 97407cfd84db20610a688d7321508d7a2b461ec8); 129 net new characters and on-demand translated detail enrichment are in the branch preview. No Supabase migrations, Staging/Production data writes, main merge or Production deployment occurred.
 
 
 
@@ -36,6 +36,20 @@
 - A stale Workers Builds check for the retired swiftdictionary-testing service appeared on an earlier branch commit; it is not the Cloudflare Pages preview and is not treated as Production.
 
 Detailed archive: conversation-archive/2026-12-08-u3-5-phase2-implementation-progress.md.
+
+## 2026-12-08 — U3.5 Phase 2 expansion and lazy-enrichment progress
+
+- Expanded the Phase 0 baseline of 725 Chinese characters by 129 unique records (current catalogue 854), exceeding the Phase 1 target of 109 net new records.
+- Structured enrichment now covers 129 characters with 258 Common Contexts and 387 Related Words, all with English, Chinese and Malay translations and owner-approved live-review metadata.
+- Split the detail enrichment into data/chinese-dictionary-u3-5-details.js. Character records and reading overrides load with the Chinese Dictionary course; the 275,397-byte raw detail dataset and 1,989-byte stylesheet are loaded only when a Chinese character detail panel opens. The initial HTML shell is +1,252 raw bytes compared with main; do not interpret source-byte estimates as compressed network measurements.
+- Added explicit reading/sense overrides for ten legacy slash-reading records. Seven have separate reading senses; three (期, 玩, 远) expose only the common verified reading while preserving original source phonetics and documenting excluded alternatives.
+- The lazy-loading browser test verifies the detail data and CSS are not requested before opening a character, then are fetched on first open. Focused workflow #47983589283 passed on the branch state before the final docs-only commit; the current branch head also has a subsequent focused workflow pass recorded below.
+- Latest verified feature branch head: 97407cfd84db20610a688d7321508d7a2b461ec8. Cloudflare Pages deployed successfully to https://u3-5-phase2-dictionary.swiftdictionary.pages.dev. This remains a branch preview, not Production.
+- The old Workers Builds check for swiftdictionary-testing failed; it belongs to the retired Workers Builds/old testing project and is not the Cloudflare Pages deployment. Cloudflare Pages check passed.
+- No Supabase migrations/schema/RLS/RPC changes, Production/Staging data writes, main merge or Production deployment occurred.
+- Still outstanding: manual visual inspection of the deployed preview on desktop/mobile; provenance audit for the original 206 base entries; final licensing verification; translation and pinyin regression across all supported course pairs; any remaining gaps in legacy catalogue enrichment. Phase 2 remains IN PROGRESS.
+
+Detailed archive: conversation-archive/2026-12-08-u3-5-phase2-expansion-and-lazy-enrichment.md.
 
 ## 2026-12-08 — U3.5 Phase 1 requirements and data-contract decisions
 
