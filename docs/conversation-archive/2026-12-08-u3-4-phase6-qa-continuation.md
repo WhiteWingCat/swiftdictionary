@@ -186,3 +186,33 @@ A rendered mobile test showed that Quiz can present its own `learningIntroBackdr
 Updated the shared Phase 6 `visit` helper to dismiss the app-owned first-use introduction after **any** route when it is visible, then assert the overlay is hidden before continuing. This is test setup only; the user-facing first-use introduction remains unchanged. Commit: `f15e98a22616b459863047a8ecb72f89aa8584ef`.
 
 The local-source run #47957633474 confirmed the focused regressions again: EducationTile/Games **13/13 passed** and Flashcards timing/transition/mobile **5/5 passed**. Its responsive audit exposed the Quiz prompt interception, and its local performance comparison is diagnostic only because it predates the actual Cloudflare-hosted measurement path. Run #47958796623 is the first actual Pages run; its final screenshot/performance artifacts must be inspected. The next workflow triggered by the prompt-helper correction is the current acceptance run.
+
+
+## Actual Pages performance findings and measured optimizations
+
+The actual Cloudflare run #47959009752 (run 78) produced the first valid hosted performance comparison (its responsive test failed on the standalone Data Sources page, but the performance test passed). Three cold/warm trials per profile gave these median differences, candidate preview versus Production:
+
+- Transfer: approximately **+2.0–2.4%** (about 7.5 KB); requests: **+2**.
+- Initial DOM: **+231 nodes** (1,242 vs 1,011).
+- Mobile cold LCP: 588 ms → 796 ms; mobile warm: 492 ms → 764 ms.
+- Desktop cold LCP: 296 ms → 356 ms; desktop warm: 340 ms → 420 ms.
+- Dashboard assets remained absent from the initial Dictionary path.
+- The two extra initial resources were `ui-polish.css` and `js/core/global-language-selectors.js`. The latter was rendering every hidden option button for all selectors on initial load, accounting for most of the additional DOM nodes.
+
+To reduce that cost without reverting the requested custom website dropdowns:
+- `global-language-selectors.js` now creates option buttons only when a selector is first opened. The listbox remains empty in the initial DOM; it renders the same options on open and refreshes them after external select changes.
+- Bumped its cache version from p2 to p3.
+- Added a regression that verifies the course listbox starts with zero option buttons, opens with all native options, closes on Escape, and leaves hidden preference options unrendered.
+- The performance observer previously summed every layout-shift entry, which is not the official CLS session-window calculation. It now calculates the maximum session window (1-second gap / 5-second window) and retains the raw total separately.
+
+A real mobile overflow was also found: `data-sources.html` had a 462px document width at a 390px viewport, caused by long source hashes inside inline `code` elements. Added `overflow-wrap:anywhere` and `word-break:break-word` for code blocks. The Phase 6 workflow now triggers on standalone-page changes as well, and superseded future branch runs share one concurrency group.
+
+Follow-up commits:
+- `6172cf0637ffb3fe4cdbde57c5370f45bdd3de88`: lazy-render custom selector option DOM.
+- `eb15760802882b2283e2959f1c003864147ca69f`: bump selector script cache to p3.
+- `fc6f2920743a9e6ea27294149487ebb1cda7e0bb`: test lazy selector rendering/accessibility.
+- `57804d0849d76be39ccefebca605365baad909e3`: calculate session-window CLS.
+- `940f55065808dd4893a440e9d46072aee3887a94`: prevent long code/hash overflow on Data Sources page.
+- `473c4ed7534dd57974d6d16063105732bf644222`: include standalone pages in Phase 6 triggers and group runs by branch.
+
+Run #47959717172 (run 83) was triggered with the selector optimization and was in progress at archive update. The latest run triggered by `473c4ed7534dd57974d6d16063105732bf644222` includes the overflow fix, lazy selector regression and corrected CLS calculation; inspect its final screenshots and metrics before Phase 6 closure.
