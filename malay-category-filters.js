@@ -95,8 +95,10 @@
   const topicItems = [{id:"all",label:"Semua topik"},...groups];
   const topic = makeRow("malayTopicRow","Topik","malayCategory",topicItems);
   const parts = makeRow("malayPartRow","Golongan kata","malayPart",wordClasses);
-  panel.insertBefore(topic.row,anchor.nextSibling);
-  panel.insertBefore(parts.row,topic.row.nextSibling);
+  // The filter source rows now live inside the hidden legacy-source wrapper.
+  // Insert beside the Chinese row rather than assuming they are direct panel children.
+  anchor.parentNode.insertBefore(topic.row,anchor.nextSibling);
+  topic.row.parentNode.insertBefore(parts.row,topic.row.nextSibling);
 
   function updateButtons() {
     topic.buttons.forEach(button => {
@@ -110,6 +112,7 @@
       button.setAttribute("aria-pressed",String(active));
     });
   }
+  window.SWIFT_MALAY_DICTIONARY_FILTERS.reset = function(){activeTopic="all";activePart="all";currentPage=1;updateButtons();render();};
   function updateVisibility() {
     const isMalay = course === "ms";
     categoryRow.hidden = course === "zh" || isMalay;

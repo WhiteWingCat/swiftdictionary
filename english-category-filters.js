@@ -70,6 +70,7 @@
     row.hidden = course !== "en";
     originalRender();
   };
+  window.SWIFT_ENGLISH_CATEGORY_FILTERS = Object.freeze({reset(){activeTopic="all";currentPage=1;updateButtons();render();}});
   window.addEventListener("swiftdictionary:course-changed", resetForCourse);
   render();
   window.SWIFT_ENGLISH_CATEGORY_FILTERS_READY = true;

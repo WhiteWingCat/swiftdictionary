@@ -289,17 +289,17 @@ if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage
 }
 if (!html.includes('requestFeatureForPage("lessons","lessons"') || !html.includes("window.SwiftDictionaryLessons?.initialise?.()")
     || !dailyScript.includes('dailyUi("New activity","新活动")')
-    || !dailyScript.includes("const allowanceTone=remaining<=0")
-    || !dailyScript.includes("const allowancePercent=")
+    || !dailyScript.includes('data-allowance-display="numeric-only"')
+    || !dailyScript.includes('const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today"')
     || !dailyScript.includes("daily-activity-allowance")
     || !lessonsCss.includes(".daily-activity-allowance{")
-    || !lessonsCss.includes(".daily-activity-tabs{display:grid!important;")
+    || !lessonsCss.includes(".daily-activity-tabs{display:flex;")
     || !lessonsCss.includes(".daily-activity-tab.active{")) {
-  throw new Error("Update 2.3.1 category layout, title-side allowance indicator, neutral card status, or account-switch lesson refresh is missing.");
+  throw new Error("Daily activity tabs, numeric-only allowance readout, or shared lesson initialization contract is missing.");
 }
 if (!html.includes(".daily-activity-backdrop{background:transparent}")
     || !html.includes(".daily-activity-modal{width:min(580px,92vw);min-width:0;max-width:760px;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:clamp(20px,3vw,34px);border:0;")
-    || !html.includes(".definition-sense-text { margin:4px 0 0; line-height:1.65; color:var(--text); }")
+    || !html.includes(".definition-sense-text{ margin:4px 0 0; line-height:1.65; color:var(--text); }")
     || !html.includes(".daily-discovery-modal .modal-content .definition{display:block;color:var(--text)}")
     || !dailyScript.includes("function renderDailyStatus()")
     || !dailyScript.includes('await supabaseClient.rpc("abandon_daily_activity_session",{p_session_id:session.id})')
@@ -431,10 +431,15 @@ if (!dailyScript.includes('from("lesson_practice_results")') || !dailyScript.inc
 for (const fragment of [
   'rpc("get_my_lesson_practice_attempts"',
   'getElementById("practiceAccuracy").textContent',
-  'getElementById("practiceTopicsDue").textContent',
-  'getElementById("practiceSummaries").textContent'
+  'getElementById("practiceSummaries").textContent',
+  'getElementById("practiceRetries").textContent',
+  'id="dashboardPracticeTrend"',
+  'id="dashboardPracticeTopicChart"'
 ]) {
-  if (!html.includes(fragment)) throw new Error(`Profile practice insights check failed: missing ${fragment}`);
+  if (!html.includes(fragment)) throw new Error(`Dashboard practice insights check failed: missing ${fragment}`);
+}
+if (html.includes('id="practiceTopicsDue"')) {
+  throw new Error("The retired practiceTopicsDue placeholder must not return to the Dashboard.");
 }
 if (html.includes('data-page="daily-learning"')) {
   throw new Error("Daily Learning must not be a separate top-level navigation destination.");
@@ -442,13 +447,13 @@ if (html.includes('data-page="daily-learning"')) {
 const lessonsShellStart = html.indexOf('<section id="lessonsPage"');
 const dailySectionStart = html.indexOf('<section id="dailyLearningPage"');
 const permanentPanelStart = html.indexOf('<section id="permanentLessonsPanel"');
-const permanentPanelEnd = html.indexOf('\n      </section>\n    </section>\n    <section id="lessonDetailPage"', permanentPanelStart);
+const lessonDetailStart = html.indexOf('<section id="lessonDetailPage"');
 const difficultyNavStart = html.indexOf('<div class="difficulty-tabs"', permanentPanelStart);
-if (lessonsShellStart < 0 || dailySectionStart < lessonsShellStart || permanentPanelStart <= dailySectionStart || difficultyNavStart < permanentPanelStart || difficultyNavStart >= permanentPanelEnd) {
-  throw new Error("Daily Learning must appear before Permanent Lessons, which must contain the difficulty navigation, inside Lessons.");
+if (lessonsShellStart < 0 || dailySectionStart < lessonsShellStart || permanentPanelStart <= dailySectionStart || lessonDetailStart <= permanentPanelStart || difficultyNavStart < permanentPanelStart || difficultyNavStart >= lessonDetailStart) {
+  throw new Error("Daily Learning must precede Permanent Lessons and its difficulty navigation must remain inside the Lessons shell.");
 }
-for (const fragment of ['id="dailyLearningPage"','data-daily-pref=','Your Dashboard','id="dashboardAvatar"','Favorite words','id="favoriteEnglishGrid"','id="favoriteChineseGrid"','id="preferencesPage"','id="accountDeletionCard"','Learning history','id="dashboardAllowanceBars"','id="practiceChart"','id="practiceReviewTopics"','id="activeLanguagesList"']) {
-  if (!html.includes(fragment)) throw new Error(`Update 2.3.1 dashboard/navigation check failed: missing ${fragment}`);
+for (const fragment of ['id="dailyLearningPage"','data-daily-pref=','Your Dashboard','id="dashboardAvatar"','Favorite words','id="favoriteEnglishGrid"','id="favoriteChineseGrid"','id="preferencesPage"','id="accountDeletionCard"','Learning history','id="dashboardAllowanceBars"','id="dashboardPracticeTrend"','id="dashboardPracticeTopicChart"','id="practiceQuizWrongAnswers"','id="globalCourseControls"','id="courseSelect"','id="translationSelect"']) {
+  if (!html.includes(fragment)) throw new Error(`U3.4 Dashboard/navigation contract failed: missing ${fragment}`);
 }
 for (const fragment of [
   "function savedKey(targetCourse,word)",
@@ -483,9 +488,9 @@ if (dailyScript.includes('.from("daily_activity_sessions").insert(')
 if (!dailyScript.includes("const disabled = !!disabledReason || (exhausted && !alreadyCompleted);")
     || !dailyScript.includes("const completedRows = (snapshot.completedToday || [])")
     || !dailyScript.includes("renderCard(item,null,true)")
-    || !dailyScript.includes("role=\"tablist\"")
+    || !dailyScript.includes('role=\"group\"')
     || !dailyScript.includes("daily-activity-cards")
-    || !dailyScript.includes('columns===3?" premium":" free"')
+    || !dailyScript.includes('const cardsLayoutClass="single-column"')
     || !dailyScript.includes("daily-activity-allowance-top")
     || dailyScript.includes("Your allowance resets at midnight")
     || dailyScript.includes("Today’s activity is complete")
@@ -506,7 +511,17 @@ if (!lessonAllowanceSource.includes("allowanceRemaining<=0")
 const mockElements = {
   dailyLearningPage: {},
   dailyLearningStatus: { textContent: "" },
-  dailyActivityGrid: { innerHTML: "", querySelectorAll: () => [] }
+  dailyActivityGrid: {
+    innerHTML: "",
+    dataset: {},
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener() {},
+    contains: () => true,
+    insertAdjacentHTML(position,markup) {
+      this.innerHTML = position === "afterbegin" ? markup + this.innerHTML : this.innerHTML + markup;
+    }
+  }
 };
 const mockData = {
   user_preferences: {
@@ -624,6 +639,9 @@ mockData.daily_activity_sessions = curated.topics.map(item => item.id).map(conte
   user_id:"test-user",activity_type:"daily_topic",language_code:"en",content_id,topic_id:"test-topic",
   correct_count:null,question_count:null,completed_at:"2026-11-09T08:00:00.000Z",status:"completed"
 }));
+// Start the second fixture render from a clean mock DOM, matching a fresh
+// Daily Learning panel after its server-backed content state changes.
+mockElements.dailyActivityGrid.innerHTML = "";
 await runtimeWindow.SwiftDictionaryDailyLearning.initialise();
 const topicCard = mockElements.dailyActivityGrid.innerHTML
   .split('data-activity-card="daily_topic"')[1]?.split('data-activity-card="daily_application"')[0] || "";

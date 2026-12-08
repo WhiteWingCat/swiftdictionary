@@ -1,25 +1,28 @@
 {
-  "currentVersion": "3.3.0",
-  "title": "SwiftDictionary Update 3.3.0",
-  "releasedAt": "2026-12-04",
-  "intro": "Update 3.3.0 introduces EducationTile and a unified Games experience, with refined Flashcards recall, dashboard insights and smoother transitions.",
+  "currentVersion": "3.4.0",
+  "title": "SwiftDictionary Update 3.4.0",
+  "releasedAt": "2026-12-08",
+  "intro": "Update 3.4.0 brings a unified multilingual experience, clearer Lessons and Quiz flows, richer Dashboard progress and achievements, and a more consistent Games experience.",
   "sections": {
     "added": [
-      "EducationTile: a new nine-tile learning game with question types covering Questions, True/False, Letters and Blanks, plus Beginner, Intermediate, Advanced and Endless play.",
-      "A unified Games hub brings EducationTile, Flashcards and Recent Games together.",
-      "Dashboard Games analytics summarizes completed sessions, successful rounds, mistakes, answer accuracy, win rate and recent language pairs.",
-      "EducationTile question packs cover English, Chinese and Malay learning/translation combinations; new packs remain pending human review before production publication."
+      "A unified English, Simplified Chinese and Malaysian Standard Malay language-control experience across the Dictionary and learning features.",
+      "Dashboard progress analytics with course-aware history, localized charts and 30 course-specific achievement cards.",
+      "A clearer Quiz challenge selector with Beginner, Intermediate and Advanced difficulty choices.",
+      "Expanded responsive Lessons, Dictionary and Dashboard interfaces, with on-demand loading for Dashboard assets."
     ],
     "changed": [
-      "Flashcards recall now uses one consistent 2,000 ms inter-round interval across supported courses and recall modes.",
-      "Games allowance display shares the existing Flashcards daily allowance ledger.",
-      "Games, Dashboard and Flashcards transitions, prompts and feedback have been refined with consistent dark-purple styling and reduced-motion support."
+      "Lessons and Daily Learning use a more consistent multilingual layout, with clearer activity sections and allowance information.",
+      "Dictionary language selectors and shared website controls use the U3.4 visual system.",
+      "Games and Flashcards retain their existing gameplay while using the shared responsive and notification components."
     ],
     "fixed": [
-      "Corrected EducationTile board/question transitions, answer feedback timing, scrolling and viewport retention.",
-      "Fixed rapid course-switch/game-start loading and zero-usage allowance display.",
-      "Improved Recent Games language-pair metadata and Dashboard analytics consistency."
+      "Corrected mobile Data Sources horizontal overflow and responsive notification placement.",
+      "Language dropdown options now render only when opened, reducing unnecessary initial page content.",
+      "Course and translation refresh messages now share one compact notification instead of overlapping.",
+      "Verified EducationTile/Games and Flashcards feedback, transition and mobile behaviour."
     ],
-    "removed": []
+    "removed": [
+      "Removed the duplicate language-refresh notification element and its separate styling."
+    ]
   }
 }

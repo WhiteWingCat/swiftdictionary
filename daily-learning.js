@@ -9,10 +9,10 @@
     "daily_revision_enabled"
   ];
   const activityMeta = {
-    daily_topic: { title: "Daily Topic", titleZh:"每日主题", label: "Learn one focused idea", labelZh:"学习一个重点概念", description: "A short guided explanation with examples.", descriptionZh:"通过简短讲解和例句学习一个重点。" },
-    daily_application: { title: "Daily Application", titleZh:"每日应用", label: "Use what you know", labelZh:"运用所学知识", description: "Apply grammar and vocabulary in practical contexts.", descriptionZh:"在实际语境中运用语法和词汇。" },
-    daily_discovery: { title: "Daily Discovery", titleZh:"每日发现", label: "A word shared worldwide", labelZh:"全球每日共享词汇", description: "One of three less-common English words selected globally each day.", descriptionZh:"这是每天全球统一安排的三个较少见英语词汇之一。" },
-    daily_revision: { title: "Daily Revision", titleZh:"每日复习", label: "Strengthen your memory", labelZh:"巩固记忆", description: "An adaptive review chosen from your learning history.", descriptionZh:"根据你的学习记录安排个性化复习。" }
+    daily_topic: { title: "Daily Topic", titleZh:"每日主题", label: "Learn one focused idea", labelZh:"学习一个重点概念" },
+    daily_application: { title: "Daily Application", titleZh:"每日应用", label: "Use what you know", labelZh:"运用所学知识" },
+    daily_discovery: { title: "Daily Discovery", titleZh:"每日发现", label: "A word shared worldwide", labelZh:"全球每日共享词汇" },
+    daily_revision: { title: "Daily Revision", titleZh:"每日复习", label: "Strengthen your memory", labelZh:"巩固记忆" }
   };
 
   const dailyTopics = [
@@ -374,6 +374,8 @@
 
   let preferences = Object.fromEntries(preferenceKeys.map(key => [key, true]));
   let selectedDailyTab = "daily_topic";
+  // Keep disclosure state across language/allowance refreshes without rebuilding the tab controls.
+  let dailyTabsCollapsed = true;
   let snapshot = { timezone:"UTC", day:"", plan:"free", limits:{}, completed:{}, completedToday:[], openSessions:[], dailyResults:[], content:{} };
   let readerState = null;
   let readerStateUserId = null;
@@ -612,8 +614,6 @@
     const labels = {
       dailyLearningEyebrow: zh ? "每日练习" : "DAILY PRACTICE",
       dailyLearningHeading: zh ? "每日学习" : "Daily Learning",
-      dailyLearningIntro: zh ? "通过个性化活动和全球共享的每日词汇，建立持续学习的习惯。" : "Build consistency with personalised activities and a shared daily dictionary word for everyone.",
-      dailyLearningAllowanceNote: zh ? "每种活动在英语、简体中文和马来语课程之间共用每日额度。在任一课程中完成活动，都会扣除该活动当天的共用额度。切换课程不会重置额度；已完成的内容仍可免费复习。额度会在你的额度时区午夜重置。" : "Each activity has one daily allowance shared across English, Simplified Chinese and Malay. Completing an activity in any course uses that activity’s shared allowance. Switching courses does not reset it; completed content remains available to review. Allowances reset at midnight in your allowance timezone.",
       dailyPreferencesLegend: zh ? "我的每日活动" : "My daily activities",
       dailyPreferencesHeading: zh ? "我的每日活动" : "My daily activities"
     };
@@ -1015,9 +1015,6 @@
         : !availableForPlan
           ? dailyUi("This activity is not available for your current plan.","当前方案暂不提供此活动。")
           : "";
-    const panelDescription = type === "daily_discovery" && isChineseLearningCourse()
-      ? dailyUi("Explore useful Chinese characters, their readings and examples.","认识常用汉字、读音和语境例句。")
-      : dailyUi(meta.description,meta.descriptionZh);
     const contentByKey = new Map();
     const renderCard = (content,discoveryIndex=null,reviewOnly=false,reviewRow=null) => {
       const replayOnly = reviewOnly || content.__freeReplay === true;
@@ -1038,7 +1035,7 @@
       const reason = type === "daily_revision" ? '<p class="daily-activity-meta"><span class="daily-activity-tag">' + esc(translationLanguage === "zh" ? "根据你的学习记录选择" : reasonText) + "</span></p>" : "";
       const discoveryDefinition=dailyLocalizedText(translationLanguage==="ms"?(content.definitionMs||content.definition):translationLanguage==="zh"?(content.definitionZh||content.definition):(content.definitionEn||content.definition),translationLanguage,meta.description);
       const discoverySupport=dailyDisplaySupport(content.definitionMs||content.definition,discoveryDefinition);
-      const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,isChineseLearningCourse()?meta.descriptionZh:meta.description);
+      const primaryPreview=dailyLocalizedText(content.body||content.description,snapshot.learningLanguage,"");
       const preview = type === "daily_discovery" ? '<p class="daily-card-preview">' + esc(discoveryDefinition) + "</p>" + (discoverySupport ? '<p class="daily-translation-line daily-card-translation">' + esc(discoverySupport) + "</p>" : "") : '<p class="daily-card-preview">' + esc(primaryPreview) + "</p>" + selectedTranslation(content);
       return '<article class="daily-activity-card" data-activity-card="' + type + '"' + (discoveryIndex === null ? "" : ' data-discovery-card="' + (discoveryIndex+1) + '"') + ">"
         + '<div class="daily-activity-card-copy"><div class="daily-activity-meta"><span class="daily-activity-tag">' + esc(statusLabel) + "</span>"
@@ -1103,19 +1100,57 @@
       addHistoricalReplayIfEmpty();
     }
     const tabs = allTypes.map(tabType => {
-      const tabMeta=activityMeta[tabType],active=tabType===type,enabled=preferences[tabType+"_enabled"]!==false;
-      return '<button type="button" role="tab" class="daily-activity-tab' + (active ? " active" : "") + '" id="dailyTab-' + tabType + '" aria-selected="' + active + '" aria-controls="dailyActivityPanel" tabindex="' + (active?"0":"-1") + '" data-daily-tab="' + tabType + '">' + esc(translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title) + (enabled?"":'<span class="daily-tab-paused">' + esc(dailyUi("Paused","已暂停")) + "</span>") + "</button>";
+      const tabMeta=activityMeta[tabType],active=tabType===type,expanded=active&&!dailyTabsCollapsed,enabled=preferences[tabType+"_enabled"]!==false;
+      return '<button type="button" class="daily-activity-tab' + (active ? " active" : "") + '" id="dailyTab-' + tabType + '" aria-expanded="' + expanded + '" aria-controls="dailyActivityPanel" data-daily-tab="' + tabType + '"><span class="daily-activity-tab-label">' + esc(translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title) + (enabled?"":'<span class="daily-tab-paused">' + esc(dailyUi("Paused","已暂停")) + "</span>") + '</span></button>';
     }).join("");
     const panelTitle=translationLanguage==="zh"?meta.titleZh:meta.title;
-    const columns=snapshot.plan==="premium"?3:1;
-    const allowanceRatio=Number.isFinite(Number(remaining))&&Number(limit)>0?Math.max(0,Number(remaining))/Number(limit):0;
-    const allowanceTone=remaining<=0?"exhausted":allowanceRatio<=1/3?"low":allowanceRatio<=2/3?"medium":"healthy";
-    const allowancePercent=Number.isFinite(Number(remaining))&&Number(limit)>0?Math.round(Math.max(0,Number(remaining))/Number(limit)*100):0;
+    const cardsLayoutClass="single-column";
     const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today","今日剩余"):!isEnabled?dailyUi("Paused in preferences","已在偏好设置中暂停"):!currentUser||!supabaseClient?dailyUi("Sign in to view allowance","登录后查看额度"):dailyUi("Not available on this plan","当前方案暂不可用");
     const allowanceValue=isEnabled&&availableForPlan?Math.max(0,remaining)+" / "+limit:"—";
-    const allowanceCount='<aside class="daily-activity-allowance '+(isEnabled&&availableForPlan?allowanceTone:"unavailable")+'" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><div class="daily-activity-allowance-track" aria-hidden="true"><span style="width:'+allowancePercent+'%"></span></div><small>'+esc(allowanceLabel)+'</small></aside>';
-    grid.innerHTML = '<div class="daily-activity-tabs" role="tablist" aria-label="' + esc(dailyUi("Daily activity categories","每日活动类别")) + '">' + tabs + '</div><section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="' + type + '" role="tabpanel" aria-labelledby="dailyTab-' + type + '"><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">' + esc(dailyUi("DAILY ACTIVITY","每日活动")) + '</p><h3>' + esc(panelTitle) + '</h3><p class="daily-activity-heading-note">' + esc(panelDescription) + '</p>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>' + allowanceCount + '</header>' + (isEnabled ? '<div class="daily-activity-cards' + (columns===3?" premium":" free") + '">' + (cards.join("") || '<div class="coming-card"><p>' + esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。")) + "</p></div>") + "</div>" : '<div class="coming-card"><p>' + esc(panelStatus) + "</p></div>") + "</section>";
-    grid.querySelectorAll("[data-daily-tab]").forEach(button => button.addEventListener("click",() => { selectedDailyTab=button.dataset.dailyTab; renderCards(); }));
+    const allowanceCount='<aside class="daily-activity-allowance" data-allowance-display="numeric-only" aria-label="'+esc(allowanceValue+" "+allowanceLabel)+'"><div class="daily-activity-allowance-top"><span class="daily-activity-allowance-label">'+esc(dailyUi("DAILY ALLOWANCE","每日额度"))+'</span><strong>'+esc(allowanceValue)+'</strong></div><small>'+esc(allowanceLabel)+'</small></aside>';
+
+    const tabsContainer=grid.querySelector(".daily-activity-tabs");
+    if(!tabsContainer){
+      grid.insertAdjacentHTML("afterbegin",'<div class="daily-activity-tabs" role="group" aria-label="'+esc(dailyUi("Daily activity sections — select one to expand or collapse","每日活动分区——选择以展开或收起"))+'">'+tabs+'</div>');
+    }else{
+      allTypes.forEach(tabType=>{
+        const button=tabsContainer.querySelector('[data-daily-tab="'+tabType+'"]');
+        if(!button)return;
+        button.querySelectorAll(".daily-activity-tab-indicator,.daily-activity-tab-toggle-icon").forEach(icon=>icon.remove());
+        const active=tabType===type,expanded=active&&!dailyTabsCollapsed,enabled=preferences[tabType+"_enabled"]!==false,tabMeta=activityMeta[tabType];
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-expanded",String(expanded));
+        const label=button.querySelector(".daily-activity-tab-label");
+        if(label){
+          label.textContent=translationLanguage==="zh"?tabMeta.titleZh:tabMeta.title;
+          if(!enabled){
+            const paused=document.createElement("span");
+            paused.className="daily-tab-paused";
+            paused.textContent=dailyUi("Paused","已暂停");
+            label.append(paused);
+          }
+        }
+
+      });
+    }
+    const panelMarkup='<section id="dailyActivityPanel" class="daily-activity-panel" data-activity-theme="'+type+'" aria-labelledby="dailyTab-'+type+'"'+(dailyTabsCollapsed?" hidden":"")+'><header class="daily-activity-heading"><div class="daily-activity-heading-copy"><p class="daily-activity-heading-kicker">'+esc(dailyUi("DAILY ACTIVITY","每日活动"))+'</p><h3>'+esc(panelTitle)+'</h3>'+(panelStatus?'<p class="daily-activity-status">'+esc(panelStatus)+'</p>':"")+'</div>'+allowanceCount+'</header>'+(isEnabled?'<div class="daily-activity-cards '+cardsLayoutClass+'">'+(cards.join("")||'<div class="coming-card"><p>'+esc(dailyUi("No activities are available in this category right now.","此类别目前没有可用活动。"))+"</p></div>")+"</div>":'<div class="coming-card"><p>'+esc(panelStatus)+"</p></div>")+"</section>";
+    const existingPanel=grid.querySelector("#dailyActivityPanel");
+    if(existingPanel)existingPanel.outerHTML=panelMarkup;
+    else grid.insertAdjacentHTML("beforeend",panelMarkup);
+
+    if(!grid.dataset.dailyTabsBound){
+      grid.addEventListener("click",event=>{
+        const button=event.target.closest("[data-daily-tab]");
+        if(!button||!grid.contains(button))return;
+        const nextType=button.dataset.dailyTab;
+        if(nextType===selectedDailyTab)dailyTabsCollapsed=!dailyTabsCollapsed;
+        else{selectedDailyTab=nextType;dailyTabsCollapsed=false;}
+        renderCards();
+        const focusedTab=grid.querySelector('[data-daily-tab="'+nextType+'"]');
+        focusedTab?.focus({preventScroll:true});
+      });
+      grid.dataset.dailyTabsBound="true";
+    }
     grid.querySelectorAll("[data-start-daily]").forEach(button => button.addEventListener("click",() => {
       const entry=contentByKey.get(button.dataset.startDaily+"|"+button.dataset.contentId)||null;
       startDailyActivity(button.dataset.startDaily,button.dataset.discoveryIndex===undefined?0:Number(button.dataset.discoveryIndex),entry?.content||null,button,entry?.session||null);
@@ -1264,9 +1299,11 @@
         html += '<p id="dailyPracticeStatus" role="status" aria-live="polite" class="page-intro"></p>';
       }
     }
-    if (!completed && !isQuiz) html += '<button type="button" class="primary-button" data-complete-daily>' + esc(dailyUi("Mark activity complete","标记活动为已完成")) + '</button>';
-    if (!completed) html += '<button type="button" class="secondary-button" data-abandon-daily>' + esc(dailyUi("Abandon session","放弃本次活动")) + '</button>';
-    if (!completed && isQuiz) html += '<button type="button" class="primary-button" data-complete-daily hidden>' + esc(dailyUi("Complete activity","完成活动")) + '</button>';
+    const footerActions=[];
+    if (!completed && !isQuiz) footerActions.push('<button type="button" class="primary-button" data-complete-daily>' + esc(dailyUi("Mark activity complete","标记活动为已完成")) + '</button>');
+    if (!completed) footerActions.push('<button type="button" class="secondary-button" data-abandon-daily>' + esc(dailyUi("Abandon session","放弃本次活动")) + '</button>');
+    if (!completed && isQuiz) footerActions.push('<button type="button" class="primary-button" data-complete-daily hidden>' + esc(dailyUi("Complete activity","完成活动")) + '</button>');
+    if (footerActions.length) html += '<div class="daily-drawer-footer-actions">' + footerActions.join("") + '</div>';
     if (completed) html += '<p class="page-intro">' + esc(dailyUi("This content is already completed. You can revisit it without using another daily allowance.","此内容已完成。你可以免费重温，不会再次消耗每日额度。")) + '</p>';
     if (isDiscovery) html += '</div>';
     reader.innerHTML = '<article class="modal daily-activity-modal' + (isDiscovery ? ' daily-discovery-modal' : '') + '">' + html + '</article>';

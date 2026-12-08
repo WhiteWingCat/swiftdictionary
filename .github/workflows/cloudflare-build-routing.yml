@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - feature/update-2-6-0-legal-privacy-security
+      - u3.4-development
   pull_request:
     branches:
       - main
+    types: [opened, reopened, ready_for_review, synchronize]
     paths:
+      - "tests/u3-0-1-malay-hotfix.test.cjs"
       - "account-deletion.js"
       - "supabase/functions/delete-account/**"
       - "supabase/migrations/**"

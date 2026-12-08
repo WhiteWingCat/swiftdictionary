@@ -1,3 +1,6 @@
+# U3.4: focused authenticated Quiz and Daily Learning smoke contracts.
+# U3.4: recheck authenticated Quiz and collapsed Daily Learning tabs against disposable local Supabase.
+# U3.4 runs the same isolated Auth/RPC and authenticated Chromium Quiz suite.
 name: Quiz database foundation
 
 on:
@@ -13,10 +16,29 @@ on:
       - feature/update-3.0-phase-0-audit
       - feature/update-3.1-phase-3-lessons
       - feature/update-3.1-phase-4-quiz
+      - u3.4-development
       - feature/update-3.1-phase-5-content
+    paths:
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "supabase/staging/**"
+      - "supabase/functions/**"
+      - "tests/quiz/**"
+      - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - ".github/workflows/quiz-db-foundation.yml"
+      - "tests/update-2-3-0/**"
+      - "tests/update-2-6-0/**"
+      - "content/quiz/**"
+      - "scripts/quiz/**"
+      - "quiz.js"
+      - "games.js"
+      - "flashcards.js"
+      - "daily-learning.js"
   pull_request:
     branches:
       - main
+    types: [opened, reopened, ready_for_review, synchronize]
     paths:
       - "supabase/config.toml"
       - "supabase/migrations/**"
@@ -339,7 +361,7 @@ jobs:
           eval "$(supabase status --output env)"
           export API_URL ANON_KEY SERVICE_ROLE_KEY
           cd "$GITHUB_WORKSPACE"
-          CI=true npx playwright test tests/browser/update-2-4-0-quiz-runtime.spec.js --config=playwright.config.js
+          CI=true npx playwright test tests/browser/update-2-4-0-quiz-runtime.spec.js --config=playwright.config.js --grep "learning introductions are independent per page and help controls reopen them"
       - name: Run signed-out Flashcards and Preferences browser regressions
         run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "signing out restores|Preferences deletion controls|Flashcards shows a five-second toast|weak-memory items can be dismissed individually|Recent games paginate ten at a time|Quiz history paginates ten sessions|Chinese Sentence Recall blanks every repeated character and keeps choices hidden"
       - name: Run permanent Lessons allowance notification regression

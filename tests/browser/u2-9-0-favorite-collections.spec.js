@@ -506,19 +506,22 @@ test("Premium plan opens a dedicated comparison page with all six complete featu
   await page.route("https://*.supabase.co/**", route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const trigger = page.locator("#premiumPlanOpen");
+  // At narrow phone widths the top-bar Premium button is intentionally
+  // moved into the account menu to preserve room for the language selectors.
+  await page.locator("#accountButton").click();
+  const trigger = page.locator("#menuPremiumPlanOpen");
   await expect(trigger).toBeVisible();
   await trigger.click();
   await page.waitForURL(/premium-plan\.html(?:$|\?)/);
   await expect(page.getByRole("heading", { name: "Free vs Premium" })).toBeVisible();
-  const premiumTheme = await page.evaluate(() => ({
-    body: getComputedStyle(document.body).backgroundColor,
-    heroImage: getComputedStyle(document.querySelector(".premium-hero")).backgroundImage,
-    comparisonImage: getComputedStyle(document.querySelector(".premium-comparison")).backgroundImage
+  const premiumSurface = await page.evaluate(() => ({
+    standalonePage: document.body.classList.contains("sd-standalone-page"),
+    premiumPage: document.body.classList.contains("sd-premium-page"),
+    heroRadius: getComputedStyle(document.querySelector(".premium-hero")).borderRadius
   }));
-  expect(premiumTheme.body).toBe("rgb(17, 19, 24)");
-  expect(premiumTheme.heroImage).not.toBe("none");
-  expect(premiumTheme.comparisonImage).not.toBe("none");
+  expect(premiumSurface.standalonePage).toBe(true);
+  expect(premiumSurface.premiumPage).toBe(true);
+  expect(premiumSurface.heroRadius).not.toBe("0px");
   await expect(page.getByRole("table", { name: "Free and Premium plan comparison" })).toBeVisible();
   const rows = page.locator(".premium-comparison-row");
   await expect(rows).toHaveCount(6);

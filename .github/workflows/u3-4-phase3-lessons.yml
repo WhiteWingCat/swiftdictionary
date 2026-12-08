@@ -1,0 +1,113 @@
+# Lessons verification is pinned to the p23 stylesheet across build and preview checks.
+name: SwiftDictionary U3.4 Phase 3 Lessons
+# Keep this workflow path-scoped to the Lessons files and focused acceptance suite.
+# Run the focused acceptance suite against the latest cumulative U3.4 head.
+# Keep temporary diagnostic output out of committed test runs.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "js/core/global-language-selectors.js"
+      - "malay-category-filters.js"
+      - "english-category-filters.js"
+      - "lessons-ui.css"
+      - "daily-learning.js"
+      - "lessons.js"
+      - "js/core/feature-loader.js"
+      - "build.sh"
+      - "tests/browser/u3-4-lessons.spec.js"
+      - "tests/update-2-7-0/check-lessons-ui.mjs"
+      - ".github/workflows/u3-4-phase3-lessons.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-4-phase3-lessons-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check changed source and test syntax
+        run: |
+          node --check js/core/global-language-selectors.js
+          node --check english-category-filters.js
+          node --check malay-category-filters.js
+          node --check daily-learning.js
+          node --check lessons.js
+          node --check tests/browser/u3-4-lessons.spec.js
+          node --check tests/update-2-7-0/check-lessons-ui.mjs
+          bash -n build.sh
+      - name: Validate existing Lessons content and runtime contracts
+        run: |
+          node tests/update-2-7-0/check-lessons-ui.mjs
+          node tests/update-2-7-0/check-chinese-lessons.mjs
+          node --test tests/lesson-typed-content.test.cjs tests/lesson-typing-practice.test.cjs tests/malay-lesson-translation-coverage.test.mjs
+      - name: Exercise the actual Cloudflare preview asset rewrite
+        run: |
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          mkdir -p "$temp_dir/js/core"
+          cp build.sh index.html supabase-config.js "$temp_dir/"
+          cp js/core/feature-loader.js "$temp_dir/js/core/"
+          (
+            cd "$temp_dir"
+            CF_PAGES=1 CF_PAGES_BRANCH=u3.4-development bash build.sh
+            grep -q 'feature-loader.js?v=3.2.1-p81' index.html
+            grep -q 'daily-learning.js?v=3.4.0-p14' js/core/feature-loader.js
+            grep -q 'lessons-ui.css?v=3.4.0-p25' js/core/feature-loader.js
+          )
+      - name: Install focused browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Verify the deployed Cloudflare Pages branch preview and feature assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          deployed=0
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --location --max-time 15 "$preview/?verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
+              if grep -q 'feature-loader.js?v=3.2.1-p81' "$temp_dir/index.html" && grep -q 'global-language-selectors.js?v=3.4.0-p3' "$temp_dir/index.html"; then
+                deployed=1
+                break
+              fi
+            fi
+            echo "Preview not yet serving expected commit assets (attempt $attempt/24)."
+            sleep 10
+          done
+          test "$deployed" -eq 1
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p81" -o "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/js/core/global-language-selectors.js?v=3.4.0-p3" -o "$temp_dir/global-language-selectors.js"
+          grep -q 'function positionListbox(control)' "$temp_dir/global-language-selectors.js"
+          grep -q 'daily-learning.js?v=3.4.0-p14' "$temp_dir/feature-loader.js"
+          grep -q 'lessons-ui.css?v=3.4.0-p25' "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/daily-learning.js?v=3.4.0-p14" -o "$temp_dir/daily-learning.js"
+          curl --fail --silent --show-error --location "$preview/lessons-ui.css?v=3.4.0-p25" -o "$temp_dir/lessons-ui.css"
+          grep -q 'numeric-only' "$temp_dir/daily-learning.js"
+          grep -q 'daily-activity-allowance-track' "$temp_dir/lessons-ui.css"
+          grep -q 'text-shadow:0 2px 3px rgba(0,0,0,.72)' "$temp_dir/lessons-ui.css"
+          grep -q 'grid-template-columns:minmax(0,1fr)' "$temp_dir/lessons-ui.css"
+          echo "Cloudflare Pages branch preview is serving the expected feature-loader, Lessons JS and CSS assets."
+      - name: Run focused Lessons and shared-shell browser regressions
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-4-global-shell.spec.js
+          --config=playwright.config.js --workers=1 --retries=0

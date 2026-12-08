@@ -1,0 +1,88 @@
+name: SwiftDictionary U3.4 Phase 4 Quiz
+on:
+  workflow_dispatch:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "quiz.js"
+      - "quiz-ui.css"
+      - "games.js"
+      - "permanent-lesson-confirmation.js"
+      - "js/core/feature-loader.js"
+      - "build.sh"
+      - "tests/browser/u3-4-quiz-design.spec.js"
+      - "tests/browser/update-2-4-0-quiz-runtime.spec.js"
+      - "scripts/quiz/validate-quiz-frontend.mjs"
+      - "tests/quiz-typing-content.test.cjs"
+      - "tests/quiz-typing-advanced-content.test.cjs"
+      - "tests/quiz-typing-translation-content.test.cjs"
+      - "tests/quiz-typing-integration.test.cjs"
+      - ".github/workflows/u3-4-phase4-quiz.yml"
+permissions:
+  contents: read
+concurrency:
+  group: u3-4-phase4-quiz-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check Quiz source and regression syntax
+        run: |
+          node --check quiz.js
+          node --check tests/browser/u3-4-quiz-design.spec.js
+          node --check tests/browser/update-2-4-0-quiz-runtime.spec.js
+          node --check scripts/quiz/validate-quiz-frontend.mjs
+      - name: Validate Quiz runtime and visual contracts
+        run: |
+          node scripts/quiz/validate-quiz-frontend.mjs
+          node --test tests/quiz-typing-content.test.cjs tests/quiz-typing-advanced-content.test.cjs tests/quiz-typing-translation-content.test.cjs tests/quiz-typing-integration.test.cjs
+      - name: Verify Cloudflare Pages branch preview serves the Quiz redesign
+        shell: bash
+        run: |
+          set -euo pipefail
+          preview="https://u3-4-development.swiftdictionary.pages.dev"
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          deployed=0
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --location --max-time 15 "$preview/?quiz-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
+              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p81' "$temp_dir/index.html" && ! grep -q 'id="quizRefresh"' "$temp_dir/index.html" && ! grep -q 'id="flashcardsHeading"' "$temp_dir/index.html"; then
+                deployed=1
+                break
+              fi
+            fi
+            echo "Quiz preview not yet serving expected revision (attempt $attempt/24)."
+            sleep 10
+          done
+          test "$deployed" -eq 1
+          curl --fail --silent --show-error --location "$preview/quiz.js?v=3.4.0-p7" -o "$temp_dir/quiz.js"
+          curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p4" -o "$temp_dir/quiz-ui.css"
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p81" -o "$temp_dir/feature-loader.js"
+          grep -q 'data-quiz-select' "$temp_dir/quiz.js"
+          grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
+          grep -q '.quiz-difficulty-picker' "$temp_dir/quiz-ui.css"
+          grep -q '.quiz-history-entry' "$temp_dir/quiz-ui.css"
+          grep -q 'quizRenderActiveSession' "$temp_dir/quiz.js"
+          grep -q 'permanent-lesson-confirmation.js?v=2.8.0-r4' "$temp_dir/feature-loader.js"
+          grep -q 'quiz-history-review-button' "$temp_dir/quiz.js"
+          grep -q 'quiz-review-question-meta' "$temp_dir/quiz.js"
+          grep -q 'quiz-review-answer-card' "$temp_dir/quiz.js"
+          grep -q '.quiz-review-answer-card.is-correct' "$temp_dir/quiz-ui.css"
+          grep -q 'gamesPageHeading' <(curl --fail --silent --show-error --location "$preview/games.js?v=3.3.0-p67")
+          echo "Cloudflare Pages branch preview serves the Quiz UI stylesheet/runtime, removed Refresh control, redesigned history/resume surfaces and single Games heading."
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Quiz layout browser checks
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-quiz-design.spec.js --config=playwright.config.js --workers=1 --retries=0

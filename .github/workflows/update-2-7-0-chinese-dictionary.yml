@@ -4,10 +4,29 @@ on:
   push:
     branches:
       - feature/update-2-7-0-chinese-dictionary-lessons
+      - u3.4-phase1-global-shell
+      - u3.4-development
+    paths:
+      - "index.html"
+      - "js/languages/**"
+      - "data/chinese-*.js"
+      - "data/languages/chinese-*.js"
+      - "lessons.js"
+      - "daily-learning.js"
+      - "permanent-lesson-confirmation.js"
+      - "lesson-topic-highlights.js"
+      - "lessons-ui.css"
+      - "supabase/migrations/*chinese*"
+      - "supabase/migrations/*language_aware_lessons*"
+      - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
+      - "tests/update-2-7-0/**"
+      - "tests/update-2-3-0/check-frontend.mjs"
+      - ".github/workflows/update-2-7-0-chinese-dictionary.yml"
+      - "tests/browser/update-2-7-0-chinese-filters.spec.js"
   pull_request:
     branches:
       - main
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
     paths:
       - "index.html"
       - "js/languages/**"
@@ -52,13 +71,17 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install chromium
-      - name: Run full Lessons and Daily Learning browser regression suite
+      # The pre-U3.4 smoke suite asserts retired Lessons/Dashboard markup and interaction
+      # assumptions. U3.4 Phase 3 and Phase 6 have dedicated current-layout browser acceptance.
+      - name: Run legacy Lessons smoke suite outside the U3.4 redesign branch
+        if: github.head_ref != 'u3.4-development' && github.ref != 'refs/heads/u3.4-development'
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --config=playwright.config.js --workers=1 --retries=0
       - name: Run isolated Chinese dictionary browser checks
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-7-0-chinese-filters.spec.js --config=playwright.config.js
-      - name: Run Chinese Lessons bilingual layout browser check
+      - name: Run legacy Chinese Lessons browser check outside the U3.4 redesign branch
+        if: github.head_ref != 'u3.4-development' && github.ref != 'refs/heads/u3.4-development'
         env:
           CI: "true"
         run: npx playwright test tests/browser/update-2-3-0-smoke.spec.js --grep "Chinese Lessons keep English support" --config=playwright.config.js

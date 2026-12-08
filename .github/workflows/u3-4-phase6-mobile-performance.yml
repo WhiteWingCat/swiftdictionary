@@ -1,0 +1,200 @@
+name: SwiftDictionary U3.4 Phase 6 mobile and performance QA
+on:
+  push:
+    branches: [u3.4-development]
+    paths:
+      - "index.html"
+      - "data-sources.html"
+      - "terms.html"
+      - "feedback.html"
+      - "premium-plan.html"
+      - "games.js"
+      - "flashcards.js"
+      - "dashboard.js"
+      - "dashboard-ui.css"
+      - "ui-polish.css"
+      - "build.sh"
+      - "js/core/**"
+      - "tests/browser/u3-4-phase6-live.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
+      - "playwright.live.config.js"
+      - ".github/workflows/u3-4-phase6-mobile-performance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+concurrency:
+  group: u3-4-phase6-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-games-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate test and build syntax
+        run: |
+          node --check games.js
+          node --check flashcards.js
+          node --check tests/browser/u3-3-games-hub.spec.js
+          node --check tests/browser/update-2-5-0-flashcards.spec.js
+          node --check tests/browser/u3-4-phase6-live.spec.js
+          bash -n build.sh
+          bash tests/cloudflare-build-routing.sh
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.blocks = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attrs = dict(attrs)
+                  script_type = attrs.get("type", "").lower()
+                  if "src" not in attrs and script_type in ("", "text/javascript", "application/javascript", "module"):
+                      self.current = []
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.blocks.append("".join(self.current))
+                      self.current = None
+          parser = InlineScripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          Path("/tmp/swift-index-inline.mjs").write_text("\n;\n".join(parser.blocks), encoding="utf-8")
+          print(f"Extracted {len(parser.blocks)} executable inline scripts")
+          PY
+          node --check /tmp/swift-index-inline.mjs
+      - name: Install Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run EducationTile and Games hub regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-3-games-hub.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Run Flashcards timing, transition and mobile regressions
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "five-second answer feedback|Next round manually|five seconds of feedback|Mobile Flashcards Recall|separate five-second feedback"
+  live-mobile-and-performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Verify actual Cloudflare Pages preview and Production baseline
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
+          echo $! >/tmp/swift-phase6-http.pid
+          candidate=http://127.0.0.1:4173
+          ready=false
+          for attempt in $(seq 1 30); do
+            if curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-index.html \
+              && grep -q 'ui-polish.css?v=3.4.0-p9' /tmp/swift-phase6-index.html \
+              && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-index.html \
+              && grep -q 'mock-testing.js?v=2.8.0-r4' /tmp/swift-phase6-index.html \
+              && grep -q 'const dashboardVisible = !!profilePage && !profilePage.hidden' /tmp/swift-phase6-index.html \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/js/core/feature-loader.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-loader.js \
+              && grep -q 'dashboard.js?v=3.4.0-p8' /tmp/swift-phase6-loader.js \
+              && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-loader.js \
+              && grep -q 'flashcards.js?v=3.2.1-p57' /tmp/swift-phase6-loader.js \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/games.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-games.js \
+              && grep -q 'formatRecentTimestamp' /tmp/swift-phase6-games.js \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/mock-testing.js?verify=$GITHUB_SHA" -o /tmp/swift-phase6-mock.js \
+              && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-mock.js; then
+              ready=true
+              echo "Local candidate server serves the exact checked-out commit $GITHUB_SHA (attempt $attempt)"
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then
+            cat /tmp/swift-phase6-http.log || true
+            echo "Local candidate failed exact-revision asset verification"
+            exit 1
+          fi
+          # Verify the candidate's actual production Pages artifact independently
+          # of the preview build used for visual QA.
+          mkdir -p /tmp/swift-phase6-candidate-prod
+          git archive "$GITHUB_SHA" | tar -x -C /tmp/swift-phase6-candidate-prod
+          (cd /tmp/swift-phase6-candidate-prod && env CF_PAGES=1 CF_PAGES_BRANCH=main \
+            SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
+            SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_phase6_lab bash build.sh)
+          echo "Production candidate asset markers:"
+          grep -nE 'feature-loader.js|mock-testing.js' /tmp/swift-phase6-candidate-prod/index.html || true
+          grep -nE 'games.js|lessons.js|dashboard.js' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js || true
+          if grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod/index.html || [ -f /tmp/swift-phase6-candidate-prod/mock-testing.js ]; then
+            echo "Production candidate artifact must exclude mock adapter references and files"
+            exit 1
+          fi
+          if ! grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-candidate-prod/index.html; then
+            echo "Production candidate did not retain feature-loader p81"
+            exit 1
+          fi
+          if ! grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
+            echo "Production candidate did not retain Games p68"
+            exit 1
+          fi
+          grep -q 'global-language-selectors.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/index.html
+          grep -q 'ui-notifications.js?v=3.2.0-p2' /tmp/swift-phase6-candidate-prod/index.html
+          if ! grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
+            echo "Production candidate did not retain Lessons p3"
+            exit 1
+          fi
+          preview=https://u3-4-development.swiftdictionary.pages.dev
+          production=https://swiftdictionary.pages.dev
+          preview_ready=false
+          for attempt in $(seq 1 60); do
+            if curl --connect-timeout 3 --max-time 10 -fsSL "$preview/?phase6-preview=$GITHUB_SHA-$attempt" -o /tmp/swift-phase6-preview-index.html \
+              && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-preview-index.html \
+              && grep -q 'global-language-selectors.js?v=3.4.0-p3' /tmp/swift-phase6-preview-index.html \
+              && grep -q 'ui-notifications.js?v=3.2.0-p2' /tmp/swift-phase6-preview-index.html \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/js/core/feature-loader.js?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'flashcards.js?v=3.2.1-p57' /tmp/swift-phase6-preview-loader.js \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-mock.js \
+              && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-preview-mock.js \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$production/?phase6-baseline=$GITHUB_SHA" -o /tmp/swift-phase6-production-index.html; then
+              preview_ready=true
+              echo "Verified actual Cloudflare Pages preview assets for U3.4 and reachable Production baseline"
+              echo "SWIFT_PHASE6_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              echo "SWIFT_PHASE6_PERF_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              echo "SWIFT_PHASE6_PERF_BASELINE_URL=$production" >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 5
+          done
+          if [ "$preview_ready" != true ]; then
+            echo "The actual Cloudflare Pages preview did not expose the expected current U3.4 assets"
+            exit 1
+          fi
+      - name: Render and inspect responsive mobile/tablet/desktop layouts
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
+      - name: Preserve rendered screenshots and performance measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u3-4-phase6-mobile-performance-${{ github.sha }}
+          path: test-results/
+          if-no-files-found: warn

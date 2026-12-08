@@ -16,13 +16,22 @@
     style.textContent = `
       .lesson-start-confirm-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(5,10,20,.68);backdrop-filter:blur(5px);opacity:0;transition:opacity .18s ease}
       .lesson-start-confirm-backdrop.is-open{opacity:1}
-      .lesson-start-confirm-dialog{width:min(440px,100%);padding:26px;border:1px solid rgba(153,177,215,.28);border-radius:20px;background:linear-gradient(145deg,#202d42,#172235);color:#f4f7ff;box-shadow:0 24px 70px rgba(0,0,0,.48);transform:translateY(8px) scale(.985);transition:transform .18s ease}
+      .lesson-start-confirm-dialog{width:min(440px,100%);padding:26px;border:1px solid #91b5df;border-radius:20px;background:linear-gradient(135deg,#315f94 0%,#294d7e 52%,#142846 100%);color:#f4f8ff;box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.1);transform:translateY(8px) scale(.985);transition:transform .18s ease}
       .lesson-start-confirm-backdrop.is-open .lesson-start-confirm-dialog{transform:translateY(0) scale(1)}
-      .lesson-start-confirm-dialog p{margin:0 0 22px;color:#e6edf8;line-height:1.65}
+      .lesson-start-confirm-dialog p{margin:0 0 22px;color:#e5efff;line-height:1.65}
       .lesson-start-confirm-actions{display:flex;justify-content:flex-end;gap:10px}
-      .lesson-start-confirm-actions button{min-width:104px;min-height:42px;padding:9px 18px;border:1px solid #607493;border-radius:11px;color:#f7f9ff;font:inherit;font-weight:700;cursor:pointer;background:#2c3d57;box-shadow:0 5px 14px rgba(0,0,0,.22)}
-      .lesson-start-confirm-actions button[data-confirm="yes"]{background:#426ba8;border-color:#7196d0}
+      .lesson-start-confirm-actions button{min-width:104px;min-height:42px;padding:9px 18px;border:1px solid #91b5df;border-radius:11px;color:#f7f9ff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#548ec4 0%,#376a9f 52%,#1b365d 100%);box-shadow:0 4px 0 #10233d,0 8px 16px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.16)}
+      .lesson-start-confirm-actions button[data-confirm="yes"]{background:linear-gradient(135deg,#75a9d8 0%,#4775a7 55%,#1b365d 100%);border-color:#d4e5fb}
       .lesson-start-confirm-actions button:focus-visible{outline:3px solid #b5d0ff;outline-offset:3px}
+      .lesson-start-confirm-backdrop.is-quiz{background:radial-gradient(circle at 90% 5%,rgba(180,91,163,.35),transparent 40%),rgba(5,8,22,.82);backdrop-filter:blur(9px)}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-dialog{width:min(520px,100%);padding:clamp(24px,4vw,34px);border-color:#b17fae;border-radius:22px;background:radial-gradient(circle at 95% 0,rgba(220,137,203,.2),transparent 36%),linear-gradient(145deg,#1c385c 0%,#2d3b66 55%,#62365f 100%);box-shadow:0 28px 84px #050714cc,inset 0 1px #ffffff25}
+      .lesson-start-confirm-dialog .lesson-start-confirm-eyebrow{margin:0 0 8px;color:#f0c8e8;font-size:.7rem;font-weight:900;letter-spacing:.16em}
+      .lesson-start-confirm-dialog .lesson-start-confirm-title{margin:0 0 10px;color:#fff;font-size:clamp(1.35rem,3vw,1.75rem);line-height:1.2}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-dialog>p:last-of-type{margin:0 0 24px;color:#e7e1f0;line-height:1.7}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-actions button{min-height:46px;padding:10px 19px;border-color:#8da8c9;border-radius:12px;background:linear-gradient(125deg,#294c73,#3b3f6a 60%,#5b3a63);box-shadow:0 5px 0 #17172c,0 10px 18px #080d1b66}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-actions button[data-confirm="yes"]{border-color:#e4a6d4;background:linear-gradient(120deg,#477eb0,#674b8d 60%,#963f83)}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-actions button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+      .lesson-start-confirm-backdrop.is-quiz .lesson-start-confirm-actions button:focus-visible{outline-color:#f0b7e4}
       @media(prefers-reduced-motion:reduce){.lesson-start-confirm-backdrop,.lesson-start-confirm-dialog{transition:none}}
     `;
     document.head.appendChild(style);
@@ -70,9 +79,15 @@
     approvedButton = button;
     lastFocused = document.activeElement;
     backdrop = document.createElement("div");
-    backdrop.className = "lesson-start-confirm-backdrop";
-    backdrop.innerHTML = '<section class="lesson-start-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="lessonStartConfirmMessage"><p id="lessonStartConfirmMessage"></p><div class="lesson-start-confirm-actions"><button type="button" data-confirm="no">Cancel</button><button type="button" data-confirm="yes">Confirm</button></div></section>';
-    backdrop.querySelector("p").textContent = String(message || "");
+    const quizTheme = labels.theme === "quiz";
+    backdrop.className = "lesson-start-confirm-backdrop" + (quizTheme ? " is-quiz" : "");
+    backdrop.innerHTML = quizTheme
+      ? '<section class="lesson-start-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="lessonStartConfirmTitle" aria-describedby="lessonStartConfirmMessage"><p class="lesson-start-confirm-eyebrow">QUIZ CHECK</p><h2 class="lesson-start-confirm-title" id="lessonStartConfirmTitle"></h2><p id="lessonStartConfirmMessage"></p><div class="lesson-start-confirm-actions"><button type="button" data-confirm="no">Cancel</button><button type="button" data-confirm="yes">Confirm</button></div></section>'
+      : '<section class="lesson-start-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="lessonStartConfirmMessage"><p id="lessonStartConfirmMessage"></p><div class="lesson-start-confirm-actions"><button type="button" data-confirm="no">Cancel</button><button type="button" data-confirm="yes">Confirm</button></div></section>';
+    const messageNode = backdrop.querySelector("#lessonStartConfirmMessage");
+    if (messageNode) messageNode.textContent = String(message || "");
+    const titleNode = backdrop.querySelector("#lessonStartConfirmTitle");
+    if (titleNode) titleNode.textContent = labels.title || "Confirm your Quiz action";
     backdrop.querySelector('[data-confirm="no"]').textContent = labels.cancelLabel || "Cancel";
     backdrop.querySelector('[data-confirm="yes"]').textContent = labels.confirmLabel || "Confirm";
     backdrop.addEventListener("click", event => {

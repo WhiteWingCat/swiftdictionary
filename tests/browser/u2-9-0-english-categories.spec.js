@@ -23,31 +23,41 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://*.supabase.co/**", route => route.abort());
 });
 
+async function chooseDictionaryOption(page,id,label){
+  const trigger=page.locator(`[data-control-for="${id}"] .sd-language-trigger`);
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const listbox=page.locator(`#${id}Options`);
+  await expect(listbox).toBeVisible();
+  await listbox.getByRole("option",{name:label,exact:true}).click();
+  const expected=await page.locator(`#${id}`).evaluate(select=>select.value==="all"&&select.dataset.placeholder?select.dataset.placeholder:select.selectedOptions[0]?.textContent?.trim());
+  await expect(trigger.locator(".sd-language-value")).toHaveText(expected);
+}
+
 test("English topic filters combine with headword search and preserve POS filters", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
-  const topics = page.locator("#englishTopicCategoryRow");
-  await expect(topics).toBeVisible();
-  await expect(topics.locator("button")).toHaveCount(11);
+  const topics = page.locator("#dictionaryTopicSelect");
+  await expect(page.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toBeVisible();
+  await expect.poll(()=>topics.locator("option").count()).toBe(11);
 
   await page.locator("#search").fill("acoustics");
-  await topics.getByRole("button", { name: "Science & Technology" }).click();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Science & Technology");
   await expect(page.locator("#count")).toHaveText("1 word");
   await expect(page.locator(".word-card .word-name")).toHaveText("acoustics");
 
   await page.locator("#search").fill("place beside a road");
   await expect(page.locator("#count")).toHaveText("0 words");
-  await topics.getByRole("button", { name: "All topics" }).click();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","All topics");
   await expect(page.locator("#count")).toHaveText("0 words");
 
   await page.locator("#search").fill("accretion");
-  await topics.getByRole("button", { name: "Science & Technology" }).click();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Science & Technology");
   await expect(page.locator("#count")).toHaveText("1 word");
   await expect(page.locator(".word-card .word-name")).toHaveText("accretion");
 
   await page.locator("#search").fill("");
-  await page.locator("#categoryRow").getByRole("button", { name: "Verbs", exact: true }).click();
+  await chooseDictionaryOption(page,"dictionaryCategorySelect","Verbs");
   const verbCount = Number((await page.locator("#count").textContent()).match(/^\d+/)[0]);
   expect(verbCount).toBeGreaterThan(0);
   expect(verbCount).toBeLessThan(1316);
@@ -93,19 +103,19 @@ test("Simplified Chinese translation switching refreshes an open multi-sense Eng
 test("English topic filters remain separate from Chinese character filters", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
-  await expect(page.locator("#englishTopicCategoryRow")).toBeVisible();
-  await page.locator("#englishTopicCategoryRow").getByRole("button", { name: "Science & Technology", exact: true }).click();
-  await expect(page.locator("#englishTopicCategoryRow").getByRole("button", { name: "Science & Technology", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toBeVisible();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Science & Technology");
+  await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("Science & Technology");
   await page.locator("#courseSelect").selectOption("zh");
-  await expect(page.locator("#englishTopicCategoryRow")).toBeHidden();
-  await expect(page.locator("#chineseCategoryRow")).toBeVisible();
+  await expect(page.locator("#dictionaryTopicSelectWrap")).toBeHidden();
+  await expect(page.locator("#dictionaryCategorySelectLabel")).toHaveText("Character category");
+  await expect(page.locator(".word-card .word-name").first()).toBeVisible({timeout:15000});
   const words = await page.locator(".word-card .word-name").allTextContents();
   expect(words.length).toBeGreaterThan(0);
   expect(words.every(word => [...word].length === 1)).toBeTruthy();
   await page.locator("#courseSelect").selectOption("en");
-  await expect(page.locator("#englishTopicCategoryRow")).toBeVisible();
-  await expect(page.locator("#englishTopicCategoryRow").getByRole("button", { name: "All topics", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-control-for="dictionaryTopicSelect"] .sd-language-trigger')).toBeVisible();
+  await expect(page.locator("#dictionaryTopicSelect")).toHaveValue("all");
 });
 
 test("English topic filters wrap and remain usable on a narrow mobile viewport", async ({ page }) => {
@@ -114,9 +124,9 @@ test("English topic filters wrap and remain usable on a narrow mobile viewport",
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#openDictionaryFilters").click();
 
-  const topicRow = page.locator("#englishTopicCategoryRow");
+  const topicRow = page.locator("#dictionaryTopicSelect");
   await expect(topicRow).toBeVisible();
-  await expect(topicRow.locator("button")).toHaveCount(11);
+  await expect.poll(()=>topicRow.locator("option").count()).toBe(11);
   const panel = page.locator("#dictionaryFiltersPanel");
   const dimensions = await panel.evaluate(node => ({
     clientWidth: node.clientWidth,
@@ -124,7 +134,7 @@ test("English topic filters wrap and remain usable on a narrow mobile viewport",
   }));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 2);
 
-  await topicRow.getByRole("button", { name: "Places", exact: true }).click();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Places");
   const count = Number((await page.locator("#count").textContent()).match(/^\d+/)[0]);
   expect(count).toBeGreaterThan(0);
   expect(count).toBeLessThan(1316);
@@ -175,19 +185,18 @@ test("Premium comparison page fits a narrow mobile viewport without hiding compa
 test("every English topic category returns entries and keeps pagination scoped to the topic", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("en");
-  await page.locator("#openDictionaryFilters").click();
-  const topics = page.locator("#englishTopicCategoryRow");
+  const topics = page.locator("#dictionaryTopicSelect");
   const labels = [
     "Actions", "Everyday Terms", "Activities", "Places", "People & Relationships",
     "Science & Technology", "History & Culture", "Nature & Environment",
     "Education", "Emotions & Descriptions"
   ];
   for (const label of labels) {
-    await topics.getByRole("button", { name: label, exact: true }).click();
+    await chooseDictionaryOption(page,"dictionaryTopicSelect",label);
     const count = Number((await page.locator("#count").textContent()).match(/^\d+/)[0]);
     expect(count, label + " should return entries").toBeGreaterThan(0);
   }
-  await topics.getByRole("button", { name: "Actions", exact: true }).click();
+  await chooseDictionaryOption(page,"dictionaryTopicSelect","Actions");
   await expect(page.locator("#pageStatus")).toHaveText("Page 1 of 5");
   await expect(page.locator("#nextPage")).toBeEnabled();
   await page.locator("#nextPage").click();

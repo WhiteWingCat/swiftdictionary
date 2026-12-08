@@ -218,7 +218,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await page.evaluate(() => {
     window.__swiftDictionaryMock.seedFlashcardData({history:[{
       id:"mock-flashcard-history-a",mode:"word",difficulty:"beginner",status:"completed",
-      started_at:new Date().toISOString(),completed_at:new Date().toISOString(),words_seen:2,correct_count:1,incorrect_count:1,
+      started_at:new Date().toISOString(),completed_at:new Date().toISOString(),learning_language_code:"en",translation_language_code:"zh",words_seen:2,correct_count:1,incorrect_count:1,
       review_items:[{position:1,recall_mode:"word",mode:"word",is_correct:false,prompt:"Choose the matching word",
         card:{word:"hello"},options:[{text:"hello"},{text:"world"}],correct_option_index:0,selected_option_index:1}]
     }]});
@@ -229,7 +229,9 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
         rounds:3,
         mistake_count:1,
         status:"won",
-        completed_at:new Date().toISOString()
+        completed_at:new Date().toISOString(),
+        learning_language_code:"en",
+        translation_language_code:"zh"
       }]
     });
   });
@@ -240,6 +242,7 @@ test("EducationTile remains gated until approved inventory is ready and Recent G
   await expect(educationTileRecentRow).toContainText("EducationTile");
   await expect(flashcardsRecentRow).toContainText("Flashcards");
   console.log("recent-history checkpoint: both rows located");
+  await expect(page.locator(".games-recent-list")).not.toContainText(/\d{4}-\d{2}-\d{2}T\d{2}:/);
   await flashcardsRecentRow.locator("[data-flashcard-review]").click();
   await expect(page.locator(".flash-game-review-modal")).toBeVisible();
   console.log("recent-history checkpoint: flashcard review open");
@@ -788,7 +791,7 @@ test("Dashboard Daily History groups Flashcards and EducationTile under Games wi
   await expect(page.locator("#dashboardEducationTileMistakes")).toHaveText("1");
   await expect(page.locator("#dashboardEducationTileAccuracy")).toHaveText("75%");
   await expect(page.locator("#dashboardEducationTileWinRate")).toHaveText("100%");
-  await expect(page.locator("#dashboardEducationTileSection")).toContainText("Unlike Daily History");
+  await expect(page.locator("#dashboardEducationTileSection")).toContainText("Track successful rounds, accuracy and outcomes across your completed challenges.");
   const weakCard=page.locator("#profilePage .dashboard-flashcard-weak-card");
   const weakButton=page.locator("#profilePage .dashboard-flashcard-review-button");
   await expect(weakCard).toHaveCSS("background-image",/linear-gradient/);

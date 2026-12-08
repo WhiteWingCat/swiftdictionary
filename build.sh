@@ -27,19 +27,22 @@ if [[ -f index.html ]]; then
   sed -i -E 's#(age-gate[.]js)([?]v=[^"]*)?#\1?v=3.1.0-age3#g' index.html
   sed -i -E 's#(release-notes[.]js)([?]v=[^"]*)?#\1?v=3.1.0-r2#g' index.html
   sed -i -E 's#(account-deletion[.]js)([?]v=[^"]*)?#\1?v=2.6.0-r5#g' index.html
-  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p65#g' index.html
+  sed -i -E 's#(feature-loader[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p81#g' index.html
   if [[ -f js/core/feature-loader.js ]]; then
-    sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
+    sed -i -E 's#(dashboard-ui[.]css)([?]v=[^"]*)?#\1?v=3.4.0-p9#g' js/core/feature-loader.js
+    sed -i -E 's#(dashboard[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p8#g' js/core/feature-loader.js
+    sed -i -E 's#(daily-learning[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p14#g' js/core/feature-loader.js
     sed -i -E 's#(flashcards[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p57#g' js/core/feature-loader.js
-    sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p66#g' js/core/feature-loader.js
+    sed -i -E 's#(games[.]js)([?]v=[^"]*)?#\1?v=3.3.0-p68#g' js/core/feature-loader.js
     sed -i -E 's#(favorite-collections[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p3#g' js/core/feature-loader.js
     sed -i -E 's#(quiz-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' js/core/feature-loader.js
-    sed -i -E 's#(quiz[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p4#g' js/core/feature-loader.js
+    sed -i -E 's#(quiz[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p7#g' js/core/feature-loader.js
+    sed -i -E 's#(quiz-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p4#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-typing-practice[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p4#g' js/core/feature-loader.js
-    sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r2#g' js/core/feature-loader.js
-    sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=3.2.1-p1#g' js/core/feature-loader.js
+    sed -i -E 's#(permanent-lesson-confirmation[.]js)([?]v=[^"]*)?#\1?v=2.8.0-r4#g' js/core/feature-loader.js
+    sed -i -E 's#(lessons[.]js)([?]v=[^"]*)?#\1?v=3.4.0-p3#g' js/core/feature-loader.js
     sed -i -E 's#(lesson-topic-highlights[.]js)([?]v=[^"]*)?#\1?v=2.7.0-r7#g' js/core/feature-loader.js
-    sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=3.1.0-p4#g' js/core/feature-loader.js
+    sed -i -E 's#(lessons-ui[.]css)([?]v=[^\"]*)?#\1?v=3.4.0-p25#g' js/core/feature-loader.js
   fi
   sed -i -E 's#(lesson-typed-practices[.]js)([?]v=[^"]*)?#\1?v=3.1.0-p6#g' index.html
   # Lessons-only runtimes are loaded by the on-demand feature loader. Do not
@@ -108,7 +111,9 @@ rm -rf ops content/educationtile
 # in Git, but do not publish them as part of the live website.
 if [[ "$branch" == "main" ]]; then
   # The mock adapter is used by local/preview regression tests only.
-  sed -i -E '/<script src="mock-testing[.]js([?][^"]*)?"><\/script>/d' index.html
+  # The preview loader is emitted from an inline document.write string,
+  # so match the source line directly instead of a literal script-tag pattern.
+  sed -i '/mock-testing[.]js/d' index.html
   rm -f mock-testing.js typing-qa-mode.js README.md build.sh playwright.config.js
   rm -f SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql
   rm -rf .github content docs scripts supabase tests
