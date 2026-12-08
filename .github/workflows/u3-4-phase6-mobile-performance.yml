@@ -4,6 +4,10 @@ on:
     branches: [u3.4-development]
     paths:
       - "index.html"
+      - "data-sources.html"
+      - "terms.html"
+      - "feedback.html"
+      - "premium-plan.html"
       - "games.js"
       - "flashcards.js"
       - "dashboard.js"
@@ -21,7 +25,7 @@ permissions:
   contents: read
   checks: read
 concurrency:
-  group: u3-4-phase6-${{ github.ref }}-${{ github.sha }}
+  group: u3-4-phase6-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   focused-games-regression:
