@@ -1265,3 +1265,7 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - The shared-shell screenshot also revealed the mobile notification toast wrapping to three lines over pagination controls. Changed it to max-content width with a viewport cap, bumped the asset to p2, and added a 320px geometry test.
 - Latest commits: `9edac21557c4b7e2fd4dea2b5dbd4df1d9452f66`, `c40307f216e30658538375576ad808a01585109f`, `838a7175f03fbe05871c10bbbecb0d23d2a4bd8f`, `11ead06c6f06cc049232edb66a1467c82800a788`, `a9bbd76160546599b2e592ad0063e381de377f5c`, `a639c50ef0670c8e4ce8ec285a4d706a5a98f585`.
 - Run 85's EducationTile/Games regression passed, but the Flashcards timing regression was cancelled by a superseding branch run. The latest run must complete both focused suites before Phase 6 closure.
+
+
+- Latest Phase 6 diagnostics additionally include panel-level DOM counts, body-child breakdown, custom selector/option counts, layout-shift source nodes and long-task attribution. This will identify the remaining warm CLS and initial DOM delta rather than relying on aggregate numbers alone. Commit: `2010b6ad92a5815967d53cf0c64565ce23116c77`.
+- The mobile toast is now constrained to its intrinsic text width and tested at 320px to remain compact and within the viewport.
