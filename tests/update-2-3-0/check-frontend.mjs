@@ -289,13 +289,13 @@ if (!html.includes('id="lessonDetailPage"') || !html.includes('function showPage
 }
 if (!html.includes('requestFeatureForPage("lessons","lessons"') || !html.includes("window.SwiftDictionaryLessons?.initialise?.()")
     || !dailyScript.includes('dailyUi("New activity","新活动")')
-    || !dailyScript.includes("const allowanceTone=remaining<=0")
-    || !dailyScript.includes("const allowancePercent=")
+    || !dailyScript.includes('data-allowance-display="numeric-only"')
+    || !dailyScript.includes('const allowanceLabel=isEnabled&&availableForPlan?dailyUi("remaining today"')
     || !dailyScript.includes("daily-activity-allowance")
     || !lessonsCss.includes(".daily-activity-allowance{")
-    || !lessonsCss.includes(".daily-activity-tabs{display:grid!important;")
+    || !lessonsCss.includes(".daily-activity-tabs{display:flex;")
     || !lessonsCss.includes(".daily-activity-tab.active{")) {
-  throw new Error("Update 2.3.1 category layout, title-side allowance indicator, neutral card status, or account-switch lesson refresh is missing.");
+  throw new Error("Daily activity tabs, numeric-only allowance readout, or shared lesson initialization contract is missing.");
 }
 if (!html.includes(".daily-activity-backdrop{background:transparent}")
     || !html.includes(".daily-activity-modal{width:min(580px,92vw);min-width:0;max-width:760px;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:clamp(20px,3vw,34px);border:0;")
