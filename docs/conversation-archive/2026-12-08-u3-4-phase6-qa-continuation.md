@@ -261,3 +261,12 @@ The final run #47960969065 (run 92) passed the actual Pages responsive/performan
 Corrected the performance test to return to Dictionary before the warm reload, then assert `#dictionaryPage` is visible and `#flashcardsPage` is hidden before collecting warm metrics. Route navigation timings remain recorded separately. Commit: `eaf258c4afe3912523ca3641ccc3cadf4a68974d`.
 
 Run 92's EducationTile/Games regression passed. The Flashcards suite was still in progress when this test correction triggered the next branch run, so the latest run must complete both focused suites. The latest warm/cold comparison must be read from the run triggered by `eaf258c4afe3912523ca3641ccc3cadf4a68974d`.
+
+
+## Consolidate overlapping mobile toast systems
+
+The run 92 shared-shell screenshot showed two simultaneous notifications: the compact shared toast and a separate language-refresh toast, with the latter covering Dictionary pagination. The language-refresh message used a separate fixed-bottom element, so changing only the shared toast width did not resolve the overlap.
+
+Updated `showPreferenceRefreshToast` to use `showSwiftDictionaryToast(message,"info",2300)`, removed the duplicate `preferenceRefreshToast` element and CSS, and added a regression asserting language changes produce the shared toast only. This prevents two stacked notifications and reuses the compact width behavior. Commits: `aff27e409008791efa19567951626c587cbeb4d8`, `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`.
+
+The latest Phase 6 run triggered by `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01` should verify the consolidated toast and corrected warm Dictionary comparison.
