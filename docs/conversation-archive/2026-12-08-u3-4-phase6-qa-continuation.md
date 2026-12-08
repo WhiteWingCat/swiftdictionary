@@ -247,3 +247,8 @@ The follow-up performance artifact also showed the notification toast was visual
 The U3.4 Phase 3 Lessons browser suite exposed one test that still assumed the custom Lessons topic dropdown had already rendered every option while closed. That expectation contradicted the new lazy-render behavior. Updated the test to open the custom selector, verify the options and gradient, then close it with Escape. No application behavior was reverted. Commit: `695cc0a5bb09b4b6a094f6e137c8e8239755154f`.
 
 The Phase 3 runtime/content validator and actual preview asset checks passed in run #47961194029; only the focused browser test had this stale eager-render expectation. The Phase 3 test rerun and Phase 4 cache-guard rerun are pending.
+
+
+## Phase 0 baseline identity verification
+
+The GitHub branch API confirms `main` is still exactly `87a8b864350001a6a5ecad364b4f9e715fc3a402`, the documented Phase 0 baseline commit. Therefore the actual Cloudflare Production URL used in the performance comparison is serving the intended unchanged baseline, not an unrecorded later main revision.
