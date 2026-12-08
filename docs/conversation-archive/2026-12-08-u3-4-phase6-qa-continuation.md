@@ -151,3 +151,17 @@ The latest workflow should be looked up by commit `03205147c47caf9d025ec81263a65
 ## Cross-phase cache-guard regression
 
 The build cache version correction also required updating the Phase 5 Dashboard static guard and Pages preview workflow, which still expected feature-loader p80. Updated both to p81. Phase 5 workflow [#47958426242](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47958426242) then completed **successfully**. This confirms the Dashboard cache guard and preview check are aligned with the current build version.
+
+
+## Production build asset verification corrections
+
+Run #47958494994 (run 73) reached the production artifact verification and confirmed the candidate artifact retained:
+- feature-loader `3.2.1-p81`
+- Games `3.3.0-p68`
+- Lessons `3.2.1-p3`
+
+The workflow had incorrectly expected Lessons `3.4.0-p3`; the actual current loader uses the `3.2.1` asset family. Corrected that assertion to `3.2.1-p3`.
+
+The build-routing regression script also contained stale historical versions (Games p66, Quiz p4, Lessons p1, confirmation r2, Lessons CSS p4, feature-loader p65). Updated its expected versions to the current U3.4 assets and added `bash tests/cloudflare-build-routing.sh` to Phase 6's static validation so the production/preview build rules are exercised on every relevant Phase 6 run.
+
+Latest workflow #47958668449 (run 75) includes these corrections and is the current acceptance run. Phase 6 remains open until its actual Cloudflare preview verification, responsive screenshots, performance comparison and focused Games/Flashcards tests finish and are inspected.
