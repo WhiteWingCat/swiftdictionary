@@ -1199,3 +1199,11 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Corrected `build.sh` to remove the inline loader source line directly by matching `mock-testing.js`. A focused local check confirmed the line is removed. This is a real Pages production-build hygiene correction consistent with the standing rule that mock tooling must not ship to Production.
 - Fix commit: `f1dbbe462292eb22c68ba6a059a745b47a4ad7b1`. A new Phase 6 run is triggered from this commit; inspect its build verification, browser results and artifacts before closing the phase.
 - The run #60 mobile/performance job failed at the build-artifact verification gate before responsive/performance tests ran. No results from that run are accepted.
+
+
+### Historical production baseline handling — 2026-12-08
+
+- The Phase 0 baseline's own historical `build.sh` also retains the escaped inline mock-loader reference. This is a real property of the old production build, so the performance comparison must measure it rather than silently patch the baseline or reject the entire comparison.
+- Candidate production builds are required to contain no mock-loader reference after the `build.sh` correction. Baseline mock-loader requests, if present, are retained in the performance resource measurements and explicitly described in the report.
+- Commits: `408f49de5981d28c36aca5b4d452110acd857760` (test assertions/report method) and `642eb7506ceb53bdc23f159d60dc3938d016a9de` (workflow candidate-only artifact check).
+- The earlier run #47957633474 (run 61) predates this refinement; use the latest run for the final Phase 6 assessment.
