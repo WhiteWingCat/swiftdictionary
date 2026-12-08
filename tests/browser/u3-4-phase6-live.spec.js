@@ -107,6 +107,14 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     document.getElementById("swiftMockPanel").hidden=true;
     document.getElementById("swiftMockPanel").style.pointerEvents="none";
   });
+  const courseOptions=page.locator("#courseSelectOptions");
+  await expect(courseOptions.locator('[role="option"]')).toHaveCount(0);
+  await page.locator('[data-control-for="courseSelect"] .sd-language-trigger').click();
+  await expect(courseOptions).toBeVisible();
+  await expect(courseOptions.locator('[role="option"]')).toHaveCount(await page.locator("#courseSelect option").count());
+  await page.keyboard.press("Escape");
+  await expect(courseOptions).toBeHidden();
+  await expect(page.locator("#preferenceLearningOptions [role='option']")).toHaveCount(0);
   const reports=[];
   for(const width of [320,360,375,390,430,768,1024,1440]){
     await page.setViewportSize({width,height:width<500?844:900});
