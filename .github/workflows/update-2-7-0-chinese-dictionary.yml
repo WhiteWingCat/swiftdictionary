@@ -5,6 +5,7 @@ on:
     branches:
       - feature/update-2-7-0-chinese-dictionary-lessons
       - u3.4-phase1-global-shell
+      - u3.4-development
     paths:
       - "index.html"
       - "js/languages/**"
@@ -19,11 +20,13 @@ on:
       - "supabase/migrations/*language_aware_lessons*"
       - "supabase/tests/update_2_7_0_language_aware_lessons.sql"
       - "tests/update-2-7-0/**"
+      - "tests/update-2-3-0/check-frontend.mjs"
+      - ".github/workflows/update-2-7-0-chinese-dictionary.yml"
       - "tests/browser/update-2-7-0-chinese-filters.spec.js"
   pull_request:
     branches:
       - main
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
     paths:
       - "index.html"
       - "js/languages/**"
