@@ -18,7 +18,21 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED and Phase 0 read-only audit is COMPLETE. The audit report is `docs/UPDATE-3.5.0-PHASE-0-AUDIT.md`; Phase 1 requirements/data-contract work is pending owner authorization. U3.5 application implementation has NOT started; no feature branch, application changes, Staging/Production data writes or Supabase migrations were made.
+**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED; Phase 0 read-only audit and Phase 1 requirements/data-contract design are COMPLETE. The Phase 1 archive records the owner's direction to mark AI-assisted linguistic content approved for live-site community review without falsely claiming human review. Dictionary catalogue expansion is deferred to Phase 2, which has NOT been initiated. U3.5 application implementation has NOT started; no feature branch, application changes, Staging/Production data writes or Supabase migrations were made.
+
+
+
+## 2026-12-08 — U3.5 Phase 1 requirements and data-contract decisions
+
+- Owner authorized Phase 1 and directed that AI-assisted linguistic content be marked approved for live-site community review; the content must still be prepared carefully, and the review basis must not be misrepresented as independent human/native-speaker verification.
+- Defined structured Character/Reading, Common Contexts, Related Words and derived Pinyin Family contracts; canonical pinyin normalization rules cover tone marks/numbers, neutral tone, ü, Unicode normalization, syllable boundaries, polyphonic readings and deduplication.
+- Pinyin Family membership is limited to characters already present in the Chinese Dictionary catalogue. Missing characters such as 骂 are explicitly deferred to Phase 2.
+- Phase 1 adds no characters, vocabulary, application code, feature branch, content package, database rows, schema, migrations or deployments.
+- Set the Phase 2 Dictionary target from the audited 725-character baseline: at least 109 net new non-duplicate characters (minimum target total 834), with quality/provenance gates and no filler. Common Contexts and Related Words targets are conditional on reliable linguistic evidence.
+- Recorded follow-on work for Malay Daily Learning coverage, Quiz zh/ms direct-row usage, Flashcard draft-status and same-language Translation mode, EducationTile environment separation, 206-entry provenance audit, Argos licensing, lazy loading, privacy and correction history.
+- Phase 1 requirements/data-contract design is COMPLETE. Phase 2 remains NOT INITIATED and awaits the owner's direction. No implementation or database/hosting operation occurred.
+
+Detailed archive: [U3.5 Phase 1 requirements and data-contract decisions](conversation-archive/2026-12-08-u3-5-phase1-requirements-and-data-contract.md).
 
 
 ## 2026-12-07 — U3.4 follow-up: full-page gradient and What's New contrast
