@@ -1237,3 +1237,10 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 
 - Phase 6 run #47958668449 (run 75) exposed a second stale cache rewrite: source `js/core/feature-loader.js` declares Lessons `3.4.0-p3`, while `build.sh` was rewriting it to `3.2.1-p3`. The previous note describing the latter as the source version was incorrect; it reflected the generated artifact.
 - Corrected `build.sh`, `tests/cloudflare-build-routing.sh` and Phase 6 workflow assertions to `3.4.0-p3`. Latest verification is the run triggered by `a88711f558c316fae8eb31d35d6f5714db3e0390`.
+
+
+### Quiz introduction prompt in Phase 6 mobile test
+
+- The rendered mobile test found that the Quiz first-use `learningIntroBackdrop` can intercept the subsequent Games navigation click in a mock signed-in session. The shared test `visit` helper now dismisses a visible first-use intro after any route (Lessons or Quiz) and asserts it is hidden. The application prompt itself is unchanged.
+- Commit: `f15e98a22616b459863047a8ecb72f89aa8584ef`.
+- Local-source focused regressions again passed EducationTile/Games **13/13** and Flashcards timing/transition/mobile **5/5** in run #47957633474. Its responsive failure was test prompt interception, not an app layout defect; its local performance numbers are not accepted as the final comparison.
