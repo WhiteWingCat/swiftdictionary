@@ -483,3 +483,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-08 — U3.5 Chinese Expansion plan finalized
 
 - [U3.5 Chinese Expansion plan finalized](2026-12-08-u3-5-chinese-expansion-plan.md) — records the owner's approval to finalize the Chinese Expansion plan, including Common Contexts translations, Related Words and tone-grouped Pinyin Family; defines the Dictionary/Lessons/Quiz/Flashcards/EducationTile scope, nine delivery phases, linguistic and translation QA, privacy/licensing and performance gates, and the explicit no-implementation/no-database-change authorization boundary.
+
+
+## 2026-12-08 — U3.5 Phase 0 read-only baseline and feasibility audit
+
+- [U3.5 Phase 0 read-only audit](2026-12-08-u3-5-phase0-read-only-audit.md) — inventories Chinese Dictionary, Lessons, Daily Learning, Quiz, Flashcards and EducationTile; compares aggregate Production/Staging content state; records translation and pinyin-family gaps, licensing/privacy risks, on-demand loading and performance baseline evidence. Phase 0 exit gate passed; no application or database changes; Phase 1 awaits owner authorization.
