@@ -7,6 +7,7 @@ on:
       - feature/u2-9-0-collections-feedback
       - feature/update-3.0-phase-0-audit
       - u3.4-phase1-global-shell
+      - u3.4-development
     paths:
       - "js/core/**"
       - "js/languages/**"
@@ -43,13 +44,14 @@ on:
       - "content/quiz/curriculum-map.en.json"
       - "supabase/tests/favorite_collections.sql"
       - "scripts/dictionary/**"
+      - ".github/workflows/u2-9-0-dictionary-qa.yml"
       - "tests/browser/u2-9-0-english-expansion.spec.js"
       - "scripts/quiz/validate-question-bank.mjs"
       - "playwright.config.js"
   pull_request:
     branches:
       - main
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
     paths:
       - "js/core/**"
       - "js/languages/**"
