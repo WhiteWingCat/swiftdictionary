@@ -152,8 +152,10 @@ if (!games.includes('data-help="flashcards"') || !games.includes("openHowToPlayD
 if (!applicationSource.includes("This session keeps its original translation") || !applicationSource.includes("will apply to the next Quiz")) {
   throw new Error("Quiz translation snapshot fallback messaging is incomplete.");
 }
-if (!html.includes('id="preferenceRefreshToast"') || !applicationSource.includes("showPreferenceRefreshToast(\"course\")") ||
-    !applicationSource.includes("showPreferenceRefreshToast(\"translation\")")) {
+if (html.includes('id="preferenceRefreshToast"') ||
+    !applicationSource.includes('window.showSwiftDictionaryToast?.(message,"info",2300)') ||
+    !applicationSource.includes("Learning course updated.") ||
+    !applicationSource.includes("Translation language updated.")) {
   throw new Error("Course and translation selectors must show a transient page-refresh confirmation.");
 }
 if (!applicationSource.includes("p_learning_language:requestedCourse") || !applicationSource.includes("p_translation_language:serverTranslation") ||
