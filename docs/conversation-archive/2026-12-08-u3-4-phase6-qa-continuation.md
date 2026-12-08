@@ -81,3 +81,18 @@ The performance gate must compare candidate and Phase 0 source under identical l
 - Production main remains unchanged.
 
 **Phase 6 is not closed.** Update this record and MDR only after the current workflow is complete and its artifacts have been inspected.
+
+
+## Second validation attempt — findings and follow-up corrections
+
+Workflow #47956795594 (run 58) successfully served the exact U3.4 source commit and fetched the Phase 0 source commit. Its browser tests then exposed two further test-fixture issues:
+
+1. After navigating into Lessons, the app intentionally displays its Lessons introduction dialog. The earlier responsive test navigated directly to Quiz without dismissing that dialog, so the modal intercepted the Quiz tab click. The app's intro prompt itself rendered as expected. The test helper now explicitly dismisses the Lessons introduction after the Lessons page is ready, then verifies the prompt is hidden before continuing.
+2. The Phase 0 baseline source includes the local mock-testing loader on non-production hostnames. The first local-source comparison therefore measured the mock script, and its "no mock tooling" assertion correctly failed. The performance test must use the **production Pages build artifact**, not the raw source tree. Both candidate and Phase 0 baseline are now built using the same `build.sh` production path with a lab-only publishable-key placeholder, which causes the build to prune the mock adapter and development-only assets. These builds are served locally on separate loopback ports by the same Python HTTP server implementation. The interactive responsive audit continues to use the candidate source server with the mock account because it needs signed-in Dashboard fixtures.
+3. Actual screenshot inspection of the previous run confirmed the Lessons introduction prompt was visibly present in the Lessons screenshot and was the pointer-interception source. The underlying Lessons content rendered within the mobile viewport; this was not evidence of a production layout defect.
+
+Follow-up code commits:
+- `9e71bed43bd3b4245fc176fdec9a6ae8dc8d1859`: dismiss the app-owned Lessons introduction in the browser test helper before continuing navigation; split production-build performance URLs from the interactive candidate/Phase 0 source URLs; record production artifact URLs and build method in the comparison JSON.
+- `dfb7219cc035b9966e130470afa48a9d2836061a`: build both exact source revisions through the Cloudflare Pages production build path, verify that neither HTML artifact contains the mock adapter, and export separate local performance URLs.
+
+Workflow #47957172605 (run 60) was triggered for the latest corrections and remained **IN PROGRESS** at this update. Its final results have not yet been reviewed. Phase 6 remains open until run 60 finishes, all screenshots are visually reviewed and the performance comparison is accepted.
