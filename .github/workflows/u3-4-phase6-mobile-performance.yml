@@ -96,6 +96,7 @@ jobs:
       - name: Serve candidate and Phase 0 baseline locally
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 87a8b864350001a6a5ecad364b4f9e715fc3a402
           git worktree add --detach /tmp/swift-phase6-baseline 87a8b864350001a6a5ecad364b4f9e715fc3a402
           (cd /tmp/swift-phase6-baseline && python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/swift-phase6-baseline-http.log 2>&1) &
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
