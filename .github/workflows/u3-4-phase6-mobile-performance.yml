@@ -117,7 +117,6 @@ jobs:
               && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-mock.js; then
               ready=true
               echo "Local candidate server serves the exact checked-out commit $GITHUB_SHA (attempt $attempt)"
-              echo "SWIFT_PHASE6_CANDIDATE_URL=$candidate" >> "$GITHUB_ENV"
               break
             fi
             sleep 2
@@ -127,38 +126,43 @@ jobs:
             echo "Local candidate failed exact-revision asset verification"
             exit 1
           fi
-          # Build both exact source revisions through the same production
-          # Pages path. This removes preview-only mock tooling from both
-          # performance samples while preserving the candidate source for UI QA.
-          git fetch --no-tags --depth=1 origin 87a8b864350001a6a5ecad364b4f9e715fc3a402
-          mkdir -p /tmp/swift-phase6-candidate-prod /tmp/swift-phase6-baseline-prod
+          # Verify the candidate's actual production Pages artifact independently
+          # of the preview build used for visual QA.
           git archive "$GITHUB_SHA" | tar -x -C /tmp/swift-phase6-candidate-prod
-          git archive 87a8b864350001a6a5ecad364b4f9e715fc3a402 | tar -x -C /tmp/swift-phase6-baseline-prod
-          for directory in /tmp/swift-phase6-candidate-prod /tmp/swift-phase6-baseline-prod; do
-            (cd "$directory" && env CF_PAGES=1 CF_PAGES_BRANCH=main \
-              SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
-              SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_phase6_lab bash build.sh)
-          done
-          (cd /tmp/swift-phase6-candidate-prod && python3 -m http.server 4175 --bind 127.0.0.1 >/tmp/swift-phase6-candidate-prod-http.log 2>&1) &
-          (cd /tmp/swift-phase6-baseline-prod && python3 -m http.server 4176 --bind 127.0.0.1 >/tmp/swift-phase6-baseline-prod-http.log 2>&1) &
-          perf_candidate=http://127.0.0.1:4175
-          perf_baseline=http://127.0.0.1:4176
-          perf_ready=false
-          for attempt in $(seq 1 30); do
-            if curl --connect-timeout 2 --max-time 5 -fsSL "$perf_candidate/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-candidate-prod-index.html \
-              && curl --connect-timeout 2 --max-time 5 -fsSL "$perf_baseline/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-baseline-prod-index.html \
-              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod-index.html; then
-              perf_ready=true
-              echo "Production-built candidate and Phase 0 baseline are both served locally without mock tooling"
-              echo "SWIFT_PHASE6_PERF_CANDIDATE_URL=$perf_candidate" >> "$GITHUB_ENV"
-              echo "SWIFT_PHASE6_PERF_BASELINE_URL=$perf_baseline" >> "$GITHUB_ENV"
+          (cd /tmp/swift-phase6-candidate-prod && env CF_PAGES=1 CF_PAGES_BRANCH=main \
+            SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
+            SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_phase6_lab bash build.sh)
+          if grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod/index.html || [ -f /tmp/swift-phase6-candidate-prod/mock-testing.js ]; then
+            echo "Production candidate artifact must exclude mock adapter references and files"
+            exit 1
+          fi
+          grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-candidate-prod/index.html
+          grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js
+          grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js
+          preview=https://u3-4-development.swiftdictionary.pages.dev
+          production=https://swiftdictionary.pages.dev
+          preview_ready=false
+          for attempt in $(seq 1 60); do
+            if curl --connect-timeout 3 --max-time 10 -fsSL "$preview/?phase6-preview=$GITHUB_SHA-$attempt" -o /tmp/swift-phase6-preview-index.html \
+              && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-preview-index.html \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/js/core/feature-loader.js?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-preview-loader.js \
+              && grep -q 'flashcards.js?v=3.2.1-p57' /tmp/swift-phase6-preview-loader.js \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/mock-testing.js?v=2.8.0-r4&phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-mock.js \
+              && grep -q 'u3-4-development.swiftdictionary.pages.dev' /tmp/swift-phase6-preview-mock.js \
+              && curl --connect-timeout 3 --max-time 10 -fsSL "$production/?phase6-baseline=$GITHUB_SHA" -o /tmp/swift-phase6-production-index.html; then
+              preview_ready=true
+              echo "Verified actual Cloudflare Pages preview assets for U3.4 and reachable Production baseline"
+              echo "SWIFT_PHASE6_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              echo "SWIFT_PHASE6_PERF_CANDIDATE_URL=$preview" >> "$GITHUB_ENV"
+              echo "SWIFT_PHASE6_PERF_BASELINE_URL=$production" >> "$GITHUB_ENV"
               break
             fi
-            sleep 2
+            sleep 5
           done
-          if [ "$perf_ready" != true ]; then
-            cat /tmp/swift-phase6-candidate-prod-http.log /tmp/swift-phase6-baseline-prod-http.log || true
-            echo "Production-built performance artifacts failed local serving verification"
+          if [ "$preview_ready" != true ]; then
+            echo "The actual Cloudflare Pages preview did not expose the expected current U3.4 assets"
             exit 1
           fi
       - name: Render and inspect responsive mobile/tablet/desktop layouts
