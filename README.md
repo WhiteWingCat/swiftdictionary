@@ -1,6 +1,23 @@
-# SwiftDictionary — Update 3.3.2
+# SwiftDictionary — Update 3.4.0
 
-> **Current production release (2026-12-05):** Update 3.3.2 was squash-merged into `main` via [PR #31](https://github.com/WhiteWingCat/swiftdictionary/pull/31), merge commit `256a707f0c7121e36ec47d4b0b4097b7f0966c2e`. The merge-triggered Cloudflare Pages deployment for the `swiftdictionary` project completed successfully in [deployment run #47523308825](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47523308825). Production site: https://swiftdictionary.pages.dev . The two additive U3.3.2 About acknowledgement migrations were applied and verified in Live Supabase before merge.
+> **Release candidate (2026-12-08):** U3.4 is prepared in [PR #35](https://github.com/WhiteWingCat/swiftdictionary/pull/35). The owner has approved the merge; final GitHub checks and Cloudflare Pages Production deployment verification are in progress. Production remains on Update 3.3.2 until the release merge/deployment completes. No Supabase migration is required for U3.4.
+
+## Update 3.4.0 — Multilingual experience, learning progress and application readiness
+
+- Unifies English, Simplified Chinese and Malaysian Standard Malay language controls across the Dictionary and learning experience.
+- Adds Dashboard progress analytics with course-aware history, localized charts and 30 course-specific achievement cards.
+- Reworks Quiz into a clearer Beginner / Intermediate / Advanced challenge selector while preserving the existing authenticated session and answer-review lifecycle.
+- Refines Lessons and Daily Learning presentation, activity sections, progress and allowance information.
+- Keeps Dashboard scripts and styles lazy-loaded until the Dashboard is opened; custom language-selector options are rendered only when their selector is opened.
+- Fixes Data Sources mobile horizontal overflow and consolidates course/translation refresh messages into one compact shared notification.
+- Preserves EducationTile and Flashcards gameplay. Focused regression passed: EducationTile/Games 13/13 and Flashcards 5/5, including feedback timing, transitions, Next round and mobile behaviour.
+- Responsive QA covered 320, 360, 375, 390, 430, 768, 1024 and 1440 CSS-pixel widths. Candidate cold/warm LCP remained below one second in the recorded test conditions.
+- No Supabase schema, data, RLS, RPC or configuration change is part of U3.4; no Production or Staging Supabase migration is required.
+
+---
+
+## Previous production release — Update 3.3.2
+
 
 
 ## Update 3.3.1 — Cross-device visual, animation and Flashcards responsiveness
