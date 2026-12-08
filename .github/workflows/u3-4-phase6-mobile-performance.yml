@@ -93,12 +93,15 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
-      - name: Serve the exact checked-out candidate commit locally
+      - name: Serve candidate and Phase 0 baseline locally
         run: |
           set -euo pipefail
+          git worktree add --detach /tmp/swift-phase6-baseline 87a8b864350001a6a5ecad364b4f9e715fc3a402
+          (cd /tmp/swift-phase6-baseline && python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/swift-phase6-baseline-http.log 2>&1) &
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
           echo $! >/tmp/swift-phase6-http.pid
           candidate=http://127.0.0.1:4173
+          baseline=http://127.0.0.1:4174
           ready=false
           for attempt in $(seq 1 30); do
             if curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-index.html \
@@ -126,10 +129,26 @@ jobs:
             echo "Local candidate failed exact-revision asset verification"
             exit 1
           fi
+          baseline_ready=false
+          for attempt in $(seq 1 30); do
+            if curl --connect-timeout 2 --max-time 5 -fsSL "$baseline/?phase6-baseline=$GITHUB_SHA" -o /tmp/swift-phase6-baseline-index.html
+            then
+              baseline_ready=true
+              echo "Phase 0 comparison baseline 87a8b864350001a6a5ecad364b4f9e715fc3a402 served locally"
+              echo "SWIFT_PHASE6_BASELINE_URL=$baseline" >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 2
+          done
+          if [ "$baseline_ready" != true ]; then
+            cat /tmp/swift-phase6-baseline-http.log || true
+            echo "Phase 0 baseline failed local serving verification"
+            exit 1
+          fi
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
           CI: "true"
-          SWIFT_PHASE6_BASELINE_URL: https://swiftdictionary.pages.dev
+          SWIFT_PHASE6_BASELINE_URL: http://127.0.0.1:4174
         run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
       - name: Preserve rendered screenshots and performance measurements
         if: always()
