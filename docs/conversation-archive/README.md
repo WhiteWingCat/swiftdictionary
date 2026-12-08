@@ -488,3 +488,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-08 — U3.5 Phase 0 read-only baseline and feasibility audit
 
 - [U3.5 Phase 0 read-only audit](2026-12-08-u3-5-phase0-read-only-audit.md) — inventories Chinese Dictionary, Lessons, Daily Learning, Quiz, Flashcards and EducationTile; compares aggregate Production/Staging content state; records translation and pinyin-family gaps, licensing/privacy risks, on-demand loading and performance baseline evidence. Phase 0 exit gate passed; no application or database changes; Phase 1 awaits owner authorization.
+
+
+## 2026-12-08 — U3.5 Phase 1 requirements and data-contract decisions
+
+- [U3.5 Phase 1 requirements and data-contract decisions](2026-12-08-u3-5-phase1-requirements-and-data-contract.md) — records the owner-approved live-review publication policy for AI-assisted linguistic content, structured Dictionary data contracts, pinyin normalization, measurable Phase 2 targets, follow-on translation/licensing/privacy decisions, and the explicit deferral of Dictionary catalogue expansion until Phase 2. No app or database changes.
