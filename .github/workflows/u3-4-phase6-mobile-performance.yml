@@ -128,6 +128,7 @@ jobs:
           fi
           # Verify the candidate's actual production Pages artifact independently
           # of the preview build used for visual QA.
+          mkdir -p /tmp/swift-phase6-candidate-prod
           git archive "$GITHUB_SHA" | tar -x -C /tmp/swift-phase6-candidate-prod
           (cd /tmp/swift-phase6-candidate-prod && env CF_PAGES=1 CF_PAGES_BRANCH=main \
             SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
