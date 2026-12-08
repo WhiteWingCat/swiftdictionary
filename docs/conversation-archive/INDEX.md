@@ -1,5 +1,9 @@
 # SwiftDictionary conversation archive index
 
+## 2026-12-08
+
+- [U3.4 Phase 6 QA continuation and test-harness correction](2026-12-08-u3-4-phase6-qa-continuation.md) — fixes the startup-only modal-dismiss test harness, replaces the mismatched local-versus-Cloudflare performance test with identical local serving of the exact Phase 0 source and U3.4 candidate, and records current run #47956795594 as pending; Phase 6 remains in progress.
+
 ## 2026-12-07
 
 - [U3.4 shared UI polish before Phase 6](2026-12-07-u3-4-shared-ui-polish-before-phase6.md) — aligns selectors, Account, Preferences, Premium, What's New, loading, notifications, About, Feedback, Terms and Dictionary Data Sources to the global navy-gradient system; custom accessible Feedback dropdown; final validation 4/4 Node + 2/2 Chromium and Cloudflare Pages preview checks.
