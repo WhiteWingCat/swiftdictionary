@@ -11,7 +11,11 @@ async function openSite(page,base,width,height,mock=false){
   page.on("pageerror",error=>pageErrors.push(error.stack||error.message));
   await page.setViewportSize({width,height});
   await page.addInitScript(()=>{
+    // Only clear first-run overlays during initial page preparation. Keep the
+    // observer from dismissing dialogs that the test deliberately opens later.
+    window.__phase6AutoDismissStartup=true;
     const dismiss=()=>{
+      if(!window.__phase6AutoDismissStartup)return;
       const release=document.getElementById("swiftReleaseBackdrop");
       if(release&&!release.hidden)release.querySelector(".swift-release-done,.swift-release-close")?.click();
       const about=document.getElementById("swiftAboutBackdrop");
@@ -38,7 +42,9 @@ async function openSite(page,base,width,height,mock=false){
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
   await expect(page.locator("#courseSelect")).toBeAttached({timeout:25000});
   await page.waitForLoadState("load",{timeout:5000}).catch(()=>{});
-  await page.waitForTimeout(1200);
+  await expect(page.locator(".brand.swift-release-brand")).toBeVisible({timeout:15000});
+  await page.waitForTimeout(200);
+  await page.evaluate(()=>{window.__phase6AutoDismissStartup=false;});
   expect(pageErrors,base+" uncaught startup page errors").toEqual([]);
   return {base,elapsed:Date.now()-start,pageErrors};
 }
@@ -212,29 +218,50 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
 test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
   test.skip(!candidate||!baseline,"comparison URLs not supplied");
   const rows=[];
+  expect(new URL(candidate).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
+  expect(new URL(baseline).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
   for(const [name,url] of [["baseline",baseline],["candidate",candidate]]){
     for(const profile of [{width:390,height:844,name:"mobile",cpu:4,latency:150,download:1.47*1024*1024/8},{width:1440,height:900,name:"desktop",cpu:1,latency:40,download:10*1024*1024/8}]){
-      const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
-      const page=await context.newPage();
-      const cdp=await context.newCDPSession(page);
-      await cdp.send("Network.enable");
-      await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.latency,downloadThroughput:profile.download,uploadThroughput:profile.download/4,connectionType:profile.name==="mobile"?"cellular3g":"wifi"});
-      await cdp.send("Emulation.setCPUThrottlingRate",{rate:profile.cpu});
-      await openSite(page,url,profile.width,profile.height);
-      const cold=await vitals(page,name+"-"+profile.name+"-cold");
-      expect(cold.mockAdapterAssets,"mock adapter must not load in normal performance sessions").toEqual([]);
-      expect(cold.dashboardAssets,"Dashboard assets must stay lazy in normal sessions").toEqual([]);
-      rows.push(cold);
-      await page.reload({waitUntil:"domcontentloaded"});
-      await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
-      await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
-      await page.waitForTimeout(1000);
-      const warm=await vitals(page,name+"-"+profile.name+"-warm");
-      expect(warm.mockAdapterAssets).toEqual([]);
-      expect(warm.dashboardAssets).toEqual([]);
-      rows.push(warm);
-      await context.close();
+      for(let trial=1;trial<=3;trial++){
+        const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
+        const page=await context.newPage();
+        const cdp=await context.newCDPSession(page);
+        await cdp.send("Network.enable");
+        await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.latency,downloadThroughput:profile.download,uploadThroughput:profile.download/4,connectionType:profile.name==="mobile"?"cellular3g":"wifi"});
+        await cdp.send("Emulation.setCPUThrottlingRate",{rate:profile.cpu});
+        await openSite(page,url,profile.width,profile.height);
+        const cold=await vitals(page,name+"-"+profile.name+"-cold-"+trial);
+        expect(cold.mockAdapterAssets,"mock adapter must not load in normal performance sessions").toEqual([]);
+        expect(cold.dashboardAssets,"Dashboard assets must stay lazy in normal sessions").toEqual([]);
+        rows.push(cold);
+        await page.reload({waitUntil:"domcontentloaded"});
+        await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
+        await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
+        await page.waitForTimeout(1000);
+        const warm=await vitals(page,name+"-"+profile.name+"-warm-"+trial);
+        expect(warm.mockAdapterAssets).toEqual([]);
+        expect(warm.dashboardAssets).toEqual([]);
+        rows.push(warm);
+        await context.close();
+      }
     }
   }
-  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baseline,candidate,rows,method:"Read-only unauthenticated Chromium lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
+  const median=values=>{const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b);return sorted.length?sorted[Math.floor(sorted.length/2)]:null;};
+  const metrics=["localTransferBytes","localEncodedBytes","requests","localRequests","domNodes"];
+  const summary={};
+  for(const profile of ["mobile","desktop"])for(const phase of ["cold","warm"]){
+    summary[profile+"-"+phase]={};
+    for(const name of ["baseline","candidate"]){
+      const sample=rows.filter(row=>row.label.startsWith(name+"-"+profile+"-"+phase+"-"));
+      summary[profile+"-"+phase][name]=Object.fromEntries(metrics.map(key=>[key,median(sample.map(row=>row[key]))]));
+      summary[profile+"-"+phase][name].responseStartMs=median(sample.map(row=>row.navigation?.responseStart));
+      summary[profile+"-"+phase][name].domContentLoadedMs=median(sample.map(row=>row.navigation?.domContentLoaded));
+      summary[profile+"-"+phase][name].loadMs=median(sample.map(row=>row.navigation?.load));
+      summary[profile+"-"+phase][name].lcpMs=median(sample.map(row=>row.vitals?.lcp));
+      summary[profile+"-"+phase][name].cls=median(sample.map(row=>row.vitals?.cls));
+      summary[profile+"-"+phase][name].longTaskMs=median(sample.map(row=>row.vitals?.longTasks));
+    }
+  }
+  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baseline,candidate,rows,summary,method:"Three cold/warm trials per profile; baseline and candidate are local copies served by the same Python HTTP server implementation, with identical Chromium CPU/network throttling. Read-only unauthenticated lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
+  console.log("Phase 6 like-for-like performance medians:",JSON.stringify(summary));
 });
