@@ -161,7 +161,7 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.locator("#swiftAboutClose").click();
   await expect(page.locator("#swiftAboutBackdrop")).toBeHidden();
   await page.evaluate(()=>{
-    if(window.showSwiftDictionaryToast)window.showSwiftDictionaryToast("Phase 6 notification preview","success",1000);
+    if(window.showSwiftDictionaryToast)window.showSwiftDictionaryToast("Phase 6 notification preview","success",4000);
     const overlay=document.getElementById("swiftPageLoading");
     overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
   });
@@ -172,7 +172,13 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
     overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
   });
   await page.setViewportSize({width:320,height:844});
-  await expect(page.locator("#swiftDictionaryToast")).toBeVisible();
+  const toast=page.locator("#swiftDictionaryToast");
+  await expect(toast).toBeVisible();
+  const toastBounds=await toast.boundingBox();
+  expect(toastBounds.width).toBeLessThanOrEqual(288);
+  expect(toastBounds.height).toBeLessThan(60);
+  expect(toastBounds.x).toBeGreaterThanOrEqual(0);
+  expect(toastBounds.x+toastBounds.width).toBeLessThanOrEqual(320);
   await page.screenshot({path:path.join(out,"candidate-shared-shell-mobile.png"),animations:"disabled"});
   await page.setViewportSize({width:390,height:844});
   const initialAssets=await page.evaluate(()=>performance.getEntriesByType("resource").map(e=>e.name));
