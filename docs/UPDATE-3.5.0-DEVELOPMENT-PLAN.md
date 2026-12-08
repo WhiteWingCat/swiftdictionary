@@ -4,7 +4,7 @@
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Implementation status:** Not started  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Phase 1 requirements/data-contract work, pending owner authorization. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Phase 2 Dictionary implementation, after the owner initiates that phase. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -90,11 +90,12 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Define how a character links to common contexts, related words, pinyin readings, tone groups, meanings and per-language translations.
 - Define pinyin normalization and family lookup rules, including polyphonic characters, neutral tone, Unicode normalization and deduplication.
 - Set measurable content-volume and coverage targets from the audited baseline; define the 80/20 new-versus-reused content policy only where appropriate and explicitly record source provenance.
-- Define human linguistic-review requirements, automated validation, review status and correction workflow.
+- Define automated linguistic validation, publication status and a live-site correction workflow. Per the owner's explicit instruction (2026-12-08), mark AI-assisted Chinese content approved for live publication and community review; do not represent it as independently human-reviewed. Preserve provenance and correction history.
+- Record that Chinese Dictionary catalogue expansion is deferred to Phase 2. Phase 1 may define the future target and indexing contract, but must not add characters or vocabulary to the catalogue.
 - Choose static/lazy-loaded language packages, indexed lookup or existing backend structures based on evidence. Any proposed schema/RPC/migration change must be documented and separately reviewed before it is applied.
 - Finalize the phase-specific UI acceptance criteria using the U3.4 Dictionary design as the visual reference.
 
-**Exit gate:** approved content model, target matrix, provenance/licensing plan, validation rules and UI behaviour contract.
+**Exit gate:** approved content model, target matrix, provenance/licensing plan, validation rules, owner-directed publication/correction policy and UI behaviour contract. Phase 1 is complete; Phase 2 remains unopened until the owner initiates it.
 
 ### Phase 2 — Chinese Dictionary expansion
 
