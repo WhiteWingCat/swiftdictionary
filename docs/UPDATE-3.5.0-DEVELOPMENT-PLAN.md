@@ -2,6 +2,8 @@
 
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
+**Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
+**Phase 2 status:** NOT INITIATED — awaiting owner direction  
 **Implementation status:** Not started  
 **Documentation branch:** `docs/master-development-record`  
 **Next step:** Phase 2 Dictionary implementation, after the owner initiates that phase. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
@@ -188,4 +190,4 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ## 7. Current authorization boundary
 
-The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1. This approval is **not** authorization to begin application implementation, create or modify a feature branch, write/import content, change Staging or Production data, apply migrations, merge to `main), activate subscriptions, or deploy. Phase 0 read-only audit is complete and recorded in [UPDATE-3.5.0-PHASE-0-AUDIT.md](UPDATE-3.5.0-PHASE-0-AUDIT.md). Phase 1 requirements/data-contract work remains pending owner authorization. No application implementation, feature branch, content import, database change, migration, merge or deployment has been authorized.
+The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1, and subsequently authorized Phase 1 requirements/data-contract work. The owner directed that AI-assisted linguistic content be marked approved for live-site community review, with accuracy pursued to the best practical standard. This publication status is not a claim of independent human linguistic review; provenance and correction history must remain visible to maintainers. Dictionary catalogue expansion is deferred to Phase 2 and must not be performed during Phase 1. Phase 0 audit and Phase 1 requirements/data-contract work are complete. Phase 2 has not been initiated. No application implementation, feature branch, content import, database change, migration, merge or deployment has been authorized by this Phase 1 work.
