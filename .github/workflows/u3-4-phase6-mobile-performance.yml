@@ -94,7 +94,7 @@ jobs:
           npm init -y
           npm install --no-save @playwright/test
           npx playwright install --with-deps chromium
-      - name: Serve candidate and Phase 0 baseline locally
+      - name: Verify actual Cloudflare Pages preview and Production baseline
         run: |
           set -euo pipefail
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
