@@ -493,3 +493,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-08 — U3.5 Phase 1 requirements and data-contract decisions
 
 - [U3.5 Phase 1 requirements and data-contract decisions](2026-12-08-u3-5-phase1-requirements-and-data-contract.md) — records the owner-approved live-review publication policy for AI-assisted linguistic content, structured Dictionary data contracts, pinyin normalization, measurable Phase 2 targets, follow-on translation/licensing/privacy decisions, and the explicit deferral of Dictionary catalogue expansion until Phase 2. No app or database changes.
+
+
+## 2026-12-08 — U3.5 Phase 2 implementation progress
+
+- [U3.5 Phase 2 implementation progress](2026-12-08-u3-5-phase2-implementation-progress.md) — records the feature branch implementation of translated Common Contexts/Related Words, catalogue-derived tone-grouped Pinyin Family, 72 new character records, focused static/Chromium regression success, Cloudflare Pages branch-preview deployment, and remaining coverage/provenance/licensing/visual-review gates. No Production or Supabase changes.
