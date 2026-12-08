@@ -452,8 +452,8 @@ const difficultyNavStart = html.indexOf('<div class="difficulty-tabs"', permanen
 if (lessonsShellStart < 0 || dailySectionStart < lessonsShellStart || permanentPanelStart <= dailySectionStart || lessonDetailStart <= permanentPanelStart || difficultyNavStart < permanentPanelStart || difficultyNavStart >= lessonDetailStart) {
   throw new Error("Daily Learning must precede Permanent Lessons and its difficulty navigation must remain inside the Lessons shell.");
 }
-for (const fragment of ['id="dailyLearningPage"','data-daily-pref=','Your Dashboard','id="dashboardAvatar"','Favorite words','id="favoriteEnglishGrid"','id="favoriteChineseGrid"','id="preferencesPage"','id="accountDeletionCard"','Learning history','id="dashboardAllowanceBars"','id="practiceChart"','id="practiceReviewTopics"','id="activeLanguagesList"']) {
-  if (!html.includes(fragment)) throw new Error(`Update 2.3.1 dashboard/navigation check failed: missing ${fragment}`);
+for (const fragment of ['id="dailyLearningPage"','data-daily-pref=','Your Dashboard','id="dashboardAvatar"','Favorite words','id="favoriteEnglishGrid"','id="favoriteChineseGrid"','id="preferencesPage"','id="accountDeletionCard"','Learning history','id="dashboardAllowanceBars"','id="dashboardPracticeTrend"','id="dashboardPracticeTopicChart"','id="practiceQuizWrongAnswers"','id="globalCourseControls"','id="courseSelect"','id="translationSelect"']) {
+  if (!html.includes(fragment)) throw new Error(`U3.4 Dashboard/navigation contract failed: missing ${fragment}`);
 }
 for (const fragment of [
   "function savedKey(targetCourse,word)",
