@@ -27,7 +27,7 @@ async function openSite(page,base,width,height,mock=false){
     const observer=new MutationObserver(dismiss);
     const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
     if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
-    window.__phase6Vitals={lcp:0,cls:0,clsTotal:0,clsSessionValue:0,clsSessionStart:null,clsLast:null,layoutShifts:[],longTasks:0,longTaskCount:0};
+    window.__phase6Vitals={lcp:0,cls:0,clsTotal:0,clsSessionValue:0,clsSessionStart:null,clsLast:null,layoutShifts:[],longTasks:0,longTaskCount:0,longTaskEntries:[]};
     try{
       new PerformanceObserver(list=>{
         const state=window.__phase6Vitals;
@@ -55,7 +55,24 @@ async function openSite(page,base,width,height,mock=false){
         }
       }).observe({type:"layout-shift",buffered:true});
       new PerformanceObserver(list=>{for(const e of list.getEntries())window.__phase6Vitals.lcp=e.startTime;}).observe({type:"largest-contentful-paint",buffered:true});
-      new PerformanceObserver(list=>{for(const e of list.getEntries()){window.__phase6Vitals.longTasks+=e.duration;window.__phase6Vitals.longTaskCount++;}}).observe({type:"longtask",buffered:true});
+      new PerformanceObserver(list=>{
+        const state=window.__phase6Vitals;
+        for(const e of list.getEntries()){
+          state.longTasks+=e.duration;
+          state.longTaskCount++;
+          if(state.longTaskEntries.length<30){
+            state.longTaskEntries.push({
+              startTime:e.startTime,duration:e.duration,
+              attribution:(e.attribution||[]).slice(0,4).map(item=>({
+                containerName:item.containerName||"",
+                containerType:item.containerType||"",
+                containerSrc:item.containerSrc||"",
+                containerId:item.containerId||""
+              }))
+            });
+          }
+        }
+      }).observe({type:"longtask",buffered:true});
     }catch(_){}
   });
   await page.route("**/supabase-config.js*",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG={url:"https://swift-phase6.invalid",anonKey:"preview-mock-key"};'}));
