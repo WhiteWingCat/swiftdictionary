@@ -40,7 +40,7 @@ assert(html.includes("Dates follow your profile timezone.")&&html.includes("Date
 assert(html.includes('requestFeatureForPage("dashboard","profile"'));
 assert(loader.includes('dashboard-ui.css?v=3.4.0-p9'));
 assert(loader.includes('dashboard.js?v=3.4.0-p8'));
-assert(html.includes('feature-loader.js?v=3.2.1-p80')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
+assert(html.includes('feature-loader.js?v=3.2.1-p81')&&!html.includes('feature-loader.js?v=3.2.1-p76'),"The cached feature loader itself must be invalidated.");
 assert(loader.includes('dashboard.js?v=3.4.0-p8'));
 const profileLoadStart=html.indexOf("async function loadProfileData()");
 const rendererLoad=html.indexOf('await window.SwiftDictionaryFeatureLoader.load("dashboard")',profileLoadStart);
@@ -51,8 +51,8 @@ assert(css.includes("#profilePage .dashboard-tab-panel{")&&css.includes("grid-te
 assert(css.includes("#profilePage #dashboardFlashcardSection .dashboard-flashcard-weak-card")&&css.includes("#profilePage #dashboardEducationTileSection"),
   "Dashboard Flashcards/Weak Memory and EducationTile panels must have explicit visual treatments.");
 
-assert(html.includes('feature-loader.js?v=3.2.1-p80'));
-assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p80')&&build.includes('3.4.0-p8')&&build.includes('3.4.0-p8'),
+assert(html.includes('feature-loader.js?v=3.2.1-p81'));
+assert(build.includes('feature-loader[.]js')&&build.includes('3.2.1-p81')&&build.includes('3.4.0-p8')&&build.includes('3.4.0-p8'),
   "Pages build rewrite must preserve all three Dashboard cache revisions.");
 assert(browserTests.includes("const profileMarkup=indexHtml.slice(profileStart,profileEnd)")&&browserTests.includes('SwiftDictionaryFeatureLoader.load("dashboard")'),
   "Dashboard browser tests must use the real index.html markup and actual lazy asset loader.");
