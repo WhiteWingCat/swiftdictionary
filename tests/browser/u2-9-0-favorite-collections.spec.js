@@ -514,16 +514,14 @@ test("Premium plan opens a dedicated comparison page with all six complete featu
   await trigger.click();
   await page.waitForURL(/premium-plan\.html(?:$|\?)/);
   await expect(page.getByRole("heading", { name: "Free vs Premium" })).toBeVisible();
-  const premiumTheme = await page.evaluate(() => ({
-    colorScheme: getComputedStyle(document.documentElement).colorScheme,
-    pageImage: getComputedStyle(document.querySelector(".premium-page")).backgroundImage,
-    heroImage: getComputedStyle(document.querySelector(".premium-hero")).backgroundImage,
-    comparisonImage: getComputedStyle(document.querySelector(".premium-comparison")).backgroundImage
+  const premiumSurface = await page.evaluate(() => ({
+    standalonePage: document.body.classList.contains("sd-standalone-page"),
+    premiumPage: document.body.classList.contains("sd-premium-page"),
+    heroRadius: getComputedStyle(document.querySelector(".premium-hero")).borderRadius
   }));
-  expect(premiumTheme.colorScheme).toBe("dark");
-  expect(premiumTheme.pageImage).not.toBe("none");
-  expect(premiumTheme.heroImage).not.toBe("none");
-  expect(premiumTheme.comparisonImage).not.toBe("none");
+  expect(premiumSurface.standalonePage).toBe(true);
+  expect(premiumSurface.premiumPage).toBe(true);
+  expect(premiumSurface.heroRadius).not.toBe("0px");
   await expect(page.getByRole("table", { name: "Free and Premium plan comparison" })).toBeVisible();
   const rows = page.locator(".premium-comparison-row");
   await expect(rows).toHaveCount(6);
