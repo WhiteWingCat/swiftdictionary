@@ -1302,3 +1302,20 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Responsive widths, standalone pages, Data Sources wrapping, lazy dropdown behavior, compact notification geometry and consolidated language-refresh toast all passed.
 - Phase 0 baseline confirmed unchanged at `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 - The EducationTile/Games regression passed. The Flashcards timing/transition/mobile suite is the final outstanding acceptance gate and must pass before Phase 6 is marked complete.
+
+
+### U3.4 Phase 6 closeout — COMPLETE (2026-12-08)
+
+**Acceptance run:** [#47962392691](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47962392691), conclusion `success`, head `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`.
+
+- Actual Cloudflare Pages responsive/performance job passed. Rendered screenshots were captured and visually inspected at 320, 360, 375, 390, 430, 768, 1024 and 1440 CSS px, plus standalone Data Sources, Terms, Feedback and Premium pages.
+- EducationTile/Games focused regression: **13/13 passed**. Flashcards five-second feedback / separate two-second transition / manual Next / course-mode / mobile regression: **5/5 passed**.
+- Actual Pages preview was compared with Production. The main branch was verified unchanged at Phase 0 baseline `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+- Corrected candidate LCP medians: mobile 784 ms cold / 764 ms warm; desktop 404 ms cold / 260 ms warm. CLS: ~0.0004 mobile and ~0.0081/0.0106 desktop. Candidate LCP remains below one second and CLS below 0.011.
+- Quantified trade-off: +7.5 KB initial transfer (~2.4%), +2 requests, +173 initial DOM nodes for the shared UI and expanded multilingual controls. The initial Dictionary DOM contains eight custom language controls but zero custom option buttons; Dashboard assets remain lazy. The added resources are `ui-polish.css` and `global-language-selectors.js`. This is documented as an accepted feature cost; no material Core Web Vitals failure remains.
+- Fixed Data Sources mobile horizontal overflow, lazy-rendered hidden language dropdown options, compacted mobile toast geometry, and consolidated course/translation refresh notices into one shared toast.
+- The warm performance sample now returns to Dictionary before reload, so cold and warm samples compare the same route. This removed the false high CLS from reloading the previously visited Games page.
+- Cross-phase regression guards were aligned with current asset versions. Phase 3 Lessons, Phase 4 Quiz, Phase 5 Dashboard, Phase 2 Dictionary and shared UI polish validations passed after their corresponding guard/test updates.
+- No Production or Staging Supabase project, schema, data, RLS, RPC or configuration was changed. No merge to `main` or Production deployment was performed.
+
+Phase 6 is technically complete. Phase 7 remains responsible for exact staging candidate owner review, any separately approved migration, release regression, explicit approval, merge and Production verification.
