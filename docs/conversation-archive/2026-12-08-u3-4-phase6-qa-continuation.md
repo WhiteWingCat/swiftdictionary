@@ -240,3 +240,10 @@ The latest run triggered by `a639c50ef0670c8e4ce8ec285a4d706a5a98f585` is the cu
 
 
 The follow-up performance artifact also showed the notification toast was visually obscuring pagination despite being non-interactive. The compact-width fix and 320px geometry assertion are included in the latest browser run. The final diagnostic payload now additionally records DOM node counts by major app panel, body-level child breakdown, custom language-control/option counts, individual layout-shift source nodes/rectangles and long-task attribution. Latest commit: `2010b6ad92a5815967d53cf0c64565ce23116c77`. This is the current final candidate run to inspect.
+
+
+## Cross-phase regression after lazy selector optimization
+
+The U3.4 Phase 3 Lessons browser suite exposed one test that still assumed the custom Lessons topic dropdown had already rendered every option while closed. That expectation contradicted the new lazy-render behavior. Updated the test to open the custom selector, verify the options and gradient, then close it with Escape. No application behavior was reverted. Commit: `695cc0a5bb09b4b6a094f6e137c8e8239755154f`.
+
+The Phase 3 runtime/content validator and actual preview asset checks passed in run #47961194029; only the focused browser test had this stale eager-render expectation. The Phase 3 test rerun and Phase 4 cache-guard rerun are pending.
