@@ -216,3 +216,24 @@ Follow-up commits:
 - `473c4ed7534dd57974d6d16063105732bf644222`: include standalone pages in Phase 6 triggers and group runs by branch.
 
 Run #47959717172 (run 83) was triggered with the selector optimization and was in progress at archive update. The latest run triggered by `473c4ed7534dd57974d6d16063105732bf644222` includes the overflow fix, lazy selector regression and corrected CLS calculation; inspect its final screenshots and metrics before Phase 6 closure.
+
+
+## Latest full responsive pass and remaining performance investigation
+
+Workflow #47959907147 (run 85) completed the actual Cloudflare Pages responsive/browser/performance job successfully:
+- Responsive audit passed across the configured mobile/tablet/desktop widths and standalone pages, including the corrected Data Sources wrapping.
+- Actual Pages preview and Production comparison completed with three cold/warm trials on mobile-throttled and unthrottled desktop profiles.
+- The candidate's initial transfer was about 2.4% higher (+7.5 KB), with two additional requests and 174 additional initial DOM elements after the lazy selector optimization. Candidate LCP medians were 808 ms mobile cold / 780 ms mobile warm and 384 ms desktop cold / 600 ms desktop warm, versus baseline 584 / 500 / 284 / 360 ms. Candidate cold CLS was low (~0.0004), but warm session-window CLS was higher (mobile ~0.300 vs baseline ~0.190; desktop ~0.435 vs ~0.273). Mobile cold long-task time was ~208 ms vs ~70 ms baseline. These are synthetic lab medians, but the differences are consistent enough to investigate rather than dismiss.
+- The candidate still meets a sub-1-second LCP in these lab samples, but it is not yet acceptable to claim "no performance regression". The new selector option lazy-rendering reduced DOM from the earlier 1,242 to 1,185 nodes; more work is needed to explain the remaining 174-node delta and warm CLS/long-task differences.
+- The screenshot review found the mobile notification toast wrapped to three lines and visually covered the Dictionary pagination controls. It is pointer-events:none, but the visual overlap was undesirable. Updated `ui-notifications.js` to use intrinsic max-content width (bounded by viewport), bumped its cache version to p2 and added a 320px geometry assertion (toast height <60px and within viewport).
+- Added layout-shift source node/rect capture and long-task attribution capture to the performance artifact so the next run can identify the elements/tasks responsible for the warm CLS and mobile long-task delta.
+
+Relevant commits:
+- `9edac21557c4b7e2fd4dea2b5dbd4df1d9452f66`: compact toast width.
+- `c40307f216e30658538375576ad808a01585109f`: toast cache version p2.
+- `838a7175f03fbe05871c10bbbecb0d23d2a4bd8f`: mobile toast geometry regression.
+- `11ead06c6f06cc049232edb66a1467c82800a788`: verify toast asset p2 in Pages builds.
+- `a9bbd76160546599b2e592ad0063e381de377f5c`: layout-shift source diagnostics.
+- `a639c50ef0670c8e4ce8ec285a4d706a5a98f585`: long-task attribution diagnostics.
+
+The latest run triggered by `a639c50ef0670c8e4ce8ec285a4d706a5a98f585` is the current performance-investigation run. The Flashcards regression in run 85 was cancelled when the next branch run superseded it; the next run must complete both EducationTile/Games and Flashcards checks before Phase 6 can close.
