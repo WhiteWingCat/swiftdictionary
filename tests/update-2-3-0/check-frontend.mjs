@@ -511,7 +511,17 @@ if (!lessonAllowanceSource.includes("allowanceRemaining<=0")
 const mockElements = {
   dailyLearningPage: {},
   dailyLearningStatus: { textContent: "" },
-  dailyActivityGrid: { innerHTML: "", querySelectorAll: () => [] }
+  dailyActivityGrid: {
+    innerHTML: "",
+    dataset: {},
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener() {},
+    contains: () => true,
+    insertAdjacentHTML(position,markup) {
+      this.innerHTML = position === "afterbegin" ? markup + this.innerHTML : this.innerHTML + markup;
+    }
+  }
 };
 const mockData = {
   user_preferences: {
