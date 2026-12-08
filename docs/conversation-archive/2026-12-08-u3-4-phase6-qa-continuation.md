@@ -107,3 +107,20 @@ This is a real production-build hygiene defect, not merely a test-fixture issue.
 This keeps the user's no-mock-tooling-in-production rule intact and should allow the production-built candidate/baseline comparison to proceed. Workflow #47957172605 failed at the build-artifact verification gate before browser tests started; it did not produce responsive/performance results. The focused Games job from that workflow was still running when checked.
 
 A fresh Phase 6 workflow is triggered by commit `f1dbbe462292eb22c68ba6a059a745b47a4ad7b1`. Its result and artifacts must be reviewed before Phase 6 can close.
+
+
+## Preserve historical baseline build behavior in the comparison
+
+The exact Phase 0 baseline's old `build.sh` contains the same over-specific mock-loader pruning expression. After correcting the candidate build, the baseline production build can still retain the historical inline loader reference. That is part of the actual baseline artifact and should be measured, not artificially erased or treated as a test failure.
+
+The performance comparison has therefore been refined:
+- Candidate production build must have no `mock-testing.js` reference.
+- The historical baseline's legacy reference, if present, is retained and counted in its request/resource measurements.
+- Both revisions are built with their own historical production build scripts, then served with the same local server and browser/network/CPU profiles.
+- The report explicitly documents this difference so the comparison remains transparent.
+
+Commits:
+- `408f49de5981d28c36aca5b4d452110acd857760`: candidate-only mock-loader exclusion assertion; baseline requests are measured.
+- `642eb7506ceb53bdc23f159d60dc3938d016a9de`: workflow artifact verification checks candidate mock-loader exclusion only.
+
+Workflow #47957633474 (run 61) is an earlier run that predates these refinements. The latest workflow triggered by commit `642eb7506ceb53bdc23f159d60dc3938d016a9de` is the relevant run to inspect.
