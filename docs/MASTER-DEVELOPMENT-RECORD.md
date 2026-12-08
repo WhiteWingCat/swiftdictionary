@@ -1255,3 +1255,13 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Added standalone HTML files to Phase 6 workflow path triggers and changed concurrency grouping to the branch, so new Phase 6 commits supersede earlier in-progress runs.
 - Commits: `6172cf0637ffb3fe4cdbde57c5370f45bdd3de88`, `eb15760802882b2283e2959f1c003864147ca69f`, `fc6f2920743a9e6ea27294149487ebb1cda7e0bb`, `57804d0849d76be39ccefebca605365baad909e3`, `940f55065808dd4893a440e9d46072aee3887a94`, `473c4ed7534dd57974d6d16063105732bf644222`.
 - Latest Phase 6 workflow after these changes must be reviewed before closure. Run 78's performance metrics are valid hosted diagnostics but predate the selector optimization and corrected CLS calculation.
+
+
+### Full responsive pass and remaining performance investigation — 2026-12-08
+
+- Actual Pages run #47959907147 (run 85) passed the complete responsive/browser/performance job, including mobile/tablet/desktop widths and standalone pages. The mobile Data Sources overflow fix is verified.
+- Actual Cloudflare performance medians still show a measurable candidate delta: about +2.4% transfer (+7.5 KB), +2 requests, +174 initial DOM nodes; candidate LCP 808/780 ms mobile cold/warm and 384/600 ms desktop cold/warm versus baseline 584/500/284/360 ms. Candidate warm session-window CLS remains high (~0.30 mobile / ~0.435 desktop) compared with baseline (~0.19 / ~0.273); mobile cold long tasks ~208 ms vs ~70 ms. These synthetic lab differences require investigation; do not claim no regression yet.
+- Lazy rendering of language option buttons reduced initial DOM from 1,242 to 1,185. The additional 174 nodes and warm CLS/long-task deltas are being diagnosed with layout-shift source and long-task attribution data.
+- The shared-shell screenshot also revealed the mobile notification toast wrapping to three lines over pagination controls. Changed it to max-content width with a viewport cap, bumped the asset to p2, and added a 320px geometry test.
+- Latest commits: `9edac21557c4b7e2fd4dea2b5dbd4df1d9452f66`, `c40307f216e30658538375576ad808a01585109f`, `838a7175f03fbe05871c10bbbecb0d23d2a4bd8f`, `11ead06c6f06cc049232edb66a1467c82800a788`, `a9bbd76160546599b2e592ad0063e381de377f5c`, `a639c50ef0670c8e4ce8ec285a4d706a5a98f585`.
+- Run 85's EducationTile/Games regression passed, but the Flashcards timing regression was cancelled by a superseding branch run. The latest run must complete both focused suites before Phase 6 closure.
