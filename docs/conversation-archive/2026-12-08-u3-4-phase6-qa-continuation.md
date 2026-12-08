@@ -124,3 +124,25 @@ Commits:
 - `642eb7506ceb53bdc23f159d60dc3938d016a9de`: workflow artifact verification checks candidate mock-loader exclusion only.
 
 Workflow #47957633474 (run 61) is an earlier run that predates these refinements. The latest workflow triggered by commit `642eb7506ceb53bdc23f159d60dc3938d016a9de` is the relevant run to inspect.
+
+
+## Align Phase 6 verification with the actual Cloudflare Pages preview requirement
+
+A final reread of the Phase 6 plan confirmed that screenshots and performance must come from the actual Cloudflare Pages branch preview, not only a local server. The test path has been updated accordingly.
+
+Findings and changes:
+- The Pages build script was rewriting three cache versions backwards relative to the current branch source: feature-loader p80 instead of p81, Games p67 instead of p68, and Lessons p1 instead of p3. Updated `build.sh` to preserve current versions so the branch preview serves the latest U3.4 code.
+- The workflow still verifies the exact checked-out source locally and builds the candidate production artifact to prove that mock tooling is removed from Production output.
+- It now waits for the real branch preview at `https://u3-4-development.swiftdictionary.pages.dev`, verifies the expected feature-loader/Games/Lessons/Flashcards asset versions and mock adapter, and checks the real Production baseline at `https://swiftdictionary.pages.dev`.
+- Responsive screenshots and interaction checks now target the actual branch preview. The performance comparison targets the real Cloudflare Pages preview and Production site, so both use the same CDN provider.
+- Performance sampling now includes three cold/warm trials per profile, throttled mobile CPU/network and unthrottled desktop network, route navigation timings for Lessons/Quiz/Games, feature asset load timings, compressed transfer, requests, LCP, CLS, long tasks, DOM nodes and JS heap where available. Preview-only mock tooling is recorded rather than silently hidden.
+- The performance test timeout was increased to five minutes to accommodate real-host route loads.
+
+Relevant application/QA commits:
+- `778da44424f9e0b2ad68d9884b78502b865221ae`: align build cache versions with current U3.4 assets.
+- `79116dbb8d8fe4735e6405cc37329e5130c34093` and `abb0632a067d71573bdc42743c1cea6f4c327c2b`: verify candidate production artifact, then wait for and test the actual Cloudflare Pages preview/Production.
+- `b4240d36e39b4e52dff226f54e5810330998e18c`: real Cloudflare Pages performance comparison and route/feature timing collection.
+- `89897c25e8ebefae81b0052acfa16474bd5a61a4`: use the actual Flashcards/Games nav selector in route timing.
+- `03205147c47caf9d025ec81263a65c0aa9982033`: allow the longer real-host performance run.
+
+The latest workflow should be looked up by commit `03205147c47caf9d025ec81263a65c0aa9982033` once its run record appears. Earlier local-host runs are superseded for the final actual-preview gate. Phase 6 remains open until actual preview screenshots are visually inspected and the new browser/performance workflow passes.
