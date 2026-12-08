@@ -96,13 +96,9 @@ jobs:
       - name: Serve candidate and Phase 0 baseline locally
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin 87a8b864350001a6a5ecad364b4f9e715fc3a402
-          git worktree add --detach /tmp/swift-phase6-baseline 87a8b864350001a6a5ecad364b4f9e715fc3a402
-          (cd /tmp/swift-phase6-baseline && python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/swift-phase6-baseline-http.log 2>&1) &
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/swift-phase6-http.log 2>&1 &
           echo $! >/tmp/swift-phase6-http.pid
           candidate=http://127.0.0.1:4173
-          baseline=http://127.0.0.1:4174
           ready=false
           for attempt in $(seq 1 30); do
             if curl --connect-timeout 2 --max-time 5 -fsSL "$candidate/?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-index.html \
@@ -130,26 +126,44 @@ jobs:
             echo "Local candidate failed exact-revision asset verification"
             exit 1
           fi
-          baseline_ready=false
+          # Build both exact source revisions through the same production
+          # Pages path. This removes preview-only mock tooling from both
+          # performance samples while preserving the candidate source for UI QA.
+          git fetch --no-tags --depth=1 origin 87a8b864350001a6a5ecad364b4f9e715fc3a402
+          mkdir -p /tmp/swift-phase6-candidate-prod /tmp/swift-phase6-baseline-prod
+          git archive "$GITHUB_SHA" | tar -x -C /tmp/swift-phase6-candidate-prod
+          git archive 87a8b864350001a6a5ecad364b4f9e715fc3a402 | tar -x -C /tmp/swift-phase6-baseline-prod
+          for directory in /tmp/swift-phase6-candidate-prod /tmp/swift-phase6-baseline-prod; do
+            (cd "$directory" && env CF_PAGES=1 CF_PAGES_BRANCH=main \
+              SWIFT_SUPABASE_URL=https://pzymiesazmpyvnfvsbsc.supabase.co \
+              SWIFT_SUPABASE_PUBLISHABLE_KEY=sb_publishable_phase6_lab bash build.sh)
+          done
+          (cd /tmp/swift-phase6-candidate-prod && python3 -m http.server 4175 --bind 127.0.0.1 >/tmp/swift-phase6-candidate-prod-http.log 2>&1) &
+          (cd /tmp/swift-phase6-baseline-prod && python3 -m http.server 4176 --bind 127.0.0.1 >/tmp/swift-phase6-baseline-prod-http.log 2>&1) &
+          perf_candidate=http://127.0.0.1:4175
+          perf_baseline=http://127.0.0.1:4176
+          perf_ready=false
           for attempt in $(seq 1 30); do
-            if curl --connect-timeout 2 --max-time 5 -fsSL "$baseline/?phase6-baseline=$GITHUB_SHA" -o /tmp/swift-phase6-baseline-index.html
-            then
-              baseline_ready=true
-              echo "Phase 0 comparison baseline 87a8b864350001a6a5ecad364b4f9e715fc3a402 served locally"
-              echo "SWIFT_PHASE6_BASELINE_URL=$baseline" >> "$GITHUB_ENV"
+            if curl --connect-timeout 2 --max-time 5 -fsSL "$perf_candidate/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-candidate-prod-index.html \
+              && curl --connect-timeout 2 --max-time 5 -fsSL "$perf_baseline/?phase6-perf=$GITHUB_SHA" -o /tmp/swift-phase6-baseline-prod-index.html \
+              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-candidate-prod-index.html \
+              && ! grep -q 'mock-testing.js' /tmp/swift-phase6-baseline-prod-index.html; then
+              perf_ready=true
+              echo "Production-built candidate and Phase 0 baseline are both served locally without mock tooling"
+              echo "SWIFT_PHASE6_PERF_CANDIDATE_URL=$perf_candidate" >> "$GITHUB_ENV"
+              echo "SWIFT_PHASE6_PERF_BASELINE_URL=$perf_baseline" >> "$GITHUB_ENV"
               break
             fi
             sleep 2
           done
-          if [ "$baseline_ready" != true ]; then
-            cat /tmp/swift-phase6-baseline-http.log || true
-            echo "Phase 0 baseline failed local serving verification"
+          if [ "$perf_ready" != true ]; then
+            cat /tmp/swift-phase6-candidate-prod-http.log /tmp/swift-phase6-baseline-prod-http.log || true
+            echo "Production-built performance artifacts failed local serving verification"
             exit 1
           fi
       - name: Render and inspect responsive mobile/tablet/desktop layouts
         env:
           CI: "true"
-          SWIFT_PHASE6_BASELINE_URL: http://127.0.0.1:4174
         run: npx playwright test tests/browser/u3-4-phase6-live.spec.js --config=playwright.live.config.js --workers=1 --retries=0
       - name: Preserve rendered screenshots and performance measurements
         if: always()
