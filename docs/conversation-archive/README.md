@@ -498,3 +498,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-08 — U3.5 Phase 2 implementation progress
 
 - [U3.5 Phase 2 implementation progress](2026-12-08-u3-5-phase2-implementation-progress.md) — records the feature branch implementation of translated Common Contexts/Related Words, catalogue-derived tone-grouped Pinyin Family, 72 new character records, focused static/Chromium regression success, Cloudflare Pages branch-preview deployment, and remaining coverage/provenance/licensing/visual-review gates. No Production or Supabase changes.
+
+
+## 2026-12-08 — U3.5 Phase 2 expansion and lazy-enrichment progress
+
+- [U3.5 Phase 2 expansion and lazy-enrichment progress](2026-12-08-u3-5-phase2-expansion-and-lazy-enrichment.md) — records 129 new characters, 258 translated contexts, 387 translated related words, ten legacy reading overrides, lazy-loaded detail data, raw asset sizes, focused browser tests and Cloudflare Pages branch-preview status. No Supabase or Production changes.
