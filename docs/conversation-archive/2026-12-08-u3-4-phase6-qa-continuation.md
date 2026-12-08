@@ -252,3 +252,12 @@ The Phase 3 runtime/content validator and actual preview asset checks passed in 
 ## Phase 0 baseline identity verification
 
 The GitHub branch API confirms `main` is still exactly `87a8b864350001a6a5ecad364b4f9e715fc3a402`, the documented Phase 0 baseline commit. Therefore the actual Cloudflare Production URL used in the performance comparison is serving the intended unchanged baseline, not an unrecorded later main revision.
+
+
+## Warm performance sample route correction
+
+The final run #47960969065 (run 92) passed the actual Pages responsive/performance job and captured the expanded diagnostics. Reviewing the DOM breakdown revealed that the "warm reload" sample was taken after the test had navigated through Lessons, Quiz and Games. The app correctly restored the last SPA page (Games) after reload, so warm metrics were measuring Games while cold metrics measured Dictionary. This explains the high warm CLS and the different DOM counts; those values are not valid like-for-like Dictionary warm-load comparisons.
+
+Corrected the performance test to return to Dictionary before the warm reload, then assert `#dictionaryPage` is visible and `#flashcardsPage` is hidden before collecting warm metrics. Route navigation timings remain recorded separately. Commit: `eaf258c4afe3912523ca3641ccc3cadf4a68974d`.
+
+Run 92's EducationTile/Games regression passed. The Flashcards suite was still in progress when this test correction triggered the next branch run, so the latest run must complete both focused suites. The latest warm/cold comparison must be read from the run triggered by `eaf258c4afe3912523ca3641ccc3cadf4a68974d`.
