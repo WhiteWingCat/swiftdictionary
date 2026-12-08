@@ -9,6 +9,7 @@ on:
       - "dashboard.js"
       - "dashboard-ui.css"
       - "ui-polish.css"
+      - "build.sh"
       - "js/core/**"
       - "tests/browser/u3-4-phase6-live.spec.js"
       - "tests/browser/u3-3-games-hub.spec.js"
