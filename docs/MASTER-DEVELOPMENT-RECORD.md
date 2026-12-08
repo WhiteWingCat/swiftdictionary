@@ -1181,3 +1181,12 @@ Phase 6 remains **IN PROGRESS**; responsive geometry is passed, performance is i
 - Application recovery point: `u3.4-development` at `24f4ab2479f8692e08c4c8df22a08a9306a76042`. Production `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 
 Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](conversation-archive/2026-12-08-u3-4-phase6-qa-continuation.md).
+
+
+### Additional Phase 6 QA findings — 2026-12-08
+
+- Workflow #47956795594 (run 58) confirmed the candidate source and exact Phase 0 baseline can both be served locally. The responsive test then found that the Lessons introduction dialog was still open when the test attempted to click Quiz; the modal intercepted the pointer. The screenshot showed the prompt was rendered normally. The test helper now explicitly dismisses the Lessons introduction after the Lessons page becomes ready.
+- The same run correctly detected `mock-testing.js` in the raw Phase 0 source when served on loopback. That raw source is not equivalent to a production Pages artifact because the mock adapter is normally pruned by `build.sh`. The performance comparison now builds both exact source revisions through the Cloudflare Pages production build path, verifies the mock adapter is absent, and serves both production artifacts locally. Interactive Dashboard fixtures remain on the separate preview-source test path.
+- Follow-up commits: `9e71bed43bd3b4245fc176fdec9a6ae8dc8d1859` (Lessons prompt handling and split performance URLs) and `dfb7219cc035b9966e130470afa48a9d2836061a` (production-built candidate/baseline artifacts).
+- Latest workflow #47957172605 (run 60) was **IN PROGRESS** at this update. No Phase 6 completion claim is made until its final jobs and artifacts are reviewed.
+- Detailed findings: [2026-12-08 Phase 6 QA continuation](conversation-archive/2026-12-08-u3-4-phase6-qa-continuation.md).
