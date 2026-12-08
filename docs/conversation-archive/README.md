@@ -478,3 +478,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-07 — U3.4 Phase 5 closeout and Phase 6 kickoff
 
 - [U3.4 Phase 5 closeout and Phase 6 mobile/performance kickoff](2026-12-07-u3-4-phase5-closeout-and-phase6-mobile-performance.md) — owner closes Phase 5 and opens Phase 6; records accepted Dashboard/achievement implementation, bounded-history and privacy release gates, mandatory actual mobile screenshot review, responsive defect checks and desktop/mobile performance comparison against Phase 0. No Production or Supabase changes.
+
+
+## 2026-12-08 — U3.5 Chinese Expansion plan finalized
+
+- [U3.5 Chinese Expansion plan finalized](2026-12-08-u3-5-chinese-expansion-plan.md) — records the owner's approval to finalize the Chinese Expansion plan, including Common Contexts translations, Related Words and tone-grouped Pinyin Family; defines the Dictionary/Lessons/Quiz/Flashcards/EducationTile scope, nine delivery phases, linguistic and translation QA, privacy/licensing and performance gates, and the explicit no-implementation/no-database-change authorization boundary.
