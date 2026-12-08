@@ -18,7 +18,7 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED in `docs/UPDATE-3.5.0-DEVELOPMENT-PLAN.md`, including owner-requested Common Contexts translations, Related Words and tone-grouped Pinyin Family. U3.5 implementation has NOT started; no feature branch, application changes, Staging/Production data changes or Supabase migrations were made.
+**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED and Phase 0 read-only audit is COMPLETE. The audit report is `docs/UPDATE-3.5.0-PHASE-0-AUDIT.md`; Phase 1 requirements/data-contract work is pending owner authorization. U3.5 application implementation has NOT started; no feature branch, application changes, Staging/Production data writes or Supabase migrations were made.
 
 
 ## 2026-12-07 — U3.4 follow-up: full-page gradient and What's New contrast
@@ -1343,3 +1343,14 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 - The phased plan is Phase 0 read-only audit; Phase 1 requirements/data contract; Phase 2 Dictionary; Phase 3 Lessons; Phase 4 Quiz; Phase 5 Flashcards/EducationTile; Phase 6 linguistic/translation QA; Phase 7 responsive/accessibility/performance/privacy/regression; Phase 8 staging review and release authorization.
 - Full plan: [U3.5.0 Development Plan](UPDATE-3.5.0-DEVELOPMENT-PLAN.md). Owner decision and recovery record: [2026-12-08 U3.5 plan archive](conversation-archive/2026-12-08-u3-5-chinese-expansion-plan.md).
 - **Authorization boundary:** plan finalization only. Implementation is NOT STARTED. No feature branch, application edit, content import, Staging/Production write, migration, main merge or deployment is authorized by this plan approval. Phase 0 read-only audit is the next work item when implementation is explicitly started.
+
+
+## 2026-12-08 — U3.5 Phase 0 read-only baseline and feasibility audit
+
+- Owner authorized Phase 0. The read-only audit used `main` at U3.4 release commit `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`, relevant Chinese source/test files, and aggregate-only Production/Staging Supabase queries.
+- **Phase 0 exit gate: PASSED.** The 725-entry Dictionary inventory, 17 Lessons/112 practice questions, 106 Daily Learning records, 1,447 Flashcards, Chinese Quiz/ EducationTile database coverage, translation status, architecture, performance references and licensing/privacy risks are recorded in [U3.5 Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+- Key gaps: Common Contexts and Related Words lack structured translated records; current pinyin inventory is missing `骂 mà` from the example `ma` family; 10 slash-reading entries lack explicit sense arrays; Chinese Daily Learning has no Malay translation asset; Malay support remains machine-assisted with human review/model-licensing checks pending; Flashcard draft labels do not gate runtime use; only 71 Chinese Flashcards advertise zh Translation-mode coverage; and original 206 Dictionary base entries lack recorded source IDs/provenance.
+- Production EducationTile has 720 approved Chinese questions across en/ms/zh display targets; Staging has the same 720 Chinese rows in preview/pending status. Production and Staging Quiz banks have 208 approved Chinese-course English-snapshot rows and 63 approved Chinese-course Malay fill-blank rows. Read-only aggregates only; no individual user data was queried.
+- No application files, feature branches, Staging/Production data, schema, RLS/RPC/configuration, migrations or deployments were changed. No U3.5 implementation has started.
+- Next step: Phase 1 requirements/data-contract work, pending owner authorization and confirmation of the recommended Pinyin Family boundary (only Dictionary-catalogue characters, with common missing family members added to that catalogue).
+- Detailed session archive: [2026-12-08 U3.5 Phase 0 read-only audit](conversation-archive/2026-12-08-u3-5-phase0-read-only-audit.md).
