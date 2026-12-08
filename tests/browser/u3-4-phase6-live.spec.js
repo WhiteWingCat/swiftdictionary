@@ -180,6 +180,8 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   await page.locator("#courseSelect").selectOption("en");
   await page.locator("#translationSelect").selectOption("zh");
   await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#swiftDictionaryToast")).toBeVisible();
+  await expect(page.locator("#preferenceRefreshToast")).toHaveCount(0);
   await page.locator("#accountButton").click();
   await expect(page.locator("#accountMenu")).toBeVisible();
   await page.keyboard.press("Escape");
