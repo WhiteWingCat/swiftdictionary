@@ -146,3 +146,8 @@ Relevant application/QA commits:
 - `03205147c47caf9d025ec81263a65c0aa9982033`: allow the longer real-host performance run.
 
 The latest workflow should be looked up by commit `03205147c47caf9d025ec81263a65c0aa9982033` once its run record appears. Earlier local-host runs are superseded for the final actual-preview gate. Phase 6 remains open until actual preview screenshots are visually inspected and the new browser/performance workflow passes.
+
+
+## Cross-phase cache-guard regression
+
+The build cache version correction also required updating the Phase 5 Dashboard static guard and Pages preview workflow, which still expected feature-loader p80. Updated both to p81. Phase 5 workflow [#47958426242](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47958426242) then completed **successfully**. This confirms the Dashboard cache guard and preview check are aligned with the current build version.
