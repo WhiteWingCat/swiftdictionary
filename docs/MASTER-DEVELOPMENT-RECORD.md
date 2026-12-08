@@ -1231,3 +1231,9 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Updated stale version expectations in `tests/cloudflare-build-routing.sh` for Games p68, Quiz p7, Lessons p3, confirmation r4, Lessons CSS p25 and feature-loader p81.
 - Added `bash tests/cloudflare-build-routing.sh` to Phase 6 static validation, covering both staging preview and production build routing and ensuring the mock adapter is removed from Production output.
 - Latest acceptance workflow: #47958668449 (run 75). Its results are pending review.
+
+
+### Lessons asset cache correction
+
+- Phase 6 run #47958668449 (run 75) exposed a second stale cache rewrite: source `js/core/feature-loader.js` declares Lessons `3.4.0-p3`, while `build.sh` was rewriting it to `3.2.1-p3`. The previous note describing the latter as the source version was incorrect; it reflected the generated artifact.
+- Corrected `build.sh`, `tests/cloudflare-build-routing.sh` and Phase 6 workflow assertions to `3.4.0-p3`. Latest verification is the run triggered by `a88711f558c316fae8eb31d35d6f5714db3e0390`.
