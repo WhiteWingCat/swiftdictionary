@@ -3,6 +3,8 @@ const fs=require("node:fs");
 const path=require("node:path");
 const candidate=process.env.SWIFT_PHASE6_CANDIDATE_URL;
 const baseline=process.env.SWIFT_PHASE6_BASELINE_URL;
+const perfCandidate=process.env.SWIFT_PHASE6_PERF_CANDIDATE_URL;
+const perfBaseline=process.env.SWIFT_PHASE6_PERF_BASELINE_URL;
 const out=path.resolve("test-results/u3-4-phase6");
 fs.mkdirSync(out,{recursive:true});
 test.setTimeout(180000);
@@ -82,6 +84,15 @@ async function visit(page,selector,visibleSelector){
   await page.locator(selector).click({timeout:15000});
   await expect(page.locator(visibleSelector)).toBeVisible({timeout:20000});
   await waitForPageReady(page);
+  // Lessons intentionally presents its introduction on entry. Dismiss that
+  // app-owned prompt before navigating onward so it cannot block later tabs.
+  if(visibleSelector==="#lessonsPage"){
+    const intro=page.locator("#learningIntroBackdrop");
+    if(await intro.isVisible().catch(()=>false)){
+      await page.locator("#learningIntroDismiss").click({timeout:5000});
+      await expect(intro).toBeHidden({timeout:5000});
+    }
+  }
   await page.waitForTimeout(250);
   return page.evaluate(started=>performance.now()-started,started);
 }
@@ -216,11 +227,11 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
   fs.writeFileSync(path.join(out,"candidate-responsive.json"),JSON.stringify(report,null,2));
 });
 test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
-  test.skip(!candidate||!baseline,"comparison URLs not supplied");
+  test.skip(!perfCandidate||!perfBaseline,"production-build comparison URLs not supplied");
   const rows=[];
-  expect(new URL(candidate).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
-  expect(new URL(baseline).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
-  for(const [name,url] of [["baseline",baseline],["candidate",candidate]]){
+  expect(new URL(perfCandidate).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
+  expect(new URL(perfBaseline).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
+  for(const [name,url] of [["baseline",perfBaseline],["candidate",perfCandidate]]){
     for(const profile of [{width:390,height:844,name:"mobile",cpu:4,latency:150,download:1.47*1024*1024/8},{width:1440,height:900,name:"desktop",cpu:1,latency:40,download:10*1024*1024/8}]){
       for(let trial=1;trial<=3;trial++){
         const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
@@ -262,6 +273,6 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
       summary[profile+"-"+phase][name].longTaskMs=median(sample.map(row=>row.vitals?.longTasks));
     }
   }
-  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baseline,candidate,rows,summary,method:"Three cold/warm trials per profile; baseline and candidate are local copies served by the same Python HTTP server implementation, with identical Chromium CPU/network throttling. Read-only unauthenticated lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
+  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baselineSource:baseline,candidateSource:candidate,baselineProductionBuild:perfBaseline,candidateProductionBuild:perfCandidate,rows,summary,method:"Three cold/warm trials per profile; candidate and baseline are both built with the production Cloudflare Pages build path (mock adapter and development-only files pruned), then served by the same Python HTTP server implementation with identical Chromium CPU/network throttling. Read-only unauthenticated lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
   console.log("Phase 6 like-for-like performance medians:",JSON.stringify(summary));
 });
