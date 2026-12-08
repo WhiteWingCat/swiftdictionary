@@ -27,9 +27,21 @@ async function openSite(page,base,width,height,mock=false){
     const observer=new MutationObserver(dismiss);
     const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
     if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
-    window.__phase6Vitals={lcp:0,cls:0,longTasks:0,longTaskCount:0};
+    window.__phase6Vitals={lcp:0,cls:0,clsTotal:0,clsSessionValue:0,clsSessionStart:null,clsLast:null,longTasks:0,longTaskCount:0};
     try{
-      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__phase6Vitals.cls+=e.value;}).observe({type:"layout-shift",buffered:true});
+      new PerformanceObserver(list=>{
+        const state=window.__phase6Vitals;
+        for(const e of list.getEntries()){
+          if(e.hadRecentInput)continue;
+          state.clsTotal+=e.value;
+          if(state.clsSessionStart===null||e.startTime-state.clsLast>1000||e.startTime-state.clsSessionStart>5000){
+            state.clsSessionStart=e.startTime;
+            state.clsSessionValue=e.value;
+          }else state.clsSessionValue+=e.value;
+          state.clsLast=e.startTime;
+          state.cls=Math.max(state.cls,state.clsSessionValue);
+        }
+      }).observe({type:"layout-shift",buffered:true});
       new PerformanceObserver(list=>{for(const e of list.getEntries())window.__phase6Vitals.lcp=e.startTime;}).observe({type:"largest-contentful-paint",buffered:true});
       new PerformanceObserver(list=>{for(const e of list.getEntries()){window.__phase6Vitals.longTasks+=e.duration;window.__phase6Vitals.longTaskCount++;}}).observe({type:"longtask",buffered:true});
     }catch(_){}
