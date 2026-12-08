@@ -53,7 +53,7 @@ jobs:
           deployed=0
           for attempt in $(seq 1 24); do
             if curl --fail --silent --show-error --location --max-time 15 "$preview/?quiz-verify=$GITHUB_SHA" -o "$temp_dir/index.html"; then
-              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p76' "$temp_dir/index.html" && ! grep -q 'id="quizRefresh"' "$temp_dir/index.html" && ! grep -q 'id="flashcardsHeading"' "$temp_dir/index.html"; then
+              if grep -q 'KNOWLEDGE CHECK' "$temp_dir/index.html" && ! grep -q 'YOUR NEXT CHALLENGE' "$temp_dir/index.html" && ! grep -q 'quiz-home-hero' "$temp_dir/index.html" && grep -q 'feature-loader.js?v=3.2.1-p81' "$temp_dir/index.html" && ! grep -q 'id="quizRefresh"' "$temp_dir/index.html" && ! grep -q 'id="flashcardsHeading"' "$temp_dir/index.html"; then
                 deployed=1
                 break
               fi
@@ -64,7 +64,7 @@ jobs:
           test "$deployed" -eq 1
           curl --fail --silent --show-error --location "$preview/quiz.js?v=3.4.0-p7" -o "$temp_dir/quiz.js"
           curl --fail --silent --show-error --location "$preview/quiz-ui.css?v=3.4.0-p4" -o "$temp_dir/quiz-ui.css"
-          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p76" -o "$temp_dir/feature-loader.js"
+          curl --fail --silent --show-error --location "$preview/js/core/feature-loader.js?v=3.2.1-p81" -o "$temp_dir/feature-loader.js"
           grep -q 'data-quiz-select' "$temp_dir/quiz.js"
           grep -q 'quizPageState.selectedDifficulty' "$temp_dir/quiz.js"
           grep -q '.quiz-difficulty-picker' "$temp_dir/quiz-ui.css"
