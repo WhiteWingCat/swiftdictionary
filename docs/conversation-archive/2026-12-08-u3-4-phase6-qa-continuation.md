@@ -96,3 +96,14 @@ Follow-up code commits:
 - `dfb7219cc035b9966e130470afa48a9d2836061a`: build both exact source revisions through the Cloudflare Pages production build path, verify that neither HTML artifact contains the mock adapter, and export separate local performance URLs.
 
 Workflow #47957172605 (run 60) was triggered for the latest corrections and remained **IN PROGRESS** at this update. Its final results have not yet been reviewed. Phase 6 remains open until run 60 finishes, all screenshots are visually reviewed and the performance comparison is accepted.
+
+
+## Production build verification defect found and corrected
+
+Workflow #47957172605 (run 60) successfully created both production build directories and invoked the Cloudflare Pages build path. Its verification then found that the resulting HTML still contained `mock-testing.js`. The cause was an over-specific `sed` expression in `build.sh`: the loader is embedded inside an inline `document.write` string, not a standalone literal script tag. The old expression did not match the escaped closing tag, so the reference survived even though the mock file was pruned.
+
+This is a real production-build hygiene defect, not merely a test-fixture issue. The production build now removes the entire inline loader source line with a direct `mock-testing.js` match. A focused local check confirmed that the inline loader line is removed. Commit: `f1dbbe462292eb22c68ba6a059a745b47a4ad7b1`.
+
+This keeps the user's no-mock-tooling-in-production rule intact and should allow the production-built candidate/baseline comparison to proceed. Workflow #47957172605 failed at the build-artifact verification gate before browser tests started; it did not produce responsive/performance results. The focused Games job from that workflow was still running when checked.
+
+A fresh Phase 6 workflow is triggered by commit `f1dbbe462292eb22c68ba6a059a745b47a4ad7b1`. Its result and artifacts must be reviewed before Phase 6 can close.
