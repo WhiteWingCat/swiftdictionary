@@ -3,10 +3,10 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — implementation on u3.5-phase2-dictionary; initial content/UI tranche deployed to branch preview, focused CI passed at c4a81a02c4494f919f6aadf360f7a8b4642d4d96  
-**Implementation status:** Not started  
+**Phase 2 status:** IN PROGRESS — 129 new characters, 258 Common Contexts and 387 Related Words; detail enrichment is lazy-loaded on modal open; focused CI and Cloudflare Pages branch preview passed at 97407cfd84db20610a688d7321508d7a2b461ec8  
+**Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Phase 2 Dictionary implementation, after the owner initiates that phase. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Finish Phase 2 verification, source/provenance and licensing checks, then hand the branch preview to the owner for visual review. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -190,4 +190,4 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ## 7. Current authorization boundary
 
-The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1, and subsequently authorized Phase 1 requirements/data-contract work. The owner directed that AI-assisted linguistic content be marked approved for live-site community review, with accuracy pursued to the best practical standard. This publication status is not a claim of independent human linguistic review; provenance and correction history must remain visible to maintainers. Dictionary catalogue expansion is deferred to Phase 2 and must not be performed during Phase 1. Phase 0 audit and Phase 1 requirements/data-contract work are complete. Phase 2 has not been initiated. No application implementation, feature branch, content import, database change, migration, merge or deployment has been authorized by this Phase 1 work.
+The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiated Phase 2 Dictionary implementation. AI-assisted linguistic content is owner-approved for live community review; this is not a claim of independent human/native-speaker verification. Provenance and correction history remain recorded. Phase 0 and Phase 1 are complete. Phase 2 is IN PROGRESS on u3.5-phase2-dictionary. No Supabase migration, schema/RLS/RPC change, Production/Staging data write, main merge or Production deployment is authorized by this phase-progress record.
