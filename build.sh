@@ -111,7 +111,9 @@ rm -rf ops content/educationtile
 # in Git, but do not publish them as part of the live website.
 if [[ "$branch" == "main" ]]; then
   # The mock adapter is used by local/preview regression tests only.
-  sed -i -E '/<script src="mock-testing[.]js([?][^"]*)?"><\/script>/d' index.html
+  # The preview loader is emitted from an inline document.write string,
+  # so match the source line directly instead of a literal script-tag pattern.
+  sed -i '/mock-testing[.]js/d' index.html
   rm -f mock-testing.js typing-qa-mode.js README.md build.sh playwright.config.js
   rm -f SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql
   rm -rf .github content docs scripts supabase tests
