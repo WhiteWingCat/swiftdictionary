@@ -154,6 +154,7 @@ jobs:
             exit 1
           fi
           grep -q 'global-language-selectors.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/index.html
+          grep -q 'ui-notifications.js?v=3.2.0-p2' /tmp/swift-phase6-candidate-prod/index.html
           if ! grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-candidate-prod/js/core/feature-loader.js; then
             echo "Production candidate did not retain Lessons p3"
             exit 1
@@ -165,6 +166,7 @@ jobs:
             if curl --connect-timeout 3 --max-time 10 -fsSL "$preview/?phase6-preview=$GITHUB_SHA-$attempt" -o /tmp/swift-phase6-preview-index.html \
               && grep -q 'feature-loader.js?v=3.2.1-p81' /tmp/swift-phase6-preview-index.html \
               && grep -q 'global-language-selectors.js?v=3.4.0-p3' /tmp/swift-phase6-preview-index.html \
+              && grep -q 'ui-notifications.js?v=3.2.0-p2' /tmp/swift-phase6-preview-index.html \
               && curl --connect-timeout 3 --max-time 10 -fsSL "$preview/js/core/feature-loader.js?phase6=$GITHUB_SHA" -o /tmp/swift-phase6-preview-loader.js \
               && grep -q 'games.js?v=3.3.0-p68' /tmp/swift-phase6-preview-loader.js \
               && grep -q 'lessons.js?v=3.4.0-p3' /tmp/swift-phase6-preview-loader.js \
