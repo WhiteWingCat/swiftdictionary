@@ -1,0 +1,189 @@
+# SwiftDictionary Update 3.5.0 — Chinese Expansion Development Plan
+
+**Status:** PLAN FINALIZED — 2026-12-08  
+**Implementation status:** Not started  
+**Documentation branch:** `docs/master-development-record`  
+**Next step:** Phase 0 read-only audit, on a separate task/feature branch only after the owner authorizes implementation work.
+
+## 1. Purpose
+
+U3.5 expands the Simplified Chinese learning experience across Dictionary, Lessons, Quiz, Flashcards and EducationTile. It builds on the U3.4 application shell and visual system rather than replacing them.
+
+The Dictionary expansion has three explicit owner requirements:
+
+1. **Common-context translations:** show how a character or vocabulary item's meaning is expressed in common lexical contexts, with translations in the currently selected translation language.
+2. **Related Words:** show useful vocabulary containing or directly related to the reviewed character, with pinyin, contextual meaning and selected-language translation.
+3. **Pinyin Family:** directly below Related Words, show other Chinese characters sharing the same Mandarin pinyin syllable, grouped by tone. The tone is excluded when determining family membership; it is shown when grouping the results.
+
+The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (second), `马 mǎ` (third), `骂 mà` (fourth), and `吗 ma` (neutral tone). This is an illustration of the grouping rule, not a claim that these are the only characters in the family.
+
+## 2. Product scope
+
+### 2.1 Chinese Dictionary
+
+- Expand and improve Chinese character and vocabulary coverage based on the Phase 0 inventory and Phase 1 approved content targets.
+- Preserve character search and pinyin search, including pinyin without tone marks.
+- Keep one character per square in the Chinese word grid; multi-character vocabulary belongs in detail/context sections, not oversized character tiles.
+- Preserve pinyin placement beneath the character.
+- Improve character and vocabulary definitions to represent common meanings and distinguish senses where context changes the meaning.
+- Add **Common Contexts** to character/vocabulary details. Each item should show a natural Chinese word or phrase, its context-specific meaning, and its translation in the active translation language. These are lexical contexts, not a return of the previously removed generic everyday-conversation example-sentence section.
+- Add **Related Words** with Chinese vocabulary, pinyin, contextual meaning and active-translation-language translation. Prioritise useful, natural and semantically relevant words over mechanically generated combinations.
+- Add **Pinyin Family** immediately below Related Words. Determine family membership by the same standard Mandarin Hanyu Pinyin initial+final syllable with tone removed; group valid characters under first, second, third, fourth and neutral tone headings. Display each character with its tone-marked pinyin and a concise meaning/translation. Make each character selectable to open its Dictionary detail.
+- Handle polyphonic characters by associating each verified reading with the appropriate pinyin family and making the reading/context distinction visible. Do not silently choose one reading or create duplicate entries within the same reading group.
+- Include neutral-tone characters only when the neutral reading is linguistically valid; do not infer neutral tone from a missing tone mark.
+- Refresh all context, related-word and pinyin-family translations when the translation selector changes. Returning to a previous language must not expose stale text.
+- Keep the existing Chinese character/stroke-order experience intact. Any change to stroke data or its distribution requires a separate licence and regression review.
+
+### 2.2 Chinese Lessons
+
+- Expand permanent and daily Chinese learning material according to the approved content inventory and curriculum plan.
+- Improve vocabulary, grammar/usage explanations, contextual examples and practice variety.
+- Keep pinyin associated with the correct Chinese text and preserve the established pinyin-under-character presentation where applicable.
+- Ensure lesson content and explanations follow the active translation language, including refresh when the course/translation selection changes.
+- Preserve lesson progress, resume state, allowances, saved words and existing navigation.
+
+### 2.3 Chinese Quiz
+
+- Expand the Chinese question bank and improve linguistic accuracy, distractor quality, answer explanations and difficulty balance.
+- Include content that tests character recognition, pinyin, contextual vocabulary and meaning distinctions where supported by the audited content model.
+- Preserve existing Quiz session lifecycle, answer evaluation, review behaviour, account isolation and secure handling of answer keys.
+- Verify all supported Chinese course/translation combinations, including Chinese–Chinese.
+
+### 2.4 Chinese Flashcards and EducationTile
+
+- Expand useful Chinese vocabulary and question coverage without relying on shallow substitutions or excessive repetition.
+- Keep Flashcards modes, timing, review, saving and session restoration intact.
+- Keep EducationTile Q/T/L/B/R behaviour, feedback timing, board lifecycle, allowance and Recent Games behaviour intact.
+- Ensure Chinese content, pinyin, explanations and translations are correct for the selected language pair.
+- Preserve the current Games visual design and responsive animation behaviour; this is a content/quality expansion, not an unrequested Games redesign.
+
+## 3. Language and translation contract
+
+- Chinese remains the learning language for this update; supported translation targets are determined from the current application language-pair matrix and verified during Phase 0.
+- All currently supported course/translation combinations must continue to work, including same-language pairs (English–English, Chinese–Chinese and Malay–Malay) and the supported cross-language pairs.
+- Chinese–Chinese must remain useful: explanations and contextual glosses should be authored in clear Chinese rather than left blank or replaced with English.
+- For Chinese-to-English and Chinese-to-Malay, translations must be context-specific and idiomatic, not word-for-word substitutions where those would misrepresent the meaning.
+- Pinyin must be standard Mandarin Hanyu Pinyin with correct tone marks, syllable boundaries and reading-to-character alignment.
+- Pinyin-family membership is based on the tone-neutral syllable; tone is a display/grouping attribute. Characters with multiple verified readings may appear in more than one family, once per distinct reading.
+- All translations and content must refresh after selector changes and when switching back and forth. No stale labels, definitions, explanations, examples or cached content may remain visible.
+- No fixed vocabulary/question/lesson counts are invented in this plan. Phase 0 measures the current baseline; Phase 1 sets explicit, testable targets and records the source/content mix before bulk authoring begins.
+
+## 4. Phased delivery plan
+
+### Phase 0 — Read-only baseline and feasibility audit
+
+- Inspect the current `main` release and relevant Chinese Dictionary, Lessons, Quiz, Flashcards and EducationTile source/data modules.
+- Inventory existing Chinese characters, vocabulary, definitions/senses, pinyin/readings, related words, translations, lessons, Quiz questions, Flashcards and EducationTile records.
+- Measure current coverage for every supported course/translation pair and identify same-language gaps.
+- Inspect the current dictionary data model and retrieval path to determine whether context, related-word and pinyin-family data can be represented without a database migration.
+- Assess polyphonic-character representation, tone normalization, neutral-tone handling, character variants and duplicate detection.
+- Review content provenance and licences, including dictionary/translation sources and any stroke-order assets.
+- Record the U3.4 visual, mobile and performance baseline; identify which feature/language assets are already lazy-loaded.
+- Produce a gap report, dependency map, risk register and recommended implementation architecture. No application edits, data imports, staging writes or Production changes in this phase.
+
+**Exit gate:** baseline inventory and feasibility report are evidence-backed; no unsupported content-count assumptions remain.
+
+### Phase 1 — Requirements, data contract and content architecture
+
+- Convert the Phase 0 findings into a field-level Chinese content schema and authoring/validation contract.
+- Define how a character links to common contexts, related words, pinyin readings, tone groups, meanings and per-language translations.
+- Define pinyin normalization and family lookup rules, including polyphonic characters, neutral tone, Unicode normalization and deduplication.
+- Set measurable content-volume and coverage targets from the audited baseline; define the 80/20 new-versus-reused content policy only where appropriate and explicitly record source provenance.
+- Define human linguistic-review requirements, automated validation, review status and correction workflow.
+- Choose static/lazy-loaded language packages, indexed lookup or existing backend structures based on evidence. Any proposed schema/RPC/migration change must be documented and separately reviewed before it is applied.
+- Finalize the phase-specific UI acceptance criteria using the U3.4 Dictionary design as the visual reference.
+
+**Exit gate:** approved content model, target matrix, provenance/licensing plan, validation rules and UI behaviour contract.
+
+### Phase 2 — Chinese Dictionary expansion
+
+- Implement the approved data model and content pipeline.
+- Deliver Common Contexts, Related Words and the Pinyin Family section in the order and hierarchy specified above.
+- Make family characters selectable and ensure navigation opens the correct character and reading.
+- Integrate selected-language translations and immediate selector refresh.
+- Preserve character grid sizing, pinyin placement, stroke-order functionality, free unlimited search and the U3.4 Dictionary gradient/panel/control visual system.
+- Add focused tests for search, detail rendering, context links, related-word relevance, pinyin-family membership, tone grouping and navigation.
+
+**Exit gate:** the complete Dictionary scope passes static/content checks and focused rendered-browser tests across representative characters, readings and supported translation languages.
+
+### Phase 3 — Chinese Lessons expansion
+
+- Implement the approved Chinese curriculum/content batches and practice improvements.
+- Integrate context vocabulary and pinyin consistently with Dictionary data where reuse is linguistically sound.
+- Verify permanent and daily lessons, course/translation refresh, progress persistence and responsive UI.
+
+**Exit gate:** lesson inventory targets and quality thresholds are met; focused Lessons and cross-language tests pass.
+
+### Phase 4 — Chinese Quiz expansion
+
+- Implement approved Chinese Quiz question batches, answer explanations and difficulty distribution.
+- Validate answer correctness, distractor uniqueness, script/pinyin consistency and translation accuracy.
+- Preserve secure answer-key handling, saved/resumable sessions and account-scoped review.
+
+**Exit gate:** question-bank targets and validators pass; focused authenticated/mock and rendered-browser Quiz checks pass at the tested scope.
+
+### Phase 5 — Chinese Flashcards and EducationTile expansion
+
+- Implement the approved Flashcards and EducationTile content batches.
+- Verify mode coverage, pinyin/translation/explanation consistency, repetition levels and answer-key integrity.
+- Preserve timing, transition, manual next-round, session restoration, allowances, Recent Games and all established mobile/desktop behaviour.
+
+**Exit gate:** content and feature-specific regressions pass for Flashcards and EducationTile, including same-language and cross-language cases.
+
+### Phase 6 — Consolidated Chinese linguistic and translation QA
+
+- Run automated structural, duplicate, pinyin, tone, reading, sense, translation and cross-feature consistency checks over the complete U3.5 candidate.
+- Conduct human review of Mandarin readings, contextual meaning, related-word relevance, polyphonic entries, neutral tone and idiomatic English/Malay/Chinese translations.
+- Check Simplified Chinese consistency and ensure no unsupported Traditional Chinese scope is silently introduced.
+- Resolve all high-severity linguistic errors; explicitly record any bounded, non-blocking content limitations.
+
+**Exit gate:** all mandatory linguistic checks pass; remaining exceptions are documented and do not mislead learners.
+
+### Phase 7 — Responsive, accessibility, performance, privacy and regression verification
+
+- Test Dictionary, Lessons, Quiz, Flashcards and EducationTile on representative phone, tablet and desktop viewports; inspect actual rendered screenshots for clipping, overlap, overflow, stale UI and interaction defects.
+- Test keyboard/focus/accessibility behaviour for new detail sections and pinyin-family character navigation.
+- Test all supported course/translation pairs, same-language pairs, language switching in both directions and return-to-previous-language refresh.
+- Measure cold/warm mobile and desktop performance on constrained and normal profiles: HTML/JS/CSS/data transfer, request count, startup and feature-navigation time, long tasks, layout shift, DOM growth and memory where tooling permits.
+- Confirm Chinese content packages remain lazy/on-demand and pinyin-family lookup does not require downloading the entire dictionary.
+- Run risk-based focused, cross-feature or full regression according to the changed dependency surface; report each check as Passed, Failed, Blocked, Not Applicable or Not Run.
+- Review Malaysia PDPA applicability, international privacy/age considerations, content/data licensing and cross-border processing where relevant. Do not represent the review as legal certification.
+
+**Exit gate:** no unresolved release-blocking correctness, privacy, security, accessibility, responsive or performance regressions; all evidence is tied to the exact candidate commit.
+
+### Phase 8 — Staging review and release authorization
+
+- Only after Phases 0–7 pass, prepare one consolidated Cloudflare Pages branch preview and any required isolated staging data.
+- Do not apply a Staging or Production migration without reviewing its exact SQL, effects, rollback/recovery path and receiving the required owner approval.
+- Present the owner with the exact candidate, change summary, screenshots, known limitations, regression evidence and any migration decision.
+- Incorporate owner feedback and rerun affected tests.
+- Update README and What's New for the release candidate.
+- Merge to `main), apply any explicitly approved Production migration in the required order, and verify the actual Cloudflare Pages Production deployment only after explicit owner release approval.
+
+**Exit gate:** owner explicitly approves the exact release candidate and each required Production action; deployment and live verification are separately evidenced.
+
+## 5. Design and implementation constraints
+
+- **Visual continuity:** U3.4 Dictionary is the canonical reference. Preserve its blue-to-purple gradient, raised blue/purple controls, panel depth, readable contrast and responsive spacing. Do not regress to a generic dark global background or white panels.
+- **Search:** dictionary lookup remains free and unlimited; do not subscription-gate character, word-grid, pinyin or related-character discovery.
+- **Performance:** keep the initial Dictionary shell lean; load only required Chinese data and feature assets on demand. Use indexed/sharded lookup for large pinyin-family and related-word relationships.
+- **Data integrity:** preserve account isolation, saved words, preferences, lesson progress, Quiz sessions, Flashcards state, EducationTile state and Supabase RLS/security.
+- **Architecture:** prefer existing structures and static/lazy language packages where they meet requirements. Do not introduce paid infrastructure or recurring services without explicit approval.
+- **Database:** no Production Supabase schema/data/RLS/RPC/configuration change or migration without explicit approval. No database change is assumed by this plan.
+- **Branches:** documentation stays on `docs/master-development-record`; future implementation uses one focused feature branch created from the then-current `main`, unless the owner explicitly approves a cumulative branch. Do not create an implementation branch or modify application code merely to finalize this plan.
+- **Hosting:** Cloudflare Pages remains the intended hosting platform. GitHub Pages is not an alternative Production target; its existing publishing configuration remains a separate U3.4 release-closeout item.
+- **Scope boundaries:** U3.5 is Chinese Expansion. English expansion, Malay expansion, subscriptions, Japanese preparation and Japanese launch remain in their previously accepted later roadmap positions. Do not silently pull those milestones into U3.5.
+
+## 6. Release roadmap after U3.4
+
+1. U3.4 — UI, Achievements and Quality of Life: merged to `main` on 2026-12-08; post-merge Cloudflare Production confirmation remains a separate closeout check.
+2. **U3.5 — Chinese Expansion:** this finalized plan.
+3. U3.6 — English Expansion.
+4. U3.7 — Malay Expansion.
+5. U3.8 — Subscriptions.
+6. U3.9 — Japanese preparation and performance.
+7. U4.0 — Japanese.
+
+## 7. Current authorization boundary
+
+The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1. This approval is **not** authorization to begin application implementation, create or modify a feature branch, write/import content, change Staging or Production data, apply migrations, merge to `main), activate subscriptions, or deploy. The next work item is the read-only Phase 0 audit when implementation work is explicitly started.
