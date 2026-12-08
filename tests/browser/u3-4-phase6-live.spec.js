@@ -229,29 +229,47 @@ test("Phase 6 rendered responsive audit and screenshots on the current Pages pre
 test("Phase 6 desktop/mobile cold and warm startup comparison against current production baseline",async({browser})=>{
   test.skip(!perfCandidate||!perfBaseline,"production-build comparison URLs not supplied");
   const rows=[];
-  expect(new URL(perfCandidate).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
-  expect(new URL(perfBaseline).hostname,"candidate and baseline must use equivalent local serving").toBe("127.0.0.1");
+  expect(new URL(perfCandidate).hostname,"candidate must be the real Cloudflare Pages preview").toBe("u3-4-development.swiftdictionary.pages.dev");
+  expect(new URL(perfBaseline).hostname,"baseline must be the real Cloudflare Pages production site").toBe("swiftdictionary.pages.dev");
   for(const [name,url] of [["baseline",perfBaseline],["candidate",perfCandidate]]){
-    for(const profile of [{width:390,height:844,name:"mobile",cpu:4,latency:150,download:1.47*1024*1024/8},{width:1440,height:900,name:"desktop",cpu:1,latency:40,download:10*1024*1024/8}]){
+    for(const profile of [{width:390,height:844,name:"mobile",cpu:4,network:{latency:150,download:1.47*1024*1024/8}},{width:1440,height:900,name:"desktop",cpu:1,network:null}]){
       for(let trial=1;trial<=3;trial++){
         const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},reducedMotion:"reduce"});
         const page=await context.newPage();
         const cdp=await context.newCDPSession(page);
         await cdp.send("Network.enable");
-        await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.latency,downloadThroughput:profile.download,uploadThroughput:profile.download/4,connectionType:profile.name==="mobile"?"cellular3g":"wifi"});
+        if(profile.network)await cdp.send("Network.emulateNetworkConditions",{offline:false,latency:profile.network.latency,downloadThroughput:profile.network.download,uploadThroughput:profile.network.download/4,connectionType:"cellular3g"});
         await cdp.send("Emulation.setCPUThrottlingRate",{rate:profile.cpu});
         await openSite(page,url,profile.width,profile.height);
         const cold=await vitals(page,name+"-"+profile.name+"-cold-"+trial);
-        if(name==="candidate")expect(cold.mockAdapterAssets,"candidate production build must exclude mock tooling").toEqual([]);
         expect(cold.dashboardAssets,"Dashboard assets must stay lazy in normal sessions").toEqual([]);
+        const coldRoutes={};
+        coldRoutes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
+        coldRoutes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
+        coldRoutes.games=await visit(page,'[data-page="games"]',"#gamesHub");
+        cold.routeNavigationMs=coldRoutes;
+        cold.featureLoadTimings=await page.evaluate(()=>{
+          const files=["lessons.js","quiz.js","games.js","flashcards.js","dashboard.js"];
+          const entries=performance.getEntriesByType("resource");
+          return Object.fromEntries(files.map(file=>[file,entries.filter(entry=>entry.name.includes(file)).map(entry=>({startTime:entry.startTime,responseEnd:entry.responseEnd,duration:entry.duration,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}))]));
+        });
         rows.push(cold);
         await page.reload({waitUntil:"domcontentloaded"});
         await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:25000});
         await page.waitForLoadState("load",{timeout:20000}).catch(()=>{});
         await page.waitForTimeout(1000);
         const warm=await vitals(page,name+"-"+profile.name+"-warm-"+trial);
-        if(name==="candidate")expect(warm.mockAdapterAssets,"candidate warm build must exclude mock tooling").toEqual([]);
         expect(warm.dashboardAssets).toEqual([]);
+        const warmRoutes={};
+        warmRoutes.lessons=await visit(page,'[data-page="lessons"]',"#lessonsPage");
+        warmRoutes.quiz=await visit(page,'[data-page="quiz"]',"#quizPage");
+        warmRoutes.games=await visit(page,'[data-page="games"]',"#gamesHub");
+        warm.routeNavigationMs=warmRoutes;
+        warm.featureLoadTimings=await page.evaluate(()=>{
+          const files=["lessons.js","quiz.js","games.js","flashcards.js","dashboard.js"];
+          const entries=performance.getEntriesByType("resource");
+          return Object.fromEntries(files.map(file=>[file,entries.filter(entry=>entry.name.includes(file)).map(entry=>({startTime:entry.startTime,responseEnd:entry.responseEnd,duration:entry.duration,transferSize:entry.transferSize,encodedBodySize:entry.encodedBodySize}))]));
+        });
         rows.push(warm);
         await context.close();
       }
@@ -273,6 +291,6 @@ test("Phase 6 desktop/mobile cold and warm startup comparison against current pr
       summary[profile+"-"+phase][name].longTaskMs=median(sample.map(row=>row.vitals?.longTasks));
     }
   }
-  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baselineSource:baseline,candidateSource:candidate,baselineProductionBuild:perfBaseline,candidateProductionBuild:perfCandidate,rows,summary,method:"Three cold/warm trials per profile; candidate and baseline are both built with their own historical production Cloudflare Pages build scripts, then served by the same Python HTTP server implementation with identical Chromium CPU/network throttling. The candidate must exclude the mock adapter; any legacy baseline reference is retained and measured rather than hidden. Read-only unauthenticated lab; no Supabase account/data access. Warm reload uses the same browser context. Resource transferSize is browser-reported and may be zero for cached resources."},null,2));
+  fs.writeFileSync(path.join(out,"performance-comparison.json"),JSON.stringify({generatedAt:new Date().toISOString(),baseline:perfBaseline,candidate:perfCandidate,sourceCandidate:candidate,rows,summary,method:"Three cold/warm trials per profile against the real Cloudflare Pages branch preview and Production site. Both are served by the same Cloudflare Pages/CDN provider and measured in the same Chromium browser with identical mobile network/CPU throttling and an unthrottled desktop profile. Preview-only mock tooling is recorded as a resource, not hidden. Captures compressed/encoded transfer, request counts, navigation milestones, route-navigation durations, feature-load timings, LCP, CLS, long tasks, DOM nodes and JS heap where available. Read-only unauthenticated lab; Supabase config/JS are intercepted and no account/data access occurs. Warm reload uses the same browser context."},null,2));
   console.log("Phase 6 like-for-like performance medians:",JSON.stringify(summary));
 });
