@@ -1279,3 +1279,10 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 
 
 - Verified via GitHub branch metadata that `main` remains exactly at Phase 0 baseline commit `87a8b864350001a6a5ecad364b4f9e715fc3a402`. The actual Production URL used in Phase 6 performance tests therefore represents the documented baseline.
+
+
+### Warm performance sample route correction
+
+- Run #47960969065 (run 92) passed actual Pages responsive/performance QA, but its DOM diagnostics showed the warm reload restored the last visited SPA route (Games), while the cold sample measured Dictionary. The warm CLS/DOM/LCP values were therefore not like-for-like and must not be used as Dictionary warm-load metrics.
+- Updated the performance test to navigate back to Dictionary before reload and assert Dictionary is visible / Games hidden before collecting warm vitals. Route timings remain separately captured.
+- Commit: `eaf258c4afe3912523ca3641ccc3cadf4a68974d`. Latest acceptance run must complete both Games and Flashcards suites and produce corrected warm metrics.
