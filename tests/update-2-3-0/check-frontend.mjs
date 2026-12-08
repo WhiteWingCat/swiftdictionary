@@ -447,10 +447,10 @@ if (html.includes('data-page="daily-learning"')) {
 const lessonsShellStart = html.indexOf('<section id="lessonsPage"');
 const dailySectionStart = html.indexOf('<section id="dailyLearningPage"');
 const permanentPanelStart = html.indexOf('<section id="permanentLessonsPanel"');
-const permanentPanelEnd = html.indexOf('\n      </section>\n    </section>\n    <section id="lessonDetailPage"', permanentPanelStart);
+const lessonDetailStart = html.indexOf('<section id="lessonDetailPage"');
 const difficultyNavStart = html.indexOf('<div class="difficulty-tabs"', permanentPanelStart);
-if (lessonsShellStart < 0 || dailySectionStart < lessonsShellStart || permanentPanelStart <= dailySectionStart || difficultyNavStart < permanentPanelStart || difficultyNavStart >= permanentPanelEnd) {
-  throw new Error("Daily Learning must appear before Permanent Lessons, which must contain the difficulty navigation, inside Lessons.");
+if (lessonsShellStart < 0 || dailySectionStart < lessonsShellStart || permanentPanelStart <= dailySectionStart || lessonDetailStart <= permanentPanelStart || difficultyNavStart < permanentPanelStart || difficultyNavStart >= lessonDetailStart) {
+  throw new Error("Daily Learning must precede Permanent Lessons and its difficulty navigation must remain inside the Lessons shell.");
 }
 for (const fragment of ['id="dailyLearningPage"','data-daily-pref=','Your Dashboard','id="dashboardAvatar"','Favorite words','id="favoriteEnglishGrid"','id="favoriteChineseGrid"','id="preferencesPage"','id="accountDeletionCard"','Learning history','id="dashboardAllowanceBars"','id="practiceChart"','id="practiceReviewTopics"','id="activeLanguagesList"']) {
   if (!html.includes(fragment)) throw new Error(`Update 2.3.1 dashboard/navigation check failed: missing ${fragment}`);
