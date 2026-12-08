@@ -1244,3 +1244,14 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - The rendered mobile test found that the Quiz first-use `learningIntroBackdrop` can intercept the subsequent Games navigation click in a mock signed-in session. The shared test `visit` helper now dismisses a visible first-use intro after any route (Lessons or Quiz) and asserts it is hidden. The application prompt itself is unchanged.
 - Commit: `f15e98a22616b459863047a8ecb72f89aa8584ef`.
 - Local-source focused regressions again passed EducationTile/Games **13/13** and Flashcards timing/transition/mobile **5/5** in run #47957633474. Its responsive failure was test prompt interception, not an app layout defect; its local performance numbers are not accepted as the final comparison.
+
+
+### Actual Pages performance analysis and responsive fix — 2026-12-08
+
+- Actual Cloudflare run #47959009752 (run 78) passed its hosted performance test but the responsive audit found horizontal overflow on `data-sources.html`: 462px document width at 390px viewport. Long source hashes in inline `code` were not breaking. Added `overflow-wrap:anywhere;word-break:break-word`.
+- Run 78's median hosted performance comparison showed approximately +2.0–2.4% transfer (~7.5 KB), +2 requests, +231 initial DOM nodes and higher LCP on the U3.4 preview. The two additional initial resources were `ui-polish.css` and `global-language-selectors.js`; the custom selector script was eagerly duplicating every native option into hidden listboxes. Dashboard assets remained lazy.
+- Optimized `global-language-selectors.js` to render option buttons only when a selector is first opened, preserving the custom UI and keyboard behavior. Bumped its cache version to p3 and added a regression that checks empty initial listboxes, full option rendering on open, Escape dismissal and unrendered hidden preference options.
+- Corrected the Phase 6 layout-shift observer to compute the maximum CLS session window (1-second gap / 5-second window) rather than summing all layout shifts; raw sum remains recorded separately.
+- Added standalone HTML files to Phase 6 workflow path triggers and changed concurrency grouping to the branch, so new Phase 6 commits supersede earlier in-progress runs.
+- Commits: `6172cf0637ffb3fe4cdbde57c5370f45bdd3de88`, `eb15760802882b2283e2959f1c003864147ca69f`, `fc6f2920743a9e6ea27294149487ebb1cda7e0bb`, `57804d0849d76be39ccefebca605365baad909e3`, `940f55065808dd4893a440e9d46072aee3887a94`, `473c4ed7534dd57974d6d16063105732bf644222`.
+- Latest Phase 6 workflow after these changes must be reviewed before closure. Run 78's performance metrics are valid hosted diagnostics but predate the selector optimization and corrected CLS calculation.
