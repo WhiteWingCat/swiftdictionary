@@ -1217,3 +1217,9 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Performance now compares the real Cloudflare Pages branch preview against the Production Pages baseline on the same CDN provider. It captures three cold/warm trials, mobile throttled CPU/network, unthrottled desktop network, route timings for Lessons/Quiz/Games, feature-load timing, transfer/request counts, LCP, CLS, long tasks, DOM nodes and JS heap where supported. Preview-only mock tooling is recorded transparently.
 - Commits: `778da44424f9e0b2ad68d9884b78502b865221ae` (build cache versions), `79116dbb8d8fe4735e6405cc37329e5130c34093` / `abb0632a067d71573bdc42743c1cea6f4c327c2b` (workflow actual preview verification), `b4240d36e39b4e52dff226f54e5810330998e18c` (real Pages route/performance timing), `89897c25e8ebefae81b0052acfa16474bd5a61a4` (Games route selector), `03205147c47caf9d025ec81263a65c0aa9982033` (five-minute browser test timeout).
 - The run triggered by the latest test commit is the only valid final Phase 6 mobile/performance gate. Earlier localhost-based captures remain diagnostic only and cannot close the phase.
+
+
+### Phase 5 cache guard alignment
+
+- The Phase 5 Dashboard static validator and branch-preview workflow still expected feature-loader p80 after the Pages build cache version was correctly advanced to p81. Updated those two stale assertions to p81.
+- Phase 5 workflow #47958426242 completed **SUCCESS** after the guard update. The Dashboard's p8/p9 asset revisions remain unchanged.
