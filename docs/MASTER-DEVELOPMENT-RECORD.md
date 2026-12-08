@@ -1223,3 +1223,11 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 
 - The Phase 5 Dashboard static validator and branch-preview workflow still expected feature-loader p80 after the Pages build cache version was correctly advanced to p81. Updated those two stale assertions to p81.
 - Phase 5 workflow #47958426242 completed **SUCCESS** after the guard update. The Dashboard's p8/p9 asset revisions remain unchanged.
+
+
+### Production build verification and current asset versions — 2026-12-08
+
+- Run #47958494994 (run 73) showed the candidate production build retained feature-loader p81 and Games p68, but the workflow expected the wrong Lessons version prefix. The current feature-loader uses Lessons `3.2.1-p3`, not `3.4.0-p3`; corrected the workflow assertion.
+- Updated stale version expectations in `tests/cloudflare-build-routing.sh` for Games p68, Quiz p7, Lessons p3, confirmation r4, Lessons CSS p25 and feature-loader p81.
+- Added `bash tests/cloudflare-build-routing.sh` to Phase 6 static validation, covering both staging preview and production build routing and ensuring the mock adapter is removed from Production output.
+- Latest acceptance workflow: #47958668449 (run 75). Its results are pending review.
