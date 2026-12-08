@@ -506,7 +506,10 @@ test("Premium plan opens a dedicated comparison page with all six complete featu
   await page.route("https://*.supabase.co/**", route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const trigger = page.locator("#premiumPlanOpen");
+  // At narrow phone widths the top-bar Premium button is intentionally
+  // moved into the account menu to preserve room for the language selectors.
+  await page.locator("#accountButton").click();
+  const trigger = page.locator("#menuPremiumPlanOpen");
   await expect(trigger).toBeVisible();
   await trigger.click();
   await page.waitForURL(/premium-plan\.html(?:$|\?)/);
