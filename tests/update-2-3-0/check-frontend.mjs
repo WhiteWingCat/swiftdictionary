@@ -431,10 +431,15 @@ if (!dailyScript.includes('from("lesson_practice_results")') || !dailyScript.inc
 for (const fragment of [
   'rpc("get_my_lesson_practice_attempts"',
   'getElementById("practiceAccuracy").textContent',
-  'getElementById("practiceTopicsDue").textContent',
-  'getElementById("practiceSummaries").textContent'
+  'getElementById("practiceSummaries").textContent',
+  'getElementById("practiceRetries").textContent',
+  'id="dashboardPracticeTrend"',
+  'id="dashboardPracticeTopicChart"'
 ]) {
-  if (!html.includes(fragment)) throw new Error(`Profile practice insights check failed: missing ${fragment}`);
+  if (!html.includes(fragment)) throw new Error(`Dashboard practice insights check failed: missing ${fragment}`);
+}
+if (html.includes('id="practiceTopicsDue"')) {
+  throw new Error("The retired practiceTopicsDue placeholder must not return to the Dashboard.");
 }
 if (html.includes('data-page="daily-learning"')) {
   throw new Error("Daily Learning must not be a separate top-level navigation destination.");
