@@ -165,3 +165,15 @@ The workflow had incorrectly expected Lessons `3.4.0-p3`; the actual current loa
 The build-routing regression script also contained stale historical versions (Games p66, Quiz p4, Lessons p1, confirmation r2, Lessons CSS p4, feature-loader p65). Updated its expected versions to the current U3.4 assets and added `bash tests/cloudflare-build-routing.sh` to Phase 6's static validation so the production/preview build rules are exercised on every relevant Phase 6 run.
 
 Latest workflow #47958668449 (run 75) includes these corrections and is the current acceptance run. Phase 6 remains open until its actual Cloudflare preview verification, responsive screenshots, performance comparison and focused Games/Flashcards tests finish and are inspected.
+
+
+## Lessons cache-version prefix correction
+
+Run #47958668449 (run 75) exercised the Cloudflare build-routing guard and found that the build script's Lessons rewrite had the wrong version family: it emitted `3.2.1-p3`, while the actual current feature-loader source declares `3.4.0-p3`. The previous archive note that described `3.2.1-p3` as the source version was incorrect; that value came from the rewritten production artifact, not the source loader.
+
+Corrected:
+- `build.sh` now rewrites Lessons to `3.4.0-p3`.
+- `tests/cloudflare-build-routing.sh` expects `3.4.0-p3`.
+- Phase 6 candidate production artifact and actual preview checks expect `3.4.0-p3`.
+
+The latest workflow triggered by commit `a88711f558c316fae8eb31d35d6f5714db3e0390` should be used to verify this correction. Phase 6 remains open.
