@@ -1,9 +1,10 @@
 # SwiftDictionary Update 3.5.0 — Chinese Expansion Development Plan
 
 **Status:** PLAN FINALIZED — 2026-12-08  
+**Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Implementation status:** Not started  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Phase 0 read-only audit, on a separate task/feature branch only after the owner authorizes implementation work.
+**Next step:** Phase 1 requirements/data-contract work, pending owner authorization. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -186,4 +187,4 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ## 7. Current authorization boundary
 
-The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1. This approval is **not** authorization to begin application implementation, create or modify a feature branch, write/import content, change Staging or Production data, apply migrations, merge to `main), activate subscriptions, or deploy. The next work item is the read-only Phase 0 audit when implementation work is explicitly started.
+The owner has approved finalization of this U3.5 plan and the three additional Dictionary requirements described in Section 1. This approval is **not** authorization to begin application implementation, create or modify a feature branch, write/import content, change Staging or Production data, apply migrations, merge to `main), activate subscriptions, or deploy. Phase 0 read-only audit is complete and recorded in [UPDATE-3.5.0-PHASE-0-AUDIT.md](UPDATE-3.5.0-PHASE-0-AUDIT.md). Phase 1 requirements/data-contract work remains pending owner authorization. No application implementation, feature branch, content import, database change, migration, merge or deployment has been authorized.
