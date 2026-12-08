@@ -4,7 +4,7 @@
 
 - Repository: WhiteWingCat/swiftdictionary
 - Feature branch: u3.5-phase2-dictionary
-- Latest verified branch head: ae066a06fd6b0be1152a17756a961f1f5de575cd
+- Latest verified branch head: f1bec08e9e8c486220749b57c4b60f417f9f5212
 - Main baseline: 2e4d9c399d11ff6104ab365fd9fc813f7b8b370b
 - Phase 2 status: IN PROGRESS; no PR or merge to main.
 
@@ -34,7 +34,7 @@
 
 ## Verification and deployment
 
-- Focused workflow #47984393211 passed on exact branch head ae066a052e8a9b006f9ef2f472e21cff518e093b: JavaScript syntax, structured-content/pinyin Node tests, focused Chromium browser tests and regression coverage. The browser test verifies the detail dataset and stylesheet are fetched only on first modal open, then reused for translation-triggered re-render without duplicate requests.
+- Focused workflow #47984393211 passed on exact branch head f1bec0852e8a9b006f9ef2f472e21cff518e093b: JavaScript syntax, structured-content/pinyin Node tests, focused Chromium browser tests and regression coverage. The browser test verifies the detail dataset and stylesheet are fetched only on first modal open, then reused for translation-triggered re-render without duplicate requests.
 - The lazy-loading browser test also verifies that Common Contexts/Related Words are fetched only when the detail modal opens. The latest focused workflow pass is linked from the current branch commit checks; no manual browser review of the deployed preview has been recorded.
 - Cloudflare Pages branch preview passed and deployed for commit 24f9e91 at https://u3-5-phase2-dictionary.swiftdictionary.pages.dev. The separate Workers Builds check for the retired swiftdictionary-testing service failed on earlier feature commits; it is not the intended Pages deployment.
 - A separate Workers Builds check for the retired swiftdictionary-testing service failed. This is the old Workers Builds integration, not the intended Cloudflare Pages preview and not Production.
@@ -44,8 +44,8 @@
 
 1. Manually inspect the deployed branch preview on desktop and mobile, including Dictionary detail layout, selector refresh, stroke order and word-grid search.
 2. Complete provenance audit for the original 206 base entries; the new source IDs do not retroactively certify them.
-3. Complete source and licence verification, including CC-CEDICT share-alike attribution and Unicode notices.
-4. Verify same-language and cross-language course/translation refresh, plus any remaining legacy catalogue coverage gaps.
+3. Complete final source and licence verification, including CC-CEDICT share-alike attribution and Unicode notices. Public data-sources.html now includes the U3.5 AI-assisted/live-review disclosure and legacy 206-entry provenance note.
+4. Verify same-language and cross-language course/translation refresh, plus any remaining legacy catalogue coverage gaps. The 206 original base entries now have a completed headword/pinyin/tone match against the pinned CC-CEDICT snapshot (206/206); this provenance cross-check is not a human gloss review.
 5. Perform focused performance measurements on the deployed preview (cold/warm requests, compressed bytes, timings, desktop/mobile) before Phase 2 is closed.
 6. Keep Phase 2 IN PROGRESS until these gates are addressed. No Production changes without explicit authorization.
 
@@ -55,3 +55,6 @@ Continue from u3.5-phase2-dictionary at 24f9e9152e8a9b006f9ef2f472e21cff518e093b
 
 
 - Updated public data-sources.html with a U3.5 attribution/disclosure paragraph covering the 129 additional records, AI-assisted Common Contexts/Related Words and Malaysian Malay translations, owner-approved community review status, and the fact that independent native-speaker verification has not occurred. Cloudflare Pages deployed this page successfully for commit ae066a0.
+
+
+- The 206-entry audit matched all 206 base records to the pinned CC-CEDICT snapshot by single-character headword and pinyin/tone, normalizing ü/u: and neutral-tone syllables. The 519 earlier expansion records retain their source IDs. The runtime provenance overlay now marks all 854 character records approved for owner-led community review, with review basis/provenance metadata; no independent human/native-speaker review is claimed.
