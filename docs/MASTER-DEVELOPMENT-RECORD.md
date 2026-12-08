@@ -1207,3 +1207,13 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - Candidate production builds are required to contain no mock-loader reference after the `build.sh` correction. Baseline mock-loader requests, if present, are retained in the performance resource measurements and explicitly described in the report.
 - Commits: `408f49de5981d28c36aca5b4d452110acd857760` (test assertions/report method) and `642eb7506ceb53bdc23f159d60dc3938d016a9de` (workflow candidate-only artifact check).
 - The earlier run #47957633474 (run 61) predates this refinement; use the latest run for the final Phase 6 assessment.
+
+
+### Actual Cloudflare Pages Phase 6 verification path — 2026-12-08
+
+- Rechecked Phase 6 plan requirements: screenshots and performance evidence must come from the real Cloudflare Pages branch preview. Local-host-only screenshots/performance are not sufficient for phase closure.
+- Found stale cache rewrites in `build.sh`: feature-loader p80 vs source p81, Games p67 vs source p68, Lessons p1 vs source p3. Updated the build script to preserve the current U3.4 versions so the actual preview serves the correct code.
+- The latest workflow now verifies the exact local source revision and candidate production artifact (mock tooling excluded), waits for the real branch preview and verifies its current feature-loader/Games/Lessons/Flashcards versions, then runs screenshot and browser checks on the actual preview.
+- Performance now compares the real Cloudflare Pages branch preview against the Production Pages baseline on the same CDN provider. It captures three cold/warm trials, mobile throttled CPU/network, unthrottled desktop network, route timings for Lessons/Quiz/Games, feature-load timing, transfer/request counts, LCP, CLS, long tasks, DOM nodes and JS heap where supported. Preview-only mock tooling is recorded transparently.
+- Commits: `778da44424f9e0b2ad68d9884b78502b865221ae` (build cache versions), `79116dbb8d8fe4735e6405cc37329e5130c34093` / `abb0632a067d71573bdc42743c1cea6f4c327c2b` (workflow actual preview verification), `b4240d36e39b4e52dff226f54e5810330998e18c` (real Pages route/performance timing), `89897c25e8ebefae81b0052acfa16474bd5a61a4` (Games route selector), `03205147c47caf9d025ec81263a65c0aa9982033` (five-minute browser test timeout).
+- The run triggered by the latest test commit is the only valid final Phase 6 mobile/performance gate. Earlier localhost-based captures remain diagnostic only and cannot close the phase.
