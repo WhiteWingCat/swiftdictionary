@@ -270,3 +270,18 @@ The run 92 shared-shell screenshot showed two simultaneous notifications: the co
 Updated `showPreferenceRefreshToast` to use `showSwiftDictionaryToast(message,"info",2300)`, removed the duplicate `preferenceRefreshToast` element and CSS, and added a regression asserting language changes produce the shared toast only. This prevents two stacked notifications and reuses the compact width behavior. Commits: `aff27e409008791efa19567951626c587cbeb4d8`, `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`.
 
 The latest Phase 6 run triggered by `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01` should verify the consolidated toast and corrected warm Dictionary comparison.
+
+
+## Final corrected actual Pages performance and responsive result — run 95
+
+Run #47962392691 completed the actual Cloudflare Pages responsive/performance job successfully after the warm-route correction and consolidated toast fix.
+
+- Cold/warm LCP medians: mobile 784/764 ms candidate vs 572/488 ms Production; desktop 404/260 ms vs 252/236 ms.
+- CLS session-window medians: mobile ~0.0004 cold/warm candidate; desktop ~0.0081/0.0106 candidate. All are within the good threshold (<0.1).
+- Initial transfer: +7.5 KB (~2.4%) and +2 requests; initial DOM: +173 nodes. The candidate has 8 custom language controls but **zero custom option buttons** in the initial DOM. The additional DOM is attributable to the new multilingual dictionary controls/content and shared UI, not eager hidden option lists.
+- Dashboard scripts/assets remain absent from the initial Dictionary route.
+- Mobile/tablet/desktop responsive audit, standalone pages, Data Sources overflow, custom selector open/Escape behavior, compact toast geometry and consolidated language-refresh toast all passed.
+- The LCP delta is quantified, but absolute candidate LCP remains below 1 second; CLS is good. This is an accepted, documented trade-off for the added shared UI and multilingual controls, with the unnecessary option DOM removed.
+- Phase 0 baseline identity remains verified: main commit `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+
+At the time of this update, the separate focused EducationTile/Games regression passed and the Flashcards timing/transition/mobile regression was still running. Phase 6 is not closed until that last suite completes successfully.
