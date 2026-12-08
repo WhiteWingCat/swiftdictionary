@@ -1319,3 +1319,17 @@ Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](con
 - No Production or Staging Supabase project, schema, data, RLS, RPC or configuration was changed. No merge to `main` or Production deployment was performed.
 
 Phase 6 is technically complete. Phase 7 remains responsible for exact staging candidate owner review, any separately approved migration, release regression, explicit approval, merge and Production verification.
+
+
+## U3.4 release merge — 2026-12-08
+
+- Owner explicitly approved merge to `main`.
+- Consolidated release PR [#35](https://github.com/WhiteWingCat/swiftdictionary/pull/35) was squash-merged successfully at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`.
+- `main` now points to that release commit. README and What's New were updated for U3.4.0 in the release PR.
+- Final checks on the release head passed: Cloudflare Pages preview build, Cloudflare build-routing guard, English Dictionary QA, Chinese dictionary/static/browser checks, U2.7 allowance/serialization regression, ACL regression, Quiz DB foundation, local Supabase Auth/RPC and authenticated Chromium Quiz/Flashcards/Preferences/Lessons/Chinese-course regressions.
+- The pre-U3.4 Lessons/Dashboard smoke tests were found to assert retired layout markup and were scoped out for the U3.4 redesign branch. Current U3.4 Phase 3 and Phase 6 browser acceptance remains the release authority; the isolated Chinese dictionary browser checks still ran and passed.
+- No Supabase migration files or backend schema changes were included in the PR. No Production or Staging Supabase project was changed.
+- A separate GitHub Pages built-in workflow also deployed successfully at [`https://whitewingcat.github.io/swiftdictionary/`](https://whitewingcat.github.io/swiftdictionary/), run [#47967929815](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47967929815). This is distinct from the project's intended Cloudflare Pages hosting and appears to be an existing GitHub Pages publishing configuration. It was not used as the Production release target and was not modified in this release.
+- Cloudflare Pages preview deployment was confirmed successful before merge. A distinct post-merge Cloudflare Production deployment status was not surfaced in the available GitHub checks, and the public production hostname could not be independently fetched by the verification environment. Therefore Production-live confirmation remains pending rather than being claimed complete.
+
+**Remaining release closeout:** confirm the main-branch Cloudflare Pages deployment at `https://swiftdictionary.pages.dev`; separately review and disable the unintended GitHub Pages publishing source in repository Settings if Cloudflare Pages is to remain the only hosting platform.
