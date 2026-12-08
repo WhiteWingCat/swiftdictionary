@@ -1,6 +1,6 @@
 # SwiftDictionary — Update 3.4.0
 
-> **Release candidate (2026-12-08):** U3.4 is prepared in [PR #35](https://github.com/WhiteWingCat/swiftdictionary/pull/35). The owner has approved the merge; final GitHub checks and Cloudflare Pages Production deployment verification are in progress. Production remains on Update 3.3.2 until the release merge/deployment completes. No Supabase migration is required for U3.4.
+> **Release (2026-12-08):** U3.4 is prepared in [PR #35](https://github.com/WhiteWingCat/swiftdictionary/pull/35). Cloudflare Pages Production deployment is triggered by the release merge and verified as part of release closeout. No Supabase migration is required for U3.4.
 
 ## Update 3.4.0 — Multilingual experience, learning progress and application readiness
 
