@@ -285,3 +285,17 @@ Run #47962392691 completed the actual Cloudflare Pages responsive/performance jo
 - Phase 0 baseline identity remains verified: main commit `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
 
 At the time of this update, the separate focused EducationTile/Games regression passed and the Flashcards timing/transition/mobile regression was still running. Phase 6 is not closed until that last suite completes successfully.
+
+
+## Phase 6 final closeout
+
+Phase 6 is **COMPLETE**. The final acceptance workflow [#47962392691](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/47962392691) completed successfully on `u3.4-development` at `74dd3751d7ac4d49b10db82a56bb4d096a7a5a01`.
+
+- Actual Cloudflare Pages responsive/performance audit passed across 320, 360, 375, 390, 430, 768, 1024 and 1440 CSS px, with rendered screenshots visually inspected. Data Sources, Terms, Feedback and Premium standalone pages passed.
+- EducationTile/Games regression: 13/13 passed. Flashcards regression: 5/5 passed, including five-second answer feedback, separate two-second transition, manual Next round, course/mode coverage and mobile.
+- Candidate LCP: 784/764 ms mobile cold/warm; 404/260 ms desktop cold/warm. CLS: ~0.0004 mobile and ~0.0081/0.0106 desktop. Initial transfer +7.5 KB (~2.4%), +2 requests and +173 DOM nodes; these are the measured shared UI/multilingual control costs. Dashboard assets remain lazy, and hidden dropdown option buttons are not created at initial load.
+- Fixed Data Sources mobile overflow, compacted and consolidated language-refresh notifications, corrected warm-load route methodology and retained actual Production comparison against unchanged Phase 0 main commit `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+- Cross-phase regression guards were updated and their corresponding Phase 2, 3, 4, 5 and shared UI checks passed.
+- No Production/Staging Supabase change, migration, merge to main or Production deployment was performed.
+
+The development plan and MDR now mark Phase 6 complete. Phase 7 remains: owner review of the exact staging candidate, any explicitly approved migration, risk-based release regression, approval, merge and Production verification.
