@@ -177,3 +177,12 @@ Corrected:
 - Phase 6 candidate production artifact and actual preview checks expect `3.4.0-p3`.
 
 The latest workflow triggered by commit `a88711f558c316fae8eb31d35d6f5714db3e0390` should be used to verify this correction. Phase 6 remains open.
+
+
+## Quiz first-use prompt handling in mobile QA
+
+A rendered mobile test showed that Quiz can present its own `learningIntroBackdrop`, just as Lessons does. The startup-only observer is intentionally disabled after initial page preparation so that deliberate What's New/About interactions remain testable; consequently the Quiz introduction remained visible and intercepted the subsequent Games navigation click in the mock signed-in responsive test.
+
+Updated the shared Phase 6 `visit` helper to dismiss the app-owned first-use introduction after **any** route when it is visible, then assert the overlay is hidden before continuing. This is test setup only; the user-facing first-use introduction remains unchanged. Commit: `f15e98a22616b459863047a8ecb72f89aa8584ef`.
+
+The local-source run #47957633474 confirmed the focused regressions again: EducationTile/Games **13/13 passed** and Flashcards timing/transition/mobile **5/5 passed**. Its responsive audit exposed the Quiz prompt interception, and its local performance comparison is diagnostic only because it predates the actual Cloudflare-hosted measurement path. Run #47958796623 is the first actual Pages run; its final screenshot/performance artifacts must be inspected. The next workflow triggered by the prompt-helper correction is the current acceptance run.
