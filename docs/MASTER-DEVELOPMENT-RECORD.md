@@ -1165,3 +1165,19 @@ The immutable Cloudflare preview metadata gate was bypassed safely by serving th
 Phase 6 remains **IN PROGRESS**; responsive geometry is passed, performance is inconclusive, and the remaining targeted UI and Games/Flashcards evidence is pending.
 
 **Follow-up test-harness correction (2026-12-07):** The expanded shared-shell test commit `0e2e3e458709ce1d3ac230b0d16f60219b309758` failed the Node syntax gate because a newline escape was inserted literally in the Playwright source. This was corrected in `5cc7599f10dadddfda17230e17bcc6876e4d2313`. The corrected commit is the current `u3.4-development` head. A fresh workflow run for the corrected head has not yet been observed; therefore the expanded Preferences/What's New/About/notification/loading/selector assertions remain **not yet validated**. The prior run's responsive tests passed, but that result does not cover this later test change.
+
+
+## 2026-12-08 — U3.4 Phase 6 QA continuation
+
+- Owner requested completion of remaining Phase 6 issues. Phase 6 remains **IN PROGRESS**, not closed.
+- Re-read Standing Development Rules in full, U3.4 finalized plan, Phase 0 feasibility/performance report, Phase 5/6 kickoff archive and archive index before work.
+- On application commit `5cc7599f10dadddfda17230e17bcc6876e4d2313`, focused EducationTile/Games regression passed **13/13** and Flashcards timing/transition/mobile regression passed **5/5**. The latter preserves five seconds of answer feedback followed by a separate two-second transition.
+- Responsive run #47844765271 exposed a test-fixture defect: its persistent startup MutationObserver dismissed the What's New dialog after the test deliberately clicked the brand. The test failed at the dialog visibility assertion; this was not classified as an application defect.
+- The previous performance sample is rejected as **not comparable** because the candidate was served by an uncompressed local server and the baseline by Cloudflare Production.
+- Corrected `tests/browser/u3-4-phase6-live.spec.js` on commit `9d2d1716714c66e07e58a38e27529e0917e2ba96`: startup dismissal is now explicitly disabled after initial page preparation; performance capture uses three cold/warm trials per desktop/mobile profile and writes medians for key metrics.
+- Updated the workflow on `d64a0b23920a4f19db7509476a7d413c7e28ca9c` and `24f4ab2479f8692e08c4c8df22a08a9306a76042` to fetch the exact Phase 0 source commit `87a8b864350001a6a5ecad364b4f9e715fc3a402` into a detached worktree. Candidate and baseline are served by the same local Python HTTP server implementation under the same Chromium and CPU/network profiles. This addresses the prior hosting mismatch; results remain synthetic lab measurements.
+- Latest workflow #47956795594 (run 58) was **IN PROGRESS** when checked. Its final results and screenshot/performance artifacts have not yet been inspected; no new pass is claimed.
+- Phase 6 still requires visual inspection of actual mobile/tablet/desktop screenshots, responsive and shared-shell checks, Dashboard lazy-loading confirmation and accepted like-for-like performance results. No Production/main merge/deployment or Supabase/Staging/Production change was authorized or performed.
+- Application recovery point: `u3.4-development` at `24f4ab2479f8692e08c4c8df22a08a9306a76042`. Production `main` remains `87a8b864350001a6a5ecad364b4f9e715fc3a402`.
+
+Detailed archive: [U3.4 Phase 6 QA continuation and test-harness correction](conversation-archive/2026-12-08-u3-4-phase6-qa-continuation.md).
