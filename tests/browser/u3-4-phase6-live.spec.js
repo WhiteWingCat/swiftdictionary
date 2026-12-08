@@ -83,15 +83,15 @@ async function visit(page,selector,visibleSelector){
   await page.locator(selector).click({timeout:15000});
   await expect(page.locator(visibleSelector)).toBeVisible({timeout:20000});
   await waitForPageReady(page);
-  // Lessons and Quiz can each present an app-owned first-use introduction.
-  // Dismiss it after every route so it cannot block subsequent navigation or
-  // obscure the actual page surface being inspected.
+  // Allow route-specific first-use prompts to finish mounting before checking
+  // them; otherwise a late Quiz intro can intercept the next tab click.
+  await page.waitForTimeout(350);
   const intro=page.locator("#learningIntroBackdrop");
   if(await intro.isVisible().catch(()=>false)){
     await page.locator("#learningIntroDismiss").click({timeout:5000});
     await expect(intro).toBeHidden({timeout:5000});
   }
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(150);
   return page.evaluate(started=>performance.now()-started,started);
 }
 test("Phase 6 rendered responsive audit and screenshots on the current Pages preview",async({page})=>{
