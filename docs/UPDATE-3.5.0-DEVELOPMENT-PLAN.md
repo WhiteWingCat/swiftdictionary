@@ -3,7 +3,7 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — 129 new characters, 258 Common Contexts and 387 Related Words; detail enrichment is lazy-loaded on modal open; focused CI and Cloudflare Pages branch preview passed at 97407cfd84db20610a688d7321508d7a2b461ec8  
+**Phase 2 status:** IN PROGRESS — 129 new characters, 258 Common Contexts and 387 Related Words; detail enrichment is lazy-loaded on modal open; focused CI (workflow #47984393211) and Cloudflare Pages branch preview passed at 24f9e9152e8a9b006f9ef2f472e21cff518e093b  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Next step:** Finish Phase 2 verification, source/provenance and licensing checks, then hand the branch preview to the owner for visual review. Phase 1 requirements/data-contract design is complete and owner-directed linguistic publication policy is recorded. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
