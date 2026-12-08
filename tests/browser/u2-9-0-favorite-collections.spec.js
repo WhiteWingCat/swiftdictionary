@@ -515,11 +515,13 @@ test("Premium plan opens a dedicated comparison page with all six complete featu
   await page.waitForURL(/premium-plan\.html(?:$|\?)/);
   await expect(page.getByRole("heading", { name: "Free vs Premium" })).toBeVisible();
   const premiumTheme = await page.evaluate(() => ({
-    body: getComputedStyle(document.body).backgroundColor,
+    colorScheme: getComputedStyle(document.documentElement).colorScheme,
+    pageImage: getComputedStyle(document.querySelector(".premium-page")).backgroundImage,
     heroImage: getComputedStyle(document.querySelector(".premium-hero")).backgroundImage,
     comparisonImage: getComputedStyle(document.querySelector(".premium-comparison")).backgroundImage
   }));
-  expect(premiumTheme.body).toBe("rgb(17, 19, 24)");
+  expect(premiumTheme.colorScheme).toBe("dark");
+  expect(premiumTheme.pageImage).not.toBe("none");
   expect(premiumTheme.heroImage).not.toBe("none");
   expect(premiumTheme.comparisonImage).not.toBe("none");
   await expect(page.getByRole("table", { name: "Free and Premium plan comparison" })).toBeVisible();
