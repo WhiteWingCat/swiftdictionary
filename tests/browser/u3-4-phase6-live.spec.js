@@ -27,7 +27,7 @@ async function openSite(page,base,width,height,mock=false){
     const observer=new MutationObserver(dismiss);
     const start=()=>{observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});dismiss();};
     if(document.documentElement)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
-    window.__phase6Vitals={lcp:0,cls:0,clsTotal:0,clsSessionValue:0,clsSessionStart:null,clsLast:null,longTasks:0,longTaskCount:0};
+    window.__phase6Vitals={lcp:0,cls:0,clsTotal:0,clsSessionValue:0,clsSessionStart:null,clsLast:null,layoutShifts:[],longTasks:0,longTaskCount:0};
     try{
       new PerformanceObserver(list=>{
         const state=window.__phase6Vitals;
@@ -40,6 +40,18 @@ async function openSite(page,base,width,height,mock=false){
           }else state.clsSessionValue+=e.value;
           state.clsLast=e.startTime;
           state.cls=Math.max(state.cls,state.clsSessionValue);
+          if(state.layoutShifts.length<30){
+            state.layoutShifts.push({
+              startTime:e.startTime,value:e.value,
+              sources:(e.sources||[]).slice(0,6).map(source=>({
+                tag:source.node?.tagName||"",
+                id:source.node?.id||"",
+                className:typeof source.node?.className==="string"?source.node.className:(source.node?.className?.baseVal||""),
+                previousRect:source.previousRect||null,
+                currentRect:source.currentRect||null
+              }))
+            });
+          }
         }
       }).observe({type:"layout-shift",buffered:true});
       new PerformanceObserver(list=>{for(const e of list.getEntries())window.__phase6Vitals.lcp=e.startTime;}).observe({type:"largest-contentful-paint",buffered:true});
