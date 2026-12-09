@@ -2241,16 +2241,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-family-relationships",
       "topic_id": "zh-family-relationships",
-      "topic": "家庭与关系",
+      "topic": "Family and relationships",
       "topicDisplay": {
         "zh": "家庭与关系",
         "pinyin": "jiā tíng yǔ guān xì",
-        "en": "家庭与关系"
+        "en": "Family and relationships"
       },
       "title": {
         "zh": "家庭成员与亲属称呼",
         "pinyin": "jiā tíng chéng yuán yǔ qīn shǔ chēng hu",
-        "en": "家庭成员与亲属称呼"
+        "en": "Family members and kinship terms"
       },
       "summary": {
         "zh": "本课学习家庭与关系中的常用词语和表达，并练习在真实情境中使用。",
@@ -2511,16 +2511,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-daily-routines",
       "topic_id": "zh-daily-routines",
-      "topic": "日常作息",
+      "topic": "Daily routines",
       "topicDisplay": {
         "zh": "日常作息",
         "pinyin": "rì cháng zuò xī",
-        "en": "日常作息"
+        "en": "Daily routines"
       },
       "title": {
         "zh": "描述每天的起床、吃饭、学习和休息",
         "pinyin": "miáo shù měi tiān de qǐ chuáng, chī fàn, xué xí hé xiū xi",
-        "en": "描述每天的起床、吃饭、学习和休息"
+        "en": "Describing waking, meals, study and rest"
       },
       "summary": {
         "zh": "本课学习日常作息中的常用词语和表达，并练习在真实情境中使用。",
@@ -2781,16 +2781,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-food-meals",
       "topic_id": "zh-food-meals",
-      "topic": "食物与用餐",
+      "topic": "Food and meals",
       "topicDisplay": {
         "zh": "食物与用餐",
         "pinyin": "shí wù yǔ yòng cān",
-        "en": "食物与用餐"
+        "en": "Food and meals"
       },
       "title": {
         "zh": "点餐并谈论常见食物和饮料",
         "pinyin": "diǎn cān bìng tán lùn cháng jiàn shí wù hé yǐn liào",
-        "en": "点餐并谈论常见食物和饮料"
+        "en": "Ordering and discussing common foods and drinks"
       },
       "summary": {
         "zh": "本课学习食物与用餐中的常用词语和表达，并练习在真实情境中使用。",
@@ -3051,16 +3051,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-shopping-prices",
       "topic_id": "zh-shopping-prices",
-      "topic": "购物与价格",
+      "topic": "Shopping and prices",
       "topicDisplay": {
         "zh": "购物与价格",
         "pinyin": "gòu wù yǔ jià gé",
-        "en": "购物与价格"
+        "en": "Shopping and prices"
       },
       "title": {
         "zh": "询问商品、数量和价格",
         "pinyin": "xún wèn shāng pǐn, shù liàng hé jià gé",
-        "en": "询问商品、数量和价格"
+        "en": "Asking about goods, quantities and prices"
       },
       "summary": {
         "zh": "本课学习购物与价格中的常用词语和表达，并练习在真实情境中使用。",
@@ -3321,16 +3321,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-clothing-colours",
       "topic_id": "zh-clothing-colours",
-      "topic": "衣服与颜色",
+      "topic": "Clothing and colours",
       "topicDisplay": {
         "zh": "衣服与颜色",
         "pinyin": "yī fu yǔ yán sè",
-        "en": "衣服与颜色"
+        "en": "Clothing and colours"
       },
       "title": {
         "zh": "描述衣物、颜色和简单穿着需求",
         "pinyin": "miáo shù yī wù, yán sè hé jiǎn dān chuān zhuó xū qiú",
-        "en": "描述衣物、颜色和简单穿着需求"
+        "en": "Describing clothes, colours and clothing needs"
       },
       "summary": {
         "zh": "本课学习衣服与颜色中的常用词语和表达，并练习在真实情境中使用。",
@@ -3591,16 +3591,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-transportation",
       "topic_id": "zh-transportation",
-      "topic": "交通出行",
+      "topic": "Transport and travel",
       "topicDisplay": {
         "zh": "交通出行",
         "pinyin": "jiāo tōng chū xíng",
-        "en": "交通出行"
+        "en": "Transport and travel"
       },
       "title": {
         "zh": "谈论常见交通方式和出行地点",
         "pinyin": "tán lùn cháng jiàn jiāo tōng fāng shì hé chū xíng dì diǎn",
-        "en": "谈论常见交通方式和出行地点"
+        "en": "Discussing common transport and destinations"
       },
       "summary": {
         "zh": "本课学习交通出行中的常用词语和表达，并练习在真实情境中使用。",
@@ -3861,16 +3861,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-weather-seasons",
       "topic_id": "zh-weather-seasons",
-      "topic": "天气与季节",
+      "topic": "Weather and seasons",
       "topicDisplay": {
         "zh": "天气与季节",
         "pinyin": "tiān qì yǔ jì jié",
-        "en": "天气与季节"
+        "en": "Weather and seasons"
       },
       "title": {
         "zh": "描述天气、温度和季节",
         "pinyin": "miáo shù tiān qì, wēn dù hé jì jié",
-        "en": "描述天气、温度和季节"
+        "en": "Describing weather, temperature and seasons"
       },
       "summary": {
         "zh": "本课学习天气与季节中的常用词语和表达，并练习在真实情境中使用。",
@@ -4131,16 +4131,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-calendar-appointments",
       "topic_id": "zh-calendar-appointments",
-      "topic": "日历与约会",
+      "topic": "Calendar and appointments",
       "topicDisplay": {
         "zh": "日历与约会",
         "pinyin": "rì lì yǔ yuē huì",
-        "en": "日历与约会"
+        "en": "Calendar and appointments"
       },
       "title": {
         "zh": "安排日期、星期和简单约会",
         "pinyin": "ān pái rì qī, xīng qī hé jiǎn dān yuē huì",
-        "en": "安排日期、星期和简单约会"
+        "en": "Arranging dates, days and simple appointments"
       },
       "summary": {
         "zh": "本课学习日历与约会中的常用词语和表达，并练习在真实情境中使用。",
@@ -4401,16 +4401,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-school-study",
       "topic_id": "zh-school-study",
-      "topic": "学校与学习",
+      "topic": "School and study",
       "topicDisplay": {
         "zh": "学校与学习",
         "pinyin": "xué xiào yǔ xué xí",
-        "en": "学校与学习"
+        "en": "School and study"
       },
       "title": {
         "zh": "谈论课程、课堂用品和学习活动",
         "pinyin": "tán lùn kè chéng, kè táng yòng pǐn hé xué xí huó dòng",
-        "en": "谈论课程、课堂用品和学习活动"
+        "en": "Discussing subjects, classroom items and learning activities"
       },
       "summary": {
         "zh": "本课学习学校与学习中的常用词语和表达，并练习在真实情境中使用。",
@@ -4671,16 +4671,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-home-rooms",
       "topic_id": "zh-home-rooms",
-      "topic": "家与房间",
+      "topic": "Home and rooms",
       "topicDisplay": {
         "zh": "家与房间",
         "pinyin": "jiā yǔ fáng jiān",
-        "en": "家与房间"
+        "en": "Home and rooms"
       },
       "title": {
         "zh": "介绍家居空间和常见家具",
         "pinyin": "jiè shào jiā jū kōng jiān hé cháng jiàn jiā jù",
-        "en": "介绍家居空间和常见家具"
+        "en": "Introducing living spaces and common furniture"
       },
       "summary": {
         "zh": "本课学习家与房间中的常用词语和表达，并练习在真实情境中使用。",
@@ -4941,16 +4941,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-hobbies-free-time",
       "topic_id": "zh-hobbies-free-time",
-      "topic": "爱好与休闲",
+      "topic": "Hobbies and free time",
       "topicDisplay": {
         "zh": "爱好与休闲",
         "pinyin": "ài hào yǔ xiū xián",
-        "en": "爱好与休闲"
+        "en": "Hobbies and free time"
       },
       "title": {
         "zh": "表达兴趣、休闲活动和喜好",
         "pinyin": "biǎo dá xìng qù, xiū xián huó dòng hé xǐ hào",
-        "en": "表达兴趣、休闲活动和喜好"
+        "en": "Expressing interests and leisure activities"
       },
       "summary": {
         "zh": "本课学习爱好与休闲中的常用词语和表达，并练习在真实情境中使用。",
@@ -5211,16 +5211,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-body-health",
       "topic_id": "zh-body-health",
-      "topic": "身体与健康",
+      "topic": "Body and health",
       "topicDisplay": {
         "zh": "身体与健康",
         "pinyin": "shēn tǐ yǔ jiàn kāng",
-        "en": "身体与健康"
+        "en": "Body and health"
       },
       "title": {
         "zh": "表达身体部位和简单健康状况",
         "pinyin": "biǎo dá shēn tǐ bù wèi hé jiǎn dān jiàn kāng zhuàng kuàng",
-        "en": "表达身体部位和简单健康状况"
+        "en": "Describing body parts and basic health conditions"
       },
       "summary": {
         "zh": "本课学习身体与健康中的常用词语和表达，并练习在真实情境中使用。",
@@ -5481,16 +5481,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-directions-location",
       "topic_id": "zh-directions-location",
-      "topic": "方向与位置",
+      "topic": "Directions and location",
       "topicDisplay": {
         "zh": "方向与位置",
         "pinyin": "fāng xiàng yǔ wèi zhì",
-        "en": "方向与位置"
+        "en": "Directions and location"
       },
       "title": {
         "zh": "说明地点以及左右前后等方位",
         "pinyin": "shuō míng dì diǎn yǐ jí zuǒ yòu qián hòu děng fāng wèi",
-        "en": "说明地点以及左右前后等方位"
+        "en": "Explaining places and positions such as left, right, front and behind"
       },
       "summary": {
         "zh": "本课学习方向与位置中的常用词语和表达，并练习在真实情境中使用。",
@@ -5751,16 +5751,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-asking-help",
       "topic_id": "zh-asking-help",
-      "topic": "请求与寻求帮助",
+      "topic": "Requests and asking for help",
       "topicDisplay": {
         "zh": "请求与寻求帮助",
         "pinyin": "qǐng qiú yǔ xún qiú bāng zhù",
-        "en": "请求与寻求帮助"
+        "en": "Requests and asking for help"
       },
       "title": {
         "zh": "用礼貌表达提出请求并回应帮助",
         "pinyin": "yòng lǐ mào biǎo dá tí chū qǐng qiú bìng huí yìng bāng zhù",
-        "en": "用礼貌表达提出请求并回应帮助"
+        "en": "Making polite requests and responding to help"
       },
       "summary": {
         "zh": "本课学习请求与寻求帮助中的常用词语和表达，并练习在真实情境中使用。",
@@ -6021,16 +6021,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-describing-people",
       "topic_id": "zh-describing-people",
-      "topic": "描述人物",
+      "topic": "Describing people",
       "topicDisplay": {
         "zh": "描述人物",
         "pinyin": "miáo shù rén wù",
-        "en": "描述人物"
+        "en": "Describing people"
       },
       "title": {
         "zh": "使用常见形容词描述人物外貌与性格",
         "pinyin": "shǐ yòng cháng jiàn xíng róng cí miáo shù rén wù wài mào yǔ xìng gé",
-        "en": "使用常见形容词描述人物外貌与性格"
+        "en": "Using common adjectives for appearance and personality"
       },
       "summary": {
         "zh": "本课学习描述人物中的常用词语和表达，并练习在真实情境中使用。",
@@ -6291,16 +6291,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-town-places",
       "topic_id": "zh-town-places",
-      "topic": "城镇里的常见地点",
+      "topic": "Places around town",
       "topicDisplay": {
         "zh": "城镇里的常见地点",
         "pinyin": "chéng zhèn lǐ de cháng jiàn dì diǎn",
-        "en": "城镇里的常见地点"
+        "en": "Places around town"
       },
       "title": {
         "zh": "认识城镇服务和公共场所",
         "pinyin": "rèn shi chéng zhèn fú wù hé gōng gòng chǎng suǒ",
-        "en": "认识城镇服务和公共场所"
+        "en": "Recognising town services and public places"
       },
       "summary": {
         "zh": "本课学习城镇里的常见地点中的常用词语和表达，并练习在真实情境中使用。",
@@ -6561,16 +6561,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-b-phone-messages",
       "topic_id": "zh-phone-messages",
-      "topic": "电话与数字沟通",
+      "topic": "Phone and digital communication",
       "topicDisplay": {
         "zh": "电话与数字沟通",
         "pinyin": "diàn huà yǔ shù zì gōu tōng",
-        "en": "电话与数字沟通"
+        "en": "Phone and digital communication"
       },
       "title": {
         "zh": "进行简单电话交流和数字沟通",
         "pinyin": "jìn xíng jiǎn dān diàn huà jiāo liú hé shù zì gōu tōng",
-        "en": "进行简单电话交流和数字沟通"
+        "en": "Handling simple phone and digital conversations"
       },
       "summary": {
         "zh": "本课学习电话与数字沟通中的常用词语和表达，并练习在真实情境中使用。",
@@ -8433,16 +8433,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-measure-objects",
       "topic_id": "zh-measure-objects",
-      "topic": "日常物品的量词",
+      "topic": "Measure words for everyday objects",
       "topicDisplay": {
         "zh": "日常物品的量词",
         "pinyin": "rì cháng wù pǐn de liàng cí",
-        "en": "日常物品的量词"
+        "en": "Measure words for everyday objects"
       },
       "title": {
         "zh": "根据物品类别选择常见量词",
         "pinyin": "gēn jù wù pǐn lèi bié xuǎn zé cháng jiàn liàng cí",
-        "en": "根据物品类别选择常见量词"
+        "en": "Choosing measure words for different object categories"
       },
       "summary": {
         "zh": "本课学习日常物品的量词中的常用词语和表达，并练习在真实情境中使用。",
@@ -8703,16 +8703,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-direction-complements",
       "topic_id": "zh-direction-complements",
-      "topic": "趋向补语",
+      "topic": "Directional complements",
       "topicDisplay": {
         "zh": "趋向补语",
         "pinyin": "qū xiàng bǔ yǔ",
-        "en": "趋向补语"
+        "en": "Directional complements"
       },
       "title": {
         "zh": "用来、去、上、下、进、出等补语说明动作方向",
         "pinyin": "yòng lái, qù, shàng, xià, jìn, chū děng bǔ yǔ shuō míng dòng zuò fāng xiàng",
-        "en": "用来、去、上、下、进、出等补语说明动作方向"
+        "en": "Using 来、去、上、下、进 and 出 to show direction"
       },
       "summary": {
         "zh": "本课学习趋向补语中的常用词语和表达，并练习在真实情境中使用。",
@@ -8973,16 +8973,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-result-complements",
       "topic_id": "zh-result-complements",
-      "topic": "结果补语",
+      "topic": "Result complements",
       "topicDisplay": {
         "zh": "结果补语",
         "pinyin": "jié guǒ bǔ yǔ",
-        "en": "结果补语"
+        "en": "Result complements"
       },
       "title": {
         "zh": "用结果补语表达动作是否完成或产生结果",
         "pinyin": "yòng jié guǒ bǔ yǔ biǎo dá dòng zuò shì fǒu wán chéng huò chǎn shēng jié guǒ",
-        "en": "用结果补语表达动作是否完成或产生结果"
+        "en": "Using result complements to show completion or outcome"
       },
       "summary": {
         "zh": "本课学习结果补语中的常用词语和表达，并练习在真实情境中使用。",
@@ -9243,16 +9243,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-experiences-guo",
       "topic_id": "zh-experiences-guo",
-      "topic": "用过表达经历",
+      "topic": "Past experiences with 过",
       "topicDisplay": {
         "zh": "用过表达经历",
         "pinyin": "yòng guo biǎo dá jīng lì",
-        "en": "用过表达经历"
+        "en": "Past experiences with 过"
       },
       "title": {
         "zh": "用过说明曾经有过某种经历",
         "pinyin": "yòng guo shuō míng céng jīng yǒu guò mǒu zhǒng jīng lì",
-        "en": "用过说明曾经有过某种经历"
+        "en": "Using 过 to describe experiences one has had"
       },
       "summary": {
         "zh": "本课学习用过表达经历中的常用词语和表达，并练习在真实情境中使用。",
@@ -9513,16 +9513,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-sequencing-events",
       "topic_id": "zh-sequencing-events",
-      "topic": "事件顺序与叙述",
+      "topic": "Sequencing events",
       "topicDisplay": {
         "zh": "事件顺序与叙述",
         "pinyin": "shì jiàn shùn xù yǔ xù shù",
-        "en": "事件顺序与叙述"
+        "en": "Sequencing events"
       },
       "title": {
         "zh": "用先、然后、最后组织有顺序的叙述",
         "pinyin": "yòng xiān, rán hòu, zuì hòu zǔ zhī yǒu shùn xù de xù shù",
-        "en": "用先、然后、最后组织有顺序的叙述"
+        "en": "Using 先、然后 and 最后 to organise a narrative"
       },
       "summary": {
         "zh": "本课学习事件顺序与叙述中的常用词语和表达，并练习在真实情境中使用。",
@@ -9783,16 +9783,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-cause-effect",
       "topic_id": "zh-cause-effect",
-      "topic": "表达原因与结果",
+      "topic": "Expressing cause and effect",
       "topicDisplay": {
         "zh": "表达原因与结果",
         "pinyin": "biǎo dá yuán yīn yǔ jié guǒ",
-        "en": "表达原因与结果"
+        "en": "Expressing cause and effect"
       },
       "title": {
         "zh": "用因为、所以和因此表达原因与结果",
         "pinyin": "yòng yīn wèi, suǒ yǐ hé yīn cǐ biǎo dá yuán yīn yǔ jié guǒ",
-        "en": "用因为、所以和因此表达原因与结果"
+        "en": "Using 因为、所以 and 因此 to express reasons and results"
       },
       "summary": {
         "zh": "本课学习表达原因与结果中的常用词语和表达，并练习在真实情境中使用。",
@@ -10053,16 +10053,16 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-degree-complements",
       "topic_id": "zh-degree-complements",
-      "topic": "用得表达程度",
+      "topic": "Degree complements with 得",
       "topicDisplay": {
         "zh": "用得表达程度",
         "pinyin": "yòng de biǎo dá chéng dù",
-        "en": "用得表达程度"
+        "en": "Degree complements with 得"
       },
       "title": {
         "zh": "用动词加得和补充说明描述动作程度",
         "pinyin": "yòng dòng cí jiā de hé bǔ chōng shuō míng miáo shù dòng zuò chéng dù",
-        "en": "用动词加得和补充说明描述动作程度"
+        "en": "Using 得 after verbs to describe the degree of an action"
       },
       "summary": {
         "zh": "本课学习用得表达程度中的常用词语和表达，并练习在真实情境中使用。",
