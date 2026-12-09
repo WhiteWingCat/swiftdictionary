@@ -26,9 +26,9 @@
 - Current candidate head after 19 additional structured-detail records: c722a8435bd9106657bf14e3035d305ab7f6664b.
 - GitHub Actions current candidate job ID: 148083680006.
 - JavaScript syntax checks: **Passed**.
-- Structured-content, provenance, translation completeness, pinyin-family and reading/sense Node tests: **20/20 Passed** on the current candidate.
-- Focused Chromium Dictionary/regression browser suite: **25/25 Passed** on the initial ninth-tranche acceptance head in 24.2 seconds. The final Chromium rerun for the 19 additional structured-detail records is still in progress at the time of this archive update.
-- Cloudflare Pages branch build check: successful on the initial acceptance head; current candidate build check pending.
+- Structured-content, provenance, translation completeness, pinyin-family and reading/sense Node tests: **21/21 Passed** on the current candidate.
+- Focused Chromium Dictionary/regression browser suite: **25/25 Passed** on the initial ninth-tranche acceptance head in 24.2 seconds. The final Chromium rerun for the 19 additional structured-detail records completed successfully: **25/25 Passed** in 35.0 seconds.
+- Cloudflare Pages branch build check: **Success** on the current candidate.
 - Automated checks do not constitute independent human/native-speaker linguistic review. Content remains owner-approved for live community review under the AI-assisted authoring basis.
 
 ## Release and data safety
