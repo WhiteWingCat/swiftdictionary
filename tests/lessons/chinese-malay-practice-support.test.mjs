@@ -12,7 +12,7 @@ function readAssigned(file,variable){
  const from=start+marker.length;
  return JSON.parse(source.slice(from,source.lastIndexOf(";")).trim());
 }
-const lessons=readAssigned("tmp/chinese-lessons-phase3.js","SWIFT_CHINESE_LESSONS");
+const lessons=readAssigned("data/chinese-lessons.js","SWIFT_CHINESE_LESSONS");
 const support=readAssigned("data/languages/malay-learning-support-translations.js","SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS");
 const runtimeSource=fs.readFileSync(path.join(root,"data/languages/malay-learning-support-lessons.js"),"utf8");
 const marker="current.lessons = ";
