@@ -225,6 +225,15 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Run risk-based focused, cross-feature or full regression according to the changed dependency surface; report each check as Passed, Failed, Blocked, Not Applicable or Not Run.
 - Review Malaysia PDPA applicability, international privacy/age considerations, content/data licensing and cross-border processing where relevant. Do not represent the review as legal certification.
 
+### Phase 7 accessibility remediation progress — 2026-12-09
+
+- Fixed A11Y-01 by assigning `id="lessonDetailHeading"` to the generated lesson-detail heading referenced by `#lessonDetailPage[aria-labelledby]`.
+- Fixed A11Y-02 at implementation level by adding a shared Flashcards body-level modal focus manager: initial focus, Tab/Shift+Tab trap, Escape-to-existing-close-action and focus restoration.
+- Added Playwright coverage in `tests/browser/u3-5-phase7-accessibility.spec.js` and a focused workflow `.github/workflows/u3-5-phase7-accessibility.yml`.
+- The focused fix branch was created from current `main`; PR [#36](https://github.com/WhiteWingCat/swiftdictionary/pull/36) was merged into `u3.5-phase6-linguistic-qa` only. Candidate integration commit: `8273ac193b42d249fe5f6c7e8bc9941f91b08e4b`. `main` remains unchanged.
+- Source reinspection confirms both implementation changes are present. However, no GitHub Actions run or status check was returned for the candidate integration commit; `node --check` and the new Playwright tests are therefore **NOT RUN / UNVERIFIED**. These findings are implementation-addressed but verification-pending, not closed.
+- Full details: [Phase 7 accessibility remediation archive](conversation-archive/2026-12-09-u3-5-phase7-accessibility-remediation.md).
+
 **Exit gate:** no unresolved release-blocking correctness, privacy, security, accessibility, responsive or performance regressions; all evidence is tied to the exact candidate commit.
 
 ### Phase 8 — Staging review and release authorization
