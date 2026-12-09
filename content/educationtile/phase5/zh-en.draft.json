@@ -77,7 +77,7 @@
         {
           "id": "b",
           "learning_text": "我图书馆在学习。",
-          "translation_text": "Incorrect word order."
+          "translation_text": "Unnatural order: “I library at study.”"
         },
         {
           "id": "c",
@@ -87,7 +87,7 @@
         {
           "id": "d",
           "learning_text": "图书馆我学习在。",
-          "translation_text": "Incorrect word order."
+          "translation_text": "Unnatural order: “Library I study at.”"
         }
       ],
       "correct_option_id": "a"
@@ -206,17 +206,17 @@
         {
           "id": "b",
           "learning_text": "我关把窗户上了。",
-          "translation_text": "Incorrect word order."
+          "translation_text": "I close the window with 把 in the wrong position."
         },
         {
           "id": "c",
           "learning_text": "我把关上窗户了。",
-          "translation_text": "Incorrect word order."
+          "translation_text": "把 is placed before 关上, which makes the sentence ungrammatical."
         },
         {
           "id": "d",
           "learning_text": "我窗户把关了上。",
-          "translation_text": "Incorrect word order."
+          "translation_text": "The object and 把 are placed in the wrong order."
         }
       ],
       "correct_option_id": "a"
