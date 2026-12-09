@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 2 — seventh 100-character Chinese Dictionary tranche](2026-12-09-u3-5-phase2-chinese-tranche7.md) — adds 100 unique household/everyday-object characters; catalogue reaches 1,107 unique characters / 382 U3.5 additions. Adds loader, content/provenance checks and `镜` browser coverage; syntax and 11 Node tests pass, Chromium workflow #48233515410 running. No Staging preview, Supabase write or Production merge/deployment.
 - [U3.5 Phase 2 — 153-character Chinese Dictionary expansion](2026-12-09-u3-5-phase2-dictionary-enrichment.md) — adds 153 distinct Chinese characters with pinyin, en/zh/ms definitions, contextual examples, related vocabulary and provenance; catalogue rises from 854 to 1,007. Focused tests are being re-run after correcting stale count assertions. No Staging preview, Supabase write or Production merge/deployment.
 
 - [U3.5 Phase 2 dictionary enrichment continuation](2026-12-09-u3-5-phase2-dictionary-enrichment.md) — records the earlier Common Contexts and Related Words enrichment for 15 legacy characters; structured coverage remains 144 characters, 288 contexts and 432 related words. The owner subsequently requested 100+ characters per batch; the next entry records the 153-character implementation.
