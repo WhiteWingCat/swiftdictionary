@@ -16,6 +16,49 @@
   if(!overlayRoot){overlayRoot=document.createElement("div");overlayRoot.id="flashOverlayRoot";}
   overlayRoot.classList.add("flash-overlay-root");
   document.body.appendChild(overlayRoot);
+  const FLASH_MODAL_FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  let activeFlashModal = null;
+  let flashModalReturnFocus = null;
+  function findActiveFlashModal(){
+    if(!overlayRoot || overlayRoot.hidden)return null;
+    return [...overlayRoot.querySelectorAll('[role="dialog"][aria-modal="true"],[role="alertdialog"][aria-modal="true"]')]
+      .find(dialog=>dialog.getClientRects().length>0)||null;
+  }
+  function syncFlashModalFocus(){
+    const next=findActiveFlashModal();
+    if(next===activeFlashModal)return;
+    if(next){
+      if(!activeFlashModal)flashModalReturnFocus=document.activeElement;
+      activeFlashModal=next;
+      const first=[...next.querySelectorAll(FLASH_MODAL_FOCUSABLE)].find(node=>node.getClientRects().length>0);
+      if(first)first.focus({preventScroll:true});
+      else{next.setAttribute("tabindex","-1");next.focus({preventScroll:true});}
+      return;
+    }
+    if(activeFlashModal){
+      activeFlashModal=null;
+      const target=flashModalReturnFocus;
+      flashModalReturnFocus=null;
+      if(target?.isConnected&&!target.closest("[hidden]"))target.focus({preventScroll:true});
+    }
+  }
+  const flashModalObserver=new MutationObserver(syncFlashModalFocus);
+  flashModalObserver.observe(overlayRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  document.addEventListener("keydown",event=>{
+    const dialog=activeFlashModal;
+    if(!dialog?.isConnected)return;
+    if(event.key==="Escape"){
+      const close=dialog.querySelector('[data-action="close-overlay"],[data-action="close-review"],[data-action="close-result"]');
+      if(close){event.preventDefault();close.click();}
+      return;
+    }
+    if(event.key!=="Tab")return;
+    const nodes=[...dialog.querySelectorAll(FLASH_MODAL_FOCUSABLE)].filter(node=>!node.disabled&&node.getClientRects().length>0);
+    if(!nodes.length){event.preventDefault();dialog.focus({preventScroll:true});return;}
+    const first=nodes[0],last=nodes[nodes.length-1];
+    if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+  },true);
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   // Mode-specific start windows and minimum caps. Both windows reduce by 0.2s per completed round.
   const REDUCTION_STEP = 0.2;
