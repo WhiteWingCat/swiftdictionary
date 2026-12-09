@@ -3,7 +3,7 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — 129 new characters (854 total); structured detail enrichment now covers 144 characters with 288 Common Contexts and 432 Related Words; lazy-loaded detail architecture retained. Latest Node content/pinyin checks passed on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`; focused Chromium checks are pending.  
+**Phase 2 status:** IN PROGRESS — 129 new characters (854 total); structured detail enrichment covers 144 characters with 288 Common Contexts and 432 Related Words; lazy-loaded detail architecture retained. Focused workflow #48228248334 passed JavaScript syntax, structured content/pinyin and Chromium browser checks on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`.  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Next step:** Continue structured enrichment and complete focused browser, source/licensing, translation, performance and responsive verification. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
@@ -167,6 +167,8 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 **Exit gate:** owner explicitly approves the exact release candidate and each required Production action; deployment and live verification are separately evidenced.
 
 ## 5. Design and implementation constraints
+
+- **Owner batch-size requirement (2026-12-09):** plan dictionary expansion in batches of at least 100 distinct, non-duplicate Chinese character entries. Internal commits may be smaller, but each completed/presented content batch should total 100+ characters. Preserve provenance, pinyin/readings, sense quality, en/zh/ms translations and automated validation; never add filler merely to meet the count.
 
 - **Visual continuity:** U3.4 Dictionary is the canonical reference. Preserve its blue-to-purple gradient, raised blue/purple controls, panel depth, readable contrast and responsive spacing. Do not regress to a generic dark global background or white panels.
 - **Search:** dictionary lookup remains free and unlimited; do not subscription-gate character, word-grid, pinyin or related-character discovery.
