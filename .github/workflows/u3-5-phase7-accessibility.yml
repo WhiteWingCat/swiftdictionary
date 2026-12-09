@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - u3.5-phase7-accessibility-fixes
+      - u3.5-phase6-linguistic-qa
     paths:
       - "lessons.js"
       - "flashcards.js"
