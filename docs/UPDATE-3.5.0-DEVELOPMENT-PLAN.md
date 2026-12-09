@@ -4,9 +4,9 @@
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
 **Phase 2 status:** COMPLETE — **985 net new unique characters** (1,710 total) over the 725-character baseline. Structured detail coverage is **322 characters / 644 Common Contexts / 966 Related Words**. Final thirteenth tranche adds 110 catalogue-audited characters and enriches ten with contexts/related words. Final candidate `318a89066c5e9137e7eef9a36500c77f75239a73` passed syntax, **27/27 Node tests** and **29/29 focused Chromium browser tests** (32.1 seconds) in workflow [#48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282). The Phase 2 Dictionary exit gate is satisfied.  
-**Implementation status:** Phase 2 Dictionary expansion complete; Phase 3 Chinese Lessons expansion COMPLETE (55 new lessons, 72 total; focused CI/browser acceptance passed)  
+**Implementation status:** Phase 2 Dictionary expansion complete; Phase 3 Chinese Lessons expansion COMPLETE (72 total); Phase 4 Chinese Quiz expansion COMPLETE (585 questions, 440 new; focused CI/browser acceptance passed)  
 **Documentation branch:** `docs/master-development-record`  
-**Current phase:** Phase 3 — Chinese Lessons expansion COMPLETE (2026-12-09). The 72-lesson catalogue, Malay support, focused Node/Chromium verification and progress-preservation checks are complete. Next planned phase is **Phase 4 — Chinese Quiz expansion**, which has not been initiated. No Staging preview until requested. Keep Phases 6–8 linguistic review, cross-feature translation/performance/responsive/privacy verification and Staging/release authorization as later gates. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Current phase:** Phase 4 — Chinese Quiz expansion COMPLETE (2026-12-09). The 585-question draft bank (440 new), 72-lesson map, answer/distractor/Pinyin validators, 8/8 Node tests, original-145 preservation, 13/13 focused Chromium checks and Pages draft-answer-key pruning passed. No SQL import, Supabase write, main merge, Staging review or Production deployment. Next planned phase is **Phase 5 — Chinese Flashcards and EducationTile expansion**. No Staging preview until requested. Keep Phase 6 linguistic review, Phase 7 cross-feature translation/performance/responsive/accessibility/privacy verification and Phase 8 Staging/release authorization as later gates. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -126,11 +126,17 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ### Phase 4 — Chinese Quiz expansion
 
-- Implement approved Chinese Quiz question batches, answer explanations and difficulty distribution.
-- Validate answer correctness, distractor uniqueness, script/pinyin consistency and translation accuracy.
-- Preserve secure answer-key handling, saved/resumable sessions and account-scoped review.
+**Status: COMPLETE for content/authoring scope — 2026-12-09.**
 
-**Exit gate:** question-bank targets and validators pass; focused authenticated/mock and rendered-browser Quiz checks pass at the tested scope.
+- Expanded the Chinese Quiz draft bank from 145 to **585 questions**: 348 knowledge and 237 English-to-Chinese translation items. Added **440 questions** across all 55 Phase 3 lessons (four Chinese-prompt Pinyin-recognition, two vocabulary translation and two sentence translation per lesson).
+- Mapped all 72 permanent Chinese lessons (24 Beginner / 24 Intermediate / 24 Advanced). Difficulty distribution: Beginner 112 knowledge + 75 translation; Intermediate 112 + 81; Advanced 124 + 81.
+- Preserved the original 145 question records byte-for-byte. New content carries owner-approved AI-assisted live-review metadata; the import pack remains draft-only. Chinese–Chinese Pinyin recognition and Chinese–English translation content are covered. The existing zh-ms typed-question path remains separate and unchanged.
+- Added validation for lesson/objective coverage, answer keys, unique distractors/prompts, Pinyin conventions, translation prompts and review provenance. Added Node tests, mocked content-rendering browser checks, and Cloudflare Pages artifact hygiene so `content/quiz` answer-key sources are excluded from preview and Production artifacts.
+- Final workflow [#48258029244](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48258029244) passed: 585-question validation, **8/8 Node tests**, original 145 records unchanged, and **13/13 focused Chromium browser checks**. Full application regression and authenticated local-Supabase session tests were not run because the bank was not imported and Quiz runtime was not modified.
+- Legacy zh-ms audit: 60 direct fill-blank rows (20 per difficulty) are marked approved in the 3.1 source migration; Phase 1 recorded 63, leaving a three-row discrepancy. Live database application/availability was not queried. No new zh-ms rows or runtime path changes in this phase.
+- No SQL import/migration, Staging or Production data write, main merge, PR or manual deployment. Phase 3 lesson catalogue/migration must be released before importing Phase 4 questions. Human linguistic review remains the owner-directed live-community/Phase 6 gate.
+
+**Exit gate: PASSED for the approved content/authoring scope.** The bank, validator, source preservation, mocked content rendering, focused Quiz browser regression and Pages answer-key artifact hygiene pass. Authenticated database-backed session behaviour and live content availability remain not run; they require a later authorized import/release gate.
 
 ### Phase 5 — Chinese Flashcards and EducationTile expansion
 
