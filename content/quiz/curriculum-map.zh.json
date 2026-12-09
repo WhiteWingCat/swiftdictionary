@@ -171,6 +171,996 @@
           "outcome": "Understand natural expressions, quotations and classical poetry."
         }
       ]
+    },
+    "zh-b-family-relationships": {
+      "topic_id": "zh-family-relationships",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-daily-routines": {
+      "topic_id": "zh-daily-routines",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-food-meals": {
+      "topic_id": "zh-food-meals",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-shopping-prices": {
+      "topic_id": "zh-shopping-prices",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-clothing-colours": {
+      "topic_id": "zh-clothing-colours",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-transportation": {
+      "topic_id": "zh-transportation",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-weather-seasons": {
+      "topic_id": "zh-weather-seasons",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-calendar-appointments": {
+      "topic_id": "zh-calendar-appointments",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-school-study": {
+      "topic_id": "zh-school-study",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-home-rooms": {
+      "topic_id": "zh-home-rooms",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-hobbies-free-time": {
+      "topic_id": "zh-hobbies-free-time",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-body-health": {
+      "topic_id": "zh-body-health",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-directions-location": {
+      "topic_id": "zh-directions-location",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-asking-help": {
+      "topic_id": "zh-asking-help",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-describing-people": {
+      "topic_id": "zh-describing-people",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-town-places": {
+      "topic_id": "zh-town-places",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-b-phone-messages": {
+      "topic_id": "zh-phone-messages",
+      "difficulty": "beginner",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-measure-objects": {
+      "topic_id": "zh-measure-objects",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-direction-complements": {
+      "topic_id": "zh-direction-complements",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-result-complements": {
+      "topic_id": "zh-result-complements",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-experiences-guo": {
+      "topic_id": "zh-experiences-guo",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-sequencing-events": {
+      "topic_id": "zh-sequencing-events",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-cause-effect": {
+      "topic_id": "zh-cause-effect",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-degree-complements": {
+      "topic_id": "zh-degree-complements",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-ba-construction": {
+      "topic_id": "zh-ba-construction",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-passive-bei": {
+      "topic_id": "zh-passive-bei",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-conditionals": {
+      "topic_id": "zh-conditionals",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-concession-contrast": {
+      "topic_id": "zh-concession-contrast",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-simultaneous-actions": {
+      "topic_id": "zh-simultaneous-actions",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-comparison-degree": {
+      "topic_id": "zh-comparison-degree",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-duration-frequency": {
+      "topic_id": "zh-duration-frequency",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-modal-particles": {
+      "topic_id": "zh-modal-particles",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-topic-comment": {
+      "topic_id": "zh-topic-comment",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-aspect-contrast": {
+      "topic_id": "zh-aspect-contrast",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-complement-potential": {
+      "topic_id": "zh-complement-potential",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-i-verbs-object-patterns": {
+      "topic_id": "zh-verbs-object-patterns",
+      "difficulty": "intermediate",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-register-formal-informal": {
+      "topic_id": "zh-register-formal-informal",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-polite-requests": {
+      "topic_id": "zh-polite-requests",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-hedging-certainty": {
+      "topic_id": "zh-hedging-certainty",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-argument-structure": {
+      "topic_id": "zh-argument-structure",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-evidence-sources": {
+      "topic_id": "zh-evidence-sources",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-media-literacy": {
+      "topic_id": "zh-media-literacy",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-idioms-context": {
+      "topic_id": "zh-idioms-context",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-four-character-expressions": {
+      "topic_id": "zh-four-character-expressions",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-nuanced-synonyms": {
+      "topic_id": "zh-nuanced-synonyms",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-cohesion-reference": {
+      "topic_id": "zh-cohesion-reference",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-reporting-views": {
+      "topic_id": "zh-reporting-views",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-formal-email": {
+      "topic_id": "zh-formal-email",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-workplace-communication": {
+      "topic_id": "zh-workplace-communication",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-academic-explanation": {
+      "topic_id": "zh-academic-explanation",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-editing-precision": {
+      "topic_id": "zh-editing-precision",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-practical-problem-solving": {
+      "topic_id": "zh-practical-problem-solving",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-cultural-context": {
+      "topic_id": "zh-cultural-context",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-integrated-reading": {
+      "topic_id": "zh-integrated-reading",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
+    },
+    "zh-a-independent-expression": {
+      "topic_id": "zh-independent-expression",
+      "difficulty": "advanced",
+      "objectives": [
+        {
+          "id": "pinyin-recognition",
+          "outcome": "Recognise the tone-marked Mandarin Pinyin for the key Chinese words taught in this lesson."
+        },
+        {
+          "id": "vocabulary-translation",
+          "outcome": "Match the key Chinese words and expressions in this lesson to their English meanings."
+        },
+        {
+          "id": "sentence-translation",
+          "outcome": "Understand and translate natural Chinese sentences in the contexts taught in this lesson."
+        }
+      ]
     }
   }
 }
