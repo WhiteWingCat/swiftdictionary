@@ -50,7 +50,7 @@ test("Chinese Quiz banks have no duplicate IDs or repeated Chinese prompts withi
 });
 
 test("Malay lesson translation map includes the full 72-lesson Chinese curriculum",()=>{
-  const lessonIds=[...lessonSource.matchAll(/"id"\\s*:\\s*"(zh-[^"]+)"/g)].map(m=>m[1]);
+  const lessonIds=[...lessonSource.matchAll(/"id"\s*:\s*"(zh-[^"]+)"/g)].map(m=>m[1]);
   const uniqueIds=[...new Set(lessonIds)];
   assert.equal(uniqueIds.length,72,"Chinese lesson source should contain 72 unique IDs");
   for(const id of uniqueIds){
