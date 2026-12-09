@@ -514,3 +514,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 - [U3.5 Phase 2 expansion and lazy-enrichment progress](2026-12-08-u3-5-phase2-expansion-and-lazy-enrichment.md) — records 129 new characters, 258 translated contexts, 387 translated related words, ten legacy reading overrides, lazy-loaded detail data, raw asset sizes, focused browser tests and Cloudflare Pages branch-preview status. No Supabase or Production changes.
 
 - [U3.5 Phase 4B Chinese-course Malay Quiz support (2026-12-09)](2026-12-09-u3-5-phase4b-chinese-quiz-malay-support.md) — clarifies zh→ms support direction, adds 72 Chinese-answer Malay-support fill-blank questions across all 72 lessons, records the 24/24/24 split, validators/tests/workflow, unverified CI, outstanding full 585-question Malay mirror and embedded Lesson practice translations, and the no-import/no-deployment boundary.
+
+
+## 2026-12-09 — U3.5 Phase 6 closeout and Phase 7 kickoff
+
+- [U3.5 Phase 6 closeout and Phase 7 kickoff](2026-12-09-u3-5-phase6-closeout-phase7-kickoff.md) — records the owner's explicit non-blocking licensing/provenance risk approval and conditions, Phase 6 completion based on passed exact-head automated QA, the preserved distinction between risk acceptance and full corpus licence verification, and the start of Phase 7 responsive/accessibility/performance/privacy/cross-feature regression. No Staging/Production changes, main merge, preview or deployment; Phase 8 remains separately gated.
