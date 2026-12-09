@@ -6,6 +6,7 @@ on:
       - u3.5-phase7-accessibility-fixes
       - u3.5-phase6-linguistic-qa
       - u3.5-phase7-candidate-regression
+      - u3.5-phase7-axe-audit
     paths:
       - "lessons.js"
       - "flashcards.js"
@@ -33,7 +34,7 @@ jobs:
       - name: Install Playwright
         run: |
           npm init -y
-          npm install --no-save @playwright/test
+          npm install --no-save @playwright/test axe-core
           npx playwright install --with-deps chromium
       - name: Validate changed JavaScript syntax
         run: |
@@ -44,6 +45,10 @@ jobs:
         env:
           CI: "true"
         run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run axe-core accessibility audit
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-5-phase7-axe.spec.js --config=playwright.config.js --workers=1 --retries=0
       - name: Run focused language-pair and responsive regressions
         if: always()
         env:
