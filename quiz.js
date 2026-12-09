@@ -16,7 +16,7 @@
             ?{translation:option.learning_text||""}
             :{learning:option.translation_text||""};
         }
-        return {promptLearning:q.prompt_translation||"",explanationLearning:q.explanation_translation||"",options};
+        return {promptLearning:q.question_type==="chinese_translation"?"":(q.prompt_translation||""),explanationLearning:q.explanation_translation||"",options};
       }
       return null;
     }
