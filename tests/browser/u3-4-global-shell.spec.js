@@ -76,7 +76,7 @@ test("Global course and translation selectors are custom, keyboard accessible an
   await expect(translationTrigger).toBeFocused();
 });
 
-test("Malay course disables Malay as its own translation in the custom selector", async ({ page }) => {
+test("Malay course supports Malay as its own translation in the custom selector", async ({ page }) => {
   await preparePublicShell(page);
   const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
   const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
@@ -85,9 +85,29 @@ test("Malay course disables Malay as its own translation in the custom selector"
   await courseTrigger.click();
   await page.locator('#courseSelectOptions [role="option"][data-value="ms"]').click();
   await expect(page.locator("#courseSelect")).toHaveValue("ms");
-  await expect(page.locator('#translationSelectOptions [role="option"][data-value="ms"]')).toBeDisabled();
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(translationTrigger).toContainText("English");
+  await translationTrigger.click();
+  const malayOption=page.locator('#translationSelectOptions [role="option"][data-value="ms"]');
+  await expect(malayOption).toBeEnabled();
+  await malayOption.click();
+  await expect(page.locator("#translationSelect")).toHaveValue("ms");
+  await expect(translationTrigger).toContainText("Bahasa Melayu");
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+});
+
+test("all nine English, Chinese and Malay course/translation pairs remain selectable", async ({ page }) => {
+  await preparePublicShell(page);
+  const pairs = [
+    ["en","en"],["en","zh"],["en","ms"],
+    ["zh","en"],["zh","zh"],["zh","ms"],
+    ["ms","en"],["ms","zh"],["ms","ms"]
+  ];
+  for (const [learning, support] of pairs) {
+    await page.locator("#courseSelect").selectOption(learning);
+    await page.locator("#translationSelect").selectOption(support);
+    await expect(page.locator("#courseSelect")).toHaveValue(learning);
+    await expect(page.locator("#translationSelect")).toHaveValue(support);
+    await expect.poll(()=>page.evaluate(()=>[window.SWIFT_ACTIVE_COURSE,window.SWIFT_ACTIVE_TRANSLATION])).toEqual([learning,support]);
+  }
 });
 
 test("Responsive shared shell keeps selectors, Premium and account actions reachable", async ({ page }) => {
@@ -179,7 +199,13 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(preferenceTranslationTrigger).toContainText("简体中文");
   await preferenceLearningTrigger.click();
   await page.locator('#preferenceLearningOptions [role="option"][data-value="ms"]').click();
-  await expect(page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]')).toBeDisabled();
+  const preferenceMalayOption=page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]');
+  await expect(preferenceMalayOption).toBeEnabled();
+  await preferenceTranslationTrigger.click();
+  await page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]').click();
+  await expect(page.locator("#preferenceLearning")).toHaveValue("ms");
+  await expect(page.locator("#preferenceTranslation")).toHaveValue("ms");
+  await expect(preferenceTranslationTrigger).toContainText("Bahasa Melayu");
 
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#dictionaryPage")).toBeVisible();

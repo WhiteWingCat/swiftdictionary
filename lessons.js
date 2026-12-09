@@ -93,8 +93,8 @@ function lessonPractice(x){
 }
 function allLessonsForTypedReadiness(){
   const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-  if(Array.isArray(contentPackage?.lessons?.permanent))return contentPackage.lessons.permanent.map(item=>item.legacySource||item);
-  const catalogue=isChineseCourse()?chineseLessonData:lessonData;
+  if(Array.isArray(contentPackage?.lessons?.permanent)&&contentPackage.lessons.permanent.length)return contentPackage.lessons.permanent.map(item=>item.legacySource||item);
+  const catalogue=isChineseCourse()?chineseLessonData():lessonData;
   return Object.values(catalogue||{}).flat();
 }
 function lessonTypedPractice(x){
@@ -106,15 +106,15 @@ function lessonTypedPractice(x){
 function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
 function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
-    const chineseLessonData=window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
+    const chineseLessonData=()=>window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
     const lessons=()=>{
       const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-      if(contentPackage?.lessons?.permanent){
+      if(Array.isArray(contentPackage?.lessons?.permanent)&&contentPackage.lessons.permanent.length){
         return contentPackage.lessons.permanent
           .filter(item=>item.difficulty===ls.difficulty)
           .map(item=>item.legacySource||item);
       }
-      if(isChineseCourse())return chineseLessonData[ls.difficulty]||[];
+      if(isChineseCourse())return chineseLessonData()[ls.difficulty]||[];
       if(isEnglishCourse())return lessonData[ls.difficulty]||[];
       throw new Error("Lessons are not available for language: "+course);
     };
@@ -539,7 +539,7 @@ function openDashboardLessonReview(lessonId,difficulty,languageCode){
       const targetCourse=activeLanguage(languageCode)?languageCode:null;
       if(!targetCourse){openDashboardReview("Lesson review",'<p class="muted-note">This lesson belongs to a language that is not currently active.</p>');return;}
       const lessonCatalogue=targetCourse==="zh"
-        ? (chineseLessonData[difficulty]||[])
+        ? (chineseLessonData()[difficulty]||[])
         : targetCourse==="ms"
           ? (window.SWIFT_MALAY_LESSONS?.[difficulty]||[])
           : (lessonData[difficulty]||[]);
