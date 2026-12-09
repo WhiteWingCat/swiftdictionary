@@ -11,6 +11,7 @@ on:
       - "tests/quiz/chinese-phase4-bank.test.mjs"
       - "supabase/migrations/20261129111915_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql"
       - "tests/browser/u3-4-quiz-design.spec.js"
+      - "tests/browser/u3-5-chinese-quiz-content.spec.js"
       - "index.html"
       - "quiz-ui.css"
       - "lessons-ui.css"
@@ -35,6 +36,7 @@ jobs:
           node --check scripts/quiz/validate-chinese-question-bank.mjs
           node --check tests/quiz/chinese-phase4-bank.test.mjs
           node --check tests/browser/u3-4-quiz-design.spec.js
+          node --check tests/browser/u3-5-chinese-quiz-content.spec.js
       - name: Validate complete Chinese Quiz bank
         run: |
           node scripts/quiz/validate-chinese-question-bank.mjs
@@ -60,4 +62,4 @@ jobs:
       - name: Run focused Quiz layout browser checks
         env:
           CI: "true"
-        run: npx playwright test tests/browser/u3-4-quiz-design.spec.js --config=playwright.config.js --workers=1 --retries=0
+        run: npx playwright test tests/browser/u3-4-quiz-design.spec.js tests/browser/u3-5-chinese-quiz-content.spec.js --config=playwright.config.js --workers=1 --retries=0
