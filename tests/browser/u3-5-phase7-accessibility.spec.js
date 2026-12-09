@@ -5,8 +5,6 @@ async function prepareMockApp(page) {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
-      const about = document.getElementById("swiftAboutBackdrop");
-      if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -29,6 +27,9 @@ async function prepareMockApp(page) {
   await page.route("https://*.supabase.co/**",route=>route.abort());
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible({timeout:15000});
+  await page.locator("#swiftAboutAcknowledge").click();
+  await expect(page.locator("#accountButtonLabel")).toHaveText("Account",{timeout:15000});
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
 }
 
@@ -38,7 +39,7 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   await page.locator("#translationSelect").selectOption("ms");
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
-  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
+  await expect(page.locator("#lessonsPage")).not.toHaveClass(/learning-signed-out/);
   await expect(page.locator("#lessonAllowanceCount")).toHaveText(/\d+ \/ \d+/, {timeout:15000});
   const firstLesson=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
   await expect(firstLesson).toBeVisible({timeout:15000});
