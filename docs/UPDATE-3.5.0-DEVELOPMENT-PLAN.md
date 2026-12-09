@@ -3,10 +3,10 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — **282 new characters** (1,007 total); the latest batch added 153 distinct entries. Structured detail enrichment covers 144 characters with 288 Common Contexts and 432 Related Words; lazy-loaded detail architecture retained. Previous focused workflow #48228248334 passed; new batch checks are being re-run after updating catalogue-count assertions.  
+**Phase 2 status:** IN PROGRESS — **382 new characters** (1,107 total); the latest tranche added 100 distinct entries. Structured detail enrichment remains at 144 characters with 288 Common Contexts and 432 Related Words; the new tranche is not yet enriched with structured detail records. Lazy-loaded detail architecture retained. Workflow #48233515410 passed syntax and all 11 focused Node tests; Chromium checks are running.  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Complete focused Node/Chromium verification for the 153-character batch, then continue structured enrichment and source/licensing, translation, performance and responsive verification. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Complete Chromium verification for the 100-character tranche, then continue structured enrichment and source/licensing, translation, performance and responsive verification. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
