@@ -43,7 +43,7 @@ test("the draft migration changes no bank rows, schema, or database state outsid
 test("Chinese Quiz UI reads Malay prompts and option glosses from zh-ms bank rows",()=>{
   const runtime=fs.readFileSync(path.join(root,"quiz.js"),"utf8");
   assert.match(runtime,/id\?\.startsWith\("zh-ms-"\)/);
-  assert.match(runtime,/promptLearning:q\.prompt_translation/);
+  assert.ok(runtime.includes('promptLearning:q.question_type==="chinese_translation"?"":(q.prompt_translation||"")'));
   assert.match(runtime,/translation:option\.learning_text/);
   assert.match(runtime,/learning:option\.translation_text/);
   assert.match(runtime,/if\(learningCode==="zh"&&id\?\.startsWith\("zh-ms-"\)\)/);
@@ -73,7 +73,7 @@ test("Malay question lookup falls back to the translated fields in zh-ms bank re
     explanation_translation:"Pilih jawapan yang paling sesuai.",
     options:[{id:"A",learning_text:"kuda",translation_text:"马"}]
   },"zh");
-  assert.equal(translation.promptLearning,"Pilih padanan bahasa Cina.");
+  assert.equal(translation.promptLearning,"");
   assert.equal(translation.explanationLearning,"Pilih jawapan yang paling sesuai.");
   assert.equal(translation.options.A.translation,"kuda");
 });
