@@ -826,7 +826,7 @@
     const previouslyUsedSources = new Set((snapshot.dailyResults || [])
       .filter(row => row.activity_type === "daily_revision" && row.topic_id === candidate.topicId)
       .map(row => {
-        const match = String(row.content_id || "").match(/^revision:[^:]+:([^:]+):/);
+        const match = String(row.content_id || "").match(/^revision:[^:]+:([^:]+)(?::|$)/);
         return match ? match[1] : null;
       }).filter(Boolean));
     const unusedSources = topicPool.filter(item => !previouslyUsedSources.has(item.id));
@@ -1091,9 +1091,13 @@
       activeRows.forEach(row => { if(seen.has(row.content_id)) return; seen.add(row.content_id); const item=resolveSessionContent(type,row,snapshot.content[type]); if(item) cards.push(renderCard(item,null,false)); });
       const completedTodayCount = (snapshot.completedToday || []).filter(row => row.activity_type === type && row.content_id).length;
       const visibleDailySlots = Math.min(3,limit || 1);
-      const newSlots = Math.max(0,Math.min(remaining-activeRows.length,visibleDailySlots-activeRows.length-completedTodayCount));
+      // Daily Topic, Application and Revision are a sequential queue:
+      // one outstanding assignment is shown at a time. Completing it unlocks
+      // the next item (up to the plan's daily completion limit). Midnight
+      // resets allowance, not the uncompleted assignment.
+      const newSlots = Math.max(0,Math.min(1,remaining-activeRows.length-completedTodayCount));
       let added = 0;
-      for(let slot=0;added<newSlots && slot<20;slot++){
+      for(let slot=0;added<newSlots && slot<1;slot++){
         const item=chooseContent(type,slot);
         if(!item || seen.has(item.id)) continue;
         seen.add(item.id);
