@@ -4,9 +4,9 @@
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
 **Phase 2 status:** COMPLETE — **985 net new unique characters** (1,710 total) over the 725-character baseline. Structured detail coverage is **322 characters / 644 Common Contexts / 966 Related Words**. Final thirteenth tranche adds 110 catalogue-audited characters and enriches ten with contexts/related words. Final candidate `318a89066c5e9137e7eef9a36500c77f75239a73` passed syntax, **27/27 Node tests** and **29/29 focused Chromium browser tests** (32.1 seconds) in workflow [#48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282). The Phase 2 Dictionary exit gate is satisfied.  
-**Implementation status:** Phase 2 Dictionary expansion COMPLETE, including Malaysian Malay for entries and structured details; Phase 3 Chinese Lessons expansion COMPLETE for all 72 lesson-body topic/title/summary/explanation translations, while Malay translations for embedded practice questions in the 55 added lessons remain a follow-up gap; Phase 4 English-support Chinese Quiz expansion COMPLETE, Chinese-course Malay-support supplement IN PROGRESS (72 zh→ms fill-blank items across 72 lessons, 24 per level; full 585-question Malay mirror and embedded Lesson practice translations remain outstanding).
+**Implementation status:** Phase 2 Dictionary expansion COMPLETE; Phase 3 Chinese Lessons expansion COMPLETE (72 lessons with Malay body and practice support); Phase 4 Chinese Quiz COMPLETE (585 zh→en and 585 zh→ms draft banks, Staging migration/import and authenticated session verification); Phase 5 Chinese Flashcards and EducationTile expansion IN PROGRESS (read-only baseline audit complete; content targets and implementation batches next).
 **Documentation branch:** `docs/master-development-record`  
-**Current phase:** Phase 4 — Chinese Quiz English-support content expansion COMPLETE; Chinese-course Malay-support supplement IN PROGRESS. The English-support bank has 585 questions. The corrected zh→ms supplement currently has 72 Chinese-answer fill-blank records (24/24/24), one for each Chinese lesson, with Malay prompt/explanation translations. A dedicated validator, tests and workflow are present, but CI has not yet reported a run for the latest commit. The 72-item supplement does not yet translate the entire 585-question bank; the 55 new Lessons' embedded practice-question Malay translations also remain outstanding. Existing 60 legacy zh→ms fill-blank rows are separate; the 60-vs-63 aggregate discrepancy remains unresolved. No SQL import, Supabase write, main merge, Staging review or Production deployment. Next planned phase is **Phase 5 — Chinese Flashcards and EducationTile expansion**, but Phase 4 Malay-support work must be completed first. No Staging preview until requested. Keep Phase 6 linguistic review, Phase 7 cross-feature translation/performance/responsive/accessibility/privacy/regression verification and Phase 8 Staging/release authorization as later gates. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Current phase:** Phase 5 — Chinese Flashcards and EducationTile expansion. Phase 4 is complete, including Staging-only selected-translation migration, 585 zh→en and 585 zh→ms draft imports, 72 active Chinese Lessons in Staging, and authenticated zh→en/zh→ms session tests at all three difficulties. Phase 5 branch `u3.5-phase5-flashcards-educationtile` was created from current `main` `6ac8c9165813068fd70a1fc94af8686b19861897`. The read-only baseline audit found 1,447 Chinese Flashcards with uneven Definition/Chinese same-language/Sentence mode eligibility and 240 Staging preview EducationTile questions per Chinese pair (zh→en, zh→ms, zh→zh). No Phase 5 app or database writes have occurred yet. No Staging preview until requested. Phase 6 linguistic review, Phase 7 cross-feature translation/performance/responsive/accessibility/privacy/regression verification and Phase 8 Staging/release authorization remain later gates. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md) and [Phase 5 baseline audit](conversation-archive/2026-12-09-u3-5-phase5-flashcards-educationtile-audit.md).
 
 ## 1. Purpose
 
@@ -145,13 +145,29 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ## Phase 5 — Chinese Flashcards and EducationTile expansion
 
-- Implement the approved Flashcards and EducationTile content batches.
-- Verify mode coverage, pinyin/translation/explanation consistency, repetition levels and answer-key integrity.
-- Preserve timing, transition, manual next-round, session restoration, allowances, Recent Games and all established mobile/desktop behaviour.
+**Status: IN PROGRESS — read-only baseline audit complete; target matrix and implementation batches next.**
 
-**Exit gate:** content and feature-specific regressions pass for Flashcards and EducationTile, including same-language and cross-language cases.
+### Baseline and constraints
 
-### Phase 6 — Consolidated Chinese linguistic and translation QA
+- Chinese Flashcards baseline: **1,447 cards** (519 characters, 904 vocabulary, 24 phrases). Current mode eligibility is Word 1,447; Definition 53; Translation 1,422; Sentence 543. Only 71 advertise Chinese same-language Translation Recall. All cards have Pinyin, but only 24 example sentences have example-Pinyin metadata.
+- The current Malay support slice has definitions for all 1,447 Chinese cards and 603 generated example translations; only 42 are marked reviewed/eligible for Malay Sentence Recall. Keep generated examples out of assessed Sentence Recall until reviewed/approved.
+- Chinese Flashcard source and per-card status fields are marked draft, but the runtime currently consumes the generated arrays without checking those flags. Resolve this publication/status mismatch deliberately; do not assume draft labels prevent learner access.
+- Staging Chinese EducationTile baseline: **240 questions per pair** for zh→en, zh→ms and zh→zh (720 total); 60 Q, 60 T, 60 L and 60 B per pair, with 20 per type/difficulty. All Staging rows remain preview/pending. The 120-question authoring packs plus the Staging-only expansion seed explain the 240-row database inventory.
+- Preserve the owner-approved EducationTile 80% original / 20% reused mix, stable source IDs, cross-feature exposure rotation and no-repeat behaviour. Keep answer keys private and retain the existing authenticated RPC/session architecture.
+- Preserve Flashcards 60/120-second timing, adaptive memory/answer windows, two-second transitions, manual Next round, session restoration, review/Weak Memory, custom cards, allowances and Games-hub navigation. Preserve EducationTile Q/T/L/B/R semantics, nine-tile lifecycle, feedback/transition timing, allowance and Recent Games.
+
+### Work
+
+- Define measurable content targets from the audited baseline and owner-approved anti-repetition preference before bulk authoring. Do not pad counts with shallow substitutions, duplicate prompts or unreviewed machine translations.
+- Expand useful Chinese Flashcard vocabulary and phrases. Improve Definition Recall and Chinese same-language cues using distinct Chinese definitions/glosses; preserve Pinyin, contextual examples, sense accuracy and provenance.
+- Improve Malay support consistency for all Chinese Flashcard modes. Keep the 1,447/1,447 definition coverage, distinguish generated from reviewed sentence examples, and expand reviewed sentence coverage without claiming native-speaker review that has not occurred.
+- Expand the three Chinese EducationTile pairs beyond the 240-question baseline with balanced Q/T/L/B coverage, 80/20 original/reused provenance and meaningful Beginner/Intermediate/Advanced progression. Chinese–Chinese must use native Chinese prompts, options and explanations, not copied support-language translations.
+- Add content validators, same-language/cross-language selector tests, answer-key integrity checks, no-repeat/exposure checks, and focused desktop/mobile browser regression. Preserve the existing visual system and animation behaviour; do not redesign Games.
+- Any Staging import, content approval/promotion or Production change remains a separate authorization gate. Phase 5 implementation may prepare draft packs and tests without database writes.
+
+**Exit gate:** content and feature-specific regressions pass for Flashcards and EducationTile, including same-language and cross-language cases; source/review status and answer-key integrity are explicit; timing, session restoration, allowances, Recent Games and responsive behaviour remain intact.
+
+## Phase 6 — Consolidated Chinese linguistic and translation QA
 
 - Run automated structural, duplicate, pinyin, tone, reading, sense, translation and cross-feature consistency checks over the complete U3.5 candidate.
 - Conduct human review of Mandarin readings, contextual meaning, related-word relevance, polyphonic entries, neutral tone and idiomatic English/Malay/Chinese translations.
