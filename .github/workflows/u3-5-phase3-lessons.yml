@@ -1,0 +1,54 @@
+name: SwiftDictionary U3.5 Phase 3 Chinese Lessons
+
+on:
+  push:
+    branches: [u3.5-phase3-chinese-lessons]
+    paths:
+      - "data/chinese-lessons.js"
+      - "data/languages/malay-lesson-translations.js"
+      - "js/core/content-loader.js"
+      - "lessons.js"
+      - "lessons-ui.css"
+      - "tests/update-2-7-0/check-chinese-lessons.mjs"
+      - "tests/lesson-typed-content.test.cjs"
+      - "tests/lesson-typing-practice.test.cjs"
+      - "tests/malay-lesson-translation-coverage.test.mjs"
+      - "tests/browser/u3-4-lessons.spec.js"
+      - ".github/workflows/u3-5-phase3-lessons.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-5-phase3-lessons-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chinese-lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check data/chinese-lessons.js
+          node --check data/languages/malay-lesson-translations.js
+          node --check js/core/content-loader.js
+          node --check tests/update-2-7-0/check-chinese-lessons.mjs
+      - name: Validate Chinese lesson content, translations and practice
+        run: |
+          node tests/update-2-7-0/check-chinese-lessons.mjs
+          node --test tests/lesson-typed-content.test.cjs tests/lesson-typing-practice.test.cjs tests/malay-lesson-translation-coverage.test.mjs
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run Lessons browser regressions
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-lessons.spec.js --config=playwright.config.js --workers=1 --retries=0 --grep "Lessons|lesson"
