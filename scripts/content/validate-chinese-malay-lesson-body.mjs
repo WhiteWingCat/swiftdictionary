@@ -3,7 +3,7 @@ import vm from "node:vm";
 
 const context = { window: {} };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync("tmp/chinese-lessons-phase3.js", "utf8"), context);
+vm.runInContext(fs.readFileSync("data/chinese-lessons.js", "utf8"), context);
 vm.runInContext(fs.readFileSync("data/languages/malay-lesson-translations.js", "utf8"), context);
 
 const source = context.window.SWIFT_CHINESE_LESSONS;
