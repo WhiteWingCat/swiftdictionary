@@ -5,8 +5,6 @@ async function prepareMockApp(page) {
     const dismiss = () => {
       const release = document.getElementById("swiftReleaseBackdrop");
       if (release && !release.hidden) release.querySelector(".swift-release-done, .swift-release-close")?.click();
-      const about = document.getElementById("swiftAboutBackdrop");
-      if (about && !about.hidden) document.getElementById("swiftAboutAcknowledge")?.click();
       const intro = document.getElementById("learningIntroBackdrop");
       if (intro && !intro.hidden) document.getElementById("learningIntroDismiss")?.click();
     };
@@ -29,22 +27,47 @@ async function prepareMockApp(page) {
   await page.route("https://*.supabase.co/**",route=>route.abort());
   await page.goto("/?swiftMock=1");
   await expect(page.locator("#swiftMockPanel")).toBeVisible();
+  await expect(page.locator("#swiftAboutBackdrop")).toBeVisible({timeout:15000});
+  await page.locator("#swiftAboutAcknowledge").click();
+  await expect(page.locator("#accountButtonLabel")).toHaveText("Account",{timeout:15000});
   await expect(page.locator("#swiftAuthLoading")).toBeHidden({timeout:10000});
 }
 
 test("lesson detail region is labelled by its rendered lesson heading",async({page})=>{
   await prepareMockApp(page);
+  await page.locator("#courseSelect").selectOption("ms");
+  await page.locator("#translationSelect").selectOption("ms");
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
-  await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
-  const firstLesson=page.locator("#lessonCards .lesson-card").first();
+  await expect(page.locator("#lessonsPage")).not.toHaveClass(/learning-signed-out/);
+  await expect(page.locator("#lessonAllowanceCount")).toHaveText(/\d+ \/ \d+/, {timeout:15000});
+  const firstLesson=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
   await expect(firstLesson).toBeVisible({timeout:15000});
-  await firstLesson.click();
+  await expect(firstLesson).toBeEnabled();
+  const beforeClick=await page.evaluate(()=>({busy:ls.busy,user:currentUser?.id||null,hasSupabase:!!supabaseClient,course,translationLanguage}));
+  expect(beforeClick.busy).toBe(false);
+  expect(beforeClick.user).toBeTruthy();
+  expect(beforeClick.hasSupabase).toBe(true);
+  const handlerType=await firstLesson.evaluate(node=>typeof node.onclick);
+  expect(handlerType).toBe("function");
+  // Await the actual generated button handler so any asynchronous lesson
+  // activation error is surfaced by this regression instead of being swallowed.
+  const activation=await firstLesson.evaluate(async node=>{
+    try{
+      await node.onclick();
+      return {resolved:true,active:Boolean(ls.active),busy:ls.busy,status:document.getElementById("lessonStatus")?.textContent||""};
+    }catch(error){return {resolved:false,error:String(error),active:Boolean(ls.active),busy:ls.busy};}
+  });
+  expect(activation.resolved,activation.error||"Lesson activation did not resolve").toBe(true);
+  expect(activation.active,JSON.stringify(activation)).toBe(true);
+  await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened|课程已打开|已完成课程已重新打开/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
   await expect(detail).toBeVisible();
   await expect(detail).toHaveAttribute("aria-labelledby","lessonDetailHeading");
   const heading=page.locator("#lessonDetailHeading");
   await expect(heading).toBeVisible();
+  await expect(heading).toContainText("Memberi salam dan menyapa");
+  await expect(page.locator("#lessonReaderContent")).toContainText("Gunakan “Selamat pagi”");
   await expect(heading).toHaveRole("heading",{level:2});
   expect(await detail.evaluate(node=>node.contains(document.getElementById(node.getAttribute("aria-labelledby"))))).toBe(true);
 });
