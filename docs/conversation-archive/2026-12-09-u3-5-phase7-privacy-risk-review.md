@@ -40,3 +40,8 @@ No privacy/legal text was published, no code or database was changed by this rev
 ## Internal draft prepared
 
 An internal, unpublished [Privacy Notice draft](../legal/PRIVACY-NOTICE-DRAFT.md) was prepared on the docs branch. It contains only source-observed categories/provider relationships and explicit owner/legal confirmation placeholders for unknown operator identity, contact details, legal basis, retention, provider terms, transfers and rights handling. It is not linked from the website, is not an effective notice, and must not be published until owner and qualified legal review are complete.
+## Account deletion implementation inspection
+
+- The frontend calls the `delete-account` Supabase Edge Function with the current access token and explicit confirmation. The function verifies the bearer token and recent authentication, revokes refreshable sessions globally, deletes the Auth user and checks that Auth no longer returns the user before reporting success.
+- The UI warns that already-issued access tokens on other devices may remain valid until expiry. Signed-out saved words in local browser storage are preserved unless the user explicitly selects the option to clear them.
+- Several inspected schema migrations define user-owned rows with `ON DELETE CASCADE` (including daily activity sessions, Flashcards records, favorite collections and age-eligibility attestation). The complete foreign-key/cascade map across all user data tables has not yet been audited, so the public notice must not promise immediate erasure of every backup/provider log or every record until that audit and retention review are complete.
