@@ -1451,3 +1451,19 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 - No application files, feature branches, Staging/Production data, schema, RLS/RPC/configuration, migrations or deployments were changed. No U3.5 implementation has started.
 - Next step: Phase 1 requirements/data-contract work, pending owner authorization and confirmation of the recommended Pinyin Family boundary (only Dictionary-catalogue characters, with common missing family members added to that catalogue).
 - Detailed session archive: [2026-12-08 U3.5 Phase 0 read-only audit](conversation-archive/2026-12-08-u3-5-phase0-read-only-audit.md).
+
+
+## 2026-12-09 — U3.5 Phase 2 Chinese Dictionary expansion (ninth tranche)
+
+- Continued implementation on the existing u3.5-phase2-dictionary feature branch; latest verified candidate head: 2de18394fc35ea6cc24862b68487fba3b071a04f.
+- Added **109 distinct Simplified Chinese single-character entries** in data/chinese-dictionary-u3-5-tranche9.js. Catalogue coverage increased from **1,268 to 1,377 unique characters**; U3.5 additions increased from **543 to 652** over the 725-character Phase 0 baseline.
+- The tranche covers practical vocabulary in everyday actions, people, objects, nature, food, study and social contexts. Each record includes pinyin, English and Chinese definitions, Malaysian Malay definition, an example, related vocabulary, category and provenance.
+- New entries use source ID swift-ai-draft-2026-12-09-batch5. They are original AI-assisted drafts based on common Mandarin usage, owner-approved for live community review. They are **not** represented as independently human/native-speaker reviewed or individually line-verified against CC-CEDICT/Unihan.
+- Added structured Common Contexts and Related Words for ten characters (熬、傲、疤、掰、扳、拌、瓣、傍、梆、膀): two contextual lexical items and three related words per character, with English, Chinese and Malaysian Malay translations. Structured detail coverage increased from **244 to 254 characters**, **488 to 508 Common Contexts**, and **732 to 762 Related Words**.
+- Added reading-specific sense mappings for 薄、泊、藏; preserved lazy loading for the new tranche and detail package, and advanced cache versions. Malay detail translations were corrected to remove embedded untranslated Han characters.
+- Updated the focused Node tests, browser tests and CI workflow to load the ninth tranche and assert the new catalogue and detail counts. Corrected the legacy Chinese grid browser assertion from 1,268 to 1,377 after the first run exposed that stale expected count.
+- **Acceptance workflow:** final job completed successfully on 2de18394fc35ea6cc24862b68487fba3b071a04f: JavaScript syntax passed; **20/20 Node tests passed**; **25/25 Chromium browser tests passed**. The browser suite includes U3.5 Dictionary details, Pinyin Family, lazy loading, responsive detail layout, U3.4 Dictionary and legacy Chinese filters/grid coverage.
+- Cloudflare Pages branch build check completed successfully on the same candidate. No Staging preview was presented.
+- No Supabase schema/data/RLS/RPC/configuration changes or migrations; no Staging/Production data writes; no merge to main; no Production deployment.
+- Phase 2 remains IN PROGRESS. Continue useful 100+ character batches and broader structured enrichment, then complete provenance/licensing review, cross-language refresh, linguistic QA, responsive/performance/privacy/regression gates and owner-requested staging review. Do not initiate a staging preview until the owner requests one.
+- Detailed session archive: [2026-12-09 U3.5 ninth Chinese tranche and structured detail enrichment](conversation-archive/2026-12-09-u3-5-phase2-chinese-tranche9.md).
