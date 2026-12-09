@@ -127,3 +127,20 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(chineseFlashcards,word=>word.exampleMsReviewed&&!!word.exampleMs),42);
  assert.equal(count(chineseFlashcards,word=>!word.definitionMs),0);
 });
+
+
+test("Phase 5 Chinese phrase batch has Malay support but keeps generated examples unreviewed",()=>{
+ const source=JSON.parse(fs.readFileSync("content/flashcards/chinese-cards.draft.json","utf8"));
+ const batch=source.phrases.filter(card=>(card.sourceIds||[]).includes("u3.5-phase5-phrase-expansion"));
+ assert.equal(batch.length,36);
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync("data/languages/malay-learning-support-flashcards.js","utf8"),context);
+ const overlay=context.window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.flashcards?.zh||{};
+ for(const card of batch){
+  const row=overlay[card.word];
+  assert.ok(row?.definitionMs,card.word+" has no Malay definition");
+  assert.ok(row?.exampleMs,card.word+" has no Malay example translation");
+  assert.equal(row.exampleMsReviewed,false,card.word+" must not enter Malay Sentence Recall before human review");
+  assert.equal(row.reviewStatus,"pending",card.word+" must remain pending human review");
+ }
+});
