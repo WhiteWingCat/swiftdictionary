@@ -421,6 +421,8 @@
   }
   async function mockRpc(name,args) {
     const db=state(), tables=db.tables, user=activeUser;
+    if (name==="is_personal_learning_test_access") return {data:false,error:null};
+    if (name==="get_my_learning_allowance_usage") return {data:usageRows(db),error:null};
     if (name==="get_my_games_overview") {
       const plan=(tables.user_entitlements||[]).find(row=>row.user_id===user.id)?.plan_code||"free";
       const limit=(tables.learning_plan_limits||[]).find(row=>row.plan_code===plan&&row.activity_type==="flashcard")?.daily_limit||0;
