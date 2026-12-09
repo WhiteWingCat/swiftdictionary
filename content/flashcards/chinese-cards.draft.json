@@ -9598,7 +9598,8 @@
       "translationLanguages": [
         "en"
       ],
-      "sentenceExampleZh": "这家商店离地铁站很近。"
+      "sentenceExampleZh": "这家商店离地铁站很近。",
+      "sentenceExamplePinyin": "Zhè jiā shāngdiàn lí dìtiězhàn hěn jìn."
     },
     {
       "id": "zh-char-7ecf",
@@ -9852,7 +9853,8 @@
         "en",
         "zh"
       ],
-      "sentenceExampleZh": "这件行李很轻，可以自己拿。"
+      "sentenceExampleZh": "这本书很轻，放进包里不会累。",
+      "sentenceExamplePinyin": "Zhè běn shū hěn qīng, fàng jìn bāo lǐ bú huì lèi."
     },
     {
       "id": "zh-char-6e05",
@@ -9936,7 +9938,8 @@
       "translationLanguages": [
         "en"
       ],
-      "sentenceExampleZh": "雨停后，天气终于放晴了。"
+      "sentenceExampleZh": "明天放晴以后，我们去公园散步。",
+      "sentenceExamplePinyin": "Míngtiān fàngqíng yǐhòu, wǒmen qù gōngyuán sànbù."
     },
     {
       "id": "zh-char-79cb",
@@ -36247,7 +36250,8 @@
         "swift-authored"
       ],
       "contentStatus": "draft",
-      "sentenceExampleZh": "我搬不动这个箱子，可以帮我吗？"
+      "sentenceExampleZh": "我第一次来这里，可以帮我吗？",
+      "sentenceExamplePinyin": "Wǒ dì yī cì lái zhèlǐ, kěyǐ bāng wǒ ma?"
     },
     {
       "id": "zh-phrase-017",
@@ -36544,9 +36548,9 @@
       "definitionCueZh": "告知别人自己暂时离开后很快返回。",
       "definitionZh": "告知别人自己暂时离开后很快返回。",
       "translationZh": "我很快就回到这里。",
-      "exampleZh": "我去前台问一下，马上回来。",
-      "examplePinyin": "Wǒ qù qiántái wèn yíxià, mǎshàng huílái.",
-      "exampleEn": "I'll ask at the front desk and be right back.",
+      "exampleZh": "我马上回来，你在这里等我一下。",
+      "examplePinyin": "Wǒ mǎshàng huílái, nǐ zài zhèlǐ děng wǒ yíxià.",
+      "exampleEn": "I'll be right back; wait here for me.",
       "availableModes": [
         "word",
         "definition",
