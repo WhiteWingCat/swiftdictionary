@@ -2,6 +2,9 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 2 — tenth-tranche full-catalogue audit and detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche10-audit.md) — full legacy-inventory audit removed duplicate draft headwords; retains 3 net-new characters, enriches 19 catalogue characters, and raises structured coverage to 292 / 584 contexts / 876 related words. Candidate passes syntax and 22/22 Node tests; Chromium regression pending at archive time. No Staging preview, Supabase write, main merge or Production deployment.
+
+
 - [U3.5 Phase 2 — ninth Chinese tranche and structured detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche9.md) — adds 109 unique characters (catalogue 1,377 / 652 U3.5 additions) and extends Common Contexts/Related Words to 273 characters / 546 contexts / 819 related words. Final candidate passes 21/21 Node and 25/25 Chromium tests, and Cloudflare Pages build check succeeded. No Staging preview, Supabase write, main merge or Production deployment.
 
 
