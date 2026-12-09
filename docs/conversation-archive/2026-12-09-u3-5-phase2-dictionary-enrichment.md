@@ -47,6 +47,12 @@ The owner asked development to continue expanding the Chinese Dictionary and exp
 
 - On 2026-12-09, the owner requested around 100+ character entries per expansion batch. Target at least 100 distinct, non-duplicate Chinese character entries in each presented batch. Keep provenance, linguistic checks, translations and automated validation at the same quality level; do not pad a batch with weak or mechanically generated entries. Internal implementation commits may be smaller, but the completed batch should total 100+ distinct characters.
 
+## Additional data-integrity audit
+
+- Independently re-counted the source arrays on the application branch: 206 base-language entries, 519 legacy catalogue entries, 92 U3.5 main-tranche entries and 37 sixth-tranche entries; 854 distinct catalogue characters in total, with no duplicate character keys across those arrays.
+- Rechecked all 144 structured detail characters: 288 Common Contexts and 432 Related Words. All 720 structured records have pinyin and en/zh/ms translations; no Malay translation contained untranslated Han characters. This is a structural/content-completeness audit, not independent native-speaker linguistic review.
+- No new application content was committed during this QA continuation. The next authored expansion batch is to target 100+ distinct characters per the owner's new requirement; content quality and provenance remain release gates.
+
 ## Updated verification and recovery point
 
 - Focused workflow #48228248334 completed successfully on exact head `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`; all steps including Chromium browser tests passed.
