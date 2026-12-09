@@ -62,3 +62,10 @@ test("Daily Revision assignment IDs do not rotate merely because the calendar da
   assert.match(chooser,/const id = \["revision",candidate\.topicId,source\.id\]\.join\(":"\)/);
   assert.doesNotMatch(chooser,/\["revision",candidate\.topicId,source\.id,day/);
 });
+
+
+test("Premium daily Topic, Application and Revision activities unlock sequentially instead of replacing unfinished slots",()=>{
+  assert.match(source,/const newSlots = Math\.max\(0,Math\.min\(1,remaining-activeRows\.length-completedTodayCount\)\)/);
+  assert.match(source,/for\(let slot=0;added<newSlots && slot<1;slot\+\+\)/);
+  assert.match(source,/one outstanding assignment is shown at a time/);
+});
