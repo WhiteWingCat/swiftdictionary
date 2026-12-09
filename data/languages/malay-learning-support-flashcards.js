@@ -11181,7 +11181,7 @@
     },
     "我马上回来": {
       "definitionMs": "Ungkapan untuk memberitahu bahawa seseorang akan kembali tidak lama lagi.",
-      "exampleMs": "Saya pergi bertanya di kaunter hadapan dan akan kembali sebentar lagi.",
+      "exampleMs": "Saya akan kembali sebentar lagi; tunggu saya di sini.",
       "exampleMsReviewed": false,
       "reviewStatus": "pending",
       "source": "u3.5-phase5-ai-assisted"
