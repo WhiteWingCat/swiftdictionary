@@ -18,9 +18,22 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED; Phase 0 read-only audit and Phase 1 requirements/data-contract design are COMPLETE. The Phase 1 archive records the owner's direction to mark AI-assisted linguistic content approved for live-site community review without falsely claiming human review. Dictionary catalogue expansion has now begun in Phase 2 on u3.5-phase2-dictionary; current progress is recorded below. U3.5 Phase 2 Dictionary implementation is IN PROGRESS on u3.5-phase2-dictionary (latest head f1bec08e9e8c486220749b57c4b60f417f9f5212); 129 net new characters and on-demand translated detail enrichment are in the branch preview. No Supabase migrations, Staging/Production data writes, main merge or Production deployment occurred.
+**Last consolidated:** 2026-12-08 — U3.4 has been squash-merged to `main` via PR #35 at `2e4d9c399d11ff6104ab365fd9fc813f7b8b370b`; post-merge Cloudflare Pages Production confirmation and review of the separate GitHub Pages publishing configuration remain release-closeout items. U3.5 Chinese Expansion plan is FINALIZED; Phase 0 read-only audit and Phase 1 requirements/data-contract design are COMPLETE. The Phase 1 archive records the owner's direction to mark AI-assisted linguistic content approved for live-site community review without falsely claiming human review. Dictionary catalogue expansion has now begun in Phase 2 on u3.5-phase2-dictionary; current progress is recorded below. U3.5 Phase 2 Dictionary implementation is IN PROGRESS on u3.5-phase2-dictionary (latest head 6d4dcd2d1fb54d394af3ac055f3c257bc4d60968); the catalogue contains 854 unique characters (129 net new) and structured on-demand detail enrichment covers 144 characters with 288 Common Contexts and 432 Related Words. The owner has requested no Staging preview until explicitly asked. Latest Node content/pinyin tests passed; focused Chromium verification is pending. No Supabase migrations, Staging/Production data writes, main merge or Production deployment occurred.
 
 
+
+## 2026-12-09 — U3.5 Phase 2 dictionary enrichment continuation
+
+- Owner explicitly requested continued dictionary expansion and asked that no Staging preview be provided until requested. Continue on the existing `u3.5-phase2-dictionary` branch; do not merge, touch Supabase data/schema, or deploy Production.
+- Added structured Common Contexts and Related Words for 15 existing common characters: 八、帮、包、比、边、常、唱、次、大、点、动、饿、放、飞、高. Each has two contexts and three related words with en/zh/ms translations and owner-approved live-review metadata.
+- Structured detail coverage is now 144 characters (129 new catalogue characters + 15 existing characters), with 288 Common Contexts and 432 Related Words. The 854-character catalogue count is unchanged (129 net new over the 725-character baseline).
+- Preserved lazy loading: `data/chinese-dictionary-u3-5-details.js` remains loaded only when a Chinese character detail panel opens. Corrected the erhua pinyin for 一点儿 to `yì diǎnr`.
+- Workflow #48228189852 failed at the structured-content test because its expected counts were stale (258/387) after the intentional 30/45-record increase; syntax passed, browser tests were skipped. Updated expected counts to 288/432.
+- Workflow #48228248334 on exact head `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`: JavaScript syntax PASSED; structured-content/pinyin Node tests PASSED; focused Chromium tests PENDING at this record (dependency installation was in progress). Cloudflare Pages build was also in progress. Do not claim browser verification or manual visual inspection passed.
+- No Supabase migration/schema/RLS/RPC change, Staging/Production data write, main merge, PR merge or Production deployment occurred. No Staging preview was handed to the owner.
+- Phase 2 remains IN PROGRESS. The 109-new-character floor is exceeded (129); continue with useful sourced entries and structured legacy coverage, not filler. Remaining gates include focused browser completion, expanded coverage, source/licence verification, translation-pair refresh, cold/warm performance measurement and later responsive visual verification.
+
+Detailed archive: [U3.5 Phase 2 dictionary enrichment continuation](conversation-archive/2026-12-09-u3-5-phase2-dictionary-enrichment.md).
 
 ## 2026-12-08 — U3.5 Phase 2 implementation progress
 
