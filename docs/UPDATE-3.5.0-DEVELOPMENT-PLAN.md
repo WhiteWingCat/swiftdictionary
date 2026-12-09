@@ -3,10 +3,10 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — 129 new characters (854 total); structured detail enrichment covers 144 characters with 288 Common Contexts and 432 Related Words; lazy-loaded detail architecture retained. Focused workflow #48228248334 passed JavaScript syntax, structured content/pinyin and Chromium browser checks on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`.  
+**Phase 2 status:** IN PROGRESS — **282 new characters** (1,007 total); the latest batch added 153 distinct entries. Structured detail enrichment covers 144 characters with 288 Common Contexts and 432 Related Words; lazy-loaded detail architecture retained. Previous focused workflow #48228248334 passed; new batch checks are being re-run after updating catalogue-count assertions.  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Continue structured enrichment and complete focused browser, source/licensing, translation, performance and responsive verification. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Complete focused Node/Chromium verification for the 153-character batch, then continue structured enrichment and source/licensing, translation, performance and responsive verification. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -193,3 +193,13 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 ## 7. Current authorization boundary
 
 The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiated Phase 2 Dictionary implementation. AI-assisted linguistic content is owner-approved for live community review; this is not a claim of independent human/native-speaker verification. Provenance and correction history remain recorded. Phase 0 and Phase 1 are complete. Phase 2 is IN PROGRESS on u3.5-phase2-dictionary. No Supabase migration, schema/RLS/RPC change, Production/Staging data write, main merge or Production deployment is authorized by this phase-progress record.
+
+
+## 2026-12-09 — 153-character batch implementation
+
+- Added 153 new, distinct Simplified Chinese character entries to `data/chinese-dictionary-u3-5.js`, increasing the total catalogue from 854 to 1,007 unique characters (725 baseline + 282 U3.5 additions).
+- Each record includes pinyin, English gloss, Chinese explanation, Malaysian Malay definition, a contextual Chinese example, related vocabulary, category and provenance. All are marked owner-approved for live community review under the existing AI-assisted basis, not independently native-speaker certified.
+- Updated the Chinese content package version/cache-busting URL and the focused tests; added a browser acceptance test for searching and opening 橘 and switching its related-word translation to Malay.
+- Added the source/licence provenance record for the new batch. CC-CEDICT-derived material remains subject to CC BY-SA 4.0 attribution/share-alike requirements; Unihan retains Unicode License v3 notice. No personal data is involved, so no PDPA processing change is introduced by this static content-only expansion.
+- Initial workflow #48229845829 failed because two catalogue-count assertions still expected 854; corrected to 1,007 and the new-entry count to 282. Corrected runs #48229906489 and #48229916449 were not yet complete at the time of this note.
+- No Supabase, Staging or Production data writes; no Staging preview; no main merge or deployment.
