@@ -41,7 +41,9 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   const firstLesson=page.locator("#lessonCards .lesson-card").first();
   await expect(firstLesson).toBeVisible({timeout:15000});
   await expect(firstLesson).toBeEnabled();
+  await expect.poll(()=>page.evaluate(()=>ls.busy)).toBe(false);
   await firstLesson.click();
+  await expect.poll(()=>page.evaluate(()=>Boolean(ls.active))).toBe(true, {timeout:10000});
   await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
   await expect(detail).toBeVisible();
