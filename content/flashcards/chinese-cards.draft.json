@@ -36448,6 +36448,1050 @@
         "swift-authored"
       ],
       "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-001",
+      "word": "当然可以",
+      "pinyin": "dāngrán kěyǐ",
+      "translationEn": "Of course.",
+      "definitionCueZh": "用于明确表示同意或肯定对方的请求。",
+      "definitionZh": "用于明确表示同意或肯定对方的请求。",
+      "translationZh": "完全没有问题。",
+      "exampleZh": "如果你需要帮忙，我当然可以帮你。",
+      "examplePinyin": "Rúguǒ nǐ xūyào bāngmáng, wǒ dāngrán kěyǐ bāng nǐ.",
+      "exampleEn": "If you need help, of course I can help you.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-002",
+      "word": "我来看看",
+      "pinyin": "wǒ lái kànkan",
+      "translationEn": "Let me take a look.",
+      "definitionCueZh": "表示说话者愿意亲自查看某件事。",
+      "definitionZh": "表示说话者愿意亲自查看某件事。",
+      "translationZh": "让我检查一下。",
+      "exampleZh": "把这份文件给我，我来看看。",
+      "examplePinyin": "Bǎ zhè fèn wénjiàn gěi wǒ, wǒ lái kànkan.",
+      "exampleEn": "Give me the document and I'll take a look.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-003",
+      "word": "请稍等",
+      "pinyin": "qǐng shāo děng",
+      "translationEn": "Please wait a moment.",
+      "definitionCueZh": "请对方短暂等待的礼貌说法。",
+      "definitionZh": "请对方短暂等待的礼貌说法。",
+      "translationZh": "麻烦等一会儿。",
+      "exampleZh": "请稍等，我马上为你查询。",
+      "examplePinyin": "Qǐng shāo děng, wǒ mǎshàng wèi nǐ cháxún.",
+      "exampleEn": "Please wait a moment; I'll check it for you.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-004",
+      "word": "我马上回来",
+      "pinyin": "wǒ mǎshàng huílái",
+      "translationEn": "I'll be right back.",
+      "definitionCueZh": "告知别人自己暂时离开后很快返回。",
+      "definitionZh": "告知别人自己暂时离开后很快返回。",
+      "translationZh": "我很快就回到这里。",
+      "exampleZh": "我去前台问一下，马上回来。",
+      "examplePinyin": "Wǒ qù qiántái wèn yíxià, mǎshàng huílái.",
+      "exampleEn": "I'll ask at the front desk and be right back.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-005",
+      "word": "你说得对",
+      "pinyin": "nǐ shuō de duì",
+      "translationEn": "You're right.",
+      "definitionCueZh": "认可对方所说内容正确的表达。",
+      "definitionZh": "认可对方所说内容正确的表达。",
+      "translationZh": "你的看法正确。",
+      "exampleZh": "你说得对，我们应该先检查数据。",
+      "examplePinyin": "Nǐ shuō de duì, wǒmen yīnggāi xiān jiǎnchá shùjù.",
+      "exampleEn": "You're right; we should check the data first.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-006",
+      "word": "我同意",
+      "pinyin": "wǒ tóngyì",
+      "translationEn": "I agree.",
+      "definitionCueZh": "表达赞同某项看法或决定。",
+      "definitionZh": "表达赞同某项看法或决定。",
+      "translationZh": "我赞成这个意见。",
+      "exampleZh": "我同意这个方案，因为它更安全。",
+      "examplePinyin": "Wǒ tóngyì zhège fāng'àn, yīnwèi tā gèng ānquán.",
+      "exampleEn": "I agree with this plan because it is safer.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-007",
+      "word": "我不太确定",
+      "pinyin": "wǒ bú tài quèdìng",
+      "translationEn": "I'm not quite sure.",
+      "definitionCueZh": "表示说话者对某事缺乏完全把握。",
+      "definitionZh": "表示说话者对某事缺乏完全把握。",
+      "translationZh": "我没有十足把握。",
+      "exampleZh": "这个答案我不太确定，需要再查一次。",
+      "examplePinyin": "Zhège dá'àn wǒ bú tài quèdìng, xūyào zài chá yí cì.",
+      "exampleEn": "I'm not quite sure about this answer; I need to check again.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-008",
+      "word": "这是什么意思",
+      "pinyin": "zhè shì shénme yìsi",
+      "translationEn": "What does this mean?",
+      "definitionCueZh": "询问某个词句或现象的含义。",
+      "definitionZh": "询问某个词句或现象的含义。",
+      "translationZh": "这句话表达什么含义？",
+      "exampleZh": "你问的“这是什么意思”是指哪一部分？",
+      "examplePinyin": "Nǐ wèn de “zhè shì shénme yìsi” shì zhǐ nǎ yí bùfen?",
+      "exampleEn": "Which part are you referring to when you ask what this means?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-009",
+      "word": "怎么使用",
+      "pinyin": "zěnme shǐyòng",
+      "translationEn": "How do I use it?",
+      "definitionCueZh": "询问某种工具、方法或服务的操作方式。",
+      "definitionZh": "询问某种工具、方法或服务的操作方式。",
+      "translationZh": "操作方法是什么？",
+      "exampleZh": "这台机器怎么使用？",
+      "examplePinyin": "Zhè tái jīqì zěnme shǐyòng?",
+      "exampleEn": "How do I use this machine?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-010",
+      "word": "请慢一点",
+      "pinyin": "qǐng màn yìdiǎn",
+      "translationEn": "Please slow down a little.",
+      "definitionCueZh": "礼貌地请求对方降低说话或行动速度。",
+      "definitionZh": "礼貌地请求对方降低说话或行动速度。",
+      "translationZh": "请放慢速度。",
+      "exampleZh": "你说得太快了，请慢一点。",
+      "examplePinyin": "Nǐ shuō de tài kuài le, qǐng màn yìdiǎn.",
+      "exampleEn": "You're speaking too fast; please slow down a little.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-011",
+      "word": "我听不懂",
+      "pinyin": "wǒ tīng bù dǒng",
+      "translationEn": "I don't understand what I'm hearing.",
+      "definitionCueZh": "说明说话者无法理解听到的内容。",
+      "definitionZh": "说明说话者无法理解听到的内容。",
+      "translationZh": "听到的信息没有被理解。",
+      "exampleZh": "他说得太快，我听不懂。",
+      "examplePinyin": "Tā shuō de tài kuài, wǒ tīng bù dǒng.",
+      "exampleEn": "He spoke too quickly, so I couldn't understand.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-012",
+      "word": "可以再解释一下吗",
+      "pinyin": "kěyǐ zài jiěshì yíxià ma",
+      "translationEn": "Could you explain it again?",
+      "definitionCueZh": "请求对方重新说明之前的内容。",
+      "definitionZh": "请求对方重新说明之前的内容。",
+      "translationZh": "能否再说明一次？",
+      "exampleZh": "这个步骤可以再解释一下吗？",
+      "examplePinyin": "Zhège bùzhòu kěyǐ zài jiěshì yíxià ma?",
+      "exampleEn": "Could you explain this step again?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-013",
+      "word": "我需要预约",
+      "pinyin": "wǒ xūyào yùyuē",
+      "translationEn": "I need to make an appointment.",
+      "definitionCueZh": "说明需要预先安排会面或服务时段。",
+      "definitionZh": "说明需要预先安排会面或服务时段。",
+      "translationZh": "我必须先安排见面时间。",
+      "exampleZh": "看医生之前，我需要预约。",
+      "examplePinyin": "Kàn yīshēng zhīqián, wǒ xūyào yùyuē.",
+      "exampleEn": "I need to make an appointment before seeing the doctor.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-014",
+      "word": "我想改时间",
+      "pinyin": "wǒ xiǎng gǎi shíjiān",
+      "translationEn": "I'd like to change the time.",
+      "definitionCueZh": "提出调整已经安排的时间。",
+      "definitionZh": "提出调整已经安排的时间。",
+      "translationZh": "我希望调整原定时段。",
+      "exampleZh": "原来的安排不方便，我想改时间。",
+      "examplePinyin": "Yuánlái de ānpái bù fāngbiàn, wǒ xiǎng gǎi shíjiān.",
+      "exampleEn": "The original arrangement is inconvenient; I'd like to change the time.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-015",
+      "word": "请给我收据",
+      "pinyin": "qǐng gěi wǒ shōujù",
+      "translationEn": "Please give me a receipt.",
+      "definitionCueZh": "向商家索取付款凭证。",
+      "definitionZh": "向商家索取付款凭证。",
+      "translationZh": "请提供付款凭证。",
+      "exampleZh": "付款后，请给我收据。",
+      "examplePinyin": "Fùkuǎn hòu, qǐng gěi wǒ shōujù.",
+      "exampleEn": "Please give me a receipt after payment.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-016",
+      "word": "可以刷卡吗",
+      "pinyin": "kěyǐ shuākǎ ma",
+      "translationEn": "Can I pay by card?",
+      "definitionCueZh": "询问是否接受银行卡作为付款方式。",
+      "definitionZh": "询问是否接受银行卡作为付款方式。",
+      "translationZh": "能否使用银行卡付款？",
+      "exampleZh": "我没有现金，可以刷卡吗？",
+      "examplePinyin": "Wǒ méiyǒu xiànjīn, kěyǐ shuākǎ ma?",
+      "exampleEn": "I don't have cash. Can I pay by card?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-017",
+      "word": "我迷路了",
+      "pinyin": "wǒ mílù le",
+      "translationEn": "I'm lost.",
+      "definitionCueZh": "说明自己无法辨认前往目的地的路线。",
+      "definitionZh": "说明自己无法辨认前往目的地的路线。",
+      "translationZh": "我找不到前往目的地的路线。",
+      "exampleZh": "我迷路了，请问车站怎么走？",
+      "examplePinyin": "Wǒ mílù le, qǐngwèn chēzhàn zěnme zǒu?",
+      "exampleEn": "I'm lost. Could you tell me how to get to the station?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-018",
+      "word": "最近的车站在哪里",
+      "pinyin": "zuìjìn de chēzhàn zài nǎlǐ",
+      "translationEn": "Where is the nearest station?",
+      "definitionCueZh": "询问距离当前位置最近的交通站点。",
+      "definitionZh": "询问距离当前位置最近的交通站点。",
+      "translationZh": "离这里最近的公共交通站点在哪儿？",
+      "exampleZh": "请问，最近的车站在哪里？",
+      "examplePinyin": "Qǐngwèn, zuìjìn de chēzhàn zài nǎlǐ?",
+      "exampleEn": "Excuse me, where is the nearest station?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-019",
+      "word": "我需要帮助",
+      "pinyin": "wǒ xūyào bāngzhù",
+      "translationEn": "I need help.",
+      "definitionCueZh": "表达希望得到他人协助的需要。",
+      "definitionZh": "表达希望得到他人协助的需要。",
+      "translationZh": "我希望有人提供协助。",
+      "exampleZh": "我的手机不见了，我需要帮助。",
+      "examplePinyin": "Wǒ de shǒujī bú jiàn le, wǒ xūyào bāngzhù.",
+      "exampleEn": "My phone is missing, and I need help.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-020",
+      "word": "请联系我",
+      "pinyin": "qǐng liánxì wǒ",
+      "translationEn": "Please contact me.",
+      "definitionCueZh": "礼貌地请求对方通过某种方式与自己沟通。",
+      "definitionZh": "礼貌地请求对方通过某种方式与自己沟通。",
+      "translationZh": "请通过电话或信息与我沟通。",
+      "exampleZh": "如果时间有变化，请联系我。",
+      "examplePinyin": "Rúguǒ shíjiān yǒu biànhuà, qǐng liánxì wǒ.",
+      "exampleEn": "Please contact me if the time changes.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-021",
+      "word": "这取决于情况",
+      "pinyin": "zhè qǔjué yú qíngkuàng",
+      "translationEn": "It depends on the situation.",
+      "definitionCueZh": "表示结果会受到具体条件影响。",
+      "definitionZh": "表示结果会受到具体条件影响。",
+      "translationZh": "要看实际条件如何。",
+      "exampleZh": "是否延期，这取决于情况。",
+      "examplePinyin": "Shìfǒu yánqī, zhè qǔjué yú qíngkuàng.",
+      "exampleEn": "Whether we postpone it depends on the situation.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-022",
+      "word": "从我的角度来看",
+      "pinyin": "cóng wǒ de jiǎodù láikàn",
+      "translationEn": "From my perspective.",
+      "definitionCueZh": "从个人立场提出看法或判断。",
+      "definitionZh": "从个人立场提出看法或判断。",
+      "translationZh": "以我个人的立场而言。",
+      "exampleZh": "从我的角度来看，这个方案更公平。",
+      "examplePinyin": "Cóng wǒ de jiǎodù láikàn, zhège fāng'àn gèng gōngpíng.",
+      "exampleEn": "From my perspective, this plan is fairer.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-023",
+      "word": "换句话说",
+      "pinyin": "huàn jù huà shuō",
+      "translationEn": "In other words.",
+      "definitionCueZh": "用另一种说法重述刚才的内容。",
+      "definitionZh": "用另一种说法重述刚才的内容。",
+      "translationZh": "也可以这样表达。",
+      "exampleZh": "换句话说，我们需要更多时间。",
+      "examplePinyin": "Huàn jù huà shuō, wǒmen xūyào gèng duō shíjiān.",
+      "exampleEn": "In other words, we need more time.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-024",
+      "word": "总的来说",
+      "pinyin": "zǒng de lái shuō",
+      "translationEn": "Overall; generally speaking.",
+      "definitionCueZh": "用于概括前文的主要内容或结论。",
+      "definitionZh": "用于概括前文的主要内容或结论。",
+      "translationZh": "概括而言。",
+      "exampleZh": "总的来说，这次合作很成功。",
+      "examplePinyin": "Zǒng de lái shuō, zhè cì hézuò hěn chénggōng.",
+      "exampleEn": "Overall, this cooperation was successful.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-025",
+      "word": "值得注意的是",
+      "pinyin": "zhíde zhùyì de shì",
+      "translationEn": "It is worth noting that.",
+      "definitionCueZh": "提醒听者特别留意某个重要信息。",
+      "definitionZh": "提醒听者特别留意某个重要信息。",
+      "translationZh": "有一点尤其需要留意。",
+      "exampleZh": "值得注意的是，结果仍有不确定性。",
+      "examplePinyin": "Zhíde zhùyì de shì, jiéguǒ réng yǒu bù quèdìngxìng.",
+      "exampleEn": "It is worth noting that the result is still uncertain.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-026",
+      "word": "与此同时",
+      "pinyin": "yǔcǐ tóngshí",
+      "translationEn": "Meanwhile; at the same time.",
+      "definitionCueZh": "表示两件事情在相同时间发生。",
+      "definitionZh": "表示两件事情在相同时间发生。",
+      "translationZh": "在同一时间。",
+      "exampleZh": "团队继续收集资料，与此同时，我们开始分析结果。",
+      "examplePinyin": "Tuánduì jìxù shōují zīliào, yǔcǐ tóngshí, wǒmen kāishǐ fēnxī jiéguǒ.",
+      "exampleEn": "The team continued collecting information; meanwhile, we began analyzing the results.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-027",
+      "word": "另一方面",
+      "pinyin": "lìng yì fāngmiàn",
+      "translationEn": "On the other hand.",
+      "definitionCueZh": "引出与前面观点不同的另一个方面。",
+      "definitionZh": "引出与前面观点不同的另一个方面。",
+      "translationZh": "从另一个层面来看。",
+      "exampleZh": "另一方面，我们也要考虑成本。",
+      "examplePinyin": "Lìng yì fāngmiàn, wǒmen yě yào kǎolǜ chéngběn.",
+      "exampleEn": "On the other hand, we also need to consider the cost.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-028",
+      "word": "根据目前的资料",
+      "pinyin": "gēnjù mùqián de zīliào",
+      "translationEn": "Based on the current information.",
+      "definitionCueZh": "说明判断所依据的是现阶段已掌握的信息。",
+      "definitionZh": "说明判断所依据的是现阶段已掌握的信息。",
+      "translationZh": "按照现阶段掌握的信息。",
+      "exampleZh": "根据目前的资料，这个结论仍然合理。",
+      "examplePinyin": "Gēnjù mùqián de zīliào, zhège jiélùn réngrán hélǐ.",
+      "exampleEn": "Based on the current information, this conclusion is still reasonable.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-029",
+      "word": "在这种情况下",
+      "pinyin": "zài zhè zhǒng qíngkuàng xià",
+      "translationEn": "In this situation.",
+      "definitionCueZh": "引出适用于当前环境或条件的说明。",
+      "definitionZh": "引出适用于当前环境或条件的说明。",
+      "translationZh": "处于这样的条件之下。",
+      "exampleZh": "在这种情况下，我们应该先暂停操作。",
+      "examplePinyin": "Zài zhè zhǒng qíngkuàng xià, wǒmen yīnggāi xiān zàntíng cāozuò.",
+      "exampleEn": "In this situation, we should pause the operation first.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-030",
+      "word": "只要有机会",
+      "pinyin": "zhǐyào yǒu jīhuì",
+      "translationEn": "As long as there is an opportunity.",
+      "definitionCueZh": "表示某项行动以机会出现为条件。",
+      "definitionZh": "表示某项行动以机会出现为条件。",
+      "translationZh": "一旦出现合适的时机。",
+      "exampleZh": "只要有机会，我就想继续学习。",
+      "examplePinyin": "Zhǐyào yǒu jīhuì, wǒ jiù xiǎng jìxù xuéxí.",
+      "exampleEn": "As long as there is an opportunity, I want to keep learning.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-031",
+      "word": "除非有特殊情况",
+      "pinyin": "chúfēi yǒu tèshū qíngkuàng",
+      "translationEn": "Unless there are special circumstances.",
+      "definitionCueZh": "说明一般规则在出现特别情况时可能例外。",
+      "definitionZh": "说明一般规则在出现特别情况时可能例外。",
+      "translationZh": "没有特别例外时。",
+      "exampleZh": "除非有特殊情况，否则会议照常举行。",
+      "examplePinyin": "Chúfēi yǒu tèshū qíngkuàng, fǒuzé huìyì zhàocháng jǔxíng.",
+      "exampleEn": "Unless there are special circumstances, the meeting will take place as scheduled.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-032",
+      "word": "以免造成误会",
+      "pinyin": "yǐmiǎn zàochéng wùhuì",
+      "translationEn": "To avoid misunderstanding.",
+      "definitionCueZh": "说明采取某种做法是为了防止理解偏差。",
+      "definitionZh": "说明采取某种做法是为了防止理解偏差。",
+      "translationZh": "为了避免彼此理解错误。",
+      "exampleZh": "请把要求说清楚，以免造成误会。",
+      "examplePinyin": "Qǐng bǎ yāoqiú shuō qīngchu, yǐmiǎn zàochéng wùhuì.",
+      "exampleEn": "Please explain the requirements clearly to avoid misunderstanding.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-033",
+      "word": "我会尽快处理",
+      "pinyin": "wǒ huì jǐnkuài chǔlǐ",
+      "translationEn": "I'll handle it as soon as possible.",
+      "definitionCueZh": "表示会在较短时间内完成某项任务。",
+      "definitionZh": "表示会在较短时间内完成某项任务。",
+      "translationZh": "我将优先安排并迅速完成。",
+      "exampleZh": "收到你的邮件后，我会尽快处理。",
+      "examplePinyin": "Shōudào nǐ de yóujiàn hòu, wǒ huì jǐnkuài chǔlǐ.",
+      "exampleEn": "After receiving your email, I will handle it as soon as possible.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-034",
+      "word": "请确认一下",
+      "pinyin": "qǐng quèrèn yíxià",
+      "translationEn": "Please confirm.",
+      "definitionCueZh": "请求对方检查信息是否正确。",
+      "definitionZh": "请求对方检查信息是否正确。",
+      "translationZh": "请核实相关内容。",
+      "exampleZh": "提交表格前，请确认一下信息。",
+      "examplePinyin": "Tíjiāo biǎogé qián, qǐng quèrèn yíxià xìnxī.",
+      "exampleEn": "Please confirm the information before submitting the form.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-035",
+      "word": "我们保持联系",
+      "pinyin": "wǒmen bǎochí liánxì",
+      "translationEn": "Let's keep in touch.",
+      "definitionCueZh": "提议双方以后继续交换消息或意见。",
+      "definitionZh": "提议双方以后继续交换消息或意见。",
+      "translationZh": "之后继续互相沟通。",
+      "exampleZh": "项目结束后，我们保持联系。",
+      "examplePinyin": "Xiàngmù jiéshù hòu, wǒmen bǎochí liánxì.",
+      "exampleEn": "Let's keep in touch after the project ends.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-036",
+      "word": "这只是一个建议",
+      "pinyin": "zhè zhǐ shì yí ge jiànyì",
+      "translationEn": "This is only a suggestion.",
+      "definitionCueZh": "说明当前提出的是供参考的想法。",
+      "definitionZh": "说明当前提出的是供参考的想法。",
+      "translationZh": "这并非强制要求的方案。",
+      "exampleZh": "你可以参考，这只是一个建议。",
+      "examplePinyin": "Nǐ kěyǐ cānkǎo, zhè zhǐ shì yí ge jiànyì.",
+      "exampleEn": "You may refer to this; it is only a suggestion.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
     }
   ],
   "vocabularyCount": 905,
@@ -36458,5 +37502,5 @@
     "translation": "English and Chinese Translation Recall are enabled only when the language-specific cue is unique and does not contain the answer. 445 cards with answer-revealing Chinese cues are withheld from Chinese Translation Recall; 27 character cards still lack a reviewed Chinese equivalent.",
     "sentence": "characters and authored phrases; multi-character vocabulary needs contextual example sentences"
   },
-  "content_version": "u3.5-phase5-modes-2026-12-09-b"
+  "content_version": "u3.5-phase5-modes-2026-12-09-c"
 }
