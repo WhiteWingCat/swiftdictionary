@@ -53,7 +53,7 @@ test("Every approved English Quiz question has a complete Malay prompt, explanat
 test("Every Chinese Quiz question has a complete Malay support-language mapping",()=>{
  const support=loadMalaySupport();
  const source=JSON.parse(fs.readFileSync("content/quiz/questions.zh-en.draft.json","utf8"));
- assert.equal(source.questions.length,145);
+ assert.equal(source.questions.length,585);
  for(const question of source.questions){
   const row=support.quiz.zh[question.question_id];
   assert.ok(row,question.question_id+" missing Malay support");
@@ -82,7 +82,7 @@ test("English and Chinese lesson practice prompts and options are corrected into
   const sourceCatalogue=language==="en"?catalogues.SWIFT_ENGLISH_LESSONS:catalogues.SWIFT_CHINESE_LESSONS;
   const sourceById=new Map(Object.values(sourceCatalogue||{}).flat().map(lesson=>[lesson.id,lesson]));
   const rows=Object.values(lessons).flat();
-  assert.equal(rows.length,112,language+" lesson practice translation count");
+  assert.equal(rows.length,language==="en"?112:442,language+" lesson practice translation count");
   for(const [lessonId,questions] of Object.entries(lessons)){
    const sourceLesson=sourceById.get(lessonId);
    assert.ok(sourceLesson,language+":"+lessonId+" source lesson is missing");
