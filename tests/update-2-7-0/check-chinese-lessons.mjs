@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 const source = fs.readFileSync("data/chinese-lessons.js", "utf8");
 const malayTranslations = fs.readFileSync("data/languages/malay-lesson-translations.js", "utf8");
 const migration = fs.readFileSync("supabase/migrations/20261121140000_swiftdictionary_update_2_7_0_language_aware_lessons.sql", "utf8");
+const phase3Migration = fs.readFileSync("supabase/migrations/20261209150000_u3_5_chinese_lessons_batch01.sql", "utf8");
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: "data/chinese-lessons.js" });
 vm.runInNewContext(malayTranslations, sandbox, { filename: "data/languages/malay-lesson-translations.js" });
@@ -56,7 +57,7 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     assert.ok(lesson.topic_id, "Missing stable topic ID: " + lesson.id);
     const malay = sandbox.window.SWIFT_LESSON_TRANSLATIONS_MS?.zh?.[lesson.id];
     assert.ok(malay && malay.topic && malay.title && malay.summary && malay.explanation, "Missing Malaysian Malay support translation: " + lesson.id);
-    assert.ok(migration.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
+    assert.ok(migration.includes("'" + lesson.id + "'") || phase3Migration.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
     validateBilingual(lesson.topicDisplay, lesson.id + ".topicDisplay");
     validateBilingual(lesson.title, lesson.id + ".title");
     validateBilingual(lesson.summary, lesson.id + ".summary");
