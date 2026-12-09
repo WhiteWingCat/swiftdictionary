@@ -3,9 +3,13 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 
 const source = fs.readFileSync("data/chinese-lessons.js", "utf8");
+const malayTranslations = fs.readFileSync("data/languages/malay-lesson-translations.js", "utf8");
 const migration = fs.readFileSync("supabase/migrations/20261121140000_swiftdictionary_update_2_7_0_language_aware_lessons.sql", "utf8");
+const phase3Migration = fs.readFileSync("supabase/migrations/20261209150000_u3_5_chinese_lessons_batch01.sql", "utf8");
+const phase3MigrationBatch02 = fs.readFileSync("supabase/migrations/20261209153000_u3_5_chinese_lessons_batch02.sql", "utf8");
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: "data/chinese-lessons.js" });
+vm.runInNewContext(malayTranslations, sandbox, { filename: "data/languages/malay-lesson-translations.js" });
 const catalogue = sandbox.window.SWIFT_CHINESE_LESSONS;
 assert.ok(catalogue && typeof catalogue === "object", "Chinese lesson catalogue did not load.");
 assert.ok(source.includes("二零二六年"), "Chinese year example should use 零 rather than 〇.");
@@ -13,7 +17,7 @@ assert.ok(source.includes("èr líng èr liù"), "The Chinese year example must 
 assert.ok(source.includes("李明") && source.includes("Lǐ Míng"), "Chinese course examples should use a Chinese name with matching pinyin.");
 assert.ok(!/\\bMaya\\b/.test(source), "The Chinese course must not use the English name Maya.");
 
-const expected = { beginner: { lessons: 7, questions: 44 }, intermediate: { lessons: 5, questions: 34 }, advanced: { lessons: 5, questions: 34 } };
+const expected = { beginner: { lessons: 24, questions: 146 }, intermediate: { lessons: 24, questions: 148 }, advanced: { lessons: 24, questions: 148 } };
 const ids = new Set();
 const han = /[\u3400-\u9fff]/;
 let totalLessons = 0;
@@ -52,7 +56,11 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     assert.ok(lesson.id && !ids.has(lesson.id), "Missing or duplicate lesson ID: " + lesson.id);
     ids.add(lesson.id);
     assert.ok(lesson.topic_id, "Missing stable topic ID: " + lesson.id);
-    assert.ok(migration.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
+    const malay = sandbox.window.SWIFT_LESSON_TRANSLATIONS_MS?.zh?.[lesson.id];
+    assert.ok(malay && malay.topic && malay.title && malay.summary && malay.explanation, "Missing Malaysian Malay support translation: " + lesson.id);
+    assert.ok(malay.summary.length >= 45 && !/penggunaan bahasa Cina bagi topik ini/i.test(malay.summary), "Malay lesson summary must be topic-specific: " + lesson.id);
+    assert.ok(malay.explanation.length >= 90 && !/Perhatikan struktur ayat, makna, nada dan konteks penggunaan/i.test(malay.explanation), "Malay lesson explanation must be substantive and topic-specific: " + lesson.id);
+    assert.ok(migration.includes("'" + lesson.id + "'") || phase3Migration.includes("'" + lesson.id + "'") || phase3MigrationBatch02.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
     validateBilingual(lesson.topicDisplay, lesson.id + ".topicDisplay");
     validateBilingual(lesson.title, lesson.id + ".title");
     validateBilingual(lesson.summary, lesson.id + ".summary");
@@ -75,6 +83,6 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     }
   }
 }
-assert.equal(totalLessons, 17);
-assert.equal(totalQuestions, 112);
+assert.equal(totalLessons, 72);
+assert.equal(totalQuestions, 442);
 console.log("Chinese Lessons checks passed: " + totalLessons + " lessons and " + totalQuestions + " bilingual, pinyin-supported practice questions.");
