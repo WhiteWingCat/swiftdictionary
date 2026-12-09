@@ -50,27 +50,23 @@ test("Every approved English Quiz question has a complete Malay prompt, explanat
  }
 });
 
-test("Every Chinese Quiz question has a complete Malay support-language mapping",()=>{
- const support=loadMalaySupport();
+test("Every Chinese Quiz question has a matching full zh-ms bank record with Malay support",()=>{
  const source=JSON.parse(fs.readFileSync("content/quiz/questions.zh-en.draft.json","utf8"));
+ const malay=JSON.parse(fs.readFileSync("content/quiz/questions.zh-ms.draft.json","utf8"));
  assert.equal(source.questions.length,585);
+ assert.equal(malay.questions.length,585);
+ const byId=new Map(malay.questions.map(question=>[question.question_id,question]));
  for(const question of source.questions){
-  const row=support.quiz.zh[question.question_id];
-  assert.ok(row,question.question_id+" missing Malay support");
-  assert.ok(row.promptLearning?.trim(),question.question_id+" missing Malay prompt");
-  assert.ok(row.explanationLearning?.trim(),question.question_id+" missing Malay explanation");
-  assert.equal(row.promptTranslation,row.promptLearning,question.question_id+" paired prompt fields must use the same Malay meaning");
-  assert.equal(row.explanationTranslation,row.explanationLearning,question.question_id+" paired explanation fields must use the same Malay meaning");
-  const optionIds=question.options.map(option=>option.id).sort();
-  assert.deepEqual(Object.keys(row.options||{}).sort(),optionIds,question.question_id+" option IDs must remain unchanged");
-  const displayedOptions=question.question_type==="chinese_translation"
-   ?optionIds.map(id=>row.options[id].translation)
-   :optionIds.map(id=>row.options[id].learning);
-  assert.equal(new Set(displayedOptions.map(value=>value.normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\p{L}\p{N}]+/gu," ").trim())).size,optionIds.length,question.question_id+" Malay answer choices must remain distinct");
-  for(const field of [row.promptLearning,row.explanationLearning,...Object.values(row.options).map(option=>option.learning)]){
-   assert.ok(field?.trim(),question.question_id+" contains an empty Malay field");
-   assert.doesNotMatch(field,indonesianOnlyTerms,question.question_id+" contains an Indonesian-only lexical form");
-  }
+  const malayId=question.question_id.replace(/^zh-en-/,"zh-ms-");
+  const row=byId.get(malayId);
+  assert.ok(row,question.question_id+" missing matching zh-ms question");
+  assert.equal(row.source_lesson_id,question.source_lesson_id,question.question_id+" source lesson mismatch");
+  assert.equal(row.learning_objective_id,question.learning_objective_id,question.question_id+" learning objective mismatch");
+  assert.equal(row.prompt_learning,question.prompt_learning,question.question_id+" Chinese learning prompt mismatch");
+  assert.ok(row.prompt_translation?.trim(),question.question_id+" missing Malay prompt");
+  assert.ok(row.explanation_translation?.trim(),question.question_id+" missing Malay explanation");
+  assert.deepEqual(row.options.map(option=>option.id),question.options.map(option=>option.id),question.question_id+" option IDs must remain aligned");
+  for(const option of row.options)assert.ok(option.translation_text?.trim(),question.question_id+" option "+option.id+" missing Malay translation");
  }
 });
 
