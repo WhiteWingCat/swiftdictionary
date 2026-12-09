@@ -207,7 +207,7 @@ if((pack.characters||[]).length!==519||(pack.vocabulary||[]).length!==904||(pack
 if(coverage.word!==1483||coverage.definition!==201||coverage.translation_en!==1451||coverage.translation_zh!==227||coverage.sentence!==697)errors.push("Chinese Flashcard mode coverage differs from the Phase 5 audited targets.");
 const eligibleZhCues=allCards.filter(card=>supports(card,"translation","zh")).map(card=>norm(cueFor(card,"translation","zh")));
 if(new Set(eligibleZhCues).size!==eligibleZhCues.length)errors.push("Chinese same-language Translation Recall cues must be unique.");
-const eligibleSentenceCues=allCards.filter(card=>supports(card,"sentence")).map(card=>norm(String(card.sentenceExampleZh||card.exampleZh||"").replace(card.word,"{{blank}}")));
+const eligibleSentenceCues=allCards.filter(card=>supports(card,"sentence")).map(card=>norm(String(card.sentenceExampleZh||card.exampleZh||"").split(card.word).join("{{blank}}")));
 if(new Set(eligibleSentenceCues).size!==eligibleSentenceCues.length)errors.push("Chinese Sentence Recall cues must be unique after answer blanking.");
 
 if(release&&warnings.length)errors.push("Release mode requires all mode-specific Chinese definitions, examples and pinyin to be complete.");
