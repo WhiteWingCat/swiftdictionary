@@ -200,17 +200,18 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Source-size comparison against `main`: candidate `index.html` is 406,769 JavaScript string characters versus 405,517 on `main` (+1,252); inline CSS is unchanged at 102,461 characters; inline script content is 246,713 versus 245,816 (+897); both have 18 external script references and one stylesheet reference. These are source-character counts, not compressed transfer bytes or browser timings.
 - The content loader's listed Chinese Dictionary source assets total approximately 1,136,139 characters; Chinese Lessons 634,794; Chinese Flashcards 933,421. The larger feature content is registered behind language/feature loading rather than all being referenced as initial external scripts. This is architectural evidence only; actual network request timing and transfer sizes remain unmeasured.
 
-**Failed / release-blocking accessibility findings:**
+**Initial accessibility findings (both implementation-addressed):**
 - `lessonDetailPage` declares `aria-labelledby="lessonDetailHeading"`, but the generated lesson-detail `<h2>` in `lessons.js` has no matching ID; the identifier is absent from the static document and generated heading template. The accessible name reference is therefore unresolved when the lesson detail is rendered.
 - `flashcards.js` creates five modal/alertdialog patterns with `aria-modal="true"`, but the Flashcards script contains no focus call, focus trap, Escape-key handler or autofocus. Its `flashOverlayRoot` is appended directly to `document.body`, outside the Games wrapper dialog, so the Games wrapper's separate focus trap does not contain these nested Flashcards overlays. Keyboard focus can remain behind or escape the active modal. This requires a focused fix and browser verification.
 
-**Blocked / Not Run:**
-- Actual screenshots and visual interaction checks on phone, tablet and desktop: BLOCKED (no authorized rendered preview or local browser session in this audit).
-- Keyboard/screen-reader testing and automated accessibility engine: NOT RUN.
-- Live selector switching across all nine en/zh/ms learning/support pairs and return-to-previous-language checks: NOT RUN.
-- Cold/warm constrained and normal mobile/desktop browser performance, transfer bytes, request counts, LCP/CLS/long tasks/memory: NOT RUN. Do not infer these from source character counts.
-- Runtime privacy/network inspection and full Malaysia PDPA/international transfer risk review: NOT RUN.
-- Full cross-feature regression beyond the existing Phase 6 focused run: NOT RUN.
+**Blocked / Not Run (remaining):**
+- Actual rendered screenshots and visual inspection on real phone/tablet/desktop devices: NOT RUN. Chromium viewport tests are not device screenshots.
+- Screen-reader testing and a dedicated automated accessibility engine (e.g. axe): NOT RUN. Keyboard focus lifecycle has been covered for the tested modals and shared selectors.
+- Runtime switching across all nine en/zh/ms pairs passed on the main-based verification branch; exact consolidated-candidate rerun is in progress in PR #39.
+- Search latency was measured at 412×823 with 4× CPU throttling (English p50/p75 0.8/1.6 ms; Chinese 0.2/0.7 ms; Malay 0.7/1.0 ms). Full cold/warm desktop/mobile LCP/CLS/long-task/memory and actual compressed transfer-byte measurements remain NOT RUN.
+- Lazy feature loading passed its targeted browser check. Full network/cookie/storage inspection against production configuration remains NOT RUN.
+- Malaysia PDPA applicability, DPO threshold, cross-border transfer basis/impact assessment, privacy notice, retention/data portability and breach-response readiness remain BLOCKED / OWNER-LEGAL REVIEW REQUIRED.
+- Full cross-feature regression beyond the selected risk-based tests and existing Phase 6 suite: NOT RUN.
 
 **Static privacy/dependency follow-up:** Comparing candidate `index.html` against `main` found no new external URL/host; only the versioned content-loader script reference changed. A source scan of the shell, loaders and core learning scripts found no common analytics/tracking SDK markers, `sendBeacon` or WebSocket use. Existing Supabase JS and Hanzi Writer CDN dependencies remain. Runtime network capture, cookie/storage inspection and PDPA/international transfer assessment are still NOT RUN. See the updated Phase 7 initial audit archive.
 
@@ -235,6 +236,17 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - The focused fix branch was created from current `main`; PR [#36](https://github.com/WhiteWingCat/swiftdictionary/pull/36) was merged into `u3.5-phase6-linguistic-qa` only. Candidate integration commit: `8273ac193b42d249fe5f6c7e8bc9941f91b08e4b`. `main` application files remain unchanged.
 - Source reinspection confirms both implementation changes are present, and the changed `lessons.js`, `flashcards.js` and Playwright spec each passed a JavaScript V8 syntax parse. No GitHub Actions run or status check was returned for the candidate integration commit; the workflow's `node --check` step and Playwright browser tests are still **NOT RUN / UNVERIFIED**. These findings are implementation-addressed but browser-verification-pending, not closed.
 - Full details: [Phase 7 accessibility remediation archive](conversation-archive/2026-12-09-u3-5-phase7-accessibility-remediation.md).
+
+### Phase 7 execution update — 2026-12-09
+
+- Both initial accessibility defects are implementation-addressed: the generated lesson detail heading now matches its `aria-labelledby` target; Flashcards body-level modals now manage initial focus, Tab/Shift+Tab trapping, Escape and focus restoration.
+- The first focused run exposed a mock-auth fixture race (About acknowledgement was not awaited); the fixture was corrected to wait for the acknowledged mock account. A separate old Hanzi Writer test attempted to click the mobile-only filter opener on desktop and did not wait for the Chinese content package; that test setup was corrected to use the visible selector and await package readiness.
+- Main-based Phase 7 verification run [#48325799165](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48325799165) passed **17/17 Chromium tests** including accessibility, all nine language pairs, responsive layouts, EducationTile scroll behaviour, lazy loading, Chinese stroke-order lazy loading and constrained search latency. This is evidence on the `u3.5-phase7-accessibility-verify` branch based on `main`, not yet the consolidated Phase 6 candidate.
+- Responsive viewport audit passed at 360×800, 768×1024 and 1280×900 for Dictionary, Lessons, Quiz and Games hub. Document/body widths were 350/350, 758/758 and 1270/1270 respectively; no horizontal overflow detected.
+- Under 4× CPU throttling at 412×823, Dictionary search p50/p75: English 0.8/1.6 ms; Chinese 0.2/0.7 ms; Malay 0.7/1.0 ms. These are browser-test render timings, not real-user benchmarks or full page-load performance metrics.
+- Candidate source inspection confirms the same-language pair support and accessibility implementations are present in `u3.5-phase6-linguistic-qa`. A test-only verification harness was opened in [PR #39](https://github.com/WhiteWingCat/swiftdictionary/pull/39), targeting the candidate branch without modifying application code; exact-candidate Chromium evidence is pending.
+- Static privacy scan found no new external host, common analytics SDK marker, `sendBeacon` or WebSocket compared with `main`. Existing Supabase JS, Google OAuth and Hanzi Writer CDN/provider flows remain.
+- Privacy review found the Terms page is still an explicit publication placeholder and no standalone Privacy Policy link/page was found in the main shell. PDPA applicability, DPO threshold, cross-border processing/transfer basis, processor contracts, retention, data portability and breach-response requirements remain unresolved; this is a Phase 7 exit blocker. See [Phase 7 privacy and PDPA risk review](conversation-archive/2026-12-09-u3-5-phase7-privacy-risk-review.md).
 
 **Exit gate:** no unresolved release-blocking correctness, privacy, security, accessibility, responsive or performance regressions; all evidence is tied to the exact candidate commit.
 
