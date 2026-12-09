@@ -42,4 +42,5 @@ test("Phase 5 inventory report links same-language adaptations and computes 300-
  assert.deepEqual(output.shared_reused_source_ids,[]);
  assert.deepEqual(output.base_pack_reused_source_overlap,{"zh-en":[],"zh-ms":[]});
  assert.deepEqual(output.base_pack_prompt_overlap,{"zh-en":[],"zh-ms":[],"zh-zh":[]});
+ assert.deepEqual(output.base_pack_question_id_overlap,{"zh-en":[],"zh-ms":[],"zh-zh":[]});
 });
