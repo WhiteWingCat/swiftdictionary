@@ -196,6 +196,26 @@ test("Recall mode slot swaps between Mixed and Translation by learning course",a
   const translationRecallBackground=await page.locator('.flash-mode[data-mode="translation"]').evaluate(node=>getComputedStyle(node).backgroundImage);
   expect(translationRecallBackground).toContain("linear-gradient");
 });
+ 
+test("Chinese same-language Translation Recall starts with Chinese cues and options",async({page})=>{
+  await openMockFlashcards(page);
+  await page.locator("#courseSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect.poll(async()=>page.evaluate(()=>{
+    const userId=window.__swiftDictionaryMock.activeUser();
+    return window.__swiftDictionaryMock.getPreferences().find(row=>row.user_id===userId)?.translation_language;
+  })).toBe("zh");
+  await beginRecall(page,"translation","beginner","all",60);
+  await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
+  const cue=await page.locator("#flashQuestion").innerText();
+  expect(cue.trim()).not.toBe("");
+  expect(/[\u3400-\u9fff]/.test(cue)).toBe(true);
+  const options=await page.locator("#flashOptions .flash-option").allTextContents();
+  expect(options).toHaveLength(4);
+  expect(options.every(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
+  await page.locator('[data-action="leave-game"]').click();
+  await expect(page.locator("#gamesHub")).toBeVisible();
+});
 
 // Isolated CI diagnostic for the first legacy modal interaction that timed out.
 test("Switching course remaps an open Mixed Recall setup to Translation Recall in the same slot",async({page})=>{
