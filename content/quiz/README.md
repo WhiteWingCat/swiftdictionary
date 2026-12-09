@@ -59,6 +59,7 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - Chinese–Chinese remains useful through the Chinese-only Pinyin and existing knowledge questions. English-to-Chinese translation items are eligible only when English is selected as the support language. Chinese–Malay has a separate existing typed-question content path; the 3.1 source migration contains **60 direct zh-to-ms fill-blank rows (20 per difficulty)** and explicitly marks those rows approved. The earlier Phase 1 inventory note said 63, so the three-row discrepancy remains unresolved. Whether the migration has been applied to the live database and whether all 72 source lessons are active was not queried in this content-only phase. No runtime path or existing Malay rows are changed here.
 - The 440 U3.5 additions carry `contentStatus: "approved"`, `reviewBasis: "ai_assisted_owner_approved_for_live_review"` and original-content provenance, following the owner's U3.5 live-community-review decision. This does **not** claim independent human/native-speaker review.
 - The JSON pack remains `status: "draft"` for database import. The exporter emits `status='draft'`; no SQL import, Staging write or Production write is authorised by this content task.
+- `build.sh` removes `content/quiz` from both Cloudflare Pages preview and Production artifacts. Correct-answer keys remain available to authoring/CI only and are not published as static assets.
 
 ### Chinese bank workflow
 
