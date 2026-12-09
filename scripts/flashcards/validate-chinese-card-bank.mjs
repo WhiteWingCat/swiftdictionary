@@ -204,7 +204,9 @@ for(const [mode,language,key] of [["word","zh","word"],["definition","zh","defin
 if(characterSourceMatches!==(pack.characters||[]).length)errors.push("Not all Chinese character cards were source-checked");
 if(vocabularyPinyinMatches!==(pack.vocabulary||[]).length)errors.push("Not all vocabulary Pinyin pairs were checked");
 if((pack.characters||[]).length!==519||(pack.vocabulary||[]).length!==904||(pack.phrases||[]).length!==24)errors.push("Chinese Flashcard content counts changed without updating the QA baseline");
-if(coverage.word!==1447||coverage.definition!==165||coverage.translation_en!==1415||coverage.translation_zh!==72||coverage.sentence!==661)errors.push("Chinese Flashcard mode coverage differs from the Phase 5 audited targets.");
+if(coverage.word!==1447||coverage.definition!==165||coverage.translation_en!==1415||coverage.translation_zh!==191||coverage.sentence!==661)errors.push("Chinese Flashcard mode coverage differs from the Phase 5 audited targets.");
+const eligibleZhCues=allCards.filter(card=>supports(card,"translation","zh")).map(card=>norm(cueFor(card,"translation","zh")));
+if(new Set(eligibleZhCues).size!==eligibleZhCues.length)errors.push("Chinese same-language Translation Recall cues must be unique.");
 
 if(release&&warnings.length)errors.push("Release mode requires all mode-specific Chinese definitions, examples and pinyin to be complete.");
 if(errors.length){console.error("Chinese Flashcard validation failed:");for(const e of errors)console.error(" - "+e);process.exit(1);}
