@@ -215,6 +215,23 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
 });
 
 
+
+test("all nine English, Chinese and Malay course/translation pairs remain selectable", async ({ page }) => {
+  await preparePublicShell(page);
+  const pairs = [
+    ["en","en"],["en","zh"],["en","ms"],
+    ["zh","en"],["zh","zh"],["zh","ms"],
+    ["ms","en"],["ms","zh"],["ms","ms"]
+  ];
+  for (const [learning, support] of pairs) {
+    await page.locator("#courseSelect").selectOption(learning);
+    await page.locator("#translationSelect").selectOption(support);
+    await expect(page.locator("#courseSelect")).toHaveValue(learning);
+    await expect(page.locator("#translationSelect")).toHaveValue(support);
+    await expect.poll(()=>page.evaluate(()=>[window.SWIFT_ACTIVE_COURSE,window.SWIFT_ACTIVE_TRANSLATION])).toEqual([learning,support]);
+  }
+});
+
 test("Account panel disclosure, keyboard dismissal and authenticated action visibility", async ({ page }) => {
   await preparePublicShell(page);
   const trigger = page.locator("#accountButton");
