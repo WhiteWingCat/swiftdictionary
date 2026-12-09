@@ -126,19 +126,24 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ### Phase 4 — Chinese Quiz expansion
 
-**Status: COMPLETE for content/authoring scope — 2026-12-09.**
+**Status: COMPLETE — 2026-12-09.** Content, selected-language runtime, Staging imports and authenticated database-backed session verification passed.
 
-- Expanded the Chinese Quiz draft bank from 145 to **585 questions**: 348 knowledge and 237 English-to-Chinese translation items. Added **440 questions** across all 55 Phase 3 lessons (four Chinese-prompt Pinyin-recognition, two vocabulary translation and two sentence translation per lesson).
-- Mapped all 72 permanent Chinese lessons (24 Beginner / 24 Intermediate / 24 Advanced). Difficulty distribution: Beginner 112 knowledge + 75 translation; Intermediate 112 + 81; Advanced 124 + 81.
-- Preserved the original 145 question records byte-for-byte. New content carries owner-approved AI-assisted live-review metadata; the import pack remains draft-only. Chinese–Chinese Pinyin recognition and Chinese–English translation content are covered. The existing zh-ms typed-question path remains separate and unchanged.
-- Added validation for lesson/objective coverage, answer keys, unique distractors/prompts, Pinyin conventions, translation prompts and review provenance. Added Node tests, mocked content-rendering browser checks, and Cloudflare Pages artifact hygiene so `content/quiz` answer-key sources are excluded from preview and Production artifacts.
-- Final workflow [#48258029244](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48258029244) passed: 585-question validation, **8/8 Node tests**, original 145 records unchanged, and **13/13 focused Chromium browser checks**. Full application regression and authenticated local-Supabase session tests were not run because the bank was not imported and Quiz runtime was not modified.
-- Legacy zh-ms audit: 60 direct fill-blank rows (20 per difficulty) are marked approved in the 3.1 source migration; Phase 1 recorded 63, leaving a three-row discrepancy. Live database application/availability was not queried. No new zh-ms rows or runtime path changes in this phase.
-- No SQL import/migration, Staging or Production data write, main merge, PR or manual deployment. Phase 3 lesson catalogue/migration must be released before importing Phase 4 questions. Human linguistic review remains the owner-directed live-community/Phase 6 gate.
+- Expanded the Chinese Quiz English-support bank from 145 to **585 questions**: 348 knowledge and 237 Chinese-translation items. Added **440 questions** across all 55 Phase 3 lessons. Difficulty distribution: Beginner 187, Intermediate 193, Advanced 205.
+- Added a complete Malaysian Standard Malay support-language bank of **585 questions** across the same 72 Chinese lessons: 348 knowledge and 237 Malay-to-Chinese translation items. Chinese remains the learning and answer language. The selected support language is Malay, not a Malay-learning course with Chinese translation.
+- Preserved the original 145 baseline records in the authoring packs. All 72 permanent Chinese lessons have Malay body translations; all 72 have **442 Malay practice prompts and 1,768 translated answer options**.
+- Implemented the selected-translation runtime for Chinese Quiz. Availability and session creation filter by the saved/requested support language and accept English, Malay or Chinese. English and Malay sessions each require a fresh support-language-to-Chinese translation item. Authenticated-only function grants and answer-key redaction are preserved.
+- Added question validators, Node tests, mocked rendering tests and Cloudflare Pages answer-key artifact hygiene. Draft answer-key source packs remain excluded from preview and Production artifacts.
+- **Staging only:** after explicit owner approval, applied the additive selected-translation migration and both additive Phase 3 Chinese Lesson catalogue batches to SwiftDictionary Indie Staging. Staging now has **72/72 active Chinese permanent Lessons**. Imported all 585 zh→en and 585 zh→ms Phase 4 records as draft rows; all 1,170 imported rows remain `status='draft'` with `approved_at IS NULL`. No content was promoted to approved status by these imports.
+- Added and executed `supabase/tests/u3_5_chinese_quiz_authenticated_staging.sql` against Staging. Both zh→en and zh→ms passed authenticated Beginner (10), Intermediate (15) and Advanced (20) sessions. The test verified availability, selected-language routing, translation-question inclusion, answer-key protection, resume, answer saving, submission and correct completed review. All six sessions passed; the test transaction rolled back its temporary approvals, test users and sessions.
+- Updated and executed `supabase/tests/quiz_translation_language_eligibility_fix.sql` against Staging; selected-language filtering and authenticated-only grants passed.
+- Reconciled the legacy zh→ms count: **60 direct fill-blank records** (20 per difficulty) plus **three Beginner sentence-typing additions** (`u31-zh-sentence-ms-001` through `003`, added by U3.1 sentence-answer variants) explain the 63 approved legacy rows.
+- Latest exact-head workflow [#48286108456](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48286108456) passed on `eedc49c5322486a56010ebeb01fe1579a65821e8`: **15/15 focused Quiz/Lesson Node tests, 7/7 Dictionary/Lesson inventory tests, 16/16 Chromium tests**, all content validators and the generated-artifact idempotence check. Earlier generation workflow [#48279483141](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48279483141) created and committed the full 585-question Malay bank and 72-lesson practice support.
+- AI-assisted content is owner-approved for live community review, not independently human/native-speaker certified. Human linguistic review remains in Phase 6.
+- **Release boundary:** no merge to `main`, PR, Cloudflare Pages preview or Production deployment occurred. The 585-question zh→en and zh→ms banks remain drafts. Phase 8 release authorization remains separate.
 
-**Exit gate: PASSED for the approved content/authoring scope.** The bank, validator, source preservation, mocked content rendering, focused Quiz browser regression and Pages answer-key artifact hygiene pass. Authenticated database-backed session behaviour and live content availability remain not run; they require a later authorized import/release gate.
+**Exit gate: PASSED.** Phase 4 is complete. Proceed to Phase 5 — Chinese Flashcards and EducationTile expansion — under the same content, language-pair, privacy and regression rules.
 
-### Phase 5 — Chinese Flashcards and EducationTile expansion
+## Phase 5 — Chinese Flashcards and EducationTile expansion
 
 - Implement the approved Flashcards and EducationTile content batches.
 - Verify mode coverage, pinyin/translation/explanation consistency, repetition levels and answer-key integrity.
