@@ -42,5 +42,7 @@
 
 - Repository: `WhiteWingCat/swiftdictionary`
 - Application branch: `u3.5-phase2-dictionary`
-- Final verified candidate: `d86ac1bd38773d98e4695c95aa0de9febff47117`
+- Latest application branch head: `387777bdc22e6a0dc818137a963e825e91d6376b` (documentation-only source-notes commit after tests)
+- Final verified runtime/test commit: `d86ac1bd38773d98e4695c95aa0de9febff47117`.
+- Subsequent source/provenance documentation-only commit: `387777bdc22e6a0dc818137a963e825e91d6376b`.
 - Documentation branch: `docs/master-development-record`
