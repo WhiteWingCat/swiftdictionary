@@ -7,17 +7,17 @@ This directory contains the private authoring source for the Chinese Flashcard b
 - 519 single-character cards
 - 904 vocabulary cards
 - 24 phrase cards
-- 1,447 total cards
+- 1,483 total cards
 
 ## Phase 5 mode coverage
 
 | Recall mode | Eligible cards |
 |---|---:|
-| Word | 1,447 |
-| Definition | 165 |
-| English Translation | 1,415 |
-| Chinese same-language Translation | 191 |
-| Sentence | 661 |
+| Word | 1,483 |
+| Definition | 201 |
+| English Translation | 1,451 |
+| Chinese same-language Translation | 227 |
+| Sentence | 697 |
 
 Definition Recall is enabled only when the Chinese clue does not expose the answer and is unique across the eligible set. Sentence Recall is enabled only when the sentence contains the target and the answer-blanked cue is unique. One sentence candidate (非常) remains excluded because its blanked cue duplicates the already eligible 挺 sentence.
 
@@ -32,3 +32,11 @@ The Malay support overlay currently contains definitions for all 1,447 existing 
 - All source records retain `contentStatus: "draft"`; the generated runtime slice also retains `status: "draft"`. These flags are authoring metadata, not a runtime approval gate: the existing Flashcards runtime consumes the generated slice. Do not assume the draft label hides cards from learners.
 - The generated file is regenerated from `chinese-cards.draft.json`; do not hand-edit the runtime output.
 - The Flashcard runtime slice is intentionally served to the feature; private authoring packs and Quiz/EducationTile answer-key material must not be exposed in public artifacts. Human review, model-package licence verification and release approval remain separate gates.
+
+
+### U3.5 Phase 5 phrase batch
+
+- Expanded Chinese phrases from 24 to **60** with 36 additional context-rich phrases, each carrying Pinyin, English translation, distinct Chinese definition and same-language gloss, and a target-bearing example sentence.
+- Added Malaysian definitions and example translations for all 36 phrases. These new Malay examples remain unreviewed (`exampleMsReviewed: false`) and are not eligible for Malay Sentence Recall until reviewed.
+- Existing reviewed Malay phrase examples remain 24; total reviewed Malay Sentence Recall coverage remains 42 across the full Chinese bank.
+- Four pre-existing duplicate Chinese sentence cues were separated using card-specific `sentenceExampleZh`/Pinyin variants without invalidating the separately reviewed Malay examples.
