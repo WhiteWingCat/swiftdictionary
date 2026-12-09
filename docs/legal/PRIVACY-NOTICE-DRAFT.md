@@ -54,7 +54,7 @@ Confirm the exact legal entity and role of each recipient. For any transfer of p
 
 ## 5. Retention and deletion
 
-[OWNER/LEGAL CONFIRMATION REQUIRED] Document retention periods for account records, learning activity, saved words, feedback, security logs, backups and provider logs. The app includes account-deletion functionality, but the complete deletion scope, timing, backup expiry and exceptions must be verified before claiming that all copies are immediately erased.
+[OWNER/LEGAL CONFIRMATION REQUIRED] Document retention periods for account records, learning activity, saved words, feedback, security logs, backups and provider logs. The current deletion flow calls a Supabase Edge Function that verifies recent authentication, revokes refreshable sessions, deletes the Auth user and verifies that Auth no longer returns the user. Several user-owned tables have `ON DELETE CASCADE` constraints, but the full cascade map across all user tables has not yet been audited. Already-issued access tokens on other devices may remain valid until expiry. Signed-out saved words in local browser storage are preserved unless the user explicitly chooses to clear them. Backup expiry, provider logs and all deletion exceptions remain to be verified before claiming that all copies are immediately erased.
 
 ## 6. User rights and choices
 
