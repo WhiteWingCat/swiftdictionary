@@ -61,11 +61,11 @@ The owner asked development to continue expanding the Chinese Dictionary and exp
 ## Verification of the 153-character batch
 
 - Workflow #48229845829 failed at the structured-content test because two full-catalogue assertions still expected 854 after the real catalogue had increased to 1,007. JavaScript syntax passed. This was a stale test expectation, not a data-content failure; the assertions were corrected to 1,007 and the addition count to 282.
-- Corrected workflow #48229906489 was in progress when this archive update was written. Workflow #48229916449 (latest focused test commit `3b589ff7f5c117aae41f3201bd7722b0691727c2`) was queued/pending. Do not claim content or Chromium tests passed until the latest run completes.
+- Corrected workflow #48230473994 on `ff92d97103b66d67579cc5340ec744523b009798` has passed JavaScript syntax and all 11 focused Node tests. Focused Chromium dependency installation was in progress; the browser test had not started at archive update time. The test also exposed five Malay definition strings containing embedded Han text; these were removed. Earlier failures were stale count assertions (854/129) and this untranslated-Han guard; both were corrected. The CI concurrency group was versioned to bypass an old stuck run #48229906489 with no reported steps; no application runtime behavior changed by that workflow adjustment.
 - New entries use single-character headwords and one common pinyin reading each; avoid claiming independent native-speaker review. Content remains owner-approved for live community review under the established AI-assisted review basis.
 
 ## Updated verification and recovery point
 
 - Focused workflow #48228248334 completed successfully on exact head `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`; all steps including Chromium browser tests passed.
 - No application code was changed after that tested head in this continuation. No Staging preview, Supabase write, main merge or Production deployment occurred.
-- Continue from `u3.5-phase2-dictionary` at `ec01baea23ddb5b597d91e31fce8c689afd8897e`. The application code and focused tests are at `3b589ff7f5c117aae41f3201bd7722b0691727c2`; the latest CI run is pending. Phase 2 remains IN PROGRESS. No staging preview, Supabase write, main merge or Production deployment occurred.
+- Continue from `u3.5-phase2-dictionary` at `ff92d97103b66d67579cc5340ec744523b009798`. The latest CI run #48230473994 has passed syntax and Node checks; focused Chromium remains pending. Phase 2 remains IN PROGRESS. No staging preview, Supabase write, main merge or Production deployment occurred.
