@@ -10,6 +10,7 @@ on:
       - u3.5-phase7-axe-audit
     paths:
       - "lessons.js"
+      - "release-notes.js"
       - "flashcards.js"
       - "index.html"
       - "mock-testing.js"
@@ -41,6 +42,7 @@ jobs:
       - name: Validate changed JavaScript syntax
         run: |
           node --check lessons.js
+          node --check release-notes.js
           node --check flashcards.js
           node --check mock-testing.js
       - name: Run Phase 7 accessibility browser regression
