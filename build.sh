@@ -105,6 +105,9 @@ EOF
 
 # Internal operations (including staging-only SQL seeds) are never public Pages assets.
 rm -rf ops content/educationtile
+# Draft Quiz question packs include correct-answer keys and are authoring/CI
+# sources only. Never publish them in either production or Pages preview builds.
+rm -rf content/quiz
 
 # Production Pages output contains only runtime assets and public legal notices.
 # Keep development, authoring, test, migration and internal documentation sources
