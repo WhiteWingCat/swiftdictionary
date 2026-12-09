@@ -3,7 +3,7 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — **543 new characters** (1,268 total); the eighth tranche added 161 distinct entries. Structured detail enrichment now covers 244 characters with 488 Common Contexts and 732 Related Words. All 100 seventh-tranche characters have two contexts and three related words. Ten eighth-tranche polyphonic characters have explicit reading/sense mappings. Workflow #48236990803 passed syntax, 17 focused Node tests and 25 Chromium tests; a test-title-only correction is being revalidated in #48237159600.  
+**Phase 2 status:** IN PROGRESS — **543 new characters** (1,268 total); the eighth tranche added 161 distinct entries. Structured detail enrichment now covers 244 characters with 488 Common Contexts and 732 Related Words. All 100 seventh-tranche characters have two contexts and three related words. Ten eighth-tranche polyphonic characters have explicit reading/sense mappings. Workflow #48236990803 passed syntax, 17/17 Node tests and 25/25 Chromium tests; the follow-up test-title-only correction also passed workflow #48237159600 on the latest app head.  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Next step:** Continue Common Contexts and Related Words coverage for the 161-character eighth tranche, then proceed with source/licensing, translation, performance and responsive verification. Do not show a Staging preview until the owner requests it. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
@@ -210,6 +210,6 @@ The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiat
 - Added 161 new single-character entries in tranche 8, taking the catalogue to 1,268 unique characters / 543 U3.5 additions.
 - Completed structured detail coverage for all 100 seventh-tranche characters. Detail dataset total: 244 characters, 488 Common Contexts and 732 Related Words, each translated to English, Chinese and Malaysian Malay.
 - Added explicit reading/sense mappings for 炸、夹、择、降、供、屏、扇、露、绷、刹 in tranche 8.
-- Focused workflow #48236990803 passed 17/17 Node tests and 25/25 Chromium tests. Workflow #48237159600 revalidates a test-title-only correction on the latest branch head.
+- Focused workflow #48236990803 passed 17/17 Node tests and 25/25 Chromium tests. Workflow #48237159600 passed 17/17 Node and 25/25 Chromium tests on the latest branch head.
 - The eighth tranche uses original AI-assisted drafts approved for live community review; it is not independently human/native-speaker certified or individually line-verified against CC-CEDICT/Unihan.
 - No Supabase write/migration, Staging preview/data change, main merge or Production deployment occurred.
