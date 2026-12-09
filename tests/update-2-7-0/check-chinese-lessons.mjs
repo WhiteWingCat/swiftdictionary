@@ -6,6 +6,7 @@ const source = fs.readFileSync("data/chinese-lessons.js", "utf8");
 const malayTranslations = fs.readFileSync("data/languages/malay-lesson-translations.js", "utf8");
 const migration = fs.readFileSync("supabase/migrations/20261121140000_swiftdictionary_update_2_7_0_language_aware_lessons.sql", "utf8");
 const phase3Migration = fs.readFileSync("supabase/migrations/20261209150000_u3_5_chinese_lessons_batch01.sql", "utf8");
+const phase3MigrationBatch02 = fs.readFileSync("supabase/migrations/20261209153000_u3_5_chinese_lessons_batch02.sql", "utf8");
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: "data/chinese-lessons.js" });
 vm.runInNewContext(malayTranslations, sandbox, { filename: "data/languages/malay-lesson-translations.js" });
@@ -16,7 +17,7 @@ assert.ok(source.includes("èr líng èr liù"), "The Chinese year example must 
 assert.ok(source.includes("李明") && source.includes("Lǐ Míng"), "Chinese course examples should use a Chinese name with matching pinyin.");
 assert.ok(!/\\bMaya\\b/.test(source), "The Chinese course must not use the English name Maya.");
 
-const expected = { beginner: { lessons: 24, questions: 146 }, intermediate: { lessons: 12, questions: 76 }, advanced: { lessons: 5, questions: 34 } };
+const expected = { beginner: { lessons: 24, questions: 146 }, intermediate: { lessons: 24, questions: 148 }, advanced: { lessons: 24, questions: 148 } };
 const ids = new Set();
 const han = /[\u3400-\u9fff]/;
 let totalLessons = 0;
@@ -57,7 +58,7 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     assert.ok(lesson.topic_id, "Missing stable topic ID: " + lesson.id);
     const malay = sandbox.window.SWIFT_LESSON_TRANSLATIONS_MS?.zh?.[lesson.id];
     assert.ok(malay && malay.topic && malay.title && malay.summary && malay.explanation, "Missing Malaysian Malay support translation: " + lesson.id);
-    assert.ok(migration.includes("'" + lesson.id + "'") || phase3Migration.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
+    assert.ok(migration.includes("'" + lesson.id + "'") || phase3Migration.includes("'" + lesson.id + "'") || phase3MigrationBatch02.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
     validateBilingual(lesson.topicDisplay, lesson.id + ".topicDisplay");
     validateBilingual(lesson.title, lesson.id + ".title");
     validateBilingual(lesson.summary, lesson.id + ".summary");
@@ -80,6 +81,6 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     }
   }
 }
-assert.equal(totalLessons, 41);
-assert.equal(totalQuestions, 256);
+assert.equal(totalLessons, 72);
+assert.equal(totalQuestions, 442);
 console.log("Chinese Lessons checks passed: " + totalLessons + " lessons and " + totalQuestions + " bilingual, pinyin-supported practice questions.");
