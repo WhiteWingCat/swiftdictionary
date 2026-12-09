@@ -18,9 +18,9 @@ Final Chinese distribution:
 
 | Difficulty | Existing | Add | Final |
 |---|---:|---:|---:|
-| Beginner | 7 | 21 | 28 |
-| Intermediate | 5 | 18 | 23 |
-| Advanced | 5 | 16 | 21 |
+| Beginner | 7 | 17 | 24 |
+| Intermediate | 5 | 19 | 24 |
+| Advanced | 5 | 19 | 24 |
 | **Total** | **17** | **55** | **72** |
 
 Curriculum coverage should be progressive and practical:
