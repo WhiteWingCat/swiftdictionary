@@ -12,7 +12,7 @@ function load(path){
 test("Every English and Simplified Chinese permanent lesson has a Malay title, summary and explanation",()=>{
  const english=load("data/languages/english-lessons.js").SWIFT_ENGLISH_LESSONS;
  const chinese=load("data/chinese-lessons.js").SWIFT_CHINESE_LESSONS;
- assert.match(loader,/malay-lesson-translations\\.js\\?v=3\\.5\\.0-p2/);
+ assert.match(loader,/malay-lesson-translations\.js\?v=3\.5\.0-p2/);
  for(const [language,source] of [["en",english],["zh",chinese]]){
   for(const lessons of Object.values(source)){
    for(const lesson of lessons){
