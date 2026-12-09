@@ -74,7 +74,8 @@ for(const [i,q] of questions.entries()){
 if(same){
  for(const type of types)add(counts[type]===15,"same-language pack must have 15 "+type+" questions");
  add(sources.educationtile_original===60&&sources.quiz_reuse===0,"same-language pack must contain 60 native EducationTile adaptations");
- for(const type of types)for(const diff of diffs)add(byDifficulty[type][diff]>=4,"same-language pack needs at least four "+type+" questions at "+diff);
+ for(const type of types)for(const diff of diffs)add(byDifficulty[type][diff]===5,"same-language pack must have five "+type+" questions at "+diff);
+ for(const diff of diffs)add(types.reduce((sum,type)=>sum+byDifficulty[type][diff],0)===20,"same-language pack must have 20 questions at "+diff);
 }else{
  add(sources.educationtile_original===48&&sources.quiz_reuse===12,"cross-language pack must retain an exact 80/20 mix (48 original, 12 Quiz reuse)");
  add(counts.Q===24&&counts.T===12&&counts.L===12&&counts.B===12,"cross-language type distribution must be Q24/T12/L12/B12");
