@@ -26,7 +26,7 @@ Continue building Common Contexts and Related Words while expanding the next 100
   - Focused Node tests: **17/17 Passed**
   - Focused Chromium browser tests: **25/25 Passed**
   - Browser scope included U3.4 Dictionary filters, U3.5 Chinese detail/Pinyin Family, responsive detail width, lazy loading, new tranche search/open and U2.7 Chinese filter/grid regressions.
-- A follow-up test-title-only correction changed the Chinese grid test label from 1,107 to 1,268 on commit `de826c512ca308ec2822943403dc3f1575d89d4a`; workflow [#48237159600](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48237159600) was running at the time this archive was prepared. The underlying count assertion had already passed in #48236990803; this follow-up only corrects the test's descriptive title.
+- A follow-up test-title-only correction changed the Chinese grid test label from 1,107 to 1,268 on commit `de826c512ca308ec2822943403dc3f1575d89d4a`; workflow [#48237159600](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48237159600) also passed: JavaScript syntax, 17/17 Node tests and 25/25 Chromium tests.
 
 ## Boundaries and outstanding work
 
@@ -38,5 +38,5 @@ Continue building Common Contexts and Related Words while expanding the next 100
 
 ## Recovery point
 
-- Current application branch head at archive preparation: `de826c512ca308ec2822943403dc3f1575d89d4a`.
-- Latest fully verified implementation/test head: `71788c15fd254bd64887f2024bbc75443a49db79`.
+- Current and fully verified application branch head: `de826c512ca308ec2822943403dc3f1575d89d4a`.
+- Latest fully verified implementation/test head: `de826c512ca308ec2822943403dc3f1575d89d4a`.
