@@ -2,6 +2,9 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 2 — ninth Chinese tranche and structured detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche9.md) — adds 109 unique characters (catalogue 1,377 / 652 U3.5 additions) and extends Common Contexts/Related Words to 273 characters / 546 contexts / 819 related words. Current candidate passes 20/20 Node tests; final Chromium rerun is in progress after detail-only enrichment. No Staging preview, Supabase write, main merge or Production deployment.
+
+
 - [U3.5 Phase 2 — eighth Chinese tranche and seventh-tranche detail completion](2026-12-09-u3-5-phase2-chinese-tranche8-and-details.md) — adds 161 new single-character entries (catalogue 1,268 / 543 U3.5 additions) and completes Common Contexts/Related Words for all 100 seventh-tranche characters (244 enriched characters / 488 contexts / 732 related words). Focused verification #48236990803 passed 17/17 Node and 25/25 Chromium tests; title-only correction run #48237159600 was pending when archived. No Staging preview, Supabase write, main merge or Production deployment.
 
 - [U3.5 Phase 2 — seventh 100-character Chinese Dictionary tranche](2026-12-09-u3-5-phase2-chinese-tranche7.md) — adds 100 unique household/everyday-object characters; catalogue reaches 1,107 unique characters / 382 U3.5 additions. Adds loader, content/provenance checks and `镜` browser coverage; syntax and 11 Node tests pass, Chromium workflow #48233515410 running. No Staging preview, Supabase write or Production merge/deployment.
