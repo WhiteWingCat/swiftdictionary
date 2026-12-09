@@ -5,31 +5,31 @@ Date: 2026-12-09
 ## Application branch and scope
 
 - Feature branch: `u3.5-phase5-flashcards-educationtile`.
-- Code head at this checkpoint: `0302a66c0ab1d1917ab13f7775821fcd16883147`.
+- Code head at this checkpoint: `db2a0563f1898ee677ad7bb278a9f2a93b34d6fe`.
 - Phase 4 remains complete. This archive records Phase 5 content/runtime changes and focused verification.
 - No Staging or Production database writes were made. No content was imported, approved or promoted. No main merge, PR, Cloudflare Pages preview or deployment occurred.
 
 ## Chinese Flashcards
 
-The source bank remains **1,447 cards**: 519 characters, 904 vocabulary and 24 phrases. All cards retain Pinyin. The source bank size did not change.
+The source bank now contains **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. All cards retain Pinyin. The Phase 5 batch added 36 context-rich phrase cards.
 
 The Phase 5 batch improves strict mode eligibility:
 
 | Mode | Previous | Current |
 |---|---:|---:|
-| Word | 1,447 | 1,447 |
-| Definition | 53 | 165 |
-| English Translation | 1,422 legacy inventory figure | 1,415 strict enabled-mode count |
-| Chinese same-language Translation | 71 | 191 |
-| Sentence | 543 | 661 |
+| Word | 1,447 | 1,483 |
+| Definition | 53 | 201 |
+| English Translation | 1,415 strict enabled-mode count | 1,451 |
+| Chinese same-language Translation | 71 | 227 |
+| Sentence | 543 | 697 |
 
 - 112 additional cards became eligible for Definition Recall by using distinct Chinese definition/gloss cues that do not expose the answer.
-- 118 additional vocabulary examples became eligible for Sentence Recall. The source contains 662 Chinese example-bearing records; 661 are eligible because one candidate's answer-blanked clue duplicates an existing eligible clue.
-- One additional Chinese same-language translation cue is now eligible. The selection remains conservative; cues containing the target or duplicating the definition are excluded.
+- 118 additional vocabulary examples and 36 new phrase examples became eligible for Sentence Recall. Four pre-existing duplicate answer-blanked cues were separated using card-specific `sentenceExampleZh` variants. The resulting 697 eligible Chinese sentence cues are unique after answer blanking.
+- Chinese same-language Translation Recall now has 227 unique cues: 119 new vocabulary glosses and 36 phrase glosses were added to the previous 72 safe cues. Cues containing the target, duplicating the definition or repeating another eligible cue are excluded.
 - Regenerated `data/chinese-flashcards.js` from `content/flashcards/chinese-cards.draft.json`.
 - Updated the validator to synchronize the previously omitted vocabulary definition/example fields, count only enabled translation modes and enforce exact Phase 5 mode-coverage targets.
 - Added `tests/flashcards-chinese-mode-coverage.test.mjs`.
-- Malay definitions remain available for all 1,447 cards. There are 603 Malay example translations, but only **42** are marked reviewed/eligible for Malay Sentence Recall. The runtime's `exampleMsReviewed` gate remains intact; the Phase 5 change does not make generated Malay examples eligible.
+- Malay definitions remain available for all 1,483 cards. There are 639 Malay example translations, but only **42** are marked reviewed/eligible for Malay Sentence Recall. The 36 new phrase examples remain unreviewed and are not eligible for Malay Sentence Recall. The runtime's `exampleMsReviewed` gate remains intact; the Phase 5 change does not make generated Malay examples eligible.
 
 ### Draft/runtime boundary
 
@@ -69,7 +69,7 @@ Focused content workflow [#48290502829](https://github.com/WhiteWingCat/swiftdic
 - 6/6 Phase 5 EducationTile expansion tests.
 - Existing base EducationTile pack validators, Phase 5 supplement validators and inventory audit.
 
-The content job in workflow #48292798378 passed all focused validators and tests on code head `6e720202be08a1d0fb3919589ef97c55c54a89b6`. A separate Chromium job runs the existing Games hub/EducationTile and Flashcards/Recall browser suites; its final result remains pending. The first unfiltered browser attempt found two unrelated legacy failures in the Dictionary filter panel and Lessons/Quiz banner checks; the Phase 5 browser gate was narrowed to Flashcards/Recall cases rather than spending Phase 5 effort on unrelated tests. Update this record and the plan after the latest filtered browser job completes; Phase 5 is not closed until it passes.
+The content job in workflow [#48295709899](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48295709899) passed all focused validators and tests on code head `db2a0563f1898ee677ad7bb278a9f2a93b34d6fe`: Flashcard validator (1,483 / 201 / 1,451 / 227 / 697), 6 Chinese mode tests, 4 Malay support tests, 14 existing EducationTile validator tests, 6 Phase 5 EducationTile tests, all base/Phase 5 pack validators and the 300-per-pair inventory audit. A separate Chromium job runs the full Games hub/EducationTile suite and relevant Flashcards/Recall browser cases. The first unfiltered browser attempt found two unrelated legacy failures in the Dictionary filter panel and Lessons/Quiz banner checks; the Phase 5 browser gate excludes those two unrelated tests rather than spending Phase 5 effort on unrelated features. The latest filtered browser result remains pending. Update this record and the plan after the latest filtered browser job completes; Phase 5 is not closed until it passes.
 
 ## Next steps and release boundary
 
