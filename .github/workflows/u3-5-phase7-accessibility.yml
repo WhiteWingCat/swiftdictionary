@@ -18,6 +18,7 @@ on:
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/u3-5-phase7-accessibility.spec.js"
+      - "tests/browser/u3-5-phase7-axe.spec.js"
       - ".github/workflows/u3-5-phase7-accessibility.yml"
 
 permissions:
