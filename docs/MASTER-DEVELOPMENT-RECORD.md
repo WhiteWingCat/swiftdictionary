@@ -1621,3 +1621,14 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 - A workflow file and tests were added, but GitHub Actions has not reported a run for the latest commit; CI is not claimed as passing. No DB import, SQL application, Supabase write, Staging/Production change, main merge, PR, deployment or preview occurred.
 - Next: complete the full Chinese Quiz Malay support inventory and new lesson-practice translations, reconcile legacy zh→ms counts, run automated checks, and only then close Phase 4. Phase 5 remains next but has not started.
 - Detailed session archive: [U3.5 Phase 4B Chinese-course Malay Quiz support](conversation-archive/2026-12-09-u3-5-phase4b-chinese-quiz-malay-support.md).
+
+
+## 2026-12-09 — U3.5 Phase 4 Malay support recovery checkpoint (latest)
+
+- Continued on application branch `u3.5-phase4-chinese-quiz-malay`. Latest committed application head: `15e49dc03125adc20f0e3009b509326ce830a8ac`.
+- Re-inspected the failed workflow `#48267924472`. Both generators now complete and JSON/chunk generation succeeds; the 72-lesson practice validator passed with **442 prompts and 1,768 option translations**. Quiz validation then exposed duplicate Malay option text in questions 210, 216, 519, 520, 529 and 530, plus one duplicate translated prompt at question 530.
+- Root cause: short English synonym strings and English templates containing Chinese target words can collapse under isolated offline Argos translation. Added targeted Malaysian Malay prompt/gloss disambiguation and explicit preservation of Chinese lexical targets in sentence distractors. Corrected regex punctuation handling and locally exercised all three translation patterns against representative source strings.
+- Recovery commits: `57b1b7f8191dc4e3bd9c2656092dd728e622035e` (initial targeted disambiguation), `b43276091acde922b32499751ff7ae0d71dcb913` (context-aware prompts and synonym handling), and `15e49dc03125adc20f0e3009b509326ce830a8ac` (regex correction). The intermediate run on `57b1b7f` was cancelled by the branch workflow's cancel-in-progress policy; run `#48269774342` targets the corrected head.
+- At this checkpoint, run `#48269774342` was still in progress at dependency installation; Quiz generation, content validators, Node tests and Chromium browser checks had not yet run on the corrected head. Do not mark Phase 4 complete until those checks pass and generated files are committed and revalidated on their exact final head.
+- No Supabase migration was applied; no staging/production data or configuration was changed; no SQL import, main merge, deployment, preview or Phase 5 work occurred. Phase 5 remains blocked pending Phase 4 acceptance.
+- Detailed recovery log: [2026-12-09 U3.5 Phase 4 Malay support completion work](conversation-archive/2026-12-09-u3-5-phase4-malay-support-completion-work.md).
