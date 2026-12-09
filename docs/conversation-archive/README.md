@@ -529,3 +529,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-09 — U3.5 Phase 7 accessibility remediation
 
 - [U3.5 Phase 7 accessibility remediation](2026-12-09-u3-5-phase7-accessibility-remediation.md) — records the two source-level accessibility fixes, focused Playwright regression and workflow, PR #36 merged into the U3.5 candidate branch only, and the explicit verification-pending status because no Actions run/check result was returned. No `main`, database, Staging, preview or deployment change.
+
+
+## 2026-12-09 — U3.5 Phase 7 privacy and Malaysia PDPA risk review
+
+- [U3.5 Phase 7 privacy and Malaysia PDPA risk review](2026-12-09-u3-5-phase7-privacy-risk-review.md) — records the account-linked data and provider map, static tracker/dependency scan, official PDPA scope/DPO/cross-border/breach-notification references, and owner/legal follow-ups. Terms remain a publication placeholder and no standalone Privacy Policy was found; privacy/legal readiness remains blocked pending operator/contact details and documented handling/transfer decisions. No privacy text was published.
