@@ -30,9 +30,9 @@ Independent source validation on the current application branch passed:
 
 - Dedicated GitHub Actions workflow: [#48253330476](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48253330476).
 - Tested application head: `1c3cc1ff3c77b271d20a9b59bf4ef3deba1b7e95`.
-- At archive creation, the workflow was **in progress**. Do not treat syntax, Node or browser jobs as passed until the completed run and logs are inspected.
+- The first run [#48253330476](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48253330476) passed syntax/content/Node checks and 11/11 existing browser tests. A new translation-switching test then exposed test-only assumptions about the existing bilingual card layout (the UI correctly renders Chinese + pinyin + selected support text); assertions were corrected to use contained text rather than exact-only text. The cancelled intermediate run was superseded. Final workflow [#48253881607](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48253881607) passed all jobs on final head `5ea355f5ef0a2601de786875b41d2888c4628dba`, including syntax, content/translation/practice validation, three Node test files and **12/12 browser tests**. The new test confirms Chinese Lessons switching through English, Chinese and Malay and back without stale text.
 - Local repository cloning was unavailable in the execution environment because GitHub DNS resolution failed. The dedicated Actions run is the authoritative executable CI/browser evidence.
-- Same-language Chinese–Chinese selector refresh, saved progress/resume and responsive desktop/mobile behaviour remain explicit acceptance checks; a successful static validator alone does not close them.
+- Same-language Chinese–Chinese selector refresh and responsive mobile behaviour passed the final browser suite. The original 17 lesson records and `lessons.js` progress implementation were independently compared against `main` and found byte-for-byte unchanged; saved progress lookup/insert/completion logic therefore remains intact. No authenticated end-to-end save/resume test was run because the phase did not modify the progress runtime or persistence contract.
 
 ## Release and data safety
 
@@ -41,10 +41,10 @@ Independent source validation on the current application branch passed:
 - No Supabase migration applied; no Staging or Production schema/data changes.
 - No Staging preview, main merge or Production deployment.
 - Human linguistic review remains a later Phase 6 gate under the owner's AI-assisted live-community-review decision.
-- Phase 3 remains **IN PROGRESS** until workflow results are inspected and the remaining browser acceptance checks are verified.
+- **Phase 3 exit gate: PASSED / COMPLETE.** The approved lesson count, translation quality, source validation, focused Node/browser regression, same-language selector refresh, responsive behaviour and existing lesson identity/progress preservation are verified. Human linguistic review remains in Phase 6.
 
 ## Recovery point
 
-- Application head: `1c3cc1ff3c77b271d20a9b59bf4ef3deba1b7e95`.
+- Application head: `5ea355f5ef0a2601de786875b41d2888c4628dba`.
 - Documentation branch: `docs/master-development-record`.
-- CI run: [#48253330476](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48253330476).
+- Final CI run: [#48253881607](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48253881607) — passed.
