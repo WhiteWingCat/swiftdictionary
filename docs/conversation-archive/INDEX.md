@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 5 Chinese Flashcards and EducationTile baseline audit](2026-12-09-u3-5-phase5-flashcards-educationtile-audit.md) — read-only inventory of 1,447 Chinese Flashcards, mode/translation/Pinyin gaps, Malay sentence eligibility, and 240-question-per-pair Chinese EducationTile Staging baseline; creates the Phase 5 feature branch without app or DB writes.
+
 - [U3.5 Phase 4 Staging activation and authenticated Quiz verification](2026-12-09-u3-5-phase4-staging-authenticated-quiz-verification.md) — applies the selected-translation migration and 72-lesson catalogue batches to Staging only, imports 585 zh→en and 585 zh→ms questions as drafts, verifies all six authenticated language/difficulty sessions with rollback, and reconciles the 60+3 legacy zh→ms inventory.
 
 - [U3.5 Phase 4 Malay support completion work](2026-12-09-u3-5-phase4-malay-support-completion-work.md) — fixes to the Malay Quiz/Lessons generators, stale test assumptions, Quiz explanation fallback and current-head CI checkpoint.
