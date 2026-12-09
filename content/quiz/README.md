@@ -45,25 +45,45 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - This batch introduces original authored educational text; maintain a provenance note for future additions.
 
 
-## Chinese-learning draft bank — Update 2.8.0
+## Chinese-learning Quiz — U3.5 Phase 4 expansion
 
 - File: `questions.zh-en.draft.json`
-- Learning course: Simplified Chinese
-- Supporting translation language: English
-- Current status: draft only; no automatic approval or live availability.
-- Current draft: 128 Chinese-language knowledge questions (44 Beginner, 36 Intermediate, 48 Advanced) plus 17 English-to-Chinese translation questions (7 Beginner, 5 Intermediate, 5 Advanced).
-- The knowledge bank alone meets the approved three-session preferred capacity targets. Translation questions are supplemental and are eligible only when the learner selects English as the translation language. Selecting Chinese excludes all English-to-Chinese integration items and keeps question prompts, answers, Pinyin and explanations in Chinese.
-- Translation items are authored as English prompts with Simplified Chinese answer choices, Pinyin support and Chinese explanations. The renderer displays Chinese answers as primary text and English glosses as supporting text only in the English translation preference.
-- The bank is mapped to the permanent Chinese lesson catalogue and learning objectives. Every topic has at least one translation item; no translation item is a language-only duplicate of an existing prompt.
+- Learning course: Simplified Chinese; supporting translation language: English.
+- Complete draft bank: **585 questions** — **348 knowledge** and **237 English-to-Chinese translation** questions.
+- Difficulty distribution:
+  - Beginner: 112 knowledge + 75 translation.
+  - Intermediate: 112 knowledge + 81 translation.
+  - Advanced: 124 knowledge + 81 translation.
+- Curriculum map: **72 permanent Chinese lessons** (24 Beginner / 24 Intermediate / 24 Advanced). The original 145 questions remain unchanged. U3.5 adds **440 new questions** across the 55 Phase 3 lessons: four Chinese-prompt Pinyin-recognition questions, two English-to-Chinese vocabulary questions and two English-to-Chinese sentence questions per lesson.
+- Pinyin-recognition options contain tone-marked Pinyin; prompts stay Chinese-only and omit the target Pinyin to avoid revealing the answer. Vocabulary and sentence translation items use English prompts with four Simplified Chinese answer choices, Pinyin and Chinese explanations. Correct-answer positions are varied.
+- Chinese–Chinese remains useful through the Chinese-only Pinyin and existing knowledge questions. English-to-Chinese translation items are eligible only when English is selected as the support language. Chinese–Malay uses the separate selected-support-language runtime path. The legacy zh→ms inventory is reconciled: **60 direct fill-blank records (20 per difficulty) plus three separately added Beginner sentence-typing records** (u31-zh-sentence-ms-001 to 003) account for the **63 approved legacy rows** found in Staging.
+- The 440 U3.5 additions carry `contentStatus: "approved"`, `reviewBasis: "ai_assisted_owner_approved_for_live_review"` and original-content provenance, following the owner's U3.5 live-community-review decision. This does **not** claim independent human/native-speaker review.
+- The JSON pack remains status draft for database import. The exporter emits status='draft'. The 585-question zh→en bank was imported to Staging as draft content; it was not promoted to approved status. Production was not changed.
+- `build.sh` removes `content/quiz` from both Cloudflare Pages preview and Production artifacts. Correct-answer keys remain available to authoring/CI only and are not published as static assets.
 
 ### Chinese bank workflow
 
-1. Edit `questions.zh-en.draft.json` and `curriculum-map.zh.json`. Keep every question linked to a valid permanent lesson and learning objective.
-2. Run `node scripts/quiz/validate-chinese-question-bank.mjs` to check lesson/objective mapping, question types, Pinyin, four distinct options, unique prompts, and the minimum knowledge/translation coverage.
+1. Edit `questions.zh-en.draft.json` and `curriculum-map.zh.json`. Keep every question linked to one of the 72 permanent lessons and a valid learning objective.
+2. Run `node scripts/quiz/validate-chinese-question-bank.mjs`. It checks all 72 lesson mappings, 24/24/24 distribution, four Pinyin-recognition, two vocabulary-translation and two sentence-translation questions for each new lesson, answer keys, unique prompts/options, pinyin, translation prompt conventions and publication-review provenance.
 3. Run `node scripts/quiz/validate-chinese-question-bank.mjs --emit-sql` only to produce a draft-only import. The exporter writes `status='draft'` and never approves content.
-4. Complete independent Simplified Chinese/English linguistic review, answer-key verification, distractor review, Pinyin review, and mode-overlap review before owner release approval.
-5. Do not apply the Chinese Quiz import or mark any question approved in staging or production until the separate release gate is satisfied.
+4. The owner has approved AI-assisted U3.5 Chinese content for live community review. Friends' and owner's feedback will inform corrections; automated structure checks do not certify linguistic accuracy.
+5. Do not apply the Chinese Quiz import or change database availability until the separate release gate is explicitly authorised. Preserve secure server-only answer keys and the existing authenticated Quiz lifecycle.
 
+
+### Chinese-learning Quiz — Malaysian Malay support supplement (U3.5 Phase 4)
+
+- Separate support-language pack: `questions.zh-ms.draft.json`. Learning language is Simplified Chinese and selected support/translation language is Malaysian Standard Malay. This is **not** the Malay-learning course's Chinese-support pack.
+- Complete draft inventory: **585 questions across all 72 permanent Chinese lessons** — **348 knowledge** and **237 Malay-to-Chinese translation** questions. Distribution: Beginner 112 knowledge + 75 translation (187); Intermediate 112 + 81 (193); Advanced 124 + 81 (205). The original 145 baseline records are retained and 440 new Malay support records are generated for the expanded curriculum.
+- Each record keeps Chinese as the assessed answer language and supplies Malay prompt/gloss/explanation fields for the selected support language. The runtime fallback must preserve the Malay explanation in answer review as well as translated prompts and option glosses.
+- Chinese Lesson body support is present for **all 72 lessons**: each has Malaysian Malay `topic`, `title`, `summary` and `explanation` fields. The dedicated validator checks all 72 records against the Phase 3 lesson source.
+- The separate Lesson practice support covers **all 72 Chinese lessons**, with **442 Malay prompts** and **1,768 translated answer options**. This includes the 112 existing practice prompts and 330 new prompts across the 55 expanded lessons (1,320 new option translations).
+- Run `node scripts/content/validate-chinese-malay-lesson-body.mjs`, `node scripts/content/validate-malay-dictionary-translations.cjs`, `python scripts/content/generate-chinese-quiz-malay.py`, `python scripts/content/generate-chinese-lesson-practice-malay.py`, `node scripts/generate-content-chunks.mjs`, `node scripts/content/validate-chinese-malay-practice-support.mjs`, and `node scripts/quiz/validate-chinese-malay-question-bank.mjs`. The focused workflow also runs selected-translation, Dictionary and Lesson Node tests plus Chromium Quiz and Chinese-Lesson Malay rendering checks.
+- Commit the canonical Malay support source, the Chinese–Malay draft pack and all three generated support runtime slices (`malay-learning-support-lessons.js`, `malay-learning-support-quiz.js`, `malay-learning-support-flashcards.js`). The chunk builder also maintains the two dictionary runtime slices (`malay-dictionary-translations-en.js` and `malay-dictionary-translations-zh.js`). Regeneration should be idempotent on committed outputs.
+- The base Chinese Dictionary Malay validator confirms **725 headwords and 825 senses**. Separately, the U3.5 Dictionary expansion records **1,377 Chinese characters**, plus **322 structured detail records** containing **644 Common Contexts** and **966 Related Words**; all **1,610** detail translation rows include Malaysian Malay. These are separate inventory layers, not additive duplicates.
+- The changed Malay Lesson and support assets use refreshed cache revisions: lesson-body translations `3.0.0-ms2`; Lesson/Quiz/Flashcard support slices `3.2.0-p2`.
+- The focused workflow runs the offline Malay generators only when their source content or generator scripts change. It always rebuilds runtime chunks, validates the committed draft pack and Malay Dictionary/Lesson/Quiz support, runs focused Node and Chromium browser checks, and stages all generated artifacts. Docs/cache/override/test-only changes therefore avoid unnecessary Argos model installs while still revalidating the committed outputs.
+- All new Quiz and Lesson translations are AI-assisted drafts owner-approved for live community review, not independently human/native-speaker certified. Structural checks confirm completeness and runtime alignment, not linguistic naturalness or factual accuracy.
+- The JSON pack and generated SQL remain draft-only. The 585-question zh→ms bank was imported to Staging as draft content; it was not promoted to approved status. The additive selected-translation migration is applied to Staging only. Production was not changed.
 
 ## Malay-learning Quiz — Update 3.0 draft batches
 
@@ -78,3 +98,14 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 - The local Supabase integration suite tests Beginner (10), Intermediate (15) and Advanced (20) sessions for both support languages, same-language Malay display, answer-key privacy, server-side evaluation, completed review, cross-account isolation, allowance charging and no-repeat behavior.
 - Availability requires approved questions meeting at least 30 Beginner; 24 Intermediate + 16 Beginner; 32 Advanced + 8 Intermediate + 8 Beginner, with at least three topics per required level and enough unseen questions for a complete session. The current draft inventory reaches the preferred capacity targets: 36 Beginner, 36 Intermediate and 48 Advanced.
 - The isolated U3.0 staging build enables `capabilities.quiz: true` after the secure runtime migration and automated content checks. The source pack remains editorially draft; this is a staging-only owner-authorized release. Production remains disabled pending separate approval.
+
+### Staging activation and authenticated verification — 2026-12-09
+
+- Applied the additive selected-translation-language migration to **SwiftDictionary Indie Staging only**. Chinese Quiz availability and session-start RPCs now use the learner's selected support language (en, ms or zh) while retaining Chinese as the learning/answer language.
+- Applied the two additive Phase 3 Chinese permanent-Lesson catalogue batches. Staging now has **72/72 active Chinese permanent Lessons**.
+- Imported both complete Phase 4 banks to Staging: **585 zh→en** and **585 zh→ms** question records. Both imports remain draft-only (status='draft', approved_at IS NULL); import did not publish or approve the content.
+- Added supabase/tests/u3_5_chinese_quiz_authenticated_staging.sql, a transaction-scoped Staging integration test. It temporarily activates draft rows inside the test transaction and rolls everything back.
+- Authenticated integration passed for both zh→en and zh→ms at Beginner (10), Intermediate (15) and Advanced (20): availability, session creation, selected support-language metadata, translation-question inclusion, answer-key redaction, session resume, answer saving, submission and completed answer review. All six test sessions completed with correct answers. The transaction rolled back; test accounts, sessions and temporary approvals were not retained.
+- Updated supabase/tests/quiz_translation_language_eligibility_fix.sql to assert selected-language filtering, explicit Malay support and authenticated-only RPC permissions. The test passed against Staging.
+- Focused GitHub Actions workflow #48284814865 passed on the migration-enabled branch head before the final test/documentation additions. A fresh exact-head run is required for the latest commit.
+- This is Staging verification, not a Production release. The 585-question banks remain drafts; the existing 63 legacy zh→ms rows remain separately approved. AI-assisted content is still owner-approved for live community review, not independently native-speaker certified.
