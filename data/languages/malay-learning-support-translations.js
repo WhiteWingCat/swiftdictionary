@@ -6,7 +6,7 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
   "humanReviewStatus": "pending",
   "modelLicensingStatus": "pending_verification",
   "modelLicensingNote": "Verify the exact Argos model-package and upstream corpus licences and preserve required attribution before public redistribution.",
-  "generatedAt": "2026-11-28T10:28:35.638552+00:00",
+  "generatedAt": "2026-12-09T12:47:00.000000+00:00",
   "engine": "Argos Translate offline models: en-ms 1.9; zh-en 1.9 followed by en-ms 1.9",
   "provenance": "Machine-assisted drafts generated from original SwiftDictionary lesson, Quiz and Flashcard text. Human Malaysian Standard Malay review is pending. Phase 3 Chinese lesson practice prompts and options are translated locally with offline Argos en-ms, normalised for Malaysian Malay, and owner-approved for live community review; not independently human-reviewed.",
   "lessons": {
