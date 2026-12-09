@@ -56,6 +56,7 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
   "data/languages/malay-dictionary-manual-overrides.js",
   "data/languages/malay-dictionary-translations.js",
   "data/languages/malay-learning-support-translations.js",
+  "data/languages/malay-learning-support-flashcards.js",
   "data/languages/malay-learning-support-overrides.js",
   "data/languages/malay-flashcard-translations.js",
   "js/core/dictionary-translation-overlay.js"
