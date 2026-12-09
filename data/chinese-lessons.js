@@ -10321,8 +10321,8 @@ window.SWIFT_CHINESE_LESSONS = {
       ]
     },
     {
-      "id": "zh-i-把-construction",
-      "topic_id": "zh-把-construction",
+      "id": "zh-i-ba-construction",
+      "topic_id": "zh-ba-construction",
       "topic": "The ba construction",
       "topicDisplay": {
         "zh": "把字句",
