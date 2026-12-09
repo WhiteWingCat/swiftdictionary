@@ -1,17 +1,10 @@
 begin;
 
 -- U3.5 Phase 3, Chinese permanent Lessons batch 02.
--- Additive allowlist rows for the remaining Intermediate and Advanced curriculum.
+-- Additive allowlist rows for 12 new Intermediate and 19 new Advanced lessons.
 insert into private.learning_content_catalog
   (activity_type, content_id, topic_id, difficulty, language_code, is_active)
 values
-  ('permanent_lesson','zh-i-measure-objects','zh-measure-objects','intermediate','zh',true),
-  ('permanent_lesson','zh-i-direction-complements','zh-direction-complements','intermediate','zh',true),
-  ('permanent_lesson','zh-i-result-complements','zh-result-complements','intermediate','zh',true),
-  ('permanent_lesson','zh-i-experiences-guo','zh-experiences-guo','intermediate','zh',true),
-  ('permanent_lesson','zh-i-sequencing-events','zh-sequencing-events','intermediate','zh',true),
-  ('permanent_lesson','zh-i-cause-effect','zh-cause-effect','intermediate','zh',true),
-  ('permanent_lesson','zh-i-degree-complements','zh-degree-complements','intermediate','zh',true),
   ('permanent_lesson','zh-i-ba-construction','zh-ba-construction','intermediate','zh',true),
   ('permanent_lesson','zh-i-passive-bei','zh-passive-bei','intermediate','zh',true),
   ('permanent_lesson','zh-i-conditionals','zh-conditionals','intermediate','zh',true),
