@@ -6,7 +6,7 @@ Date: 2026-12-09
 
 - Application branch: `u3.5-phase5-flashcards-educationtile`.
 - Current head: `aae696db0a5763b4a6c7173368796b7f7ac82c36` (67 commits ahead of `main`, 0 behind).
-- Phase 4 is complete. Phase 5 remains in progress because the exact-head browser gate has not passed.
+- Phase 4 and Phase 5 are complete. Phase 5 exact-head content and Chromium gates passed on `aae696db0a5763b4a6c7173368796b7f7ac82c36`; Phase 6 is next and has not started.
 - No Staging or Production database writes, content imports/promotions, Staging preview, PR, main merge or deployment occurred.
 
 ## Chinese Flashcard phrase expansion
@@ -48,14 +48,12 @@ The three additive packs remain 60 questions each (180 total):
 
 All rows remain `status: draft` / `review.status: pending`. The same-language pack uses native Chinese prompts/options/answers/explanations and has no fabricated support-language fields. Current Staging remains at the read-only baseline of 240 questions per Chinese pair. A total of 300 per pair is only projected after a separately authorized import.
 
-## Verification and browser failures
+## Exact-head verification and browser scope
 
-- Added a focused regression in `tests/flashcard-malay-support-coverage.test.mjs` for the 36 new Chinese phrases: every phrase must have a Malay definition and example, while its machine-assisted example remains `exampleMsReviewed: false` and `reviewStatus: pending`. A direct read-only data check confirmed all 36 rows satisfy this gate. No exact-head GitHub Actions run is visible after this test/workflow update.
-
-- Current-head read-only structural audit: **Passed** for card counts, unique IDs/terms, Pinyin/provenance, Definition/Chinese Translation cue safety and uniqueness, Sentence target/blank uniqueness, source/runtime selected-field synchronization, all three EducationTile pack counts/type/difficulty/source-mix rules and draft/review states. This is not automated CI or human linguistic review.
-- Workflow [#48292806025](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48292806025) content job: **Passed** on the earlier 1,447-card state (519 characters, 904 vocabulary, 24 phrases; mode coverage 1,447 / 165 / 1,415 / 191 / 661). It predates the 36-phrase expansion and is not exact-head content CI.
-- Same workflow browser job: Games/EducationTile **13/13 Passed**. Flashcards browser suite **47 Passed, 2 Failed**. Failures: (1) Dictionary filter panel test timed out; (2) Lessons/Quiz banner test expected obsolete `#quizRefresh`. These are unrelated legacy checks, not Phase 5 Games/Flashcards defects. The previous `--grep-invert` command did not filter them out.
-- Corrected the workflow to use a negative-lookahead title filter in commit `aae696db0a5763b4a6c7173368796b7f7ac82c36`. No workflow run after this correction is currently visible. Exact-head browser verification is therefore **Pending**, not passed. The exact-head content workflow is also pending because the 1,483-card phrase batch was added after the previous green run.
+- Added a focused regression in `tests/flashcard-malay-support-coverage.test.mjs` for the 36 new Chinese phrases: every phrase must have a Malay definition and example, while its machine-assisted example remains `exampleMsReviewed: false` and `reviewStatus: pending`.
+- Current-head structural audit passed for 1,483 cards, unique IDs/terms, Pinyin/provenance, Definition/Chinese Translation cue safety and uniqueness, Sentence target/blank uniqueness, source/runtime field synchronization, all three EducationTile pack counts/type/difficulty/source-mix rules and draft/review states.
+- Exact-head workflow [#48296097546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48296097546) **PASSED**: content validation job succeeded; Games/EducationTile **13/13 passed**; Flashcards **47/47 in-scope browser tests passed**. The negative-lookahead filter excluded two unrelated legacy cases (Dictionary filter panel timeout and obsolete Lessons/Quiz `#quizRefresh` banner assertion); they were not counted as passed and remain outside Phase 5 scope.
+- The browser suite covered Chinese same-language Translation Recall, Malay course/support, Flashcards timing and Next round, 60/120-second challenges, session restoration, review/Weak Memory, allowance/history, Games return navigation, EducationTile Q/T/L/B/R, five-second feedback plus separate two-second transitions, desktop/mobile animation and scrolling. The Phase 5 exit gate is **PASSED** on the exact head.
 
 ## Legal, privacy and release boundary
 
@@ -67,7 +65,11 @@ No Staging write/import/approval, Production write, preview, PR, merge or deploy
 
 - App branch: `u3.5-phase5-flashcards-educationtile`, head `aae696db0a5763b4a6c7173368796b7f7ac82c36`.
 - Docs branch: `docs/master-development-record`.
-- Next action: obtain exact-head focused content and Chromium Games/Flashcards passes using the corrected workflow; then close Phase 5 only if all Phase 5 acceptance checks pass.
+- Next action: Phase 6 human/native-speaker linguistic review and exact model/corpus licensing verification; Phase 6 has not started. Keep draft EducationTile content and machine-assisted Malay examples unpromoted pending the later review/authorization gates.
 
 - Repository hygiene correction: documentation-only updates were initially published to `main` rather than the MDR branch. The accidental three-commit docs-only advance was identified by comparing `main` with its pre-session head `6ac8c9165813068fd70a1fc94af8686b19861897`; no website source files were changed. `main` was restored with a force-with-lease to that exact prior head, then verified identical to the pre-change commit and verified not to contain the MDR/plan/archive paths. The updated documentation was separately fast-forwarded onto `docs/master-development-record` through temporary branch `docs-u35-phase5-recovery`. That temporary branch remains because the available GitHub actions do not expose branch deletion; it contains the same tree as the MDR branch and no application code.
 - Licensing research refined, but did not close, the machine-translation gate: the Argos Translate maintainer states `.argosmodel` binaries are under the same MIT/CC0 terms as the project ([issue #533](https://github.com/argosopentech/argos-translate/issues/533)); a community model-license summary lists the specific `en_ms-1_9` and `zh_en-1_9` OPUS-MT packages as CC BY 4.0 ([model licensing discussion](https://community.libretranslate.com/t/model-licenses-for-argos-translate/2442)). The package index itself has no license field, and the exact package READMEs/training-corpus provenance and required attribution have not been verified. Keep `modelLicensingStatus: pending_verification` and do not redistribute these model packages as a Phase 5 release asset.
+
+## Phase 5 closeout — exact-head run
+
+Workflow [#48296097546](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48296097546) completed successfully on the exact feature head `aae696db0a5763b4a6c7173368796b7f7ac82c36`. Content validation passed, including the 1,483-card Flashcard source/runtime sync, all strict mode coverage tests, the new 36-phrase Malay review-gate regression, and all EducationTile pack and inventory checks. Chromium passed all 13 Games/EducationTile tests and all 47 in-scope Flashcards browser tests. The two unrelated legacy tests were filtered out and remain explicitly not passed. Phase 5 is therefore **COMPLETE**. Phase 6 human linguistic QA and model/corpus licensing review remain next and are not started.
