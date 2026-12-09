@@ -7,6 +7,7 @@ on:
       - u3.5-phase6-linguistic-qa
       - u3.5-phase7-candidate-regression
       - u3.5-phase7-axe-audit
+      - u3.5-phase7-axe-audit
     paths:
       - "lessons.js"
       - "flashcards.js"
