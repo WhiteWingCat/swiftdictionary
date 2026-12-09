@@ -52,3 +52,14 @@ Complete the remaining U3.5 Phase 4 Malay-support supplement before beginning Ph
 Application branch: `u3.5-phase4-chinese-quiz-malay`  
 Latest head at archive time: `9fe446e99d312ea8a8ed0a7ac40e1359aa0e3a75`  
 Documentation branch: `docs/master-development-record`
+
+
+## Follow-up recovery checkpoint — duplicate Malay translation collisions
+
+- Latest application branch head: `15e49dc03125adc20f0e3009b509326ce830a8ac`.
+- The previously in-progress run `#48267924472` completed and exposed a second failure after generation: duplicate translated option text in questions 210, 216, 519, 520, 529 and 530, plus a duplicate prompt at question 530. The lesson validator passed: 72 lessons, 442 prompts and 1,768 answer-option translations. Quiz validator stopped the run before Node/browser checks.
+- Root cause was the offline translator collapsing near-synonym labels (e.g. “although” / “even though”) and sentence distractors containing Chinese target words. The generator now uses curated Malaysian Malay wording for the known conjunction pairs and context-preserving templates for sentence prompts/options so the distinct Chinese target terms remain visible. It also corrects the optional question-mark regex so the targeted templates actually match.
+- Commits after the previous archive checkpoint: `57b1b7f8191dc4e3bd9c2656092dd728e622035e`, `b43276091acde922b32499751ff7ae0d71dcb913`, `15e49dc03125adc20f0e3009b509326ce830a8ac`. The first two attempts triggered/cancelled intermediate workflow runs under cancel-in-progress; the corrected current run is `#48269774342` on the exact latest head.
+- Local pattern checks passed for representative sentence-option, contextual sentence-prompt and conjunction-prompt strings. This is not a substitute for the generated-pack validator.
+- Current run `#48269774342` had reached Python dependency installation; generation and all later validations remain pending. Do not claim completion or proceed to Phase 5 until this run and any generated-content follow-up run pass on the exact final head.
+- All release boundaries remain unchanged: draft-only content, no database import or migration application, no Staging/Production write, no main merge/deployment/preview, and no Phase 5 work.
