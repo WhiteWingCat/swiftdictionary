@@ -1089,13 +1089,12 @@
       const seen = new Set();
       completedRows.forEach(row => { if(seen.has(row.content_id)) return; seen.add(row.content_id); const item=resolveSessionContent(type,row,snapshot.content[type]); if(item) cards.push(renderCard(item,null,true)); });
       activeRows.forEach(row => { if(seen.has(row.content_id)) return; seen.add(row.content_id); const item=resolveSessionContent(type,row,snapshot.content[type]); if(item) cards.push(renderCard(item,null,false)); });
-      const completedTodayCount = (snapshot.completedToday || []).filter(row => row.activity_type === type && row.content_id).length;
-      const visibleDailySlots = Math.min(3,limit || 1);
       // Daily Topic, Application and Revision are a sequential queue:
       // one outstanding assignment is shown at a time. Completing it unlocks
       // the next item (up to the plan's daily completion limit). Midnight
-      // resets allowance, not the uncompleted assignment.
-      const newSlots = Math.max(0,Math.min(1,remaining-activeRows.length-completedTodayCount));
+      // resets allowance, not the uncompleted assignment. The server-derived
+      // remaining allowance already includes completions across all courses.
+      const newSlots = remaining > 0 && activeRows.length === 0 ? 1 : 0;
       let added = 0;
       for(let slot=0;added<newSlots && slot<1;slot++){
         const item=chooseContent(type,slot);
