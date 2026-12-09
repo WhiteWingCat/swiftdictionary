@@ -50,11 +50,13 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   // Await the actual generated button handler so any asynchronous lesson
   // activation error is surfaced by this regression instead of being swallowed.
   const activation=await firstLesson.evaluate(async node=>{
-    try{await node.onclick();return {resolved:true};}
-    catch(error){return {resolved:false,error:String(error)};}
+    try{
+      await node.onclick();
+      return {resolved:true,active:Boolean(ls.active),busy:ls.busy,status:document.getElementById("lessonStatus")?.textContent||""};
+    }catch(error){return {resolved:false,error:String(error),active:Boolean(ls.active),busy:ls.busy};}
   });
   expect(activation.resolved,activation.error||"Lesson activation did not resolve").toBe(true);
-  await expect.poll(()=>page.evaluate(()=>Boolean(ls.active))).toBe(true, {timeout:10000});
+  expect(activation.active,JSON.stringify(activation)).toBe(true);
   await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
   await expect(detail).toBeVisible();
