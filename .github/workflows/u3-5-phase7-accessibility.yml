@@ -12,6 +12,7 @@ on:
       - "lessons.js"
       - "release-notes.js"
       - "flashcards.js"
+      - "games.js"
       - "index.html"
       - "mock-testing.js"
       - "tests/browser/u3-4-global-shell.spec.js"
@@ -44,6 +45,7 @@ jobs:
           node --check lessons.js
           node --check release-notes.js
           node --check flashcards.js
+          node --check games.js
           node --check mock-testing.js
       - name: Run Phase 7 accessibility browser regression
         env:
