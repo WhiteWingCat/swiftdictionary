@@ -26,11 +26,11 @@
 - Updated Node content/pinyin/detail count assertions and added a 110-entry provenance/translation validator.
 - Added Chromium coverage for searching/opening 矮 and switching Related Words translation to Malaysian Malay.
 - Updated legacy Chinese grid regression count to 1,490.
-- Candidate `45b42479803f6645fd7ad8065e1e78b0395a2a57`; workflow [#48244613143](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48244613143).
+- Candidate `45b42479803f6645fd7ad8065e1e78b0395a2a57`; workflow [#48244935638](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48244935638).
 - JavaScript syntax: **Passed**.
 - Structured-content and pinyin Node tests: **Passed**.
-- Focused Chromium browser tests: **Running** at archive time; no pass claim until the workflow completes.
-- Earlier CI attempts caught and corrected the malformed detail object merge, double-escaped Unicode Han regex, provenance wording mismatch and stale catalogue-size assertion.
+- Focused Chromium browser tests: **27/27 Passed** in 35.4 seconds. This includes tranche-eleven search/detail/translation coverage and the 1,490-card cross-page catalogue test.
+- Earlier CI attempts caught and corrected the malformed detail object merge, double-escaped Unicode Han regex, provenance wording mismatch and stale catalogue-size assertion. The first browser run passed 26 tests but the 1,490-card grid assertion saw only 1,440 because its legacy test loop stopped after ten pages. Extended the loop to 20 pages; the final run passed all 27 tests.
 
 ## Legal/privacy screen and release safety
 
@@ -42,5 +42,5 @@
 
 - Repository: `WhiteWingCat/swiftdictionary`
 - Application branch: `u3.5-phase2-dictionary`
-- Candidate at archive time: `45b42479803f6645fd7ad8065e1e78b0395a2a57`
+- Final verified candidate: `d86ac1bd38773d98e4695c95aa0de9febff47117`
 - Documentation branch: `docs/master-development-record`
