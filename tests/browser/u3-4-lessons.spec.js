@@ -565,6 +565,16 @@ test("Chinese Lessons refresh English, Chinese and Malay translations without st
   await prepareLessonsShell(page);
   await page.locator("#courseSelect").selectOption("zh");
   await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#courseSelect")).toHaveValue("zh");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  const debug=await page.evaluate(()=>({
+    course,translationLanguage,difficulty:ls.difficulty,
+    sourceCount:window.SWIFT_CHINESE_LESSONS?.beginner?.length||0,
+    packageCount:window.SWIFT_CONTENT_PACKAGES?.get("zh")?.lessons?.permanent?.length||0,
+    packageBeginner:window.SWIFT_CONTENT_PACKAGES?.get("zh")?.lessons?.permanent?.filter(item=>item.difficulty==="beginner").length||0,
+    renderedCards:document.querySelectorAll("#lessonCards [data-lesson-id]").length
+  }));
+  console.log("Phase7 Chinese Lessons runtime state",JSON.stringify(debug));
   const card=page.locator('#lessonCards [data-lesson-id="zh-b-family-relationships"]');
   await expect(card).toBeVisible({timeout:15000});
   await expect(card.locator("h3")).toContainText("Family members and kinship terms");
