@@ -10,18 +10,18 @@ const normalize = value => String(value || "").normalize("NFKC").replace(/[\\s\\
 const blank = (sentence, word) => String(sentence || "").split(String(word || "")).join("_____").replace(/(?:_____){2,}/g, "_____");
 
 test("Chinese Flashcard mode expansion preserves the 1,447-card bank and audited coverage", () => {
-  assert.equal(all.length, 1447);
+  assert.equal(all.length, 1483);
   assert.equal(source.status, "draft");
-  assert.equal(all.filter(card => card.availableModes.includes("word")).length, 1447);
-  assert.equal(all.filter(card => card.availableModes.includes("definition")).length, 165);
-  assert.equal(all.filter(card => card.availableModes.includes("translation") && card.translationLanguages.includes("en") && card.translationEn).length, 1415);
-  assert.equal(all.filter(card => card.availableModes.includes("translation") && card.translationLanguages.includes("zh") && card.translationZh && !normalize(card.translationZh).includes(normalize(card.word)) && normalize(card.translationZh) !== normalize(card.definitionCueZh || card.definitionZh)).length, 191);
-  assert.equal(all.filter(card => card.availableModes.includes("sentence")).length, 661);
+  assert.equal(all.filter(card => card.availableModes.includes("word")).length, 1483);
+  assert.equal(all.filter(card => card.availableModes.includes("definition")).length, 201);
+  assert.equal(all.filter(card => card.availableModes.includes("translation") && card.translationLanguages.includes("en") && card.translationEn).length, 1451);
+  assert.equal(all.filter(card => card.availableModes.includes("translation") && card.translationLanguages.includes("zh") && card.translationZh && !normalize(card.translationZh).includes(normalize(card.word)) && normalize(card.translationZh) !== normalize(card.definitionCueZh || card.definitionZh)).length, 227);
+  assert.equal(all.filter(card => card.availableModes.includes("sentence")).length, 697);
 });
 
 test("Definition Recall cues are distinct from their Chinese answer", () => {
   const cards = all.filter(card => card.availableModes.includes("definition"));
-  assert.equal(cards.length, 165);
+  assert.equal(cards.length, 201);
   for (const card of cards) {
     const cue = card.definitionCueZh || card.definitionZh;
     assert.ok(cue, card.word + " has no definition cue");
@@ -42,7 +42,7 @@ test("Sentence Recall blanks each target and keeps every cue unique", () => {
 
 test("Chinese same-language Translation Recall cues are non-empty and do not expose the answer", () => {
   const cards = all.filter(card => card.availableModes.includes("translation") && card.translationLanguages.includes("zh"));
-  assert.equal(cards.length, 191);
+  assert.equal(cards.length, 227);
   assert.equal(new Set(cards.map(card => normalize(card.translationZh))).size, cards.length);
   for (const card of cards) {
     assert.ok(card.translationZh, card.word + " has no Chinese cue");
