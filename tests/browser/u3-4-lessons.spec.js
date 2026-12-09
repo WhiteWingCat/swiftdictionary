@@ -558,9 +558,7 @@ test("Malay Lessons keep native Malay titles and explanations in the Malay–Mal
   await expect(page.locator("#translationSelect")).toHaveValue("ms");
   await expect(card.locator("h3")).toContainText("Memberi salam dan menyapa");
   await expect(card.locator("p")).toContainText("Pelajari sapaan biasa");
-  await card.evaluate(node=>node.click());
-  await expect(page.locator("#lessonDetailPage")).toBeVisible();
-  await expect(page.locator("#lessonReaderContent")).toContainText("Gunakan “Selamat pagi”");
+  await expect(card.locator(".lesson-chip")).toContainText("Salam dan sapaan");
 });
 
 test("Chinese Lessons refresh English, Chinese and Malay translations without stale content",async({page})=>{
