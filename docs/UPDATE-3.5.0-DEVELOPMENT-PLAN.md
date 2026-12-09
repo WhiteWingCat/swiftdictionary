@@ -248,6 +248,14 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Static privacy scan found no new external host, common analytics SDK marker, `sendBeacon` or WebSocket compared with `main`. Existing Supabase JS, Google OAuth and Hanzi Writer CDN/provider flows remain.
 - Privacy review found the Terms page is still an explicit publication placeholder and no standalone Privacy Policy link/page was found in the main shell. PDPA applicability, DPO threshold, cross-border processing/transfer basis, processor contracts, retention, data portability and breach-response requirements remain unresolved; this is a Phase 7 exit blocker. See [Phase 7 privacy and PDPA risk review](conversation-archive/2026-12-09-u3-5-phase7-privacy-risk-review.md).
 
+### Exact consolidated-candidate regression — 2026-12-09
+
+- Test-only PR [#39](https://github.com/WhiteWingCat/swiftdictionary/pull/39) was merged into `u3.5-phase6-linguistic-qa` as commit `ba77beb91101f0348398a74d3977679c8d638034`. It adds only two Phase 7 Playwright specs and a workflow; no application code, content, Supabase, or deployment configuration changed.
+- Candidate workflow [#48326285697](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48326285697) passed **21/21 Chromium tests** and JavaScript syntax checks on the candidate PR merge ref before merge. It covers both accessibility fixes, all nine language pairs, phone/tablet/desktop overflow, mobile Lessons/Quiz/Dictionary, EducationTile viewport preservation, feature lazy loading, constrained search timings, Chinese Pinyin Family, Chinese Lessons in Malay and Chinese–Malay Quiz content.
+- Exact candidate constrained-search timings at 412×823 / 4× CPU: English p50/p75 0.7/1.2 ms; Chinese 1.0/1.4 ms; Malay 0.8/1.2 ms. These remain test-handler timings, not full page-load performance.
+- Candidate-responsive measurements match the main-based audit: document/body width 350/350 at 360 px, 758/758 at 768 px, and 1270/1270 at 1280 px; no horizontal overflow in the tested feature shell pages.
+- The candidate verification harness is now retained on the candidate branch for repeatable regression. `main` remains unchanged.
+
 **Exit gate:** no unresolved release-blocking correctness, privacy, security, accessibility, responsive or performance regressions; all evidence is tied to the exact candidate commit.
 
 ### Phase 8 — Staging review and release authorization
