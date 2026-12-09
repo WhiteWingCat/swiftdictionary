@@ -49,7 +49,7 @@
         "data/english-lessons-expansion.js?v=3.0.0"
       ]),
       zh: Object.freeze([
-        "data/chinese-lessons.js?v=3.0.0"
+        "data/chinese-lessons.js?v=3.5.0-p2"
       ]),
       ms: Object.freeze([
         "data/malay-lessons.js?v=3.0.0-p2",
@@ -114,7 +114,7 @@
       "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
     ];
     if (feature === "lessons") return [
-      "data/languages/malay-lesson-translations.js?v=3.0.0-ms2",
+      "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
       "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
