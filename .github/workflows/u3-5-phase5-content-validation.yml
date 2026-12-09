@@ -13,6 +13,7 @@ on:
       - "tests/flashcards-chinese-mode-coverage.test.mjs"
       - "tests/educationtile-content-validator.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
+      - "tests/u35-phase5-educationtile-expansion.test.mjs"
       - ".github/workflows/u3-5-phase5-content-validation.yml"
   pull_request:
     paths:
@@ -54,7 +55,9 @@ jobs:
       - name: Validate Phase 5 expansion packs
         run: |
           for pack in content/educationtile/phase5/*.draft.json; do
-            node scripts/educationtile/validate-content.mjs "$pack"
+            node scripts/educationtile/validate-phase5-expansion.mjs "$pack"
           done
+      - name: Test Phase 5 EducationTile expansion
+        run: node --test tests/u35-phase5-educationtile-expansion.test.mjs
       - name: Audit Phase 5 expansion inventory
         run: node scripts/educationtile/report-phase5-expansion.mjs
