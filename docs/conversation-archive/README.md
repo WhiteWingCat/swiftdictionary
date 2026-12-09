@@ -1,3 +1,4 @@
+- [U3.5 Phase 3 Chinese Lessons batch 01 (2026-12-09)](2026-12-09-u3-5-phase3-chinese-lessons-batch01.md) — 24 new permanent lessons, 41 total, 256 practice questions, Malay support translations, additive allowlist migration draft and structural validation evidence.
 - [U3.5 Phase 3 Chinese Lessons capacity and curriculum kickoff (2026-12-09)](2026-12-09-u3-5-phase3-chinese-lessons-kickoff.md) — confirms Malay's 72-lesson baseline, sets the Chinese target at 72 (24 Beginner / 24 Intermediate / 24 Advanced), records the 17-lesson Chinese baseline, new feature branch and implementation/release safeguards.
 
 - [U3.5 Phase 2 final Chinese Dictionary tranche and closeout (2026-12-09)](2026-12-09-u3-5-phase2-chinese-tranche13-final.md) — records the final 110 unique characters, 10 structured-detail enrichments, 1,710-character catalogue, 322/644/966 detail coverage, 27/27 Node + 29/29 Chromium passing workflow and Phase 2 completion; Phase 3 Lessons is next.
