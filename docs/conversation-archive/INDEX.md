@@ -2,7 +2,7 @@
 
 ## 2026-12-09
 
-- [U3.5 Phase 2 — eleventh Chinese tranche and detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche11.md) — adds 110 catalogue-audited unique characters (catalogue 1,490 / 765 net U3.5 additions), adds Common Contexts and Related Words for ten, and raises structured detail coverage to 302 / 604 contexts / 906 related words. Syntax and Node content/pinyin tests passed; Chromium verification pending at archive time. No Supabase writes, Staging preview, main merge or Production deployment.
+- [U3.5 Phase 2 — eleventh Chinese tranche and detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche11.md) — adds 110 catalogue-audited unique characters (catalogue 1,490 / 765 net U3.5 additions), adds Common Contexts and Related Words for ten, and raises structured detail coverage to 302 / 604 contexts / 906 related words. Syntax, 23/23 Node tests and 27/27 focused Chromium browser tests passed (35.4 seconds). No Supabase writes, Staging preview, main merge or Production deployment.
 
 
 - [U3.5 Phase 2 — tenth-tranche full-catalogue audit and detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche10-audit.md) — full legacy-inventory audit removed duplicate draft headwords; retains 3 net-new characters, enriches 19 catalogue characters, and raises structured coverage to 292 / 584 contexts / 876 related words. Final candidate passes syntax, 22/22 Node tests, 26/26 Chromium browser tests and Cloudflare Pages build check. No Staging preview, Supabase write, main merge or Production deployment.
