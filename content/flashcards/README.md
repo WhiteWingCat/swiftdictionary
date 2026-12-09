@@ -29,6 +29,6 @@ The Malay support overlay currently contains definitions for all 1,447 existing 
 
 - CC-CEDICT-derived source material retains CC BY-SA 4.0 provenance.
 - AI-assisted content is not represented as native-speaker reviewed.
-- All source records retain `contentStatus: "draft"`; the generated runtime slice also retains `status: "draft"`.
+- All source records retain `contentStatus: "draft"`; the generated runtime slice also retains `status: "draft"`. These flags are authoring metadata, not a runtime approval gate: the existing Flashcards runtime consumes the generated slice. Do not assume the draft label hides cards from learners.
 - The generated file is regenerated from `chinese-cards.draft.json`; do not hand-edit the runtime output.
-- Draft answer keys and source packs must not be exposed in public artifacts. Human review, model-package licence verification and release approval remain separate gates.
+- The Flashcard runtime slice is intentionally served to the feature; private authoring packs and Quiz/EducationTile answer-key material must not be exposed in public artifacts. Human review, model-package licence verification and release approval remain separate gates.
