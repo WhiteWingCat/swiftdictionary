@@ -1,0 +1,1377 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "learning_language_code": "zh",
+  "translation_language_code": "ms",
+  "description": "Chinese-course Quiz support-language pack for Malaysian Standard Malay. Each item keeps the Chinese learning prompt and answer in Chinese, with a Malay translation of the prompt and explanation. Covers all 72 permanent Chinese lessons (24 per difficulty). AI-assisted content is owner-approved for live community review; pack remains draft.",
+  "questions": [
+    {
+      "question_id": "zh-ms-b-pinyin-foundations-fill-01",
+      "source_lesson_id": "zh-b-pinyin-foundations",
+      "learning_objective_id": "pinyin-and-tones",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "“妈”“麻”“马”和“{{blank}}”的声调不同，意思也不同。",
+      "prompt_translation": "Nada bagi mā, má, mǎ dan mà berbeza, begitu juga maknanya.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "骂"
+      ],
+      "explanation_learning": "完整表达是：““妈”“麻”“马”和“骂”的声调不同，意思也不同。”",
+      "explanation_translation": "Nada bagi mā, má, mǎ dan mà berbeza, begitu juga maknanya.（空格对应的中文答案是“骂”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-greetings-introductions-fill-01",
+      "source_lesson_id": "zh-b-greetings-introductions",
+      "learning_objective_id": "greetings-and-introductions",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "{{blank}}，老师。",
+      "prompt_translation": "Selamat pagi, cikgu.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "早上好"
+      ],
+      "explanation_learning": "完整表达是：“早上好，老师。”",
+      "explanation_translation": "Selamat pagi, cikgu.（空格对应的中文答案是“早上好”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-numbers-dates-time-fill-01",
+      "source_lesson_id": "zh-b-numbers-dates-time",
+      "learning_objective_id": "numbers-dates-time",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "今天是{{blank}}。",
+      "prompt_translation": "Hari ini ialah hari Isnin.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "星期一"
+      ],
+      "explanation_learning": "完整表达是：“今天是星期一。”",
+      "explanation_translation": "Hari ini ialah hari Isnin.（空格对应的中文答案是“星期一”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-pronouns-basic-sentences-fill-01",
+      "source_lesson_id": "zh-b-pronouns-basic-sentences",
+      "learning_objective_id": "pronouns-and-basic-sentences",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "{{blank}}学生。",
+      "prompt_translation": "Saya seorang pelajar.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "我是"
+      ],
+      "explanation_learning": "完整表达是：“我是学生。”",
+      "explanation_translation": "Saya seorang pelajar.（空格对应的中文答案是“我是”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-common-actions-fill-01",
+      "source_lesson_id": "zh-b-common-actions",
+      "learning_objective_id": "common-actions",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天{{blank}}。",
+      "prompt_translation": "Saya bersarapan setiap hari.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "吃早饭"
+      ],
+      "explanation_learning": "完整表达是：“我每天吃早饭。”",
+      "explanation_translation": "Saya bersarapan setiap hari.（空格对应的中文答案是“吃早饭”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-places-getting-around-fill-01",
+      "source_lesson_id": "zh-b-places-getting-around",
+      "learning_objective_id": "places-and-directions",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "地铁站在{{blank}}？",
+      "prompt_translation": "Di manakah stesen kereta api bawah tanah?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "哪里"
+      ],
+      "explanation_learning": "完整表达是：“地铁站在哪里？”",
+      "explanation_translation": "Di manakah stesen kereta api bawah tanah?（空格对应的中文答案是“哪里”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-questions-negation-fill-01",
+      "source_lesson_id": "zh-b-questions-negation",
+      "learning_objective_id": "questions-and-negation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "你是学生{{blank}}？",
+      "prompt_translation": "Adakah kamu seorang pelajar?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "吗"
+      ],
+      "explanation_learning": "完整表达是：“你是学生吗？”",
+      "explanation_translation": "Adakah kamu seorang pelajar?（空格对应的中文答案是“吗”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-family-relationships-fill-01",
+      "source_lesson_id": "zh-b-family-relationships",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我家有四口{{blank}}。",
+      "prompt_translation": "Keluarga saya mempunyai empat orang ahli.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "人"
+      ],
+      "explanation_learning": "完整表达是：“我家有四口人。”",
+      "explanation_translation": "Keluarga saya mempunyai empat orang ahli.（空格对应的中文答案是“人”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-daily-routines-fill-01",
+      "source_lesson_id": "zh-b-daily-routines",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天七点{{blank}}。",
+      "prompt_translation": "Saya bangun pada pukul tujuh setiap hari.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "起床"
+      ],
+      "explanation_learning": "完整表达是：“我每天七点起床。”",
+      "explanation_translation": "Saya bangun pada pukul tujuh setiap hari.（空格对应的中文答案是“起床”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-food-meals-fill-01",
+      "source_lesson_id": "zh-b-food-meals",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我想吃米饭，也想{{blank}}茶。",
+      "prompt_translation": "Saya mahu makan nasi dan minum teh.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "喝"
+      ],
+      "explanation_learning": "完整表达是：“我想吃米饭，也想喝茶。”",
+      "explanation_translation": "Saya mahu makan nasi dan minum teh.（空格对应的中文答案是“喝”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-shopping-prices-fill-01",
+      "source_lesson_id": "zh-b-shopping-prices",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "这个{{blank}}钱？",
+      "prompt_translation": "Berapakah harga barang ini?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "多少"
+      ],
+      "explanation_learning": "完整表达是：“这个多少钱？”",
+      "explanation_translation": "Berapakah harga barang ini?（空格对应的中文答案是“多少”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-clothing-colours-fill-01",
+      "source_lesson_id": "zh-b-clothing-colours",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我想买一件蓝色的{{blank}}。",
+      "prompt_translation": "Saya mahu membeli sehelai kemeja biru.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "衬衫"
+      ],
+      "explanation_learning": "完整表达是：“我想买一件蓝色的衬衫。”",
+      "explanation_translation": "Saya mahu membeli sehelai kemeja biru.（空格对应的中文答案是“衬衫”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-transportation-fill-01",
+      "source_lesson_id": "zh-b-transportation",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我坐{{blank}}去学校。",
+      "prompt_translation": "Saya menaiki bas ke sekolah.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "公共汽车"
+      ],
+      "explanation_learning": "完整表达是：“我坐公共汽车去学校。”",
+      "explanation_translation": "Saya menaiki bas ke sekolah.（空格对应的中文答案是“公共汽车”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-weather-seasons-fill-01",
+      "source_lesson_id": "zh-b-weather-seasons",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "今天很热，下午可能{{blank}}。",
+      "prompt_translation": "Hari ini sangat panas dan mungkin hujan pada waktu petang.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "下雨"
+      ],
+      "explanation_learning": "完整表达是：“今天很热，下午可能下雨。”",
+      "explanation_translation": "Hari ini sangat panas dan mungkin hujan pada waktu petang.（空格对应的中文答案是“下雨”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-calendar-appointments-fill-01",
+      "source_lesson_id": "zh-b-calendar-appointments",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们星期六上午{{blank}}。",
+      "prompt_translation": "Kita berjumpa pada pagi hari Sabtu.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "见面"
+      ],
+      "explanation_learning": "完整表达是：“我们星期六上午见面。”",
+      "explanation_translation": "Kita berjumpa pada pagi hari Sabtu.（空格对应的中文答案是“见面”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-school-study-fill-01",
+      "source_lesson_id": "zh-b-school-study",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我在图书馆{{blank}}汉语。",
+      "prompt_translation": "Saya mengulang kaji bahasa Cina di perpustakaan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "复习"
+      ],
+      "explanation_learning": "完整表达是：“我在图书馆复习汉语。”",
+      "explanation_translation": "Saya mengulang kaji bahasa Cina di perpustakaan.（空格对应的中文答案是“复习”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-home-rooms-fill-01",
+      "source_lesson_id": "zh-b-home-rooms",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "厨房旁边有一个小{{blank}}。",
+      "prompt_translation": "Di sebelah dapur terdapat sebuah ruang makan kecil.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "餐厅"
+      ],
+      "explanation_learning": "完整表达是：“厨房旁边有一个小餐厅。”",
+      "explanation_translation": "Di sebelah dapur terdapat sebuah ruang makan kecil.（空格对应的中文答案是“餐厅”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-hobbies-free-time-fill-01",
+      "source_lesson_id": "zh-b-hobbies-free-time",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我喜欢听音乐和打{{blank}}。",
+      "prompt_translation": "Saya suka mendengar muzik dan bermain bola keranjang.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "篮球"
+      ],
+      "explanation_learning": "完整表达是：“我喜欢听音乐和打篮球。”",
+      "explanation_translation": "Saya suka mendengar muzik dan bermain bola keranjang.（空格对应的中文答案是“篮球”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-body-health-fill-01",
+      "source_lesson_id": "zh-b-body-health",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我{{blank}}，想休息一下。",
+      "prompt_translation": "Kepala saya sakit dan saya mahu berehat sebentar.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "头疼"
+      ],
+      "explanation_learning": "完整表达是：“我头疼，想休息一下。”",
+      "explanation_translation": "Kepala saya sakit dan saya mahu berehat sebentar.（空格对应的中文答案是“头疼”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-directions-location-fill-01",
+      "source_lesson_id": "zh-b-directions-location",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "银行在学校的{{blank}}。",
+      "prompt_translation": "Bank terletak bertentangan dengan sekolah.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "对面"
+      ],
+      "explanation_learning": "完整表达是：“银行在学校的对面。”",
+      "explanation_translation": "Bank terletak bertentangan dengan sekolah.（空格对应的中文答案是“对面”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-asking-help-fill-01",
+      "source_lesson_id": "zh-b-asking-help",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "请你{{blank}}我一下，好吗？",
+      "prompt_translation": "Bolehkah anda tolong saya sebentar?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "帮"
+      ],
+      "explanation_learning": "完整表达是：“请你帮我一下，好吗？”",
+      "explanation_translation": "Bolehkah anda tolong saya sebentar?（空格对应的中文答案是“帮”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-describing-people-fill-01",
+      "source_lesson_id": "zh-b-describing-people",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "她很友好，也很{{blank}}。",
+      "prompt_translation": "Dia sangat peramah dan teliti.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "认真"
+      ],
+      "explanation_learning": "完整表达是：“她很友好，也很认真。”",
+      "explanation_translation": "Dia sangat peramah dan teliti.（空格对应的中文答案是“认真”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-town-places-fill-01",
+      "source_lesson_id": "zh-b-town-places",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我去{{blank}}买药。",
+      "prompt_translation": "Saya pergi ke farmasi untuk membeli ubat.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "药店"
+      ],
+      "explanation_learning": "完整表达是：“我去药店买药。”",
+      "explanation_translation": "Saya pergi ke farmasi untuk membeli ubat.（空格对应的中文答案是“药店”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-b-phone-messages-fill-01",
+      "source_lesson_id": "zh-b-phone-messages",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我可以给你发一条{{blank}}吗？",
+      "prompt_translation": "Bolehkah saya menghantar mesej kepada anda?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "消息"
+      ],
+      "explanation_learning": "完整表达是：“我可以给你发一条消息吗？”",
+      "explanation_translation": "Bolehkah saya menghantar mesej kepada anda?（空格对应的中文答案是“消息”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-measure-words-fill-01",
+      "source_lesson_id": "zh-i-measure-words",
+      "learning_objective_id": "measure-words",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "桌上有两{{blank}}。",
+      "prompt_translation": "Terdapat dua buah buku di atas meja.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "本书"
+      ],
+      "explanation_learning": "完整表达是：“桌上有两本书。”",
+      "explanation_translation": "Terdapat dua buah buku di atas meja.（空格对应的中文答案是“本书”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-grammar-particles-fill-01",
+      "source_lesson_id": "zh-i-grammar-particles",
+      "learning_objective_id": "grammar-particles",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "这是{{blank}}手机。",
+      "prompt_translation": "Ini telefon bimbit saya.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "我的"
+      ],
+      "explanation_learning": "完整表达是：“这是我的手机。”",
+      "explanation_translation": "Ini telefon bimbit saya.（空格对应的中文答案是“我的”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-time-expressions-fill-01",
+      "source_lesson_id": "zh-i-time-expressions",
+      "learning_objective_id": "time-and-frequency",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天早上七点{{blank}}。",
+      "prompt_translation": "Saya bangun pada pukul tujuh setiap pagi.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "起床"
+      ],
+      "explanation_learning": "完整表达是：“我每天早上七点起床。”",
+      "explanation_translation": "Saya bangun pada pukul tujuh setiap pagi.（空格对应的中文答案是“起床”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-comparisons-fill-01",
+      "source_lesson_id": "zh-i-comparisons",
+      "learning_objective_id": "comparisons",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "今天{{blank}}昨天冷。",
+      "prompt_translation": "Hari ini lebih sejuk daripada semalam.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "比"
+      ],
+      "explanation_learning": "完整表达是：“今天比昨天冷。”",
+      "explanation_translation": "Hari ini lebih sejuk daripada semalam.（空格对应的中文答案是“比”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-sentence-expansion-fill-01",
+      "source_lesson_id": "zh-i-sentence-expansion",
+      "learning_objective_id": "sentence-expansion",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "{{blank}}下雨，所以我们在家。",
+      "prompt_translation": "Oleh sebab hujan, kami berada di rumah.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "因为"
+      ],
+      "explanation_learning": "完整表达是：“因为下雨，所以我们在家。”",
+      "explanation_translation": "Oleh sebab hujan, kami berada di rumah.（空格对应的中文答案是“因为”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-measure-objects-fill-01",
+      "source_lesson_id": "zh-i-measure-objects",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "桌子上有两{{blank}}书和三张纸。",
+      "prompt_translation": "Di atas meja terdapat dua buah buku dan tiga helai kertas.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "本"
+      ],
+      "explanation_learning": "完整表达是：“桌子上有两本书和三张纸。”",
+      "explanation_translation": "Di atas meja terdapat dua buah buku dan tiga helai kertas.（空格对应的中文答案是“本”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-direction-complements-fill-01",
+      "source_lesson_id": "zh-i-direction-complements",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把书拿{{blank}}。",
+      "prompt_translation": "Tolong bawa buku itu masuk ke sini.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "进来"
+      ],
+      "explanation_learning": "完整表达是：“请把书拿进来。”",
+      "explanation_translation": "Tolong bawa buku itu masuk ke sini.（空格对应的中文答案是“进来”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-result-complements-fill-01",
+      "source_lesson_id": "zh-i-result-complements",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我终于听{{blank}}老师的话。",
+      "prompt_translation": "Akhirnya saya memahami kata-kata guru.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "懂了"
+      ],
+      "explanation_learning": "完整表达是：“我终于听懂了老师的话。”",
+      "explanation_translation": "Akhirnya saya memahami kata-kata guru.（空格对应的中文答案是“懂了”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-experiences-guo-fill-01",
+      "source_lesson_id": "zh-i-experiences-guo",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我{{blank}}北京，但是没去过上海。",
+      "prompt_translation": "Saya pernah pergi ke Beijing, tetapi belum pernah ke Shanghai.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "去过"
+      ],
+      "explanation_learning": "完整表达是：“我去过北京，但是没去过上海。”",
+      "explanation_translation": "Saya pernah pergi ke Beijing, tetapi belum pernah ke Shanghai.（空格对应的中文答案是“去过”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-sequencing-events-fill-01",
+      "source_lesson_id": "zh-i-sequencing-events",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我先做作业，{{blank}}出去运动。",
+      "prompt_translation": "Saya menyiapkan kerja sekolah dahulu, kemudian keluar bersenam.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "然后"
+      ],
+      "explanation_learning": "完整表达是：“我先做作业，然后出去运动。”",
+      "explanation_translation": "Saya menyiapkan kerja sekolah dahulu, kemudian keluar bersenam.（空格对应的中文答案是“然后”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-cause-effect-fill-01",
+      "source_lesson_id": "zh-i-cause-effect",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "{{blank}}下雨，所以我们留在家里。",
+      "prompt_translation": "Oleh sebab hujan, kami tinggal di rumah.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "因为"
+      ],
+      "explanation_learning": "完整表达是：“因为下雨，所以我们留在家里。”",
+      "explanation_translation": "Oleh sebab hujan, kami tinggal di rumah.（空格对应的中文答案是“因为”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-degree-complements-fill-01",
+      "source_lesson_id": "zh-i-degree-complements",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "她唱歌唱得{{blank}}。",
+      "prompt_translation": "Nyanyiannya sangat merdu.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "很好听"
+      ],
+      "explanation_learning": "完整表达是：“她唱歌唱得很好听。”",
+      "explanation_translation": "Nyanyiannya sangat merdu.（空格对应的中文答案是“很好听”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-ba-construction-fill-01",
+      "source_lesson_id": "zh-i-ba-construction",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把门{{blank}}。",
+      "prompt_translation": "Tolong tutup pintu itu.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "关上"
+      ],
+      "explanation_learning": "完整表达是：“请把门关上。”",
+      "explanation_translation": "Tolong tutup pintu itu.（空格对应的中文答案是“关上”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-passive-bei-fill-01",
+      "source_lesson_id": "zh-i-passive-bei",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我的自行车{{blank}}了。",
+      "prompt_translation": "Basikal saya dibasahi hujan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "被雨淋湿"
+      ],
+      "explanation_learning": "完整表达是：“我的自行车被雨淋湿了。”",
+      "explanation_translation": "Basikal saya dibasahi hujan.（空格对应的中文答案是“被雨淋湿”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-conditionals-fill-01",
+      "source_lesson_id": "zh-i-conditionals",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "只要认真练习，{{blank}}慢慢进步。",
+      "prompt_translation": "Asalkan berlatih dengan tekun, kita akan beransur-ansur maju.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "就会"
+      ],
+      "explanation_learning": "完整表达是：“只要认真练习，就会慢慢进步。”",
+      "explanation_translation": "Asalkan berlatih dengan tekun, kita akan beransur-ansur maju.（空格对应的中文答案是“就会”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-concession-contrast-fill-01",
+      "source_lesson_id": "zh-i-concession-contrast",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "虽然路很远，{{blank}}我们还是走到了。",
+      "prompt_translation": "Walaupun jalan itu jauh, kami tetap berjalan sampai ke sana.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "但是"
+      ],
+      "explanation_learning": "完整表达是：“虽然路很远，但是我们还是走到了。”",
+      "explanation_translation": "Walaupun jalan itu jauh, kami tetap berjalan sampai ke sana.（空格对应的中文答案是“但是”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-simultaneous-actions-fill-01",
+      "source_lesson_id": "zh-i-simultaneous-actions",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "她{{blank}}听音乐，一边做饭。",
+      "prompt_translation": "Dia memasak sambil mendengar muzik.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "一边"
+      ],
+      "explanation_learning": "完整表达是：“她一边听音乐，一边做饭。”",
+      "explanation_translation": "Dia memasak sambil mendengar muzik.（空格对应的中文答案是“一边”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-comparison-degree-fill-01",
+      "source_lesson_id": "zh-i-comparison-degree",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "今天{{blank}}昨天暖和一些。",
+      "prompt_translation": "Hari ini sedikit lebih panas berbanding semalam.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "比"
+      ],
+      "explanation_learning": "完整表达是：“今天比昨天暖和一些。”",
+      "explanation_translation": "Hari ini sedikit lebih panas berbanding semalam.（空格对应的中文答案是“比”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-duration-frequency-fill-01",
+      "source_lesson_id": "zh-i-duration-frequency",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天练习{{blank}}小时。",
+      "prompt_translation": "Saya berlatih selama setengah jam setiap hari.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "半"
+      ],
+      "explanation_learning": "完整表达是：“我每天练习半小时。”",
+      "explanation_translation": "Saya berlatih selama setengah jam setiap hari.（空格对应的中文答案是“半”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-modal-particles-fill-01",
+      "source_lesson_id": "zh-i-modal-particles",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们现在出发{{blank}}。",
+      "prompt_translation": "Mari kita bertolak sekarang.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "吧"
+      ],
+      "explanation_learning": "完整表达是：“我们现在出发吧。”",
+      "explanation_translation": "Mari kita bertolak sekarang.（空格对应的中文答案是“吧”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-topic-comment-fill-01",
+      "source_lesson_id": "zh-i-topic-comment",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "这本书，我已经{{blank}}了。",
+      "prompt_translation": "Buku ini sudah saya habiskan baca.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "看完"
+      ],
+      "explanation_learning": "完整表达是：“这本书，我已经看完了。”",
+      "explanation_translation": "Buku ini sudah saya habiskan baca.（空格对应的中文答案是“看完”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-aspect-contrast-fill-01",
+      "source_lesson_id": "zh-i-aspect-contrast",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "他{{blank}}开会，还没有回来。",
+      "prompt_translation": "Dia sedang bermesyuarat dan masih belum pulang.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "正在"
+      ],
+      "explanation_learning": "完整表达是：“他正在开会，还没有回来。”",
+      "explanation_translation": "Dia sedang bermesyuarat dan masih belum pulang.（空格对应的中文答案是“正在”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-complement-potential-fill-01",
+      "source_lesson_id": "zh-i-complement-potential",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "这段录音我{{blank}}。",
+      "prompt_translation": "Saya dapat memahami rakaman ini.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "听得懂"
+      ],
+      "explanation_learning": "完整表达是：“这段录音我听得懂。”",
+      "explanation_translation": "Saya dapat memahami rakaman ini.（空格对应的中文答案是“听得懂”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-i-verbs-object-patterns-fill-01",
+      "source_lesson_id": "zh-i-verbs-object-patterns",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们需要{{blank}}。",
+      "prompt_translation": "Kita perlu membuat keputusan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "做决定"
+      ],
+      "explanation_learning": "完整表达是：“我们需要做决定。”",
+      "explanation_translation": "Kita perlu membuat keputusan.（空格对应的中文答案是“做决定”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-complex-sentences-fill-01",
+      "source_lesson_id": "zh-a-complex-sentences",
+      "learning_objective_id": "complex-sentences",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把这份报告{{blank}}桌上。",
+      "prompt_translation": "Sila letakkan laporan ini di atas meja.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "放在"
+      ],
+      "explanation_learning": "完整表达是：“请把这份报告放在桌上。”",
+      "explanation_translation": "Sila letakkan laporan ini di atas meja.（空格对应的中文答案是“放在”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-connectors-fill-01",
+      "source_lesson_id": "zh-a-connectors",
+      "learning_objective_id": "connectors-and-discourse",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "天气很冷，{{blank}}他还是出门了。",
+      "prompt_translation": "Cuaca sangat sejuk, namun dia tetap keluar.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "然而"
+      ],
+      "explanation_learning": "完整表达是：“天气很冷，然而他还是出门了。”",
+      "explanation_translation": "Cuaca sangat sejuk, namun dia tetap keluar.（空格对应的中文答案是“然而”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-idioms-proverbs-fill-01",
+      "source_lesson_id": "zh-a-idioms-proverbs",
+      "learning_objective_id": "idioms-and-proverbs",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "他已经完成了计划，不需要再{{blank}}。",
+      "prompt_translation": "Dia sudah menyiapkan rancangan itu; tidak perlu melakukan perkara yang berlebihan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "画蛇添足"
+      ],
+      "explanation_learning": "完整表达是：“他已经完成了计划，不需要再画蛇添足。”",
+      "explanation_translation": "Dia sudah menyiapkan rancangan itu; tidak perlu melakukan perkara yang berlebihan.（空格对应的中文答案是“画蛇添足”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-nuanced-vocabulary-fill-01",
+      "source_lesson_id": "zh-a-nuanced-vocabulary",
+      "learning_objective_id": "nuanced-vocabulary",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我等了很久，{{blank}}收到消息。",
+      "prompt_translation": "Saya menunggu lama dan akhirnya menerima berita.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "终于"
+      ],
+      "explanation_learning": "完整表达是：“我等了很久，终于收到消息。”",
+      "explanation_translation": "Saya menunggu lama dan akhirnya menerima berita.（空格对应的中文答案是“终于”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-natural-expression-literature-fill-01",
+      "source_lesson_id": "zh-a-natural-expression-literature",
+      "learning_objective_id": "natural-expression-and-literature",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "{{blank}}，可以礼貌地提出请求。",
+      "prompt_translation": "Ungkapan 麻烦你了 boleh digunakan untuk meminta bantuan dengan sopan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "麻烦你了"
+      ],
+      "explanation_learning": "完整表达是：“麻烦你了，可以礼貌地提出请求。”",
+      "explanation_translation": "Ungkapan 麻烦你了 boleh digunakan untuk meminta bantuan dengan sopan.（空格对应的中文答案是“麻烦你了”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-register-formal-informal-fill-01",
+      "source_lesson_id": "zh-a-register-formal-informal",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "在正式邮件中，我们通常使用{{blank}}的表达。",
+      "prompt_translation": "Dalam e-mel rasmi, kita biasanya menggunakan ungkapan yang lebih lengkap.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "较完整"
+      ],
+      "explanation_learning": "完整表达是：“在正式邮件中，我们通常使用较完整的表达。”",
+      "explanation_translation": "Dalam e-mel rasmi, kita biasanya menggunakan ungkapan yang lebih lengkap.（空格对应的中文答案是“较完整”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-polite-requests-fill-01",
+      "source_lesson_id": "zh-a-polite-requests",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "请问您是否{{blank}}明天回复？",
+      "prompt_translation": "Bolehkah saya bertanya sama ada anda lapang untuk membalas esok?",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "方便"
+      ],
+      "explanation_learning": "完整表达是：“请问您是否方便明天回复？”",
+      "explanation_translation": "Bolehkah saya bertanya sama ada anda lapang untuk membalas esok?（空格对应的中文答案是“方便”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-hedging-certainty-fill-01",
+      "source_lesson_id": "zh-a-hedging-certainty",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "目前的资料{{blank}}支持这个结论。",
+      "prompt_translation": "Maklumat yang ada pada masa ini nampaknya menyokong kesimpulan ini.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "似乎"
+      ],
+      "explanation_learning": "完整表达是：“目前的资料似乎支持这个结论。”",
+      "explanation_translation": "Maklumat yang ada pada masa ini nampaknya menyokong kesimpulan ini.（空格对应的中文答案是“似乎”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-argument-structure-fill-01",
+      "source_lesson_id": "zh-a-argument-structure",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "一个有说服力的论证需要清楚的{{blank}}。",
+      "prompt_translation": "Hujah yang meyakinkan memerlukan alasan yang jelas.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "理由"
+      ],
+      "explanation_learning": "完整表达是：“一个有说服力的论证需要清楚的理由。”",
+      "explanation_translation": "Hujah yang meyakinkan memerlukan alasan yang jelas.（空格对应的中文答案是“理由”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-evidence-sources-fill-01",
+      "source_lesson_id": "zh-a-evidence-sources",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "引用资料时，应说明{{blank}}和发布日期。",
+      "prompt_translation": "Apabila memetik bahan rujukan, nyatakan sumber dan tarikh penerbitannya.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "来源"
+      ],
+      "explanation_learning": "完整表达是：“引用资料时，应说明来源和发布日期。”",
+      "explanation_translation": "Apabila memetik bahan rujukan, nyatakan sumber dan tarikh penerbitannya.（空格对应的中文答案是“来源”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-media-literacy-fill-01",
+      "source_lesson_id": "zh-a-media-literacy",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "阅读新闻时，不要只根据{{blank}}判断内容。",
+      "prompt_translation": "Semasa membaca berita, jangan menilai kandungannya berdasarkan tajuk sahaja.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "标题"
+      ],
+      "explanation_learning": "完整表达是：“阅读新闻时，不要只根据标题判断内容。”",
+      "explanation_translation": "Semasa membaca berita, jangan menilai kandungannya berdasarkan tajuk sahaja.（空格对应的中文答案是“标题”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-idioms-context-fill-01",
+      "source_lesson_id": "zh-a-idioms-context",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "熟能生巧强调{{blank}}带来的熟练。",
+      "prompt_translation": "熟能生巧 menekankan kemahiran yang diperoleh melalui latihan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "练习"
+      ],
+      "explanation_learning": "完整表达是：“熟能生巧强调练习带来的熟练。”",
+      "explanation_translation": "熟能生巧 menekankan kemahiran yang diperoleh melalui latihan.（空格对应的中文答案是“练习”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-four-character-expressions-fill-01",
+      "source_lesson_id": "zh-a-four-character-expressions",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "他做事一向{{blank}}。",
+      "prompt_translation": "Dia sentiasa teliti dan bertanggungjawab dalam melakukan sesuatu.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "认真负责"
+      ],
+      "explanation_learning": "完整表达是：“他做事一向认真负责。”",
+      "explanation_translation": "Dia sentiasa teliti dan bertanggungjawab dalam melakukan sesuatu.（空格对应的中文答案是“认真负责”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-nuanced-synonyms-fill-01",
+      "source_lesson_id": "zh-a-nuanced-synonyms",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "这两个词意思相近，但{{blank}}并不完全一样。",
+      "prompt_translation": "Kedua-dua perkataan ini hampir sama maknanya, tetapi nadanya tidak sepenuhnya sama.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "语气"
+      ],
+      "explanation_learning": "完整表达是：“这两个词意思相近，但语气并不完全一样。”",
+      "explanation_translation": "Kedua-dua perkataan ini hampir sama maknanya, tetapi nadanya tidak sepenuhnya sama.（空格对应的中文答案是“语气”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-cohesion-reference-fill-01",
+      "source_lesson_id": "zh-a-cohesion-reference",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "因此，这项计划需要进一步{{blank}}。",
+      "prompt_translation": "Oleh itu, rancangan ini memerlukan perbincangan lanjut.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "讨论"
+      ],
+      "explanation_learning": "完整表达是：“因此，这项计划需要进一步讨论。”",
+      "explanation_translation": "Oleh itu, rancangan ini memerlukan perbincangan lanjut.（空格对应的中文答案是“讨论”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-reporting-views-fill-01",
+      "source_lesson_id": "zh-a-reporting-views",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "报告指出，参与者普遍{{blank}}这项建议。",
+      "prompt_translation": "Laporan itu menyatakan bahawa para peserta secara umum menyokong cadangan tersebut.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "支持"
+      ],
+      "explanation_learning": "完整表达是：“报告指出，参与者普遍支持这项建议。”",
+      "explanation_translation": "Laporan itu menyatakan bahawa para peserta secara umum menyokong cadangan tersebut.（空格对应的中文答案是“支持”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-formal-email-fill-01",
+      "source_lesson_id": "zh-a-formal-email",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "感谢您{{blank}}阅读这封邮件。",
+      "prompt_translation": "Terima kasih kerana meluangkan masa untuk membaca e-mel ini.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "抽空"
+      ],
+      "explanation_learning": "完整表达是：“感谢您抽空阅读这封邮件。”",
+      "explanation_translation": "Terima kasih kerana meluangkan masa untuk membaca e-mel ini.（空格对应的中文答案是“抽空”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-workplace-communication-fill-01",
+      "source_lesson_id": "zh-a-workplace-communication",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们先确认分工，再安排{{blank}}。",
+      "prompt_translation": "Kita sahkan pembahagian tugas dahulu, kemudian susun jadual.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "时间表"
+      ],
+      "explanation_learning": "完整表达是：“我们先确认分工，再安排时间表。”",
+      "explanation_translation": "Kita sahkan pembahagian tugas dahulu, kemudian susun jadual.（空格对应的中文答案是“时间表”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-academic-explanation-fill-01",
+      "source_lesson_id": "zh-a-academic-explanation",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "本文将讨论语言变化的三个主要{{blank}}。",
+      "prompt_translation": "Makalah ini akan membincangkan tiga faktor utama perubahan bahasa.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "因素"
+      ],
+      "explanation_learning": "完整表达是：“本文将讨论语言变化的三个主要因素。”",
+      "explanation_translation": "Makalah ini akan membincangkan tiga faktor utama perubahan bahasa.（空格对应的中文答案是“因素”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-editing-precision-fill-01",
+      "source_lesson_id": "zh-a-editing-precision",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "修改后，句子的意思更加{{blank}}。",
+      "prompt_translation": "Selepas disunting, maksud ayat itu menjadi lebih jelas.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "明确"
+      ],
+      "explanation_learning": "完整表达是：“修改后，句子的意思更加明确。”",
+      "explanation_translation": "Selepas disunting, maksud ayat itu menjadi lebih jelas.（空格对应的中文答案是“明确”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-practical-problem-solving-fill-01",
+      "source_lesson_id": "zh-a-practical-problem-solving",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们需要比较成本和实际{{blank}}。",
+      "prompt_translation": "Kita perlu membandingkan kos dengan kesan sebenar.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "效果"
+      ],
+      "explanation_learning": "完整表达是：“我们需要比较成本和实际效果。”",
+      "explanation_translation": "Kita perlu membandingkan kos dengan kesan sebenar.（空格对应的中文答案是“效果”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-cultural-context-fill-01",
+      "source_lesson_id": "zh-a-cultural-context",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "称呼方式会随着关系和{{blank}}而改变。",
+      "prompt_translation": "Cara panggilan berubah mengikut hubungan dan keadaan.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "场合"
+      ],
+      "explanation_learning": "完整表达是：“称呼方式会随着关系和场合而改变。”",
+      "explanation_translation": "Cara panggilan berubah mengikut hubungan dan keadaan.（空格对应的中文答案是“场合”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-integrated-reading-fill-01",
+      "source_lesson_id": "zh-a-integrated-reading",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "综合不同段落的信息，才能把握文章{{blank}}。",
+      "prompt_translation": "Menggabungkan maklumat daripada perenggan yang berbeza membantu kita memahami idea utama teks.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "主旨"
+      ],
+      "explanation_learning": "完整表达是：“综合不同段落的信息，才能把握文章主旨。”",
+      "explanation_translation": "Menggabungkan maklumat daripada perenggan yang berbeza membantu kita memahami idea utama teks.（空格对应的中文答案是“主旨”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    },
+    {
+      "question_id": "zh-ms-a-independent-expression-fill-01",
+      "source_lesson_id": "zh-a-independent-expression",
+      "learning_objective_id": "sentence-translation",
+      "question_type": "fill_blank",
+      "answer_mode": "text",
+      "answer_language_code": "zh",
+      "prompt_learning": "我赞成这个观点，因为它有充分的{{blank}}。",
+      "prompt_translation": "Saya bersetuju dengan pandangan ini kerana terdapat alasan yang kukuh untuk menyokongnya.",
+      "prompt_pinyin": null,
+      "blank_count": 1,
+      "accepted_answers": [
+        "依据"
+      ],
+      "explanation_learning": "完整表达是：“我赞成这个观点，因为它有充分的依据。”",
+      "explanation_translation": "Saya bersetuju dengan pandangan ini kerana terdapat alasan yang kukuh untuk menyokongnya.（空格对应的中文答案是“依据”。）",
+      "contentStatus": "approved",
+      "reviewBasis": "ai_assisted_owner_approved_for_live_review"
+    }
+  ]
+}
