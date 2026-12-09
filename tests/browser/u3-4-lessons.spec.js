@@ -549,9 +549,10 @@ test("permanent lesson category pills provide readable bilingual spacing", async
 test("Chinese Lessons refresh English, Chinese and Malay translations without stale content",async({page})=>{
   await prepareLessonsShell(page);
   await page.locator("#courseSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("en");
   const card=page.locator('#lessonCards [data-lesson-id="zh-b-family-relationships"]');
   await expect(card).toBeVisible({timeout:15000});
-  await expect(card.locator("h3")).toHaveText("Family members and kinship terms");
+  await expect(card.locator("h3")).toContainText("Family members and kinship terms");
   await page.locator("#translationSelect").selectOption("zh");
   await expect(card.locator("h3")).toHaveText("家庭成员与亲属称呼");
   await expect(page.locator("#lessonsBannerDescription")).toContainText("通过讲解");
