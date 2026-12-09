@@ -16,6 +16,10 @@ on:
       - "scripts/content/**"
       - "scripts/generate-content-chunks.mjs"
       - "tests/quiz/**"
+      - "tests/lessons/**"
+      - "tests/update-2-7-0/check-chinese-lessons.mjs"
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
       - "tests/build/**"
       - "tests/browser/u3-5-chinese-*.spec.js"
       - "data/chinese-lessons.js"
@@ -76,8 +80,10 @@ jobs:
         run: node --test tests/u35-phase6-linguistic-integrity.test.mjs
       - name: Validate Chinese Dictionary structure and pinyin families
         run: node --test tests/chinese-dictionary-u3-5.test.cjs
+      - name: Validate Chinese permanent lesson inventory
+        run: node tests/update-2-7-0/check-chinese-lessons.mjs
       - name: Run Malay lesson and Quiz translation coverage checks
-        run: node --test tests/malay-lesson-translation-coverage.test.mjs tests/malay-quiz-support-translation-coverage.test.mjs tests/quiz/chinese-malay-question-bank.test.mjs tests/quiz/chinese-selected-translation-language.test.mjs tests/quiz/chinese-phase4-bank.test.mjs tests/build/cloudflare-prunes-draft-content.test.mjs
+        run: node --test tests/malay-lesson-translation-coverage.test.mjs tests/malay-quiz-support-translation-coverage.test.mjs tests/quiz/chinese-malay-question-bank.test.mjs tests/quiz/chinese-selected-translation-language.test.mjs tests/quiz/chinese-phase4-bank.test.mjs tests/lessons/chinese-malay-practice-support.test.mjs tests/build/cloudflare-prunes-draft-content.test.mjs
       - name: Run focused Flashcard, EducationTile and daily activity tests
         run: |
           node --test tests/flashcards-chinese-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/daily-application-reader-hotfix.test.mjs
