@@ -9,6 +9,10 @@
 
 - [U3.5 Phase 2 dictionary enrichment continuation](2026-12-09-u3-5-phase2-dictionary-enrichment.md) — records the earlier Common Contexts and Related Words enrichment for 15 legacy characters; structured coverage remains 144 characters, 288 contexts and 432 related words. The owner subsequently requested 100+ characters per batch; the next entry records the 153-character implementation.
 
+## 2026-12-09
+
+- [U3.5 Phase 2 ninth Chinese tranche and structured detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche9.md) — 109 new characters, translated Common Contexts/Related Words, polyphonic reading mappings, lazy loading, provenance and final 20/20 Node + 25/25 Chromium verification.
+
 ## 2026-12-08
 
 - [U3.4 Phase 6 QA continuation and test-harness correction](2026-12-08-u3-4-phase6-qa-continuation.md) — fixes the startup-only modal-dismiss test harness, replaces the mismatched local-versus-Cloudflare performance test with identical local serving of the exact Phase 0 source and U3.4 candidate, and records current run #47956795594 as pending; Phase 6 remains in progress.
