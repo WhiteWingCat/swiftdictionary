@@ -56,6 +56,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Regenerate derived Malay support slices and verify committed output
+        run: |
+          node scripts/generate-content-chunks.mjs
+          git diff --exit-code -- data/languages/malay-learning-support-flashcards.js data/languages/malay-learning-support-lessons.js data/languages/malay-learning-support-quiz.js
       - name: Validate Chinese Quiz English bank
         run: node scripts/quiz/validate-chinese-question-bank.mjs
       - name: Validate Chinese Quiz Malay support bank
