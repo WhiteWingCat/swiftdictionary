@@ -1,8 +1,8 @@
-# U3.5 Phase 4 Malay support completion work — validation in progress
+# U3.5 Phase 4 Malay support completion work — final verification complete (database activation pending)
 
 **Date:** 2026-12-09  
 **Application branch:** `u3.5-phase4-chinese-quiz-malay`  
-**Latest application head:** `9fe446e99d312ea8a8ed0a7ac40e1359aa0e3a75`  
+**Latest application head:** `fea5bb7d1c2226b42ba6a7c9ea64364b2c3ee0a8`  
 **Base:** Phase 4 English-support candidate `de878a1ee1467d0dde94e3f0435ab2b3bb84eba4`
 
 ## Scope and owner intent
@@ -50,7 +50,7 @@ Complete the remaining U3.5 Phase 4 Malay-support supplement before beginning Ph
 ## Recovery point
 
 Application branch: `u3.5-phase4-chinese-quiz-malay`  
-Latest head at archive time: `9fe446e99d312ea8a8ed0a7ac40e1359aa0e3a75`  
+Latest verified head: `fea5bb7d1c2226b42ba6a7c9ea64364b2c3ee0a8`  
 Documentation branch: `docs/master-development-record`
 
 
@@ -63,3 +63,23 @@ Documentation branch: `docs/master-development-record`
 - Local pattern checks passed for representative sentence-option, contextual sentence-prompt and conjunction-prompt strings. This is not a substitute for the generated-pack validator.
 - Current run `#48269774342` had reached Python dependency installation; generation and all later validations remain pending. Do not claim completion or proceed to Phase 5 until this run and any generated-content follow-up run pass on the exact final head.
 - All release boundaries remain unchanged: draft-only content, no database import or migration application, no Staging/Production write, no main merge/deployment/preview, and no Phase 5 work.
+
+
+## Final verification — 2026-12-09
+
+**Status:** Phase 4 Malay support content/authoring and mocked browser acceptance complete. Database activation and authenticated database-backed session verification remain separate approval gates.
+
+- Final application head: `fea5bb7d1c2226b42ba6a7c9ea64364b2c3ee0a8`.
+- Generator/acceptance workflow [#48279483141](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48279483141) succeeded. The offline Quiz generator produced **440 new Malay translations** and a **585-question** zh-ms pack across 72 Chinese lessons. The Lesson practice generator and all content validators passed. The run committed the generated question pack, canonical support source and Lesson runtime slice.
+- Final exact-head verification [#48281775912](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48281775912) succeeded on `fea5bb7d1c2226b42ba6a7c9ea64364b2c3ee0a8`. It rebuilt all five language-specific Malay runtime slices, ran the validators, repeated both Node test suites and all **16 Chromium tests**, found the generated artifacts already current, and passed the post-commit `git diff --exit-code` idempotence check.
+- Quiz inventory: 585 questions = 348 knowledge + 237 Malay-to-Chinese translation questions; Beginner 187, Intermediate 193, Advanced 205. All 72 lesson IDs are covered.
+- Lesson body: 72/72 records contain Malay topic, title, summary and explanation. Lesson practice: 442 prompts and 1,768 answer-option translations across 72 lessons. Eight duplicate option sets in two intermediate lessons were corrected; post-override duplicate and basic Indonesian-only lexical checks pass.
+- Dictionary validation: 725 Chinese headwords and 825 senses in the base translation inventory; the separate U3.5 Phase 2 catalogue records 1,377 unique Chinese characters, 1,710 headwords, 322 structured detail records, 644 contexts, 966 related words and 1,610 Malay-inclusive detail translation rows.
+- Broader support validation passed for 224 legacy Lesson practice questions, 229 legacy Quiz support questions and 2,788 Flashcard entries. This legacy `quiz.zh` support map is distinct from the new 585-row zh-ms question bank.
+- Node tests: **14/14** focused Chinese Quiz/Lesson tests and **7/7** Dictionary/Lesson translation inventory tests passed; both suites passed again during post-commit verification. Chromium: **16/16** passed, including the Chinese Lesson Malay rendering check.
+- Cache revisions were advanced for lesson-body translations (`3.0.0-ms2`), Lesson/Quiz/Flashcard support slices (`3.2.0-p2`) and curated overrides (`3.0.0-ms6`).
+- The final workflow uses conditional offline generation: Argos is installed only when content/generator inputs change. The final exact-head verification skipped Python generation because inputs were unchanged, but revalidated the committed content and runtime chunks.
+- Content remains AI-assisted and owner-approved for live community review, not independently native-speaker certified.
+- No SQL import or Supabase migration was applied. No Staging/Production data or configuration was changed; no PR, main merge, preview or deployment occurred.
+- Authenticated database-backed session verification remains pending separate explicit Staging authorization. The legacy 60-vs-63 zh→ms fill-blank count discrepancy remains a separate database audit item, not part of the new 585-question bank.
+- Phase 5 has not started and remains on hold pending owner direction.
