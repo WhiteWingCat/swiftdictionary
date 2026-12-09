@@ -3,10 +3,10 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — **765 net new characters** (1,490 total) over the 725-character baseline. Structured detail enrichment covers **302 characters / 604 Common Contexts / 906 Related Words**. The eleventh tranche adds 110 unique headwords after checking the complete 1,380-character pre-batch inventory. Candidate `d86ac1bd38773d98e4695c95aa0de9febff47117` passed syntax, 23/23 Node tests and 27/27 focused Chromium browser tests (35.4 seconds). The historical Chinese grid test's ten-page cap was extended to 20 after the expanded catalogue exceeded the old traversal limit. A stale Workers Builds check for the retired testing project is not a Pages release gate.  
-**Implementation status:** Phase 2 Dictionary work in progress  
+**Phase 2 status:** COMPLETE — **985 net new unique characters** (1,710 total) over the 725-character baseline. Structured detail coverage is **322 characters / 644 Common Contexts / 966 Related Words**. Final thirteenth tranche adds 110 catalogue-audited characters and enriches ten with contexts/related words. Final candidate `318a89066c5e9137e7eef9a36500c77f75239a73` passed syntax, **27/27 Node tests** and **29/29 focused Chromium browser tests** (32.1 seconds) in workflow [#48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282). The Phase 2 Dictionary exit gate is satisfied.  
+**Implementation status:** Phase 2 Dictionary expansion complete  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Continue 100+ net-new characters per batch, auditing candidates against the complete 1,490-character inventory before authoring. Continue structured Common Contexts and Related Words coverage, then complete source/licensing, translation, performance and responsive verification. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Phase 3 — Chinese Lessons expansion. Phase 3 has not yet been initiated. Keep Phases 6–8 linguistic review, cross-feature translation/performance/responsive/privacy verification and Staging/release authorization as later gates. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
@@ -108,7 +108,7 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Preserve character grid sizing, pinyin placement, stroke-order functionality, free unlimited search and the U3.4 Dictionary gradient/panel/control visual system.
 - Add focused tests for search, detail rendering, context links, related-word relevance, pinyin-family membership, tone grouping and navigation.
 
-**Exit gate:** the complete Dictionary scope passes static/content checks and focused rendered-browser tests across representative characters, readings and supported translation languages.
+**Exit gate: PASSED — 2026-12-09.** The complete Dictionary scope passed static/content checks, **27/27 Node tests** and **29/29 focused Chromium tests** across representative characters, readings, search/detail navigation and translation languages. Evidence: [workflow #48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282), final head `318a89066c5e9137e7eef9a36500c77f75239a73`.
 
 ### Phase 3 — Chinese Lessons expansion
 
@@ -192,7 +192,7 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ## 7. Current authorization boundary
 
-The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiated Phase 2 Dictionary implementation. AI-assisted linguistic content is owner-approved for live community review; this is not a claim of independent human/native-speaker verification. Provenance and correction history remain recorded. Phase 0 and Phase 1 are complete. Phase 2 is IN PROGRESS on u3.5-phase2-dictionary. No Supabase migration, schema/RLS/RPC change, Production/Staging data write, main merge or Production deployment is authorized by this phase-progress record.
+The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiated Phase 2 Dictionary implementation. AI-assisted linguistic content is owner-approved for live community review; this is not a claim of independent human/native-speaker verification. Provenance and correction history remain recorded. Phase 0 and Phase 1 are complete. Phase 2 is COMPLETE on `u3.5-phase2-dictionary` at `318a89066c5e9137e7eef9a36500c77f75239a73`. Phase 3 — Chinese Lessons expansion — is next and has not yet been initiated. No Supabase migration, schema/RLS/RPC change, Production/Staging data write, main merge or Production deployment is authorized by this phase-progress record.
 
 
 ## 2026-12-09 — 153-character batch implementation
@@ -213,3 +213,10 @@ The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiat
 - Focused workflow #48236990803 passed 17/17 Node tests and 25/25 Chromium tests. Workflow #48237159600 passed 17/17 Node and 25/25 Chromium tests on the latest branch head.
 - The eighth tranche uses original AI-assisted drafts approved for live community review; it is not independently human/native-speaker certified or individually line-verified against CC-CEDICT/Unihan.
 - No Supabase write/migration, Staging preview/data change, main merge or Production deployment occurred.
+
+
+## 2026-12-09 — Phase 2 final Dictionary tranche closeout
+
+- Final 110-character tranche added 110 catalogue-audited unique entries. Catalogue: **1,710 unique characters**, including **985 net U3.5 additions**. Structured detail coverage: **322 characters / 644 Common Contexts / 966 Related Words**.
+- Final focused workflow [#48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282) passed syntax, **27/27 Node tests** and **29/29 Chromium tests** (32.1 seconds) on `318a89066c5e9137e7eef9a36500c77f75239a73`.
+- **Phase 2 COMPLETE.** Phase 3 — Chinese Lessons expansion — is next, not yet initiated. See the [final Phase 2 archive](conversation-archive/2026-12-09-u3-5-phase2-chinese-tranche13-final.md).
