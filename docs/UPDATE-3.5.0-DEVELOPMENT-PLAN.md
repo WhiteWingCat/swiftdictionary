@@ -178,6 +178,7 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 ## Phase 6 — Automated content, duplicate and licensing QA
 
 - Run automated structural and schema checks across the consolidated 1,710-entry Chinese Dictionary, 72 Chinese Lessons, 585 zh→en and 585 zh→ms Quiz questions, 1,483 Flashcards and 180 EducationTile questions.
+- Exact-head Phase 6 workflow [#48306346835](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48306346835) passed at `e3a00cc69faca4b6d4819d6bc4b19d29ce7ddff9`: 102 Node tests, 37 Chromium browser tests, content validators and syntax checks. Phase 6 remains open for Argos model/corpus licensing and attribution resolution.
 - Check for duplicate prompts, duplicate answer options, repeated question IDs, mismatched answer keys, missing support-language fields, malformed Pinyin, wrong-language fields, and content assigned to the wrong feature.
 - Verify that generated Malay runtime slices exactly match their source and that unreviewed examples remain excluded from Malay Sentence Recall.
 - Verify the licensing and provenance of the Argos Translate models and upstream corpora used to generate Malay support content. Record any unresolved package or corpus licence/attribution issue explicitly; do not mark it verified without evidence.
