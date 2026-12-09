@@ -1,0 +1,60 @@
+name: U3.5 Phase 5 Flashcards and EducationTile Content
+
+on:
+  push:
+    branches:
+      - u3.5-phase5-flashcards-educationtile
+    paths:
+      - "content/flashcards/**"
+      - "content/educationtile/phase5/**"
+      - "data/chinese-flashcards.js"
+      - "scripts/flashcards/**"
+      - "scripts/educationtile/**"
+      - "tests/flashcards-chinese-mode-coverage.test.mjs"
+      - "tests/educationtile-content-validator.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
+      - ".github/workflows/u3-5-phase5-content-validation.yml"
+  pull_request:
+    paths:
+      - "content/flashcards/**"
+      - "content/educationtile/phase5/**"
+      - "data/chinese-flashcards.js"
+      - "scripts/flashcards/**"
+      - "scripts/educationtile/**"
+      - "tests/flashcards-chinese-mode-coverage.test.mjs"
+      - "tests/educationtile-content-validator.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
+      - ".github/workflows/u3-5-phase5-content-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-phase5-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Chinese Flashcard source and generated runtime
+        run: node scripts/flashcards/validate-chinese-card-bank.mjs
+      - name: Test Chinese Flashcard mode coverage
+        run: node --test tests/flashcards-chinese-mode-coverage.test.mjs
+      - name: Test Flashcard Malay support regression
+        run: node --test tests/flashcard-malay-support-coverage.test.mjs
+      - name: Test EducationTile validator regression
+        run: node --test tests/educationtile-content-validator.test.mjs
+      - name: Validate existing EducationTile draft packs
+        run: |
+          for pack in content/educationtile/*.draft.json; do
+            node scripts/educationtile/validate-content.mjs "$pack"
+          done
+      - name: Validate Phase 5 expansion packs
+        run: |
+          for pack in content/educationtile/phase5/*.draft.json; do
+            node scripts/educationtile/validate-content.mjs "$pack"
+          done
+      - name: Audit Phase 5 expansion inventory
+        run: node scripts/educationtile/report-phase5-expansion.mjs
