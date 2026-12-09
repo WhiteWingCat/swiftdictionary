@@ -35,7 +35,9 @@ test("all three Phase 5 packs pass their focused validator",()=>{
  for(const lang of langs)execFileSync(process.execPath,["scripts/educationtile/validate-phase5-expansion.mjs",dir+"/zh-"+lang+".draft.json"],{stdio:"pipe"});
 });
 test("Phase 5 inventory report links same-language adaptations and computes 300-question target",()=>{
- const output=execFileSync(process.execPath,["scripts/educationtile/report-phase5-expansion.mjs"],{encoding:"utf8"});
- assert.match(output,/"planned_questions_per_pair_after_additive_import": 300/);
- assert.match(output,/"same_language_adaptations_linked_to_originals": 60/);
+ const output=JSON.parse(execFileSync(process.execPath,["scripts/educationtile/report-phase5-expansion.mjs"],{encoding:"utf8"}));
+ assert.equal(output.planned_questions_per_pair_after_additive_import,300);
+ assert.equal(output.same_language_adaptations_linked_to_originals,60);
+ assert.deepEqual(output.shared_reused_source_ids,[]);
+ assert.deepEqual(output.base_pack_reused_source_overlap,{"zh-en":[],"zh-ms":[]});
 });
