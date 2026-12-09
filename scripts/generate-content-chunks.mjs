@@ -2,8 +2,10 @@
 /* Generate runtime-sized language slices from the canonical Malay translation sources.
  * Run after editing either source file; generated slices are committed with the source.
  */
-const fs = require("node:fs");
-const path = require("node:path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const root = path.resolve(__dirname, "..");
 const languagesDir = path.join(root, "data", "languages");
@@ -50,4 +52,4 @@ for (const feature of ["lessons", "quiz", "flashcards"]) {
   write(`malay-learning-support-${feature}.js`, contents);
 }
 
-process.stdout.write("Generated five language-specific Malay runtime slices.\\n");
+process.stdout.write("Generated five language-specific Malay runtime slices.\n");
