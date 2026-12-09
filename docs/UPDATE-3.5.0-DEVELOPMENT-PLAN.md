@@ -232,3 +232,14 @@ The owner approved the U3.5 plan and authorized Phase 1, then explicitly initiat
 - Final 110-character tranche added 110 catalogue-audited unique entries. Catalogue: **1,710 unique characters**, including **985 net U3.5 additions**. Structured detail coverage: **322 characters / 644 Common Contexts / 966 Related Words**.
 - Final focused workflow [#48248793282](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48248793282) passed syntax, **27/27 Node tests** and **29/29 Chromium tests** (32.1 seconds) on `318a89066c5e9137e7eef9a36500c77f75239a73`.
 - **Phase 2 COMPLETE.** Phase 3 — Chinese Lessons expansion — is next, not yet initiated. See the [final Phase 2 archive](conversation-archive/2026-12-09-u3-5-phase2-chinese-tranche13-final.md).
+
+
+## 2026-12-09 — Phase 4 Malay-support clarification and 72-lesson zh→ms supplement
+
+- Reconciled the owner clarification: this is Malay support within the Chinese course (zh→ms), not Chinese translation in the Malay course and not Malay→Chinese answer content.
+- Added 72 zh→ms fill-blank draft questions, one for each Chinese lesson, balanced 24/24/24. Chinese remains the answer language; Malay is the translated prompt/explanation language. The pack uses the established fill-blank contract and owner-approved AI-assisted live-review metadata.
+- The new pack is separate from the existing 60 legacy zh→ms rows. The previous 60-vs-63 aggregate discrepancy remains unresolved.
+- The new validator, tests and GitHub Actions workflow are committed, but CI has not yet reported a run. No SQL import or Supabase write occurred.
+- **Phase 4 Malay support remains IN PROGRESS:** the 72-item pack does not yet mirror all 585 zh-en questions into Malay. The 55 new Chinese Lessons' embedded practice-question prompts/options also remain untranslated to Malay. Do not start Phase 5 until these content gaps and the release gates are addressed.
+- The Phase 2 Dictionary and all 72 Chinese lesson-body topic/title/summary/explanation translations do include Malaysian Malay. Embedded practice-question translation is a distinct outstanding Lessons gap.
+- Detailed session archive: [U3.5 Phase 4B Chinese-course Malay Quiz support](conversation-archive/2026-12-09-u3-5-phase4b-chinese-quiz-malay-support.md).
