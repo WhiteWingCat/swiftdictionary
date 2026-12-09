@@ -31,7 +31,7 @@
 - [U3.0 Phase 2 Malay Dictionary batch 04](2026-11-26-update-3-0-phase-2-dictionary-batch-04.md) — records 54 additional unique Malaysian Standard Malay headwords, 177 total headwords/199 senses/398 support-translation drafts, CI alias-collision corrections and final 39/39 architecture/content test success; Malay remains inactive and human review is pending.
 # SwiftDictionary conversation archive
 
-- [U3.5 Phase 3 translation-quality hardening and focused CI (2026-12-09)](2026-12-09-u3-5-phase3-translation-quality-and-ci.md) — replaces 55 generic Malay translation summaries/explanations, adds validator guards and a dedicated Chinese Lessons CI/browser workflow; records source validation and pending workflow evidence.
+- [U3.5 Phase 3 translation-quality hardening and focused CI (2026-12-09)](2026-12-09-u3-5-phase3-translation-quality-and-ci.md) — replaces 55 generic Malay translation summaries/explanations, adds validator guards and a dedicated Chinese Lessons CI/browser workflow; final run #48253881607 passes syntax, Node and 12/12 browser tests, closing Phase 3.
 
 - [U3.1 multilingual typing answer-length and review corrections (2026-11-29)](2026-11-29-u3-1-multilingual-typing-answer-length-and-review-corrections.md) — corrects complete Chinese Lesson/Quiz answers, adds submitted-vs-expected Quiz review, save confirmation, Isabella example naming, staging migration verification and Phase 6 regression recovery steps.
 
