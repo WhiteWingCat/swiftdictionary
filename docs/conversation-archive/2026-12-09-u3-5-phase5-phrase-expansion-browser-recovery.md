@@ -5,7 +5,7 @@ Date: 2026-12-09
 ## Current state
 
 - Application branch: `u3.5-phase5-flashcards-educationtile`.
-- Current head: `a8fcd17e76545b3de7b18d8b73c149ecbe2703c4` (65 commits ahead of `main`, 0 behind).
+- Current head: `aae696db0a5763b4a6c7173368796b7f7ac82c36` (67 commits ahead of `main`, 0 behind).
 - Phase 4 is complete. Phase 5 remains in progress because the exact-head browser gate has not passed.
 - No Staging or Production database writes, content imports/promotions, Staging preview, PR, main merge or deployment occurred.
 
@@ -50,10 +50,12 @@ All rows remain `status: draft` / `review.status: pending`. The same-language pa
 
 ## Verification and browser failures
 
+- Added a focused regression in `tests/flashcard-malay-support-coverage.test.mjs` for the 36 new Chinese phrases: every phrase must have a Malay definition and example, while its machine-assisted example remains `exampleMsReviewed: false` and `reviewStatus: pending`. A direct read-only data check confirmed all 36 rows satisfy this gate. No exact-head GitHub Actions run is visible after this test/workflow update.
+
 - Current-head read-only structural audit: **Passed** for card counts, unique IDs/terms, Pinyin/provenance, Definition/Chinese Translation cue safety and uniqueness, Sentence target/blank uniqueness, source/runtime selected-field synchronization, all three EducationTile pack counts/type/difficulty/source-mix rules and draft/review states. This is not automated CI or human linguistic review.
 - Workflow [#48292806025](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48292806025) content job: **Passed** on the earlier 1,447-card state (519 characters, 904 vocabulary, 24 phrases; mode coverage 1,447 / 165 / 1,415 / 191 / 661). It predates the 36-phrase expansion and is not exact-head content CI.
 - Same workflow browser job: Games/EducationTile **13/13 Passed**. Flashcards browser suite **47 Passed, 2 Failed**. Failures: (1) Dictionary filter panel test timed out; (2) Lessons/Quiz banner test expected obsolete `#quizRefresh`. These are unrelated legacy checks, not Phase 5 Games/Flashcards defects. The previous `--grep-invert` command did not filter them out.
-- Corrected the workflow to use a negative-lookahead title filter in commit `a8fcd17e76545b3de7b18d8b73c149ecbe2703c4`. No workflow run after this correction is currently visible. Exact-head browser verification is therefore **Pending**, not passed. The exact-head content workflow is also pending because the 1,483-card phrase batch was added after the previous green run.
+- Corrected the workflow to use a negative-lookahead title filter in commit `aae696db0a5763b4a6c7173368796b7f7ac82c36`. No workflow run after this correction is currently visible. Exact-head browser verification is therefore **Pending**, not passed. The exact-head content workflow is also pending because the 1,483-card phrase batch was added after the previous green run.
 
 ## Legal, privacy and release boundary
 
@@ -63,6 +65,6 @@ No Staging write/import/approval, Production write, preview, PR, merge or deploy
 
 ## Recovery point and next action
 
-- App branch: `u3.5-phase5-flashcards-educationtile`, head `a8fcd17e76545b3de7b18d8b73c149ecbe2703c4`.
+- App branch: `u3.5-phase5-flashcards-educationtile`, head `aae696db0a5763b4a6c7173368796b7f7ac82c36`.
 - Docs branch: `docs/master-development-record`.
 - Next action: obtain exact-head focused content and Chromium Games/Flashcards passes using the corrected workflow; then close Phase 5 only if all Phase 5 acceptance checks pass.
