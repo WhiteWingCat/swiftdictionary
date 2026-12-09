@@ -42,6 +42,7 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   await expect(firstLesson).toBeVisible({timeout:15000});
   await expect(firstLesson).toBeEnabled();
   await firstLesson.click();
+  await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
   await expect(detail).toBeVisible();
   await expect(detail).toHaveAttribute("aria-labelledby","lessonDetailHeading");
