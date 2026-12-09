@@ -5811,9 +5811,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“父母”的拼音是什么？",
+      "prompt_learning": "在“家庭与关系”主题中，“父母”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Family and relationships topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -5854,9 +5854,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“哥哥”应该怎样标注拼音？",
+      "prompt_learning": "在“家庭与关系”这一课里，“哥哥”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Family and relationships topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -5897,9 +5897,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“妹妹”的正确拼音是哪一个？",
+      "prompt_learning": "关于“家庭与关系”，“妹妹”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Family and relationships topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -5940,9 +5940,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“孩子”读作哪一个音节组合？",
+      "prompt_learning": "学习“家庭与关系”时，“孩子”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Family and relationships topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6026,7 +6026,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 父母?",
+      "prompt_learning": "In the context of Family and relationships, which Chinese sentence means: “In what situation would you use 父母?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -6069,9 +6069,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“起床”的拼音是什么？",
+      "prompt_learning": "在“日常作息”主题中，“起床”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Daily routines topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6112,9 +6112,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“刷牙”应该怎样标注拼音？",
+      "prompt_learning": "在“日常作息”这一课里，“刷牙”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Daily routines topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6155,9 +6155,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“吃早饭”的正确拼音是哪一个？",
+      "prompt_learning": "关于“日常作息”，“吃早饭”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Daily routines topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6198,9 +6198,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“睡觉”读作哪一个音节组合？",
+      "prompt_learning": "学习“日常作息”时，“睡觉”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Daily routines topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6284,7 +6284,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 起床?",
+      "prompt_learning": "In the context of Daily routines, which Chinese sentence means: “In what situation would you use 起床?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -6327,9 +6327,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“米饭”的拼音是什么？",
+      "prompt_learning": "在“食物与用餐”主题中，“米饭”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Food and meals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6370,9 +6370,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“面条”应该怎样标注拼音？",
+      "prompt_learning": "在“食物与用餐”这一课里，“面条”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Food and meals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6413,9 +6413,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“蔬菜”的正确拼音是哪一个？",
+      "prompt_learning": "关于“食物与用餐”，“蔬菜”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Food and meals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6456,9 +6456,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“饮料”读作哪一个音节组合？",
+      "prompt_learning": "学习“食物与用餐”时，“饮料”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Food and meals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6542,7 +6542,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 米饭?",
+      "prompt_learning": "In the context of Food and meals, which Chinese sentence means: “In what situation would you use 米饭?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -6585,9 +6585,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“便宜”的拼音是什么？",
+      "prompt_learning": "在“购物与价格”主题中，“便宜”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Shopping and prices topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6628,9 +6628,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“贵”应该怎样标注拼音？",
+      "prompt_learning": "在“购物与价格”这一课里，“贵”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Shopping and prices topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6671,9 +6671,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“现金”的正确拼音是哪一个？",
+      "prompt_learning": "关于“购物与价格”，“现金”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Shopping and prices topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6714,9 +6714,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“打折”读作哪一个音节组合？",
+      "prompt_learning": "学习“购物与价格”时，“打折”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Shopping and prices topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6800,7 +6800,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 便宜?",
+      "prompt_learning": "In the context of Shopping and prices, which Chinese sentence means: “In what situation would you use 便宜?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -6843,9 +6843,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“衬衫”的拼音是什么？",
+      "prompt_learning": "在“衣服与颜色”主题中，“衬衫”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Clothing and colours topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6886,9 +6886,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“裤子”应该怎样标注拼音？",
+      "prompt_learning": "在“衣服与颜色”这一课里，“裤子”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Clothing and colours topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6929,9 +6929,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“鞋子”的正确拼音是哪一个？",
+      "prompt_learning": "关于“衣服与颜色”，“鞋子”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Clothing and colours topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -6972,9 +6972,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“颜色”读作哪一个音节组合？",
+      "prompt_learning": "学习“衣服与颜色”时，“颜色”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Clothing and colours topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7058,7 +7058,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 衬衫?",
+      "prompt_learning": "In the context of Clothing and colours, which Chinese sentence means: “In what situation would you use 衬衫?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -7101,9 +7101,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“公共汽车”的拼音是什么？",
+      "prompt_learning": "在“交通出行”主题中，“公共汽车”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Transport and travel topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7144,9 +7144,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“地铁”应该怎样标注拼音？",
+      "prompt_learning": "在“交通出行”这一课里，“地铁”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Transport and travel topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7187,9 +7187,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“火车”的正确拼音是哪一个？",
+      "prompt_learning": "关于“交通出行”，“火车”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Transport and travel topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7230,9 +7230,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“机场”读作哪一个音节组合？",
+      "prompt_learning": "学习“交通出行”时，“机场”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Transport and travel topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7316,7 +7316,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 公共汽车?",
+      "prompt_learning": "In the context of Transport and travel, which Chinese sentence means: “In what situation would you use 公共汽车?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -7359,9 +7359,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“晴天”的拼音是什么？",
+      "prompt_learning": "在“天气与季节”主题中，“晴天”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Weather and seasons topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7402,9 +7402,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“下雨”应该怎样标注拼音？",
+      "prompt_learning": "在“天气与季节”这一课里，“下雨”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Weather and seasons topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7445,9 +7445,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“刮风”的正确拼音是哪一个？",
+      "prompt_learning": "关于“天气与季节”，“刮风”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Weather and seasons topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7488,9 +7488,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“凉快”读作哪一个音节组合？",
+      "prompt_learning": "学习“天气与季节”时，“凉快”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Weather and seasons topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7574,7 +7574,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 晴天?",
+      "prompt_learning": "In the context of Weather and seasons, which Chinese sentence means: “In what situation would you use 晴天?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -7617,9 +7617,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“今天”的拼音是什么？",
+      "prompt_learning": "在“日历与约会”主题中，“今天”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Calendar and appointments topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7660,9 +7660,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“明天”应该怎样标注拼音？",
+      "prompt_learning": "在“日历与约会”这一课里，“明天”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Calendar and appointments topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7703,9 +7703,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“星期”的正确拼音是哪一个？",
+      "prompt_learning": "关于“日历与约会”，“星期”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Calendar and appointments topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7746,9 +7746,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“周末”读作哪一个音节组合？",
+      "prompt_learning": "学习“日历与约会”时，“周末”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Calendar and appointments topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7832,7 +7832,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 今天?",
+      "prompt_learning": "In the context of Calendar and appointments, which Chinese sentence means: “In what situation would you use 今天?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -7875,9 +7875,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“老师”的拼音是什么？",
+      "prompt_learning": "在“学校与学习”主题中，“老师”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the School and study topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7918,9 +7918,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“学生”应该怎样标注拼音？",
+      "prompt_learning": "在“学校与学习”这一课里，“学生”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the School and study topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -7961,9 +7961,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“作业”的正确拼音是哪一个？",
+      "prompt_learning": "关于“学校与学习”，“作业”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the School and study topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8004,9 +8004,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“图书馆”读作哪一个音节组合？",
+      "prompt_learning": "学习“学校与学习”时，“图书馆”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the School and study topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8090,7 +8090,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 老师?",
+      "prompt_learning": "In the context of School and study, which Chinese sentence means: “In what situation would you use 老师?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -8133,9 +8133,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“客厅”的拼音是什么？",
+      "prompt_learning": "在“家与房间”主题中，“客厅”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Home and rooms topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8176,9 +8176,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“卧室”应该怎样标注拼音？",
+      "prompt_learning": "在“家与房间”这一课里，“卧室”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Home and rooms topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8219,9 +8219,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“厨房”的正确拼音是哪一个？",
+      "prompt_learning": "关于“家与房间”，“厨房”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Home and rooms topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8262,9 +8262,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“浴室”读作哪一个音节组合？",
+      "prompt_learning": "学习“家与房间”时，“浴室”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Home and rooms topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8348,7 +8348,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 客厅?",
+      "prompt_learning": "In the context of Home and rooms, which Chinese sentence means: “In what situation would you use 客厅?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -8391,9 +8391,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“音乐”的拼音是什么？",
+      "prompt_learning": "在“爱好与休闲”主题中，“音乐”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Hobbies and free time topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8434,9 +8434,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“运动”应该怎样标注拼音？",
+      "prompt_learning": "在“爱好与休闲”这一课里，“运动”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Hobbies and free time topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8477,9 +8477,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“画画”的正确拼音是哪一个？",
+      "prompt_learning": "关于“爱好与休闲”，“画画”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Hobbies and free time topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8520,9 +8520,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“旅行”读作哪一个音节组合？",
+      "prompt_learning": "学习“爱好与休闲”时，“旅行”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Hobbies and free time topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8606,7 +8606,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 音乐?",
+      "prompt_learning": "In the context of Hobbies and free time, which Chinese sentence means: “In what situation would you use 音乐?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -8649,9 +8649,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“头”的拼音是什么？",
+      "prompt_learning": "在“身体与健康”主题中，“头”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Body and health topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8692,9 +8692,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“眼睛”应该怎样标注拼音？",
+      "prompt_learning": "在“身体与健康”这一课里，“眼睛”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Body and health topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8735,9 +8735,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“肚子”的正确拼音是哪一个？",
+      "prompt_learning": "关于“身体与健康”，“肚子”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Body and health topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8778,9 +8778,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“休息”读作哪一个音节组合？",
+      "prompt_learning": "学习“身体与健康”时，“休息”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Body and health topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8864,7 +8864,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 头?",
+      "prompt_learning": "In the context of Body and health, which Chinese sentence means: “In what situation would you use 头?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -8907,9 +8907,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“左边”的拼音是什么？",
+      "prompt_learning": "在“方向与位置”主题中，“左边”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directions and location topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8950,9 +8950,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“右边”应该怎样标注拼音？",
+      "prompt_learning": "在“方向与位置”这一课里，“右边”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directions and location topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -8993,9 +8993,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“前面”的正确拼音是哪一个？",
+      "prompt_learning": "关于“方向与位置”，“前面”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directions and location topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9036,9 +9036,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“对面”读作哪一个音节组合？",
+      "prompt_learning": "学习“方向与位置”时，“对面”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directions and location topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9122,7 +9122,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 左边?",
+      "prompt_learning": "In the context of Directions and location, which Chinese sentence means: “In what situation would you use 左边?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -9165,9 +9165,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“请”的拼音是什么？",
+      "prompt_learning": "在“请求与寻求帮助”主题中，“请”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Requests and asking for help topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9208,9 +9208,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“帮忙”应该怎样标注拼音？",
+      "prompt_learning": "在“请求与寻求帮助”这一课里，“帮忙”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Requests and asking for help topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9251,9 +9251,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“可以”的正确拼音是哪一个？",
+      "prompt_learning": "关于“请求与寻求帮助”，“可以”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Requests and asking for help topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9294,9 +9294,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“没关系”读作哪一个音节组合？",
+      "prompt_learning": "学习“请求与寻求帮助”时，“没关系”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Requests and asking for help topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9380,7 +9380,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 请?",
+      "prompt_learning": "In the context of Requests and asking for help, which Chinese sentence means: “In what situation would you use 请?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -9423,9 +9423,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“高”的拼音是什么？",
+      "prompt_learning": "在“描述人物”主题中，“高”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Describing people topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9466,9 +9466,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“矮”应该怎样标注拼音？",
+      "prompt_learning": "在“描述人物”这一课里，“矮”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Describing people topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9509,9 +9509,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“友好”的正确拼音是哪一个？",
+      "prompt_learning": "关于“描述人物”，“友好”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Describing people topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9552,9 +9552,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“认真”读作哪一个音节组合？",
+      "prompt_learning": "学习“描述人物”时，“认真”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Describing people topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9638,7 +9638,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 高?",
+      "prompt_learning": "In the context of Describing people, which Chinese sentence means: “In what situation would you use 高?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -9681,9 +9681,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“银行”的拼音是什么？",
+      "prompt_learning": "在“城镇里的常见地点”主题中，“银行”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Places around town topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9724,9 +9724,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“药店”应该怎样标注拼音？",
+      "prompt_learning": "在“城镇里的常见地点”这一课里，“药店”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Places around town topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9767,9 +9767,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“超市”的正确拼音是哪一个？",
+      "prompt_learning": "关于“城镇里的常见地点”，“超市”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Places around town topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9810,9 +9810,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“邮局”读作哪一个音节组合？",
+      "prompt_learning": "学习“城镇里的常见地点”时，“邮局”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Places around town topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9896,7 +9896,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 银行?",
+      "prompt_learning": "In the context of Places around town, which Chinese sentence means: “In what situation would you use 银行?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -9939,9 +9939,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“电话”的拼音是什么？",
+      "prompt_learning": "在“电话与数字沟通”主题中，“电话”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Phone and digital communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -9982,9 +9982,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“消息”应该怎样标注拼音？",
+      "prompt_learning": "在“电话与数字沟通”这一课里，“消息”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Phone and digital communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10025,9 +10025,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“号码”的正确拼音是哪一个？",
+      "prompt_learning": "关于“电话与数字沟通”，“号码”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Phone and digital communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10068,9 +10068,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“回复”读作哪一个音节组合？",
+      "prompt_learning": "学习“电话与数字沟通”时，“回复”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Phone and digital communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10154,7 +10154,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 电话?",
+      "prompt_learning": "In the context of Phone and digital communication, which Chinese sentence means: “In what situation would you use 电话?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -10197,9 +10197,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“本”的拼音是什么？",
+      "prompt_learning": "在“日常物品的量词”主题中，“本”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Measure words for everyday objects topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10240,9 +10240,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“张”应该怎样标注拼音？",
+      "prompt_learning": "在“日常物品的量词”这一课里，“张”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Measure words for everyday objects topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10283,9 +10283,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“把”的正确拼音是哪一个？",
+      "prompt_learning": "关于“日常物品的量词”，“把”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Measure words for everyday objects topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10326,9 +10326,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“条”读作哪一个音节组合？",
+      "prompt_learning": "学习“日常物品的量词”时，“条”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Measure words for everyday objects topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10412,7 +10412,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 本?",
+      "prompt_learning": "In the context of Measure words for everyday objects, which Chinese sentence means: “In what situation would you use 本?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -10455,9 +10455,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“进来”的拼音是什么？",
+      "prompt_learning": "在“趋向补语”主题中，“进来”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directional complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10498,9 +10498,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“出去”应该怎样标注拼音？",
+      "prompt_learning": "在“趋向补语”这一课里，“出去”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directional complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10541,9 +10541,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“上来”的正确拼音是哪一个？",
+      "prompt_learning": "关于“趋向补语”，“上来”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directional complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10584,9 +10584,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“回去”读作哪一个音节组合？",
+      "prompt_learning": "学习“趋向补语”时，“回去”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Directional complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10670,7 +10670,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 进来?",
+      "prompt_learning": "In the context of Directional complements, which Chinese sentence means: “In what situation would you use 进来?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -10713,9 +10713,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“听懂”的拼音是什么？",
+      "prompt_learning": "在“结果补语”主题中，“听懂”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Result complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10756,9 +10756,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“看见”应该怎样标注拼音？",
+      "prompt_learning": "在“结果补语”这一课里，“看见”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Result complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10799,9 +10799,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“做好”的正确拼音是哪一个？",
+      "prompt_learning": "关于“结果补语”，“做好”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Result complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10842,9 +10842,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“找到”读作哪一个音节组合？",
+      "prompt_learning": "学习“结果补语”时，“找到”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Result complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -10928,7 +10928,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 听懂?",
+      "prompt_learning": "In the context of Result complements, which Chinese sentence means: “In what situation would you use 听懂?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -10971,9 +10971,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“去过”的拼音是什么？",
+      "prompt_learning": "在“用过表达经历”主题中，“去过”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Past experiences with the guo marker topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11014,9 +11014,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“吃过”应该怎样标注拼音？",
+      "prompt_learning": "在“用过表达经历”这一课里，“吃过”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Past experiences with the guo marker topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11057,9 +11057,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“见过”的正确拼音是哪一个？",
+      "prompt_learning": "关于“用过表达经历”，“见过”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Past experiences with the guo marker topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11100,9 +11100,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“学过”读作哪一个音节组合？",
+      "prompt_learning": "学习“用过表达经历”时，“学过”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Past experiences with the guo marker topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11186,7 +11186,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 去过?",
+      "prompt_learning": "In the context of Past experiences with the guo marker, which Chinese sentence means: “In what situation would you use 去过?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -11229,9 +11229,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“首先”的拼音是什么？",
+      "prompt_learning": "在“事件顺序与叙述”主题中，“首先”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Sequencing events topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11272,9 +11272,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“然后”应该怎样标注拼音？",
+      "prompt_learning": "在“事件顺序与叙述”这一课里，“然后”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Sequencing events topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11315,9 +11315,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“接着”的正确拼音是哪一个？",
+      "prompt_learning": "关于“事件顺序与叙述”，“接着”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Sequencing events topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11358,9 +11358,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“最后”读作哪一个音节组合？",
+      "prompt_learning": "学习“事件顺序与叙述”时，“最后”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Sequencing events topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11444,7 +11444,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 首先?",
+      "prompt_learning": "In the context of Sequencing events, which Chinese sentence means: “In what situation would you use 首先?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -11487,9 +11487,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“因为”的拼音是什么？",
+      "prompt_learning": "在“表达原因与结果”主题中，“因为”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Expressing cause and effect topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11530,9 +11530,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“所以”应该怎样标注拼音？",
+      "prompt_learning": "在“表达原因与结果”这一课里，“所以”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Expressing cause and effect topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11573,9 +11573,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“因此”的正确拼音是哪一个？",
+      "prompt_learning": "关于“表达原因与结果”，“因此”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Expressing cause and effect topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11616,9 +11616,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“原因”读作哪一个音节组合？",
+      "prompt_learning": "学习“表达原因与结果”时，“原因”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Expressing cause and effect topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11702,7 +11702,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 因为?",
+      "prompt_learning": "In the context of Expressing cause and effect, which Chinese sentence means: “In what situation would you use 因为?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -11745,9 +11745,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“清楚”的拼音是什么？",
+      "prompt_learning": "在“用得表达程度”主题中，“清楚”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degree complements using de topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11788,9 +11788,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“认真”应该怎样标注拼音？",
+      "prompt_learning": "在“用得表达程度”这一课里，“认真”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degree complements using de topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11831,9 +11831,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“很快”的正确拼音是哪一个？",
+      "prompt_learning": "关于“用得表达程度”，“很快”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degree complements using de topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11874,9 +11874,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“很好”读作哪一个音节组合？",
+      "prompt_learning": "学习“用得表达程度”时，“很好”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degree complements using de topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -11960,7 +11960,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "In what situation would you use 清楚?",
+      "prompt_learning": "In the context of Degree complements using de, which Chinese sentence means: “In what situation would you use 清楚?”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -12003,9 +12003,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“把”的拼音是什么？",
+      "prompt_learning": "在“把字句”主题中，“把”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The ba construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12046,9 +12046,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“关上”应该怎样标注拼音？",
+      "prompt_learning": "在“把字句”这一课里，“关上”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The ba construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12089,9 +12089,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“整理”的正确拼音是哪一个？",
+      "prompt_learning": "关于“把字句”，“整理”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The ba construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12132,9 +12132,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“放好”读作哪一个音节组合？",
+      "prompt_learning": "学习“把字句”时，“放好”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The ba construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12218,7 +12218,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of The ba construction, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -12261,9 +12261,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“被”的拼音是什么？",
+      "prompt_learning": "在“被字句与受事表达”主题中，“被”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The bei passive construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12304,9 +12304,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“受到”应该怎样标注拼音？",
+      "prompt_learning": "在“被字句与受事表达”这一课里，“受到”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The bei passive construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12347,9 +12347,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“影响”的正确拼音是哪一个？",
+      "prompt_learning": "关于“被字句与受事表达”，“影响”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The bei passive construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12390,9 +12390,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“保护”读作哪一个音节组合？",
+      "prompt_learning": "学习“被字句与受事表达”时，“保护”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the The bei passive construction topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12476,7 +12476,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of The bei passive construction, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -12519,9 +12519,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“如果”的拼音是什么？",
+      "prompt_learning": "在“条件与假设”主题中，“如果”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Conditions and hypotheses topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12562,9 +12562,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“只要”应该怎样标注拼音？",
+      "prompt_learning": "在“条件与假设”这一课里，“只要”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Conditions and hypotheses topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12605,9 +12605,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“除非”的正确拼音是哪一个？",
+      "prompt_learning": "关于“条件与假设”，“除非”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Conditions and hypotheses topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12648,9 +12648,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“条件”读作哪一个音节组合？",
+      "prompt_learning": "学习“条件与假设”时，“条件”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Conditions and hypotheses topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12734,7 +12734,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Conditions and hypotheses, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -12777,9 +12777,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“虽然”的拼音是什么？",
+      "prompt_learning": "在“让步与转折”主题中，“虽然”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Concession and contrast topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12820,9 +12820,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“尽管”应该怎样标注拼音？",
+      "prompt_learning": "在“让步与转折”这一课里，“尽管”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Concession and contrast topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12863,9 +12863,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“不过”的正确拼音是哪一个？",
+      "prompt_learning": "关于“让步与转折”，“不过”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Concession and contrast topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12906,9 +12906,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“仍然”读作哪一个音节组合？",
+      "prompt_learning": "学习“让步与转折”时，“仍然”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Concession and contrast topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -12992,7 +12992,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Concession and contrast, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -13035,9 +13035,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“一边”的拼音是什么？",
+      "prompt_learning": "在“同时发生的动作”主题中，“一边”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Simultaneous actions topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13078,9 +13078,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“同时”应该怎样标注拼音？",
+      "prompt_learning": "在“同时发生的动作”这一课里，“同时”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Simultaneous actions topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13121,9 +13121,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“一面”的正确拼音是哪一个？",
+      "prompt_learning": "关于“同时发生的动作”，“一面”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Simultaneous actions topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13164,9 +13164,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“配合”读作哪一个音节组合？",
+      "prompt_learning": "学习“同时发生的动作”时，“配合”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Simultaneous actions topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13250,7 +13250,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Simultaneous actions, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -13293,9 +13293,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“比较”的拼音是什么？",
+      "prompt_learning": "在“比较程度与差异”主题中，“比较”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Comparing degree and difference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13336,9 +13336,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“更”应该怎样标注拼音？",
+      "prompt_learning": "在“比较程度与差异”这一课里，“更”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Comparing degree and difference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13379,9 +13379,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“最”的正确拼音是哪一个？",
+      "prompt_learning": "关于“比较程度与差异”，“最”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Comparing degree and difference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13422,9 +13422,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“一样”读作哪一个音节组合？",
+      "prompt_learning": "学习“比较程度与差异”时，“一样”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Comparing degree and difference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13508,7 +13508,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Comparing degree and difference, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -13551,9 +13551,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“经常”的拼音是什么？",
+      "prompt_learning": "在“时长与频率”主题中，“经常”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Duration and frequency topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13594,9 +13594,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“偶尔”应该怎样标注拼音？",
+      "prompt_learning": "在“时长与频率”这一课里，“偶尔”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Duration and frequency topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13637,9 +13637,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“一直”的正确拼音是哪一个？",
+      "prompt_learning": "关于“时长与频率”，“一直”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Duration and frequency topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13680,9 +13680,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“半小时”读作哪一个音节组合？",
+      "prompt_learning": "学习“时长与频率”时，“半小时”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Duration and frequency topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13766,7 +13766,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Duration and frequency, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -13809,9 +13809,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“吧”的拼音是什么？",
+      "prompt_learning": "在“语气助词与语气”主题中，“吧”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Modal particles and tone topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13852,9 +13852,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“呢”应该怎样标注拼音？",
+      "prompt_learning": "在“语气助词与语气”这一课里，“呢”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Modal particles and tone topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13895,9 +13895,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“啊”的正确拼音是哪一个？",
+      "prompt_learning": "关于“语气助词与语气”，“啊”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Modal particles and tone topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -13938,9 +13938,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“语气”读作哪一个音节组合？",
+      "prompt_learning": "学习“语气助词与语气”时，“语气”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Modal particles and tone topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14024,7 +14024,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Modal particles and tone, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -14067,9 +14067,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“至于”的拼音是什么？",
+      "prompt_learning": "在“话题与说明结构”主题中，“至于”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Topic-comment structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14110,9 +14110,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“关于”应该怎样标注拼音？",
+      "prompt_learning": "在“话题与说明结构”这一课里，“关于”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Topic-comment structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14153,9 +14153,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“方面”的正确拼音是哪一个？",
+      "prompt_learning": "关于“话题与说明结构”，“方面”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Topic-comment structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14196,9 +14196,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“至于说”读作哪一个音节组合？",
+      "prompt_learning": "学习“话题与说明结构”时，“至于说”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Topic-comment structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14282,7 +14282,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Topic-comment structure, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -14325,9 +14325,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“正在”的拼音是什么？",
+      "prompt_learning": "在“动作状态与体貌对比”主题中，“正在”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Aspect and action states topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14368,9 +14368,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“已经”应该怎样标注拼音？",
+      "prompt_learning": "在“动作状态与体貌对比”这一课里，“已经”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Aspect and action states topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14411,9 +14411,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“还没”的正确拼音是哪一个？",
+      "prompt_learning": "关于“动作状态与体貌对比”，“还没”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Aspect and action states topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14454,9 +14454,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“曾经”读作哪一个音节组合？",
+      "prompt_learning": "学习“动作状态与体貌对比”时，“曾经”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Aspect and action states topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14540,7 +14540,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Aspect and action states, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -14583,9 +14583,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“听得懂”的拼音是什么？",
+      "prompt_learning": "在“可能补语”主题中，“听得懂”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Potential complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14626,9 +14626,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“看不清”应该怎样标注拼音？",
+      "prompt_learning": "在“可能补语”这一课里，“看不清”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Potential complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14669,9 +14669,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“做得到”的正确拼音是哪一个？",
+      "prompt_learning": "关于“可能补语”，“做得到”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Potential complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14712,9 +14712,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“来得及”读作哪一个音节组合？",
+      "prompt_learning": "学习“可能补语”时，“来得及”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Potential complements topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14798,7 +14798,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Potential complements, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -14841,9 +14841,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“做决定”的拼音是什么？",
+      "prompt_learning": "在“动词与宾语搭配”主题中，“做决定”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Verb-object collocations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14884,9 +14884,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“提意见”应该怎样标注拼音？",
+      "prompt_learning": "在“动词与宾语搭配”这一课里，“提意见”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Verb-object collocations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14927,9 +14927,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“取得进步”的正确拼音是哪一个？",
+      "prompt_learning": "关于“动词与宾语搭配”，“取得进步”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Verb-object collocations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -14970,9 +14970,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“承担责任”读作哪一个音节组合？",
+      "prompt_learning": "学习“动词与宾语搭配”时，“承担责任”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Verb-object collocations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15056,7 +15056,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Verb-object collocations, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -15099,9 +15099,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“正式”的拼音是什么？",
+      "prompt_learning": "在“正式与非正式语体”主题中，“正式”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal and informal register topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15142,9 +15142,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“随意”应该怎样标注拼音？",
+      "prompt_learning": "在“正式与非正式语体”这一课里，“随意”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal and informal register topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15185,9 +15185,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“语体”的正确拼音是哪一个？",
+      "prompt_learning": "关于“正式与非正式语体”，“语体”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal and informal register topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15228,9 +15228,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“场合”读作哪一个音节组合？",
+      "prompt_learning": "学习“正式与非正式语体”时，“场合”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal and informal register topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15314,7 +15314,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Formal and informal register, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -15357,9 +15357,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“能否”的拼音是什么？",
+      "prompt_learning": "在“委婉请求与礼貌表达”主题中，“能否”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Polite and indirect requests topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15400,9 +15400,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“是否方便”应该怎样标注拼音？",
+      "prompt_learning": "在“委婉请求与礼貌表达”这一课里，“是否方便”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Polite and indirect requests topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15443,9 +15443,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“麻烦您”的正确拼音是哪一个？",
+      "prompt_learning": "关于“委婉请求与礼貌表达”，“麻烦您”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Polite and indirect requests topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15486,9 +15486,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“敬请”读作哪一个音节组合？",
+      "prompt_learning": "学习“委婉请求与礼貌表达”时，“敬请”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Polite and indirect requests topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15572,7 +15572,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Polite and indirect requests, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -15615,9 +15615,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“似乎”的拼音是什么？",
+      "prompt_learning": "在“表达推测与确定程度”主题中，“似乎”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degrees of certainty topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15658,9 +15658,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“可能”应该怎样标注拼音？",
+      "prompt_learning": "在“表达推测与确定程度”这一课里，“可能”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degrees of certainty topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15701,9 +15701,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“必然”的正确拼音是哪一个？",
+      "prompt_learning": "关于“表达推测与确定程度”，“必然”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degrees of certainty topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15744,9 +15744,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“未必”读作哪一个音节组合？",
+      "prompt_learning": "学习“表达推测与确定程度”时，“未必”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Degrees of certainty topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15830,7 +15830,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Degrees of certainty, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -15873,9 +15873,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“论点”的拼音是什么？",
+      "prompt_learning": "在“论点与论证结构”主题中，“论点”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Argument structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15916,9 +15916,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“理由”应该怎样标注拼音？",
+      "prompt_learning": "在“论点与论证结构”这一课里，“理由”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Argument structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -15959,9 +15959,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“证据”的正确拼音是哪一个？",
+      "prompt_learning": "关于“论点与论证结构”，“证据”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Argument structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16002,9 +16002,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“结论”读作哪一个音节组合？",
+      "prompt_learning": "学习“论点与论证结构”时，“结论”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Argument structure topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16088,7 +16088,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Argument structure, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -16131,9 +16131,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“来源”的拼音是什么？",
+      "prompt_learning": "在“证据与资料来源”主题中，“来源”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Evidence and sources topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16174,9 +16174,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“可靠”应该怎样标注拼音？",
+      "prompt_learning": "在“证据与资料来源”这一课里，“可靠”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Evidence and sources topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16217,9 +16217,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“相关”的正确拼音是哪一个？",
+      "prompt_learning": "关于“证据与资料来源”，“相关”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Evidence and sources topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16260,9 +16260,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“引用”读作哪一个音节组合？",
+      "prompt_learning": "学习“证据与资料来源”时，“引用”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Evidence and sources topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16346,7 +16346,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Evidence and sources, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -16389,9 +16389,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“标题”的拼音是什么？",
+      "prompt_learning": "在“媒体信息与辨识”主题中，“标题”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Media literacy topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16432,9 +16432,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“事实”应该怎样标注拼音？",
+      "prompt_learning": "在“媒体信息与辨识”这一课里，“事实”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Media literacy topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16475,9 +16475,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“意见”的正确拼音是哪一个？",
+      "prompt_learning": "关于“媒体信息与辨识”，“意见”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Media literacy topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16518,9 +16518,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“核实”读作哪一个音节组合？",
+      "prompt_learning": "学习“媒体信息与辨识”时，“核实”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Media literacy topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16604,7 +16604,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Media literacy, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -16647,9 +16647,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“成语”的拼音是什么？",
+      "prompt_learning": "在“成语与语境”主题中，“成语”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Idioms in context topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16690,9 +16690,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“熟能生巧”应该怎样标注拼音？",
+      "prompt_learning": "在“成语与语境”这一课里，“熟能生巧”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Idioms in context topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16733,9 +16733,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“守株待兔”的正确拼音是哪一个？",
+      "prompt_learning": "关于“成语与语境”，“守株待兔”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Idioms in context topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16776,9 +16776,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“画蛇添足”读作哪一个音节组合？",
+      "prompt_learning": "学习“成语与语境”时，“画蛇添足”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Idioms in context topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16862,7 +16862,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Idioms in context, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -16905,9 +16905,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“认真负责”的拼音是什么？",
+      "prompt_learning": "在“四字表达与修辞”主题中，“认真负责”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Four-character expressions and rhetoric topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16948,9 +16948,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“井井有条”应该怎样标注拼音？",
+      "prompt_learning": "在“四字表达与修辞”这一课里，“井井有条”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Four-character expressions and rhetoric topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -16991,9 +16991,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“各有千秋”的正确拼音是哪一个？",
+      "prompt_learning": "关于“四字表达与修辞”，“各有千秋”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Four-character expressions and rhetoric topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17034,9 +17034,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“因地制宜”读作哪一个音节组合？",
+      "prompt_learning": "学习“四字表达与修辞”时，“因地制宜”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Four-character expressions and rhetoric topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17120,7 +17120,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Four-character expressions and rhetoric, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -17163,9 +17163,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“相近”的拼音是什么？",
+      "prompt_learning": "在“近义词与语义细微差别”主题中，“相近”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Synonyms and shades of meaning topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17206,9 +17206,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“差异”应该怎样标注拼音？",
+      "prompt_learning": "在“近义词与语义细微差别”这一课里，“差异”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Synonyms and shades of meaning topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17249,9 +17249,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“语气”的正确拼音是哪一个？",
+      "prompt_learning": "关于“近义词与语义细微差别”，“语气”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Synonyms and shades of meaning topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17292,9 +17292,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“搭配”读作哪一个音节组合？",
+      "prompt_learning": "学习“近义词与语义细微差别”时，“搭配”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Synonyms and shades of meaning topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17378,7 +17378,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Synonyms and shades of meaning, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -17421,9 +17421,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“此外”的拼音是什么？",
+      "prompt_learning": "在“篇章衔接与指代”主题中，“此外”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Text cohesion and reference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17464,9 +17464,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“然而”应该怎样标注拼音？",
+      "prompt_learning": "在“篇章衔接与指代”这一课里，“然而”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Text cohesion and reference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17507,9 +17507,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“因此”的正确拼音是哪一个？",
+      "prompt_learning": "关于“篇章衔接与指代”，“因此”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Text cohesion and reference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17550,9 +17550,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“换言之”读作哪一个音节组合？",
+      "prompt_learning": "学习“篇章衔接与指代”时，“换言之”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Text cohesion and reference topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17636,7 +17636,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Text cohesion and reference, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -17679,9 +17679,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“指出”的拼音是什么？",
+      "prompt_learning": "在“转述观点与引用”主题中，“指出”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Reporting views and quotations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17722,9 +17722,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“表示”应该怎样标注拼音？",
+      "prompt_learning": "在“转述观点与引用”这一课里，“表示”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Reporting views and quotations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17765,9 +17765,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“认为”的正确拼音是哪一个？",
+      "prompt_learning": "关于“转述观点与引用”，“认为”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Reporting views and quotations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17808,9 +17808,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“据称”读作哪一个音节组合？",
+      "prompt_learning": "学习“转述观点与引用”时，“据称”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Reporting views and quotations topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17894,7 +17894,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Reporting views and quotations, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -17937,9 +17937,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“主题”的拼音是什么？",
+      "prompt_learning": "在“正式邮件与书面沟通”主题中，“主题”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal email and written communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -17980,9 +17980,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“附件”应该怎样标注拼音？",
+      "prompt_learning": "在“正式邮件与书面沟通”这一课里，“附件”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal email and written communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18023,9 +18023,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“此致”的正确拼音是哪一个？",
+      "prompt_learning": "关于“正式邮件与书面沟通”，“此致”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal email and written communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18066,9 +18066,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“敬上”读作哪一个音节组合？",
+      "prompt_learning": "学习“正式邮件与书面沟通”时，“敬上”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Formal email and written communication topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18152,7 +18152,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Formal email and written communication, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -18195,9 +18195,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“进度”的拼音是什么？",
+      "prompt_learning": "在“职场沟通与协作”主题中，“进度”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Workplace communication and collaboration topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18238,9 +18238,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“分工”应该怎样标注拼音？",
+      "prompt_learning": "在“职场沟通与协作”这一课里，“分工”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Workplace communication and collaboration topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18281,9 +18281,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“反馈”的正确拼音是哪一个？",
+      "prompt_learning": "关于“职场沟通与协作”，“反馈”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Workplace communication and collaboration topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18324,9 +18324,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“协作”读作哪一个音节组合？",
+      "prompt_learning": "学习“职场沟通与协作”时，“协作”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Workplace communication and collaboration topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18410,7 +18410,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Workplace communication and collaboration, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -18453,9 +18453,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“定义”的拼音是什么？",
+      "prompt_learning": "在“学术说明与定义”主题中，“定义”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Academic explanation and definition topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18496,9 +18496,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“概念”应该怎样标注拼音？",
+      "prompt_learning": "在“学术说明与定义”这一课里，“概念”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Academic explanation and definition topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18539,9 +18539,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“因素”的正确拼音是哪一个？",
+      "prompt_learning": "关于“学术说明与定义”，“因素”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Academic explanation and definition topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18582,9 +18582,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“例证”读作哪一个音节组合？",
+      "prompt_learning": "学习“学术说明与定义”时，“例证”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Academic explanation and definition topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18668,7 +18668,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Academic explanation and definition, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -18711,9 +18711,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“歧义”的拼音是什么？",
+      "prompt_learning": "在“文字校订与表达精确”主题中，“歧义”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Editing and precision topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18754,9 +18754,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“冗余”应该怎样标注拼音？",
+      "prompt_learning": "在“文字校订与表达精确”这一课里，“冗余”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Editing and precision topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18797,9 +18797,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“标点”的正确拼音是哪一个？",
+      "prompt_learning": "关于“文字校订与表达精确”，“标点”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Editing and precision topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18840,9 +18840,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“校对”读作哪一个音节组合？",
+      "prompt_learning": "学习“文字校订与表达精确”时，“校对”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Editing and precision topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -18926,7 +18926,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Editing and precision, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -18969,9 +18969,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“界定”的拼音是什么？",
+      "prompt_learning": "在“分析问题与提出方案”主题中，“界定”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Problem analysis and proposals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19012,9 +19012,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“方案”应该怎样标注拼音？",
+      "prompt_learning": "在“分析问题与提出方案”这一课里，“方案”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Problem analysis and proposals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19055,9 +19055,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“取舍”的正确拼音是哪一个？",
+      "prompt_learning": "关于“分析问题与提出方案”，“取舍”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Problem analysis and proposals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19098,9 +19098,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“效果”读作哪一个音节组合？",
+      "prompt_learning": "学习“分析问题与提出方案”时，“效果”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Problem analysis and proposals topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19184,7 +19184,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Problem analysis and proposals, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -19227,9 +19227,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“称呼”的拼音是什么？",
+      "prompt_learning": "在“文化语境与表达差异”主题中，“称呼”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Cultural context and expression topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19270,9 +19270,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“礼貌”应该怎样标注拼音？",
+      "prompt_learning": "在“文化语境与表达差异”这一课里，“礼貌”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Cultural context and expression topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19313,9 +19313,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“背景”的正确拼音是哪一个？",
+      "prompt_learning": "关于“文化语境与表达差异”，“背景”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Cultural context and expression topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19356,9 +19356,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“习俗”读作哪一个音节组合？",
+      "prompt_learning": "学习“文化语境与表达差异”时，“习俗”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Cultural context and expression topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19442,7 +19442,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Cultural context and expression, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -19485,9 +19485,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“推断”的拼音是什么？",
+      "prompt_learning": "在“综合阅读与信息整合”主题中，“推断”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Integrated reading and synthesis topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19528,9 +19528,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“概括”应该怎样标注拼音？",
+      "prompt_learning": "在“综合阅读与信息整合”这一课里，“概括”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Integrated reading and synthesis topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19571,9 +19571,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“主旨”的正确拼音是哪一个？",
+      "prompt_learning": "关于“综合阅读与信息整合”，“主旨”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Integrated reading and synthesis topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19614,9 +19614,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“线索”读作哪一个音节组合？",
+      "prompt_learning": "学习“综合阅读与信息整合”时，“线索”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Integrated reading and synthesis topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19700,7 +19700,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Integrated reading and synthesis, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
@@ -19743,9 +19743,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“立场”的拼音是什么？",
+      "prompt_learning": "在“独立表达与观点写作”主题中，“立场”的拼音是什么？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Independent expression and opinion writing topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19786,9 +19786,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“赞成”应该怎样标注拼音？",
+      "prompt_learning": "在“独立表达与观点写作”这一课里，“赞成”应该怎样标注拼音？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Independent expression and opinion writing topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19829,9 +19829,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“依据”的正确拼音是哪一个？",
+      "prompt_learning": "关于“独立表达与观点写作”，“依据”的正确拼音是哪一个？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Independent expression and opinion writing topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19872,9 +19872,9 @@
       "learning_objective_id": "pinyin-recognition",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "“反驳”读作哪一个音节组合？",
+      "prompt_learning": "学习“独立表达与观点写作”时，“反驳”读作哪一个音节组合？",
       "prompt_pinyin": null,
-      "prompt_translation": "Choose the pinyin that correctly represents the Chinese expression shown in the question.",
+      "prompt_translation": "In the Independent expression and opinion writing topic, choose the Pinyin that correctly represents the Chinese expression shown.",
       "options": [
         {
           "id": "o1",
@@ -19958,7 +19958,7 @@
       "learning_objective_id": "sentence-translation",
       "question_type": "chinese_translation",
       "answer_language_code": "zh",
-      "prompt_learning": "Choosing precise expressions matters in formal or complex contexts.",
+      "prompt_learning": "In the context of Independent expression and opinion writing, which Chinese sentence means: “Choosing precise expressions matters in formal or complex contexts.”?",
       "prompt_pinyin": "",
       "prompt_translation": "Choose the most natural Simplified Chinese equivalent of the English sentence.",
       "options": [
