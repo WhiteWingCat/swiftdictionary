@@ -57,7 +57,7 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   });
   expect(activation.resolved,activation.error||"Lesson activation did not resolve").toBe(true);
   expect(activation.active,JSON.stringify(activation)).toBe(true);
-  await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
+  await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened|课程已打开|已完成课程已重新打开/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
   await expect(detail).toBeVisible();
   await expect(detail).toHaveAttribute("aria-labelledby","lessonDetailHeading");
