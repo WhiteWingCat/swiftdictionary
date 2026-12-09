@@ -41,6 +41,7 @@ jobs:
           CI: "true"
         run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
       - name: Run focused language-pair and responsive regressions
+        if: always()
         env:
           CI: "true"
         run: >-
