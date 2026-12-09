@@ -38,7 +38,12 @@ async function auditVisiblePage(page,label) {
     const result=await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]}});
     return result.violations.map(v=>({
       id:v.id,impact:v.impact,help:v.help,
-      nodes:v.nodes.slice(0,4).map(n=>({target:n.target,summary:(n.failureSummary||"").slice(0,220)}))
+      nodes:v.nodes.slice(0,4).map(n=>({
+        target:n.target,html:n.html,
+        any:n.any.map(check=>({id:check.id,message:check.message,data:check.data})),
+        all:n.all.map(check=>({id:check.id,message:check.message,data:check.data})),
+        summary:(n.failureSummary||"").slice(0,400)
+      }))
     }));
   });
   console.log("Phase 7 axe audit — "+label,JSON.stringify(violations));
