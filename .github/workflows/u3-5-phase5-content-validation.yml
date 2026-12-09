@@ -14,7 +14,11 @@ on:
       - "tests/educationtile-content-validator.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/u35-phase5-educationtile-expansion.test.mjs"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - "tests/u35-phase5-educationtile-expansion.test.mjs"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - ".github/workflows/u3-5-phase5-content-validation.yml"
   pull_request:
     paths:
@@ -27,6 +31,8 @@ on:
       - "tests/educationtile-content-validator.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/u35-phase5-educationtile-expansion.test.mjs"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/update-2-5-0-flashcards.spec.js"
       - ".github/workflows/u3-5-phase5-content-validation.yml"
   workflow_dispatch:
 
@@ -63,3 +69,27 @@ jobs:
         run: node --test tests/u35-phase5-educationtile-expansion.test.mjs
       - name: Audit Phase 5 expansion inventory
         run: node scripts/educationtile/report-phase5-expansion.mjs
+
+  browser-regression:
+    name: Chromium Games and Flashcards regression
+    needs: validate-phase5-content
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run Games hub and EducationTile browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-3-games-hub.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run Flashcards browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/update-2-5-0-flashcards.spec.js --config=playwright.config.js --workers=2 --retries=0
