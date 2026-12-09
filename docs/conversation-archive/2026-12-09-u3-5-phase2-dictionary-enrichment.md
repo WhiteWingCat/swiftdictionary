@@ -68,4 +68,4 @@ The owner asked development to continue expanding the Chinese Dictionary and exp
 
 - Focused workflow #48228248334 completed successfully on exact head `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`; all steps including Chromium browser tests passed.
 - No application code was changed after that tested head in this continuation. No Staging preview, Supabase write, main merge or Production deployment occurred.
-- Continue from `u3.5-phase2-dictionary` at `f2db3216ee76e58f84e9659ce9dc67b4b88eaaf3`. The latest CI run #48230883716 has passed syntax and Node checks; focused Chromium remains pending. Phase 2 remains IN PROGRESS. No staging preview, Supabase write, main merge or Production deployment occurred.
+- Continue from `u3.5-phase2-dictionary` at `f2db3216ee76e58f84e9659ce9dc67b4b88eaaf3`. Focused workflow #48230883716 passed syntax, 11 Node tests and 23 Chromium tests. Phase 2 remains IN PROGRESS for further enrichment/performance/source review. Phase 2 remains IN PROGRESS. No staging preview, Supabase write, main merge or Production deployment occurred.
