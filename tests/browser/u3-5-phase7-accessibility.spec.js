@@ -34,11 +34,13 @@ async function prepareMockApp(page) {
 
 test("lesson detail region is labelled by its rendered lesson heading",async({page})=>{
   await prepareMockApp(page);
+  await page.locator("#courseSelect").selectOption("ms");
+  await page.locator("#translationSelect").selectOption("ms");
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
   await page.locator("#lessonsPage").evaluate(node=>node.classList.remove("learning-signed-out"));
   await expect(page.locator("#lessonAllowanceCount")).toHaveText(/\d+ \/ \d+/, {timeout:15000});
-  const firstLesson=page.locator("#lessonCards .lesson-card").first();
+  const firstLesson=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
   await expect(firstLesson).toBeVisible({timeout:15000});
   await expect(firstLesson).toBeEnabled();
   const beforeClick=await page.evaluate(()=>({busy:ls.busy,user:currentUser?.id||null,hasSupabase:!!supabaseClient,course,translationLanguage}));
@@ -63,6 +65,8 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   await expect(detail).toHaveAttribute("aria-labelledby","lessonDetailHeading");
   const heading=page.locator("#lessonDetailHeading");
   await expect(heading).toBeVisible();
+  await expect(heading).toContainText("Memberi salam dan menyapa");
+  await expect(page.locator("#lessonReaderContent")).toContainText("Gunakan “Selamat pagi”");
   await expect(heading).toHaveRole("heading",{level:2});
   expect(await detail.evaluate(node=>node.contains(document.getElementById(node.getAttribute("aria-labelledby"))))).toBe(true);
 });
