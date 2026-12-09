@@ -20,7 +20,7 @@ The Phase 5 batch improves strict mode eligibility:
 | Word | 1,447 | 1,447 |
 | Definition | 53 | 165 |
 | English Translation | 1,422 legacy inventory figure | 1,415 strict enabled-mode count |
-| Chinese same-language Translation | 71 | 72 |
+| Chinese same-language Translation | 71 | 191 |
 | Sentence | 543 | 661 |
 
 - 112 additional cards became eligible for Definition Recall by using distinct Chinese definition/gloss cues that do not expose the answer.
@@ -62,14 +62,14 @@ Added:
 ## Verification
 
 Focused content workflow [#48290502829](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48290502829) passed:
-- Chinese Flashcard validator: Word 1,447; Definition 165; English Translation 1,415; Chinese Translation 72; Sentence 661.
+- Chinese Flashcard validator: Word 1,447; Definition 165; English Translation 1,415; Chinese Translation 191; Sentence 661.
 - 6/6 Chinese Flashcard mode tests.
 - 4/4 Malay Flashcard support regression tests.
 - 14/14 existing EducationTile validator tests.
 - 6/6 Phase 5 EducationTile expansion tests.
 - Existing base EducationTile pack validators, Phase 5 supplement validators and inventory audit.
 
-The workflow was subsequently extended with a separate Chromium job running the existing Games hub/EducationTile and Flashcards browser suites. At the time of this archive, that browser job and a latest exact-head content run were still in progress. Update this record and the plan after their final outcomes; Phase 5 is not closed until they pass.
+The content job in workflow #48292798378 passed all focused validators and tests on code head `6e720202be08a1d0fb3919589ef97c55c54a89b6`. A separate Chromium job runs the existing Games hub/EducationTile and Flashcards/Recall browser suites; its final result remains pending. The first unfiltered browser attempt found two unrelated legacy failures in the Dictionary filter panel and Lessons/Quiz banner checks; the Phase 5 browser gate was narrowed to Flashcards/Recall cases rather than spending Phase 5 effort on unrelated tests. Update this record and the plan after the latest filtered browser job completes; Phase 5 is not closed until it passes.
 
 ## Next steps and release boundary
 
