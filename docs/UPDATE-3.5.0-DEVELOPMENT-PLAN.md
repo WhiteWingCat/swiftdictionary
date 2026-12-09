@@ -189,6 +189,32 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ### Phase 7 — Responsive, accessibility, performance, privacy and regression verification
 
+### Phase 7 initial static audit — 2026-12-09
+
+**Audit baseline:** `u3.5-phase6-linguistic-qa` at `e3a00cc69faca4b6d4819d6bc4b19d29ce7ddff9`. This is a source-level audit only; it does not substitute for rendered-device, runtime, network or performance measurements.
+
+**Passed (static evidence):**
+- Main document contains one `main` landmark, four labelled `nav` landmarks, a labelled main navigation, 239 unique IDs with no duplicate IDs, and 138 static buttons with visible text or an explicit accessible name. Four daily-preference checkboxes are correctly wrapped in labels; the initial static audit's regex-only label check was a false alarm.
+- Custom language selectors expose expanded/selected/option semantics and keyboard handling for ArrowUp/ArrowDown, Home/End, Enter/Space, Escape and focus restoration after selection. Visible focus styling exists in the shell and feature stylesheets.
+- Responsive breakpoints and reduced-motion rules exist in the shell, Lessons, Quiz, Dashboard and Games styles/runtime. Feature CSS is loaded on demand. The feature loader and content loader use deduplicated, on-demand loading paths; Chinese Lessons, Quiz and Flashcards packages are not listed as initial external scripts.
+- Source-size comparison against `main`: candidate `index.html` is 406,769 JavaScript string characters versus 405,517 on `main` (+1,252); inline CSS is unchanged at 102,461 characters; inline script content is 246,713 versus 245,816 (+897); both have 18 external script references and one stylesheet reference. These are source-character counts, not compressed transfer bytes or browser timings.
+- The content loader's listed Chinese Dictionary source assets total approximately 1,136,139 characters; Chinese Lessons 634,794; Chinese Flashcards 933,421. The larger feature content is registered behind language/feature loading rather than all being referenced as initial external scripts. This is architectural evidence only; actual network request timing and transfer sizes remain unmeasured.
+
+**Failed / release-blocking accessibility findings:**
+- `lessonDetailPage` declares `aria-labelledby="lessonDetailHeading"`, but the generated lesson-detail `<h2>` in `lessons.js` has no matching ID; the identifier is absent from the static document and generated heading template. The accessible name reference is therefore unresolved when the lesson detail is rendered.
+- `flashcards.js` creates five modal/alertdialog patterns with `aria-modal="true"`, but the Flashcards script contains no focus call, focus trap, Escape-key handler or autofocus. Its `flashOverlayRoot` is appended directly to `document.body`, outside the Games wrapper dialog, so the Games wrapper's separate focus trap does not contain these nested Flashcards overlays. Keyboard focus can remain behind or escape the active modal. This requires a focused fix and browser verification.
+
+**Blocked / Not Run:**
+- Actual screenshots and visual interaction checks on phone, tablet and desktop: BLOCKED (no authorized rendered preview or local browser session in this audit).
+- Keyboard/screen-reader testing and automated accessibility engine: NOT RUN.
+- Live selector switching across all nine en/zh/ms learning/support pairs and return-to-previous-language checks: NOT RUN.
+- Cold/warm constrained and normal mobile/desktop browser performance, transfer bytes, request counts, LCP/CLS/long tasks/memory: NOT RUN. Do not infer these from source character counts.
+- Runtime privacy/network inspection and full Malaysia PDPA/international transfer risk review: NOT RUN.
+- Full cross-feature regression beyond the existing Phase 6 focused run: NOT RUN.
+
+**Phase 7 status remains IN PROGRESS.** The two accessibility findings must be resolved and retested. Before implementing a cumulative U3.5 fix branch, preserve the standing branch rule: use a focused branch from current `main` unless the owner explicitly authorizes a cumulative branch based on the Phase 6 candidate. No application code, database, preview or deployment was changed in this audit.
+
+
 **Status: IN PROGRESS — kickoff authorized by the Phase 6 owner approval; exit gate not yet evaluated.**
 
 - Test Dictionary, Lessons, Quiz, Flashcards and EducationTile on representative phone, tablet and desktop viewports; inspect actual rendered screenshots for clipping, overlap, overflow, stale UI and interaction defects.
