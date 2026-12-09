@@ -37,13 +37,14 @@ for(const [i,q] of (pack.questions||[]).entries()){
   if(typeof q[key]!=="string"||!q[key].trim())errors.push(at+" is missing "+key);
  }
  const questionType=q.question_type||"knowledge";
+ if(!Object.prototype.hasOwnProperty.call(q,"prompt_pinyin"))errors.push(at+" must explicitly declare prompt_pinyin (null for non-pinyin prompts)");
  if(!["knowledge","chinese_translation"].includes(questionType)||q.answer_language_code!=="zh")errors.push(at+" must be a Chinese-answer knowledge or English-to-Chinese translation question");
  if(questionType==="knowledge"){
   if(q.prompt_pinyin==null)pinyinGuidesOmitted++;
   else if(typeof q.prompt_pinyin!=="string"||!q.prompt_pinyin.trim())errors.push(at+" Pinyin guide must be a non-empty string or null");
   else pinyinGuides++;
  }
- if(questionType==="chinese_translation"&&q.prompt_pinyin&&q.prompt_pinyin.trim())errors.push(at+" English translation prompt must not include Chinese Pinyin");
+ if(questionType==="chinese_translation"&&(typeof q.prompt_pinyin!=="string"||q.prompt_pinyin.trim()))errors.push(at+" English translation prompt must use an empty prompt_pinyin field");
  if(!Array.isArray(q.options)||q.options.length!==4)errors.push(at+" must have exactly four options");
  else{
   const optionIds=new Set(),labels=new Set(),englishLabels=new Set();
@@ -73,6 +74,22 @@ for(const [i,q] of (pack.questions||[]).entries()){
  }
  const p=norm(q.prompt_learning);if(prompts.has(p))errors.push(at+" duplicates a Chinese prompt");prompts.add(p);
 }
+const mappedLessonIds=Object.keys(map.lessons||{});
+if(mappedLessonIds.length!==72)errors.push("Chinese Quiz curriculum map must cover all 72 permanent lessons; found "+mappedLessonIds.length);
+const mappedDifficultyCounts={beginner:0,intermediate:0,advanced:0};
+for(const lesson of Object.values(map.lessons||{}))if(mappedDifficultyCounts[lesson.difficulty]!==undefined)mappedDifficultyCounts[lesson.difficulty]++;
+for(const [d,min] of Object.entries({beginner:24,intermediate:24,advanced:24})){
+ if(mappedDifficultyCounts[d]!==min)errors.push("curriculum map must contain 24 "+d+" lessons; found "+mappedDifficultyCounts[d]);
+}
+for(const [lessonId,lesson] of Object.entries(map.lessons||{})){
+ if(lesson.objectives?.some(o=>o.id==="core-vocabulary"||o.id==="sentence-translation")){
+  const lessonQuestions=(pack.questions||[]).filter(q=>q.source_lesson_id===lessonId);
+  const knowledge=lessonQuestions.filter(q=>q.question_type==="knowledge"&&q.learning_objective_id==="core-vocabulary").length;
+  const translations=lessonQuestions.filter(q=>q.question_type==="chinese_translation"&&q.learning_objective_id==="sentence-translation").length;
+  if(knowledge<4||translations<2)errors.push(lessonId+" requires at least four new vocabulary questions and two sentence translations; found "+knowledge+" and "+translations);
+ }
+}
+if((pack.questions||[]).some(q=>q.release_approved===true))errors.push("U3.5 Phase 4 draft content must not carry automatic release approval");
 for(const [d,min] of Object.entries({beginner:30,intermediate:36,advanced:48})){
  if(counts[d]<min)errors.push(d+" has "+counts[d]+" questions; at least "+min+" required");
  if(topics[d].size<3)errors.push(d+" needs at least three mapped knowledge topics");
