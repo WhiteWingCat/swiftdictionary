@@ -14,6 +14,7 @@ on:
       - "tests/educationtile-content-validator.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
       - "tests/u35-phase5-educationtile-expansion.test.mjs"
+      - "tests/u35-phase5-educationtile-expansion.test.mjs"
       - ".github/workflows/u3-5-phase5-content-validation.yml"
   pull_request:
     paths:
@@ -25,6 +26,7 @@ on:
       - "tests/flashcards-chinese-mode-coverage.test.mjs"
       - "tests/educationtile-content-validator.test.mjs"
       - "tests/flashcard-malay-support-coverage.test.mjs"
+      - "tests/u35-phase5-educationtile-expansion.test.mjs"
       - ".github/workflows/u3-5-phase5-content-validation.yml"
   workflow_dispatch:
 
