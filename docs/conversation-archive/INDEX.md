@@ -2,7 +2,7 @@
 
 ## 2026-12-09
 
-- [U3.5 Phase 2 dictionary enrichment continuation](2026-12-09-u3-5-phase2-dictionary-enrichment.md) — adds Common Contexts and Related Words for 15 common legacy characters; structured coverage reaches 144 characters, 288 contexts and 432 related words; records a corrected stale-count test failure and the latest Node pass with focused Chromium still pending. Owner requested no Staging preview until explicitly asked.
+- [U3.5 Phase 2 dictionary enrichment continuation](2026-12-09-u3-5-phase2-dictionary-enrichment.md) — adds Common Contexts and Related Words for 15 common legacy characters; structured coverage reaches 144 characters, 288 contexts and 432 related words. The corrected focused workflow #48228248334 passed syntax, content/pinyin and Chromium tests. Owner requested no Staging preview until explicitly asked and set a target of 100+ distinct characters per future expansion batch.
 
 ## 2026-12-08
 
