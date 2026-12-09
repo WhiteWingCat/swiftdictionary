@@ -891,13 +891,13 @@
           "id": "o3",
           "pinyin": "tā",
           "learning_text": "他",
-          "translation_text": "dia"
+          "translation_text": "dia (lelaki)"
         },
         {
           "id": "o4",
           "pinyin": "tā",
           "learning_text": "她",
-          "translation_text": "dia"
+          "translation_text": "dia (perempuan)"
         }
       ],
       "correct_option_id": "o1",
