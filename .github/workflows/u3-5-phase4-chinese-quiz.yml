@@ -1,0 +1,62 @@
+name: SwiftDictionary U3.5 Phase 4 Chinese Quiz content
+on:
+  workflow_dispatch:
+  push:
+    branches: [u3.5-phase4-chinese-quiz]
+    paths:
+      - "content/quiz/questions.zh-en.draft.json"
+      - "content/quiz/curriculum-map.zh.json"
+      - "content/quiz/README.md"
+      - "scripts/quiz/validate-chinese-question-bank.mjs"
+      - "tests/quiz/chinese-phase4-bank.test.mjs"
+      - "tests/browser/u3-4-quiz-design.spec.js"
+      - "index.html"
+      - "quiz-ui.css"
+      - "lessons-ui.css"
+      - "playwright.config.js"
+      - ".github/workflows/u3-5-phase4-chinese-quiz.yml"
+permissions:
+  contents: read
+concurrency:
+  group: u3-5-phase4-chinese-quiz-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  content-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check validator and test syntax
+        run: |
+          node --check scripts/quiz/validate-chinese-question-bank.mjs
+          node --check tests/quiz/chinese-phase4-bank.test.mjs
+          node --check tests/browser/u3-4-quiz-design.spec.js
+      - name: Validate complete Chinese Quiz bank
+        run: |
+          node scripts/quiz/validate-chinese-question-bank.mjs
+          node --test tests/quiz/chinese-phase4-bank.test.mjs
+      - name: Confirm original 145-question bank remains byte-for-byte unchanged
+        run: |
+          git fetch origin main --depth=1
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          const current=JSON.parse(fs.readFileSync('content/quiz/questions.zh-en.draft.json','utf8'));
+          const baseline=JSON.parse(execFileSync('git',['show','origin/main:content/quiz/questions.zh-en.draft.json'],{encoding:'utf8'}));
+          assert.equal(baseline.questions.length,145);
+          assert.deepEqual(current.questions.slice(0,145),baseline.questions);
+          console.log('The original 145 Chinese Quiz records are unchanged.');
+          NODE
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Quiz layout browser checks
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-4-quiz-design.spec.js --config=playwright.config.js --workers=1 --retries=0
