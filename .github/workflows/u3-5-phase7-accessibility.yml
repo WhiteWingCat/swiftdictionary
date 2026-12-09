@@ -5,6 +5,7 @@ on:
     branches:
       - u3.5-phase7-accessibility-fixes
       - u3.5-phase6-linguistic-qa
+      - u3.5-phase7-candidate-regression
     paths:
       - "lessons.js"
       - "flashcards.js"
