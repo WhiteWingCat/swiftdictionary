@@ -13,7 +13,7 @@ assert.ok(source.includes("èr líng èr liù"), "The Chinese year example must 
 assert.ok(source.includes("李明") && source.includes("Lǐ Míng"), "Chinese course examples should use a Chinese name with matching pinyin.");
 assert.ok(!/\\bMaya\\b/.test(source), "The Chinese course must not use the English name Maya.");
 
-const expected = { beginner: { lessons: 24, questions: 146 }, intermediate: { lessons: 12, questions: 46 }, advanced: { lessons: 5, questions: 34 } };
+const expected = { beginner: { lessons: 24, questions: 146 }, intermediate: { lessons: 12, questions: 76 }, advanced: { lessons: 5, questions: 34 } };
 const ids = new Set();
 const han = /[\u3400-\u9fff]/;
 let totalLessons = 0;
@@ -76,5 +76,5 @@ for (const [difficulty, rule] of Object.entries(expected)) {
   }
 }
 assert.equal(totalLessons, 41);
-assert.equal(totalQuestions, 226);
+assert.equal(totalQuestions, 256);
 console.log("Chinese Lessons checks passed: " + totalLessons + " lessons and " + totalQuestions + " bilingual, pinyin-supported practice questions.");
