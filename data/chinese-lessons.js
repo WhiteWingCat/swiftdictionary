@@ -9243,11 +9243,11 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-experiences-guo",
       "topic_id": "zh-experiences-guo",
-      "topic": "Past experiences with 过",
+      "topic": "Past experiences with the guo marker",
       "topicDisplay": {
         "zh": "用过表达经历",
         "pinyin": "yòng guo biǎo dá jīng lì",
-        "en": "Past experiences with 过"
+        "en": "Past experiences with the guo marker"
       },
       "title": {
         "zh": "用过说明曾经有过某种经历",
@@ -10053,11 +10053,11 @@ window.SWIFT_CHINESE_LESSONS = {
     {
       "id": "zh-i-degree-complements",
       "topic_id": "zh-degree-complements",
-      "topic": "Degree complements with 得",
+      "topic": "Degree complements using de",
       "topicDisplay": {
         "zh": "用得表达程度",
         "pinyin": "yòng de biǎo dá chéng dù",
-        "en": "Degree complements with 得"
+        "en": "Degree complements using de"
       },
       "title": {
         "zh": "用动词加得和补充说明描述动作程度",
