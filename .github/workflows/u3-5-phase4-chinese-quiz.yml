@@ -35,12 +35,14 @@ jobs:
         run: |
           node --check scripts/quiz/validate-chinese-question-bank.mjs
           node --check tests/quiz/chinese-phase4-bank.test.mjs
+          node --check tests/build/cloudflare-prunes-draft-content.test.mjs
+          bash -n build.sh
           node --check tests/browser/u3-4-quiz-design.spec.js
           node --check tests/browser/u3-5-chinese-quiz-content.spec.js
       - name: Validate complete Chinese Quiz bank
         run: |
           node scripts/quiz/validate-chinese-question-bank.mjs
-          node --test tests/quiz/chinese-phase4-bank.test.mjs
+          node --test tests/quiz/chinese-phase4-bank.test.mjs tests/build/cloudflare-prunes-draft-content.test.mjs
       - name: Confirm original 145-question bank remains byte-for-byte unchanged
         run: |
           git fetch origin main --depth=1
