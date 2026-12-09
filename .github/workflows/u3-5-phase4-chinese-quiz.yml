@@ -9,6 +9,7 @@ on:
       - "content/quiz/README.md"
       - "scripts/quiz/validate-chinese-question-bank.mjs"
       - "tests/quiz/chinese-phase4-bank.test.mjs"
+      - "supabase/migrations/20261129111915_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "index.html"
       - "quiz-ui.css"
