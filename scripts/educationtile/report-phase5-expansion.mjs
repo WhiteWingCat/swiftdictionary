@@ -30,13 +30,17 @@ const reusedInBase={
  "zh-ms":packs.get("zh-ms").questions.filter(q=>q.source_kind==="quiz_reuse"&&baseReused["zh-ms"].has(q.source_question_id)).map(q=>q.source_question_id)
 };
 const normalizePrompt=value=>String(value||"").normalize("NFKC").replace(/[\\s\\p{P}\\p{S}]+/gu,"").toLocaleLowerCase();
-const basePrompts=Object.fromEntries(pairs.map(pair=>[pair,new Set(JSON.parse(fs.readFileSync(path.join(baseDir,pair+".draft.json"),"utf8")).questions.map(q=>normalizePrompt(q.prompt_learning)))]));
+const basePacks=Object.fromEntries(pairs.map(pair=>[pair,JSON.parse(fs.readFileSync(path.join(baseDir,pair+".draft.json"),"utf8"))]));
+const basePrompts=Object.fromEntries(pairs.map(pair=>[pair,new Set(basePacks[pair].questions.map(q=>normalizePrompt(q.prompt_learning)))]));
+const baseQuestionIds=Object.fromEntries(pairs.map(pair=>[pair,new Set(basePacks[pair].questions.map(q=>q.question_id))]));
+const questionIdOverlap=Object.fromEntries(pairs.map(pair=>[pair,packs.get(pair).questions.filter(q=>baseQuestionIds[pair].has(q.question_id)).map(q=>q.question_id)]));
 const promptOverlap=Object.fromEntries(pairs.map(pair=>[pair,packs.get(pair).questions.filter(q=>basePrompts[pair].has(normalizePrompt(q.prompt_learning))).map(q=>({question_id:q.question_id,prompt:q.prompt_learning}))]));
 const sharedReuse=packs.get("zh-en").questions.filter(q=>q.source_kind==="quiz_reuse").map(q=>q.source_question_id).filter(id=>packs.get("zh-ms").questions.some(q=>q.source_kind==="quiz_reuse"&&q.source_question_id===id));
 const invalidAdaptations=packs.get("zh-zh").questions.filter(q=>!enIds.has(q.adapted_from?.question_id));
 if(sharedReuse.length)throw new Error("Quiz source IDs are shared between zh-en and zh-ms: "+sharedReuse.join(", "));
 if(reusedInBase["zh-en"].length||reusedInBase["zh-ms"].length)throw new Error("Phase 5 reuses a Quiz source already used by the base pack: "+JSON.stringify(reusedInBase));
 if(pairs.some(pair=>promptOverlap[pair].length))throw new Error("Phase 5 repeats a base-pack learning prompt: "+JSON.stringify(promptOverlap));
+if(pairs.some(pair=>questionIdOverlap[pair].length))throw new Error("Phase 5 question IDs overlap the base pack: "+JSON.stringify(questionIdOverlap));
 if(invalidAdaptations.length)throw new Error("zh-zh adaptations reference missing zh-en original questions: "+invalidAdaptations.map(q=>q.question_id).join(", "));
 if(summary.some(row=>row.total!==60||row.planned_total_after_additive_import!==300))throw new Error("Phase 5 planned inventory does not equal 300 questions per Chinese pair.");
-console.log(JSON.stringify({phase:"U3.5 Phase 5",baseline_staging_questions_per_pair:240,planned_questions_per_pair_after_additive_import:300,supplement:summary,shared_reused_source_ids:sharedReuse,base_pack_reused_source_overlap:reusedInBase,base_pack_prompt_overlap:promptOverlap,same_language_adaptations_linked_to_originals:60},null,2));
+console.log(JSON.stringify({phase:"U3.5 Phase 5",baseline_staging_questions_per_pair:240,planned_questions_per_pair_after_additive_import:300,supplement:summary,shared_reused_source_ids:sharedReuse,base_pack_reused_source_overlap:reusedInBase,base_pack_prompt_overlap:promptOverlap,base_pack_question_id_overlap:questionIdOverlap,same_language_adaptations_linked_to_originals:60},null,2));
