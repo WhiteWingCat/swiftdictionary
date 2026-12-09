@@ -550,8 +550,8 @@
       "difficulty": "beginner",
       "topic": "日期表达",
       "answer_language_code": "zh",
-      "prompt_learning": "“昨天”表示明天之后的一天。",
-      "explanation_learning": "“昨天”表示前一天；“明天”才表示后一天。",
+      "prompt_learning": "“前天”表示昨天之后的一天。",
+      "explanation_learning": "“前天”表示今天之前的第二天；昨天才是今天之前的一天。",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -560,8 +560,8 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "昨天 means the day after tomorrow.",
-      "explanation_translation": "昨天 means yesterday; 明天 means tomorrow.",
+      "prompt_translation": "前天 means the day after yesterday.",
+      "explanation_translation": "前天 means the day before yesterday, not the day after yesterday.",
       "expected_boolean": false
     },
     {
