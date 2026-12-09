@@ -215,7 +215,7 @@ test("Chinese same-language Translation Recall starts with Chinese cues and opti
   const options=await page.locator("#flashOptions .flash-option").allTextContents();
   expect(options).toHaveLength(4);
   expect(options.every(value=>/[\u3400-\u9fff]/.test(value))).toBe(true);
-  await page.locator('[data-action="leave-game"]').click();
+  await page.locator("#flashcardsBackToGames").click();
   await expect(page.locator("#gamesHub")).toBeVisible();
 });
 
