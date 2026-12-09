@@ -1,0 +1,40 @@
+name: U3.5 Phase 7 Full Cross-Feature Regression
+
+on:
+  pull_request:
+    branches:
+      - u3.5-phase6-linguistic-qa
+    paths:
+      - ".github/workflows/u3-5-phase7-full-regression.yml"
+  push:
+    branches:
+      - u3.5-phase6-linguistic-qa
+    paths:
+      - ".github/workflows/u3-5-phase7-full-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  full-cross-feature-browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Validate primary feature scripts
+        run: |
+          node --check lessons.js
+          node --check quiz.js
+          node --check flashcards.js
+          node --check games.js
+      - name: Run complete browser regression suite
+        env:
+          CI: "true"
+        run: npx playwright test --config=playwright.config.js --workers=2 --retries=0
