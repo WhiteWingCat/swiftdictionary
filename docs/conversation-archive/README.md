@@ -524,3 +524,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-09 — U3.5 Phase 7 initial static audit
 
 - [U3.5 Phase 7 initial static responsive, accessibility and performance audit](2026-12-09-u3-5-phase7-initial-static-audit.md) — records the Phase 6 candidate source-level audit, responsive/reduced-motion and lazy-loading evidence, HTML/source-size comparison, two confirmed accessibility defects (missing lesson-detail accessible-name target and Flashcards body-level modal focus management), and the remaining device, runtime, performance and privacy checks that have not yet run. Phase 7 remains open; no code, database, preview or deployment changes.
+
+
+## 2026-12-09 — U3.5 Phase 7 accessibility remediation
+
+- [U3.5 Phase 7 accessibility remediation](2026-12-09-u3-5-phase7-accessibility-remediation.md) — records the two source-level accessibility fixes, focused Playwright regression and workflow, PR #36 merged into the U3.5 candidate branch only, and the explicit verification-pending status because no Actions run/check result was returned. No `main`, database, Staging, preview or deployment change.
