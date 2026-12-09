@@ -1460,40 +1460,40 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "beginner",
-      "topic": "zh-b-numbers-dates-time",
+      "topic": "交通与公共服务",
       "answer_language_code": "zh",
-      "prompt_learning": "在日期或日常对话中，表示说话当天的词语是什么？",
-      "explanation_learning": "“今天”指说话当天，也就是 today。",
+      "prompt_learning": "人们生病或受伤时，通常前往哪个地方接受诊断和治疗？",
+      "explanation_learning": "“医院”是提供诊断和治疗服务的地方。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "zh-ms-b-numbers-dates-time-02",
+      "source_question_id": "zh-ms-b-places-getting-around-02",
       "source_revision": 1,
       "review": {
         "status": "pending",
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Apakah perkataan yang merujuk kepada hari semasa?",
-      "explanation_translation": "今天 bermaksud hari ini.",
+      "prompt_translation": "Apabila seseorang sakit atau cedera, ke manakah mereka biasanya pergi untuk mendapatkan pemeriksaan dan rawatan?",
+      "explanation_translation": "医院 ialah tempat untuk mendapatkan pemeriksaan, diagnosis dan rawatan.",
       "options": [
         {
           "id": "o1",
-          "learning_text": "今天",
-          "translation_text": "hari ini"
+          "learning_text": "医院",
+          "translation_text": "hospital"
         },
         {
           "id": "o2",
-          "learning_text": "明天",
-          "translation_text": "esok"
+          "learning_text": "学校",
+          "translation_text": "sekolah"
         },
         {
           "id": "o3",
-          "learning_text": "昨天",
-          "translation_text": "semalam"
+          "learning_text": "公园",
+          "translation_text": "taman"
         },
         {
           "id": "o4",
-          "learning_text": "每天",
-          "translation_text": "setiap hari"
+          "learning_text": "饭店",
+          "translation_text": "restoran"
         }
       ],
       "correct_option_id": "o1"
@@ -1718,40 +1718,40 @@
       "revision": 1,
       "question_type": "Q",
       "difficulty": "advanced",
-      "topic": "zh-a-connectors",
+      "topic": "语气副词",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个连接词用于引出与前文形成对比或转折的内容？",
-      "explanation_learning": "“然而”用于连接两个形成转折或对比的分句，语气通常比“但是”更书面。",
+      "prompt_learning": "哪个副词可以引出一个极端或出乎意料的例子？",
+      "explanation_learning": "“甚至”用于引出程度更深、范围更广或出乎意料的例子。",
       "source_kind": "quiz_reuse",
-      "source_question_id": "zh-ms-a-connectors-02",
+      "source_question_id": "zh-ms-a-nuanced-vocabulary-07",
       "source_revision": 1,
       "review": {
         "status": "pending",
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata hubung manakah memperkenalkan pertentangan dengan pernyataan sebelumnya?",
-      "explanation_translation": "然而 memperkenalkan pertentangan dan lazim dalam penulisan formal.",
+      "prompt_translation": "Kata keterangan manakah boleh memperkenalkan contoh yang ekstrem atau di luar jangkaan?",
+      "explanation_translation": "甚至 digunakan untuk memperkenalkan contoh atau keadaan yang lebih ekstrem atau di luar jangkaan.",
       "options": [
         {
           "id": "o1",
-          "learning_text": "然而",
-          "translation_text": "namun"
+          "learning_text": "甚至",
+          "translation_text": "malah; bahkan"
         },
         {
           "id": "o2",
-          "learning_text": "因此",
-          "translation_text": "oleh itu"
+          "learning_text": "尤其",
+          "translation_text": "terutamanya"
         },
         {
           "id": "o3",
-          "learning_text": "总之",
-          "translation_text": "kesimpulannya"
+          "learning_text": "了解",
+          "translation_text": "memahami; mengetahui"
         },
         {
           "id": "o4",
-          "learning_text": "于是",
-          "translation_text": "lalu"
+          "learning_text": "合适",
+          "translation_text": "sesuai"
         }
       ],
       "correct_option_id": "o1"
