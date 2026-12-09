@@ -534,3 +534,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-09 — U3.5 Phase 7 privacy and Malaysia PDPA risk review
 
 - [U3.5 Phase 7 privacy and Malaysia PDPA risk review](2026-12-09-u3-5-phase7-privacy-risk-review.md) — records the account-linked data and provider map, static tracker/dependency scan, official PDPA scope/DPO/cross-border/breach-notification references, and owner/legal follow-ups. Terms remain a publication placeholder and no standalone Privacy Policy was found; privacy/legal readiness remains blocked pending operator/contact details and documented handling/transfer decisions. No privacy text was published.
+
+
+## 2026-12-09 — U3.5 Phase 7 responsive, accessibility and performance regression
+
+- [U3.5 Phase 7 responsive, accessibility, language-pair and performance regression results](2026-12-09-u3-5-phase7-responsive-performance-regression.md) — records the 17/17 passing main-based Chromium suite, all nine language pairs, phone/tablet/desktop viewport metrics, 4× CPU search latency, lazy-loading results and test-fixture corrections. Exact candidate regression is tracked separately in PR #39; privacy/legal readiness remains blocked.
