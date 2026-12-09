@@ -104,7 +104,7 @@ if(errors.length){console.error("Chinese Quiz draft validation failed:");for(con
 console.log("Chinese Quiz draft validation passed: "+pack.questions.length+" total questions.");
 for(const d of Object.keys(counts))console.log(d+": "+counts[d]+" knowledge + "+translationCounts[d]+" English-to-Chinese translation questions; "+topics[d].size+" knowledge topics and "+translationTopics[d].size+" translation topics.");
 console.log("Source coverage: "+sourceLessonIds.size+" permanent lesson origins; every question is mapped to a lesson and the validator requires English prompt and explanation translations.");
-console.log("Draft status remains non-releasable until independent linguistic, answer-key, distractor, and objective QA is signed off.");
+console.log("U3.5 content is owner-approved for live community review; this structural check does not certify linguistic accuracy. The import pack remains draft-only until the separate release gate is authorised.");
 console.log("Pinyin prompt guides: "+pinyinGuides+" present, "+pinyinGuidesOmitted+" omitted or unavailable.");
 if(emitSql){
  if(approve){console.error("Refusing to approve Chinese Quiz content automatically. Human owner approval and independent QA must be recorded separately.");process.exit(1);}
