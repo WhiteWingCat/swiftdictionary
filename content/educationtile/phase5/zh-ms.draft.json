@@ -540,7 +540,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：量词“张”常用于纸张等扁平物品。",
-      "explanation_translation": "张 lazim digunakan untuk benda leper seperti kertas dan tiket."
+      "explanation_translation": "张 lazim digunakan untuk benda leper seperti kertas dan tiket.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-b-14",
@@ -560,7 +561,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“昨天”表示说话当天的前一天。",
-      "explanation_translation": "昨天 bermaksud semalam, manakala 明天 bermaksud esok."
+      "explanation_translation": "昨天 bermaksud semalam, manakala 明天 bermaksud esok.",
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-ms-u35-o-t-b-15",
@@ -580,7 +582,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：在动词前使用“在 + 地点”，可以说明动作发生的位置。",
-      "explanation_translation": "Dalam 我在学校学习, 在学校 menunjukkan tempat aktiviti belajar berlaku."
+      "explanation_translation": "Dalam 我在学校学习, 在学校 menunjukkan tempat aktiviti belajar berlaku.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-b-16",
@@ -600,7 +603,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“一杯水”是自然、常见的表达。",
-      "explanation_translation": "杯 digunakan untuk minuman, jadi 一杯水 ialah padanan yang betul."
+      "explanation_translation": "杯 digunakan untuk minuman, jadi 一杯水 ialah padanan yang betul.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-i-17",
@@ -620,7 +624,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：动词后面的“过”常用于表示曾经经历过某事。",
-      "explanation_translation": "去过北京 menunjukkan pengalaman pernah melawat Beijing, bukan sekadar satu tindakan lampau tertentu."
+      "explanation_translation": "去过北京 menunjukkan pengalaman pernah melawat Beijing, bukan sekadar satu tindakan lampau tertentu.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-i-18",
@@ -640,7 +645,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“了”在所有语境中都只表示过去时。",
-      "explanation_translation": "了 juga boleh menandakan perubahan keadaan atau situasi baharu; ia bukan sekadar penanda kala lampau."
+      "explanation_translation": "了 juga boleh menandakan perubahan keadaan atau situasi baharu; ia bukan sekadar penanda kala lampau.",
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-ms-u35-o-t-i-19",
@@ -660,7 +666,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“A比B + 形容词”可以比较A和B的某种性质。",
-      "explanation_translation": "A比B高 bermaksud A lebih tinggi daripada B."
+      "explanation_translation": "A比B高 bermaksud A lebih tinggi daripada B.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-i-20",
@@ -680,7 +687,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“一边……一边……”通常连接同时进行的两个动作。",
-      "explanation_translation": "Contohnya, mendengar muzik sambil membuat kerja rumah menunjukkan dua tindakan serentak."
+      "explanation_translation": "Contohnya, mendengar muzik sambil membuat kerja rumah menunjukkan dua tindakan serentak.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-a-21",
@@ -700,7 +708,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“除非……否则……”常用于说明某个必要条件及其结果。",
-      "explanation_translation": "“除非你提前预约，否则可能没有座位” menunjukkan tempahan awal ialah syarat untuk mengelakkan kehabisan tempat."
+      "explanation_translation": "“除非你提前预约，否则可能没有座位” menunjukkan tempahan awal ialah syarat untuk mengelakkan kehabisan tempat.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-a-22",
@@ -720,7 +729,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“不但……而且……”通常表示递进，而不是单纯的因果关系。",
-      "explanation_translation": "Klausa kedua menambahkan maklumat lanjutan kepada klausa pertama."
+      "explanation_translation": "Klausa kedua menambahkan maklumat lanjutan kepada klausa pertama.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-a-23",
@@ -740,7 +750,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“尽管……但是……”可以连接让步关系的两个分句。",
-      "explanation_translation": "Klausa pertama menyatakan keadaan yang mencabar; klausa kedua menerangkan perkara yang tetap berlaku."
+      "explanation_translation": "Klausa pertama menyatakan keadaan yang mencabar; klausa kedua menerangkan perkara yang tetap berlaku.",
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-ms-u35-o-t-a-24",
@@ -760,7 +771,8 @@
         "reviewed_at": null
       },
       "prompt_translation": "判断：“以免”通常表示某件不希望发生的事已经发生。",
-      "explanation_translation": "以免 memperkenalkan hasil yang ingin dielakkan, bukannya menyatakan hasil itu sudah berlaku."
+      "explanation_translation": "以免 memperkenalkan hasil yang ingin dielakkan, bukannya menyatakan hasil itu sudah berlaku.",
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-ms-u35-o-l-b-25",
@@ -780,7 +792,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "请把水倒进这个{{blank}}里。",
-      "explanation_translation": "杯子 ialah bekas untuk mengisi minuman."
+      "explanation_translation": "杯子 ialah bekas untuk mengisi minuman.",
+      "accepted_answers": [
+        "杯子"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-b-26",
@@ -800,7 +815,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "我每天早上乘{{blank}}去学校。",
-      "explanation_translation": "乘公共汽车 bermaksud menaiki bas."
+      "explanation_translation": "乘公共汽车 bermaksud menaiki bas.",
+      "accepted_answers": [
+        "公共汽车"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-b-27",
@@ -820,7 +838,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "她把书放在桌子{{blank}}。",
-      "explanation_translation": "桌子上 bermaksud di atas permukaan meja."
+      "explanation_translation": "桌子上 bermaksud di atas permukaan meja.",
+      "accepted_answers": [
+        "上"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-b-28",
@@ -840,7 +861,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "我们星期六去公园{{blank}}。",
-      "explanation_translation": "去公园玩 bermaksud pergi ke taman untuk beriadah."
+      "explanation_translation": "去公园玩 bermaksud pergi ke taman untuk beriadah.",
+      "accepted_answers": [
+        "玩"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-i-29",
@@ -860,7 +884,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "这份报告需要先检查，再进行{{blank}}。",
-      "explanation_translation": "修改 bermaksud membuat pembetulan selepas semakan."
+      "explanation_translation": "修改 bermaksud membuat pembetulan selepas semakan.",
+      "accepted_answers": [
+        "修改"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-i-30",
@@ -880,7 +907,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "如果没有提前预约，可能需要{{blank}}。",
-      "explanation_translation": "等待 bermaksud menunggu sesuatu."
+      "explanation_translation": "等待 bermaksud menunggu sesuatu.",
+      "accepted_answers": [
+        "等待"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-i-31",
@@ -900,7 +930,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "他一边听讲，一边认真做{{blank}}。",
-      "explanation_translation": "做笔记 bermaksud mencatat isi penting."
+      "explanation_translation": "做笔记 bermaksud mencatat isi penting.",
+      "accepted_answers": [
+        "笔记"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-i-32",
@@ -920,7 +953,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "这项决定会对后续工作产生重要{{blank}}。",
-      "explanation_translation": "产生影响 bermaksud memberikan kesan terhadap sesuatu."
+      "explanation_translation": "产生影响 bermaksud memberikan kesan terhadap sesuatu.",
+      "accepted_answers": [
+        "影响"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-a-33",
@@ -940,7 +976,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "研究结论必须建立在充分的实证{{blank}}之上。",
-      "explanation_translation": "证据 ialah bukti yang menyokong penilaian atau kesimpulan."
+      "explanation_translation": "证据 ialah bukti yang menyokong penilaian atau kesimpulan.",
+      "accepted_answers": [
+        "证据"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-a-34",
@@ -960,7 +999,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "在比较不同方案时，应先明确评价{{blank}}。",
-      "explanation_translation": "标准 bermaksud kriteria yang digunakan untuk membuat penilaian atau perbandingan."
+      "explanation_translation": "标准 bermaksud kriteria yang digunakan untuk membuat penilaian atau perbandingan.",
+      "accepted_answers": [
+        "标准"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-a-35",
@@ -980,7 +1022,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "即使存在不确定性，也应清楚说明推论的{{blank}}。",
-      "explanation_translation": "限制 menerangkan batas sesuatu inferens."
+      "explanation_translation": "限制 menerangkan batas sesuatu inferens.",
+      "accepted_answers": [
+        "限制"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-l-a-36",
@@ -1000,7 +1045,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "为避免误读，作者需要进一步界定核心{{blank}}。",
-      "explanation_translation": "概念 ialah idea asas yang digunakan dalam pemikiran atau perbincangan."
+      "explanation_translation": "概念 ialah idea asas yang digunakan dalam pemikiran atau perbincangan.",
+      "accepted_answers": [
+        "概念"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-b-37",
@@ -1020,7 +1068,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "出门前，我会检查手机、钱包和{{blank}}。",
-      "explanation_translation": "Kunci ialah barang yang lazim diperiksa sebelum keluar."
+      "explanation_translation": "Kunci ialah barang yang lazim diperiksa sebelum keluar.",
+      "accepted_answers": [
+        "钥匙"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-b-38",
@@ -1040,7 +1091,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "天气很热，我们想喝一杯{{blank}}。",
-      "explanation_translation": "冰水 bermaksud air sejuk yang sesuai diminum ketika cuaca panas."
+      "explanation_translation": "冰水 bermaksud air sejuk yang sesuai diminum ketika cuaca panas.",
+      "accepted_answers": [
+        "冰水"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-b-39",
@@ -1060,7 +1114,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "图书馆里应该保持{{blank}}，不要大声说话。",
-      "explanation_translation": "安静 bermaksud sunyi atau tidak bising."
+      "explanation_translation": "安静 bermaksud sunyi atau tidak bising.",
+      "accepted_answers": [
+        "安静"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-b-40",
@@ -1080,7 +1137,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "我每天晚上十点左右{{blank}}。",
-      "explanation_translation": "睡觉 bermaksud tidur."
+      "explanation_translation": "睡觉 bermaksud tidur.",
+      "accepted_answers": [
+        "睡觉"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-i-41",
@@ -1100,7 +1160,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "虽然已经很晚了，{{blank}}他仍然继续复习。",
-      "explanation_translation": "但是 memperkenalkan keadaan yang berbeza daripada jangkaan dalam klausa pertama."
+      "explanation_translation": "但是 memperkenalkan keadaan yang berbeza daripada jangkaan dalam klausa pertama.",
+      "accepted_answers": [
+        "但是"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-i-42",
@@ -1120,7 +1183,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "她先整理资料，{{blank}}开始写报告。",
-      "explanation_translation": "然后 memperkenalkan tindakan seterusnya dalam urutan."
+      "explanation_translation": "然后 memperkenalkan tindakan seterusnya dalam urutan.",
+      "accepted_answers": [
+        "然后"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-i-43",
@@ -1140,7 +1206,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "我不但会说中文，{{blank}}会写汉字。",
-      "explanation_translation": "而且 dipadankan dengan 不但 untuk menambahkan maklumat."
+      "explanation_translation": "而且 dipadankan dengan 不但 untuk menambahkan maklumat.",
+      "accepted_answers": [
+        "而且"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-i-44",
@@ -1160,7 +1229,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "这道题比上一道{{blank}}，需要更多时间思考。",
-      "explanation_translation": "复杂 bermaksud rumit atau melibatkan banyak bahagian atau hubungan."
+      "explanation_translation": "复杂 bermaksud rumit atau melibatkan banyak bahagian atau hubungan.",
+      "accepted_answers": [
+        "复杂"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-a-45",
@@ -1180,7 +1252,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "由于样本规模有限，这项研究的结论仍需进一步{{blank}}。",
-      "explanation_translation": "验证 bermaksud mengesahkan sesuatu melalui semakan atau bukti."
+      "explanation_translation": "验证 bermaksud mengesahkan sesuatu melalui semakan atau bukti.",
+      "accepted_answers": [
+        "验证"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-a-46",
@@ -1200,7 +1275,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "该论点看似合理，却缺少足够的数据{{blank}}。",
-      "explanation_translation": "支持 bermaksud menyokong sesuatu dakwaan dengan alasan atau bukti."
+      "explanation_translation": "支持 bermaksud menyokong sesuatu dakwaan dengan alasan atau bukti.",
+      "accepted_answers": [
+        "支持"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-a-47",
@@ -1220,7 +1298,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "在提出结论之前，研究者必须明确说明论证的{{blank}}。",
-      "explanation_translation": "前提 ialah andaian atau syarat yang menjadi asas penaakulan."
+      "explanation_translation": "前提 ialah andaian atau syarat yang menjadi asas penaakulan.",
+      "accepted_answers": [
+        "前提"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-o-b-a-48",
@@ -1240,7 +1321,10 @@
         "reviewed_at": null
       },
       "prompt_translation": "与其追求表面上的速度，不如优先确保结果的{{blank}}。",
-      "explanation_translation": "准确性 menekankan bahawa hasil sepadan dengan fakta atau piawaian."
+      "explanation_translation": "准确性 menekankan bahawa hasil sepadan dengan fakta atau piawaian.",
+      "accepted_answers": [
+        "准确性"
+      ]
     },
     {
       "question_id": "et-zh-ms-u35-reuse-01",
