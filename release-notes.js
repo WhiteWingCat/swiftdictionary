@@ -189,7 +189,7 @@
       brand.classList.add("swift-release-brand");
       brand.setAttribute("role","button");
       brand.setAttribute("tabindex","0");
-      brand.setAttribute("aria-label","SwiftDictionary — view latest update notes");
+      brand.setAttribute("aria-description","Opens the latest update notes.");
       brand.addEventListener("click",openNotes);
       brand.addEventListener("keydown",event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openNotes(); }

@@ -6,9 +6,13 @@ on:
       - u3.5-phase7-accessibility-fixes
       - u3.5-phase6-linguistic-qa
       - u3.5-phase7-candidate-regression
+      - u3.5-phase7-axe-audit
+      - u3.5-phase7-axe-audit
     paths:
       - "lessons.js"
+      - "release-notes.js"
       - "flashcards.js"
+      - "games.js"
       - "index.html"
       - "mock-testing.js"
       - "tests/browser/u3-4-global-shell.spec.js"
@@ -17,6 +21,7 @@ on:
       - "tests/browser/u3-3-games-hub.spec.js"
       - "tests/browser/u3-4-quiz-design.spec.js"
       - "tests/browser/u3-5-phase7-accessibility.spec.js"
+      - "tests/browser/u3-5-phase7-axe.spec.js"
       - ".github/workflows/u3-5-phase7-accessibility.yml"
 
 permissions:
@@ -33,17 +38,23 @@ jobs:
       - name: Install Playwright
         run: |
           npm init -y
-          npm install --no-save @playwright/test
+          npm install --no-save @playwright/test axe-core
           npx playwright install --with-deps chromium
       - name: Validate changed JavaScript syntax
         run: |
           node --check lessons.js
+          node --check release-notes.js
           node --check flashcards.js
+          node --check games.js
           node --check mock-testing.js
       - name: Run Phase 7 accessibility browser regression
         env:
           CI: "true"
         run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run axe-core accessibility audit
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-5-phase7-axe.spec.js --config=playwright.config.js --workers=1 --retries=0
       - name: Run focused language-pair and responsive regressions
         if: always()
         env:
