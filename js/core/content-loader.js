@@ -13,7 +13,7 @@
 
   const versions = Object.freeze({
     en: "legacy-u2.9.1",
-    zh: "legacy-u2.9.1",
+    zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
 
@@ -26,7 +26,18 @@
       ]),
       zh: Object.freeze([
         "data/languages/chinese-dictionary.js?v=3.0.0",
-        "data/chinese-characters.js?v=3.2.0-p2"
+        "data/chinese-characters.js?v=3.2.0-p2",
+        "data/chinese-dictionary-u3-5.js?v=3.5.0-p3",
+        "data/chinese-dictionary-u3-5-tranche6.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche7.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche8.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche9.js?v=3.5.0-p2",
+        "data/chinese-dictionary-u3-5-tranche10.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche11.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche12.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche13.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-reading-overrides.js?v=3.5.0-p1",
+        "js/languages/chinese-dictionary-detail.js?v=3.5.0-p6"
       ]),
       ms: Object.freeze([
         "data/languages/malay-dictionary.js?v=3.0.0"
