@@ -518,7 +518,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-b-13"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-14",
@@ -540,7 +541,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-b-14"
-      }
+      },
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-15",
@@ -562,7 +564,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-b-15"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-16",
@@ -584,7 +587,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-b-16"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-17",
@@ -606,7 +610,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-i-17"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-18",
@@ -628,7 +633,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-i-18"
-      }
+      },
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-19",
@@ -650,7 +656,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-i-19"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-20",
@@ -672,7 +679,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-i-20"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-21",
@@ -694,7 +702,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-a-21"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-22",
@@ -716,7 +725,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-a-22"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-23",
@@ -738,7 +748,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-a-23"
-      }
+      },
+      "expected_boolean": true
     },
     {
       "question_id": "et-zh-zh-u35-adapt-t-24",
@@ -760,7 +771,8 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-t-a-24"
-      }
+      },
+      "expected_boolean": false
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-25",
@@ -782,7 +794,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-b-25"
-      }
+      },
+      "accepted_answers": [
+        "杯子"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-26",
@@ -804,7 +819,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-b-26"
-      }
+      },
+      "accepted_answers": [
+        "公共汽车"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-27",
@@ -826,7 +844,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-b-27"
-      }
+      },
+      "accepted_answers": [
+        "上"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-28",
@@ -848,7 +869,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-b-28"
-      }
+      },
+      "accepted_answers": [
+        "玩"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-29",
@@ -870,7 +894,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-i-29"
-      }
+      },
+      "accepted_answers": [
+        "修改"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-30",
@@ -892,7 +919,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-i-30"
-      }
+      },
+      "accepted_answers": [
+        "等待"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-31",
@@ -914,7 +944,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-i-31"
-      }
+      },
+      "accepted_answers": [
+        "笔记"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-32",
@@ -936,7 +969,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-i-32"
-      }
+      },
+      "accepted_answers": [
+        "影响"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-33",
@@ -958,7 +994,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-a-33"
-      }
+      },
+      "accepted_answers": [
+        "证据"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-34",
@@ -980,7 +1019,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-a-34"
-      }
+      },
+      "accepted_answers": [
+        "标准"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-35",
@@ -1002,7 +1044,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-a-35"
-      }
+      },
+      "accepted_answers": [
+        "限制"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-l-36",
@@ -1024,7 +1069,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-l-a-36"
-      }
+      },
+      "accepted_answers": [
+        "概念"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-37",
@@ -1046,7 +1094,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-b-37"
-      }
+      },
+      "accepted_answers": [
+        "钥匙"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-38",
@@ -1068,7 +1119,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-b-38"
-      }
+      },
+      "accepted_answers": [
+        "冰水"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-39",
@@ -1090,7 +1144,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-b-39"
-      }
+      },
+      "accepted_answers": [
+        "安静"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-40",
@@ -1112,7 +1169,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-b-40"
-      }
+      },
+      "accepted_answers": [
+        "睡觉"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-41",
@@ -1134,7 +1194,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-i-41"
-      }
+      },
+      "accepted_answers": [
+        "但是"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-42",
@@ -1156,7 +1219,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-i-42"
-      }
+      },
+      "accepted_answers": [
+        "然后"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-43",
@@ -1178,7 +1244,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-i-43"
-      }
+      },
+      "accepted_answers": [
+        "而且"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-44",
@@ -1200,7 +1269,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-i-44"
-      }
+      },
+      "accepted_answers": [
+        "复杂"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-45",
@@ -1222,7 +1294,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-a-45"
-      }
+      },
+      "accepted_answers": [
+        "验证"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-46",
@@ -1244,7 +1319,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-a-46"
-      }
+      },
+      "accepted_answers": [
+        "支持"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-47",
@@ -1266,7 +1344,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-a-47"
-      }
+      },
+      "accepted_answers": [
+        "前提"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-adapt-b-48",
@@ -1288,7 +1369,10 @@
       "adapted_from": {
         "pair": "zh→en",
         "question_id": "et-zh-en-u35-o-b-a-48"
-      }
+      },
+      "accepted_answers": [
+        "准确性"
+      ]
     },
     {
       "question_id": "et-zh-zh-u35-native-q-01",
