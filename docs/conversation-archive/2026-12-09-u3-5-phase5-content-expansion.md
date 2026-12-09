@@ -62,7 +62,7 @@ Added:
 ## Verification
 
 Focused content workflow [#48290502829](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48290502829) passed:
-- Chinese Flashcard validator: Word 1,447; Definition 165; English Translation 1,415; Chinese Translation 191; Sentence 661.
+- Chinese Flashcard validator: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
 - 6/6 Chinese Flashcard mode tests.
 - 4/4 Malay Flashcard support regression tests.
 - 14/14 existing EducationTile validator tests.
