@@ -24,6 +24,10 @@
 
 ## 2026-12-09 — U3.5 Phase 2 batch-size decision and verification closeout
 
+- Independent catalogue audit reconfirmed 854 distinct characters across 206 base-language entries, 519 legacy catalogue entries, 92 U3.5 main-tranche entries and 37 sixth-tranche entries; no duplicate character keys were found.
+- Structured detail audit reconfirmed 144 characters, 288 Common Contexts and 432 Related Words. All 720 detail records have pinyin and en/zh/ms translations; no untranslated Han characters were found in Malay translations. This is structural validation, not human linguistic certification.
+- No new application content was committed in this QA continuation; next content batch must target 100+ distinct characters.
+
 - Owner requested future dictionary expansion batches of around 100+ distinct characters. Target at least 100 unique character entries per completed batch; do not reduce provenance, pinyin, sense, translation or test quality and do not pad with weak entries. Internal commits may be smaller if the complete batch totals 100+.
 - Confirmed workflow #48228248334 on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968` completed successfully, including the focused Chromium Dictionary/regression browser tests (job `148045280391`).
 - No new application code was committed after that verified head in this continuation. No Staging preview, Supabase write, main merge or Production deployment occurred.
