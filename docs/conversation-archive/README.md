@@ -1,3 +1,4 @@
+- [U3.5 Phase 3 Chinese Lessons batch 02 and 72-lesson content target (2026-12-09)](2026-12-09-u3-5-phase3-chinese-lessons-batch02.md) — adds the remaining 31 lessons, completes 72 lessons (24 per level), 442 practice questions, 72 Malay support translations and 55 additive allowlist migration rows; records structural validation and pending CI/browser QA.
 - [U3.5 Phase 3 Chinese Lessons batch 01 (2026-12-09)](2026-12-09-u3-5-phase3-chinese-lessons-batch01.md) — 24 new permanent lessons, 41 total, 256 practice questions, Malay support translations, additive allowlist migration draft and structural validation evidence.
 - [U3.5 Phase 3 Chinese Lessons capacity and curriculum kickoff (2026-12-09)](2026-12-09-u3-5-phase3-chinese-lessons-kickoff.md) — confirms Malay's 72-lesson baseline, sets the Chinese target at 72 (24 Beginner / 24 Intermediate / 24 Advanced), records the 17-lesson Chinese baseline, new feature branch and implementation/release safeguards.
 
