@@ -122,7 +122,7 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),60);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.examples?.length>0),60);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.exampleMsReviewed&&!!word.exampleMs),24);
- assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),639);
+ assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),675);
  assert.equal(count(chineseFlashcards,word=>word.examples?.length>0),698); // Phase 5 exposes the full authored Chinese sentence inventory.
  assert.equal(count(chineseFlashcards,word=>word.exampleMsReviewed&&!!word.exampleMs),42);
  assert.equal(count(chineseFlashcards,word=>!word.definitionMs),0);
