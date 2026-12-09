@@ -43,7 +43,7 @@ The test transaction rolled back. Temporary approvals, test accounts, sessions a
 ## Exact-head automation
 
 - Workflow #48284814865 passed on the migration-enabled code head `e6c6fbe354350ac60fc4d0ea246f52da4902e7e6`.
-- The later exact-head workflow #48286108456 was started on `eedc49c5322486a56010ebeb01fe1579a65821e8` after adding the authenticated Staging SQL test and updating the Quiz content README. Its final status and test counts must be added after the run completes.
+- Latest exact-head workflow [#48286108456](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48286108456) **passed** on `eedc49c5322486a56010ebeb01fe1579a65821e8`. It passed 15/15 focused Quiz/Lesson Node tests, 7/7 Dictionary/Lesson inventory tests, 16/16 Chromium tests, all 72-lesson body/practice validators, the 585-question zh-ms validator, and the post-generation idempotence check (`git diff --exit-code`). It rebuilt the five Malay runtime slices and confirmed the committed generated artifacts were already current.
 - Earlier content generation and verification runs #48279483141 and #48283005683 passed, including the 585-question pack, 72-lesson practice translations, focused Node suites and 16 Chromium browser checks.
 
 ## Release boundaries and next phase
