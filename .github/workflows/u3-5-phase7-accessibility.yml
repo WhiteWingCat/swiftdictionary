@@ -8,6 +8,7 @@ on:
     paths:
       - "lessons.js"
       - "flashcards.js"
+      - "mock-testing.js"
       - "tests/browser/u3-5-phase7-accessibility.spec.js"
       - ".github/workflows/u3-5-phase7-accessibility.yml"
 
