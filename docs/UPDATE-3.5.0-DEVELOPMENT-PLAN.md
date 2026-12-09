@@ -212,6 +212,8 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 - Runtime privacy/network inspection and full Malaysia PDPA/international transfer risk review: NOT RUN.
 - Full cross-feature regression beyond the existing Phase 6 focused run: NOT RUN.
 
+**Static privacy/dependency follow-up:** Comparing candidate `index.html` against `main` found no new external URL/host; only the versioned content-loader script reference changed. A source scan of the shell, loaders and core learning scripts found no common analytics/tracking SDK markers, `sendBeacon` or WebSocket use. Existing Supabase JS and Hanzi Writer CDN dependencies remain. Runtime network capture, cookie/storage inspection and PDPA/international transfer assessment are still NOT RUN. See the updated Phase 7 initial audit archive.
+
 **Phase 7 status remains IN PROGRESS.** The two accessibility findings must be resolved and retested. Before implementing a cumulative U3.5 fix branch, preserve the standing branch rule: use a focused branch from current `main` unless the owner explicitly authorizes a cumulative branch based on the Phase 6 candidate. No application code, database, preview or deployment was changed in this audit.
 
 
