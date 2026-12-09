@@ -44,3 +44,12 @@ Phase 7 remains **IN PROGRESS**. Both accessibility findings must be resolved an
 ## Phase 6 CI reference
 
 Exact-head workflow [#48306346835](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48306346835) passed on `e3a00cc69faca4b6d4819d6bc4b19d29ce7ddff9`. Its completed job steps include all content validators, 102 Node tests, 37 Chromium browser tests and JavaScript syntax checks. These Phase 6 results are context only and do not count as Phase 7 device/performance/accessibility acceptance.
+
+## Follow-up static privacy and dependency scan
+
+Compared candidate `index.html` external script references and external URLs with `main`, and scanned the candidate shell/content loaders and Lessons, Quiz, Flashcards, Games and mock-testing scripts for common analytics/tracking SDK markers, `sendBeacon`, WebSocket and direct `fetch` use.
+
+- The only external script-reference change is the versioned content loader (`js/core/content-loader.js` from v3.2.0-p2 to v3.5.0-p1). No new external host or external URL was introduced in `index.html` compared with `main`.
+- No common analytics/tracking SDK markers were found in the scanned files; no `sendBeacon` or WebSocket use was found.
+- Existing third-party CDN usage remains present for Supabase JS and Hanzi Writer / Hanzi Writer data. The static scan does not determine the CDN's runtime request pattern, network metadata exposure, privacy policy or cross-border processing.
+- Runtime network capture, storage/cookie inspection and PDPA/international transfer assessment remain **NOT RUN**. This static source scan is not a legal compliance review.
