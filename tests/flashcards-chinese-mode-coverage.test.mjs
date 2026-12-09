@@ -9,8 +9,9 @@ const all = [...source.characters, ...source.vocabulary, ...source.phrases];
 const normalize = value => String(value || "").normalize("NFKC").replace(/[\\s\\p{P}\\p{S}]+/gu, "").toLocaleLowerCase();
 const blank = (sentence, word) => String(sentence || "").split(String(word || "")).join("_____").replace(/(?:_____){2,}/g, "_____");
 
-test("Chinese Flashcard mode expansion preserves the 1,447-card bank and audited coverage", () => {
+test("Chinese Flashcard mode expansion preserves the 1,483-card bank and audited coverage", () => {
   assert.equal(all.length, 1483);
+  assert.equal(source.phrases.length, 60);
   assert.equal(source.status, "draft");
   assert.equal(all.filter(card => card.availableModes.includes("word")).length, 1483);
   assert.equal(all.filter(card => card.availableModes.includes("definition")).length, 201);
