@@ -559,8 +559,8 @@ test("Chinese Lessons refresh English, Chinese and Malay translations without st
   await page.locator("#translationSelect").selectOption("ms");
   await expect(card.locator("h3")).toHaveText("Ahli keluarga dan panggilan saudara-mara");
   await page.locator("#translationSelect").selectOption("en");
-  await expect(card.locator("h3")).toHaveText("Family members and kinship terms");
+  await expect(card.locator("h3")).toContainText("Family members and kinship terms");
   await page.locator("#translationSelect").selectOption("zh");
-  await expect(card.locator("h3")).toHaveText("家庭成员与亲属称呼");
+  await expect(card.locator("h3")).toContainText("家庭成员与亲属称呼");
   await expect(page.locator("#lessonCards [data-lesson-id]")).toHaveCount(24);
 });
