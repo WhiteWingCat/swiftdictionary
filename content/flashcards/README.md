@@ -16,7 +16,7 @@ This directory contains the private authoring source for the Chinese Flashcard b
 | Word | 1,447 |
 | Definition | 165 |
 | English Translation | 1,415 |
-| Chinese same-language Translation | 72 |
+| Chinese same-language Translation | 191 |
 | Sentence | 661 |
 
 Definition Recall is enabled only when the Chinese clue does not expose the answer and is unique across the eligible set. Sentence Recall is enabled only when the sentence contains the target and the answer-blanked cue is unique. One sentence candidate (非常) remains excluded because its blanked cue duplicates the already eligible 挺 sentence.
