@@ -3,10 +3,10 @@
 **Status:** PLAN FINALIZED — 2026-12-08  
 **Phase 0 status:** COMPLETE — read-only audit, 2026-12-08  
 **Phase 1 status:** COMPLETE — requirements/data-contract design, 2026-12-08  
-**Phase 2 status:** IN PROGRESS — **543 new characters** (1,268 total); the eighth tranche added 161 distinct entries. Structured detail enrichment now covers 244 characters with 488 Common Contexts and 732 Related Words. All 100 seventh-tranche characters have two contexts and three related words. Ten eighth-tranche polyphonic characters have explicit reading/sense mappings. Workflow #48236990803 passed syntax, 17/17 Node tests and 25/25 Chromium tests; the follow-up test-title-only correction also passed workflow #48237159600 on the latest app head.  
+**Phase 2 status:** IN PROGRESS — **655 net new characters** (1,380 total) over the 725-character baseline. Structured detail enrichment covers **292 characters / 584 Common Contexts / 876 Related Words**. The tenth-tranche candidate was audited against the complete legacy inventory; overlapping drafts were removed and only three net-new headwords (迟、朵、派) remain in that tranche. Candidate `e127ec7eed4fc640a9d1efcef1000f46a5cd1c5f` passed syntax and 22/22 Node tests; Chromium browser regression is still running. Cloudflare Pages build check passed.  
 **Implementation status:** Phase 2 Dictionary work in progress  
 **Documentation branch:** `docs/master-development-record`  
-**Next step:** Continue Common Contexts and Related Words coverage for the 161-character eighth tranche, then proceed with source/licensing, translation, performance and responsive verification. Do not show a Staging preview until the owner requests it. The owner explicitly requested no Staging preview until they ask for it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
+**Next step:** Continue 100+ net-new characters per batch, auditing candidates against the complete 1,380-character inventory before authoring. Continue structured Common Contexts and Related Words coverage, then complete source/licensing, translation, performance and responsive verification. Do not show a Staging preview until the owner requests it. See [Phase 0 Audit](UPDATE-3.5.0-PHASE-0-AUDIT.md).
 
 ## 1. Purpose
 
