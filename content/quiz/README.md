@@ -49,21 +49,21 @@ The minimum and target checks are per selected difficulty. Because question IDs 
 
 - File: `questions.zh-en.draft.json`
 - Learning course: Simplified Chinese; supporting translation language: English.
-- Complete draft bank: **475 questions** — **348 knowledge** and **127 English-to-Chinese sentence translation** questions.
+- Complete draft bank: **585 questions** — **348 knowledge** and **237 English-to-Chinese translation** questions.
 - Difficulty distribution:
-  - Beginner: 112 knowledge + 41 translation.
-  - Intermediate: 112 knowledge + 43 translation.
-  - Advanced: 124 knowledge + 43 translation.
-- Curriculum map: **72 permanent Chinese lessons** (24 Beginner / 24 Intermediate / 24 Advanced). The original 145 questions remain unchanged. U3.5 adds **330 new questions** across the 55 Phase 3 lessons: four vocabulary-recognition questions and two sentence-translation questions per lesson.
-- Knowledge items test Chinese vocabulary recognition with pinyin-supported options. Translation items use English sentence prompts and four Simplified Chinese sentence choices with pinyin and Chinese explanations. Correct-answer positions are varied.
-- Chinese–Chinese remains supported by showing the learning-language content; English-to-Chinese translation items remain eligible only when English is selected as the support language. Chinese–Malay has a separate existing typed-question content path; see the U3.5 Phase 1 audit note about the 60 source migration rows and the unresolved difference from the earlier 63-row inventory.
-- The 330 U3.5 additions carry `contentStatus: "approved"`, `reviewBasis: "ai_assisted_owner_approved_for_live_review"` and original-content provenance, following the owner's U3.5 live-community-review decision. This does **not** claim independent human/native-speaker review.
+  - Beginner: 112 knowledge + 75 translation.
+  - Intermediate: 112 knowledge + 81 translation.
+  - Advanced: 124 knowledge + 81 translation.
+- Curriculum map: **72 permanent Chinese lessons** (24 Beginner / 24 Intermediate / 24 Advanced). The original 145 questions remain unchanged. U3.5 adds **440 new questions** across the 55 Phase 3 lessons: four Chinese-prompt Pinyin-recognition questions, two English-to-Chinese vocabulary questions and two English-to-Chinese sentence questions per lesson.
+- Pinyin-recognition options contain tone-marked Pinyin; prompts stay Chinese-only and omit the target Pinyin to avoid revealing the answer. Vocabulary and sentence translation items use English prompts with four Simplified Chinese answer choices, Pinyin and Chinese explanations. Correct-answer positions are varied.
+- Chinese–Chinese remains useful through the Chinese-only Pinyin and existing knowledge questions. English-to-Chinese translation items are eligible only when English is selected as the support language. Chinese–Malay has a separate existing typed-question content path; the source migration contains 60 direct zh-to-ms fill-blank rows, while the earlier Phase 1 inventory note said 63. Their live approval/availability remains unverified and no runtime path is changed in Phase 4.
+- The 440 U3.5 additions carry `contentStatus: "approved"`, `reviewBasis: "ai_assisted_owner_approved_for_live_review"` and original-content provenance, following the owner's U3.5 live-community-review decision. This does **not** claim independent human/native-speaker review.
 - The JSON pack remains `status: "draft"` for database import. The exporter emits `status='draft'`; no SQL import, Staging write or Production write is authorised by this content task.
 
 ### Chinese bank workflow
 
 1. Edit `questions.zh-en.draft.json` and `curriculum-map.zh.json`. Keep every question linked to one of the 72 permanent lessons and a valid learning objective.
-2. Run `node scripts/quiz/validate-chinese-question-bank.mjs`. It checks all 72 lesson mappings, 24/24/24 distribution, four new vocabulary and two translation questions for each new lesson, answer keys, unique prompts/options, pinyin, translation prompt conventions and publication-review provenance.
+2. Run `node scripts/quiz/validate-chinese-question-bank.mjs`. It checks all 72 lesson mappings, 24/24/24 distribution, four Pinyin-recognition, two vocabulary-translation and two sentence-translation questions for each new lesson, answer keys, unique prompts/options, pinyin, translation prompt conventions and publication-review provenance.
 3. Run `node scripts/quiz/validate-chinese-question-bank.mjs --emit-sql` only to produce a draft-only import. The exporter writes `status='draft'` and never approves content.
 4. The owner has approved AI-assisted U3.5 Chinese content for live community review. Friends' and owner's feedback will inform corrections; automated structure checks do not certify linguistic accuracy.
 5. Do not apply the Chinese Quiz import or change database availability until the separate release gate is explicitly authorised. Preserve secure server-only answer keys and the existing authenticated Quiz lifecycle.
