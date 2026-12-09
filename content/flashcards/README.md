@@ -6,7 +6,7 @@ This directory contains the private authoring source for the Chinese Flashcard b
 
 - 519 single-character cards
 - 904 vocabulary cards
-- 24 phrase cards
+- 60 phrase cards
 - 1,483 total cards
 
 ## Phase 5 mode coverage
@@ -21,9 +21,9 @@ This directory contains the private authoring source for the Chinese Flashcard b
 
 Definition Recall is enabled only when the Chinese clue does not expose the answer and is unique across the eligible set. Sentence Recall is enabled only when the sentence contains the target and the answer-blanked cue is unique. One sentence candidate (非常) remains excluded because its blanked cue duplicates the already eligible 挺 sentence.
 
-Chinese same-language Translation Recall now has 191 distinct Chinese gloss/cues. The Phase 5 batch adds 119 vocabulary glosses; each cue avoids the answer, differs from the card's definition and is unique across the eligible set. This is intentionally conservative: source glosses that repeat the headword remain ineligible.
+Chinese same-language Translation Recall now has 227 distinct Chinese glosses/cues. The Phase 5 batch adds 119 vocabulary glosses and 36 phrase glosses; each cue avoids the answer, differs from the card's definition and is unique across the eligible set. This is intentionally conservative: source glosses that repeat the headword remain ineligible.
 
-The Malay support overlay currently contains definitions for all 1,447 existing cards. Its 603 machine-assisted example translations are not automatically eligible for Malay Sentence Recall: the runtime continues to require `exampleMsReviewed` and a non-empty `exampleMs`. Only 42 existing examples currently satisfy that review gate. No Phase 5 change bypasses it.
+The Malay support overlay currently contains definitions for all 1,483 cards. Its 639 machine-assisted example translations are not automatically eligible for Malay Sentence Recall: the runtime continues to require `exampleMsReviewed` and a non-empty `exampleMs`. Only 42 existing examples currently satisfy that review gate. No Phase 5 change bypasses it.
 
 ## Provenance and release
 
