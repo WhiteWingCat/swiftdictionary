@@ -2,7 +2,7 @@
 
 ## Owner direction
 
-The owner asked development to continue expanding the Chinese Dictionary and explicitly said not to provide a Staging preview until they request one. Continue implementation and verification on the existing U3.5 Phase 2 feature branch. Do not merge to main, write to Supabase, or promote/deploy Production.
+The owner asked development to continue expanding the Chinese Dictionary and explicitly said not to provide a Staging preview until they request one. Continue implementation and verification on the existing U3.5 Phase 2 feature branch. Do not merge to main, write to Supabase, or promote/deploy Production. The owner additionally requested batches of around 100+ distinct character entries; future expansion batches must target at least 100 unique characters without weakening source, accuracy or validation standards.
 
 ## Branch and recovery point
 
@@ -29,11 +29,8 @@ The owner asked development to continue expanding the Chinese Dictionary and exp
   - Structured-content tests: FAILED because the fixed expected record counts still asserted the previous 258 Common Contexts / 387 Related Words after adding 30 / 45 records. This was a stale test expectation, not a data-structure failure.
   - Browser dependencies and browser tests were skipped because the preceding content test failed.
 - Corrected the pinyin token and the exact test expectations in subsequent commits.
-- Workflow #48228248334 on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`:
-  - JavaScript syntax: PASSED.
-  - Structured-content/pinyin Node tests: PASSED.
-  - Focused Chromium tests: PENDING at archive creation; browser dependency installation was in progress. Do not claim the browser suite passed until the workflow completes.
-- Cloudflare Pages branch build was in progress for the current head; no preview link is being handed to the owner.
+- Workflow #48228248334 on `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968` completed with SUCCESS. JavaScript syntax, structured-content/pinyin Node tests, dependency installation and focused Chromium Dictionary/regression browser tests all PASSED. The workflow job `chinese-dictionary` completed successfully (job ID `148045280391`).
+- This confirms automated focused browser verification only; no manual visual inspection of a Staging preview is claimed. No preview link is being handed to the owner.
 - The old Workers Builds integration for `swiftdictionary-testing` is retired and is not treated as the Cloudflare Pages deployment.
 
 ## Safety and release state
@@ -46,4 +43,12 @@ The owner asked development to continue expanding the Chinese Dictionary and exp
 
 ## Exact recovery point
 
-Continue from `u3.5-phase2-dictionary` at `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`. Phase 2 remains IN PROGRESS.
+## New owner batching requirement
+
+- On 2026-12-09, the owner requested around 100+ character entries per expansion batch. Target at least 100 distinct, non-duplicate Chinese character entries in each presented batch. Keep provenance, linguistic checks, translations and automated validation at the same quality level; do not pad a batch with weak or mechanically generated entries. Internal implementation commits may be smaller, but the completed batch should total 100+ distinct characters.
+
+## Updated verification and recovery point
+
+- Focused workflow #48228248334 completed successfully on exact head `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`; all steps including Chromium browser tests passed.
+- No application code was changed after that tested head in this continuation. No Staging preview, Supabase write, main merge or Production deployment occurred.
+- Continue from `u3.5-phase2-dictionary` at `6d4dcd2d1fb54d394af3ac055f3c257bc4d60968`. Phase 2 remains IN PROGRESS.
