@@ -82,14 +82,15 @@ for(const [d,min] of Object.entries({beginner:24,intermediate:24,advanced:24})){
  if(mappedDifficultyCounts[d]!==min)errors.push("curriculum map must contain 24 "+d+" lessons; found "+mappedDifficultyCounts[d]);
 }
 for(const [lessonId,lesson] of Object.entries(map.lessons||{})){
- if(lesson.objectives?.some(o=>o.id==="core-vocabulary"||o.id==="sentence-translation")){
+ if(lesson.objectives?.some(o=>o.id==="pinyin-recognition"||o.id==="vocabulary-translation"||o.id==="sentence-translation")){
   const lessonQuestions=(pack.questions||[]).filter(q=>q.source_lesson_id===lessonId);
   for(const q of lessonQuestions){
    if(q.contentStatus!=="approved"||q.reviewBasis!=="ai_assisted_owner_approved_for_live_review"||typeof q.provenance!=="string"||!q.provenance.trim())errors.push(q.question_id+" is missing U3.5 owner-approved live-review metadata");
   }
-  const knowledge=lessonQuestions.filter(q=>q.question_type==="knowledge"&&q.learning_objective_id==="core-vocabulary").length;
-  const translations=lessonQuestions.filter(q=>q.question_type==="chinese_translation"&&q.learning_objective_id==="sentence-translation").length;
-  if(knowledge<4||translations<2)errors.push(lessonId+" requires at least four new vocabulary questions and two sentence translations; found "+knowledge+" and "+translations);
+  const pinyin=lessonQuestions.filter(q=>q.question_type==="knowledge"&&q.learning_objective_id==="pinyin-recognition").length;
+  const wordTranslations=lessonQuestions.filter(q=>q.question_type==="chinese_translation"&&q.learning_objective_id==="vocabulary-translation").length;
+  const sentenceTranslations=lessonQuestions.filter(q=>q.question_type==="chinese_translation"&&q.learning_objective_id==="sentence-translation").length;
+  if(pinyin<4||wordTranslations<2||sentenceTranslations<2)errors.push(lessonId+" requires four Pinyin-recognition, two vocabulary-translation and two sentence-translation questions; found "+pinyin+", "+wordTranslations+" and "+sentenceTranslations);
  }
 }
 if((pack.questions||[]).some(q=>q.release_approved===true))errors.push("U3.5 Phase 4 draft content must not carry automatic release approval");
