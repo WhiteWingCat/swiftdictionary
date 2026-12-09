@@ -1,0 +1,36 @@
+name: U3.5 Phase 7 Accessibility Regression
+
+on:
+  push:
+    branches:
+      - u3.5-phase7-accessibility-fixes
+    paths:
+      - "lessons.js"
+      - "flashcards.js"
+      - "tests/browser/u3-5-phase7-accessibility.spec.js"
+      - ".github/workflows/u3-5-phase7-accessibility.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  accessibility-browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Validate changed JavaScript syntax
+        run: |
+          node --check lessons.js
+          node --check flashcards.js
+      - name: Run Phase 7 accessibility browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
