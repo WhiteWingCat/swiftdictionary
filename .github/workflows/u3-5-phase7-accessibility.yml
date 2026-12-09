@@ -8,7 +8,9 @@ on:
     paths:
       - "lessons.js"
       - "flashcards.js"
+      - "index.html"
       - "mock-testing.js"
+      - "tests/browser/u3-4-global-shell.spec.js"
       - "tests/browser/u3-5-phase7-accessibility.spec.js"
       - ".github/workflows/u3-5-phase7-accessibility.yml"
 
@@ -32,7 +34,19 @@ jobs:
         run: |
           node --check lessons.js
           node --check flashcards.js
+          node --check mock-testing.js
       - name: Run Phase 7 accessibility browser regression
         env:
           CI: "true"
         run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run focused language-pair and responsive regressions
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-4-global-shell.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-5-chinese-quiz-content.spec.js
+          --grep "Global course and translation selectors|Malay course supports Malay|Responsive shared shell|all nine English, Chinese and Malay course/translation pairs|Chinese Lessons refresh English, Chinese and Malay translations|Chinese Dictionary shows translated Common Contexts|Chinese detail enrichment and Pinyin Family remain inside a narrow mobile viewport|Chinese–Chinese Pinyin questions|Chinese–English sentence translation questions|Chinese–Malay Pinyin questions|Chinese–Malay translation questions"
+          --config=playwright.config.js --workers=2 --retries=0
