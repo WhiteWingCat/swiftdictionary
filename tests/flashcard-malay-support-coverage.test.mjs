@@ -107,8 +107,8 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(englishPhrases,word=>word.examples?.length>0),25);
  assert.equal(count(englishPhrases,word=>word.exampleMsReviewed&&!!word.exampleMs),25);
 
- assert.equal(chineseFlashcards.length,1447);
- assert.equal(count(chineseFlashcards,word=>!!word.definitionMs),1447);
+ assert.equal(chineseFlashcards.length,1483);
+ assert.equal(count(chineseFlashcards,word=>!!word.definitionMs),1483);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"),519);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&!!word.definitionMs),519);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&word.examples?.length>0),519);
@@ -117,12 +117,12 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&!!word.definitionMs),904);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.examples?.length>0),119); // Phase 5 exposes the existing authored Chinese examples to Sentence Recall.
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.exampleMsReviewed&&!!word.exampleMs),18);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"),24);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),24);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.examples?.length>0),24);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.examples?.length>0),60);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.exampleMsReviewed&&!!word.exampleMs),24);
- assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),603);
- assert.equal(count(chineseFlashcards,word=>word.examples?.length>0),662); // Phase 5 exposes the full authored Chinese sentence inventory.
+ assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),639);
+ assert.equal(count(chineseFlashcards,word=>word.examples?.length>0),698); // Phase 5 exposes the full authored Chinese sentence inventory.
  assert.equal(count(chineseFlashcards,word=>word.exampleMsReviewed&&!!word.exampleMs),42);
  assert.equal(count(chineseFlashcards,word=>!word.definitionMs),0);
 });
