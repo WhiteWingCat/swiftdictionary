@@ -14510,7 +14510,8 @@
       ],
       "difficulty": "advanced",
       "translationLanguages": [
-        "en"
+        "en",
+        "zh"
       ]
     },
     {
@@ -14615,7 +14616,9 @@
       "pinyin": "Bā yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14638,7 +14641,9 @@
       "pinyin": "bāng máng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14661,7 +14666,8 @@
       "pinyin": "bāng zhù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14684,7 +14690,9 @@
       "pinyin": "shū bāo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14707,7 +14715,9 @@
       "pinyin": "bāo zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14730,7 +14740,9 @@
       "pinyin": "zhǔn bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14753,7 +14765,9 @@
       "pinyin": "shè bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14776,7 +14790,9 @@
       "pinyin": "bǐ jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14799,7 +14815,9 @@
       "pinyin": "Bǐ rú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14822,7 +14840,9 @@
       "pinyin": "zuǒ bian",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14845,7 +14865,9 @@
       "pinyin": "páng biān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14868,7 +14890,9 @@
       "pinyin": "jīng cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14891,7 +14915,9 @@
       "pinyin": "cháng jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14914,7 +14940,9 @@
       "pinyin": "jī chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14937,7 +14965,9 @@
       "pinyin": "guǎng chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14960,7 +14990,9 @@
       "pinyin": "chàng gē",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14983,7 +15015,9 @@
       "pinyin": "hé chàng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15006,7 +15040,9 @@
       "pinyin": "yī cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15029,7 +15065,9 @@
       "pinyin": "xià cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15052,7 +15090,9 @@
       "pinyin": "dǎ diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15075,7 +15115,9 @@
       "pinyin": "dǎ qiú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15098,7 +15140,9 @@
       "pinyin": "dà jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15121,7 +15165,9 @@
       "pinyin": "dà xiǎo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15144,7 +15190,9 @@
       "pinyin": "dì fāng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15167,7 +15215,9 @@
       "pinyin": "dì miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15190,7 +15240,9 @@
       "pinyin": "dì di",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15213,7 +15265,9 @@
       "pinyin": "xiōng dì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15236,7 +15290,9 @@
       "pinyin": "dì yī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15259,7 +15315,9 @@
       "pinyin": "dì èr",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15282,7 +15340,9 @@
       "pinyin": "yī diǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15305,7 +15365,9 @@
       "pinyin": "diǎn xin",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15328,7 +15390,9 @@
       "pinyin": "dòng wù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15351,7 +15415,9 @@
       "pinyin": "huó dòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15374,7 +15440,9 @@
       "pinyin": "shǒu dū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15397,7 +15465,9 @@
       "pinyin": "jī è",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15420,7 +15490,9 @@
       "pinyin": "ér zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15443,7 +15515,9 @@
       "pinyin": "ér tóng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": []
@@ -15464,7 +15538,9 @@
       "pinyin": "fàng xué",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15487,7 +15563,9 @@
       "pinyin": "fàng xīn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15510,7 +15588,9 @@
       "pinyin": "fēi jī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15533,7 +15613,9 @@
       "pinyin": "fēi xíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15556,7 +15638,8 @@
       "pinyin": "fēi cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15579,7 +15662,9 @@
       "pinyin": "fēi fǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15602,7 +15687,8 @@
       "pinyin": "fēn zhōng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15625,7 +15711,9 @@
       "pinyin": "bù fen",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15648,7 +15736,9 @@
       "pinyin": "gān jìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15671,7 +15761,9 @@
       "pinyin": "gàn huó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15694,7 +15786,9 @@
       "pinyin": "gāo xìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15717,7 +15811,8 @@
       "pinyin": "gāo shān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15740,7 +15835,9 @@
       "pinyin": "gào sù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15763,7 +15860,9 @@
       "pinyin": "gōng gào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15786,7 +15885,9 @@
       "pinyin": "gē qǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15809,7 +15910,9 @@
       "pinyin": "tú shū guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15832,7 +15935,9 @@
       "pinyin": "fàn guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15855,7 +15960,9 @@
       "pinyin": "guì zhòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15878,7 +15985,9 @@
       "pinyin": "bǎo guì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15901,7 +16010,9 @@
       "pinyin": "guó jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15924,7 +16035,9 @@
       "pinyin": "wài guó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15947,7 +16060,9 @@
       "pinyin": "guò nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15970,7 +16085,9 @@
       "pinyin": "jīng guò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15993,7 +16110,9 @@
       "pinyin": "hái zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16016,7 +16135,9 @@
       "pinyin": "nǚ hái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16039,7 +16160,8 @@
       "pinyin": "Hàn yǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": []
@@ -16060,7 +16182,8 @@
       "pinyin": "hàn zì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16083,7 +16206,9 @@
       "pinyin": "hào mǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16106,7 +16231,9 @@
       "pinyin": "wèn hào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16129,7 +16256,9 @@
       "pinyin": "shí hou",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16152,7 +16281,9 @@
       "pinyin": "děng hòu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": []
@@ -16173,7 +16304,9 @@
       "pinyin": "shuō huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16196,7 +16329,8 @@
       "pinyin": "diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16219,7 +16353,9 @@
       "pinyin": "huài rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16242,7 +16378,9 @@
       "pinyin": "huài chu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16265,7 +16403,9 @@
       "pinyin": "huān yíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16288,7 +16428,9 @@
       "pinyin": "xǐ huan",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16311,7 +16453,9 @@
       "pinyin": "jī qì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16334,7 +16478,9 @@
       "pinyin": "jī huì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16357,7 +16503,8 @@
       "pinyin": "jǐ ge",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16380,7 +16527,9 @@
       "pinyin": "jī hū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16403,7 +16552,9 @@
       "pinyin": "jì de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16426,7 +16577,9 @@
       "pinyin": "rì jì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16449,7 +16602,9 @@
       "pinyin": "jià qī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16472,7 +16627,9 @@
       "pinyin": "zhēn jiǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16495,7 +16652,9 @@
       "pinyin": "fáng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16518,7 +16677,9 @@
       "pinyin": "zhōng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16541,7 +16702,9 @@
       "pinyin": "kàn jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16564,7 +16727,9 @@
       "pinyin": "jiàn miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16587,7 +16752,9 @@
       "pinyin": "jiào shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16609,7 +16776,9 @@
       "contentStatus": "draft",
       "pinyin": "jiào shī",
       "availableModes": [
-        "word"
+        "word",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": []
@@ -16630,7 +16799,9 @@
       "pinyin": "jiào zuò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16653,7 +16824,9 @@
       "pinyin": "jiào xǐng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16676,7 +16849,9 @@
       "pinyin": "jué de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16699,7 +16874,9 @@
       "pinyin": "shuì jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16722,7 +16899,9 @@
       "pinyin": "jiè shào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16745,7 +16924,9 @@
       "pinyin": "jiè rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16768,7 +16949,9 @@
       "pinyin": "jīn tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16791,7 +16974,9 @@
       "pinyin": "jīn nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16814,7 +16999,9 @@
       "pinyin": "jìn lái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16837,7 +17024,9 @@
       "pinyin": "jìn rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16860,7 +17049,9 @@
       "pinyin": "Běi jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16883,7 +17074,9 @@
       "pinyin": "Nán jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16906,7 +17099,9 @@
       "pinyin": "jìng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16929,7 +17124,9 @@
       "pinyin": "Jiǔ yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16952,7 +17149,9 @@
       "pinyin": "jiù shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16975,7 +17174,9 @@
       "pinyin": "jiù yào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16998,7 +17199,9 @@
       "pinyin": "kǎo shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17021,7 +17224,9 @@
       "pinyin": "kǎo lǜ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17044,7 +17249,9 @@
       "pinyin": "kǒu kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17067,7 +17274,9 @@
       "pinyin": "jiě kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17090,7 +17299,9 @@
       "pinyin": "kè rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17113,7 +17324,9 @@
       "pinyin": "kè qi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17136,7 +17349,9 @@
       "pinyin": "shàng kè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17159,7 +17374,9 @@
       "pinyin": "kè běn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17182,7 +17399,9 @@
       "pinyin": "yī kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17205,7 +17424,9 @@
       "pinyin": "fāng kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17228,7 +17449,9 @@
       "pinyin": "lǎo shī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17251,7 +17474,9 @@
       "pinyin": "lǎo rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17274,7 +17499,9 @@
       "pinyin": "láo lèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17297,7 +17524,9 @@
       "pinyin": "lěng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17320,7 +17549,9 @@
       "pinyin": "lěng tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -35983,5 +36214,6 @@
     "definition": "Only cards with target-free Chinese descriptive cues are eligible: 29 characters and 24 authored phrases. Other single-character entries are withheld until an original clue can be written without revealing the answer.",
     "translation": "English and Chinese Translation Recall are enabled only when the language-specific cue is unique and does not contain the answer. 445 cards with answer-revealing Chinese cues are withheld from Chinese Translation Recall; 27 character cards still lack a reviewed Chinese equivalent.",
     "sentence": "characters and authored phrases; multi-character vocabulary needs contextual example sentences"
-  }
+  },
+  "content_version": "u3.5-phase5-modes-2026-12-09"
 }
