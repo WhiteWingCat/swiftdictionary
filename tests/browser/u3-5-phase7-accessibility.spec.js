@@ -41,8 +41,15 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   const firstLesson=page.locator("#lessonCards .lesson-card").first();
   await expect(firstLesson).toBeVisible({timeout:15000});
   await expect(firstLesson).toBeEnabled();
-  await expect.poll(()=>page.evaluate(()=>ls.busy)).toBe(false);
+  const beforeClick=await page.evaluate(()=>({busy:ls.busy,user:currentUser?.id||null,hasSupabase:!!supabaseClient,course,translationLanguage}));
+  expect(beforeClick.busy).toBe(false);
+  expect(beforeClick.user).toBeTruthy();
+  expect(beforeClick.hasSupabase).toBe(true);
+  const handlerType=await firstLesson.evaluate(node=>typeof node.onclick);
+  expect(handlerType).toBe("function");
+  await firstLesson.evaluate(node=>{node.addEventListener("click",()=>{window.__phase7LessonClickSeen=true;},{once:true});});
   await firstLesson.click();
+  await expect.poll(()=>page.evaluate(()=>Boolean(window.__phase7LessonClickSeen))).toBe(true);
   await expect.poll(()=>page.evaluate(()=>Boolean(ls.active))).toBe(true, {timeout:10000});
   await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
