@@ -54,3 +54,13 @@ Measured at 412×823 with Chrome DevTools Protocol CPU throttling set to 4×. Ti
 - No legal certification or conclusion that PDPA does or does not apply.
 
 Phase 7 remains **IN PROGRESS**. Privacy/legal readiness remains blocked pending owner/legal review of operator identity/contact, Privacy Notice, DPO applicability, cross-border transfers, processor terms, retention/data portability and breach response. Exact candidate regression remains pending PR #39.
+
+## Exact U3.5 candidate verification
+
+- Candidate-only verification PR [#39](https://github.com/WhiteWingCat/swiftdictionary/pull/39) added two dedicated Phase 7 Playwright specs and a workflow; it was merged into `u3.5-phase6-linguistic-qa` as `ba77beb91101f0348398a74d3977679c8d638034`. Only new test/workflow files were added; no application files were changed.
+- Exact candidate workflow [#48326285697](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48326285697) passed **21/21 Chromium tests** plus JavaScript syntax checks on the candidate PR merge ref.
+- Additional U3.5 candidate-specific coverage passed: Chinese Dictionary Pinyin Family at narrow mobile width; Chinese Lesson title/topic/summary in Malaysian Malay; Chinese–Chinese Pinyin, Chinese–English translation, Chinese–Malay Pinyin and Chinese–Malay translation Quiz questions.
+- Candidate 4× CPU / 412×823 Dictionary search p50/p75: English 0.7/1.2 ms; Chinese 1.0/1.4 ms; Malay 0.8/1.2 ms.
+- The candidate branch now retains the test harness for repeatable Phase 7 regression. `main` remains unchanged.
+
+Privacy/legal review remains the outstanding Phase 7 blocker. Physical-device screenshots, screen-reader testing, full page-load LCP/CLS/long-task/memory and compressed transfer-size measurements, production-config network/storage inspection and broader full-suite regression remain incomplete.
