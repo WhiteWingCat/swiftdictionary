@@ -519,3 +519,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-09 — U3.5 Phase 6 closeout and Phase 7 kickoff
 
 - [U3.5 Phase 6 closeout and Phase 7 kickoff](2026-12-09-u3-5-phase6-closeout-phase7-kickoff.md) — records the owner's explicit non-blocking licensing/provenance risk approval and conditions, Phase 6 completion based on passed exact-head automated QA, the preserved distinction between risk acceptance and full corpus licence verification, and the start of Phase 7 responsive/accessibility/performance/privacy/cross-feature regression. No Staging/Production changes, main merge, preview or deployment; Phase 8 remains separately gated.
+
+
+## 2026-12-09 — U3.5 Phase 7 initial static audit
+
+- [U3.5 Phase 7 initial static responsive, accessibility and performance audit](2026-12-09-u3-5-phase7-initial-static-audit.md) — records the Phase 6 candidate source-level audit, responsive/reduced-motion and lazy-loading evidence, HTML/source-size comparison, two confirmed accessibility defects (missing lesson-detail accessible-name target and Flashcards body-level modal focus management), and the remaining device, runtime, performance and privacy checks that have not yet run. Phase 7 remains open; no code, database, preview or deployment changes.
