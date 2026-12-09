@@ -58,6 +58,8 @@ for (const [difficulty, rule] of Object.entries(expected)) {
     assert.ok(lesson.topic_id, "Missing stable topic ID: " + lesson.id);
     const malay = sandbox.window.SWIFT_LESSON_TRANSLATIONS_MS?.zh?.[lesson.id];
     assert.ok(malay && malay.topic && malay.title && malay.summary && malay.explanation, "Missing Malaysian Malay support translation: " + lesson.id);
+    assert.ok(malay.summary.length >= 45 && !/penggunaan bahasa Cina bagi topik ini/i.test(malay.summary), "Malay lesson summary must be topic-specific: " + lesson.id);
+    assert.ok(malay.explanation.length >= 90 && !/Perhatikan struktur ayat, makna, nada dan konteks penggunaan/i.test(malay.explanation), "Malay lesson explanation must be substantive and topic-specific: " + lesson.id);
     assert.ok(migration.includes("'" + lesson.id + "'") || phase3Migration.includes("'" + lesson.id + "'") || phase3MigrationBatch02.includes("'" + lesson.id + "'"), "Supabase content catalogue is missing lesson ID: " + lesson.id);
     validateBilingual(lesson.topicDisplay, lesson.id + ".topicDisplay");
     validateBilingual(lesson.title, lesson.id + ".title");
