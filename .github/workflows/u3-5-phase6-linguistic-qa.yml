@@ -51,11 +51,34 @@ jobs:
           done
       - name: Run consolidated Chinese linguistic integrity checks
         run: node --test tests/u35-phase6-linguistic-integrity.test.mjs
+      - name: Validate Chinese Dictionary structure and pinyin families
+        run: node --test tests/chinese-dictionary-u3-5.test.cjs
+      - name: Run Malay lesson and Quiz translation coverage checks
+        run: node --test tests/malay-lesson-translation-coverage.test.mjs tests/malay-quiz-support-translation-coverage.test.mjs
       - name: Run focused Flashcard, EducationTile and daily activity tests
         run: |
           node --test tests/flashcards-chinese-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/daily-application-reader-hotfix.test.mjs
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Chinese Dictionary and Lessons browser regression
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/update-2-7-0-chinese-filters.spec.js
+          --config=playwright.config.js --workers=2 --retries=0
       - name: Validate JavaScript syntax
         run: |
           node --check daily-learning.js
           node --check data/chinese-lessons.js
           node --check data/chinese-daily-learning.js
+          node --check data/chinese-dictionary-u3-5.js
+          node --check data/chinese-dictionary-u3-5-details.js
+          node --check data/chinese-dictionary-u3-5-reading-overrides.js
+          node --check js/languages/chinese-dictionary-detail.js
+          node --check js/core/content-loader.js
