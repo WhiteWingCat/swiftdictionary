@@ -76,7 +76,7 @@ test("Every Chinese Quiz question has a structurally aligned zh-ms record with M
   assert.deepEqual(row.options.map(option=>option.id),question.options.map(option=>option.id),question.question_id+" option IDs must remain aligned");
   const supportOptions=row.options.map(option=>question.question_type==="chinese_translation"?option.learning_text:option.translation_text);
   assert.ok(supportOptions.every(value=>typeof value==="string"&&value.trim()),question.question_id+" has empty Malay option text");
-  const normalized=supportOptions.map(value=>value.normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\\p{L}\\p{N}]+/gu," ").trim());
+  const normalized=supportOptions.map(value=>value.normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\p{L}\p{N}]+/gu," ").trim());
   assert.equal(new Set(normalized).size,normalized.length,question.question_id+" has duplicate Malay option text");
   for(let index=0;index<question.options.length;index++){
    const sourceOption=question.options[index],translatedOption=row.options[index];
