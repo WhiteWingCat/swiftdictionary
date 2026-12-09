@@ -76,7 +76,7 @@ test("Global course and translation selectors are custom, keyboard accessible an
   await expect(translationTrigger).toBeFocused();
 });
 
-test("Malay course disables Malay as its own translation in the custom selector", async ({ page }) => {
+test("Malay course supports Malay as its own translation in the custom selector", async ({ page }) => {
   await preparePublicShell(page);
   const courseTrigger = page.locator('[data-control-for="courseSelect"] .sd-language-trigger');
   const translationTrigger = page.locator('[data-control-for="translationSelect"] .sd-language-trigger');
@@ -85,9 +85,13 @@ test("Malay course disables Malay as its own translation in the custom selector"
   await courseTrigger.click();
   await page.locator('#courseSelectOptions [role="option"][data-value="ms"]').click();
   await expect(page.locator("#courseSelect")).toHaveValue("ms");
-  await expect(page.locator('#translationSelectOptions [role="option"][data-value="ms"]')).toBeDisabled();
-  await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(translationTrigger).toContainText("English");
+  await translationTrigger.click();
+  const malayOption=page.locator('#translationSelectOptions [role="option"][data-value="ms"]');
+  await expect(malayOption).toBeEnabled();
+  await malayOption.click();
+  await expect(page.locator("#translationSelect")).toHaveValue("ms");
+  await expect(translationTrigger).toContainText("Bahasa Melayu");
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
 });
 
 test("Responsive shared shell keeps selectors, Premium and account actions reachable", async ({ page }) => {
