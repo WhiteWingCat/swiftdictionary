@@ -14614,8 +14614,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公历一年中的第八个月，通常位于夏末。"
     },
     {
       "id": "zh-vocab-0002",
@@ -14639,8 +14641,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "替他人分担任务或提供协助。"
     },
     {
       "id": "zh-vocab-0003",
@@ -14663,8 +14667,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "给予他人支持，让事情能够顺利完成。"
     },
     {
       "id": "zh-vocab-0004",
@@ -14688,8 +14694,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学生携带课本和文具的背袋。"
     },
     {
       "id": "zh-vocab-0005",
@@ -14713,8 +14721,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "外皮包裹馅料并经过蒸制的面食。"
     },
     {
       "id": "zh-vocab-0006",
@@ -14738,8 +14748,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "事先安排并备妥所需事项。"
     },
     {
       "id": "zh-vocab-0007",
@@ -14763,8 +14775,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "完成特定任务所需要的器材和工具。"
     },
     {
       "id": "zh-vocab-0008",
@@ -14788,8 +14802,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把两个对象放在一起，找出它们的异同。"
     },
     {
       "id": "zh-vocab-0009",
@@ -14813,8 +14829,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "举出具体例子时使用的表达。"
     },
     {
       "id": "zh-vocab-0010",
@@ -14838,8 +14856,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "与右侧相对的方向。"
     },
     {
       "id": "zh-vocab-0011",
@@ -14863,8 +14883,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "紧邻某人或某物的位置。"
     },
     {
       "id": "zh-vocab-0012",
@@ -14888,8 +14910,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "频繁地、按照规律反复发生。"
     },
     {
       "id": "zh-vocab-0013",
@@ -14913,8 +14937,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "容易遇到或看到的情况。"
     },
     {
       "id": "zh-vocab-0014",
@@ -14938,8 +14964,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "供飞机起降以及旅客乘搭的场所。"
     },
     {
       "id": "zh-vocab-0015",
@@ -14963,8 +14991,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公众聚集、休息或举办活动的开放空间。"
     },
     {
       "id": "zh-vocab-0016",
@@ -14988,8 +15018,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "以声音演唱旋律。"
     },
     {
       "id": "zh-vocab-0017",
@@ -15013,8 +15045,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "多人共同演唱同一首作品。"
     },
     {
       "id": "zh-vocab-0018",
@@ -15038,8 +15072,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某个动作或事件发生的一回。"
     },
     {
       "id": "zh-vocab-0019",
@@ -15063,8 +15099,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前之后的下一回机会。"
     },
     {
       "id": "zh-vocab-0020",
@@ -15088,8 +15126,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过电话设备与他人通话。"
     },
     {
       "id": "zh-vocab-0021",
@@ -15113,8 +15153,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "进行篮球、足球等球类运动。"
     },
     {
       "id": "zh-vocab-0022",
@@ -15138,8 +15180,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "谈话或活动中涉及的所有人。"
     },
     {
       "id": "zh-vocab-0023",
@@ -15163,8 +15207,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "物体的尺寸或规模程度。"
     },
     {
       "id": "zh-vocab-0024",
@@ -15188,8 +15234,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某人或某物所在的位置。"
     },
     {
       "id": "zh-vocab-0025",
@@ -15213,8 +15261,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "房间或道路最下方的表面。"
     },
     {
       "id": "zh-vocab-0026",
@@ -15238,8 +15288,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "家中年纪较小的男性手足。"
     },
     {
       "id": "zh-vocab-0027",
@@ -15263,8 +15315,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "同一父母所生的男性手足。"
     },
     {
       "id": "zh-vocab-0028",
@@ -15288,8 +15342,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "排列或名次中位于最前的位置。"
     },
     {
       "id": "zh-vocab-0029",
@@ -15313,8 +15369,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "紧接首位之后的次序。"
     },
     {
       "id": "zh-vocab-0030",
@@ -15338,8 +15396,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "数量或程度不多的少量。"
     },
     {
       "id": "zh-vocab-0031",
@@ -15363,8 +15423,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "正餐以外食用的小份糕点或零食。"
     },
     {
       "id": "zh-vocab-0032",
@@ -15388,8 +15450,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "能够活动并感知周围环境的生物。"
     },
     {
       "id": "zh-vocab-0033",
@@ -15413,8 +15477,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "为某种目的安排的事情或集体项目。"
     },
     {
       "id": "zh-vocab-0034",
@@ -15438,8 +15504,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "中央政府所在地的主要城市。"
     },
     {
       "id": "zh-vocab-0035",
@@ -15463,8 +15531,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "长时间未进食后想要食物的状态。"
     },
     {
       "id": "zh-vocab-0036",
@@ -15488,8 +15558,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "父母所生的男性孩子。"
     },
     {
       "id": "zh-vocab-0037",
@@ -15512,7 +15584,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
         "sentence"
       ],
       "difficulty": "intermediate",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "尚未长大的孩子群体。"
     },
     {
       "id": "zh-vocab-0038",
@@ -15536,8 +15611,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当天课程结束后，学生可以离开学校。"
     },
     {
       "id": "zh-vocab-0039",
@@ -15561,8 +15638,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "不再担忧，心情变得安稳。"
     },
     {
       "id": "zh-vocab-0040",
@@ -15586,8 +15665,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在空中运送乘客或货物的交通工具。"
     },
     {
       "id": "zh-vocab-0041",
@@ -15611,8 +15692,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在空中移动的过程。"
     },
     {
       "id": "zh-vocab-0042",
@@ -15635,8 +15718,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示程度很高的副词。"
     },
     {
       "id": "zh-vocab-0043",
@@ -15660,8 +15745,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "违反法律或正式规定的。"
     },
     {
       "id": "zh-vocab-0044",
@@ -15684,8 +15771,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "等于六十秒的时间单位。"
     },
     {
       "id": "zh-vocab-0045",
@@ -15709,8 +15798,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "整体中的一份或其中一段。"
     },
     {
       "id": "zh-vocab-0046",
@@ -15734,8 +15825,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "没有灰尘、污渍或杂质的状态。"
     },
     {
       "id": "zh-vocab-0047",
@@ -15759,8 +15852,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从事体力劳动或实际工作。"
     },
     {
       "id": "zh-vocab-0048",
@@ -15784,8 +15879,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "心情愉悦，情绪明朗。"
     },
     {
       "id": "zh-vocab-0049",
@@ -15808,8 +15905,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "海拔明显高于周围地势的山体。"
     },
     {
       "id": "zh-vocab-0050",
@@ -15833,8 +15932,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把消息或想法传达给别人。"
     },
     {
       "id": "zh-vocab-0051",
@@ -15858,8 +15959,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "面向公众发布的正式通知。"
     },
     {
       "id": "zh-vocab-0052",
@@ -15883,8 +15986,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "带有旋律、可以演唱的音乐作品。"
     },
     {
       "id": "zh-vocab-0053",
@@ -15908,8 +16013,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "收藏书籍并供人阅读、借阅的场所。"
     },
     {
       "id": "zh-vocab-0054",
@@ -15933,8 +16040,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "提供饭菜并供顾客用餐的地方。"
     },
     {
       "id": "zh-vocab-0055",
@@ -15958,8 +16067,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "价值较高、值得小心保管的物品。"
     },
     {
       "id": "zh-vocab-0056",
@@ -15983,8 +16094,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "具有重要价值、值得珍惜的。"
     },
     {
       "id": "zh-vocab-0057",
@@ -16008,8 +16121,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "拥有领土、人民和政府的政治实体。"
     },
     {
       "id": "zh-vocab-0058",
@@ -16033,8 +16148,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "本国疆域之外的国家。"
     },
     {
       "id": "zh-vocab-0059",
@@ -16058,8 +16175,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "庆祝农历新年的节日活动。"
     },
     {
       "id": "zh-vocab-0060",
@@ -16083,8 +16202,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从某处通过，或事情发展的过程。"
     },
     {
       "id": "zh-vocab-0061",
@@ -16108,8 +16229,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "父母所生的子女，也泛指年幼的人。"
     },
     {
       "id": "zh-vocab-0062",
@@ -16133,8 +16256,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "年纪较小的女性未成年人。"
     },
     {
       "id": "zh-vocab-0063",
@@ -16156,7 +16281,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
         "sentence"
       ],
       "difficulty": "beginner",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "中国汉族使用的语言，也常指标准普通话。"
     },
     {
       "id": "zh-vocab-0064",
@@ -16179,8 +16307,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "记录汉语的文字单位。"
     },
     {
       "id": "zh-vocab-0065",
@@ -16204,8 +16334,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用于识别、排序或联系的一组数字。"
     },
     {
       "id": "zh-vocab-0066",
@@ -16229,8 +16361,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示疑问句结束的标点符号。"
     },
     {
       "id": "zh-vocab-0067",
@@ -16254,8 +16388,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事情发生的时间或一段时期。"
     },
     {
       "id": "zh-vocab-0068",
@@ -16278,7 +16414,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
         "sentence"
       ],
       "difficulty": "intermediate",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "停留一段时间，等待某人或某件事。"
     },
     {
       "id": "zh-vocab-0069",
@@ -16302,8 +16441,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "以口头语言交流想法或信息。"
     },
     {
       "id": "zh-vocab-0070",
@@ -16326,8 +16467,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过声音传递信息的通信工具。"
     },
     {
       "id": "zh-vocab-0071",
@@ -16351,8 +16494,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "做坏事或伤害他人的人。"
     },
     {
       "id": "zh-vocab-0072",
@@ -16376,8 +16521,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事带来的不利影响。"
     },
     {
       "id": "zh-vocab-0073",
@@ -16401,8 +16548,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示乐意接待某人到来。"
     },
     {
       "id": "zh-vocab-0074",
@@ -16426,8 +16575,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "对某人、事物或活动有好感。"
     },
     {
       "id": "zh-vocab-0075",
@@ -16451,8 +16602,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "由多个部件组成、能完成特定工作的装置。"
     },
     {
       "id": "zh-vocab-0076",
@@ -16476,8 +16629,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "可以实现目标的有利时机。"
     },
     {
       "id": "zh-vocab-0077",
@@ -16500,8 +16655,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "数量不多的若干个。"
     },
     {
       "id": "zh-vocab-0078",
@@ -16525,8 +16682,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "非常接近某种程度，但尚未完全达到。"
     },
     {
       "id": "zh-vocab-0079",
@@ -16550,8 +16709,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把信息保留在记忆中，没有忘记。"
     },
     {
       "id": "zh-vocab-0080",
@@ -16575,8 +16736,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "按日期记录个人经历和想法的文字。"
     },
     {
       "id": "zh-vocab-0081",
@@ -16600,8 +16763,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "暂时停止工作或学习的休息时段。"
     },
     {
       "id": "zh-vocab-0082",
@@ -16625,8 +16790,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事真实或虚假的情况。"
     },
     {
       "id": "zh-vocab-0083",
@@ -16650,8 +16817,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "建筑内部由墙壁分隔出来的空间。"
     },
     {
       "id": "zh-vocab-0084",
@@ -16675,8 +16844,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "两端或两个对象之间的部分。"
     },
     {
       "id": "zh-vocab-0085",
@@ -16700,8 +16871,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用眼睛发现某人或某物。"
     },
     {
       "id": "zh-vocab-0086",
@@ -16725,8 +16898,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "两人或多人在同一地点相互见到。"
     },
     {
       "id": "zh-vocab-0087",
@@ -16750,8 +16925,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学校里进行课堂教学的房间。"
     },
     {
       "id": "zh-vocab-0088",
@@ -16770,10 +16947,14 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "availableModes": [
         "word",
         "definition",
-        "sentence"
+        "sentence",
+        "translation"
       ],
       "difficulty": "beginner",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "以教学为职业并指导学生学习的人。"
     },
     {
       "id": "zh-vocab-0089",
@@ -16797,8 +16978,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用某个名称称呼某人或某物。"
     },
     {
       "id": "zh-vocab-0090",
@@ -16822,8 +17005,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "使睡眠中的人恢复清醒。"
     },
     {
       "id": "zh-vocab-0091",
@@ -16847,8 +17032,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "根据想法或感受形成某种看法。"
     },
     {
       "id": "zh-vocab-0092",
@@ -16872,8 +17059,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "夜间或休息时进入的生理状态。"
     },
     {
       "id": "zh-vocab-0093",
@@ -16897,8 +17086,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "向别人说明某人或某事的情况。"
     },
     {
       "id": "zh-vocab-0094",
@@ -16922,8 +17113,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "参与原由他人处理的事情，并影响其发展。"
     },
     {
       "id": "zh-vocab-0095",
@@ -16947,8 +17140,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前日历日期所对应的当天。"
     },
     {
       "id": "zh-vocab-0096",
@@ -16972,8 +17167,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前所在的公历或农历年份。"
     },
     {
       "id": "zh-vocab-0097",
@@ -16997,8 +17194,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从外部进入说话者所在的地方。"
     },
     {
       "id": "zh-vocab-0098",
@@ -17022,8 +17221,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "由外向内，或由一阶段转到另一阶段。"
     },
     {
       "id": "zh-vocab-0099",
@@ -17047,8 +17248,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "中国北部的国家首都。"
     },
     {
       "id": "zh-vocab-0100",
@@ -17072,8 +17275,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "江苏省省会，一座历史悠久的城市。"
     },
     {
       "id": "zh-vocab-0101",
@@ -17097,8 +17302,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "经过处理且杂质较少的水。"
     },
     {
       "id": "zh-vocab-0102",
@@ -17122,8 +17329,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公历一年中的第九个月。"
     },
     {
       "id": "zh-vocab-0103",
@@ -17147,8 +17356,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用于确认或强调某人、某物或某种情况的表达。"
     },
     {
       "id": "zh-vocab-0104",
@@ -17172,8 +17383,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示某事很快发生或即将开始。"
     },
     {
       "id": "zh-vocab-0105",
@@ -17197,8 +17410,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过答题或任务检查学习成果。"
     },
     {
       "id": "zh-vocab-0106",
@@ -17222,8 +17437,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "认真思考后再作决定。"
     },
     {
       "id": "zh-vocab-0107",
@@ -17247,8 +17464,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "口腔干燥并想喝水的感觉。"
     },
     {
       "id": "zh-vocab-0108",
@@ -17272,8 +17491,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "喝水或饮料后减轻口干的状态。"
     },
     {
       "id": "zh-vocab-0109",
@@ -17297,8 +17518,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "受邀或前来拜访、消费的人。"
     },
     {
       "id": "zh-vocab-0110",
@@ -17322,8 +17545,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "待人有礼貌，也可表示过分谦让。"
     },
     {
       "id": "zh-vocab-0111",
@@ -17347,8 +17572,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "教师授课或学生参加课堂学习。"
     },
     {
       "id": "zh-vocab-0112",
@@ -17372,8 +17599,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学生在课程中使用的教材。"
     },
     {
       "id": "zh-vocab-0113",
@@ -17397,8 +17626,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "口语中表示一起或处于同一地点。"
     },
     {
       "id": "zh-vocab-0114",
@@ -17422,8 +17653,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "四边相等的平面图形或立体单元。"
     },
     {
       "id": "zh-vocab-0115",
@@ -17447,8 +17680,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在学校负责授课与指导的人。"
     },
     {
       "id": "zh-vocab-0116",
@@ -17472,8 +17707,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "年长者。"
     },
     {
       "id": "zh-vocab-0117",
@@ -17497,8 +17734,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "因工作或活动过多而感到疲倦。"
     },
     {
       "id": "zh-vocab-0118",
@@ -17522,8 +17761,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "没有加热、温度较低的水。"
     },
     {
       "id": "zh-vocab-0119",
@@ -17547,8 +17788,10 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "气温较低的日子。"
     },
     {
       "id": "zh-vocab-0120",
