@@ -26,6 +26,7 @@ test("Chinese same-language pack is native and has no fabricated translation fie
  assert.equal(q.every(x=>x.prompt_translation==null&&x.explanation_translation==null),true);
  assert.equal(q.every(x=>(x.options||[]).every(o=>o.translation_text==null)),true);
  for(const type of ["Q","T","L","B"])assert.equal(q.filter(x=>x.question_type===type).length,15);
+ for(const difficulty of ["beginner","intermediate","advanced"])assert.equal(q.filter(x=>x.difficulty===difficulty).length,20);
 });
 test("Quiz reuse identities are distinct between zh-en and zh-ms",()=>{
  const ids=lang=>new Set(packs[lang].questions.filter(q=>q.source_kind==="quiz_reuse").map(q=>q.source_question_id));
