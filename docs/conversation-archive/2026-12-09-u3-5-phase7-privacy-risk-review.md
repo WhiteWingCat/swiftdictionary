@@ -35,3 +35,8 @@
 - Conduct runtime network, cookie/storage and production-config inspection when a safely isolated, authorized environment is available. No real production account or personal data was used in this review.
 
 No privacy/legal text was published, no code or database was changed by this review, and no Staging/Production, `main`, preview or deployment action occurred.
+
+
+## Internal draft prepared
+
+An internal, unpublished [Privacy Notice draft](../legal/PRIVACY-NOTICE-DRAFT.md) was prepared on the docs branch. It contains only source-observed categories/provider relationships and explicit owner/legal confirmation placeholders for unknown operator identity, contact details, legal basis, retention, provider terms, transfers and rights handling. It is not linked from the website, is not an effective notice, and must not be published until owner and qualified legal review are complete.
