@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 4 Malay support completion work](2026-12-09-u3-5-phase4-malay-support-completion-work.md) — fixes to the Malay Quiz/Lessons generators, stale test assumptions, Quiz explanation fallback and current-head CI checkpoint.
+
 - [U3.5 Phase 2 — eleventh Chinese tranche and detail enrichment](2026-12-09-u3-5-phase2-chinese-tranche11.md) — adds 110 catalogue-audited unique characters (catalogue 1,490 / 765 net U3.5 additions), adds Common Contexts and Related Words for ten, and raises structured detail coverage to 302 / 604 contexts / 906 related words. Syntax, 23/23 Node tests and 27/27 focused Chromium browser tests passed (35.4 seconds). No Supabase writes, Staging preview, main merge or Production deployment.
 
 
