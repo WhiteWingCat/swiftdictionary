@@ -72,3 +72,27 @@ test("English-to-Chinese items use empty prompt Pinyin and provide Pinyin on all
   assert.ok(q.options.every(o=>o.pinyin?.trim()),q.question_id);
  }
 });
+
+test("Chinese–Chinese and Chinese–English content modes remain distinguishable",()=>{
+ const knowledge=bank.questions.filter(q=>q.question_type==="knowledge");
+ const englishTranslation=bank.questions.filter(q=>q.question_type==="chinese_translation");
+ assert.equal(knowledge.length,348);
+ assert.equal(englishTranslation.length,237);
+ assert.ok(knowledge.every(q=>q.answer_language_code==="zh"));
+ assert.ok(englishTranslation.every(q=>q.answer_language_code==="zh"&&q.prompt_pinyin===""));
+ assert.ok(knowledge.some(q=>q.learning_objective_id==="pinyin-recognition"));
+ assert.ok(englishTranslation.some(q=>q.learning_objective_id==="vocabulary-translation"));
+ assert.ok(englishTranslation.some(q=>q.learning_objective_id==="sentence-translation"));
+});
+
+test("legacy Chinese-to-Malay fill-blank source is traced without changing its release state",()=>{
+ const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261129111915_swiftdictionary_update_3_1_quiz_typing_alternate_translation_content.sql"),"utf8");
+ const ids=[...migration.matchAll(/\\('(u31-zh-(?:beg|int|adv)-ms-\\d{3})',1,'zh','ms'/g)].map(m=>m[1]);
+ assert.equal(ids.length,60);
+ assert.equal(new Set(ids).size,60);
+ const counts={beginner:0,intermediate:0,advanced:0};
+ for(const id of ids){const level=id.includes("-beg-")?"beginner":id.includes("-int-")?"intermediate":"advanced";counts[level]++;}
+ assert.deepEqual(counts,{beginner:20,intermediate:20,advanced:20});
+ const approvedBlocks=[...migration.matchAll(/update private\\.quiz_question_bank set status='approved'[\\s\\S]*?and revision=1 and question_type='fill_blank';/g)].map(m=>m[0]).join("\\n");
+ for(const id of ids)assert.ok(approvedBlocks.includes(id),id+" is not approved in the source migration");
+});
