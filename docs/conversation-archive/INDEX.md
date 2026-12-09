@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 5 phrase expansion and browser-gate recovery](2026-12-09-u3-5-phase5-phrase-expansion-browser-recovery.md) — expands the Chinese Flashcard bank to 1,483 cards and records the latest mode counts, Malay review/licensing gates, 180 EducationTile draft packs, browser failures and corrected exact-head workflow filter.
+
 - [U3.5 Phase 5 Chinese Flashcards and EducationTile content expansion](2026-12-09-u3-5-phase5-content-expansion.md) — expands Chinese Flashcard Definition/Chinese same-language/Sentence mode eligibility; adds 60-question draft supplements for zh→en, zh→ms and zh→zh with 80/20 provenance and native Chinese same-language content; records focused CI and pending Chromium regression.
 
 - [U3.5 Phase 5 Chinese Flashcards and EducationTile baseline audit](2026-12-09-u3-5-phase5-flashcards-educationtile-audit.md) — read-only inventory of 1,447 Chinese Flashcards, mode/translation/Pinyin gaps, Malay sentence eligibility, and 240-question-per-pair Chinese EducationTile Staging baseline; creates the Phase 5 feature branch without app or DB writes.
