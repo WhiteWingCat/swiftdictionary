@@ -14502,7 +14502,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "advanced",
       "translationLanguages": [
-        "en"
+        "en",
+        "zh"
       ]
     },
     {
@@ -14607,7 +14608,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Bā yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14630,7 +14633,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāng máng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14653,7 +14658,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāng zhù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14676,7 +14682,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shū bāo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14699,7 +14707,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāo zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14722,7 +14732,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhǔn bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14745,7 +14757,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shè bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14768,7 +14782,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bǐ jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14791,7 +14807,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Bǐ rú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14814,7 +14832,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zuǒ bian",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14837,7 +14857,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "páng biān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14860,7 +14882,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīng cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14883,7 +14907,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "cháng jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14906,7 +14932,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14929,7 +14957,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guǎng chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14952,7 +14982,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "chàng gē",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -14975,7 +15007,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hé chàng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -14998,7 +15032,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15021,7 +15057,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xià cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15044,7 +15082,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dǎ diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15067,7 +15107,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dǎ qiú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15090,7 +15132,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dà jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15113,7 +15157,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dà xiǎo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15136,7 +15182,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì fāng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15159,7 +15207,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15182,7 +15232,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì di",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15205,7 +15257,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xiōng dì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15228,7 +15282,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì yī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15251,7 +15307,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì èr",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15274,7 +15332,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī diǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15297,7 +15357,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "diǎn xin",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15320,7 +15382,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dòng wù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15343,7 +15407,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huó dòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15366,7 +15432,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shǒu dū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15389,7 +15457,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī è",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15412,7 +15482,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "ér zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15435,7 +15507,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "ér tóng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": []
@@ -15456,7 +15530,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàng xué",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15479,7 +15555,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàng xīn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15502,7 +15580,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi jī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15525,7 +15605,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi xíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15548,7 +15630,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15571,7 +15654,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi fǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15594,7 +15679,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēn zhōng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15617,7 +15703,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bù fen",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15640,7 +15728,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gān jìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15663,7 +15753,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gàn huó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15686,7 +15778,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gāo xìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15709,7 +15803,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gāo shān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15732,7 +15827,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gào sù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15755,7 +15852,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gōng gào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15778,7 +15877,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gē qǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15801,7 +15902,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "tú shū guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15824,7 +15927,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàn guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15847,7 +15952,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guì zhòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15870,7 +15977,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bǎo guì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15893,7 +16002,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guó jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15916,7 +16027,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "wài guó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15939,7 +16052,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guò nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15962,7 +16077,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīng guò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -15975,8 +16092,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "孩子",
       "pinyinNumeric": "hai2 zi5",
       "translationEn": "child",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "父母所生的子女，也可以泛指年纪较小的人。",
+      "exampleZh": "孩子们在院子里开心地玩耍。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -15985,7 +16102,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hái zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -15998,8 +16117,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "女孩",
       "pinyinNumeric": "nu:3 hai2",
       "translationEn": "girl; lass",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "年纪较小的女性孩子。",
+      "exampleZh": "那个女孩正在图书馆看书。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16008,7 +16127,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "nǚ hái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16021,8 +16142,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "漢語",
       "pinyinNumeric": "Han4 yu3",
       "translationEn": "Chinese language",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国汉族使用的语言，也常指现代标准汉语。",
+      "exampleZh": "我每天花半小时学习汉语。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16031,7 +16152,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Hàn yǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": []
@@ -16042,8 +16164,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "漢字",
       "pinyinNumeric": "han4 zi4",
       "translationEn": "Chinese character(s)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "记录汉语的文字，一个汉字通常对应一个音节。",
+      "exampleZh": "这个汉字有十二画。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16052,7 +16174,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hàn zì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16065,8 +16188,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "號碼",
       "pinyinNumeric": "hao4 ma3",
       "translationEn": "number",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用来识别、排列或联系事物的一组数字。",
+      "exampleZh": "请把你的电话号码写在这里。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16075,7 +16198,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hào mǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16088,8 +16213,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "問號",
       "pinyinNumeric": "wen4 hao4",
       "translationEn": "question mark (punct.); unknown factor; unsolved problem; interrogation",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示疑问句结束的标点符号，形状是“？”。",
+      "exampleZh": "这个句子最后要加一个问号。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16098,7 +16223,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "wèn hào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16111,8 +16238,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "時候",
       "pinyinNumeric": "shi2 hou5",
       "translationEn": "time; length of time; moment; period",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事情发生的时间或某一段时期。",
+      "exampleZh": "小时候，我常和爷爷去公园。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16121,7 +16248,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shí hou",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16134,8 +16263,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "等候",
       "pinyinNumeric": "deng3 hou4",
       "translationEn": "to wait; to wait for",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "停下来等待某人或某件事发生。",
+      "exampleZh": "请在门口等候。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16144,7 +16273,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "děng hòu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": []
@@ -16155,8 +16286,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "說話",
       "pinyinNumeric": "shuo1 hua4",
       "translationEn": "to speak; to say; to talk; to gossip; to tell stories; talk; word",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用语言表达想法、消息或意见。",
+      "exampleZh": "上课时不要大声说话。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16165,7 +16296,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shuō huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16178,8 +16311,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "電話",
       "pinyinNumeric": "dian4 hua4",
       "translationEn": "telephone; phone call; phone number",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "通过声音传递信息的通信设备，也可指电话联系。",
+      "exampleZh": "桌上有一部电话。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16188,7 +16321,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16201,8 +16335,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "壞人",
       "pinyinNumeric": "huai4 ren2",
       "translationEn": "bad person; villain",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "做坏事或对别人造成伤害的人。",
+      "exampleZh": "警察很快抓住了坏人。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16211,7 +16345,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huài rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16224,8 +16360,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "壞處",
       "pinyinNumeric": "huai4 chu5",
       "translationEn": "harm; troubles",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事带来的不良影响或不利之处。",
+      "exampleZh": "熬夜对身体有坏处。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16234,7 +16370,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huài chu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16247,8 +16385,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "歡迎",
       "pinyinNumeric": "huan1 ying2",
       "translationEn": "to welcome; welcome",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示乐意接待某人或接受某人到来。",
+      "exampleZh": "欢迎你来我家做客。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16257,7 +16395,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huān yíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16270,8 +16410,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "喜歡",
       "pinyinNumeric": "xi3 huan5",
       "translationEn": "to like; to be fond of; to be happy; to be pleased; to tend to",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "对某人、某物或某种活动有好感。",
+      "exampleZh": "妹妹喜欢画画。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16280,7 +16420,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xǐ huan",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16293,8 +16435,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "機器",
       "pinyinNumeric": "ji1 qi4",
       "translationEn": "machine",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "由多个部件组成、能够完成特定工作的装置。",
+      "exampleZh": "这台机器可以自动包装食品。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16303,7 +16445,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī qì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16316,8 +16460,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "機會",
       "pinyinNumeric": "ji1 hui4",
       "translationEn": "opportunity; chance; occasion",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "可以做某件事或实现某个目标的有利时机。",
+      "exampleZh": "这是一次学习新技能的好机会。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16326,7 +16470,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī huì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16339,8 +16485,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "幾個",
       "pinyinNumeric": "ji3 ge5",
       "translationEn": "a few; several; how many",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示数量不多的几个，通常指三到九个左右。",
+      "exampleZh": "桌子上放着几个苹果。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16349,7 +16495,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jǐ ge",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16362,8 +16509,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "幾乎",
       "pinyinNumeric": "ji1 hu1",
       "translationEn": "almost; nearly; practically",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示非常接近某种程度或情况，但还没有完全达到。",
+      "exampleZh": "他几乎每天都来图书馆。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16372,7 +16519,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī hū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16385,8 +16534,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "記得",
       "pinyinNumeric": "ji4 de5",
       "translationEn": "to remember",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "把事情或信息留在记忆中，没有忘记。",
+      "exampleZh": "请记得带上你的学生证。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16395,7 +16544,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jì de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16408,8 +16559,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "日記",
       "pinyinNumeric": "ri4 ji4",
       "translationEn": "diary",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "按日期记录个人经历、想法或感受的文字。",
+      "exampleZh": "她每天晚上写日记。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16418,7 +16569,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "rì jì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16431,8 +16584,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "假期",
       "pinyinNumeric": "jia4 qi1",
       "translationEn": "holiday period; vacation",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "工作或学习暂停的一段休息时间。",
+      "exampleZh": "假期我们打算去海边。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16441,7 +16594,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jià qī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16454,8 +16609,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "真假",
       "pinyinNumeric": "zhen1 jia3",
       "translationEn": "genuine or fake; true or false",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事或某个说法是真实还是虚假的情况。",
+      "exampleZh": "我不知道这个消息的真假。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16464,7 +16619,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhēn jiǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16477,8 +16634,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "房間",
       "pinyinNumeric": "fang2 jian1",
       "translationEn": "room",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "建筑物内部用墙壁分隔出来的空间。",
+      "exampleZh": "我的房间很明亮。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16487,7 +16644,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fáng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16500,8 +16659,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "中間",
       "pinyinNumeric": "zhong1 jian1",
       "translationEn": "the middle; the inside; in the middle; within; between; among; during; in the meantime",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "两个位置、事物或时间段之间的部分。",
+      "exampleZh": "学校在银行和商店的中间。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16510,7 +16669,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhōng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16523,8 +16684,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "看見",
       "pinyinNumeric": "kan4 jian4",
       "translationEn": "to see; to catch sight of",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用眼睛发现或看到某个人或某件东西。",
+      "exampleZh": "我刚才看见一只小猫。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16533,7 +16694,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kàn jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16546,8 +16709,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "見面",
       "pinyinNumeric": "jian4 mian4",
       "translationEn": "to meet; to see each other",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "两个人或多个人来到同一地点并相互见到。",
+      "exampleZh": "我们约好星期六见面。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16556,7 +16719,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiàn miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16569,8 +16734,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "教室",
       "pinyinNumeric": "jiao4 shi4",
       "translationEn": "classroom",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "学校里供教师教学和学生上课的房间。",
+      "exampleZh": "学生们已经回到教室了。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16579,7 +16744,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16592,8 +16759,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "教師",
       "pinyinNumeric": "jiao4 shi1",
       "translationEn": "teacher",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "以教学为职业，负责指导学生学习的人。",
+      "exampleZh": "这位教师教数学。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16601,7 +16768,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "contentStatus": "draft",
       "pinyin": "jiào shī",
       "availableModes": [
-        "word"
+        "word",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": []
@@ -16612,8 +16781,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "叫作",
       "pinyinNumeric": "jiao4 zuo4",
       "translationEn": "to call; to be called",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用某个名称称呼某人或某种事物。",
+      "exampleZh": "这种植物叫作向日葵。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16622,7 +16791,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào zuò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16635,8 +16806,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "叫醒",
       "pinyinNumeric": "jiao4 xing3",
       "translationEn": "to awaken; to wake sb up; to rouse",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "让正在睡觉的人醒过来。",
+      "exampleZh": "妈妈每天早上叫醒我。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16645,7 +16816,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào xǐng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16658,8 +16831,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "覺得",
       "pinyinNumeric": "jue2 de5",
       "translationEn": "to think that...; to feel that...; to feel (uncomfortable etc)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "根据自己的想法或感受形成某种看法。",
+      "exampleZh": "我觉得这本书很有意思。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16668,7 +16841,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jué de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16681,8 +16856,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "睡覺",
       "pinyinNumeric": "shui4 jiao4",
       "translationEn": "to go to bed; to sleep",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "进入睡眠状态，让身体和大脑休息。",
+      "exampleZh": "孩子晚上九点睡觉。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16691,7 +16866,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shuì jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16704,8 +16881,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "介紹",
       "pinyinNumeric": "jie4 shao4",
       "translationEn": "to introduce (sb to sb); to give a presentation; to present (sb for a job etc); introduction",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "向别人说明某人、某物或某件事情的情况。",
+      "exampleZh": "请你向大家介绍一下自己。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16714,7 +16891,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiè shào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -16727,8 +16906,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "介入",
       "pinyinNumeric": "jie4 ru4",
       "translationEn": "to intervene; to get involved",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "参与原本由别人处理的事情，并对其发展产生影响。",
+      "exampleZh": "医生及时介入，避免情况变得更严重。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16737,7 +16916,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiè rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16750,8 +16931,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "今天",
       "pinyinNumeric": "jin1 tian1",
       "translationEn": "today; the present time; now",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "说话或写作当天的这一天。",
+      "exampleZh": "今天的会议改到下午举行。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16760,7 +16941,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīn tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16773,8 +16956,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "今年",
       "pinyinNumeric": "jin1 nian2",
       "translationEn": "this year",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "当前所在的这一年。",
+      "exampleZh": "今年冬天比去年暖和。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16783,7 +16966,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīn nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16796,8 +16981,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "進來",
       "pinyinNumeric": "jin4 lai2",
       "translationEn": "to come in",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "从外面进入说话者所在的地方。",
+      "exampleZh": "请进来坐一会儿。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16806,7 +16991,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìn lái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16819,8 +17006,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "進入",
       "pinyinNumeric": "jin4 ru4",
       "translationEn": "to enter; to go into",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "从外部到达某个空间、阶段或状态之中。",
+      "exampleZh": "进入房间前请先敲门。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16829,7 +17016,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìn rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16842,8 +17031,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "北京",
       "pinyinNumeric": "Bei3 jing1",
       "translationEn": "Beijing municipality, capital of the People's Republic of China",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国的首都，位于中国北部。",
+      "exampleZh": "我第一次去北京时参观了故宫。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16852,7 +17041,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Běi jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16865,8 +17056,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "南京",
       "pinyinNumeric": "Nan2 jing1",
       "translationEn": "Nanjing, capital of the Ming dynasty (1368–1421) and of the Republic of China (1927–1937 and 1946–1949)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国江苏省的省会，是一座历史悠久的城市。",
+      "exampleZh": "南京有许多历史悠久的建筑。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16875,7 +17066,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Nán jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16888,8 +17081,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "淨水",
       "pinyinNumeric": "jing4 shui3",
       "translationEn": "purified water; to purify water",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "经过处理、杂质较少并适合特定用途的水。",
+      "exampleZh": "净水可以用来饮用和做饭。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16898,7 +17091,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16911,8 +17106,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "九月",
       "pinyinNumeric": "Jiu3 yue4",
       "translationEn": "September; ninth month (of the lunar year)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "一年中的第九个月。",
+      "exampleZh": "九月开学后，校园里又热闹起来。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16921,7 +17116,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Jiǔ yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16934,8 +17131,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "就是",
       "pinyinNumeric": "jiu4 shi4",
       "translationEn": "exactly; precisely; only; simply; just; even; even if",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用于确认或强调某人、某物或某种情况。",
+      "exampleZh": "这就是我昨天买的那本书。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16944,7 +17141,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiù shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16957,8 +17156,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "就要",
       "pinyinNumeric": "jiu4 yao4",
       "translationEn": "will; shall; to be going to",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示某件事情很快就会发生或即将开始。",
+      "exampleZh": "火车就要进站了。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16967,7 +17166,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiù yào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -16980,8 +17181,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "考試",
       "pinyinNumeric": "kao3 shi4",
       "translationEn": "to take an exam; exam",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "通过回答问题或完成任务来检查学习成果。",
+      "exampleZh": "明天我们有一场英语考试。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16990,7 +17191,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǎo shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17003,8 +17206,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "考慮",
       "pinyinNumeric": "kao3 lu:4",
       "translationEn": "to think over; to consider; consideration",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "认真思考某件事，再决定应该怎么做。",
+      "exampleZh": "请仔细考虑再做决定。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17013,7 +17216,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǎo lǜ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17026,8 +17231,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "口渴",
       "pinyinNumeric": "kou3 ke3",
       "translationEn": "thirsty",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "口腔干燥，想要喝水的感觉。",
+      "exampleZh": "运动以后，我觉得很口渴。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17036,7 +17241,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǒu kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17049,8 +17256,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "解渴",
       "pinyinNumeric": "jie3 ke3",
       "translationEn": "to quench",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "喝水或其他饮料后减轻口渴的感觉。",
+      "exampleZh": "天气很热时，喝水可以解渴。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17059,7 +17266,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiě kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17072,8 +17281,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "客人",
       "pinyinNumeric": "ke4 ren2",
       "translationEn": "visitor; guest; customer",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "受到邀请或前来拜访、消费的人。",
+      "exampleZh": "客人已经到了，我们去开门吧。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17082,7 +17291,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17095,8 +17306,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "客氣",
       "pinyinNumeric": "ke4 qi5",
       "translationEn": "polite; courteous; formal; modest",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "说话或待人有礼貌，也可表示过分谦让。",
+      "exampleZh": "不用这么客气，大家都是朋友。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17105,7 +17316,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè qi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17118,8 +17331,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "上課",
       "pinyinNumeric": "shang4 ke4",
       "translationEn": "to go to class; to attend class; to go to teach a class",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "教师进行教学，或学生参加课堂学习。",
+      "exampleZh": "老师八点开始上课。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17128,7 +17341,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shàng kè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17141,8 +17356,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "課本",
       "pinyinNumeric": "ke4 ben3",
       "translationEn": "textbook",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "学生在课程中使用的教材或教科书。",
+      "exampleZh": "请把课本翻到第三页。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17151,7 +17366,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè běn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17164,8 +17381,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "一塊",
       "pinyinNumeric": "yi1 kuai4",
       "translationEn": "a piece; a chunk; (fig.) (coll.) aspect; area; dimension \"); (coll.) one yuan; a dollar; together; in the same place; in company",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "口语中表示一起，也可表示一片或一部分。",
+      "exampleZh": "下课后，我们一块去食堂吃饭。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17174,7 +17391,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17187,8 +17406,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "方塊",
       "pinyinNumeric": "fang1 kuai4",
       "translationEn": "cube; block; square; diamond ♦ (in card games)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "形状像正方形或立方体的块状物。",
+      "exampleZh": "孩子用积木搭了一个方块。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17197,7 +17416,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fāng kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17210,8 +17431,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "老師",
       "pinyinNumeric": "lao3 shi1",
       "translationEn": "teacher",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "负责教导学生知识和技能的人。",
+      "exampleZh": "老师正在给学生讲解问题。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17220,7 +17441,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lǎo shī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
@@ -17233,8 +17456,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "老人",
       "pinyinNumeric": "lao3 ren2",
       "translationEn": "old man or woman; the elderly; one's aged parents or grandparents",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "年纪较大的人。",
+      "exampleZh": "那位老人每天早上在公园散步。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17243,7 +17466,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lǎo rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17256,8 +17481,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "勞累",
       "pinyinNumeric": "lao2 lei4",
       "translationEn": "tired; exhausted; worn out; to toil",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "因为工作或活动太多而感到疲倦。",
+      "exampleZh": "工作了一整天，他感到十分劳累。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17266,7 +17491,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "láo lèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17279,8 +17506,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "冷水",
       "pinyinNumeric": "leng3 shui3",
       "translationEn": "cold water; unboiled water",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "温度较低、没有加热的水。",
+      "exampleZh": "天气很热时，我喜欢用冷水洗脸。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17289,7 +17516,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lěng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
@@ -17302,8 +17531,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "冷天",
       "pinyinNumeric": "leng3 tian1",
       "translationEn": "cold day",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "天气寒冷的日子。",
+      "exampleZh": "冷天出门要多穿衣服。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17312,7 +17541,9 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lěng tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
