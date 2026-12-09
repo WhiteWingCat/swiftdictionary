@@ -207,6 +207,8 @@ test("Chinese same-language Translation Recall starts with Chinese cues and opti
   })).toBe("zh");
   await beginRecall(page,"translation","beginner","all",60);
   await expect(page.locator("#flashGameModeTitle")).toHaveText(/\S/);
+  await page.locator("#flashPhaseAction").click();
+  await expect(page.locator("#flashOptions .flash-option").first()).not.toContainText(/Hidden answer|隐藏答案/);
   const cue=await page.locator("#flashQuestion").innerText();
   expect(cue.trim()).not.toBe("");
   expect(/[\u3400-\u9fff]/.test(cue)).toBe(true);
