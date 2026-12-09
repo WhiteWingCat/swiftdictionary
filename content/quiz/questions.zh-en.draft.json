@@ -5811,9 +5811,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“parents”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“父母”是什么意思？",
+      "prompt_pinyin": "“fù mǔ” shì shén me yì si?",
+      "prompt_translation": "What does 父母 mean?",
       "options": [
         {
           "id": "o1",
@@ -5854,9 +5854,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“older brother”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“哥哥”是什么意思？",
+      "prompt_pinyin": "“gē ge” shì shén me yì si?",
+      "prompt_translation": "What does 哥哥 mean?",
       "options": [
         {
           "id": "o1",
@@ -5897,9 +5897,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“younger sister”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“妹妹”是什么意思？",
+      "prompt_pinyin": "“mèi mei” shì shén me yì si?",
+      "prompt_translation": "What does 妹妹 mean?",
       "options": [
         {
           "id": "o1",
@@ -5940,9 +5940,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“child”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“孩子”是什么意思？",
+      "prompt_pinyin": "“hái zi” shì shén me yì si?",
+      "prompt_translation": "What does 孩子 mean?",
       "options": [
         {
           "id": "o1",
@@ -6069,9 +6069,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“get up”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“起床”是什么意思？",
+      "prompt_pinyin": "“qǐ chuáng” shì shén me yì si?",
+      "prompt_translation": "What does 起床 mean?",
       "options": [
         {
           "id": "o1",
@@ -6112,9 +6112,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“brush teeth”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“刷牙”是什么意思？",
+      "prompt_pinyin": "“shuā yá” shì shén me yì si?",
+      "prompt_translation": "What does 刷牙 mean?",
       "options": [
         {
           "id": "o1",
@@ -6155,9 +6155,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“eat breakfast”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“吃早饭”是什么意思？",
+      "prompt_pinyin": "“chī zǎo fàn” shì shén me yì si?",
+      "prompt_translation": "What does 吃早饭 mean?",
       "options": [
         {
           "id": "o1",
@@ -6198,9 +6198,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“go to sleep”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“睡觉”是什么意思？",
+      "prompt_pinyin": "“shuì jiào” shì shén me yì si?",
+      "prompt_translation": "What does 睡觉 mean?",
       "options": [
         {
           "id": "o1",
@@ -6327,9 +6327,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“cooked rice”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“米饭”是什么意思？",
+      "prompt_pinyin": "“mǐ fàn” shì shén me yì si?",
+      "prompt_translation": "What does 米饭 mean?",
       "options": [
         {
           "id": "o1",
@@ -6370,9 +6370,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“noodles”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“面条”是什么意思？",
+      "prompt_pinyin": "“miàn tiáo” shì shén me yì si?",
+      "prompt_translation": "What does 面条 mean?",
       "options": [
         {
           "id": "o1",
@@ -6413,9 +6413,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“vegetables”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“蔬菜”是什么意思？",
+      "prompt_pinyin": "“shū cài” shì shén me yì si?",
+      "prompt_translation": "What does 蔬菜 mean?",
       "options": [
         {
           "id": "o1",
@@ -6456,9 +6456,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“drink; beverage”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“饮料”是什么意思？",
+      "prompt_pinyin": "“yǐn liào” shì shén me yì si?",
+      "prompt_translation": "What does 饮料 mean?",
       "options": [
         {
           "id": "o1",
@@ -6585,9 +6585,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“inexpensive”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“便宜”是什么意思？",
+      "prompt_pinyin": "“pián yi” shì shén me yì si?",
+      "prompt_translation": "What does 便宜 mean?",
       "options": [
         {
           "id": "o1",
@@ -6628,9 +6628,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“expensive”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“贵”是什么意思？",
+      "prompt_pinyin": "“guì” shì shén me yì si?",
+      "prompt_translation": "What does 贵 mean?",
       "options": [
         {
           "id": "o1",
@@ -6671,9 +6671,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“cash”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“现金”是什么意思？",
+      "prompt_pinyin": "“xiàn jīn” shì shén me yì si?",
+      "prompt_translation": "What does 现金 mean?",
       "options": [
         {
           "id": "o1",
@@ -6714,9 +6714,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“discount”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“打折”是什么意思？",
+      "prompt_pinyin": "“dǎ zhé” shì shén me yì si?",
+      "prompt_translation": "What does 打折 mean?",
       "options": [
         {
           "id": "o1",
@@ -6843,9 +6843,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“shirt”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“衬衫”是什么意思？",
+      "prompt_pinyin": "“chèn shān” shì shén me yì si?",
+      "prompt_translation": "What does 衬衫 mean?",
       "options": [
         {
           "id": "o1",
@@ -6886,9 +6886,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“trousers”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“裤子”是什么意思？",
+      "prompt_pinyin": "“kù zi” shì shén me yì si?",
+      "prompt_translation": "What does 裤子 mean?",
       "options": [
         {
           "id": "o1",
@@ -6929,9 +6929,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“shoes”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“鞋子”是什么意思？",
+      "prompt_pinyin": "“xié zi” shì shén me yì si?",
+      "prompt_translation": "What does 鞋子 mean?",
       "options": [
         {
           "id": "o1",
@@ -6972,9 +6972,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“colour”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“颜色”是什么意思？",
+      "prompt_pinyin": "“yán sè” shì shén me yì si?",
+      "prompt_translation": "What does 颜色 mean?",
       "options": [
         {
           "id": "o1",
@@ -7101,9 +7101,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“bus”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“公共汽车”是什么意思？",
+      "prompt_pinyin": "“gōng gòng qì chē” shì shén me yì si?",
+      "prompt_translation": "What does 公共汽车 mean?",
       "options": [
         {
           "id": "o1",
@@ -7144,9 +7144,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“metro”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“地铁”是什么意思？",
+      "prompt_pinyin": "“dì tiě” shì shén me yì si?",
+      "prompt_translation": "What does 地铁 mean?",
       "options": [
         {
           "id": "o1",
@@ -7187,9 +7187,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“train”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“火车”是什么意思？",
+      "prompt_pinyin": "“huǒ chē” shì shén me yì si?",
+      "prompt_translation": "What does 火车 mean?",
       "options": [
         {
           "id": "o1",
@@ -7230,9 +7230,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“airport”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“机场”是什么意思？",
+      "prompt_pinyin": "“jī chǎng” shì shén me yì si?",
+      "prompt_translation": "What does 机场 mean?",
       "options": [
         {
           "id": "o1",
@@ -7359,9 +7359,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“sunny weather”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“晴天”是什么意思？",
+      "prompt_pinyin": "“qíng tiān” shì shén me yì si?",
+      "prompt_translation": "What does 晴天 mean?",
       "options": [
         {
           "id": "o1",
@@ -7402,9 +7402,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“rain”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“下雨”是什么意思？",
+      "prompt_pinyin": "“xià yǔ” shì shén me yì si?",
+      "prompt_translation": "What does 下雨 mean?",
       "options": [
         {
           "id": "o1",
@@ -7445,9 +7445,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“windy”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“刮风”是什么意思？",
+      "prompt_pinyin": "“guā fēng” shì shén me yì si?",
+      "prompt_translation": "What does 刮风 mean?",
       "options": [
         {
           "id": "o1",
@@ -7488,9 +7488,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“cool; pleasantly cool”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“凉快”是什么意思？",
+      "prompt_pinyin": "“liáng kuai” shì shén me yì si?",
+      "prompt_translation": "What does 凉快 mean?",
       "options": [
         {
           "id": "o1",
@@ -7617,9 +7617,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“today”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“今天”是什么意思？",
+      "prompt_pinyin": "“jīn tiān” shì shén me yì si?",
+      "prompt_translation": "What does 今天 mean?",
       "options": [
         {
           "id": "o1",
@@ -7660,9 +7660,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“tomorrow”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“明天”是什么意思？",
+      "prompt_pinyin": "“míng tiān” shì shén me yì si?",
+      "prompt_translation": "What does 明天 mean?",
       "options": [
         {
           "id": "o1",
@@ -7703,9 +7703,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“week; day of week”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“星期”是什么意思？",
+      "prompt_pinyin": "“xīng qī” shì shén me yì si?",
+      "prompt_translation": "What does 星期 mean?",
       "options": [
         {
           "id": "o1",
@@ -7746,9 +7746,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“weekend”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“周末”是什么意思？",
+      "prompt_pinyin": "“zhōu mò” shì shén me yì si?",
+      "prompt_translation": "What does 周末 mean?",
       "options": [
         {
           "id": "o1",
@@ -7875,9 +7875,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“teacher”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“老师”是什么意思？",
+      "prompt_pinyin": "“lǎo shī” shì shén me yì si?",
+      "prompt_translation": "What does 老师 mean?",
       "options": [
         {
           "id": "o1",
@@ -7918,9 +7918,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“student”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“学生”是什么意思？",
+      "prompt_pinyin": "“xué sheng” shì shén me yì si?",
+      "prompt_translation": "What does 学生 mean?",
       "options": [
         {
           "id": "o1",
@@ -7961,9 +7961,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“homework”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“作业”是什么意思？",
+      "prompt_pinyin": "“zuò yè” shì shén me yì si?",
+      "prompt_translation": "What does 作业 mean?",
       "options": [
         {
           "id": "o1",
@@ -8004,9 +8004,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“library”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“图书馆”是什么意思？",
+      "prompt_pinyin": "“tú shū guǎn” shì shén me yì si?",
+      "prompt_translation": "What does 图书馆 mean?",
       "options": [
         {
           "id": "o1",
@@ -8133,9 +8133,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“living room”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“客厅”是什么意思？",
+      "prompt_pinyin": "“kè tīng” shì shén me yì si?",
+      "prompt_translation": "What does 客厅 mean?",
       "options": [
         {
           "id": "o1",
@@ -8176,9 +8176,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“bedroom”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“卧室”是什么意思？",
+      "prompt_pinyin": "“wò shì” shì shén me yì si?",
+      "prompt_translation": "What does 卧室 mean?",
       "options": [
         {
           "id": "o1",
@@ -8219,9 +8219,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“kitchen”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“厨房”是什么意思？",
+      "prompt_pinyin": "“chú fáng” shì shén me yì si?",
+      "prompt_translation": "What does 厨房 mean?",
       "options": [
         {
           "id": "o1",
@@ -8262,9 +8262,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“bathroom”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“浴室”是什么意思？",
+      "prompt_pinyin": "“yù shì” shì shén me yì si?",
+      "prompt_translation": "What does 浴室 mean?",
       "options": [
         {
           "id": "o1",
@@ -8391,9 +8391,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“music”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“音乐”是什么意思？",
+      "prompt_pinyin": "“yīn yuè” shì shén me yì si?",
+      "prompt_translation": "What does 音乐 mean?",
       "options": [
         {
           "id": "o1",
@@ -8434,9 +8434,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“sports”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“运动”是什么意思？",
+      "prompt_pinyin": "“yùn dòng” shì shén me yì si?",
+      "prompt_translation": "What does 运动 mean?",
       "options": [
         {
           "id": "o1",
@@ -8477,9 +8477,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“draw; paint”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“画画”是什么意思？",
+      "prompt_pinyin": "“huà huà” shì shén me yì si?",
+      "prompt_translation": "What does 画画 mean?",
       "options": [
         {
           "id": "o1",
@@ -8520,9 +8520,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“travel”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“旅行”是什么意思？",
+      "prompt_pinyin": "“lǚ xíng” shì shén me yì si?",
+      "prompt_translation": "What does 旅行 mean?",
       "options": [
         {
           "id": "o1",
@@ -8649,9 +8649,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“head”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“头”是什么意思？",
+      "prompt_pinyin": "“tóu” shì shén me yì si?",
+      "prompt_translation": "What does 头 mean?",
       "options": [
         {
           "id": "o1",
@@ -8692,9 +8692,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“eyes”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“眼睛”是什么意思？",
+      "prompt_pinyin": "“yǎn jing” shì shén me yì si?",
+      "prompt_translation": "What does 眼睛 mean?",
       "options": [
         {
           "id": "o1",
@@ -8735,9 +8735,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“stomach”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“肚子”是什么意思？",
+      "prompt_pinyin": "“dù zi” shì shén me yì si?",
+      "prompt_translation": "What does 肚子 mean?",
       "options": [
         {
           "id": "o1",
@@ -8778,9 +8778,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“rest”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“休息”是什么意思？",
+      "prompt_pinyin": "“xiū xi” shì shén me yì si?",
+      "prompt_translation": "What does 休息 mean?",
       "options": [
         {
           "id": "o1",
@@ -8907,9 +8907,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“left side”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“左边”是什么意思？",
+      "prompt_pinyin": "“zuǒ biān” shì shén me yì si?",
+      "prompt_translation": "What does 左边 mean?",
       "options": [
         {
           "id": "o1",
@@ -8950,9 +8950,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“right side”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“右边”是什么意思？",
+      "prompt_pinyin": "“yòu biān” shì shén me yì si?",
+      "prompt_translation": "What does 右边 mean?",
       "options": [
         {
           "id": "o1",
@@ -8993,9 +8993,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“in front”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“前面”是什么意思？",
+      "prompt_pinyin": "“qián miàn” shì shén me yì si?",
+      "prompt_translation": "What does 前面 mean?",
       "options": [
         {
           "id": "o1",
@@ -9036,9 +9036,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“opposite”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“对面”是什么意思？",
+      "prompt_pinyin": "“duì miàn” shì shén me yì si?",
+      "prompt_translation": "What does 对面 mean?",
       "options": [
         {
           "id": "o1",
@@ -9165,9 +9165,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“please; invite”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“请”是什么意思？",
+      "prompt_pinyin": "“qǐng” shì shén me yì si?",
+      "prompt_translation": "What does 请 mean?",
       "options": [
         {
           "id": "o1",
@@ -9208,9 +9208,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“help; lend a hand”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“帮忙”是什么意思？",
+      "prompt_pinyin": "“bāng máng” shì shén me yì si?",
+      "prompt_translation": "What does 帮忙 mean?",
       "options": [
         {
           "id": "o1",
@@ -9251,9 +9251,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“can; may”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“可以”是什么意思？",
+      "prompt_pinyin": "“kě yǐ” shì shén me yì si?",
+      "prompt_translation": "What does 可以 mean?",
       "options": [
         {
           "id": "o1",
@@ -9294,9 +9294,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“it is all right”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“没关系”是什么意思？",
+      "prompt_pinyin": "“méi guān xi” shì shén me yì si?",
+      "prompt_translation": "What does 没关系 mean?",
       "options": [
         {
           "id": "o1",
@@ -9423,9 +9423,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“tall”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“高”是什么意思？",
+      "prompt_pinyin": "“gāo” shì shén me yì si?",
+      "prompt_translation": "What does 高 mean?",
       "options": [
         {
           "id": "o1",
@@ -9466,9 +9466,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“short”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“矮”是什么意思？",
+      "prompt_pinyin": "“ǎi” shì shén me yì si?",
+      "prompt_translation": "What does 矮 mean?",
       "options": [
         {
           "id": "o1",
@@ -9509,9 +9509,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“friendly”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“友好”是什么意思？",
+      "prompt_pinyin": "“yǒu hǎo” shì shén me yì si?",
+      "prompt_translation": "What does 友好 mean?",
       "options": [
         {
           "id": "o1",
@@ -9552,9 +9552,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“serious; conscientious”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“认真”是什么意思？",
+      "prompt_pinyin": "“rèn zhēn” shì shén me yì si?",
+      "prompt_translation": "What does 认真 mean?",
       "options": [
         {
           "id": "o1",
@@ -9681,9 +9681,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“bank”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“银行”是什么意思？",
+      "prompt_pinyin": "“yín háng” shì shén me yì si?",
+      "prompt_translation": "What does 银行 mean?",
       "options": [
         {
           "id": "o1",
@@ -9724,9 +9724,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“pharmacy”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“药店”是什么意思？",
+      "prompt_pinyin": "“yào diàn” shì shén me yì si?",
+      "prompt_translation": "What does 药店 mean?",
       "options": [
         {
           "id": "o1",
@@ -9767,9 +9767,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“supermarket”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“超市”是什么意思？",
+      "prompt_pinyin": "“chāo shì” shì shén me yì si?",
+      "prompt_translation": "What does 超市 mean?",
       "options": [
         {
           "id": "o1",
@@ -9810,9 +9810,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“post office”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“邮局”是什么意思？",
+      "prompt_pinyin": "“yóu jú” shì shén me yì si?",
+      "prompt_translation": "What does 邮局 mean?",
       "options": [
         {
           "id": "o1",
@@ -9939,9 +9939,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“telephone; call”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“电话”是什么意思？",
+      "prompt_pinyin": "“diàn huà” shì shén me yì si?",
+      "prompt_translation": "What does 电话 mean?",
       "options": [
         {
           "id": "o1",
@@ -9982,9 +9982,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“message; news”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“消息”是什么意思？",
+      "prompt_pinyin": "“xiāo xi” shì shén me yì si?",
+      "prompt_translation": "What does 消息 mean?",
       "options": [
         {
           "id": "o1",
@@ -10025,9 +10025,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“number”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“号码”是什么意思？",
+      "prompt_pinyin": "“hào mǎ” shì shén me yì si?",
+      "prompt_translation": "What does 号码 mean?",
       "options": [
         {
           "id": "o1",
@@ -10068,9 +10068,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“reply”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“回复”是什么意思？",
+      "prompt_pinyin": "“huí fù” shì shén me yì si?",
+      "prompt_translation": "What does 回复 mean?",
       "options": [
         {
           "id": "o1",
@@ -10197,9 +10197,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“measure word for books”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“本”是什么意思？",
+      "prompt_pinyin": "“běn” shì shén me yì si?",
+      "prompt_translation": "What does 本 mean?",
       "options": [
         {
           "id": "o1",
@@ -10240,9 +10240,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“measure word for flat objects”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“张”是什么意思？",
+      "prompt_pinyin": "“zhāng” shì shén me yì si?",
+      "prompt_translation": "What does 张 mean?",
       "options": [
         {
           "id": "o1",
@@ -10283,9 +10283,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“measure word for handled objects”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“把”是什么意思？",
+      "prompt_pinyin": "“bǎ” shì shén me yì si?",
+      "prompt_translation": "What does 把 mean?",
       "options": [
         {
           "id": "o1",
@@ -10326,9 +10326,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“measure word for long flexible objects”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“条”是什么意思？",
+      "prompt_pinyin": "“tiáo” shì shén me yì si?",
+      "prompt_translation": "What does 条 mean?",
       "options": [
         {
           "id": "o1",
@@ -10455,9 +10455,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“come in”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“进来”是什么意思？",
+      "prompt_pinyin": "“jìn lái” shì shén me yì si?",
+      "prompt_translation": "What does 进来 mean?",
       "options": [
         {
           "id": "o1",
@@ -10498,9 +10498,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“go out”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“出去”是什么意思？",
+      "prompt_pinyin": "“chū qu” shì shén me yì si?",
+      "prompt_translation": "What does 出去 mean?",
       "options": [
         {
           "id": "o1",
@@ -10541,9 +10541,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“come up”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“上来”是什么意思？",
+      "prompt_pinyin": "“shàng lái” shì shén me yì si?",
+      "prompt_translation": "What does 上来 mean?",
       "options": [
         {
           "id": "o1",
@@ -10584,9 +10584,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“go back”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“回去”是什么意思？",
+      "prompt_pinyin": "“huí qu” shì shén me yì si?",
+      "prompt_translation": "What does 回去 mean?",
       "options": [
         {
           "id": "o1",
@@ -10713,9 +10713,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“understand by listening”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“听懂”是什么意思？",
+      "prompt_pinyin": "“tīng dǒng” shì shén me yì si?",
+      "prompt_translation": "What does 听懂 mean?",
       "options": [
         {
           "id": "o1",
@@ -10756,9 +10756,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“see; catch sight of”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“看见”是什么意思？",
+      "prompt_pinyin": "“kàn jiàn” shì shén me yì si?",
+      "prompt_translation": "What does 看见 mean?",
       "options": [
         {
           "id": "o1",
@@ -10799,9 +10799,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“finish properly”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“做好”是什么意思？",
+      "prompt_pinyin": "“zuò hǎo” shì shén me yì si?",
+      "prompt_translation": "What does 做好 mean?",
       "options": [
         {
           "id": "o1",
@@ -10842,9 +10842,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“find”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“找到”是什么意思？",
+      "prompt_pinyin": "“zhǎo dào” shì shén me yì si?",
+      "prompt_translation": "What does 找到 mean?",
       "options": [
         {
           "id": "o1",
@@ -10971,9 +10971,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“have been to”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“去过”是什么意思？",
+      "prompt_pinyin": "“qù guo” shì shén me yì si?",
+      "prompt_translation": "What does 去过 mean?",
       "options": [
         {
           "id": "o1",
@@ -11014,9 +11014,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“have eaten”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“吃过”是什么意思？",
+      "prompt_pinyin": "“chī guo” shì shén me yì si?",
+      "prompt_translation": "What does 吃过 mean?",
       "options": [
         {
           "id": "o1",
@@ -11057,9 +11057,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“have met; seen”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“见过”是什么意思？",
+      "prompt_pinyin": "“jiàn guo” shì shén me yì si?",
+      "prompt_translation": "What does 见过 mean?",
       "options": [
         {
           "id": "o1",
@@ -11100,9 +11100,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“have studied”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“学过”是什么意思？",
+      "prompt_pinyin": "“xué guo” shì shén me yì si?",
+      "prompt_translation": "What does 学过 mean?",
       "options": [
         {
           "id": "o1",
@@ -11229,9 +11229,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“first of all”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“首先”是什么意思？",
+      "prompt_pinyin": "“shǒu xiān” shì shén me yì si?",
+      "prompt_translation": "What does 首先 mean?",
       "options": [
         {
           "id": "o1",
@@ -11272,9 +11272,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“then”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“然后”是什么意思？",
+      "prompt_pinyin": "“rán hòu” shì shén me yì si?",
+      "prompt_translation": "What does 然后 mean?",
       "options": [
         {
           "id": "o1",
@@ -11315,9 +11315,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“next”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“接着”是什么意思？",
+      "prompt_pinyin": "“jiē zhe” shì shén me yì si?",
+      "prompt_translation": "What does 接着 mean?",
       "options": [
         {
           "id": "o1",
@@ -11358,9 +11358,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“finally”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“最后”是什么意思？",
+      "prompt_pinyin": "“zuì hòu” shì shén me yì si?",
+      "prompt_translation": "What does 最后 mean?",
       "options": [
         {
           "id": "o1",
@@ -11487,9 +11487,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“because”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“因为”是什么意思？",
+      "prompt_pinyin": "“yīn wèi” shì shén me yì si?",
+      "prompt_translation": "What does 因为 mean?",
       "options": [
         {
           "id": "o1",
@@ -11530,9 +11530,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“so; therefore”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“所以”是什么意思？",
+      "prompt_pinyin": "“suǒ yǐ” shì shén me yì si?",
+      "prompt_translation": "What does 所以 mean?",
       "options": [
         {
           "id": "o1",
@@ -11573,9 +11573,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“therefore”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“因此”是什么意思？",
+      "prompt_pinyin": "“yīn cǐ” shì shén me yì si?",
+      "prompt_translation": "What does 因此 mean?",
       "options": [
         {
           "id": "o1",
@@ -11616,9 +11616,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“reason; cause”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“原因”是什么意思？",
+      "prompt_pinyin": "“yuán yīn” shì shén me yì si?",
+      "prompt_translation": "What does 原因 mean?",
       "options": [
         {
           "id": "o1",
@@ -11745,9 +11745,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“clearly”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“清楚”是什么意思？",
+      "prompt_pinyin": "“qīng chu” shì shén me yì si?",
+      "prompt_translation": "What does 清楚 mean?",
       "options": [
         {
           "id": "o1",
@@ -11788,9 +11788,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“seriously”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“认真”是什么意思？",
+      "prompt_pinyin": "“rèn zhēn” shì shén me yì si?",
+      "prompt_translation": "What does 认真 mean?",
       "options": [
         {
           "id": "o1",
@@ -11831,9 +11831,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“quickly”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“很快”是什么意思？",
+      "prompt_pinyin": "“hěn kuài” shì shén me yì si?",
+      "prompt_translation": "What does 很快 mean?",
       "options": [
         {
           "id": "o1",
@@ -11874,9 +11874,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“very well”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“很好”是什么意思？",
+      "prompt_pinyin": "“hěn hǎo” shì shén me yì si?",
+      "prompt_translation": "What does 很好 mean?",
       "options": [
         {
           "id": "o1",
@@ -12003,9 +12003,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“disposal construction marker”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“把”是什么意思？",
+      "prompt_pinyin": "“bǎ” shì shén me yì si?",
+      "prompt_translation": "What does 把 mean?",
       "options": [
         {
           "id": "o1",
@@ -12046,9 +12046,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“close; shut”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“关上”是什么意思？",
+      "prompt_pinyin": "“guān shàng” shì shén me yì si?",
+      "prompt_translation": "What does 关上 mean?",
       "options": [
         {
           "id": "o1",
@@ -12089,9 +12089,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“organise; tidy”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“整理”是什么意思？",
+      "prompt_pinyin": "“zhěng lǐ” shì shén me yì si?",
+      "prompt_translation": "What does 整理 mean?",
       "options": [
         {
           "id": "o1",
@@ -12132,9 +12132,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“put away properly”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“放好”是什么意思？",
+      "prompt_pinyin": "“fàng hǎo” shì shén me yì si?",
+      "prompt_translation": "What does 放好 mean?",
       "options": [
         {
           "id": "o1",
@@ -12261,9 +12261,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“passive marker”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“被”是什么意思？",
+      "prompt_pinyin": "“bèi” shì shén me yì si?",
+      "prompt_translation": "What does 被 mean?",
       "options": [
         {
           "id": "o1",
@@ -12304,9 +12304,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“receive; suffer”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“受到”是什么意思？",
+      "prompt_pinyin": "“shòu dào” shì shén me yì si?",
+      "prompt_translation": "What does 受到 mean?",
       "options": [
         {
           "id": "o1",
@@ -12347,9 +12347,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“influence; affect”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“影响”是什么意思？",
+      "prompt_pinyin": "“yǐng xiǎng” shì shén me yì si?",
+      "prompt_translation": "What does 影响 mean?",
       "options": [
         {
           "id": "o1",
@@ -12390,9 +12390,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“protect”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“保护”是什么意思？",
+      "prompt_pinyin": "“bǎo hù” shì shén me yì si?",
+      "prompt_translation": "What does 保护 mean?",
       "options": [
         {
           "id": "o1",
@@ -12519,9 +12519,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“if”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“如果”是什么意思？",
+      "prompt_pinyin": "“rú guǒ” shì shén me yì si?",
+      "prompt_translation": "What does 如果 mean?",
       "options": [
         {
           "id": "o1",
@@ -12562,9 +12562,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“as long as”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“只要”是什么意思？",
+      "prompt_pinyin": "“zhǐ yào” shì shén me yì si?",
+      "prompt_translation": "What does 只要 mean?",
       "options": [
         {
           "id": "o1",
@@ -12605,9 +12605,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“unless”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“除非”是什么意思？",
+      "prompt_pinyin": "“chú fēi” shì shén me yì si?",
+      "prompt_translation": "What does 除非 mean?",
       "options": [
         {
           "id": "o1",
@@ -12648,9 +12648,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“condition”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“条件”是什么意思？",
+      "prompt_pinyin": "“tiáo jiàn” shì shén me yì si?",
+      "prompt_translation": "What does 条件 mean?",
       "options": [
         {
           "id": "o1",
@@ -12777,9 +12777,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“although”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“虽然”是什么意思？",
+      "prompt_pinyin": "“suī rán” shì shén me yì si?",
+      "prompt_translation": "What does 虽然 mean?",
       "options": [
         {
           "id": "o1",
@@ -12820,9 +12820,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“even though”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“尽管”是什么意思？",
+      "prompt_pinyin": "“jǐn guǎn” shì shén me yì si?",
+      "prompt_translation": "What does 尽管 mean?",
       "options": [
         {
           "id": "o1",
@@ -12863,9 +12863,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“however; nevertheless”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“不过”是什么意思？",
+      "prompt_pinyin": "“bú guò” shì shén me yì si?",
+      "prompt_translation": "What does 不过 mean?",
       "options": [
         {
           "id": "o1",
@@ -12906,9 +12906,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“still; nevertheless”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“仍然”是什么意思？",
+      "prompt_pinyin": "“réng rán” shì shén me yì si?",
+      "prompt_translation": "What does 仍然 mean?",
       "options": [
         {
           "id": "o1",
@@ -13035,9 +13035,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“while; at the same time”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“一边”是什么意思？",
+      "prompt_pinyin": "“yì biān” shì shén me yì si?",
+      "prompt_translation": "What does 一边 mean?",
       "options": [
         {
           "id": "o1",
@@ -13078,9 +13078,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“at the same time”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“同时”是什么意思？",
+      "prompt_pinyin": "“tóng shí” shì shén me yì si?",
+      "prompt_translation": "What does 同时 mean?",
       "options": [
         {
           "id": "o1",
@@ -13121,9 +13121,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“while; on the one hand”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“一面”是什么意思？",
+      "prompt_pinyin": "“yí miàn” shì shén me yì si?",
+      "prompt_translation": "What does 一面 mean?",
       "options": [
         {
           "id": "o1",
@@ -13164,9 +13164,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“coordinate; cooperate”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“配合”是什么意思？",
+      "prompt_pinyin": "“pèi hé” shì shén me yì si?",
+      "prompt_translation": "What does 配合 mean?",
       "options": [
         {
           "id": "o1",
@@ -13293,9 +13293,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“compare; relatively”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“比较”是什么意思？",
+      "prompt_pinyin": "“bǐ jiào” shì shén me yì si?",
+      "prompt_translation": "What does 比较 mean?",
       "options": [
         {
           "id": "o1",
@@ -13336,9 +13336,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“even more”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“更”是什么意思？",
+      "prompt_pinyin": "“gèng” shì shén me yì si?",
+      "prompt_translation": "What does 更 mean?",
       "options": [
         {
           "id": "o1",
@@ -13379,9 +13379,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“most”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“最”是什么意思？",
+      "prompt_pinyin": "“zuì” shì shén me yì si?",
+      "prompt_translation": "What does 最 mean?",
       "options": [
         {
           "id": "o1",
@@ -13422,9 +13422,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“the same”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“一样”是什么意思？",
+      "prompt_pinyin": "“yí yàng” shì shén me yì si?",
+      "prompt_translation": "What does 一样 mean?",
       "options": [
         {
           "id": "o1",
@@ -13551,9 +13551,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“often”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“经常”是什么意思？",
+      "prompt_pinyin": "“jīng cháng” shì shén me yì si?",
+      "prompt_translation": "What does 经常 mean?",
       "options": [
         {
           "id": "o1",
@@ -13594,9 +13594,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“occasionally”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“偶尔”是什么意思？",
+      "prompt_pinyin": "“ǒu ěr” shì shén me yì si?",
+      "prompt_translation": "What does 偶尔 mean?",
       "options": [
         {
           "id": "o1",
@@ -13637,9 +13637,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“continuously”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“一直”是什么意思？",
+      "prompt_pinyin": "“yì zhí” shì shén me yì si?",
+      "prompt_translation": "What does 一直 mean?",
       "options": [
         {
           "id": "o1",
@@ -13680,9 +13680,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“half an hour”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“半小时”是什么意思？",
+      "prompt_pinyin": "“bàn xiǎo shí” shì shén me yì si?",
+      "prompt_translation": "What does 半小时 mean?",
       "options": [
         {
           "id": "o1",
@@ -13809,9 +13809,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“suggestion or softened tone particle”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“吧”是什么意思？",
+      "prompt_pinyin": "“ba” shì shén me yì si?",
+      "prompt_translation": "What does 吧 mean?",
       "options": [
         {
           "id": "o1",
@@ -13852,9 +13852,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“question or continuing-topic particle”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“呢”是什么意思？",
+      "prompt_pinyin": "“ne” shì shén me yì si?",
+      "prompt_translation": "What does 呢 mean?",
       "options": [
         {
           "id": "o1",
@@ -13895,9 +13895,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“exclamatory or softened tone particle”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“啊”是什么意思？",
+      "prompt_pinyin": "“a” shì shén me yì si?",
+      "prompt_translation": "What does 啊 mean?",
       "options": [
         {
           "id": "o1",
@@ -13938,9 +13938,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“tone; mood”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“语气”是什么意思？",
+      "prompt_pinyin": "“yǔ qì” shì shén me yì si?",
+      "prompt_translation": "What does 语气 mean?",
       "options": [
         {
           "id": "o1",
@@ -14067,9 +14067,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“as for”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“至于”是什么意思？",
+      "prompt_pinyin": "“zhì yú” shì shén me yì si?",
+      "prompt_translation": "What does 至于 mean?",
       "options": [
         {
           "id": "o1",
@@ -14110,9 +14110,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“regarding”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“关于”是什么意思？",
+      "prompt_pinyin": "“guān yú” shì shén me yì si?",
+      "prompt_translation": "What does 关于 mean?",
       "options": [
         {
           "id": "o1",
@@ -14153,9 +14153,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“aspect; respect”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“方面”是什么意思？",
+      "prompt_pinyin": "“fāng miàn” shì shén me yì si?",
+      "prompt_translation": "What does 方面 mean?",
       "options": [
         {
           "id": "o1",
@@ -14196,9 +14196,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“as far as ... is concerned”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“至于说”是什么意思？",
+      "prompt_pinyin": "“zhì yú shuō” shì shén me yì si?",
+      "prompt_translation": "What does 至于说 mean?",
       "options": [
         {
           "id": "o1",
@@ -14325,9 +14325,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“currently; in the process of”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“正在”是什么意思？",
+      "prompt_pinyin": "“zhèng zài” shì shén me yì si?",
+      "prompt_translation": "What does 正在 mean?",
       "options": [
         {
           "id": "o1",
@@ -14368,9 +14368,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“already”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“已经”是什么意思？",
+      "prompt_pinyin": "“yǐ jīng” shì shén me yì si?",
+      "prompt_translation": "What does 已经 mean?",
       "options": [
         {
           "id": "o1",
@@ -14411,9 +14411,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“not yet”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“还没”是什么意思？",
+      "prompt_pinyin": "“hái méi” shì shén me yì si?",
+      "prompt_translation": "What does 还没 mean?",
       "options": [
         {
           "id": "o1",
@@ -14454,9 +14454,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“once; previously”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“曾经”是什么意思？",
+      "prompt_pinyin": "“céng jīng” shì shén me yì si?",
+      "prompt_translation": "What does 曾经 mean?",
       "options": [
         {
           "id": "o1",
@@ -14583,9 +14583,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“can understand by listening”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“听得懂”是什么意思？",
+      "prompt_pinyin": "“tīng de dǒng” shì shén me yì si?",
+      "prompt_translation": "What does 听得懂 mean?",
       "options": [
         {
           "id": "o1",
@@ -14626,9 +14626,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“cannot see clearly”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“看不清”是什么意思？",
+      "prompt_pinyin": "“kàn bu qīng” shì shén me yì si?",
+      "prompt_translation": "What does 看不清 mean?",
       "options": [
         {
           "id": "o1",
@@ -14669,9 +14669,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“be able to accomplish”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“做得到”是什么意思？",
+      "prompt_pinyin": "“zuò de dào” shì shén me yì si?",
+      "prompt_translation": "What does 做得到 mean?",
       "options": [
         {
           "id": "o1",
@@ -14712,9 +14712,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“have enough time”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“来得及”是什么意思？",
+      "prompt_pinyin": "“lái de jí” shì shén me yì si?",
+      "prompt_translation": "What does 来得及 mean?",
       "options": [
         {
           "id": "o1",
@@ -14841,9 +14841,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“make a decision”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“做决定”是什么意思？",
+      "prompt_pinyin": "“zuò jué dìng” shì shén me yì si?",
+      "prompt_translation": "What does 做决定 mean?",
       "options": [
         {
           "id": "o1",
@@ -14884,9 +14884,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“offer an opinion”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“提意见”是什么意思？",
+      "prompt_pinyin": "“tí yì jiàn” shì shén me yì si?",
+      "prompt_translation": "What does 提意见 mean?",
       "options": [
         {
           "id": "o1",
@@ -14927,9 +14927,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“make progress”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“取得进步”是什么意思？",
+      "prompt_pinyin": "“qǔ dé jìn bù” shì shén me yì si?",
+      "prompt_translation": "What does 取得进步 mean?",
       "options": [
         {
           "id": "o1",
@@ -14970,9 +14970,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“take responsibility”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“承担责任”是什么意思？",
+      "prompt_pinyin": "“chéng dān zé rèn” shì shén me yì si?",
+      "prompt_translation": "What does 承担责任 mean?",
       "options": [
         {
           "id": "o1",
@@ -15099,9 +15099,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“formal”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“正式”是什么意思？",
+      "prompt_pinyin": "“zhèng shì” shì shén me yì si?",
+      "prompt_translation": "What does 正式 mean?",
       "options": [
         {
           "id": "o1",
@@ -15142,9 +15142,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“casual; informal”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“随意”是什么意思？",
+      "prompt_pinyin": "“suí yì” shì shén me yì si?",
+      "prompt_translation": "What does 随意 mean?",
       "options": [
         {
           "id": "o1",
@@ -15185,9 +15185,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“register; style”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“语体”是什么意思？",
+      "prompt_pinyin": "“yǔ tǐ” shì shén me yì si?",
+      "prompt_translation": "What does 语体 mean?",
       "options": [
         {
           "id": "o1",
@@ -15228,9 +15228,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“occasion; setting”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“场合”是什么意思？",
+      "prompt_pinyin": "“chǎng hé” shì shén me yì si?",
+      "prompt_translation": "What does 场合 mean?",
       "options": [
         {
           "id": "o1",
@@ -15357,9 +15357,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“whether one can; could”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“能否”是什么意思？",
+      "prompt_pinyin": "“néng fǒu” shì shén me yì si?",
+      "prompt_translation": "What does 能否 mean?",
       "options": [
         {
           "id": "o1",
@@ -15400,9 +15400,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“whether it is convenient”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“是否方便”是什么意思？",
+      "prompt_pinyin": "“shì fǒu fāng biàn” shì shén me yì si?",
+      "prompt_translation": "What does 是否方便 mean?",
       "options": [
         {
           "id": "o1",
@@ -15443,9 +15443,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“may I trouble you”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“麻烦您”是什么意思？",
+      "prompt_pinyin": "“má fan nín” shì shén me yì si?",
+      "prompt_translation": "What does 麻烦您 mean?",
       "options": [
         {
           "id": "o1",
@@ -15486,9 +15486,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“respectfully request”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“敬请”是什么意思？",
+      "prompt_pinyin": "“jìng qǐng” shì shén me yì si?",
+      "prompt_translation": "What does 敬请 mean?",
       "options": [
         {
           "id": "o1",
@@ -15615,9 +15615,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“seemingly”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“似乎”是什么意思？",
+      "prompt_pinyin": "“sì hū” shì shén me yì si?",
+      "prompt_translation": "What does 似乎 mean?",
       "options": [
         {
           "id": "o1",
@@ -15658,9 +15658,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“possibly”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“可能”是什么意思？",
+      "prompt_pinyin": "“kě néng” shì shén me yì si?",
+      "prompt_translation": "What does 可能 mean?",
       "options": [
         {
           "id": "o1",
@@ -15701,9 +15701,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“inevitably; certainly”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“必然”是什么意思？",
+      "prompt_pinyin": "“bì rán” shì shén me yì si?",
+      "prompt_translation": "What does 必然 mean?",
       "options": [
         {
           "id": "o1",
@@ -15744,9 +15744,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“not necessarily”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“未必”是什么意思？",
+      "prompt_pinyin": "“wèi bì” shì shén me yì si?",
+      "prompt_translation": "What does 未必 mean?",
       "options": [
         {
           "id": "o1",
@@ -15873,9 +15873,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“argument; thesis”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“论点”是什么意思？",
+      "prompt_pinyin": "“lùn diǎn” shì shén me yì si?",
+      "prompt_translation": "What does 论点 mean?",
       "options": [
         {
           "id": "o1",
@@ -15916,9 +15916,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“reason”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“理由”是什么意思？",
+      "prompt_pinyin": "“lǐ yóu” shì shén me yì si?",
+      "prompt_translation": "What does 理由 mean?",
       "options": [
         {
           "id": "o1",
@@ -15959,9 +15959,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“evidence”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“证据”是什么意思？",
+      "prompt_pinyin": "“zhèng jù” shì shén me yì si?",
+      "prompt_translation": "What does 证据 mean?",
       "options": [
         {
           "id": "o1",
@@ -16002,9 +16002,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“conclusion”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“结论”是什么意思？",
+      "prompt_pinyin": "“jié lùn” shì shén me yì si?",
+      "prompt_translation": "What does 结论 mean?",
       "options": [
         {
           "id": "o1",
@@ -16131,9 +16131,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“source”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“来源”是什么意思？",
+      "prompt_pinyin": "“lái yuán” shì shén me yì si?",
+      "prompt_translation": "What does 来源 mean?",
       "options": [
         {
           "id": "o1",
@@ -16174,9 +16174,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“reliable”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“可靠”是什么意思？",
+      "prompt_pinyin": "“kě kào” shì shén me yì si?",
+      "prompt_translation": "What does 可靠 mean?",
       "options": [
         {
           "id": "o1",
@@ -16217,9 +16217,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“relevant”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“相关”是什么意思？",
+      "prompt_pinyin": "“xiāng guān” shì shén me yì si?",
+      "prompt_translation": "What does 相关 mean?",
       "options": [
         {
           "id": "o1",
@@ -16260,9 +16260,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“cite; quote”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“引用”是什么意思？",
+      "prompt_pinyin": "“yǐn yòng” shì shén me yì si?",
+      "prompt_translation": "What does 引用 mean?",
       "options": [
         {
           "id": "o1",
@@ -16389,9 +16389,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“headline; title”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“标题”是什么意思？",
+      "prompt_pinyin": "“biāo tí” shì shén me yì si?",
+      "prompt_translation": "What does 标题 mean?",
       "options": [
         {
           "id": "o1",
@@ -16432,9 +16432,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“fact”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“事实”是什么意思？",
+      "prompt_pinyin": "“shì shí” shì shén me yì si?",
+      "prompt_translation": "What does 事实 mean?",
       "options": [
         {
           "id": "o1",
@@ -16475,9 +16475,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“opinion”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“意见”是什么意思？",
+      "prompt_pinyin": "“yì jiàn” shì shén me yì si?",
+      "prompt_translation": "What does 意见 mean?",
       "options": [
         {
           "id": "o1",
@@ -16518,9 +16518,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“verify”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“核实”是什么意思？",
+      "prompt_pinyin": "“hé shí” shì shén me yì si?",
+      "prompt_translation": "What does 核实 mean?",
       "options": [
         {
           "id": "o1",
@@ -16647,9 +16647,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“idiom; set expression”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“成语”是什么意思？",
+      "prompt_pinyin": "“chéng yǔ” shì shén me yì si?",
+      "prompt_translation": "What does 成语 mean?",
       "options": [
         {
           "id": "o1",
@@ -16690,9 +16690,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“practice makes perfect”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“熟能生巧”是什么意思？",
+      "prompt_pinyin": "“shú néng shēng qiǎo” shì shén me yì si?",
+      "prompt_translation": "What does 熟能生巧 mean?",
       "options": [
         {
           "id": "o1",
@@ -16733,9 +16733,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“wait idly for gains”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“守株待兔”是什么意思？",
+      "prompt_pinyin": "“shǒu zhū dài tù” shì shén me yì si?",
+      "prompt_translation": "What does 守株待兔 mean?",
       "options": [
         {
           "id": "o1",
@@ -16776,9 +16776,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“spoil something by overdoing it”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“画蛇添足”是什么意思？",
+      "prompt_pinyin": "“huà shé tiān zú” shì shén me yì si?",
+      "prompt_translation": "What does 画蛇添足 mean?",
       "options": [
         {
           "id": "o1",
@@ -16905,9 +16905,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“conscientious and responsible”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“认真负责”是什么意思？",
+      "prompt_pinyin": "“rèn zhēn fù zé” shì shén me yì si?",
+      "prompt_translation": "What does 认真负责 mean?",
       "options": [
         {
           "id": "o1",
@@ -16948,9 +16948,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“well organised”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“井井有条”是什么意思？",
+      "prompt_pinyin": "“jǐng jǐng yǒu tiáo” shì shén me yì si?",
+      "prompt_translation": "What does 井井有条 mean?",
       "options": [
         {
           "id": "o1",
@@ -16991,9 +16991,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“each has its own strengths”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“各有千秋”是什么意思？",
+      "prompt_pinyin": "“gè yǒu qiān qiū” shì shén me yì si?",
+      "prompt_translation": "What does 各有千秋 mean?",
       "options": [
         {
           "id": "o1",
@@ -17034,9 +17034,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“adapt to local conditions”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“因地制宜”是什么意思？",
+      "prompt_pinyin": "“yīn dì zhì yí” shì shén me yì si?",
+      "prompt_translation": "What does 因地制宜 mean?",
       "options": [
         {
           "id": "o1",
@@ -17163,9 +17163,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“similar; close”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“相近”是什么意思？",
+      "prompt_pinyin": "“xiāng jìn” shì shén me yì si?",
+      "prompt_translation": "What does 相近 mean?",
       "options": [
         {
           "id": "o1",
@@ -17206,9 +17206,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“difference”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“差异”是什么意思？",
+      "prompt_pinyin": "“chā yì” shì shén me yì si?",
+      "prompt_translation": "What does 差异 mean?",
       "options": [
         {
           "id": "o1",
@@ -17249,9 +17249,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“tone; register”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“语气”是什么意思？",
+      "prompt_pinyin": "“yǔ qì” shì shén me yì si?",
+      "prompt_translation": "What does 语气 mean?",
       "options": [
         {
           "id": "o1",
@@ -17292,9 +17292,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“collocation”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“搭配”是什么意思？",
+      "prompt_pinyin": "“dā pèi” shì shén me yì si?",
+      "prompt_translation": "What does 搭配 mean?",
       "options": [
         {
           "id": "o1",
@@ -17421,9 +17421,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“in addition”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“此外”是什么意思？",
+      "prompt_pinyin": "“cǐ wài” shì shén me yì si?",
+      "prompt_translation": "What does 此外 mean?",
       "options": [
         {
           "id": "o1",
@@ -17464,9 +17464,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“however”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“然而”是什么意思？",
+      "prompt_pinyin": "“rán ér” shì shén me yì si?",
+      "prompt_translation": "What does 然而 mean?",
       "options": [
         {
           "id": "o1",
@@ -17507,9 +17507,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“therefore”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“因此”是什么意思？",
+      "prompt_pinyin": "“yīn cǐ” shì shén me yì si?",
+      "prompt_translation": "What does 因此 mean?",
       "options": [
         {
           "id": "o1",
@@ -17550,9 +17550,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“in other words”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“换言之”是什么意思？",
+      "prompt_pinyin": "“huàn yán zhī” shì shén me yì si?",
+      "prompt_translation": "What does 换言之 mean?",
       "options": [
         {
           "id": "o1",
@@ -17679,9 +17679,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“point out; state”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“指出”是什么意思？",
+      "prompt_pinyin": "“zhǐ chū” shì shén me yì si?",
+      "prompt_translation": "What does 指出 mean?",
       "options": [
         {
           "id": "o1",
@@ -17722,9 +17722,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“express; indicate”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“表示”是什么意思？",
+      "prompt_pinyin": "“biǎo shì” shì shén me yì si?",
+      "prompt_translation": "What does 表示 mean?",
       "options": [
         {
           "id": "o1",
@@ -17765,9 +17765,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“consider; believe”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“认为”是什么意思？",
+      "prompt_pinyin": "“rèn wéi” shì shén me yì si?",
+      "prompt_translation": "What does 认为 mean?",
       "options": [
         {
           "id": "o1",
@@ -17808,9 +17808,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“reportedly; it is said”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“据称”是什么意思？",
+      "prompt_pinyin": "“jù chēng” shì shén me yì si?",
+      "prompt_translation": "What does 据称 mean?",
       "options": [
         {
           "id": "o1",
@@ -17937,9 +17937,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“subject”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“主题”是什么意思？",
+      "prompt_pinyin": "“zhǔ tí” shì shén me yì si?",
+      "prompt_translation": "What does 主题 mean?",
       "options": [
         {
           "id": "o1",
@@ -17980,9 +17980,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“attachment”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“附件”是什么意思？",
+      "prompt_pinyin": "“fù jiàn” shì shén me yì si?",
+      "prompt_translation": "What does 附件 mean?",
       "options": [
         {
           "id": "o1",
@@ -18023,9 +18023,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“formal letter closing”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“此致”是什么意思？",
+      "prompt_pinyin": "“cǐ zhì” shì shén me yì si?",
+      "prompt_translation": "What does 此致 mean?",
       "options": [
         {
           "id": "o1",
@@ -18066,9 +18066,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“respectfully yours”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“敬上”是什么意思？",
+      "prompt_pinyin": "“jìng shàng” shì shén me yì si?",
+      "prompt_translation": "What does 敬上 mean?",
       "options": [
         {
           "id": "o1",
@@ -18195,9 +18195,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“progress”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“进度”是什么意思？",
+      "prompt_pinyin": "“jìn dù” shì shén me yì si?",
+      "prompt_translation": "What does 进度 mean?",
       "options": [
         {
           "id": "o1",
@@ -18238,9 +18238,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“division of work”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“分工”是什么意思？",
+      "prompt_pinyin": "“fēn gōng” shì shén me yì si?",
+      "prompt_translation": "What does 分工 mean?",
       "options": [
         {
           "id": "o1",
@@ -18281,9 +18281,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“feedback”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“反馈”是什么意思？",
+      "prompt_pinyin": "“fǎn kuì” shì shén me yì si?",
+      "prompt_translation": "What does 反馈 mean?",
       "options": [
         {
           "id": "o1",
@@ -18324,9 +18324,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“collaborate”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“协作”是什么意思？",
+      "prompt_pinyin": "“xié zuò” shì shén me yì si?",
+      "prompt_translation": "What does 协作 mean?",
       "options": [
         {
           "id": "o1",
@@ -18453,9 +18453,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“definition”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“定义”是什么意思？",
+      "prompt_pinyin": "“dìng yì” shì shén me yì si?",
+      "prompt_translation": "What does 定义 mean?",
       "options": [
         {
           "id": "o1",
@@ -18496,9 +18496,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“concept”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“概念”是什么意思？",
+      "prompt_pinyin": "“gài niàn” shì shén me yì si?",
+      "prompt_translation": "What does 概念 mean?",
       "options": [
         {
           "id": "o1",
@@ -18539,9 +18539,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“factor”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“因素”是什么意思？",
+      "prompt_pinyin": "“yīn sù” shì shén me yì si?",
+      "prompt_translation": "What does 因素 mean?",
       "options": [
         {
           "id": "o1",
@@ -18582,9 +18582,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“illustrative example”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“例证”是什么意思？",
+      "prompt_pinyin": "“lì zhèng” shì shén me yì si?",
+      "prompt_translation": "What does 例证 mean?",
       "options": [
         {
           "id": "o1",
@@ -18711,9 +18711,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“ambiguity”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“歧义”是什么意思？",
+      "prompt_pinyin": "“qí yì” shì shén me yì si?",
+      "prompt_translation": "What does 歧义 mean?",
       "options": [
         {
           "id": "o1",
@@ -18754,9 +18754,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“redundancy”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“冗余”是什么意思？",
+      "prompt_pinyin": "“rǒng yú” shì shén me yì si?",
+      "prompt_translation": "What does 冗余 mean?",
       "options": [
         {
           "id": "o1",
@@ -18797,9 +18797,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“punctuation”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“标点”是什么意思？",
+      "prompt_pinyin": "“biāo diǎn” shì shén me yì si?",
+      "prompt_translation": "What does 标点 mean?",
       "options": [
         {
           "id": "o1",
@@ -18840,9 +18840,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“proofread”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“校对”是什么意思？",
+      "prompt_pinyin": "“jiào duì” shì shén me yì si?",
+      "prompt_translation": "What does 校对 mean?",
       "options": [
         {
           "id": "o1",
@@ -18969,9 +18969,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“define; delimit”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“界定”是什么意思？",
+      "prompt_pinyin": "“jiè dìng” shì shén me yì si?",
+      "prompt_translation": "What does 界定 mean?",
       "options": [
         {
           "id": "o1",
@@ -19012,9 +19012,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“plan; proposal”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“方案”是什么意思？",
+      "prompt_pinyin": "“fāng àn” shì shén me yì si?",
+      "prompt_translation": "What does 方案 mean?",
       "options": [
         {
           "id": "o1",
@@ -19055,9 +19055,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“trade-off; choice”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“取舍”是什么意思？",
+      "prompt_pinyin": "“qǔ shě” shì shén me yì si?",
+      "prompt_translation": "What does 取舍 mean?",
       "options": [
         {
           "id": "o1",
@@ -19098,9 +19098,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“effect; result”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“效果”是什么意思？",
+      "prompt_pinyin": "“xiào guǒ” shì shén me yì si?",
+      "prompt_translation": "What does 效果 mean?",
       "options": [
         {
           "id": "o1",
@@ -19227,9 +19227,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“form of address”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“称呼”是什么意思？",
+      "prompt_pinyin": "“chēng hu” shì shén me yì si?",
+      "prompt_translation": "What does 称呼 mean?",
       "options": [
         {
           "id": "o1",
@@ -19270,9 +19270,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“politeness”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“礼貌”是什么意思？",
+      "prompt_pinyin": "“lǐ mào” shì shén me yì si?",
+      "prompt_translation": "What does 礼貌 mean?",
       "options": [
         {
           "id": "o1",
@@ -19313,9 +19313,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“background”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“背景”是什么意思？",
+      "prompt_pinyin": "“bèi jǐng” shì shén me yì si?",
+      "prompt_translation": "What does 背景 mean?",
       "options": [
         {
           "id": "o1",
@@ -19356,9 +19356,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“custom”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“习俗”是什么意思？",
+      "prompt_pinyin": "“xí sú” shì shén me yì si?",
+      "prompt_translation": "What does 习俗 mean?",
       "options": [
         {
           "id": "o1",
@@ -19485,9 +19485,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“infer”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“推断”是什么意思？",
+      "prompt_pinyin": "“tuī duàn” shì shén me yì si?",
+      "prompt_translation": "What does 推断 mean?",
       "options": [
         {
           "id": "o1",
@@ -19528,9 +19528,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“summarise”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“概括”是什么意思？",
+      "prompt_pinyin": "“gài kuò” shì shén me yì si?",
+      "prompt_translation": "What does 概括 mean?",
       "options": [
         {
           "id": "o1",
@@ -19571,9 +19571,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“main idea”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“主旨”是什么意思？",
+      "prompt_pinyin": "“zhǔ zhǐ” shì shén me yì si?",
+      "prompt_translation": "What does 主旨 mean?",
       "options": [
         {
           "id": "o1",
@@ -19614,9 +19614,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“clue”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“线索”是什么意思？",
+      "prompt_pinyin": "“xiàn suǒ” shì shén me yì si?",
+      "prompt_translation": "What does 线索 mean?",
       "options": [
         {
           "id": "o1",
@@ -19743,9 +19743,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "哪个中文词语表示“position; stance”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“立场”是什么意思？",
+      "prompt_pinyin": "“lì chǎng” shì shén me yì si?",
+      "prompt_translation": "What does 立场 mean?",
       "options": [
         {
           "id": "o1",
@@ -19786,9 +19786,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "如果要表达“agree; support”，应该选择哪一个中文词语？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“赞成”是什么意思？",
+      "prompt_pinyin": "“zàn chéng” shì shén me yì si?",
+      "prompt_translation": "What does 赞成 mean?",
       "options": [
         {
           "id": "o1",
@@ -19829,9 +19829,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "本课词汇中，哪一个表达与“basis; grounds”对应？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“依据”是什么意思？",
+      "prompt_pinyin": "“yī jù” shì shén me yì si?",
+      "prompt_translation": "What does 依据 mean?",
       "options": [
         {
           "id": "o1",
@@ -19872,9 +19872,9 @@
       "learning_objective_id": "core-vocabulary",
       "question_type": "knowledge",
       "answer_language_code": "zh",
-      "prompt_learning": "下列哪一个中文表达最接近“refute”？",
-      "prompt_pinyin": null,
-      "prompt_translation": "Choose the Chinese expression that matches the English meaning shown in the question.",
+      "prompt_learning": "“反驳”是什么意思？",
+      "prompt_pinyin": "“fǎn bó” shì shén me yì si?",
+      "prompt_translation": "What does 反驳 mean?",
       "options": [
         {
           "id": "o1",
