@@ -183,7 +183,13 @@ test("Responsive shared shell keeps selectors, Premium and account actions reach
   await expect(preferenceTranslationTrigger).toContainText("简体中文");
   await preferenceLearningTrigger.click();
   await page.locator('#preferenceLearningOptions [role="option"][data-value="ms"]').click();
-  await expect(page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]')).toBeDisabled();
+  const preferenceMalayOption=page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]');
+  await expect(preferenceMalayOption).toBeEnabled();
+  await preferenceTranslationTrigger.click();
+  await page.locator('#preferenceTranslationOptions [role="option"][data-value="ms"]').click();
+  await expect(page.locator("#preferenceLearning")).toHaveValue("ms");
+  await expect(page.locator("#preferenceTranslation")).toHaveValue("ms");
+  await expect(preferenceTranslationTrigger).toContainText("Bahasa Melayu");
 
   await page.locator('[data-page="dictionary"]').click();
   await expect(page.locator("#dictionaryPage")).toBeVisible();
