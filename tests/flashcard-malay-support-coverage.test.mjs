@@ -115,7 +115,7 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&word.exampleMsReviewed&&!!word.exampleMs),0);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"),904);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&!!word.definitionMs),904);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.examples?.length>0),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.examples?.length>0),119); // Phase 5 exposes the existing authored Chinese examples to Sentence Recall.
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.exampleMsReviewed&&!!word.exampleMs),18);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"),24);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),24);
