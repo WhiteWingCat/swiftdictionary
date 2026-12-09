@@ -25,7 +25,7 @@
 - Added the tenth-tranche script to the selected Chinese Dictionary package loader and CI syntax/path validation.
 - Updated the Node test counts to **655** U3.5 additions and **1,380** unique catalogue entries.
 - Added browser search/open and translation-refresh coverage for 迟.
-- Candidate: `e127ec7eed4fc640a9d1efcef1000f46a5cd1c5f`.
+- Candidate: `621baf3e73118b69d40c2338b7026905ad9b7932`.
 - JavaScript syntax: **Passed**.
 - Node tests: **22/22 Passed**.
 - Cloudflare Pages build check: **Success**.
