@@ -50,7 +50,7 @@ test("Every approved English Quiz question has a complete Malay prompt, explanat
  }
 });
 
-test("Every Chinese Quiz question has a matching full zh-ms bank record with Malay support",()=>{
+test("Every Chinese Quiz question has a structurally aligned zh-ms record with Malay support",()=>{
  const source=JSON.parse(fs.readFileSync("content/quiz/questions.zh-en.draft.json","utf8"));
  const malay=JSON.parse(fs.readFileSync("content/quiz/questions.zh-ms.draft.json","utf8"));
  assert.equal(source.questions.length,585);
@@ -62,11 +62,28 @@ test("Every Chinese Quiz question has a matching full zh-ms bank record with Mal
   assert.ok(row,question.question_id+" missing matching zh-ms question");
   assert.equal(row.source_lesson_id,question.source_lesson_id,question.question_id+" source lesson mismatch");
   assert.equal(row.learning_objective_id,question.learning_objective_id,question.question_id+" learning objective mismatch");
-  assert.equal(row.prompt_learning,question.prompt_learning,question.question_id+" Chinese learning prompt mismatch");
-  assert.ok(row.prompt_translation?.trim(),question.question_id+" missing Malay prompt");
+  assert.equal(row.question_type,question.question_type,question.question_id+" question type mismatch");
+  assert.equal(row.correct_option_id,question.correct_option_id,question.question_id+" answer key mismatch");
+  assert.equal(row.explanation_learning,question.explanation_learning,question.question_id+" Chinese explanation mismatch");
   assert.ok(row.explanation_translation?.trim(),question.question_id+" missing Malay explanation");
+  if(question.question_type==="knowledge"){
+   assert.equal(row.prompt_learning,question.prompt_learning,question.question_id+" Chinese prompt mismatch");
+   assert.ok(row.prompt_translation?.trim(),question.question_id+" missing Malay prompt");
+  }else{
+   assert.ok(row.prompt_learning?.trim(),question.question_id+" missing Malay translation prompt");
+   assert.ok(row.prompt_translation?.trim(),question.question_id+" missing Malay instruction prompt");
+  }
   assert.deepEqual(row.options.map(option=>option.id),question.options.map(option=>option.id),question.question_id+" option IDs must remain aligned");
-  for(const option of row.options)assert.ok(option.translation_text?.trim(),question.question_id+" option "+option.id+" missing Malay translation");
+  const supportOptions=row.options.map(option=>question.question_type==="chinese_translation"?option.learning_text:option.translation_text);
+  assert.ok(supportOptions.every(value=>typeof value==="string"&&value.trim()),question.question_id+" has empty Malay option text");
+  const normalized=supportOptions.map(value=>value.normalize("NFKC").toLocaleLowerCase("ms").replace(/[^\\p{L}\\p{N}]+/gu," ").trim());
+  assert.equal(new Set(normalized).size,normalized.length,question.question_id+" has duplicate Malay option text");
+  for(let index=0;index<question.options.length;index++){
+   const sourceOption=question.options[index],translatedOption=row.options[index];
+   const sourceChinese=question.question_type==="chinese_translation"?sourceOption.translation_text:sourceOption.learning_text;
+   const translatedChinese=question.question_type==="chinese_translation"?translatedOption.translation_text:translatedOption.learning_text;
+   assert.equal(translatedChinese,sourceChinese,question.question_id+" option "+sourceOption.id+" Chinese text mismatch");
+  }
  }
 });
 
