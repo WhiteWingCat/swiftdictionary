@@ -62,8 +62,8 @@ for(const [i,c] of (pack.characters||[]).entries()){
   if(c.availableModes.includes("translation")&&c.translationLanguages?.includes("zh")&&!String(c.translationZh||"").trim())errors.push("Character "+c.word+" enables Chinese Translation Recall without a distinct cue");
   if(c.availableModes.includes("translation")&&c.translationLanguages?.includes("zh")&&norm(c.definitionCueZh)===norm(c.translationZh))errors.push("Character "+c.word+" reuses its definition cue as its Chinese translation cue");
   for(const mode of c.availableModes)if(mode!=="translation")modes[mode]++;
-  if(c.translationLanguages?.includes("en")&&c.translationEn)modes.translation_en++;
-  if(c.translationLanguages?.includes("zh")&&c.translationZh&&norm(c.definitionCueZh||c.definitionZh)!==norm(c.translationZh))modes.translation_zh++;
+  if(c.availableModes?.includes("translation")&&c.translationLanguages?.includes("en")&&c.translationEn)modes.translation_en++;
+  if(c.availableModes?.includes("translation")&&c.translationLanguages?.includes("zh")&&c.translationZh&&norm(c.definitionCueZh||c.definitionZh)!==norm(c.translationZh))modes.translation_zh++;
  }
  if(c.translationLanguages?.includes("zh")&&!c.translationZh)errors.push("Character "+c.word+" advertises a missing Chinese equivalent");
 }
@@ -83,8 +83,8 @@ for(const [i,v] of (pack.vocabulary||[]).entries()){
  if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("zh")&&!String(v.translationZh||"").trim())errors.push("Vocabulary "+v.word+" enables Chinese Translation Recall without a direct equivalent");
  if(v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionZh)===norm(v.translationZh))errors.push("Vocabulary "+v.word+" reuses its definition cue as its Chinese translation cue");
  for(const mode of v.availableModes||[])if(mode!=="translation")modes[mode]++;
- if(v.translationLanguages?.includes("en")&&v.translationEn)modes.translation_en++;
- if(v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionCueZh||v.definitionZh)!==norm(v.translationZh))modes.translation_zh++;
+ if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("en")&&v.translationEn)modes.translation_en++;
+ if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionCueZh||v.definitionZh)!==norm(v.translationZh))modes.translation_zh++;
 }
 for(const [i,p] of (pack.phrases||[]).entries()){
  if(!p.id||ids.has(p.id))errors.push("Phrase "+i+" has a missing or duplicate ID");ids.add(p.id);
@@ -93,8 +93,8 @@ for(const [i,p] of (pack.phrases||[]).entries()){
  if(norm(p.definitionCueZh)===norm(p.translationZh))errors.push("Phrase "+p.word+" reuses its definition cue as its translation cue");
  if(!Array.isArray(p.availableModes)||["word","definition","translation","sentence"].some(mode=>!p.availableModes.includes(mode)))errors.push("Phrase "+p.word+" does not support all four Chinese modes");
  for(const mode of p.availableModes||[])if(mode!=="translation")modes[mode]++;
- if(p.translationLanguages?.includes("en")&&p.translationEn)modes.translation_en++;
- if(p.translationLanguages?.includes("zh")&&p.translationZh&&norm(p.definitionCueZh||p.definitionZh)!==norm(p.translationZh))modes.translation_zh++;
+ if(p.availableModes?.includes("translation")&&p.translationLanguages?.includes("en")&&p.translationEn)modes.translation_en++;
+ if(p.availableModes?.includes("translation")&&p.translationLanguages?.includes("zh")&&p.translationZh&&norm(p.definitionCueZh||p.definitionZh)!==norm(p.translationZh))modes.translation_zh++;
 }
 
 const normPinyin=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
