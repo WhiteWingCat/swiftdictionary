@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- [U3.5 Phase 6 automated content QA and Daily Learning completion behaviour](2026-12-09-u3-5-phase6-automated-qa.md) — consolidates the Phase 2–5 candidate, preserves unfinished Topic/Application/Revision assignments across midnight, fixes duplicate Malay Quiz answer glosses and adds missing Malay phrase-card support; records exact-head CI (102 Node + 37 Chromium tests passed) and the still-open Argos package/corpus licensing review.
+
 - [U3.5 Phase 5 phrase expansion and browser-gate recovery](2026-12-09-u3-5-phase5-phrase-expansion-browser-recovery.md) — expands the Chinese Flashcard bank to 1,483 cards and records the latest mode counts, Malay review/licensing gates, 180 EducationTile draft packs, browser failures and corrected exact-head workflow filter.
 
 - [U3.5 Phase 5 Chinese Flashcards and EducationTile content expansion](2026-12-09-u3-5-phase5-content-expansion.md) — expands Chinese Flashcard Definition/Chinese same-language/Sentence mode eligibility; adds 60-question draft supplements for zh→en, zh→ms and zh→zh with 80/20 provenance and native Chinese same-language content; records focused CI and pending Chromium regression.
