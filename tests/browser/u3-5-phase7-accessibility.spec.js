@@ -47,9 +47,13 @@ test("lesson detail region is labelled by its rendered lesson heading",async({pa
   expect(beforeClick.hasSupabase).toBe(true);
   const handlerType=await firstLesson.evaluate(node=>typeof node.onclick);
   expect(handlerType).toBe("function");
-  // Invoke the actual generated button handler directly. This focused test
-  // validates the detail region's accessible name, not pointer hit-testing.
-  await firstLesson.evaluate(node=>node.click());
+  // Await the actual generated button handler so any asynchronous lesson
+  // activation error is surfaced by this regression instead of being swallowed.
+  const activation=await firstLesson.evaluate(async node=>{
+    try{await node.onclick();return {resolved:true};}
+    catch(error){return {resolved:false,error:String(error)};}
+  });
+  expect(activation.resolved,activation.error||"Lesson activation did not resolve").toBe(true);
   await expect.poll(()=>page.evaluate(()=>Boolean(ls.active))).toBe(true, {timeout:10000});
   await expect(page.locator("#lessonStatus")).toContainText(/Lesson opened|Completed lesson reopened/, {timeout:10000});
   const detail=page.locator("#lessonDetailPage");
