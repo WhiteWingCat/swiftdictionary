@@ -94,8 +94,5 @@ test("legacy Chinese-to-Malay fill-blank source is traced without changing its r
  for(const id of ids){const level=id.includes("-beg-")?"beginner":id.includes("-int-")?"intermediate":"advanced";counts[level]++;}
  assert.deepEqual(counts,{beginner:20,intermediate:20,advanced:20});
  const approvedBlocks=[...migration.matchAll(/update private\.quiz_question_bank set status='approved'[\s\S]*?and revision=1 and question_type='fill_blank';/g)].map(m=>m[0]).join("\n");
- for(const id of ids){const level=id.includes("-beg-")?"beginner":id.includes("-int-")?"intermediate":"advanced";counts[level]++;}
- assert.deepEqual(counts,{beginner:20,intermediate:20,advanced:20});
- const approvedBlocks=[...migration.matchAll(/update private\\.quiz_question_bank set status='approved'[\\s\\S]*?and revision=1 and question_type='fill_blank';/g)].map(m=>m[0]).join("\\n");
  for(const id of ids)assert.ok(approvedBlocks.includes(id),id+" is not approved in the source migration");
 });
