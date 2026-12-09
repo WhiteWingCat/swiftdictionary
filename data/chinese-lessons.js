@@ -2334,14 +2334,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "父母",
-              "pinyin": "fù mǔ",
-              "en": "parents"
-            },
-            {
               "zh": "哥哥",
               "pinyin": "gē ge",
               "en": "older brother"
+            },
+            {
+              "zh": "父母",
+              "pinyin": "fù mǔ",
+              "en": "parents"
             },
             {
               "zh": "妹妹",
@@ -2354,7 +2354,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "child"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -2364,11 +2364,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "哥哥",
-              "pinyin": "gē ge",
-              "en": "older brother"
-            },
-            {
               "zh": "妹妹",
               "pinyin": "mèi mei",
               "en": "younger sister"
@@ -2379,12 +2374,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "child"
             },
             {
+              "zh": "哥哥",
+              "pinyin": "gē ge",
+              "en": "older brother"
+            },
+            {
               "zh": "父母",
               "pinyin": "fù mǔ",
               "en": "parents"
             }
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "q": {
@@ -2394,11 +2394,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "妹妹",
-              "pinyin": "mèi mei",
-              "en": "younger sister"
-            },
-            {
               "zh": "孩子",
               "pinyin": "hái zi",
               "en": "child"
@@ -2412,9 +2407,14 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "哥哥",
               "pinyin": "gē ge",
               "en": "older brother"
+            },
+            {
+              "zh": "妹妹",
+              "pinyin": "mèi mei",
+              "en": "younger sister"
             }
           ],
-          "answer": 0
+          "answer": 3
         },
         {
           "q": {
@@ -2454,14 +2454,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "我家有四口人。",
-              "pinyin": "wǒ jiā yǒu sì kǒu rén.",
-              "en": "There are four people in my family."
-            },
-            {
               "zh": "我不知道这个词。",
               "pinyin": "wǒ bù zhī dào zhè ge cí.",
               "en": "I do not know this word."
+            },
+            {
+              "zh": "我家有四口人。",
+              "pinyin": "wǒ jiā yǒu sì kǒu rén.",
+              "en": "There are four people in my family."
             },
             {
               "zh": "请再说一遍。",
@@ -2474,7 +2474,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "What day is it today?"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -2483,11 +2483,6 @@ window.SWIFT_CHINESE_LESSONS = {
             "en": "Which approach is more effective when learning new words?"
           },
           "options": [
-            {
-              "zh": "结合句子和上下文练习。",
-              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
-              "en": "Practise in sentences and context."
-            },
             {
               "zh": "只记字形，不看意思。",
               "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
@@ -2499,12 +2494,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "Treat all words as synonyms."
             },
             {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
               "zh": "不需要练习发音。",
               "pinyin": "bú xū yào liàn xí fā yīn.",
               "en": "There is no need to practise pronunciation."
             }
           ],
-          "answer": 0
+          "answer": 2
         }
       ]
     },
@@ -8526,14 +8526,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "本",
-              "pinyin": "běn",
-              "en": "measure word for books"
-            },
-            {
               "zh": "张",
               "pinyin": "zhāng",
               "en": "measure word for flat objects"
+            },
+            {
+              "zh": "本",
+              "pinyin": "běn",
+              "en": "measure word for books"
             },
             {
               "zh": "把",
@@ -8546,7 +8546,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "measure word for long flexible objects"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -8556,11 +8556,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "张",
-              "pinyin": "zhāng",
-              "en": "measure word for flat objects"
-            },
-            {
               "zh": "把",
               "pinyin": "bǎ",
               "en": "measure word for handled objects"
@@ -8571,12 +8566,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "measure word for long flexible objects"
             },
             {
+              "zh": "张",
+              "pinyin": "zhāng",
+              "en": "measure word for flat objects"
+            },
+            {
               "zh": "本",
               "pinyin": "běn",
               "en": "measure word for books"
             }
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "q": {
@@ -8586,11 +8586,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "把",
-              "pinyin": "bǎ",
-              "en": "measure word for handled objects"
-            },
-            {
               "zh": "条",
               "pinyin": "tiáo",
               "en": "measure word for long flexible objects"
@@ -8604,9 +8599,14 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "张",
               "pinyin": "zhāng",
               "en": "measure word for flat objects"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "measure word for handled objects"
             }
           ],
-          "answer": 0
+          "answer": 3
         },
         {
           "q": {
@@ -8646,14 +8646,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "桌子上有两本书和三张纸。",
-              "pinyin": "zhuō zi shàng yǒu liǎng běn shū hé sān zhāng zhǐ.",
-              "en": "There are two books and three sheets of paper on the table."
-            },
-            {
               "zh": "我不知道这个词。",
               "pinyin": "wǒ bù zhī dào zhè ge cí.",
               "en": "I do not know this word."
+            },
+            {
+              "zh": "桌子上有两本书和三张纸。",
+              "pinyin": "zhuō zi shàng yǒu liǎng běn shū hé sān zhāng zhǐ.",
+              "en": "There are two books and three sheets of paper on the table."
             },
             {
               "zh": "请再说一遍。",
@@ -8666,7 +8666,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "What day is it today?"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -8675,11 +8675,6 @@ window.SWIFT_CHINESE_LESSONS = {
             "en": "Which approach is more effective when learning new words?"
           },
           "options": [
-            {
-              "zh": "结合句子和上下文练习。",
-              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
-              "en": "Practise in sentences and context."
-            },
             {
               "zh": "只记字形，不看意思。",
               "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
@@ -8691,12 +8686,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "Treat all words as synonyms."
             },
             {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
               "zh": "不需要练习发音。",
               "pinyin": "bú xū yào liàn xí fā yīn.",
               "en": "There is no need to practise pronunciation."
             }
           ],
-          "answer": 0
+          "answer": 2
         }
       ]
     },
@@ -8796,14 +8796,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "进来",
-              "pinyin": "jìn lái",
-              "en": "come in"
-            },
-            {
               "zh": "出去",
               "pinyin": "chū qu",
               "en": "go out"
+            },
+            {
+              "zh": "进来",
+              "pinyin": "jìn lái",
+              "en": "come in"
             },
             {
               "zh": "上来",
@@ -8816,7 +8816,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "go back"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -8826,11 +8826,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "出去",
-              "pinyin": "chū qu",
-              "en": "go out"
-            },
-            {
               "zh": "上来",
               "pinyin": "shàng lái",
               "en": "come up"
@@ -8841,12 +8836,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "go back"
             },
             {
+              "zh": "出去",
+              "pinyin": "chū qu",
+              "en": "go out"
+            },
+            {
               "zh": "进来",
               "pinyin": "jìn lái",
               "en": "come in"
             }
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "q": {
@@ -8856,11 +8856,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "上来",
-              "pinyin": "shàng lái",
-              "en": "come up"
-            },
-            {
               "zh": "回去",
               "pinyin": "huí qu",
               "en": "go back"
@@ -8874,9 +8869,14 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "出去",
               "pinyin": "chū qu",
               "en": "go out"
+            },
+            {
+              "zh": "上来",
+              "pinyin": "shàng lái",
+              "en": "come up"
             }
           ],
-          "answer": 0
+          "answer": 3
         },
         {
           "q": {
@@ -8916,14 +8916,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "请把书拿进来。",
-              "pinyin": "qǐng bǎ shū ná jìn lái.",
-              "en": "Please bring the book in."
-            },
-            {
               "zh": "我不知道这个词。",
               "pinyin": "wǒ bù zhī dào zhè ge cí.",
               "en": "I do not know this word."
+            },
+            {
+              "zh": "请把书拿进来。",
+              "pinyin": "qǐng bǎ shū ná jìn lái.",
+              "en": "Please bring the book in."
             },
             {
               "zh": "请再说一遍。",
@@ -8936,7 +8936,7 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "What day is it today?"
             }
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "q": {
@@ -8945,11 +8945,6 @@ window.SWIFT_CHINESE_LESSONS = {
             "en": "Which approach is more effective when learning new words?"
           },
           "options": [
-            {
-              "zh": "结合句子和上下文练习。",
-              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
-              "en": "Practise in sentences and context."
-            },
             {
               "zh": "只记字形，不看意思。",
               "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
@@ -8961,12 +8956,17 @@ window.SWIFT_CHINESE_LESSONS = {
               "en": "Treat all words as synonyms."
             },
             {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
               "zh": "不需要练习发音。",
               "pinyin": "bú xū yào liàn xí fā yīn.",
               "en": "There is no need to practise pronunciation."
             }
           ],
-          "answer": 0
+          "answer": 2
         }
       ]
     },
@@ -15174,14 +15174,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "随意",
-              "pinyin": "suí yì",
-              "en": "casual; informal"
-            },
-            {
               "zh": "正式",
               "pinyin": "zhèng shì",
               "en": "formal"
+            },
+            {
+              "zh": "随意",
+              "pinyin": "suí yì",
+              "en": "casual; informal"
             },
             {
               "zh": "语体",
@@ -15204,11 +15204,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "语体",
-              "pinyin": "yǔ tǐ",
-              "en": "register; style"
-            },
-            {
               "zh": "场合",
               "pinyin": "chǎng hé",
               "en": "occasion; setting"
@@ -15217,6 +15212,11 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "随意",
               "pinyin": "suí yì",
               "en": "casual; informal"
+            },
+            {
+              "zh": "语体",
+              "pinyin": "yǔ tǐ",
+              "en": "register; style"
             },
             {
               "zh": "正式",
@@ -15234,11 +15234,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "场合",
-              "pinyin": "chǎng hé",
-              "en": "occasion; setting"
-            },
-            {
               "zh": "正式",
               "pinyin": "zhèng shì",
               "en": "formal"
@@ -15252,6 +15247,11 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "语体",
               "pinyin": "yǔ tǐ",
               "en": "register; style"
+            },
+            {
+              "zh": "场合",
+              "pinyin": "chǎng hé",
+              "en": "occasion; setting"
             }
           ],
           "answer": 3
@@ -15294,14 +15294,14 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "这个问题还需要进一步研究。",
-              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
-              "en": "This issue needs further study."
-            },
-            {
               "zh": "在正式邮件中，我们通常使用较完整的表达。",
               "pinyin": "zài zhèng shì yóu jiàn zhōng, wǒ men tōng cháng shǐ yòng jiào wán zhěng de biǎo dá.",
               "en": "In formal emails, we usually use more complete expressions."
+            },
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
             },
             {
               "zh": "我们明天再讨论吧。",
@@ -15324,11 +15324,6 @@ window.SWIFT_CHINESE_LESSONS = {
           },
           "options": [
             {
-              "zh": "只看单个汉字。",
-              "pinyin": "zhǐ kàn dān gè hàn zì.",
-              "en": "Look only at individual characters."
-            },
-            {
               "zh": "忽略说话对象。",
               "pinyin": "hū lüè shuō huà duì xiàng.",
               "en": "Ignore the audience."
@@ -15337,6 +15332,11 @@ window.SWIFT_CHINESE_LESSONS = {
               "zh": "语境、语气和句子关系。",
               "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
               "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
             },
             {
               "zh": "把所有连接词删掉。",
