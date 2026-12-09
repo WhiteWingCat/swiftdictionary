@@ -83,3 +83,11 @@ Documentation branch: `docs/master-development-record`
 - No SQL import or Supabase migration was applied. No Staging/Production data or configuration was changed; no PR, main merge, preview or deployment occurred.
 - Authenticated database-backed session verification remains pending separate explicit Staging authorization. The legacy 60-vs-63 zh→ms fill-blank count discrepancy remains a separate database audit item, not part of the new 585-question bank.
 - Phase 5 has not started and remains on hold pending owner direction.
+
+
+## Latest exact-head re-verification — 2026-12-09
+
+- Current application branch head: `b5aa7bfb2e0b65ab9ab546474c833b302771a30a`.
+- Latest exact-head workflow [#48283005683](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48283005683) completed successfully. The 72-lesson body validator, Dictionary inventory validator, Lesson practice validator, 585-question Quiz validator, generated SQL contract, 14/14 Quiz/Lesson Node tests, 7/7 Dictionary/Lesson Node tests and 16/16 Chromium browser tests all passed.
+- The verification step rebuilt all five Malay runtime slices, re-ran validators and both Node suites, repeated the 16 Chromium checks, found the generated artifacts already current and passed `git diff --exit-code`. Offline Python/Argos generation was skipped on this verification-only commit because no source/generator inputs changed; the actual generation and generated-file commit were completed successfully by [#48279483141](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48279483141).
+- No SQL import or Supabase migration was applied. No Staging/Production data or configuration was changed. Authenticated database-backed session verification remains pending separate explicit Staging authorization. Phase 5 remains on hold until owner direction.
