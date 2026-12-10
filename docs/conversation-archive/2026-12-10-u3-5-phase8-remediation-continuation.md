@@ -60,3 +60,15 @@ Feature branch: `fix/u3.5-related-word-completeness`.
 - Draft PR [#44](https://github.com/WhiteWingCat/swiftdictionary/pull/44) targets `release/u3.5-phase8-preview`. Cloudflare Pages deployed commit `f273e65` successfully to [https://a3d4b80f.swiftdictionary.pages.dev](https://a3d4b80f.swiftdictionary.pages.dev). That deployment contains the earlier 2,144-record lexicon and predates the corrected regenerated inventory; it is not the final staging preview.
 - Related Words generation workflow #30 [#48478998554](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48478998554) is running the Argos generation step. The next gates are output count, full 3,506-row coverage, exact-token quality, provenance/sample inspection, 29/29 Node tests, final-head Chromium tests and refreshed Pages preview.
 - No `main` merge, Production Supabase change, migration or deployment occurred.
+
+
+## 2026-12-10 — Post-merge translation-quality audit
+
+- PR #44 was merged into `release/u3.5-phase8-preview` (staging only).
+- Inspecting the 2,099-record lexicon revealed 210 entries with music-note artefacts and source-language fragments. These passed structural validation, demonstrating a gap in the earlier checks.
+- Draft PR #45 adds cleanup/rejection of those known Argos artefacts, while keeping normal Malay `dengan` phrases valid. Tests assert no music-note or known malformed fragments remain.
+- Browser regression workflow filters now include the related lexicon and detail script. A Pages preview for PR #45 commit `d5af006` deployed successfully to [https://41578848.swiftdictionary.pages.dev](https://41578848.swiftdictionary.pages.dev), but this is an interim build with the old generated lexicon.
+- Workflow #41 [#48485747357](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48485747357) is regenerating data. It started before the later PR branch update, so its final push may be non-fast-forward; rerun from the latest head if necessary.
+- Latest available Chromium run [#48480639074](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48480639074) passed 17/17 in 11.5s, but must be repeated after final data and cache-busting changes.
+- Current staging `index.html`: 429,872 bytes; inline JS 269,595 bytes; inline CSS 102,427 bytes. These are uncompressed source sizes. Machine translations remain machine-assisted and not independently human-reviewed.
+- Phase 8 is not closed. No main merge or Production change occurred.
