@@ -27,8 +27,8 @@ def source_numbers(gloss):
     if re.search(r"\b(noon|midday)\b",gloss,re.I): numbers.add("12")
     return numbers
 def remove_adjacent_duplicates(value):
-    value=re.sub(r"([\\u3400-\\u9fff]{2,})(?:\\s+\\1)+",r"\\1",str(value or ""))
-    value=re.sub(r"([A-Za-zÀ-žüÜ]+)(?:\\s+\\1)+",r"\\1",value,flags=re.I)
+    value=re.sub(r"([\u3400-\u9fff]{2,})(?:\s+\1)+",r"\1",str(value or ""))
+    value=re.sub(r"([A-Za-zÀ-žüÜ]+)(?:\s+\1)+",r"\1",value,flags=re.I)
     return value
 
 def clean_translation(x):
