@@ -19,7 +19,7 @@ Privacy/legal publication readiness remains deferred per the owner's 2026-12-10 
 - Cloudflare Pages confirmed a successful preview deployment for commit `60d262f`:
   - Branch preview: https://release-u3-5-phase8-preview.swiftdictionary.pages.dev
   - Exact commit preview: https://01df56a5.swiftdictionary.pages.dev
-  - Cloudflare deployment log: https://dash.cloudflare.com/?to=/4095c6f30d6c1e0454918d2f9726ff6a/pages/view/swiftdictionary/f6deaf1f-c79b-4510-b728-8e3aece0d269
+  - Cloudflare deployment log: https://dash.cloudflare.com/?to=/4095c6f30d6c1e0454918d2f9726ff6a/pages/view/swiftdictionary/01df56a5-3387-4ce6-b4ca-47e413edc216
 - The branch build routes non-`main` Pages previews to the isolated Staging Supabase environment and fails closed if required Staging values are absent. The Cloudflare build-routing regression passed.
 - Build artifact hygiene was corrected: all Pages previews and Production builds remove internal docs/archive, `.github`, test tooling, migration sources, staging operations, draft authoring packs, answer-key sources and mock adapters. The build-routing test asserts these paths are absent from preview and Production artifacts.
 - The Cloudflare GitHub app also reported a build for legacy Worker service `swiftdictionary-testing`; for candidate commit `60d262f`, that Worker build **FAILED / NOT DEPLOYED**. No Worker deployment URL was produced. The successful Pages deployment is separate. Keep the release unmerged; the stale Worker integration should be disconnected in Cloudflare/GitHub settings if the owner wants it fully retired.
