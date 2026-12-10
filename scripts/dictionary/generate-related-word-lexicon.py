@@ -8,6 +8,18 @@ OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
 FILES=[ROOT/"data/languages/chinese-dictionary.js",ROOT/"data/chinese-characters.js",ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
+def clean_gloss(x):
+    x=re.sub(r"\\bCL\\s*:\\s*[^;]*","",str(x or ""),flags=re.I)
+    x=re.sub(r"\\[[^\\]]*\\]","",x)
+    x=re.sub(r"^\\s*\\((?:math|pron|med|physics|chem|biol|ling)\\.\\)\\s*","",x,flags=re.I)
+    x=re.sub(r"\\s+"," ",x)
+    return x.strip(" ;")
+def clean_translation(x):
+    parts=[]
+    for part in str(x or "").split(";"):
+        part=clean(part)
+        if part and part.casefold() not in {v.casefold() for v in parts}: parts.append(part)
+    return "; ".join(parts)
 def normalize_pinyin(value):
     value=str(value or "").lower().replace("u:","ü").replace("v","ü")
     value=unicodedata.normalize("NFD",value).replace("ü","ü")
@@ -64,6 +76,11 @@ def main():
         choices=ced.get(word)
         if not choices: skipped.append({"word":word,"reason":"no exact CC-CEDICT match"});continue
         reading,meanings=choices[0]
+        if not hint:
+            signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
+            if len(signatures)>1:
+                skipped.append({"word":word,"reason":"ambiguous CC-CEDICT readings without contextual pinyin"})
+                continue
         if hint:
             target=normalize_pinyin(hint)
             matched=None
@@ -75,9 +92,12 @@ def main():
                 continue
             reading,meanings=matched
         pinyin=" ".join(tone_mark(x) for x in reading)
-        gloss="; ".join(meanings[:3])
-        z=clean(zh.translate(gloss));m=clean(ms.translate(gloss))
-        if not pinyin or not gloss or not z or not re.search(r"[\u3400-\u9fff]",z) or not m or re.search(r"[\u3400-\u9fff]",m):
+        cleaned=[clean_gloss(value) for value in meanings]
+        cleaned=[value for value in cleaned if value]
+        gloss="; ".join(cleaned[:3])
+        z=clean_translation(zh.translate(gloss));m=clean_translation(ms.translate(gloss))
+        han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
+        if not pinyin or not gloss or not z or han<1 or latin>han or not m or re.search(r"[\u3400-\u9fff]",m):
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
