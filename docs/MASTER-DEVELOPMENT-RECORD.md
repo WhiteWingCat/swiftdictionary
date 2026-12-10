@@ -1,3 +1,13 @@
+## 2026-12-10 — U3.6 scope clarification: British/American English and learning activities (LATEST)
+
+- Owner confirmed SwiftDictionary should support **both British English and American English**. Treat both as first-class variants, not mutually exclusive language courses or translation languages.
+- Owner explicitly added content expansion for **Daily Learning, Quiz and Games** to U3.6. This complements the approved English Dictionary/vocabulary and permanent Lessons expansion.
+- Planning policy: share genuinely common vocabulary/content; label and represent variant-specific spelling, pronunciation, vocabulary, grammar/usage and examples explicitly; do not duplicate every shared item just to create separate UK/US banks; do not mark a valid variant wrong in assessment. Variant selection/display and IPA/audio convention remain Phase 1 design decisions.
+- Phase 0 audit must reconcile Daily Topics, Applications, Discovery and Revision (where supported); Quiz by type, level, pair and variant; and Games including Flashcards/Recall and EducationTile Q/T/L/B/R. Measure repeats, coverage, source reuse and quality before proposing numerical expansion targets.
+- English variant (UK/US) must remain conceptually separate from translation language (English/Chinese/Malay); test English–English same-language behaviour as well as every supported translation pair.
+- Updated [U3.6 Development Plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md). Phase 0 remains read-only; no implementation, content import, database write/migration, Staging preview or Production action is authorized by this scope clarification.
+- Next: complete the Phase 0 inventory and propose evidence-based per-area and variant-aware targets for Phase 1 owner approval.
+
 ## 2026-12-10 — U3.5 closed; U3.6 English Expansion planning opened (LATEST)
 
 - **U3.5 status: COMPLETE / RELEASED.** PR #42 merged to `main` as `5f62f10e7d2f10e5211d9cf5128f520c2e0b108f`; README-only release status commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`. Both Cloudflare Pages Production deployments passed.
