@@ -338,3 +338,26 @@ test("legacy Related Words are enriched with tone-marked pinyin and refresh en/z
   const relatedLexiconScript = await page.locator('script[src*="chinese-dictionary-u3-5-related-lexicon.js"]').getAttribute("src");
   expect(relatedLexiconScript).toContain("v=3.5.0-r2");
 });
+
+
+test("all Chinese dictionary examples have complete pinyin coverage", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dictionarySearch")).toBeVisible();
+  await page.waitForFunction(() => typeof window.SwiftDictionaryPinyin?.forText === "function");
+  const audit = await page.evaluate(() => {
+    const entries = [
+      ...(window.SWIFT_CHINESE_WORDS || []),
+      ...(window.SWIFT_CHINESE_BASE_DICTIONARY || [])
+    ];
+    const examples = entries.flatMap(entry => [
+      ...(entry.examples || []),
+      ...(entry.senses || []).flatMap(sense => sense.examples || [])
+    ]).filter(sentence => /[\\u3400-\\u9fff]/u.test(sentence));
+    return {
+      total: examples.length,
+      missing: examples.filter(sentence => !window.SwiftDictionaryPinyin.forText(sentence)).slice(0, 30)
+    };
+  });
+  expect(audit.total).toBeGreaterThan(0);
+  expect(audit.missing).toEqual([]);
+});
