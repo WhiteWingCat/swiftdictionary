@@ -19,6 +19,7 @@ on:
       - "index.html"
       - "tests/u3-6-english-dictionary-batch.test.cjs"
       - "scripts/dictionary/validate-english-expansion.mjs"
+      - "scripts/dictionary/validate-u3-6-english-dictionary.mjs"
       - ".github/workflows/u3-6-english-dictionary-validation.yml"
   pull_request:
     paths:
@@ -46,7 +47,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/dictionary/validate-english-expansion.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - run: node scripts/dictionary/validate-english-expansion.mjs && node scripts/dictionary/validate-u3-6-english-dictionary.mjs && node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
       - name: Install Playwright test runner
         run: |
           npm init -y
