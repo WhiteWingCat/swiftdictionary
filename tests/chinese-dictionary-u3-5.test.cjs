@@ -10,6 +10,10 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 function loadChineseDetail() {
   const window = { SWIFT_CHINESE_WORDS: [] };
   const context = vm.createContext({ window });
+  vm.runInContext(read("data/languages/chinese-dictionary.js"), context);
+  vm.runInContext(read("data/chinese-characters.js"), context);
+  window.SWIFT_CHINESE_LEGACY_WORDS = window.SWIFT_CHINESE_WORDS;
+  window.SWIFT_CHINESE_WORDS = [];
   vm.runInContext(read("data/chinese-dictionary-u3-5.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-tranche6.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-tranche7.js"), context);
@@ -22,6 +26,8 @@ function loadChineseDetail() {
   vm.runInContext(read("data/chinese-dictionary-u3-5-reading-overrides.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-details.js"), context);
   vm.runInContext(read("js/languages/chinese-dictionary-detail.js"), context);
+  const lexiconPath = path.join(root, "data/chinese-dictionary-u3-5-related-lexicon.js");
+  if (fs.existsSync(lexiconPath)) vm.runInContext(read("data/chinese-dictionary-u3-5-related-lexicon.js"), context);
   return window;
 }
 
@@ -521,4 +527,53 @@ test("all Chinese Dictionary records are owner-approved and legacy base provenan
   assert.ok(base.every(entry => entry.sourceIds?.includes("cc-cedict-2026-11-20")));
   assert.ok(base.every(entry => entry.provenance?.auditStatus === "headword_pinyin_tone_match"));
   assert.ok(expansion.every(entry => entry.sourceIds?.length));
+});
+
+
+test("generated Related Words lexicon is provenance-backed and complete in all display languages", () => {
+  const window = loadChineseDetail();
+  const lexicon = window.SWIFT_CHINESE_RELATED_LEXICON_U35;
+  assert.ok(lexicon, "generated related-word lexicon must be present");
+  const rows = Object.values(lexicon.records || {});
+  assert.ok(rows.length >= 2000, "at least 2,000 exact-match terms must be enriched");
+  assert.equal(new Set(rows.map(row => row.word)).size, rows.length);
+  for (const row of rows) {
+    assert.ok(row.pinyin, "pinyin missing for " + row.word);
+    for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for " + row.word);
+    assert.equal(row.contentStatus, "approved");
+    assert.equal(row.reviewBasis, "ai_assisted_owner_approved_for_live_review");
+    assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
+    assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
+    const hasAdjacentDuplicate = (value) => {
+      const tokens = String(value || "").split(/[\s;；,，、]+/u).filter(Boolean);
+      return tokens.some((token, index) => index > 0 && token.toLocaleLowerCase() === tokens[index - 1].toLocaleLowerCase());
+    };
+    assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
+    assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
+  }
+});
+
+test("legacy Related Words resolver never returns a row without pinyin and all selected-language translations", () => {
+  const window = loadChineseDetail();
+  const api = window.SwiftChineseDictionaryDetail;
+  const allEntries = [...window.SWIFT_CHINESE_BASE_DICTIONARY, ...window.SWIFT_CHINESE_LEGACY_WORDS, ...window.SWIFT_CHINESE_WORDS];
+  const index = api.buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, allEntries);
+  let sourceRows = 0, resolvedRows = 0;
+  assert.equal(allEntries.length, 1710, "coverage audit must include the full Chinese Dictionary catalogue");
+  for (const entry of allEntries) {
+    const parts = String(entry.related || "").split(/[；;]/).filter(Boolean);
+    sourceRows += parts.length;
+    const resolved = api.parseLegacyRelated(entry.related, index);
+    resolvedRows += resolved.length;
+    for (const row of resolved) {
+      assert.ok(row.pinyin, "pinyin missing for displayed " + row.word);
+      for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for displayed " + row.word);
+    }
+  }
+  assert.equal(sourceRows, 3506, "legacy Related Words source inventory changed; update the audit intentionally");
+  const coveragePercent = Number((resolvedRows / sourceRows * 100).toFixed(1));
+  console.log("Related Words full-catalogue coverage:", JSON.stringify({sourceRows,resolvedRows,unresolvedRows:sourceRows-resolvedRows,coveragePercent}));
+  assert.ok(resolvedRows >= 3000, "resolved legacy Related Words coverage below 3,000-row acceptance floor");
+  assert.ok(coveragePercent >= 85, "resolved legacy Related Words coverage below 85%");
+  assert.ok(sourceRows >= resolvedRows);
 });

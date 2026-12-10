@@ -187,11 +187,13 @@ test("Chinese expansion and detail assets remain lazy until the Chinese Dictiona
   await expect.poll(() => requested.some(url => url.includes("js/languages/chinese-dictionary-detail.js"))).toBe(true);
   expect(requested.some(url => url.includes("chinese-dictionary-u3-5.css"))).toBe(false);
   expect(requested.some(url => url.includes("chinese-dictionary-u3-5-details.js"))).toBe(false);
+  expect(requested.some(url => url.includes("chinese-dictionary-u3-5-related-lexicon.js"))).toBe(false);
 
   await page.locator("#search").fill("暗");
   await page.locator('#wordGrid .word-card[aria-label="Learn 暗"]').click();
   await expect(page.locator("#chineseContextsSection")).toBeVisible();
   await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5-details.js"))).toBe(true);
+  await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5-related-lexicon.js"))).toBe(true);
   await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5.css"))).toBe(true);
   await page.locator("#translationSelect").selectOption("ms");
   await expect(page.locator("#modalChineseContexts")).toContainText("tempat yang gelap");
@@ -312,4 +314,23 @@ test("legacy Related Words recover pinyin and translations from the approved Chi
   await expect(related).toContainText("lewat");
   await page.locator("#translationSelect").selectOption("zh");
   await expect(related).toContainText("到达时间晚于约定时间。");
+});
+
+
+test("legacy Related Words are enriched with tone-marked pinyin and refresh en/zh/ms meanings", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("八");
+  await page.locator('#wordGrid .word-card[aria-label="Learn 八"]').click();
+  const row = page.locator("#modalRelated .chinese-enrichment-row").filter({ hasText: "八月" });
+  await expect(row).toHaveCount(1);
+  await expect(row.locator(".chinese-enrichment-pinyin")).toHaveText("bā yuè");
+  await expect(row.locator(".chinese-enrichment-translation")).toContainText("August");
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(row.locator(".chinese-enrichment-translation")).not.toBeEmpty();
+  await expect(row.locator(".chinese-enrichment-pinyin")).toHaveText("bā yuè");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(row.locator(".chinese-enrichment-translation")).not.toBeEmpty();
+  await expect(row.locator(".chinese-enrichment-pinyin")).toHaveText("bā yuè");
 });

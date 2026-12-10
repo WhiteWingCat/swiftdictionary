@@ -37,7 +37,7 @@
         "data/chinese-dictionary-u3-5-tranche12.js?v=3.5.0-p1",
         "data/chinese-dictionary-u3-5-tranche13.js?v=3.5.0-p1",
         "data/chinese-dictionary-u3-5-reading-overrides.js?v=3.5.0-p1",
-        "js/languages/chinese-dictionary-detail.js?v=3.5.0-p6"
+        "js/languages/chinese-dictionary-detail.js?v=3.5.0-p7"
       ]),
       ms: Object.freeze([
         "data/languages/malay-dictionary.js?v=3.0.0"

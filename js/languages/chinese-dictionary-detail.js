@@ -133,6 +133,20 @@
     return detailDataPromise;
   }
 
+  let relatedLexiconPromise = null;
+  function ensureRelatedLexicon() {
+    if (window.SWIFT_CHINESE_RELATED_LEXICON_U35?.records) return Promise.resolve();
+    if (relatedLexiconPromise) return relatedLexiconPromise;
+    relatedLexiconPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "data/chinese-dictionary-u3-5-related-lexicon.js?v=3.5.0-r1";
+      script.onload = () => resolve();
+      script.onerror = () => resolve();
+      document.head.appendChild(script);
+    });
+    return relatedLexiconPromise;
+  }
+
   function translatedMeaning(entry, language, sense) {
     const source = sense || entry;
     if (language === "zh") return source.definitionZh || entry.definitionZh || "中文释义尚未提供。";
@@ -176,6 +190,12 @@
         }
       }
     }
+    for (const record of Object.values(window.SWIFT_CHINESE_RELATED_LEXICON_U35?.records || {})) {
+      const word = String(record.word || "").trim();
+      if (word && record.pinyin && ["en","zh","ms"].every(language => String(record.translations?.[language] || "").trim()) && !index.has(word)) {
+        index.set(word, record);
+      }
+    }
     for (const entry of Array.isArray(entries) ? entries : []) {
       const word = String(entry?.word || "").trim();
       if (!word || index.has(word)) continue;
@@ -197,7 +217,7 @@
       const lexical = index.get(word);
       const pinyinMatch = tail.match(/^([A-Za-zÀ-žüÜ:]+(?:[ -’'][A-Za-zÀ-žüÜ:]+)*)/u);
       return {word,pinyin:lexical?.pinyin || pinyinMatch?.[0] || "",translations:lexical?.translations || {}};
-    }).filter(Boolean);
+    }).filter(record => record && record.pinyin && ["en","zh","ms"].every(language => String(record.translations?.[language] || "").trim()));
   }
 
   function renderFamily(host, section, item, entries, language, onSelect) {
@@ -251,7 +271,7 @@
   async function render(options) {
     const {item,entries,translationLanguage="en",onSelectCharacter} = options || {};
     if (!item || !Array.isArray(entries)) return;
-    await Promise.all([ensureStyles(),ensureData()]);
+    await Promise.all([ensureStyles(),ensureData(),ensureRelatedLexicon()]);
     const data = window.SWIFT_CHINESE_DETAIL_U35?.[item.word] || {};
     const contextsSection = document.getElementById("chineseContextsSection");
     const contextsHost = document.getElementById("modalChineseContexts");
@@ -264,15 +284,26 @@
     const relatedSection = document.getElementById("relatedSection");
     const relatedHost = document.getElementById("modalRelated");
     if (relatedHost) {
-      const related = data.relatedWords || [];
-      if (related.length) appendEnrichedRows(relatedHost,related,translationLanguage,"word");
-      else {
-        relatedHost.replaceChildren();
-        const relatedIndex = buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, entries);
-        const legacyRecords = parseLegacyRelated(item.related, relatedIndex);
-        if (legacyRecords.length) appendEnrichedRows(relatedHost, legacyRecords, translationLanguage, "word");
-        if (!relatedHost.childNodes.length) relatedHost.textContent="No related words listed yet.";
+      const structured = data.relatedWords || [];
+      const relatedIndex = buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, entries);
+      const legacyRecords = parseLegacyRelated(item.related, relatedIndex);
+      const complete = new Map();
+      for (const record of [...legacyRecords, ...structured]) {
+        const word = String(record.word || "").trim();
+        if (word && record.pinyin && ["en","zh","ms"].every(language => String(record.translations?.[language] || "").trim())) {
+          complete.set(word, record);
+        }
       }
+      const related = [...complete.values()];
+      appendEnrichedRows(relatedHost, related, translationLanguage, "word");
+      const listed = [...new Set([...String(item.related || "").split(/[；;]/).map(part => (part.match(/^\s*([\p{Script=Han}]+)/u) || [])[1]).filter(Boolean)])];
+      if (listed.length > related.length) {
+        const note = document.createElement("p");
+        note.className = "chinese-related-coverage-note";
+        note.textContent = "Some related words are hidden until verified pinyin and translations are available.";
+        relatedHost.appendChild(note);
+      }
+      if (!related.length) relatedHost.textContent="Verified related-word entries are not available for this character yet.";
     }
     if (relatedSection) { relatedSection.hidden = false; relatedSection.querySelector("h3").textContent = (SECTION_LABELS[translationLanguage] || SECTION_LABELS.en).related; }
     const familySection=document.getElementById("pinyinFamilySection");
@@ -287,6 +318,8 @@
     parseReading,
     readingsFor,
     buildPinyinFamilyIndex,
+    buildRelatedWordIndex,
+    parseLegacyRelated,
     render
   });
 })();
