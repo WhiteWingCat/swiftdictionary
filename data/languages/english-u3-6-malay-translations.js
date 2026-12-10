@@ -1424,6 +1424,481 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
+  },
+  "able": {
+    "entryId": "u36.en.dictionary.able",
+    "headwordMs": "mampu; berupaya",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.able.sense.1",
+        "definitionMs": "Mempunyai kemahiran, pengetahuan atau peluang yang diperlukan untuk melakukan sesuatu.",
+        "examplesMs": [
+          "Dia mampu menyelesaikan masalah itu.",
+          "Adakah anda dapat menghadiri mesyuarat esok?"
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "absent": {
+    "entryId": "u36.en.dictionary.absent",
+    "headwordMs": "tidak hadir; absen",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.absent.sense.1",
+        "definitionMs": "Tidak berada di tempat atau dalam situasi apabila seseorang dijangka hadir.",
+        "examplesMs": [
+          "Dua orang pelajar tidak hadir ke kelas.",
+          "Pengurus itu tidak hadir semasa pemeriksaan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "bad": {
+    "entryId": "u36.en.dictionary.bad",
+    "headwordMs": "buruk; tidak baik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.bad.sense.1",
+        "definitionMs": "Tidak baik, memuaskan atau boleh diterima; atau berkemungkinan menyebabkan kemudaratan atau masalah.",
+        "examplesMs": [
+          "Cuaca buruk sepanjang hujung minggu.",
+          "Pengambilan gula yang berlebihan boleh memudaratkan gigi anda."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "dark": {
+    "entryId": "u36.en.dictionary.dark",
+    "headwordMs": "gelap; berwarna gelap",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.dark.sense.1",
+        "definitionMs": "Mempunyai sedikit atau tiada cahaya; atau mempunyai warna yang hampir hitam.",
+        "examplesMs": [
+          "Hari menjadi gelap lebih awal pada musim sejuk.",
+          "Dia memakai jaket berwarna biru gelap."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "good": {
+    "entryId": "u36.en.dictionary.good",
+    "headwordMs": "baik; bagus",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.good.sense.1",
+        "definitionMs": "Mempunyai standard atau kualiti yang tinggi; atau bermoral dan membawa manfaat.",
+        "examplesMs": [
+          "Ini tempat yang baik untuk belajar.",
+          "Dia memberikan saya nasihat yang berguna."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "great": {
+    "entryId": "u36.en.dictionary.great",
+    "headwordMs": "hebat; sangat baik; besar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.great.sense.1",
+        "definitionMs": "Sangat baik、重要或令人印象深刻；或比平均程度大得多。",
+        "examplesMs": [
+          "Kami sangat seronok semasa pesta itu.",
+          "Penemuan itu merupakan satu pencapaian yang besar."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "happy": {
+    "entryId": "u36.en.dictionary.happy",
+    "headwordMs": "gembira; bahagia",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.happy.sense.1",
+        "definitionMs": "Berasa atau menunjukkan kegembiraan, kepuasan atau rasa senang hati.",
+        "examplesMs": [
+          "Kanak-kanak itu gembira dengan keputusan mereka.",
+          "Saya berbesar hati untuk membantu anda."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "hard": {
+    "entryId": "u36.en.dictionary.hard",
+    "headwordMs": "keras; sukar; susah",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hard.sense.1",
+        "definitionMs": "Kukuh atau sukar dibengkokkan; atau memerlukan banyak usaha untuk dilakukan atau difahami.",
+        "examplesMs": [
+          "Tanah menjadi keras selepas musim kering.",
+          "Arahan itu sukar difahami."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "hot": {
+    "entryId": "u36.en.dictionary.hot",
+    "headwordMs": "panas",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hot.sense.1",
+        "definitionMs": "Mempunyai suhu yang tinggi atau terasa sangat hangat.",
+        "examplesMs": [
+          "Teh itu terlalu panas untuk diminum.",
+          "Petang itu sangat panas di bandar."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "mad": {
+    "entryId": "u36.en.dictionary.mad",
+    "headwordMs": "marah; berang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.mad.sense.1",
+        "definitionMs": "Sangat marah; dalam penggunaan tidak formal, kadangkala bermaksud tidak waras atau tidak munasabah.",
+        "examplesMs": [
+          "Dia marah kerana komputer itu rosak.",
+          "Dia akan marah apabila orang datang lewat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "noisy": {
+    "entryId": "u36.en.dictionary.noisy",
+    "headwordMs": "bising; riuh",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.noisy.sense.1",
+        "definitionMs": "Menghasilkan bunyi yang kuat, khususnya bunyi yang tidak menyenangkan atau mengganggu.",
+        "examplesMs": [
+          "Restoran itu terlalu bising untuk berbual.",
+          "Bunyi lalu lintas yang bising menyebabkan penduduk tidak dapat tidur."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "normal": {
+    "entryId": "u36.en.dictionary.normal",
+    "headwordMs": "biasa; normal",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.normal.sense.1",
+        "definitionMs": "Lazim, dijangka atau tipikal dalam sesuatu keadaan.",
+        "examplesMs": [
+          "Perasaan gementar sebelum peperiksaan ialah perkara biasa.",
+          "Mesin itu berfungsi pada kelajuan normal."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "odd": {
+    "entryId": "u36.en.dictionary.odd",
+    "headwordMs": "pelik; ganjil",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.odd.sense.1",
+        "definitionMs": "Berbeza daripada perkara yang lazim atau dijangka; luar biasa atau aneh.",
+        "examplesMs": [
+          "Terdapat bau yang pelik di dapur.",
+          "Nampaknya ganjil kerana tiada sesiapa yang menelefon."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "perfect": {
+    "entryId": "u36.en.dictionary.perfect",
+    "headwordMs": "sempurna; tepat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.perfect.sense.1",
+        "definitionMs": "Tidak mempunyai kecacatan atau kesilapan; atau sangat sesuai untuk tujuan tertentu.",
+        "examplesMs": [
+          "Cuaca sangat sesuai untuk berkelah.",
+          "Jawapan anda hampir sempurna."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "pleasant": {
+    "entryId": "u36.en.dictionary.pleasant",
+    "headwordMs": "menyenangkan; nyaman",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.pleasant.sense.1",
+        "definitionMs": "Menyeronokkan, menarik atau menimbulkan rasa selesa dan puas hati.",
+        "examplesMs": [
+          "Kami berjalan-jalan dengan santai di tepi sungai.",
+          "Bilik itu mempunyai bau yang menyenangkan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "poor": {
+    "entryId": "u36.en.dictionary.poor",
+    "headwordMs": "miskin; lemah; kurang baik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.poor.sense.1",
+        "definitionMs": "Mempunyai wang yang sedikit; atau berkualiti rendah dan tidak mencapai standard yang dijangka.",
+        "examplesMs": [
+          "Badan kebajikan itu membantu keluarga miskin.",
+          "Laporan itu berdasarkan maklumat yang kurang baik."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "popular": {
+    "entryId": "u36.en.dictionary.popular",
+    "headwordMs": "popular; digemari; terkenal",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.popular.sense.1",
+        "definitionMs": "Disukai, dinikmati atau disokong oleh ramai orang.",
+        "examplesMs": [
+          "Kafe itu popular dalam kalangan pelajar.",
+          "Lagu itu menjadi popular dengan cepat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "quiet": {
+    "entryId": "u36.en.dictionary.quiet",
+    "headwordMs": "senyap; tenang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.quiet.sense.1",
+        "definitionMs": "Menghasilkan sedikit atau tiada bunyi; atau mempunyai sedikit aktiviti atau gangguan.",
+        "examplesMs": [
+          "Perpustakaan biasanya senyap pada waktu pagi.",
+          "Kami menemui tempat yang tenang untuk berbual."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "ready": {
+    "entryId": "u36.en.dictionary.ready",
+    "headwordMs": "bersedia; siap",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.ready.sense.1",
+        "definitionMs": "Telah membuat persediaan atau tersedia untuk melakukan, menggunakan atau mengalami sesuatu.",
+        "examplesMs": [
+          "Makan malam akan siap dalam masa sepuluh minit.",
+          "Adakah anda bersedia untuk temu duga itu?"
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "real": {
+    "entryId": "u36.en.dictionary.real",
+    "headwordMs": "sebenar; nyata",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.real.sense.1",
+        "definitionMs": "Benar-benar wujud atau berlaku, bukannya khayalan, palsu atau tiruan.",
+        "examplesMs": [
+          "Cerita itu berdasarkan peristiwa sebenar.",
+          "Adakah itu berlian yang asli?"
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "rich": {
+    "entryId": "u36.en.dictionary.rich",
+    "headwordMs": "kaya; berlimpah; pekat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rich.sense.1",
+        "definitionMs": "Mempunyai banyak wang atau harta bernilai; atau mengandungi sesuatu dalam jumlah yang banyak.",
+        "examplesMs": [
+          "Kawasan itu kaya dengan sumber semula jadi.",
+          "Sos itu mempunyai rasa yang pekat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "rude": {
+    "entryId": "u36.en.dictionary.rude",
+    "headwordMs": "biadab; kurang sopan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rude.sense.1",
+        "definitionMs": "Tidak bersopan atau menunjukkan sikap tidak menghormati orang lain.",
+        "examplesMs": [
+          "Menyampuk percakapan orang lain dianggap kurang sopan.",
+          "Pelanggan itu mengadu tentang jawapan yang biadab."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sad": {
+    "entryId": "u36.en.dictionary.sad",
+    "headwordMs": "sedih; pilu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sad.sense.1",
+        "definitionMs": "Berasa tidak gembira, kecewa atau terkesan oleh sesuatu yang tidak menyenangkan.",
+        "examplesMs": [
+          "Dia berasa sedih selepas mengucapkan selamat tinggal.",
+          "Cerita itu berakhir dengan pengakhiran yang menyedihkan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "safe": {
+    "entryId": "u36.en.dictionary.safe",
+    "headwordMs": "selamat; terjamin",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.safe.sense.1",
+        "definitionMs": "Dilindungi daripada bahaya, kecederaan atau risiko; atau tidak mungkin menyebabkan kecederaan.",
+        "examplesMs": [
+          "Simpan pasport anda di tempat yang selamat.",
+          "Kanak-kanak itu tiba di rumah dengan selamat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "scared": {
+    "entryId": "u36.en.dictionary.scared",
+    "headwordMs": "takut; gerun",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.scared.sense.1",
+        "definitionMs": "Berasa takut atau bimbang kerana kemungkinan bahaya atau kejadian yang tidak menyenangkan.",
+        "examplesMs": [
+          "Kanak-kanak itu takut akan kegelapan.",
+          "Saya berasa takut sebelum bercakap di atas pentas."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
   }
 });
 })();
