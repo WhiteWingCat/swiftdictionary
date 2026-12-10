@@ -1,6 +1,6 @@
 # SwiftDictionary — Update 3.5.0 Release Candidate
 
-> **Status (2026-12-10):** U3.5 Phases 0–8 are technically complete and the owner has indicated readiness to merge. The consolidated candidate is under final release verification. Production Supabase migrations are still pending explicit owner authorization; no Production database changes have been made. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+> **Release status (2026-12-10):** The three U3.5 Production Supabase migrations were applied and verified before the application merge. Production now has 72 active Chinese permanent Lessons and the selected-translation Quiz runtime. The approved Quiz content promotion added 440 new zh→en questions and 585 new zh→ms questions; the existing approved baseline was preserved. PR #42 is ready for merge to `main`; Cloudflare Pages Production deployment and live-site smoke verification follow the merge. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
 
 ## Update 3.5.0 — Chinese Expansion
 
@@ -8,7 +8,7 @@
 - Expanded the Chinese Dictionary to **1,710 unique characters**, including enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.
 - Added a translated Related Words lexicon with **2,116 complete records** (2,115 CC-CEDICT and 1 FMLD source records), each with pinyin and English, Chinese and Malaysian Malay values. The full catalogue resolves **3,119 of 3,506 legacy rows (89.0%)**; 387 unresolved or ambiguous rows remain hidden rather than showing guessed or incomplete metadata.
 - Expanded the permanent Chinese Lessons library to **72 lessons** (24 Beginner, 24 Intermediate, 24 Advanced), with **442 practice questions** and Malaysian Standard Malay support across all 72 lessons.
-- Prepared expanded Chinese Quiz authoring banks of **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72-lesson curriculum. These banks are not yet imported/promoted in Production; answer keys remain server-side.
+- Expanded the approved Chinese Quiz bank across the 72-lesson curriculum. The authoring pack contains 585 zh→en questions (145 preserved baseline items plus 440 new questions) and 585 zh→ms questions; Production now has **648 approved questions per support language**, including the existing baseline. Answer keys remain server-side.
 - Expanded the Chinese Flashcards runtime bank to **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. Eligible modes: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
 - Added **180 additive EducationTile draft questions** for Chinese→English, Chinese→Malay and Chinese→Chinese (60 per pair). These remain preview/pending-review content in isolated Staging, not Production-approved content.
 
@@ -31,7 +31,7 @@
 - The 36 new Malay phrase examples remain unreviewed and excluded from Malay Sentence Recall.
 - The Argos upstream corpus/component attribution risk remains under the Phase 6 owner-approved non-blocking disposition. Argos model binaries and training datasets are not redistributed.
 - The internal Privacy Notice remains unpublished with owner-supplied operator/contact placeholders. Legal/privacy publication readiness is not cleared.
-- The candidate has been tested against isolated SwiftDictionary Indie Staging. The three additive U3.5 database migrations are present in the candidate but are not yet applied to Production. No Production database changes have been made.
+- The candidate was tested against isolated SwiftDictionary Indie Staging. Before the application merge, Production received the three U3.5 migrations: selected-translation Quiz RPC support and both additive Chinese Lessons catalogue batches. The approved Quiz bank promotion was then verified in Production. The 180 EducationTile supplements remain pending in Staging and were not promoted; Production retains its existing 2,160 approved EducationTile questions.
 
 ---
 
