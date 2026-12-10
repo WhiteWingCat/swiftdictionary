@@ -1,7 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 async function englishHeadwordCount(page) {
-  await expect(page.locator("#count")).toHaveText(/^[0-9]+ words$/);
+  await expect.poll(async () => Number.parseInt((await page.locator("#count").textContent()) || "0", 10))
+    .toBeGreaterThanOrEqual(1316);
   const text = await page.locator("#count").textContent();
   return Number.parseInt(text || "", 10);
 }
