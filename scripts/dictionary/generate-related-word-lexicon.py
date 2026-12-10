@@ -14,7 +14,7 @@ SOURCE="cc-cedict-2026-11-20"
 CONTEXT_OVERRIDES = {
   "一套": [
     "一组相互配套的物品或一系列相关事物。",
-    "一套；一组配套的物品。"
+    "satu set; satu kumpulan barangan yang sepadan."
   ],
   "上坡": [
     "沿着斜坡向上行走或行驶；也指向上的坡道。",
