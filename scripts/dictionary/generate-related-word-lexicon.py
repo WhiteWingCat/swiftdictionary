@@ -147,7 +147,30 @@ CONTEXT_OVERRIDES = {
   "坚硬": [
     "质地坚固，不容易变形或破损。",
     "keras; pejal."
+  ],
+  "一个": [
+    "用于数量表达，表示一个人或一件事物。",
+    "satu; seorang; sebuah."
+  ],
+  "朋友": [
+    "关系亲近、彼此友好的人。",
+    "rakan; sahabat."
+  ],
+  "堆积": [
+    "把许多东西一层层地放在一起。",
+    "menimbun; longgokan."
+  ],
+  "书本": [
+    "书籍；通常指书或读物。",
+    "buku; bahan bacaan."
   ]
+}
+CONTEXT_EN_OVERRIDES = {
+  "一个": "one; a/an; a single person or thing",
+  "朋友": "friend; companion",
+  "书本": "book; books; printed material",
+  "堆积": "to pile up; to heap; accumulation",
+  "乌龟": "tortoise; turtle"
 }
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
@@ -157,6 +180,8 @@ def clean_gloss(x):
     x=re.sub(r"\bpr\.\s*","",x,flags=re.I)
     x=re.sub(r"\((?:Tw|dialect|idiom|colloquial|literary)\)","",x,flags=re.I)
     x=re.sub(r"^\s*\((?:math|pron|med|physics|chem|biol|ling)\.\)\s*","",x,flags=re.I)
+    # Long editorial parentheticals add noise and are translated badly by offline MT.
+    x=re.sub(r"\((?:chiefly|often|usually|mainly|mostly|typically|used|in compounds|in the sense|as a|etc\.).*?\)","",x,flags=re.I)
     x=re.sub(r"\s+"," ",x)
     return x.strip(" ;")
 
@@ -183,6 +208,8 @@ def clean_translation(x):
     # Remove markers before paired validation so the unchanged-phrase gate can
     # reject those glosses rather than leaking artefacts into live content.
     x=re.sub(r"[♪♫♬]+", "", str(x or ""))
+    # Strip Markdown-style emphasis markers emitted by some offline model outputs.
+    x=x.replace("*", "")
     parts=[]
     for part in x.split(";"):
         part=clean(part)
@@ -191,7 +218,7 @@ def clean_translation(x):
 
 def has_translation_artifact(value):
     text=str(value or "")
-    return bool(re.search(r"\bFiji\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan", text, re.I))
+    return bool(re.search(r"\bFiji\b|DENGAN\s*=|additional\s*=|BAHASA[- ]atas|bergerake|mengangkatangan", text, re.I))
 def normalize_pinyin(value):
     value=str(value or "").lower().replace("u:","ü").replace("v","ü")
     value=unicodedata.normalize("NFD",value).replace("ü","ü")
@@ -331,6 +358,7 @@ def main():
             valid_pair=bool(z_part and m_part and han_part>0 and latin_part==0 and
                 numbers_part.issubset(source_numbers(source_gloss)) and
                 not re.search(r"[\u3400-\u9fff]",m_part) and
+                not any(unicodedata.category(ch).startswith("S") for ch in z_part+m_part) and
                 not repeated_words(z_part) and not repeated_words(m_part) and
                 not has_translation_artifact(z_part) and not has_translation_artifact(m_part) and
                 not untranslated_phrase)
@@ -343,19 +371,25 @@ def main():
         pinyin=""
         cleaned=[]
         if choices:
-            reading,meanings=choices[0]
+            matching_choices=choices
             if not hint:
                 signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
-                if len(signatures)>1: choices=None
+                if len(signatures)>1:
+                    choices=None
+                else:
+                    selected_signature=next(iter(signatures))
+                    matching_choices=[option for option in choices if tuple(normalize_pinyin(x) for x in option[0])==selected_signature]
             if choices and hint:
                 target=normalize_pinyin(hint)
-                matched=None
+                matching_choices=[]
                 for r,g in choices:
                     source="".join(normalize_pinyin(x) for x in r)
-                    if target and target==source: matched=(r,g);break
-                if not matched: choices=None
-                else: reading,meanings=matched
+                    if target and target==source: matching_choices.append((r,g))
+                if not matching_choices: choices=None
             if choices:
+                reading=matching_choices[0][0]
+                # Keep all CC-CEDICT senses attached to the selected pronunciation.
+                meanings=list(dict.fromkeys(gloss for _,glosses in matching_choices for gloss in glosses))
                 pinyin=" ".join(tone_mark(x) for x in reading)
                 cleaned=[clean_gloss(value) for value in meanings]
                 cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
@@ -380,27 +414,31 @@ def main():
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
         contextual_override=CONTEXT_OVERRIDES.get(word)
+        english_override=CONTEXT_EN_OVERRIDES.get(word)
         if contextual_override:
             z,m=contextual_override
+        if english_override:
+            gloss=english_override
+        override_applied=bool(contextual_override or english_override)
         han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
         output_numbers=set(re.findall(r"\d+",z))
         bad_quality=repeated_words(z) or repeated_words(m)
-        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
+        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or any(unicodedata.category(ch).startswith("S") for ch in z+m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         if source_id==SOURCE:
             content_origin="cc_cedict_adapted"
             attribution="CC-CEDICT snapshot 2026-11-20"
-            method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms"
-            note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if contextual_override else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
+            method="contextual override (machine-assisted)" if override_applied else "Argos offline en-zh/en-ms"
+            note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if override_applied else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
         else:
             content_origin="fmld_wiktionary" if source_tag=="w" else "fmld_mdbg_cedict"
             attribution="English-Chinese Wiktionary via Kaikki (January 2025), FMLD source tag w" if source_tag=="w" else "MDBG/CEDICT via FMLD, source tag m"
-            method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms from FMLD definitions"
+            method="contextual override (machine-assisted)" if override_applied else "Argos offline en-zh/en-ms from FMLD definitions"
             note="FMLD CC BY-SA 4.0 definition/pinyin fallback; translations machine-assisted and not independently human-reviewed."
-            if contextual_override: note="FMLD fallback plus contextual override; still not independently human-reviewed."
+            if override_applied: note="FMLD fallback plus contextual override; still not independently human-reviewed."
         provenance={"contentOrigin":content_origin,"translationMethod":method,"sourceId":source_id,"licence":"CC BY-SA 4.0","sourceAttribution":attribution,"note":note}
         if source_id==FMLD_SOURCE: provenance["sourceTag"]=source_tag
-        if contextual_override: provenance["contextualOverride"]=True
+        if override_applied: provenance["contextualOverride"]=True
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":provenance}
         source_counts[source_id]+=1
     source_notices=[
