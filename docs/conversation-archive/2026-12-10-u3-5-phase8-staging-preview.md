@@ -1,7 +1,7 @@
 # U3.5 Phase 8 — isolated Staging preview and regression checkpoint
 
 **Date:** 2026-12-10  
-**Status:** Phase 8 IN PROGRESS — Cloudflare Pages Staging preview deployed; final Flashcards/Games and local authenticated Quiz browser suites are still running. Owner review is pending.  
+**Status:** Phase 8 IN PROGRESS — Cloudflare Pages Staging preview deployed; current scoped automated regression is green. Owner review is pending.  
 **Scope:** prepare the consolidated U3.5 release candidate, deploy an isolated Pages branch preview, seed only approved-for-review Staging content, validate RPC/RLS and regression gates, and preserve the Production boundary.
 
 ## Owner authorization and release boundary
@@ -61,22 +61,19 @@ Target project: **SwiftDictionary Indie Staging**, project ref `ivatvkfrtifgfhee
 
 ### Passed
 
-- Candidate Phase 7 regression: [workflow #48458931420](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931420) — **21/21 Chromium tests passed**.
-- U3.5 Phase 2 Chinese Dictionary workflow: [#48458931495](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931495) — static/content checks, focused Chinese Dictionary Chromium test and U2.7 lesson-start allowance regression passed.
-- English Dictionary QA: [#48458931490](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931490) — passed.
-- Cloudflare Pages build-routing and internal-artifact exclusion: [#48458931460](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931460) — passed.
-- EducationTile Phase 5 content validation, including the Malay support-prompt check: [#48458931435](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931435) — passed.
-- Quiz database foundation and local authenticated Chromium Quiz runtime: [#48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590) — both jobs passed.
+- Candidate Phase 7 regression: [workflow #48459901259](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901259) — **21/21 Chromium tests passed**.
+- U3.5 Phase 2 Chinese Dictionary workflow: [#48459901315](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901315) — static/content checks, focused Chinese Dictionary Chromium test and U2.7 lesson-start allowance regression passed.
+- English Dictionary QA: [#48459901278](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901278) — passed.
+- Cloudflare Pages build-routing and internal-artifact exclusion: [#48459901264](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901264) — passed.
+- EducationTile Phase 5 content validation, including the Malay support-prompt check: [#48459901313](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901313) — passed.
+- Quiz database foundation and local authenticated Chromium Quiz runtime: [#48459901308](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901308) — both jobs passed.
 - Authenticated Staging Quiz integration SQL test: passed.
 - Authenticated Staging EducationTile overview, Q/T/L/B answer and terminal-state RPC smoke tests: passed for all three Chinese language pairs.
 
-### In progress at checkpoint
+### Final browser gates — passed
 
-- [U3.5 Phase 5 Flashcards and EducationTile browser regression #48458931461](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931461): content validation passed; Games/EducationTile browser step passed; Flashcards/Recall browser step remains in progress.
-
-### Completed after initial checkpoint
-
-- [Quiz database foundation #48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590): both the database foundation job and authenticated Chromium Quiz runtime tests against local Supabase passed.
+- [U3.5 Phase 5 Games and Flashcards browser regression #48459901296](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901296): Games hub/EducationTile **13/13 passed**; Flashcards/Recall **47/47 passed**. This includes all course/mode feedback and separate two-second transition timing, Malay same-language support, 19 Chinese lesson coverage records and the 124-question support total.
+- [Quiz database foundation and local authenticated Chromium Quiz runtime #48459901308](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48459901308): both jobs passed.
 
 ### Historical suite triage
 
@@ -103,4 +100,4 @@ Target project: **SwiftDictionary Indie Staging**, project ref `ivatvkfrtifgfhee
 
 ## Phase 8 disposition
 
-**Phase 8 remains IN PROGRESS.** The Pages preview is deployed and Staging content/RPC/security checks have passed. Final Flashcards/Recall and local authenticated Quiz browser suites must finish before the preview is treated as regression-cleared for owner review. The owner must then review the exact live preview and provide feedback. No merge, Production database action or Production deployment is authorized or implied.
+**Phase 8 remains IN PROGRESS.** The Pages preview is deployed; all current scoped candidate, Games/EducationTile, Flashcards/Recall, Quiz, Dictionary, build-routing, content-validation and Staging RPC/RLS checks have passed. The owner must review the exact live preview and provide feedback before Phase 8 can close. No merge, Production database action or Production deployment is authorized or implied.
