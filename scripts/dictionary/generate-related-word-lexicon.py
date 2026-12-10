@@ -83,7 +83,7 @@ def main():
         if not p: raise RuntimeError("Missing Argos model "+a+"->"+b)
         pkg.install_from_path(p.download())
     ls={x.code:x for x in tr.get_installed_languages()}; zh=ls["en"].get_translation(ls["zh"]);ms=ls["en"].get_translation(ls["ms"])
-    records={}; skipped=[]
+    records={}; skipped=[]; translation_cache={}
     for word,hint in sorted(terms.items()):
         choices=ced.get(word)
         if not choices: skipped.append({"word":word,"reason":"no exact CC-CEDICT match"});continue
@@ -111,7 +111,6 @@ def main():
             return any(left==right for left,right in zip(tokens,tokens[1:]))
         # Cache translations by gloss because many headwords reuse the same meanings.
         # Retain valid gloss pairs instead of discarding a whole word for one bad gloss.
-        translation_cache={}
         translated=[]
         for source_gloss in cleaned:
             cache_key=source_gloss.casefold()
