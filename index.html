@@ -1240,13 +1240,34 @@ Lessons and Quiz use one text anchor and size. */
       "蔼":"ǎi","踢":"tī","祝":"zhù","暑":"shǔ","铃":"líng","链":"liàn","钮":"niǔ","虹":"hóng","庄":"zhuāng","恼":"nǎo","征":"zhēng","伍":"wǔ","迫":"pò","倔":"jué","朗":"lǎng","槟":"bīn","悠":"yōu","遇":"yù","欧":"ōu","氏":"shì","井":"jǐng","界":"jiè","趋":"qū","颇":"pō","捆":"kǔn","舞":"wǔ","剥":"bāo","碎":"suì","玉":"yù","颗":"kē","蝴":"hú","帐":"zhàng","枝":"zhī","寻":"xún","塘":"táng","漠":"mò","鸣":"míng","蚂":"mǎ","伸":"shēn","摇":"yáo","烟":"yān","循":"xún","滋":"zī","咙":"lóng","哑":"yǎ","咳":"ké","叮":"dīng","逐":"zhú","痊":"quán","艾":"ài","阶":"jiē","栏":"lán","杆":"gān","筐":"kuāng","檐":"yán","枚":"méi","戒":"jiè","炭":"tàn","艘":"sōu","耍":"shuǎ","蝙":"biān","蝠":"fú","争":"zhēng","团":"tuán","爽":"shuǎng","倾":"qīng","栋":"dòng","骄":"jiāo","胳":"gē","捉":"zhuō","剪":"jiǎn","愧":"kuì","抖":"dǒu","盛":"shèng","赔":"péi","陋":"lòu","愚":"yú","逃":"táo","妨":"fáng","秘":"mì","窃":"qiè","炼":"liàn","冠":"guàn","励":"lì","侣":"lǚ","蕴":"yùn","塔":"tǎ","皱":"zhòu","绘":"huì","券":"quàn","秦":"qín","皇":"huáng","匠":"jiàng","欺":"qī","凌":"líng","飘":"piāo","撒":"sǎ","幽":"yōu","默":"mò","凰":"huáng","寺":"sì","庙":"miào","颊":"jiá","嘱":"zhǔ","缴":"jiǎo","税":"shuì","驱":"qū","匹":"pǐ","簸":"bǒ","厉":"lì","礁":"jiāo","圃":"pǔ","央":"yāng","蹈":"dǎo","众":"zhòng","松":"sōng","筑":"zhù","仁":"rén","琴":"qín","吉":"jí","瑟":"sè","赞":"zàn","沾":"zhān","距":"jù","洼":"wā","疲":"pí","苗":"miáo","辽":"liáo","阔":"kuò","蔽":"bì",
       "颁":"bān","违":"wéi","卫":"wèi","训":"xùn","渔":"yú","旋":"xuán","倦":"juàn"
     };
+    let dictionaryCharacterPinyin = null;
+    function pinyinForCharacter(character) {
+      if (hanziPinyin[character]) return hanziPinyin[character];
+      if (extraSensePinyin[character]) return extraSensePinyin[character];
+      if (!dictionaryCharacterPinyin) {
+        const entries = [
+          ...(Array.isArray(window.SWIFT_CHINESE_WORDS) ? window.SWIFT_CHINESE_WORDS : []),
+          ...(Array.isArray(window.SWIFT_CHINESE_BASE_DICTIONARY) ? window.SWIFT_CHINESE_BASE_DICTIONARY : [])
+        ];
+        if (entries.length) {
+          dictionaryCharacterPinyin = new Map();
+          for (const entry of entries) {
+            const word = String(entry?.word || "");
+            if ([...word].length !== 1 || !entry?.phonetic) continue;
+            const reading = String(entry.phonetic).split(/[\/／]/u)[0].trim();
+            if (reading && !dictionaryCharacterPinyin.has(word)) dictionaryCharacterPinyin.set(word,reading);
+          }
+        }
+      }
+      return dictionaryCharacterPinyin?.get(character) || "";
+    }
     function pinyinForText(text) {
       if (phrasePinyin[text]) return phrasePinyin[text];
       const characters = [...String(text || "")];
       // Never render a misleading partial transcription: every Han character
       // must have a known reading before a line receives pinyin.
-      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && !(hanziPinyin[ch] || extraSensePinyin[ch]))) return "";
-      return characters.map(ch => /[\u3400-\u9fff]/.test(ch) ? (hanziPinyin[ch] || extraSensePinyin[ch] || "") : "")
+      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && !pinyinForCharacter(ch))) return "";
+      return characters.map(ch => /[\u3400-\u9fff]/.test(ch) ? pinyinForCharacter(ch) : "")
         .filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
     window.SwiftDictionaryPinyin = Object.freeze({forText:pinyinForText});
@@ -1254,9 +1275,9 @@ Lessons and Quiz use one text anchor and size. */
       const reading = String(senseLabel || "").match(/读音\s+([^\s/]+)/)?.[1] || "";
       if (!reading) return pinyinForText(text);
       const characters = [...String(text || "")];
-      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && ch !== targetCharacter && !(hanziPinyin[ch] || extraSensePinyin[ch]))) return "";
+      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && ch !== targetCharacter && !pinyinForCharacter(ch))) return "";
       return characters.map(ch => /[\u3400-\u9fff]/.test(ch)
-        ? (ch === targetCharacter ? reading : (hanziPinyin[ch] || extraSensePinyin[ch] || "")) : "").filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+        ? (ch === targetCharacter ? reading : pinyinForCharacter(ch)) : "").filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
     function renderChineseLine(text, suppliedPinyin = "") {
       const wrapper = document.createElement("div"); wrapper.className = "hanzi-line";
