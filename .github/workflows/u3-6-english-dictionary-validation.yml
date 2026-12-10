@@ -23,6 +23,9 @@ on:
   pull_request:
     paths:
       - "data/english-expansion-u3-6-batch-*.js"
+      - "tests/browser/u2-9-0-english-expansion.spec.js"
+      - "playwright.config.js"
+      - "scripts/dictionary/validate-english-expansion.mjs"
       - "js/languages/adapters.js"
       - "tests/dictionary-search-index.test.cjs"
       - "data/languages/english-u3-6-malay-translations.js"
