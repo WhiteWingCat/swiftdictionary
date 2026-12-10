@@ -1,0 +1,66 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+global.window = {};
+require("../data/languages/english-dictionary.js");
+require("../data/english-expansion.js");
+require("../data/english-expansion-u3-6-batch-01.js");
+require("../data/languages/malay-dictionary-translations.js");
+require("../data/languages/english-u3-6-malay-translations.js");
+require("../js/core/dictionary-translation-overlay.js");
+
+const entries = [
+  ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
+  ...(window.SWIFT_ENGLISH_EXPANSION || []),
+  ...(window.SWIFT_ENGLISH_U36_BATCH_01 || [])
+];
+const batch = window.SWIFT_ENGLISH_U36_BATCH_01 || [];
+
+test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", () => {
+  assert.equal(batch.length, 25);
+  assert.equal(entries.length, 1341);
+  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1341);
+  for (const item of batch) {
+    assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
+    assert.ok(/^\\/[^/]+\\/$/.test(item.phonetic), item.word + " IPA");
+    assert.equal(item.examples.length, 2, item.word + " English examples");
+    assert.equal(item.examplesZh.length, 2, item.word + " Chinese examples");
+    assert.ok(item.categories.length > 0);
+    assert.equal(item.sourceMetadata?.authoringMethod, "ai-assisted");
+    assert.equal(item.sourceMetadata?.reviewStatus, "draft");
+  }
+});
+
+test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
+  const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
+  assert.equal(coverage.totalEntries, 1341);
+  assert.equal(coverage.translatedEntries, 1341);
+  assert.equal(coverage.complete, true);
+  for (const item of batch) {
+    assert.ok(item.headwordMs, item.word + " Malay headword");
+    assert.ok(item.definitionMs, item.word + " Malay definition");
+    assert.equal(item.examplesMs.length, 2, item.word + " Malay examples");
+    assert.ok(item.examplesMs.every(value => typeof value === "string" && value.trim()));
+    assert.equal(item.translationStatus?.ms, "machine_assisted_draft");
+  }
+});
+
+test("English manifest and loader expose English, Simplified Chinese and Malay translation paths", () => {
+  const manifest = JSON.parse(fs.readFileSync("content/languages/en/manifest.json", "utf8"));
+  const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
+  const overlay = fs.readFileSync("index.html", "utf8");
+  assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
+  assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
+  assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_01"));
+  assert.ok(loader.includes("english-u3-6-malay-translations.js"));
+  assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
+  assert.ok(overlay.includes("item.examplesMs?.[exampleIndex]"));
+});
+
+test("English-to-English selection does not create duplicate translation lines", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /translationLanguage === "zh" \? item\.examplesZh/);
+  assert.match(html, /translationLanguage === "ms" \? item\.examplesMs/);
+  assert.match(html, /: ""/);
+});
