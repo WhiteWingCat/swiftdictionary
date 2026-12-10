@@ -104,12 +104,26 @@ def main():
             reading,meanings=matched
         pinyin=" ".join(tone_mark(x) for x in reading)
         cleaned=[clean_gloss(value) for value in meanings]
-        cleaned=[value for value in cleaned if value]
-        gloss="; ".join(cleaned[:3])
-        z=clean_translation(zh.translate(gloss));m=clean_translation(ms.translate(gloss))
+        cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
+        gloss="; ".join(cleaned)
+        translated=[]
+        for source_gloss in cleaned:
+            z_part=clean_translation(zh.translate(source_gloss))
+            m_part=clean_translation(ms.translate(source_gloss))
+            translated.append((source_gloss,z_part,m_part))
+        zh_parts=list(dict.fromkeys(z_part for _,z_part,_ in translated if z_part))
+        ms_parts=list(dict.fromkeys(m_part for _,_,m_part in translated if m_part))
+        z=clean_translation("; ".join(zh_parts))
+        m=clean_translation("; ".join(ms_parts))
         han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
         output_numbers=set(re.findall(r"\d+",z))
-        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m):
+        def repeated_words(value):
+            tokens=re.findall(r"[A-Za-zÀ-žüÜ]+|[\u3400-\u9fff]{2,}",str(value).casefold())
+            return any(left==right for left,right in zip(tokens,tokens[1:]))
+        incomplete_pair=any(not z_part or not m_part for _,z_part,m_part in translated)
+        untranslated_phrase=any(len(source.split())>1 and source.casefold()==m_part.casefold() for source,_,m_part in translated if m_part)
+        bad_quality=(incomplete_pair or untranslated_phrase or repeated_words(z) or repeated_words(m))
+        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
