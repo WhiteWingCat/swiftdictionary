@@ -184,7 +184,7 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 
 ## 8. Recommended next work before Phase 1
 
-1. Resolve the Daily Learning Discovery source-to-catalogue discrepancy and verify the `dailyContentFor` helper wiring with a focused exact-main test. Do not add more Discovery rows until the actual runtime pool is understood.
+1. Run a focused exact-main Daily Learning browser test to verify that the reconciled 93-item English Discovery pool loads, rotates and displays correctly. Source/catalogue reconciliation is complete; do not treat the earlier 39-vs-93 estimate as a defect.
 2. Complete Flashcards mode eligibility counts for en→en, en→zh and en→ms; distinguish dictionary cards, phrase cards, translation coverage and sentence coverage.
 3. Run a focused current-main English browser/performance baseline (Dictionary cold load, Lessons, Daily Learning, Quiz session start, Flashcards/Games) and record compressed transfer/resource timings separately from repository bytes.
 4. Complete a whole-catalogue UK/US spelling-pair and pronunciation spot-check, then prepare a proposed shared-vocabulary/variant metadata model. Do not infer dialect from an unlabeled IPA string.
