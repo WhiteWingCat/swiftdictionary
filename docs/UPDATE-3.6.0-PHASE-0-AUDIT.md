@@ -1,7 +1,7 @@
 # U3.6 Phase 0 — English content, runtime and feasibility audit
 
 **Audit date:** 2026-12-10  
-**Status:** Substantial read-only inventory completed; Phase 0 remains OPEN pending focused runtime and content-source reconciliation  
+**Status:** Phase 0 CLOSED for planning; browser/runtime and live-performance checks remain explicitly Not Run and are carried as Phase 1/6 verification gates  
 **Application baseline:** `main` at `301997e3d8ee9efa7c27f57a975c6e68663d0035`  
 **Database evidence:** read-only Production queries; no writes or migrations  
 **Scope:** English Dictionary, permanent Lessons, Daily Learning, Quiz, Flashcards/Recall, EducationTile, British/American representation, provenance/licensing and performance architecture
@@ -84,8 +84,8 @@ The typed-answer-key table has 63 English keys per translation selection. Only t
 **Flashcards / Recall**
 - English cards are generated from the selected English Dictionary package plus **25 curated multiword-expression candidates**; there is no separate English flashcard-bank file.
 - The candidate pool is dictionary-derived (1,316 English entries) plus those phrase candidates. This is not a claim that every card is eligible for every Recall mode.
-- The English→Malay support-gloss source contains **73 translated headwords** and is marked machine-assisted draft; untranslated cards are excluded. This is a substantial translation-coverage limitation.
-- English card records have no explicit UK/US variant metadata. Mode-by-mode eligible counts, especially Malay Translation and Sentence Recall, still need a focused audit.
+- English Recall derives **1,316 dictionary entries + 25 curated phrases = 1,341 raw card candidates**. Source-level eligibility is 1,341 for English word/definition/sentence modes with English cues, and 1,341 for English/Chinese/Malay translation cues where the corresponding support text exists. For Malay, all 1,316 dictionary entries and 25 phrases have a machine-assisted Malay definition; however, only **18 dictionary examples + 25 phrase examples = 43** carry reviewed Malay example metadata and qualify for Malay Sentence Recall. These are raw content-support counts, not guarantees that every candidate survives runtime distinct-distractor/duplicate-cue filtering. Machine-assisted text remains pending independent linguistic review.
+- English card records have no explicit UK/US variant metadata. Runtime pool-level candidate counts after distractor uniqueness filtering and interactive browser behaviour remain Not Run; the content-support inventory is reconciled at source level.
 
 **EducationTile**
 - Production contains **720 approved and review-approved English questions**: 240 each for en→en, en→ms and en→zh.
@@ -137,7 +137,7 @@ The Cloudflare Pages build removes `mock-testing.js` and its HTML script tag bef
 - Prior U3.5 synthetic metrics are historical and were measured on an earlier candidate; they are not presented as exact-current-main U3.6 baseline measurements.
 - Real-user/Cloudflare-network performance: **Not Run**.
 
-A focused exact-main performance run is still needed before Phase 0 can close. Do not infer runtime performance from source sizes.
+A focused exact-main performance run was not available in this audit environment. Do not infer runtime performance from source sizes; carry the exact-main cold/warm and constrained-mobile benchmark into Phase 6 (before/after comparison) and use a pre-implementation smoke run if a browser runner becomes available during Phase 1.
 
 ## 5. Content provenance, licensing and editorial risk
 
@@ -155,7 +155,7 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 | Medium | Daily Discovery | Source/catalogue count reconciles to 93 (12 core + 81 additional); browser behaviour and quality remain unverified | Exact-main runtime and quality checks required |
 | High | British/American model | No explicit variant metadata or dialect-labelled IPA across Dictionary/Lessons/Quiz/Games | Define data contract and answer fairness in Phase 1 |
 | High | Quiz | en→en and en→ms have only fill-blank questions; en→zh carries most question variety | Propose balanced per-pair targets in Phase 1 |
-| High | Flashcards | Only 73 machine-assisted English→Malay support glosses; mode eligibility not fully audited | Audit mode counts and editorial status |
+| High | Flashcards | 1,341 English card candidates; Malay definitions cover 1,316 dictionary entries + 25 phrases, but only 43 reviewed Malay sentence examples | Preserve reviewed-example gate; Phase 1 can plan translation/recall expansion; runtime pool uniqueness remains a browser/logic verification item |
 | Medium | Lessons | Only 17/20 English Lessons have Malay support translations | Decide whether to complete support translations |
 | Medium | Dictionary | 508 baseline entries use fallback single-sense adaptation; 154 candidate words remain unauthored; no CEFR field | Audit demand, coverage and level tagging before setting targets |
 | Medium | Documentation | Quiz authoring README says 214 while source pack/manifest say 229 | Correct during approved implementation/docs phase |
@@ -180,13 +180,18 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 | Production DB changes | **Not Applicable** | Read-only SELECT queries only; no writes or migrations |
 | Staging preview/deployment | **Not Applicable** | Not authorized or needed for Phase 0 |
 
-## 8. Recommended next work before Phase 1
+## 8. Phase 0 exit disposition and Phase 1 handoff
 
-1. Run a focused exact-main Daily Learning browser test to verify that the reconciled 93-item English Discovery pool loads, rotates and displays correctly. Source/catalogue reconciliation is complete; do not treat the earlier 39-vs-93 estimate as a defect.
-2. Complete Flashcards mode eligibility counts for en→en, en→zh and en→ms; distinguish dictionary cards, phrase cards, translation coverage and sentence coverage.
-3. Run a focused current-main English browser/performance baseline (Dictionary cold load, Lessons, Daily Learning, Quiz session start, Flashcards/Games) and record compressed transfer/resource timings separately from repository bytes.
-4. Complete a whole-catalogue UK/US spelling-pair and pronunciation spot-check, then prepare a proposed shared-vocabulary/variant metadata model. Do not infer dialect from an unlabeled IPA string.
-5. Audit English lesson translation completeness and Quiz authoring documentation/source provenance.
-6. Prepare evidence-based targets for Dictionary, Lessons, Daily Learning, Quiz and Games only after the above findings are reconciled.
+Phase 0 is **CLOSED for planning purposes**. The source and Production inventory is sufficiently reconciled to prepare the detailed Phase 1 curriculum, data contracts, content targets and acceptance criteria. The remaining Not Run items are explicitly carried forward; they are not silently treated as passed:
 
-**Phase 0 remains OPEN.** No numerical U3.6 expansion target or Phase 1 implementation contract is approved by this audit.
+1. Daily Learning browser execution for Topic/Application/Discovery rotation and completion persistence: **Not Run**. The 93 Discovery source payloads and Production IDs reconcile; the earlier 39-vs-93 discrepancy is withdrawn.
+2. Flashcards runtime pool construction, distinct distractor viability and browser behaviour: **Not Run**. Source-level content-support inventory is reconciled: 1,341 English card candidates (1,316 dictionary + 25 phrases); all 1,341 have English examples and Chinese glosses; 1,316 dictionary + 25 phrase records have Malay definitions; 18 dictionary + 25 phrase examples (43 total) are marked reviewed for Malay Sentence Recall. The runtime requires four distinct answer choices and filters duplicate cues, so actual selectable pool sizes must be measured in automated/browser tests. Never relax the reviewed Malay sentence gate to inflate counts.
+3. Exact-main browser regression and performance baseline (compressed transfer, request waterfall, CPU/long tasks, heap and mobile network): **Not Run** because no browser/Playwright execution capability was available in this audit session. Repository source sizes and lazy-loading boundaries are recorded separately; they are not substitutes for runtime measurements. Add these checks to Phase 6 and perform an earlier smoke run if the approved Phase 1/2 environment provides a runner.
+4. UK/US review: source-level schema and a focused spelling-pair sample confirm no systematic variant model. One IPA field per dictionary record and no explicit variant fields across lessons/Quiz/Games are verified. The sample found existing pairs for practice/practise, but missing counterpart headwords for several common pairs (organize/organise, analyze/analyse, program/programme, favorite/favourite) and neither color/colour nor center/centre. This is a targeted sample, not a claim of exhaustive pair enumeration; Phase 1 must define the systematic variant inventory and linked-variant contract.
+5. Provenance: English Dictionary records do not carry per-record source/licence/reviewer fields; the inspected baseline/expansion files do not identify an external English corpus. Treat current English records as legacy owner-maintained content pending source-history confirmation, not as independently licensed or legally certified. New content must carry source/provenance, AI-assistance and review-status metadata. The inactive Cambridge-linked Discovery backlog must not be reactivated without review.
+6. Lesson/Quiz documentation gaps remain visible: 17/20 English Lessons have Malay support translations; English→English and English→Malay Quiz pairs have only fill-blank question types; Quiz authoring README count is stale (214 vs source/manifest 229). Correct these only in the authorized implementation/documentation phase.
+
+**Phase 0 exit checks:** source inventory — Passed; Production catalogue/Quiz/EducationTile count reconciliation — Passed; Daily Discovery source/catalogue reconciliation — Passed; Flashcards source-level content-support reconciliation — Passed; dual-variety schema gap assessment — Passed; provenance/licensing risk register — Passed; exact-main browser and performance execution — Not Run; semantic/native-speaker/legal certification — Not Run / out of Phase 0 capability.
+
+**Phase 1 may begin with detailed planning only.** Owner-approved planning targets remain: 2,000+ unique English headwords (+684 minimum from 1,316); aim for 72 permanent Lessons (24 per level; +52 from 20); Daily Topics 56+, Applications 50+, Discovery 186+; Quiz and Games scale by quality and sustainable coverage rather than fixed quotas. British and American English are first-class variants and shared headwords count once. These targets do not authorize implementation, content imports, database writes/migrations, Staging, Production changes or deployment. Phase 1 must produce a complete proposal and return for explicit owner approval before Phase 2 or any implementation.
+
