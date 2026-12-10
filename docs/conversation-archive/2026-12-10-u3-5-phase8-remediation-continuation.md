@@ -77,3 +77,13 @@ Feature branch: `fix/u3.5-related-word-completeness`.
 ## Clean staging branch reconstruction
 
 A diff review found that draft PR #45 was based on a stale feature branch. Its `index.html` omitted the newer immediate-first-load loading-cover guard and its browser test file omitted the first-load regression test; merging would have reverted that fix. PR #45 is not to be merged. A clean branch `fix/u3.5-related-translation-artifacts` was created from `release/u3.5-phase8-preview` and currently contains only six follow-up files, preserving the release branch loading logic. It adds the cache revision updates (`u3.5-dictionary-p3`, Related Words `r2`), artifact rejection tests and browser coverage. Workflow #42 [#48487594459](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48487594459) is generating the corrected data on the original branch; copy its validated output into the clean branch and open a clean staging PR after the run succeeds.
+
+
+## Final staging-preview checkpoint — 2026-12-10
+
+- PR #45 was closed as superseded; its stale branch would have reverted the immediate-first-load loading-cover guard. Clean PR #46 is open against `release/u3.5-phase8-preview` and contains only seven intended files.
+- Generated lexicon contains 2,116 records; 364 candidates were skipped; 3,119/3,506 legacy rows resolve (89.0%). Final file is 1,153,476 bytes. 34 contextual overrides disambiguate known polysemous terms. No music-note or known malformed translation artefacts remain.
+- Workflow #48487594459 passed generation and 29/29 Node tests. Clean PR workflow #48489932932 passed 29/29 Node tests and 17/17 Chromium tests, including the immediate first-load cover and Related Words cache/artifact checks.
+- Cloudflare Pages deployment succeeded for commit `c8a3534`: [https://29073b42.swiftdictionary.pages.dev](https://29073b42.swiftdictionary.pages.dev), branch alias [https://fix-u3-5-related-translation.swiftdictionary.pages.dev](https://fix-u3-5-related-translation.swiftdictionary.pages.dev). The unrelated old Workers build for disconnected `swiftdictionary-testing` failed; the Pages deployment succeeded.
+- Staging HTML: 429,872 bytes; inline JS 269,595 bytes; inline CSS 102,427 bytes. Related lexicon (1,153,476 bytes) remains lazy-loaded on first Chinese detail view, not initial grid. Prior synthetic performance baseline was 188 ms LCP / 0.0002 CLS / 53 ms max long task; not remeasured as a field result.
+- Technical gates are passed on the staging preview; PR #46 remains open for user review. No main merge or Production change. Machine-assisted translations are not independently human-reviewed.
