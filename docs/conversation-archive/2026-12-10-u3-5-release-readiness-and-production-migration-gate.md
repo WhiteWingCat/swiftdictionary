@@ -67,3 +67,52 @@ Migration effects reviewed:
 - Privacy/legal publication readiness remains deferred; the internal Privacy Notice is unpublished and has no legal clearance.
 - Next: obtain explicit owner authorization for the three Production migrations and for promotion of the 497 zh→en and 585 zh→ms Quiz rows; keep the 180 EducationTile additions pending. Apply only the approved Production changes before merging, then merge PR #42 and verify the Cloudflare Pages Production deployment only within the owner's release authorization.
 
+
+
+## Owner authorization and Production execution — 2026-12-10
+
+The owner explicitly approved the Production release sequence, including (1) all three U3.5 migrations, (2) promotion of the approved Chinese Quiz content, (3) keeping the 180 EducationTile additions pending, and (4) merging PR #42 after migrations. The owner specifically reiterated that Live Supabase migrations must precede the main merge, as required by MDR development rules.
+
+### Live Supabase migrations — APPLIED BEFORE MAIN MERGE
+
+Production project `pzymiesazmpyvnfvsbsc` received these migrations sequentially, each reporting success:
+
+| Migration | Live migration version |
+|---|---|
+| `u3_5_chinese_lessons_batch01` | `20261210093259` |
+| `u3_5_chinese_lessons_batch02` | `20261210093424` |
+| `u3_5_chinese_quiz_selected_translation_language` | `20261210093428` |
+
+Read-only post-application verification confirms:
+- Chinese permanent Lessons: **72 active** (24 Beginner / 24 Intermediate / 24 Advanced), up from 17. The two catalogue batches contributed 55 previously absent IDs.
+- Both private Chinese Quiz implementation functions exist with `SECURITY DEFINER`, empty `search_path`, no anon EXECUTE privilege and authenticated EXECUTE privilege.
+- No rollback was required.
+
+### Approved Quiz content promotion — APPLIED AND VERIFIED
+
+The committed authoring pack and database row inventory were reconciled before import. An earlier PR draft had overstated new zh→en rows as 497. The committed zh→en authoring JSON contains 585 questions total: 145 preserved baseline items and **440 new approved** questions. The zh→ms authoring JSON contains **585 new approved** questions. The correct promotion was therefore 440 zh→en + 585 zh→ms, not 497 + 585.
+
+The approved records were copied from isolated Staging into Live in bounded batches, preserving their question IDs, revisions, private options/answer keys, pinyin, explanations, approval timestamps and provenance fields. No baseline rows were overwritten. Post-import Production counts:
+- zh→en: **648 approved** question IDs/rows (208 existing approved baseline + 440 new).
+- zh→ms: **648 approved** question IDs/rows (63 existing legacy + 585 new).
+- The old zh→en retired revisions remain retired; the 88 older Staging draft revisions were not promoted.
+
+### Preserved EducationTile review boundary
+
+- Production EducationTile remains **2,160 approved questions**.
+- The 180 U3.5 EducationTile additions (60 per zh→en/ms/zh pair) remain Staging preview/pending-review and were not promoted.
+
+### Security and release-file updates
+
+- Production critical security advisor findings after migration: **none**.
+- Two pre-existing warnings remain: leaked-password protection is disabled; and the existing authenticated `public.confirm_my_age_eligibility()` SECURITY DEFINER function warning. Neither warning was introduced by U3.5; no Auth setting was changed.
+- Updated release-branch `README.md` and `data/release-notes.json` to report the actual Production migration/content state and the corrected 440/585 Quiz counts.
+- Updated PR #42 description with the completed Production migration and content-promotion evidence.
+
+### Current merge checkpoint
+
+- Release branch `release/u3.5-phase8-preview`, PR #42, current head after README/What's New updates: `144ac4afb28f23d9fedddf299282c93af71557d6`.
+- PR #42 still targets `main` and remains draft pending exact-head CI reconciliation after the release-note-only commits.
+- The 3034ea2 application head passed all active release-relevant checks (30/30 Related Words/Node, 33/33 Chinese Dictionary, 6/6 U2.7 filters, 23/23 Phase 7, 13/13 Games/EducationTile, 47/47 Flashcards/Recall, 22/22 English Dictionary/Collections, local authenticated Quiz/Auth/RPC, ACL/allowance and Pages/build-routing). The obsolete Workers Builds integration remains retired and is not a gate.
+- On the new 144ac4f head, Pages, build routing, general validation and Phase 5 content validation passed; the Chromium Games/Flashcards, Quiz DB/Auth-RPC, Chinese Dictionary, U2.7 filters, Phase 7, ACL and English Dictionary workflows were still running at the time of this archive update. Reconcile their exact-head conclusions before merge.
+- **No merge to `main` or Production Cloudflare Pages deployment has occurred yet.** The required Live Supabase migrations and Quiz content promotion are complete and verified first. Next: finish exact-head CI, mark PR #42 ready, squash-merge to `main`, then verify the merge-triggered Cloudflare Pages Production deployment and perform live smoke checks.
