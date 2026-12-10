@@ -1,3 +1,14 @@
+## 2026-12-10 — U3.6 Phase 0 English baseline audit checkpoint (LATEST)
+
+- Read-only Phase 0 inventory completed across English Dictionary/vocabulary, permanent Lessons, Daily Learning, Quiz, Flashcards/Recall, EducationTile, British/American representation, provenance/licensing and performance architecture. Detailed evidence: [U3.6 Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md).
+- Current application baseline verified as `main` `301997e3d8ee9efa7c27f57a975c6e68663d0035`. Production Supabase evidence was obtained through SELECT-only queries; no database writes or migrations occurred.
+- Counts reconciled: 1,316 English Dictionary headwords (810 baseline + 506 expansion); 20 permanent English Lessons (8/6/6), with Malay support translations listed for 17; Daily Learning catalogue 28 Topics / 25 Applications / 93 Discovery IDs / adaptive Revision; 388 approved English Quiz questions (63 en→en, 63 en→ms, 262 en→zh); 720 approved English EducationTile questions (240 per en→en/ms/zh pair); English Flashcards derive from Dictionary plus 25 curated phrase candidates, with 73 machine-assisted English→Malay support glosses.
+- No systematic British/American variant fields or dialect-labelled IPA exist in the inspected content contracts. Quiz pair/type distribution is uneven; English→English and English→Malay banks are fill-blank only.
+- High-priority Daily Discovery discrepancy: 39 explicit English runtime payload records vs 93 Production catalogue IDs and a 93-item schedule constant; `dailyContentFor(...)` is referenced but no definition was found in inspected loaded helpers. Static finding; browser confirmation Not Run. Do not treat 93 catalogue rows as proof of 93 complete payloads.
+- Source-size inventory and lazy-loading inspection recorded. Exact-current-main browser/performance benchmark remains Not Run. Current source files and content were not modified.
+- **Phase 0 remains OPEN** pending Daily Discovery reconciliation, Flashcard mode eligibility counts, exact-main browser/performance baseline, full variant-pair review and provenance review. No numeric content targets or Phase 1 implementation contract is approved.
+- No application branch, code, Staging, Production data, migration, preview, merge or deployment was created/performed for U3.6.
+
 ## 2026-12-10 — U3.6 scope clarification: British/American English and learning activities (LATEST)
 
 - Owner confirmed SwiftDictionary should support **both British English and American English**. Treat both as first-class variants, not mutually exclusive language courses or translation languages.
