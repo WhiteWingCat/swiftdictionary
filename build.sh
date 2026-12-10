@@ -103,22 +103,17 @@ try {
 } catch {}
 EOF
 
-# Internal operations (including staging-only SQL seeds) are never public Pages assets.
-rm -rf ops content/educationtile
-# Draft Quiz question packs include correct-answer keys and are authoring/CI
-# sources only. Never publish them in either production or Pages preview builds.
-rm -rf content/quiz
+# Every Cloudflare Pages artifact (preview and Production) is a public website.
+# Remove authoring packs, answer keys, staging operations, migrations, tests,
+# internal documentation and CI tooling before publishing any branch preview.
+# Local development is unaffected because this script exits above when CF_PAGES != 1.
+sed -i '/mock-testing[.]js/d' index.html
+rm -f mock-testing.js typing-qa-mode.js README.md build.sh playwright.config.js
+rm -f SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql
+rm -rf .github content docs scripts supabase tests ops
 
-# Production Pages output contains only runtime assets and public legal notices.
-# Keep development, authoring, test, migration and internal documentation sources
-# in Git, but do not publish them as part of the live website.
 if [[ "$branch" == "main" ]]; then
-  # The mock adapter is used by local/preview regression tests only.
-  # The preview loader is emitted from an inline document.write string,
-  # so match the source line directly instead of a literal script-tag pattern.
-  sed -i '/mock-testing[.]js/d' index.html
-  rm -f mock-testing.js typing-qa-mode.js README.md build.sh playwright.config.js
-  rm -f SUPABASE-MIGRATION-2.2.0.sql SUPABASE-MIGRATION-2.2.0-TESTING-ALLOWANCE.sql
-  rm -rf .github content docs scripts supabase tests
-  echo "Pruned development-only sources, draft content, tests and migrations from the production Pages artifact."
+  echo "Pruned development-only sources, draft content, tests and migrations from the Production Pages artifact."
+else
+  echo "Pruned development-only sources, draft content, tests and migrations from the staging preview artifact."
 fi
