@@ -66,3 +66,54 @@ test("page loading surface fully conceals the previous page while a feature is d
   await expect(page.locator("#quizPage")).toBeVisible();
   await expect.poll(()=>page.locator("main").evaluate(node=>node.inert)).toBe(false);
 });
+
+
+test("cold Dictionary load records synthetic browser performance and resource metrics",async({page})=>{
+  await page.setViewportSize({width:412,height:823});
+  await page.addInitScript(()=>{
+    window.__swiftPerf={lcp:0,cls:0,longTasks:[]};
+    try{
+      new PerformanceObserver(list=>{
+        for(const entry of list.getEntries())window.__swiftPerf.lcp=Math.max(window.__swiftPerf.lcp,entry.startTime||0);
+      }).observe({type:"largest-contentful-paint",buffered:true});
+    }catch(_){}
+    try{
+      new PerformanceObserver(list=>{
+        for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__swiftPerf.cls+=entry.value||0;
+      }).observe({type:"layout-shift",buffered:true});
+    }catch(_){}
+    try{
+      new PerformanceObserver(list=>{
+        for(const entry of list.getEntries())window.__swiftPerf.longTasks.push(entry.duration||0);
+      }).observe({type:"longtask",buffered:true});
+    }catch(_){}
+  });
+  await prepareMockApp(page);
+  await expect(page.locator("#search")).toBeEnabled({timeout:15000});
+  await page.waitForTimeout(1000);
+  const metrics=await page.evaluate(()=>{
+    const nav=performance.getEntriesByType("navigation")[0];
+    const resources=performance.getEntriesByType("resource");
+    return {
+      lcpMs:Math.round(window.__swiftPerf?.lcp||0),
+      cls:Number((window.__swiftPerf?.cls||0).toFixed(4)),
+      longTaskCount:window.__swiftPerf?.longTasks?.length||0,
+      maxLongTaskMs:Math.round(Math.max(0,...(window.__swiftPerf?.longTasks||[]))),
+      domElements:document.getElementsByTagName("*").length,
+      resourceCount:resources.length,
+      resourceEncodedBytes:resources.reduce((sum,item)=>sum+(item.encodedBodySize||0),0),
+      resourceTransferBytes:resources.reduce((sum,item)=>sum+(item.transferSize||0),0),
+      navigation:{
+        domContentLoadedMs:Math.round(nav?.domContentLoadedEventEnd||0),
+        loadEventMs:Math.round(nav?.loadEventEnd||0),
+        responseStartMs:Math.round(nav?.responseStart||0),
+        transferBytes:nav?.transferSize||0,
+        decodedBytes:nav?.decodedBodySize||0
+      },
+      heapBytes:performance.memory?.usedJSHeapSize||null
+    };
+  });
+  console.log("[U3.5 synthetic cold Dictionary performance]",JSON.stringify(metrics));
+  expect(metrics.domElements).toBeGreaterThan(0);
+  expect(metrics.resourceCount).toBeGreaterThan(0);
+});
