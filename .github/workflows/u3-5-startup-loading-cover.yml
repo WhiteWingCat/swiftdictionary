@@ -15,6 +15,9 @@ on:
       - release/u3.5-phase8-preview
     paths:
       - "index.html"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "data/chinese-dictionary-u3-5-related-lexicon.js"
+      - "tests/chinese-dictionary-u3-5.test.cjs"
       - "tests/browser/u3-5-chinese-dictionary.spec.js"
       - ".github/workflows/u3-5-startup-loading-cover.yml"
 

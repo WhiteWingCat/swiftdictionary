@@ -139,7 +139,7 @@
     if (relatedLexiconPromise) return relatedLexiconPromise;
     relatedLexiconPromise = new Promise(resolve => {
       const script = document.createElement("script");
-      script.src = "data/chinese-dictionary-u3-5-related-lexicon.js?v=3.5.0-r1";
+      script.src = "data/chinese-dictionary-u3-5-related-lexicon.js?v=3.5.0-r2";
       script.onload = () => resolve();
       script.onerror = () => resolve();
       document.head.appendChild(script);

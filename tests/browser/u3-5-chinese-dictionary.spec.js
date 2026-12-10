@@ -333,4 +333,38 @@ test("legacy Related Words are enriched with tone-marked pinyin and refresh en/z
   await page.locator("#translationSelect").selectOption("zh");
   await expect(row.locator(".chinese-enrichment-translation")).not.toBeEmpty();
   await expect(row.locator(".chinese-enrichment-pinyin")).toHaveText("bā yuè");
+  await expect(row).not.toContainText(/[♪♫♬]/u);
+  await expect(row).not.toContainText(/\bFiji\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i);
+  const relatedLexiconScript = await page.locator('script[src*="chinese-dictionary-u3-5-related-lexicon.js"]').getAttribute("src");
+  expect(relatedLexiconScript).toContain("v=3.5.0-r2");
+});
+
+
+test("all Chinese dictionary examples have complete pinyin coverage", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#search")).toBeVisible();
+  await page.waitForFunction(() => typeof window.SwiftDictionaryPinyin?.forText === "function");
+  const dataScripts = [
+    "/data/languages/chinese-dictionary.js",
+    "/data/chinese-characters.js",
+    "/data/chinese-dictionary-u3-5.js",
+    ...Array.from({ length: 8 }, (_, index) => "/data/chinese-dictionary-u3-5-tranche" + (index + 6) + ".js")
+  ];
+  for (const url of dataScripts) await page.addScriptTag({ url });
+  const audit = await page.evaluate(() => {
+    const entries = [
+      ...(window.SWIFT_CHINESE_WORDS || []),
+      ...(window.SWIFT_CHINESE_BASE_DICTIONARY || [])
+    ];
+    const examples = entries.flatMap(entry => [
+      ...(entry.examples || []),
+      ...(entry.senses || []).flatMap(sense => sense.examples || [])
+    ]).filter(sentence => /\p{Script=Han}/u.test(sentence));
+    return {
+      total: examples.length,
+      missing: examples.filter(sentence => !window.SwiftDictionaryPinyin.forText(sentence)).slice(0, 30)
+    };
+  });
+  expect(audit.total).toBeGreaterThan(0);
+  expect(audit.missing).toEqual([]);
 });

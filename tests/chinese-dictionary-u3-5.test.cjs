@@ -31,6 +31,15 @@ function loadChineseDetail() {
   return window;
 }
 
+test("About dialog attributes CC-CEDICT and FMLD data sources", () => {
+  const html = read("index.html");
+  assert.match(html, /CC-CEDICT contributors/);
+  assert.match(html, /Free Mandarin Learner's Dictionary \(FMLD\)/);
+  assert.match(html, /Creative Commons Attribution-ShareAlike 4\.0/);
+  assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+  assert.match(html, /Chinese and Malaysian Malay explanations are machine-assisted/);
+});
+
 test("U3.5 Phase 2 adds unique, sourced, owner-approved Chinese character records", () => {
   const window = loadChineseDetail();
   const additions = window.SWIFT_CHINESE_WORDS;
@@ -542,14 +551,95 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for " + row.word);
     assert.equal(row.contentStatus, "approved");
     assert.equal(row.reviewBasis, "ai_assisted_owner_approved_for_live_review");
-    assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
+    assert.ok(["cc-cedict-2026-11-20", "fmld-2026-05-17-de1a3c5"].includes(row.provenance?.sourceId), "unknown lexical source for " + row.word);
     assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
+    if (row.provenance?.sourceId === "fmld-2026-05-17-de1a3c5") {
+      assert.ok(["w", "m"].includes(row.provenance.sourceTag), "FMLD source tag missing for " + row.word);
+      assert.ok(row.provenance.sourceAttribution, "FMLD attribution missing for " + row.word);
+    }
     const hasAdjacentDuplicate = (value) => {
       const tokens = String(value || "").split(/[\s;；,，、]+/u).filter(Boolean);
       return tokens.some((token, index) => index > 0 && token.toLocaleLowerCase() === tokens[index - 1].toLocaleLowerCase());
     };
     assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
     assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\p{S}/u, "unexpected symbol artefact in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /[♪♫♬*]/u, "translation model artefact in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\bFiji\b|DENGAN\s*=|additional\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i, "known translation artefact in " + row.word);
+  }
+  assert.ok(lexicon.sourceNotices?.some(notice => notice.sourceId === "fmld-2026-05-17-de1a3c5" && notice.license === "CC BY-SA 4.0"), "FMLD source notice missing");
+  assert.ok(lexicon.audit.sourceCounts?.["fmld-2026-05-17-de1a3c5"] > 0, "FMLD fallback was not exercised");
+  assert.equal(Object.values(lexicon.audit.sourceCounts || {}).reduce((sum, count) => sum + count, 0), rows.length, "source counts must account for every generated record");
+  const contextualOverrides = {
+    "一套": ["一组相互配套的物品或一系列相关事物。", "satu set; satu kumpulan barangan yang sepadan."],
+    "上坡": ["沿着斜坡向上行走或行驶；也指向上的坡道。", "mendaki cerun; jalan yang menaik."],
+    "一元": ["数学中指只含一个变量的。", "berpemboleh ubah tunggal; univariat."],
+    "主人": ["拥有某物的人；也指接待客人的东道主。", "pemilik; tuan rumah."],
+    "乌龟": ["一种有坚硬甲壳的爬行动物。", "kura-kura."],
+    "博物馆": ["收藏、研究和展示文物或标本的机构。", "muzium."],
+    "厨师": ["以烹饪为职业的人。", "tukang masak; cef."],
+    "地图": ["显示地理位置、地形或路线的图。", "peta."],
+    "一个": ["用于数量表达，表示一个人或一件事物。", "satu; seorang; sebuah."],
+    "朋友": ["关系亲近、彼此友好的人。", "rakan; sahabat."],
+    "堆积": ["把许多东西一层层地放在一起。", "menimbun; longgokan."],
+    "书本": ["书籍；通常指书或读物。", "buku; bahan bacaan."],
+    "乖巧": ["形容人聪明懂事，行为温顺得体。", "bijak, patuh dan berkelakuan baik."],
+    "创新": ["提出新想法或采用新方法；创新。", "mencetuskan idea baharu; berinovasi."],
+    "另外": ["除此之外；也表示与其他事物分开。", "selain itu; tambahan pula; berasingan."],
+    "后面": ["物体或队伍的后方；也指时间上较后的部分。", "bahagian belakang; selepas itu; kemudian."],
+    "嘴唇": ["口部周围的柔软组织，上下各一片。", "bibir."],
+    "壮大": ["使力量、规模或队伍变得更强大。", "mengukuhkan; membesarkan; berkembang kuat."],
+    "多少": ["询问数量或程度；也可表示不确定的数量。", "berapa banyak; jumlah; agak."],
+    "嫌弃": ["因不喜欢或认为不好而表示厌恶或排斥。", "tidak menyukai; berasa jijik; memandang rendah."],
+    "延期": ["把原定的时间向后推迟。", "menangguhkan; melanjutkan tempoh."],
+    "着急": ["因担心或时间紧迫而感到焦虑。", "bimbang; cemas; tergesa-gesa."],
+    "精彩": ["表现出色，令人赞赏或感到兴奋。", "hebat; menarik; mengagumkan."],
+    "纠缠": ["互相缠绕；也指不断打扰或纠缠某人。", "berbelit; mengganggu berulang kali."],
+    "老人": ["年纪较大的人；老年人。", "orang tua; warga emas."],
+    "补充": ["增加所缺少的部分，使内容或数量更完整。", "menambah; melengkapkan; mengisi semula."],
+    "衬托": ["通过对比或陪衬，使主体更加突出。", "menonjolkan; menjadi latar atau unsur perbandingan."],
+    "解渴": ["消除口渴的感觉。", "menghilangkan dahaga."],
+    "连续": ["一个接一个，中间没有间断。", "berterusan; berturut-turut."],
+    "锋利": ["刀刃尖锐，容易切割；也形容言辞敏锐。", "tajam; runcing; bernas."],
+    "鞭打": ["用鞭子抽打。", "mencambuk; merotan."]
+  };
+  assert.equal(lexicon.records["一套"].pinyin, "yī tào", "contextual pinyin missing for 一套");
+  assert.equal(lexicon.records["一套"].provenance.sourceId, "fmld-2026-05-17-de1a3c5", "一套 should retain FMLD source provenance");
+  assert.equal(lexicon.records["一套"].translations.en, "suit; a set", "一套 should retain the pinned FMLD English gloss");
+  for (const [word, translations] of Object.entries(contextualOverrides)) {
+    assert.ok(lexicon.records[word], "contextual record missing for " + word);
+    assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
+    assert.equal(lexicon.records[word].provenance.contextualOverride, true, "override provenance missing for " + word);
+  }
+  const englishOverrides = {
+    "一个": "one; a/an; a single person or thing",
+    "朋友": "friend; companion",
+    "书本": "book; books; printed material",
+    "堆积": "to pile up; to heap; accumulation",
+    "乌龟": "tortoise; turtle",
+    "乖巧": "clever; well-behaved; obedient; endearing",
+    "创新": "to innovate; innovation; to introduce new ideas",
+    "另外": "in addition; besides; separate; another",
+    "后面": "behind; at the back; later; afterwards",
+    "嘴唇": "lip; lips",
+    "壮大": "to strengthen; to build up; to grow stronger",
+    "多少": "how many; how much; amount; somewhat",
+    "嫌弃": "to dislike; to despise; to find objectionable",
+    "延期": "to delay; to extend; to postpone; to defer",
+    "着急": "to worry; to feel anxious; to be in a hurry",
+    "精彩": "wonderful; marvelous; brilliant; splendid",
+    "纠缠": "to entangle; to pester; to bother repeatedly",
+    "老人": "elderly person; older people; old man or woman",
+    "补充": "to supplement; to replenish; to add",
+    "衬托": "to highlight; to set off; to serve as a backdrop",
+    "解渴": "to quench thirst; to relieve thirst",
+    "连续": "continuous; in a row; serial; consecutive",
+    "锋利": "sharp; keen; incisive; to the point",
+    "鞭打": "to whip; to lash; to flog; to thrash"
+  };
+  for (const [word, meaning] of Object.entries(englishOverrides)) {
+    assert.ok(lexicon.records[word], "English override record missing for " + word);
+    assert.equal(lexicon.records[word].translations.en, meaning, "English sense override missing for " + word);
   }
 });
 

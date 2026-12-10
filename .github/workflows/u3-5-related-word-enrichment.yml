@@ -1,65 +1,55 @@
-name: U3.5 Related Words enrichment
+name: U3.5 Related Words artifact validation
+# Keep the PR gate deterministic and fast: validate the committed lexicon.
+# Full Argos model regeneration is a separate offline maintenance task.
 on:
   push:
-    branches: [fix/u3.5-related-word-completeness]
+    branches: [fix/u3.5-related-word-completeness, fix/u3.5-related-translation-artifacts]
     paths:
-      - "scripts/dictionary/generate-related-word-lexicon.py"
+      - "data/chinese-dictionary-u3-5-related-lexicon.js"
       - "tests/chinese-dictionary-u3-5.test.cjs"
       - ".github/workflows/u3-5-related-word-enrichment.yml"
   pull_request:
-    branches: [main]
+    branches: [release/u3.5-phase8-preview, main]
     paths:
-      - "scripts/dictionary/generate-related-word-lexicon.py"
       - "data/chinese-dictionary-u3-5-related-lexicon.js"
       - "js/languages/chinese-dictionary-detail.js"
       - "tests/chinese-dictionary-u3-5.test.cjs"
+      - ".github/workflows/u3-5-related-word-enrichment.yml"
 permissions:
-  contents: write
-concurrency:
-  group: related-words-${{ github.ref }}
-  cancel-in-progress: true
+  contents: read
 jobs:
-  generate:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.11"
-      - run: python -m pip install argostranslate==1.9.6
-      - name: Download pinned CC-CEDICT snapshot
-        run: |
-          mkdir -p tmp
-          curl --fail --location --retry 3 https://api.github.com/repos/rhcarvalho/cedict/git/blobs/f78ede59be528797ba1ff6aa625f0b0ba77befae --output tmp/cedict-blob.json
-          test "$(jq -r .sha tmp/cedict-blob.json)" = "f78ede59be528797ba1ff6aa625f0b0ba77befae"
-          jq -r .content tmp/cedict-blob.json | base64 --decode > tmp/cedict.txt
-          grep -q "CC-CEDICT" tmp/cedict.txt
-      - name: Generate exact-match pinyin and translations
-        env:
-          CC_CEDICT_PATH: tmp/cedict.txt
-        run: python scripts/dictionary/generate-related-word-lexicon.py
-      - name: Validate generated lexicon
+      - name: Validate generated lexicon syntax and provenance
         run: |
           node --check data/chinese-dictionary-u3-5-related-lexicon.js
           node - <<'NODE'
           const fs=require('fs'),vm=require('vm'),ctx={window:{}};
           vm.runInNewContext(fs.readFileSync('data/chinese-dictionary-u3-5-related-lexicon.js','utf8'),ctx);
           const p=ctx.window.SWIFT_CHINESE_RELATED_LEXICON_U35,rows=Object.values(p.records);
-          if(rows.length<2000)throw new Error('coverage below floor');
-          for(const r of rows){if(!r.pinyin||!r.translations.en||!r.translations.zh||!r.translations.ms)throw new Error('incomplete '+r.word);const han=(r.translations.zh.match(/[\u3400-\u9fff]/gu)||[]).length,latin=(r.translations.zh.match(/[A-Za-z]/g)||[]).length;if(han<1||latin>0)throw new Error('weak Chinese explanation '+r.word);if(/[\u3400-\u9fff]/u.test(r.translations.ms))throw new Error('Han in Malay '+r.word);if(r.provenance.sourceId!=='cc-cedict-2026-11-20')throw new Error('source provenance missing');}
-          console.log({enriched:rows.length,skipped:p.audit.skipped.length,bytes:Buffer.byteLength(fs.readFileSync('data/chinese-dictionary-u3-5-related-lexicon.js','utf8'))});
+          if(rows.length<2000)throw new Error('coverage below floor: '+rows.length);
+          const allowed=new Set(['cc-cedict-2026-11-20','fmld-2026-05-17-de1a3c5']);
+          for(const r of rows){
+            if(!r.word||!r.pinyin||!r.translations?.en||!r.translations?.zh||!r.translations?.ms)throw new Error('incomplete '+r.word);
+            const han=(r.translations.zh.match(/[\u3400-\u9fff]/gu)||[]).length;
+            const latin=(r.translations.zh.match(/[A-Za-z]/g)||[]).length;
+            if(han<1||latin>0)throw new Error('weak Chinese explanation '+r.word);
+            if(/[\u3400-\u9fff]/u.test(r.translations.ms))throw new Error('Han in Malay '+r.word);
+            if(!allowed.has(r.provenance?.sourceId))throw new Error('source provenance missing '+r.word);
+            if(r.provenance.licence!=='CC BY-SA 4.0')throw new Error('licence missing '+r.word);
+            if(/[♪♫♬*]/u.test(r.translations.zh+r.translations.ms))throw new Error('translation artefact '+r.word);
+          }
+          const notices=p.sourceNotices||[],counts=p.audit.sourceCounts||{};
+          if(!notices.some(x=>x.sourceId==='fmld-2026-05-17-de1a3c5'&&x.license==='CC BY-SA 4.0'))throw new Error('FMLD attribution notice missing');
+          if(!(counts['fmld-2026-05-17-de1a3c5']>0))throw new Error('FMLD fallback was not exercised');
+          if(Object.values(counts).reduce((a,b)=>a+b,0)!==rows.length)throw new Error('source counts do not match records');
+          console.log({enriched:rows.length,skipped:p.audit.skipped.length,sourceCounts:counts,bytes:Buffer.byteLength(fs.readFileSync('data/chinese-dictionary-u3-5-related-lexicon.js','utf8'))});
           NODE
-          node --test tests/chinese-dictionary-u3-5.test.cjs
-      - name: Commit generated lexicon
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/chinese-dictionary-u3-5-related-lexicon.js
-          git diff --cached --quiet || (git commit -m "content(chinese-dictionary): enrich related words" && git push origin HEAD:$GITHUB_REF)
+      - name: Run Chinese Dictionary data regressions
+        run: node --test tests/chinese-dictionary-u3-5.test.cjs
