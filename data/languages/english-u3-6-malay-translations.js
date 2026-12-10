@@ -2991,7 +2991,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.account.sense.1",
-        "definitionMs": "Rekod atau aturan yang berkaitan dengan seseorang、organisasi atau perkhidmatan dalam talian.",
+        "definitionMs": "Rekod atau aturan yang berkaitan dengan seseorang, organisasi atau perkhidmatan dalam talian.",
         "examplesMs": [
           "Anda memerlukan akaun untuk menyimpan kemajuan anda.",
           "Dia menyemak akaun banknya dalam talian."
@@ -3048,7 +3048,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.notification.sense.1",
-        "definitionMs": "Mesej atau amaran yang memaklumkan seseorang tentang peristiwa、kemas kini atau tindakan.",
+        "definitionMs": "Mesej atau amaran yang memaklumkan seseorang tentang peristiwa, kemas kini atau tindakan.",
         "examplesMs": [
           "Saya mematikan pemberitahuan semasa mesyuarat.",
           "Aplikasi itu menghantar notifikasi tentang kemas kini baharu."
@@ -3067,7 +3067,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.security.sense.1",
-        "definitionMs": "Perlindungan daripada bahaya、jenayah atau akses tanpa kebenaran; atau langkah yang digunakan untuk menyediakannya.",
+        "definitionMs": "Perlindungan daripada bahaya, jenayah atau akses tanpa kebenaran; atau langkah yang digunakan untuk menyediakannya.",
         "examplesMs": [
           "Laman web itu menggunakan pemeriksaan keselamatan untuk melindungi akaun.",
           "Pengawal keselamatan bangunan memeriksa pas pelawat."
@@ -3105,7 +3105,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.payment.sense.1",
-        "definitionMs": "Wang yang diberikan sebagai商品、perkhidmatan atau kerja; atau tindakan membayar.",
+        "definitionMs": "Wang yang diberikan untuk barangan, perkhidmatan atau kerja; atau tindakan membayar.",
         "examplesMs": [
           "Bayaran perlu dibuat sebelum akhir bulan.",
           "Kami menerima pembayaran anda semalam."
@@ -3181,7 +3181,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.resume.sense.1",
-        "definitionMs": "Dokumen yang merumuskan pendidikan、pengalaman kerja dan kemahiran seseorang untuk memohon pekerjaan.",
+        "definitionMs": "Dokumen yang merumuskan pendidikan, pengalaman kerja dan kemahiran seseorang untuk memohon pekerjaan.",
         "examplesMs": [
           "Dia mengemas kini resumenya sebelum memohon jawatan itu.",
           "Majikan meminta resume dan maklumat pemberi rujukan."
