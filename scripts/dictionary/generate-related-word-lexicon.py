@@ -9,10 +9,10 @@ FILES=[ROOT/"data/languages/chinese-dictionary.js",ROOT/"data/chinese-characters
 SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
-    x=re.sub(r"\\bCL\\s*:\\s*[^;]*","",str(x or ""),flags=re.I)
-    x=re.sub(r"\\[[^\\]]*\\]","",x)
-    x=re.sub(r"^\\s*\\((?:math|pron|med|physics|chem|biol|ling)\\.\\)\\s*","",x,flags=re.I)
-    x=re.sub(r"\\s+"," ",x)
+    x=re.sub(r"\bCL\s*:\s*[^;]*","",str(x or ""),flags=re.I)
+    x=re.sub(r"\[[^\]]*\]","",x)
+    x=re.sub(r"^\s*\((?:math|pron|med|physics|chem|biol|ling)\.\)\s*","",x,flags=re.I)
+    x=re.sub(r"\s+"," ",x)
     return x.strip(" ;")
 def clean_translation(x):
     parts=[]
