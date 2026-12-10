@@ -1,3 +1,14 @@
+## 2026-12-10 — U3.5 closed; U3.6 English Expansion planning opened (LATEST)
+
+- **U3.5 status: COMPLETE / RELEASED.** PR #42 merged to `main` as `5f62f10e7d2f10e5211d9cf5128f520c2e0b108f`; README-only release status commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`. Both Cloudflare Pages Production deployments passed.
+- The three required Live Supabase migrations were applied and verified before merge: Chinese Lessons batch 01 `20261210093259`, batch 02 `20261210093424`, and selected-translation Quiz RPC `20261210093428`. Production has 72 active Chinese Lessons and 648 approved questions for each zh→en and zh→ms pair.
+- Production content closeout: 1,710 Chinese Dictionary characters; 2,116 complete Related Words records, 3,119/3,506 legacy rows resolved (89.0%) and 387 unresolved/ambiguous rows hidden; 1,676/1,676 examples have complete pinyin or safe suppression; 1,483 Chinese Flashcards; 2,160 approved Production EducationTile questions. The 180 additional EducationTile questions remain pending in Staging.
+- Release evidence and residual limitations are recorded in [U3.5 release readiness and Production migration gate](conversation-archive/2026-12-10-u3-5-release-readiness-and-production-migration-gate.md). Direct live HTTP/browser smoke was Not Run / environment blocked; do not represent it as passed. Human linguistic review, unresolved lexical rows, Argos regeneration/provenance limits and unpublished Privacy Notice remain explicit follow-ups, not grounds to misstate the release status.
+- **U3.6 English Expansion planning is OPEN.** Owner-approved high-level scope: English dictionary content, vocabulary, lessons, learning materials, exercises and content quality. Detailed targets, curriculum, language pairs and exact feature deliverables remain unapproved.
+- Read-only preliminary inventory: archived U2.9 baseline audit records 810 unique headwords; seven expansion source batches total 506 records; candidate inventory records 154 remaining candidates; an English Lessons expansion source exists. These are source/audit figures, not verified current live/searchable totals. Current Lessons, Daily Learning, Quiz, Flashcards, EducationTile, translation-pair and Production counts still require reconciliation.
+- Created [U3.6 development plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md). Phase 0 is initiated as a read-only baseline/feasibility audit. No application branch, content import, database write/migration, Staging preview, main merge or Production deployment was created/performed for U3.6.
+- Recovery point: docs branch `docs/master-development-record`; U3.6 plan `docs/UPDATE-3.6.0-DEVELOPMENT-PLAN.md`; archive `conversation-archive/2026-12-10-u3-5-closeout-u3-6-english-planning.md`.
+
 # SwiftDictionary — Master Development Record
 
 > Durable project handover and source-of-truth summary for future development conversations.
