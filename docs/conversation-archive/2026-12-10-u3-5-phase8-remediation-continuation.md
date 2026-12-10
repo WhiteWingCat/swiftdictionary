@@ -90,3 +90,10 @@ A diff review found that draft PR #45 was based on a stale feature branch. Its `
 
 
 Residual data limitation: 387/3,506 legacy rows remain unresolved (11.0%). The 364 skipped unique terms are primarily absent from the exact-match CC-CEDICT snapshot (208) or fail translation/quality validation (153); three fail exact/ambiguous pinyin checks. The UI resolver omits them rather than returning missing or guessed pinyin/translations. Full coverage requires a second compatible licensed Chinese source and/or human review.
+
+
+## Final translation-quality audit follow-up
+
+Manual inspection of PR #46's generated lexicon found several semantic problems missed by the initial automated tests: `一个` used a less relevant first gloss, `朋友` had singular/plural drift, `书本` carried an awkward editorial parenthetical, `堆积` had poor Malay phrasing, and `乌龟` included an unrelated English sense. Draft PR #48 builds on the PR #46 candidate and adds same-reading gloss aggregation, complete existing dictionary translation reuse for exact headwords, parenthetical cleanup, additional contextual en/zh/ms overrides, and symbol/formatting artefact checks. PR #47 was closed as redundant.
+
+PR #48's fresh generator and regression workflows remain pending. The PR #46 baseline was 2,116 records, 3,119/3,506 resolved legacy rows (89.0%), 29/29 Node tests and 17/17 Chromium tests. The 387 unresolved rows remain intentionally hidden until another compatible licensed source or human review is available. Preliminary Pages preview at commit `766890f`: https://2d5c95f9.swiftdictionary.pages.dev; it predates the final regenerated lexicon. No main or Production changes.
