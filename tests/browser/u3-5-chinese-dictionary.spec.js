@@ -333,4 +333,8 @@ test("legacy Related Words are enriched with tone-marked pinyin and refresh en/z
   await page.locator("#translationSelect").selectOption("zh");
   await expect(row.locator(".chinese-enrichment-translation")).not.toBeEmpty();
   await expect(row.locator(".chinese-enrichment-pinyin")).toHaveText("bā yuè");
+  await expect(row).not.toContainText(/[♪♫♬]/u);
+  await expect(row).not.toContainText(/\\bFiji\\b|DENGAN\\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i);
+  const relatedLexiconScript = await page.locator('script[src*="chinese-dictionary-u3-5-related-lexicon.js"]').getAttribute("src");
+  expect(relatedLexiconScript).toContain("v=3.5.0-r2");
 });
