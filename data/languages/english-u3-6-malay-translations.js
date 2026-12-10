@@ -2630,7 +2630,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.sculpture.sense.1",
-        "definitionMs": "Karya seni yang dihasilkan dengan membentuk bahan seperti batu、kayu、logam atau tanah liat.",
+        "definitionMs": "Karya seni yang dihasilkan dengan membentuk bahan seperti batu, kayu, logam atau tanah liat.",
         "examplesMs": [
           "Taman itu mempunyai arca logam yang besar.",
           "Dia mempelajari seni arca di sekolah seni."
@@ -2668,7 +2668,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.tribe.sense.1",
-        "definitionMs": "Kumpulan masyarakat yang mempunyai pertalian keturunan、budaya、bahasa atau tradisi yang sama.",
+        "definitionMs": "Kumpulan masyarakat yang mempunyai pertalian keturunan, budaya, bahasa atau tradisi yang sama.",
         "examplesMs": [
           "Buku itu menerangkan sejarah suku tempatan.",
           "Suku itu mengekalkan muzik tradisional mereka."
@@ -2782,7 +2782,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.volcano.sense.1",
-        "definitionMs": "Gunung atau bukaan pada permukaan Bumi yang mengeluarkan lava、abu dan gas.",
+        "definitionMs": "Gunung atau bukaan pada permukaan Bumi yang mengeluarkan lava, abu dan gas.",
         "examplesMs": [
           "Gunung berapi itu meletus selepas beberapa tahun tidak aktif.",
           "Para saintis memantau gunung berapi itu untuk mengesan tanda-tanda aktiviti."
@@ -2801,7 +2801,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.water.sense.1",
-        "definitionMs": "Cecair jernih yang penting untuk kehidupan dan membentuk sungai、tasik serta lautan.",
+        "definitionMs": "Cecair jernih yang penting untuk kehidupan dan membentuk sungai, tasik serta lautan.",
         "examplesMs": [
           "Tumbuhan memerlukan air untuk tumbuh.",
           "Sila minum air yang mencukupi sepanjang hari."
