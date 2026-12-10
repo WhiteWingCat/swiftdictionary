@@ -545,7 +545,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
     assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
     const hasAdjacentDuplicate = (value) => {
-      const tokens = String(value || "").split(/[\\s;；,，、]+/u).filter(Boolean);
+      const tokens = String(value || "").split(/[\s;；,，、]+/u).filter(Boolean);
       return tokens.some((token, index) => index > 0 && token.toLocaleLowerCase() === tokens[index - 1].toLocaleLowerCase());
     };
     assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
