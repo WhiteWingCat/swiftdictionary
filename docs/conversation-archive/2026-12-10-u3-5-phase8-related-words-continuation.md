@@ -11,6 +11,14 @@ The owner requested completion of remaining U3.5 Phase 8 work before preparing f
 - Application branch: `fix/u3.5-related-translation-artifacts`; open [PR #46](https://github.com/WhiteWingCat/swiftdictionary/pull/46) targets `release/u3.5-phase8-preview`. Current branch head: `a8a982e8f307a67d068cbfa2ecf52ba7984d8007`.
 - Commits: `45865a3` generator override/diagnostic; `0123471` override tests; `a8a982e` CI ordering correction.
 
+## Further generation acceleration and current preview (2026-12-10)
+
+- Generator now batches unique primary CC-CEDICT glosses through Argos/CTranslate2 in groups of 32, instead of issuing one model inference per gloss. It defers FMLD fallback translation until a term actually needs fallback, and bypasses MT for curated contextual overrides. Progress is emitted every ten batches. Latest generator optimization commit: `a11ecac`.
+- Workflow dependency installation now prefers binary wheels and bounds network retries; Python syntax preflight remains before dependency installation.
+- Fresh generation run [#48501952310](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501952310) is running the generator step at checkpoint; validation and generated-file commit are pending.
+- Latest Pages preview for application commit `a11ecac` deployed successfully: https://a256b575.swiftdictionary.pages.dev. It still contains the pre-regeneration lexicon; wait for the generated-data commit and next Pages deployment before declaring staging complete.
+- Browser regression for the prior application revision [#48501329084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501329084) passed **17/17**. The latest generator-only changes do not modify browser-facing code.
+
 ## Optimized generation and refreshed browser verification (2026-12-10)
 
 - Added generator performance changes on application branch: retain at most two useful glosses per term, skip Argos MT for contextual overrides that already have complete en/zh/ms values, and print progress every 100 terms. Commit `dbd1827`.
