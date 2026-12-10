@@ -145,7 +145,7 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 
 - The baseline Dictionary file says its records were preserved from U2.9.1; expansion batches are labelled original SwiftDictionary content. The dictionary records themselves do not include per-record source, licence, reviewer or provenance fields.
 - The English Dictionary and English expansion do not identify an external corpus or third-party dictionary licence in the inspected English data files. The general third-party notice file does not list an English dictionary corpus.
-- The legacy Daily Discovery backlog includes references/URLs to Cambridge Dictionary grammar pages. It is not part of the 39-record `dailyDiscoveryVocabulary` array and should not be reactivated or republished without a source/use/licensing review.
+- The legacy Daily Discovery backlog includes references/URLs to Cambridge Dictionary grammar pages. It is not part of the active 93-record `dailyDiscoveryVocabulary` array and should not be reactivated or republished without a source/use/licensing review.
 - The Quiz README says bilingual accuracy review remains required for the authoring pack. Production approval flags and EducationTile review statuses are workflow states; they do not independently certify native-speaker accuracy.
 - AI-assisted content and translations still require clearly recorded editorial review. No independent linguistic or legal certification is claimed.
 - Malaysia PDPA, international privacy/cross-border processing, age obligations and content licensing remain mandatory planning checks. Phase 0 introduced no new personal-data collection or processing.
@@ -154,7 +154,7 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 
 | Priority | Area | Finding | Phase 0 disposition |
 |---|---|---|---|
-| High | Daily Discovery | 39 explicit English payload records vs 93 catalogue/schedule expectation; unresolved `dailyContentFor` helper reference | Focused runtime/source reconciliation required |
+| Medium | Daily Discovery | Source/catalogue count reconciles to 93 (12 core + 81 additional); browser behaviour and quality remain unverified | Exact-main runtime and quality checks required |
 | High | British/American model | No explicit variant metadata or dialect-labelled IPA across Dictionary/Lessons/Quiz/Games | Define data contract and answer fairness in Phase 1 |
 | High | Quiz | en→en and en→ms have only fill-blank questions; en→zh carries most question variety | Propose balanced per-pair targets in Phase 1 |
 | High | Flashcards | Only 73 machine-assisted English→Malay support glosses; mode eligibility not fully audited | Audit mode counts and editorial status |
@@ -175,7 +175,7 @@ A focused exact-main performance run is still needed before Phase 0 can close. D
 | Production Quiz counts | **Passed** | Read-only grouped query of private English question bank |
 | Production EducationTile counts | **Passed** | Read-only grouped query of private English question bank |
 | Production Daily catalogue counts | **Passed** | Read-only grouped query of private content catalogue |
-| Daily Discovery runtime behaviour | **Not Run** | Static discrepancy found; no browser execution |
+| Daily Discovery runtime behaviour | **Not Run** | Source/catalogue reconciliation passed; no browser execution |
 | UK/US answer fairness | **Not Run** | No systematic variant data contract exists |
 | Exact-main browser regression | **Not Run** | Phase 0 remained source/data audit only |
 | Exact-main performance benchmark | **Not Run** | Source sizes recorded; no exact-head browser metrics |
