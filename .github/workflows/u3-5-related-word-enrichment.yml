@@ -37,10 +37,10 @@ jobs:
           const allowed=new Set(['cc-cedict-2026-11-20','fmld-2026-05-17-de1a3c5']);
           for(const r of rows){
             if(!r.word||!r.pinyin||!r.translations?.en||!r.translations?.zh||!r.translations?.ms)throw new Error('incomplete '+r.word);
-            const han=(r.translations.zh.match(/[\\u3400-\\u9fff]/gu)||[]).length;
+            const han=(r.translations.zh.match(/[\u3400-\u9fff]/gu)||[]).length;
             const latin=(r.translations.zh.match(/[A-Za-z]/g)||[]).length;
             if(han<1||latin>0)throw new Error('weak Chinese explanation '+r.word);
-            if(/[\\u3400-\\u9fff]/u.test(r.translations.ms))throw new Error('Han in Malay '+r.word);
+            if(/[\u3400-\u9fff]/u.test(r.translations.ms))throw new Error('Han in Malay '+r.word);
             if(!allowed.has(r.provenance?.sourceId))throw new Error('source provenance missing '+r.word);
             if(r.provenance.licence!=='CC BY-SA 4.0')throw new Error('licence missing '+r.word);
           }
