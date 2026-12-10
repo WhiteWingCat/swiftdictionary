@@ -1,7 +1,7 @@
 # U3.6 Phase 1 — English Expansion requirements and content contract
 
 **Date:** 2026-12-10  
-**Status:** Phase 1 proposal complete; awaiting explicit owner approval  
+**Status:** Phase 1 approved by owner on 2026-12-10; Phase 2 implementation authorized  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** `main` at `301997e3d8ee9efa7c27f57a975c6e68663d0035`  
 **Scope:** English Dictionary, British/American variety support, permanent Lessons, Daily Learning, Quiz, Flashcards/Recall, EducationTile, translation coverage, provenance, performance and acceptance requirements.
@@ -235,9 +235,9 @@ AI-assisted material may be clearly identified as AI-assisted and approved for l
 - [ ] Focused and cross-feature regression passes; browser/performance results are reported honestly.
 - [ ] Staging review and release/migration gates are separately approved.
 
-## 12. Owner decisions requested
+## 12. Owner decisions — approved on 2026-12-10
 
-Please review and explicitly approve or revise these proposed decisions before Phase 2:
+The owner explicitly approved the following proposal and authorized Phase 2:
 
 1. English variety selector: Both (default), British English, American English.
 2. Dictionary translation completeness: Chinese and Malay translations for every new sense and both example sentences, plus completion of retained records with missing Malay support.
@@ -250,4 +250,4 @@ Please review and explicitly approve or revise these proposed decisions before P
 
 ## 13. Phase 1 disposition
 
-**Phase 1 proposal: COMPLETE / AWAITING OWNER APPROVAL.** The requirements, curriculum outline, data/translation contracts, UK/US model recommendation, content targets, provenance policy, performance safeguards, Quiz/Games recommendations and acceptance checklist are documented. No implementation or content generation has begun. Phase 2 remains blocked on explicit approval of the proposal above.
+**Phase 1 proposal: COMPLETE / APPROVED.** The owner approved the requirements, curriculum outline, data/translation contracts, UK/US model recommendation, content targets, provenance policy, performance safeguards, Quiz/Games recommendations and acceptance checklist on 2026-12-10. Phase 2 is authorized and in progress.
