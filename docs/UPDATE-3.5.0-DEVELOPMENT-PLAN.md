@@ -356,3 +356,14 @@ The owner approved the U3.5 plan and Phases 1–7 are complete. AI-assisted ling
 - **Phase 4 Malay support remains IN PROGRESS:** the 72-item pack does not yet mirror all 585 zh-en questions into Malay. The 55 new Chinese Lessons' embedded practice-question prompts/options also remain untranslated to Malay. Do not start Phase 5 until these content gaps and the release gates are addressed.
 - The Phase 2 Dictionary and all 72 Chinese lesson-body topic/title/summary/explanation translations do include Malaysian Malay. Embedded practice-question translation is a distinct outstanding Lessons gap.
 - Detailed session archive: [U3.5 Phase 4B Chinese-course Malay Quiz support](conversation-archive/2026-12-09-u3-5-phase4b-chinese-quiz-malay-support.md).
+
+
+## 2026-12-10 — Phase 8 remediation continuation checkpoint
+
+The owner requested completion of the remaining Phase 8 work before preparing a `main` merge. The initial loading flash is now fixed and verified: first-route loading cover is immediate, later navigation retains the 120 ms debounce, and focused Chromium tests passed 16/16 (workflow #48477055239). PR #43 was squash-merged into `release/u3.5-phase8-preview`; this is staging-only.
+
+Related Words enrichment remains in progress on `fix/u3.5-related-word-completeness`. The generator now caches per-gloss Argos translations across terms, retains valid gloss pairs and normalizes obvious adjacent duplicate phrases. Automated acceptance requires at least 2,000 generated records, no incomplete pinyin/en/zh/ms fields, valid scripts, no adjacent duplicate phrases, and full-catalogue coverage of at least 3,000/3,506 legacy rows and 85%. Previous run #19 produced 1,751 records and failed; run #24 (#48475907631) was still generating at this checkpoint and must be reconciled with the latest branch head before any PR. Do not lower acceptance thresholds to force a green run.
+
+Cache invalidation was advanced for the modified Chinese detail renderer and content loader (`p7` / `p2` respectively); HTML build revision is `u3.5-dictionary-p2`. The current HTML source is 429,493 UTF-8 bytes (419.4 KiB), with 269,216 inline JavaScript bytes and 102,427 inline CSS bytes. Prior synthetic browser metrics are historical lab results, not current real-user measurements.
+
+Next gates: finish and inspect the generated lexicon; run Node and focused Chromium tests; integrate only the verified changes into `release/u3.5-phase8-preview`; verify the Pages preview; then prepare (but do not execute) the `main` merge pending explicit owner approval. No Production Supabase changes, migration, main merge or Production deployment are authorized.
