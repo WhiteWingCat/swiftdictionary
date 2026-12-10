@@ -2,7 +2,7 @@
 
 ## 2026-12-10
 
-- [U3.5 release readiness and Production migration gate (2026-12-10)](2026-12-10-u3-5-release-readiness-and-production-migration-gate.md) — records PR #46 consolidation, owner authorization, all three Live Supabase migrations applied before merge, 72 active Chinese Lessons, promotion of 440 zh→en and 585 zh→ms Quiz questions, the 180 pending EducationTile boundary, PR #42 squash-merge, Cloudflare Pages Production success, and the blocked direct HTTP smoke-check limitation.
+- [U3.5 release readiness and Production migration gate (2026-12-10)](2026-12-10-u3-5-release-readiness-and-production-migration-gate.md) — records PR #46 consolidation, owner authorization, all three Live Supabase migrations applied before merge, 72 active Chinese Lessons, promotion of 440 zh→en and 585 zh→ms Quiz questions, the 180 pending EducationTile boundary, PR #42 squash-merge, both successful Cloudflare Pages Production deployments, and the blocked direct HTTP smoke-check limitation.
 
 
 - [U3.5 Phase 8 Related Words enrichment and Chinese example pinyin follow-up](2026-12-10-u3-5-phase8-related-words-continuation.md) — records the 2,116-record validated lexicon, 3,119/3,506 coverage, Pages preview, and final example-pinyin remediation (1,676/1,676 covered; 18/18 Chromium tests passed).
