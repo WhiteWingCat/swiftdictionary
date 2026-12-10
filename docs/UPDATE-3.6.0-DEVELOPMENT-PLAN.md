@@ -1,7 +1,7 @@
 # U3.6 — English Expansion Development Plan
 
 **Planning opened:** 2026-12-10  
-**Status:** Phase 0 — baseline and feasibility audit initiated  
+**Status:** Phase 0 — baseline and feasibility audit initiated; owner-approved scope includes British and American English plus Daily Learning, Quiz and Games expansion  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
@@ -18,7 +18,7 @@ The owner has approved the sequence:
 
 U3.6's approved high-level purpose is to expand English dictionary content, vocabulary, lessons, learning materials, exercises and overall content quality.
 
-The high-level direction is approved; detailed content targets, curriculum structure, language-pair coverage, exact feature deliverables and phase acceptance criteria are **not yet approved**. Do not infer them from the roadmap or invent volume targets.
+The high-level direction and inclusion of both English variants plus Daily Learning, Quiz and Games expansion are approved. Detailed content targets, curriculum structure, variant-selection/presentation details, language-pair coverage, exact feature deliverables and phase acceptance criteria are **not yet approved**. Do not infer them from the roadmap or invent volume targets.
 
 ## 2. Planning principles and hard constraints
 
@@ -36,7 +36,29 @@ Apply MDR Section 2 in full. In particular:
 - Use one focused temporary application branch from current `main` per active task. Keep documentation and archives on this docs branch only.
 - Use risk-based regression. Report exact test scope and distinguish Passed, Failed, Blocked, Not Applicable and Not Run.
 
-## 3. Existing English content — preliminary read-only inventory
+## 3. Approved English variant and activity scope
+
+### British and American English
+
+- Support both variants as first-class English variants; neither is to be silently treated as the only correct English standard.
+- Preserve shared vocabulary once where meaning and usage are genuinely shared. Represent spelling, pronunciation, vocabulary, grammar/usage notes and examples as variant-specific metadata or linked variants where they differ.
+- Label variant-specific spellings and usage clearly (e.g. colour/color); do not create duplicate headwords solely to represent spelling variants when a linked variant record is more appropriate.
+- Pronunciation data must identify its variety (e.g. UK/US IPA and audio where available). Never infer or fabricate pronunciation/audio. Define a consistent IPA convention and validate it in Phase 1.
+- Examples, definitions, collocations, phrasal verbs and assessments must not mark a valid variant as incorrect merely because the other variant is used. Where an assessment targets one variant, state or infer that context explicitly and make distractors fair.
+- Decide in Phase 1 whether learners choose a preferred variant, see both by default, or can switch per course; audit existing course/translation selectors and avoid confusing variant choice with translation language.
+- Support mixed/global English only where the item is genuinely shared or explicitly labelled; do not blur regional differences.
+
+### Learning activity expansion
+
+U3.6 includes content expansion and quality review for:
+
+- Daily Learning: Daily Topics, Daily Applications, Daily Discovery and Revision where the current product supports it. Audit content volume, topic breadth, repeat frequency, level balance, variant suitability, translations and daily assignment/persistence behaviour.
+- Quiz: audit question volume and quality by supported English course/translation pair, question type, level/difficulty, answer key, distractors and variant compatibility. Expand only where gaps are evidenced.
+- Games: audit Flashcards/Recall and EducationTile (Q/T/L/B/R) coverage, repetition, level/difficulty, variant compatibility and source reuse. Expand only where useful; preserve gameplay and allowance contracts.
+
+The exact number of new items and per-variant/per-pair distribution remain Phase 1 decisions, based on Phase 0 counts, duplicate analysis and learner value. Do not mechanically double shared content to create separate UK and US copies.
+
+## 4. Existing English content — preliminary read-only inventory
 
 The following figures are from the current `main` source files inspected on 2026-12-10. They are inventory clues, **not yet a U3.6-approved baseline or release target**.
 
@@ -59,7 +81,7 @@ The following figures are from the current `main` source files inspected on 2026
 
 The 810 baseline and 506 expansion-batch figures come from the U2.9 audit and source inventory. Do not simply add them and announce a current live count. First establish duplicate handling, source-to-runtime mapping, active/approved state, production availability, and whether all expansion records are currently searchable/rendered.
 
-## 4. Phase structure
+## 5. Phase structure
 
 ### Phase 0 — Baseline, gap and feasibility audit (STARTED)
 
@@ -70,10 +92,10 @@ Audit:
 1. English Dictionary headwords, lemmas, parts of speech, senses, IPA/pronunciation conventions, examples, categories, related terms, usage notes, source provenance and duplicate/variant handling.
 2. Current U2.9 expansion batches, candidate backlog, baseline correction patches and generated runtime data; reconcile source, build artifact, actual runtime and searchable counts.
 3. English permanent Lessons by level, curriculum sequence, objectives, explanation/example/practice quality, translation support and progress compatibility.
-4. Daily Learning coverage (Topics, Applications, Discovery and Revision where applicable), assignment persistence and allowances.
-5. English Quiz content by type/difficulty and selected translation language; confirm answer-key privacy, RPC/session behaviour and same-language handling.
-6. Flashcards/Recall mode coverage and eligibility; EducationTile Q/T/L/B/R coverage, difficulty balance, source reuse and no-repeat behaviour.
-7. Translation matrix for English learning with English, Simplified Chinese and Malaysian Malay support, including English–English same-language behaviour. Confirm actual supported pairs rather than assuming availability.
+4. Daily Learning coverage (Topics, Applications, Discovery and Revision where applicable), assignment persistence and allowances; identify meaningful content gaps and repeat/rotation patterns.
+5. English Quiz content by type/difficulty, English variant and selected translation language; confirm answer-key privacy, RPC/session behaviour, variant-fair evaluation and same-language handling.
+6. Flashcards/Recall mode coverage and eligibility; EducationTile Q/T/L/B/R coverage, difficulty balance, source reuse, variant correctness and no-repeat behaviour.
+7. Translation matrix for English learning with English, Simplified Chinese and Malaysian Malay support, including English–English same-language behaviour. Confirm actual supported pairs rather than assuming availability. Keep English variant (UK/US) distinct from translation language.
 8. Content source licensing, attribution, provenance and editorial status; distinguish owner-approved AI-assisted live-review content from independently human-reviewed content.
 9. Existing feature/data contracts, lazy-loading boundaries, package sizes, HTML/JS/CSS/data transfer, current test coverage and regression dependencies.
 10. Malaysia PDPA and international privacy/age considerations if U3.6 introduces any new personal-data processing; avoid adding tracking or raw-answer collection without a demonstrated need.
@@ -82,29 +104,29 @@ Audit:
 
 ### Phase 1 — Requirements, curriculum and data contracts
 
-Define the English curriculum and dictionary content contracts from Phase 0 evidence. Set explicit content targets and quality thresholds only after duplicate, demand, source and coverage analysis. Define language-pair support and editorial/review metadata. Preserve compatibility with existing Lessons, Quiz, Flashcards, EducationTile, Daily Learning and Dashboard contracts.
+Define the English curriculum and dictionary content contracts from Phase 0 evidence. Set explicit content targets and quality thresholds only after duplicate, demand, source and coverage analysis. Define British/American variant data and UI behaviour, pronunciation conventions, variant-aware editorial rules, language-pair support and editorial/review metadata. Define measurable Daily Learning, Quiz and Games expansion targets based on audited gaps. Preserve compatibility with existing Lessons, Quiz, Flashcards, EducationTile, Daily Learning and Dashboard contracts.
 
 **Exit gate:** owner approval of the detailed scope, content targets, curriculum structure, language matrix, implementation phases and any database/hosting implications.
 
 ### Phase 2 — English Dictionary and vocabulary expansion
 
-Implement the approved high-value dictionary/content gaps. Require complete and context-appropriate senses, pronunciation, examples, categories, related vocabulary and source provenance as specified by the approved contract. Maintain free unlimited search, lazy loading, search/index correctness and translation refresh.
+Implement the approved high-value dictionary/content gaps. Require complete and context-appropriate senses, variant-aware spelling/pronunciation/usage, examples, categories, related vocabulary and source provenance as specified by the approved contract. Maintain free unlimited search, lazy loading, search/index correctness and translation refresh.
 
 ### Phase 3 — English Lessons and curriculum expansion
 
-Expand independently authored English learning content against the approved curriculum. Validate level progression, objectives, explanations, examples, practice questions, learner progress, translation refresh and same-language behaviour.
+Expand independently authored English learning content against the approved curriculum. Validate level progression, objectives, explanations, examples, practice questions, British/American suitability, learner progress, translation refresh and same-language behaviour.
 
 ### Phase 4 — Exercises and learning materials
 
-Only implement the exercise/material types explicitly approved after Phase 0/1. Potentially affected existing systems include Quiz, Flashcards/Recall, EducationTile and Daily Learning. Preserve server-side answer privacy, account isolation, session restoration, allowances and existing gameplay/learning contracts. Do not assume every system needs expansion.
+Expand the approved Daily Learning content (Topics, Applications, Discovery and Revision where applicable), Quiz question banks and Games content (Flashcards/Recall and EducationTile Q/T/L/B/R) according to Phase 1 targets. Only implement feature/code changes where required; this phase is content expansion, not an automatic redesign. Preserve server-side answer privacy, account isolation, session restoration, allowances and existing gameplay/learning contracts. Do not assume every system needs expansion.
 
 ### Phase 5 — Automated content, provenance and licensing QA
 
-Validate structure, uniqueness, answer keys, distractors, language correctness, translations, examples, curriculum alignment, source/licence attribution and runtime/source parity. Machine-assisted content must be labelled accurately and must not be described as native-speaker certified. Keep unresolved content hidden or clearly pending rather than guessing.
+Validate structure, uniqueness, answer keys, distractors, British/American variant correctness and fairness, pronunciation labels, language correctness, translations, examples, curriculum alignment, Daily Learning assignment suitability, Quiz/Games balance, source/licence attribution and runtime/source parity. Machine-assisted content must be labelled accurately and must not be described as native-speaker certified. Keep unresolved content hidden or clearly pending rather than guessing.
 
 ### Phase 6 — Integration, responsive, accessibility, performance and regression
 
-Use focused/cross-feature regression based on actual changed dependencies. Verify selector refresh across all supported English course/translation pairs, same-language paths, desktop/mobile layout, accessibility, feature loading and account/data isolation. Measure like-for-like cold/warm performance and initial/feature transfer; report synthetic lab limitations.
+Use focused/cross-feature regression based on actual changed dependencies. Verify variant selection/display alongside selector refresh across all supported English course/translation pairs, same-language paths, Daily Learning assignment/persistence, Quiz sessions and Games sessions; test desktop/mobile layout, accessibility, feature loading and account/data isolation. Measure like-for-like cold/warm performance and initial/feature transfer; report synthetic lab limitations.
 
 ### Phase 7 — Staging acceptance
 
@@ -114,20 +136,20 @@ Only after implementation and automated/integration/browser verification are com
 
 Reconcile exact-head CI, migrations, content promotion, README and What's New. Apply any required Live Supabase migration only after explicit owner approval and verify it **before** merging dependent application code to `main`. Obtain explicit release approval, merge and verify Cloudflare Pages Production deployment. Keep MDR, plans and archives off `main`.
 
-## 5. Initial open decisions (not assumed)
+## 6. Initial open decisions (not assumed)
 
 The following are questions for Phase 0 evidence and Phase 1 owner review, not decisions already made:
 
-- What should be the primary English variety and pronunciation convention (for example, British, American or a clearly labelled mixed/variant approach)?
+- How should learners select/display their preferred English variety (preferred default, both shown, or a per-course switch), and what IPA/audio conventions should be used?
 - Which current dictionary gaps matter most: everyday coverage, multi-sense depth, collocations/phrases, phrasal verbs, academic/work vocabulary, pronunciation or contextual usage?
 - What are the desired net-new dictionary and vocabulary targets after deduplication and candidate backlog review?
 - How should the English curriculum be structured by level and topic, and how many permanent lessons are justified?
-- Which English Daily Learning types and content gaps should be addressed?
-- Which Quiz, Flashcard/Recall and EducationTile types genuinely need new English content, and what per-pair/per-difficulty balance is useful?
+- What net-new Daily Learning targets and topic/application/discovery/revision balance are justified by current coverage and repetition?
+- Which Quiz and Games (Flashcards/Recall and EducationTile Q/T/L/B/R) content gaps are real, and what per-variant/per-pair/per-difficulty balance is useful without duplicating shared content?
 - What English-to-Chinese and English-to-Malay support coverage is required, and which same-language behaviours should apply?
 - Which existing U2.9 content can be retained after QA, corrected, enriched or retired rather than duplicated?
 
-## 6. Explicit non-goals and authorization boundaries
+## 7. Explicit non-goals and authorization boundaries
 
 - This plan does not authorize application code changes, content imports, database writes, schema/RLS/RPC/Auth changes, migrations, Staging preview, main merge or Production deployment.
 - No subscription gating or paid feature work is included in U3.6 by implication; U3.8 remains a separate roadmap item.
@@ -136,9 +158,9 @@ The following are questions for Phase 0 evidence and Phase 1 owner review, not d
 - No fixed dictionary/lesson/question volume is approved yet.
 - Do not expand the scope to a general UI redesign. Keep any necessary UI changes focused on approved English learning/content workflows.
 
-## 7. Current recovery point
+## 8. Current recovery point
 
 - U3.5 is complete and released to Production as recorded in the MDR.
 - U3.6 planning is opened on `docs/master-development-record`.
-- Phase 0 is started as a read-only audit; no U3.6 application branch or database/hosting operation has been created.
+- Phase 0 is started as a read-only audit; the owner has approved British and American English support and expansion of Daily Learning, Quiz and Games content. No U3.6 application branch or database/hosting operation has been created.
 - Next task: complete the Phase 0 English content/runtime/Production inventory and produce a gap/target recommendation for owner review.
