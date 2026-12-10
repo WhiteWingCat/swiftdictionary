@@ -20,6 +20,8 @@ on:
   pull_request:
     paths:
       - "data/english-expansion-u3-6-batch-*.js"
+      - "js/languages/adapters.js"
+      - "tests/dictionary-search-index.test.cjs"
       - "data/languages/english-u3-6-malay-translations.js"
       - "data/languages/english-dictionary.js"
       - "data/english-expansion.js"
