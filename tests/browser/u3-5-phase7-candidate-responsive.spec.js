@@ -40,3 +40,29 @@ test("Dictionary, Lessons, Quiz and Games hub have no horizontal overflow on pho
     }
   }
 });
+
+
+test("page loading surface fully conceals the previous page while a feature is delayed",async({page})=>{
+  await prepareMockApp(page);
+  let releaseQuiz;
+  let quizRequestStarted=false;
+  const gate=new Promise(resolve=>{releaseQuiz=resolve;});
+  await page.route("**/quiz.js*",async route=>{
+    quizRequestStarted=true;
+    await gate;
+    await route.continue();
+  });
+
+  await page.locator('[data-page="quiz"]').click();
+  await expect.poll(()=>quizRequestStarted,{timeout:10000}).toBe(true);
+  await expect(page.locator("#swiftPageLoading")).toBeVisible({timeout:5000});
+  await expect(page.locator("#swiftPageLoading [role='status'][aria-live='polite']")).toBeVisible();
+  await expect.poll(()=>page.locator("#swiftPageLoading").evaluate(node=>getComputedStyle(node).backgroundColor)).toBe("rgb(16, 23, 34)");
+  await expect.poll(()=>page.locator("#swiftPageLoading").evaluate(node=>getComputedStyle(node).backdropFilter)).toBe("none");
+  await expect.poll(()=>page.locator("main").evaluate(node=>node.inert)).toBe(true);
+
+  releaseQuiz();
+  await expect(page.locator("#swiftPageLoading")).toBeHidden({timeout:10000});
+  await expect(page.locator("#quizPage")).toBeVisible();
+  await expect.poll(()=>page.locator("main").evaluate(node=>node.inert)).toBe(false);
+});
