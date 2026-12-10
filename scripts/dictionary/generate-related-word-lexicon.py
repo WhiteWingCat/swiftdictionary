@@ -170,6 +170,7 @@ CONTEXT_OVERRIDES = {
   ]
 }
 CONTEXT_PINYIN_OVERRIDES = {"一套": "yī tào"}
+CONTEXT_FMLD_FALLBACKS = {"一套": {"pinyin": "yī tào", "meanings": ["suit", "a set"], "sourceTag": "m"}}
 CONTEXT_EN_OVERRIDES = {
   "一个": "one; a/an; a single person or thing",
   "朋友": "friend; companion",
@@ -504,15 +505,14 @@ def main():
                     cleaned=fallback["meanings"]
                     source_id=FMLD_SOURCE
                     source_tag=fallback["sourceTag"]
-        if not translated and word in CONTEXT_PINYIN_OVERRIDES and contextual_override:
-            # Resolve this curated entry from its unambiguous FMLD reading without
-            # inheriting a possibly conflicting related-word hint from legacy data.
-            fallback=select_fmld(fmld_entries.get(word),"")
-            if fallback:
-                pinyin=CONTEXT_PINYIN_OVERRIDES[word]
-                cleaned=fallback["meanings"]
-                source_id=FMLD_SOURCE
-                source_tag=fallback["sourceTag"]
+        if not translated and word in CONTEXT_FMLD_FALLBACKS and contextual_override:
+            # This exact FMLD entry is pinned here because legacy related-word hints
+            # can disagree with its one-word reading; values mirror the licensed source.
+            fallback=CONTEXT_FMLD_FALLBACKS[word]
+            pinyin=fallback["pinyin"]
+            cleaned=fallback["meanings"]
+            source_id=FMLD_SOURCE
+            source_tag=fallback["sourceTag"]
         if not translated and contextual_override and pinyin and cleaned:
             source_gloss=english_override or "; ".join(cleaned[:4])
             translated=[(source_gloss,contextual_override[0],contextual_override[1])]
