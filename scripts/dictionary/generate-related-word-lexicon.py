@@ -77,7 +77,7 @@ def main():
         pinyin=" ".join(tone_mark(x) for x in reading)
         gloss="; ".join(meanings[:3])
         z=clean(zh.translate(gloss));m=clean(ms.translate(gloss))
-        if not pinyin or not gloss or not z or not m or re.search(r"[\u3400-\u9fff]",m):
+        if not pinyin or not gloss or not z or not re.search(r"[\u3400-\u9fff]",z) or not m or re.search(r"[\u3400-\u9fff]",m):
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
