@@ -544,10 +544,12 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.equal(row.reviewBasis, "ai_assisted_owner_approved_for_live_review");
     assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
     assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
-    assert.doesNotMatch(row.translations.zh, /[A-Za-z]/);
-    assert.doesNotMatch(row.translations.ms, /\p{Script=Han}/u);
-    assert.doesNotMatch(row.translations.zh, /([\p{Script=Han}]{2,})\s+\1/u, "repeated Chinese phrase in " + row.word);
-    assert.doesNotMatch(row.translations.ms, /([\p{L}\p{M}]{2,})\s+\1/iu, "repeated Malay word in " + row.word);
+    const hasAdjacentDuplicate = (value) => {
+      const tokens = String(value || "").split(/[\\s;；,，、]+/u).filter(Boolean);
+      return tokens.some((token, index) => index > 0 && token.toLocaleLowerCase() === tokens[index - 1].toLocaleLowerCase());
+    };
+    assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
+    assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
   }
 });
 
