@@ -116,3 +116,15 @@ The approved records were copied from isolated Staging into Live in bounded batc
 - The 3034ea2 application head passed all active release-relevant checks (30/30 Related Words/Node, 33/33 Chinese Dictionary, 6/6 U2.7 filters, 23/23 Phase 7, 13/13 Games/EducationTile, 47/47 Flashcards/Recall, 22/22 English Dictionary/Collections, local authenticated Quiz/Auth/RPC, ACL/allowance and Pages/build-routing). The obsolete Workers Builds integration remains retired and is not a gate.
 - On the new 144ac4f head, Pages, build routing, general validation and Phase 5 content validation passed; the Chromium Games/Flashcards, Quiz DB/Auth-RPC, Chinese Dictionary, U2.7 filters, Phase 7, ACL and English Dictionary workflows were still running at the time of this archive update. Reconcile their exact-head conclusions before merge.
 - **No merge to `main` or Production Cloudflare Pages deployment has occurred yet.** The required Live Supabase migrations and Quiz content promotion are complete and verified first. Next: finish exact-head CI, mark PR #42 ready, squash-merge to `main`, then verify the merge-triggered Cloudflare Pages Production deployment and perform live smoke checks.
+
+
+## Main merge and Production deployment — 2026-12-10
+
+- PR #42 was marked ready and squash-merged successfully into `main`.
+- Merge commit: `5f62f10e7d2f10e5211d9cf5128f520c2e0b108f`.
+- Verified `main` pointed to the merge commit and PR #42 reported `merged=true`.
+- The Cloudflare Pages Production check for the merge commit completed **successfully**. Cloudflare project is `swiftdictionary`; the successful check links to deployment `7eebe92b-c4f1-43a1-b9cd-77cab5310361`.
+- The README release-status paragraph was then updated on `main` to record PR #42's merge, pre-merge Supabase migration/content sequence, current Production inventory and Cloudflare deployment success. That status-only README commit is `301997e3d8ee9efa7c27f57a975c6e68663d0035`; it triggered a second Cloudflare Pages deployment, which was still in progress at the time of this archive update. Confirm its final Cloudflare check before closing the release.
+- A direct HTTP/browser smoke check of `https://swiftdictionary.pages.dev` could not be completed from the available web/runtime environment (the web fetcher reported the site inaccessible and the container could not resolve external DNS). This is recorded as **Not Run / environment blocked**, not as a successful live browser test. The Cloudflare Pages deployment check is the verified deployment evidence.
+- The repository also triggered its automatic `pages build and deployment` GitHub workflow on the merge. This is separate from the Cloudflare Pages production check and is not being used as the site's production-host evidence; retain Cloudflare Pages as the production host per the project rule.
+- No further Supabase changes were made after the successful migrations and Quiz import. Production still has 72 active Chinese Lessons, 648 approved zh→en Quiz rows, 648 approved zh→ms Quiz rows and 2,160 approved EducationTile questions; the 180 EducationTile additions remain pending in Staging.
