@@ -4,6 +4,7 @@ on:
     branches: [fix/u3.5-related-word-completeness]
     paths:
       - "scripts/dictionary/generate-related-word-lexicon.py"
+      - "tests/chinese-dictionary-u3-5.test.cjs"
       - ".github/workflows/u3-5-related-word-enrichment.yml"
   pull_request:
     branches: [main]
