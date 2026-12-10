@@ -35,7 +35,9 @@ jobs:
       - name: Download pinned CC-CEDICT snapshot
         run: |
           mkdir -p tmp
-          curl --fail --location --retry 3 https://raw.githubusercontent.com/rhcarvalho/cedict/9f027e342cc57310780f4db0355f54f90d33674a/cedict_1_0_ts_utf-8_mdbg.txt --output tmp/cedict.txt
+          curl --fail --location --retry 3 https://api.github.com/repos/rhcarvalho/cedict/git/blobs/f78ede59be528797ba1ff6aa625f0b0ba77befae --output tmp/cedict-blob.json
+          test "$(jq -r .sha tmp/cedict-blob.json)" = "f78ede59be528797ba1ff6aa625f0b0ba77befae"
+          jq -r .content tmp/cedict-blob.json | base64 --decode > tmp/cedict.txt
           grep -q "CC-CEDICT" tmp/cedict.txt
       - name: Generate exact-match pinyin and translations
         env:
