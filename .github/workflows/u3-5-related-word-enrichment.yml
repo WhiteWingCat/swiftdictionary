@@ -11,6 +11,7 @@ on:
       - "scripts/dictionary/generate-related-word-lexicon.py"
       - "data/chinese-dictionary-u3-5-related-lexicon.js"
       - "js/languages/chinese-dictionary-detail.js"
+      - "tests/chinese-dictionary-u3-5.test.cjs"
 permissions:
   contents: write
 concurrency:
@@ -51,6 +52,7 @@ jobs:
           for(const r of rows){if(!r.pinyin||!r.translations.en||!r.translations.zh||!r.translations.ms)throw new Error('incomplete '+r.word);if(/[\u3400-\u9fff]/u.test(r.translations.ms))throw new Error('Han in Malay '+r.word);if(r.provenance.sourceId!=='cc-cedict-2026-11-20')throw new Error('source provenance missing');}
           console.log({enriched:rows.length,skipped:p.audit.skipped.length,bytes:Buffer.byteLength(fs.readFileSync('data/chinese-dictionary-u3-5-related-lexicon.js','utf8'))});
           NODE
+          node --test tests/chinese-dictionary-u3-5.test.cjs
       - name: Commit generated lexicon
         if: github.event_name == 'push'
         run: |
