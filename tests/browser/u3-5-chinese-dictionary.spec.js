@@ -274,3 +274,21 @@ test("final Chinese character tranche is searchable and opens structured context
   await expect(page.locator("#relatedSection h3")).toHaveText("Perkataan Berkaitan");
   await expect(page.locator("#modalRelated")).toContainText("menjelajah");
 });
+
+test("legacy Related Words recover pinyin and translations from the approved Chinese detail lexicon", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#courseSelect").selectOption("zh");
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false", { timeout: 15000 });
+  await page.locator("#search").fill("到");
+  await page.locator('#wordGrid .word-card[aria-label="Learn 到"]').click();
+
+  const related = page.locator("#modalRelated");
+  await expect(related).toContainText("迟到");
+  await expect(related).toContainText("chí dào");
+  await expect(related).toContainText("to be late");
+
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(related).toContainText("lewat");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(related).toContainText("到达时间晚于约定时间。");
+});
