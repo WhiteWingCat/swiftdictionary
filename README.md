@@ -1,18 +1,37 @@
-# SwiftDictionary — Update 3.4.0
+# SwiftDictionary — Update 3.5.0 Release Candidate
 
-> **Release (2026-12-08):** U3.4 is prepared in [PR #35](https://github.com/WhiteWingCat/swiftdictionary/pull/35). Cloudflare Pages Production deployment is triggered by the release merge and verified as part of release closeout. No Supabase migration is required for U3.4.
+> **Release status (2026-12-10):** The three U3.5 Production Supabase migrations were applied and verified before the application merge. Production now has 72 active Chinese permanent Lessons and the selected-translation Quiz runtime. The approved Quiz content promotion added 440 new zh→en questions and 585 new zh→ms questions; the existing approved baseline was preserved. PR #42 is ready for merge to `main`; Cloudflare Pages Production deployment and live-site smoke verification follow the merge. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
 
-## Update 3.4.0 — Multilingual experience, learning progress and application readiness
+## Update 3.5.0 — Chinese Expansion
 
-- Unifies English, Simplified Chinese and Malaysian Standard Malay language controls across the Dictionary and learning experience.
-- Adds Dashboard progress analytics with course-aware history, localized charts and 30 course-specific achievement cards.
-- Reworks Quiz into a clearer Beginner / Intermediate / Advanced challenge selector while preserving the existing authenticated session and answer-review lifecycle.
-- Refines Lessons and Daily Learning presentation, activity sections, progress and allowance information.
-- Keeps Dashboard scripts and styles lazy-loaded until the Dashboard is opened; custom language-selector options are rendered only when their selector is opened.
-- Fixes Data Sources mobile horizontal overflow and consolidates course/translation refresh messages into one compact shared notification.
-- Preserves EducationTile and Flashcards gameplay. Focused regression passed: EducationTile/Games 13/13 and Flashcards 5/5, including feedback timing, transitions, Next round and mobile behaviour.
-- Responsive QA covered 320, 360, 375, 390, 430, 768, 1024 and 1440 CSS-pixel widths. Candidate cold/warm LCP remained below one second in the recorded test conditions.
-- No Supabase schema, data, RLS, RPC or configuration change is part of U3.4; no Production or Staging Supabase migration is required.
+### Added
+- Expanded the Chinese Dictionary to **1,710 unique characters**, including enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.
+- Added a translated Related Words lexicon with **2,116 complete records** (2,115 CC-CEDICT and 1 FMLD source records), each with pinyin and English, Chinese and Malaysian Malay values. The full catalogue resolves **3,119 of 3,506 legacy rows (89.0%)**; 387 unresolved or ambiguous rows remain hidden rather than showing guessed or incomplete metadata.
+- Expanded the permanent Chinese Lessons library to **72 lessons** (24 Beginner, 24 Intermediate, 24 Advanced), with **442 practice questions** and Malaysian Standard Malay support across all 72 lessons.
+- Expanded the approved Chinese Quiz bank across the 72-lesson curriculum. The authoring pack contains 585 zh→en questions (145 preserved baseline items plus 440 new questions) and 585 zh→ms questions; Production now has **648 approved questions per support language**, including the existing baseline. Answer keys remain server-side.
+- Expanded the Chinese Flashcards runtime bank to **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. Eligible modes: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
+- Added **180 additive EducationTile draft questions** for Chinese→English, Chinese→Malay and Chinese→Chinese (60 per pair). These remain preview/pending-review content in isolated Staging, not Production-approved content.
+
+### Changed
+- Chinese Quiz follows the selected support language (English, Malay or Chinese) while Chinese remains the learning and answer language.
+- Chinese Lessons and Quiz refresh correctly across English, Chinese and Malaysian Malay support-language selections, including same-language selections.
+- U3.5 Chinese content remains feature/language-loaded on demand; the initial Dictionary path does not eagerly download every learning feature or content bank.
+
+### Fixed
+- Restored Malay→Malay course/translation selection and immediate content refresh.
+- Corrected the Chinese Lessons legacy-catalogue fallback.
+- Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.
+- Reworked the first-route loading cover so stale/unhydrated UI is concealed until destination assets are ready.
+- Completed a full-catalogue Chinese example-Pinyin audit: all **1,676/1,676** examples now render complete pinyin or safely suppress incomplete readings.
+- Added regression checks for all nine English/Chinese/Malay course/translation pairs, responsive layouts, lazy loading, EducationTile viewport preservation and accessibility.
+
+### Review and release boundaries
+- Linguistic content is AI-assisted and owner-approved for live community review; it is not independently human/native-speaker certified. Corrections are expected during review.
+- Chinese Flashcard Malay examples: 639 translations exist, but only 42 are marked reviewed/eligible for Malay Sentence Recall. Unreviewed examples remain excluded.
+- The 36 new Malay phrase examples remain unreviewed and excluded from Malay Sentence Recall.
+- The Argos upstream corpus/component attribution risk remains under the Phase 6 owner-approved non-blocking disposition. Argos model binaries and training datasets are not redistributed.
+- The internal Privacy Notice remains unpublished with owner-supplied operator/contact placeholders. Legal/privacy publication readiness is not cleared.
+- The candidate was tested against isolated SwiftDictionary Indie Staging. Before the application merge, Production received the three U3.5 migrations: selected-translation Quiz RPC support and both additive Chinese Lessons catalogue batches. The approved Quiz bank promotion was then verified in Production. The 180 EducationTile supplements remain pending in Staging and were not promoted; Production retains its existing 2,160 approved EducationTile questions.
 
 ---
 

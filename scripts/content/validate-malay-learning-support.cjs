@@ -29,7 +29,11 @@ for(const [code,catalogue] of [["en",window.SWIFT_ENGLISH_LESSONS],["zh",window.
       });
     }
   }
-  const sourcePack=JSON.parse(fs.readFileSync(path.resolve(code==="en"?"content/quiz/questions.en-zh.draft.json":"content/quiz/questions.zh-en.draft.json"),"utf8"));
+  // The Chinese-learning Quiz now uses its own complete zh-ms question-bank
+  // pack and dedicated validator. Do not compare that 585-row bank against the
+  // legacy generic quiz.zh map, which is a separate historical support path.
+  if(code==="zh")continue;
+  const sourcePack=JSON.parse(fs.readFileSync(path.resolve("content/quiz/questions.en-zh.draft.json"),"utf8"));
   for(const q of sourcePack.questions||[]){
     const row=output.quiz?.[code]?.[q.question_id];
     if(!row||["promptLearning","promptTranslation","explanationLearning","explanationTranslation"].some(k=>typeof row[k]!=="string"||!row[k].trim()))throw new Error("Missing Quiz support translation: "+code+"/"+q.question_id);

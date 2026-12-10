@@ -13,7 +13,7 @@
 
   const versions = Object.freeze({
     en: "legacy-u2.9.1",
-    zh: "legacy-u2.9.1",
+    zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
 
@@ -26,7 +26,18 @@
       ]),
       zh: Object.freeze([
         "data/languages/chinese-dictionary.js?v=3.0.0",
-        "data/chinese-characters.js?v=3.2.0-p2"
+        "data/chinese-characters.js?v=3.2.0-p2",
+        "data/chinese-dictionary-u3-5.js?v=3.5.0-p3",
+        "data/chinese-dictionary-u3-5-tranche6.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche7.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche8.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche9.js?v=3.5.0-p2",
+        "data/chinese-dictionary-u3-5-tranche10.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche11.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche12.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-tranche13.js?v=3.5.0-p1",
+        "data/chinese-dictionary-u3-5-reading-overrides.js?v=3.5.0-p1",
+        "js/languages/chinese-dictionary-detail.js?v=3.5.0-p7"
       ]),
       ms: Object.freeze([
         "data/languages/malay-dictionary.js?v=3.0.0"
@@ -38,7 +49,7 @@
         "data/english-lessons-expansion.js?v=3.0.0"
       ]),
       zh: Object.freeze([
-        "data/chinese-lessons.js?v=3.0.0"
+        "data/chinese-lessons.js?v=3.5.0-p2"
       ]),
       ms: Object.freeze([
         "data/malay-lessons.js?v=3.0.0-p2",
@@ -103,18 +114,18 @@
       "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
     ];
     if (feature === "lessons") return [
-      "data/languages/malay-lesson-translations.js?v=3.0.0-ms1",
-      "data/languages/malay-learning-support-lessons.js?v=3.2.0-p1",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
+      "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
+      "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
     if (feature === "quiz") return [
-      "data/languages/malay-learning-support-quiz.js?v=3.2.0-p1",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
+      "data/languages/malay-learning-support-quiz.js?v=3.2.0-p2",
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
     if (feature === "flashcards") return [
-      "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p1",
+      "data/languages/malay-learning-support-flashcards.js?v=3.2.0-p2",
       "data/languages/malay-flashcard-translations.js?v=3.0.0-ms3",
-      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms5"
+      "data/languages/malay-learning-support-overrides.js?v=3.0.0-ms6"
     ];
     return [];
   }

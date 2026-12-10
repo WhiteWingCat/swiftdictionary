@@ -56,6 +56,7 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
   "data/languages/malay-dictionary-manual-overrides.js",
   "data/languages/malay-dictionary-translations.js",
   "data/languages/malay-learning-support-translations.js",
+  "data/languages/malay-learning-support-flashcards.js",
   "data/languages/malay-learning-support-overrides.js",
   "data/languages/malay-flashcard-translations.js",
   "js/core/dictionary-translation-overlay.js"
@@ -107,22 +108,39 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  assert.equal(count(englishPhrases,word=>word.examples?.length>0),25);
  assert.equal(count(englishPhrases,word=>word.exampleMsReviewed&&!!word.exampleMs),25);
 
- assert.equal(chineseFlashcards.length,1447);
- assert.equal(count(chineseFlashcards,word=>!!word.definitionMs),1447);
+ assert.equal(chineseFlashcards.length,1483);
+ assert.equal(count(chineseFlashcards,word=>!!word.definitionMs),1483);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"),519);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&!!word.definitionMs),519);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&word.examples?.length>0),519);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="characters"&&word.exampleMsReviewed&&!!word.exampleMs),0);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"),904);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&!!word.definitionMs),904);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.examples?.length>0),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.examples?.length>0),119); // Phase 5 exposes the existing authored Chinese examples to Sentence Recall.
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="vocabulary"&&word.exampleMsReviewed&&!!word.exampleMs),18);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"),24);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),24);
- assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.examples?.length>0),24);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&!!word.definitionMs),60);
+ assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.examples?.length>0),60);
  assert.equal(count(chineseFlashcards,word=>word.cardKind==="phrases"&&word.exampleMsReviewed&&!!word.exampleMs),24);
- assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),603);
- assert.equal(count(chineseFlashcards,word=>word.examples?.length>0),603);
+ assert.equal(count(chineseFlashcards,word=>!!word.exampleMs),639);
+ assert.equal(count(chineseFlashcards,word=>word.examples?.length>0),698); // Phase 5 exposes the full authored Chinese sentence inventory.
  assert.equal(count(chineseFlashcards,word=>word.exampleMsReviewed&&!!word.exampleMs),42);
  assert.equal(count(chineseFlashcards,word=>!word.definitionMs),0);
+});
+
+
+test("Phase 5 Chinese phrase batch has Malay support but keeps generated examples unreviewed",()=>{
+ const source=JSON.parse(fs.readFileSync("content/flashcards/chinese-cards.draft.json","utf8"));
+ const batch=source.phrases.filter(card=>(card.sourceIds||[]).includes("u3.5-phase5-phrase-expansion"));
+ assert.equal(batch.length,36);
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync("data/languages/malay-learning-support-flashcards.js","utf8"),context);
+ const overlay=context.window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.flashcards?.zh||{};
+ for(const card of batch){
+  const row=overlay[card.word];
+  assert.ok(row?.definitionMs,card.word+" has no Malay definition");
+  assert.ok(row?.exampleMs,card.word+" has no Malay example translation");
+  assert.equal(row.exampleMsReviewed,false,card.word+" must not enter Malay Sentence Recall before human review");
+  assert.equal(row.reviewStatus,"pending",card.word+" must remain pending human review");
+ }
 });

@@ -1,4 +1,3 @@
-/* Generated Malay learning-support translations. Machine-assisted drafts; human review pending. */
 window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
   "schemaVersion": 1,
   "targetLanguage": "ms",
@@ -7,9 +6,9 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
   "humanReviewStatus": "pending",
   "modelLicensingStatus": "pending_verification",
   "modelLicensingNote": "Verify the exact Argos model-package and upstream corpus licences and preserve required attribution before public redistribution.",
-  "generatedAt": "2026-11-28T10:28:35.638552+00:00",
+  "generatedAt": "2026-12-09T12:47:00.000000+00:00",
   "engine": "Argos Translate offline models: en-ms 1.9; zh-en 1.9 followed by en-ms 1.9",
-  "provenance": "Machine-assisted drafts generated from original SwiftDictionary lesson, Quiz and Flashcard text. Human Malaysian Standard Malay review is pending.",
+  "provenance": "Machine-assisted drafts generated from original SwiftDictionary lesson, Quiz and Flashcard text. Human Malaysian Standard Malay review is pending. Phase 3 Chinese lesson practice prompts and options are translated locally with offline Argos en-ms, normalised for Malaysian Malay, and owner-approved for live community review; not independently human-reviewed. The 36 Phase 5 Chinese phrase Flashcard definitions and examples are machine-assisted drafts, remain pending human review, and are not eligible for Malay Sentence Recall.",
   "lessons": {
     "en": {
       "b-sentence": [
@@ -1982,6 +1981,3086 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
             "Ular ular.",
             "Kita akan pulang.",
             "Dua dalam satu."
+          ]
+        }
+      ],
+      "zh-b-family-relationships": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kakak tertua",
+            "Orangtua",
+            "Adik perempuan",
+            "child"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Adik perempuan",
+            "child",
+            "Kakak tertua",
+            "Orangtua"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "child",
+            "Orangtua",
+            "Kakak tertua",
+            "Adik perempuan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "child",
+            "Orangtua",
+            "Kakak tertua",
+            "Adik perempuan"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Ada empat orang di keluargaku.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-daily-routines": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Gigi berus",
+            "Bangun",
+            "Sarapan",
+            "Pergi tidur"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sarapan",
+            "Pergi tidur",
+            "Gigi berus",
+            "Bangun"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pergi tidur",
+            "Bangun",
+            "Gigi berus",
+            "Sarapan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pergi tidur",
+            "Bangun",
+            "Gigi berus",
+            "Sarapan"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya bangun jam 7 setiap hari.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-food-meals": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Mie",
+            "Nasi masak",
+            "sayur-sayuran",
+            "Minuman; minuman"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "sayur-sayuran",
+            "Minuman; minuman",
+            "Mie",
+            "Nasi masak"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Minuman; minuman",
+            "Nasi masak",
+            "Mie",
+            "sayur-sayuran"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Minuman; minuman",
+            "Nasi masak",
+            "Mie",
+            "sayur-sayuran"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya ingin nasi dan teh.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-shopping-prices": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "mahal",
+            "tidak mahal",
+            "Uang tunai",
+            "diskon"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Uang tunai",
+            "diskon",
+            "mahal",
+            "tidak mahal"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "diskon",
+            "tidak mahal",
+            "mahal",
+            "Uang tunai"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "diskon",
+            "tidak mahal",
+            "mahal",
+            "Uang tunai"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Berapa harganya ini?",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-clothing-colours": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "celana",
+            "kemeja",
+            "Sepatu",
+            "warna"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sepatu",
+            "warna",
+            "celana",
+            "kemeja"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "warna",
+            "kemeja",
+            "celana",
+            "Sepatu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "warna",
+            "kemeja",
+            "celana",
+            "Sepatu"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya ingin membeli kemeja biru.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-transportation": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "metro",
+            "Bas",
+            "Kereta api",
+            "bandara"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kereta api",
+            "bandara",
+            "metro",
+            "Bas"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "bandara",
+            "Bas",
+            "metro",
+            "Kereta api"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "bandara",
+            "Bas",
+            "metro",
+            "Kereta api"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya naik bus ke sekolah.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-weather-seasons": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hujan",
+            "Cuaca cerah",
+            "Angin",
+            "Keren; menyenangkan dingin"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Angin",
+            "Keren; menyenangkan dingin",
+            "Hujan",
+            "Cuaca cerah"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Keren; menyenangkan dingin",
+            "Cuaca cerah",
+            "Hujan",
+            "Angin"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Keren; menyenangkan dingin",
+            "Cuaca cerah",
+            "Hujan",
+            "Angin"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Hari ini panas; mungkin hujan sore ini.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-calendar-appointments": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Besok",
+            "Hari ini hari ini",
+            "minggu kepekan; hari minggu",
+            "Akhir pekan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "minggu kepekan; hari minggu",
+            "Akhir pekan",
+            "Besok",
+            "Hari ini hari ini"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Akhir pekan",
+            "Hari ini hari ini",
+            "Besok",
+            "minggu kepekan; hari minggu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Akhir pekan",
+            "Hari ini hari ini",
+            "Besok",
+            "minggu kepekan; hari minggu"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Mari kita bertemu Sabtu pagi.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-school-study": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pelajar",
+            "Guru",
+            "PR",
+            "Pustaka"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "PR",
+            "Pustaka",
+            "Pelajar",
+            "Guru"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pustaka",
+            "Guru",
+            "Pelajar",
+            "PR"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pustaka",
+            "Guru",
+            "Pelajar",
+            "PR"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya review Cina di perpustakaan.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-home-rooms": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kamar tidur",
+            "Ruang tamu",
+            "Dapur",
+            "Kamar mandi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dapur",
+            "Kamar mandi",
+            "Kamar tidur",
+            "Ruang tamu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kamar mandi",
+            "Ruang tamu",
+            "Kamar tidur",
+            "Dapur"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kamar mandi",
+            "Ruang tamu",
+            "Kamar tidur",
+            "Dapur"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Ada ruang makan kecil di sebelah dapur.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-hobbies-free-time": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "sports",
+            "Musik",
+            "Cat",
+            "Perjalanan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Cat",
+            "Perjalanan",
+            "sports",
+            "Musik"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Perjalanan",
+            "Musik",
+            "sports",
+            "Cat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Perjalanan",
+            "Musik",
+            "sports",
+            "Cat"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya suka mendengarkan musik dan bermain basket.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-body-health": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Mata",
+            "kepala",
+            "Perut",
+            "Istirahatlah"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Perut",
+            "Istirahatlah",
+            "Mata",
+            "kepala"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Istirahatlah",
+            "kepala",
+            "Mata",
+            "Perut"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Istirahatlah",
+            "kepala",
+            "Mata",
+            "Perut"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya sakit kepala dan ingin istirahat.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-directions-location": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sisi kanan",
+            "Sisi kiri",
+            "Di depan",
+            "berlawanan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Di depan",
+            "berlawanan",
+            "Sisi kanan",
+            "Sisi kiri"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "berlawanan",
+            "Sisi kiri",
+            "Sisi kanan",
+            "Di depan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "berlawanan",
+            "Sisi kiri",
+            "Sisi kanan",
+            "Di depan"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Bank ini berlawanan dengan sekolah.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-asking-help": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Bantulah saya; bantu saya",
+            "Sila; mengundang",
+            "Dapat sahaja; mungkin",
+            "Tidak apa-apa"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dapat sahaja; mungkin",
+            "Tidak apa-apa",
+            "Bantulah saya; bantu saya",
+            "Sila; mengundang"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tidak apa-apa",
+            "Sila; mengundang",
+            "Bantulah saya; bantu saya",
+            "Dapat sahaja; mungkin"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tidak apa-apa",
+            "Sila; mengundang",
+            "Bantulah saya; bantu saya",
+            "Dapat sahaja; mungkin"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Anda dapat membantuku sebentar?",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-describing-people": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "* short *",
+            "tinggi",
+            "friendly",
+            "serius; hati nurani"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "friendly",
+            "serius; hati nurani",
+            "* short *",
+            "tinggi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "serius; hati nurani",
+            "tinggi",
+            "* short *",
+            "friendly"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "serius; hati nurani",
+            "tinggi",
+            "* short *",
+            "friendly"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Dia ramah dan hati nurani.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-town-places": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "farmasi",
+            "Bank",
+            "supermarket",
+            "Pejabat pos"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "supermarket",
+            "Pejabat pos",
+            "farmasi",
+            "Bank"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pejabat pos",
+            "Bank",
+            "farmasi",
+            "supermarket"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pejabat pos",
+            "Bank",
+            "farmasi",
+            "supermarket"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya pergi ke farmasi untuk membeli obat.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-b-phone-messages": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "SMS; berita",
+            "Telepon rumah sakit; telepon",
+            "nomor",
+            "Balasan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "nomor",
+            "Balasan",
+            "SMS; berita",
+            "Telepon rumah sakit; telepon"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Balasan",
+            "Telepon rumah sakit; telepon",
+            "SMS; berita",
+            "nomor"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Balasan",
+            "Telepon rumah sakit; telepon",
+            "SMS; berita",
+            "nomor"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Boleh kukirim pesan?",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-measure-objects": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ukur kata untuk objek datar",
+            "Di dalam buku-buku, di dalam buku-buku ada ukuran-ukuran",
+            "Kata ukuran lakmah untuk objek yang ditangani",
+            "Nama untuk objek fleksibel panjang"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kata ukuran lakmah untuk objek yang ditangani",
+            "Nama untuk objek fleksibel panjang",
+            "Ukur kata untuk objek datar",
+            "Di dalam buku-buku, di dalam buku-buku ada ukuran-ukuran"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Nama untuk objek fleksibel panjang",
+            "Di dalam buku-buku, di dalam buku-buku ada ukuran-ukuran",
+            "Ukur kata untuk objek datar",
+            "Kata ukuran lakmah untuk objek yang ditangani"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Nama untuk objek fleksibel panjang",
+            "Di dalam buku-buku, di dalam buku-buku ada ukuran-ukuran",
+            "Ukur kata untuk objek datar",
+            "Kata ukuran lakmah untuk objek yang ditangani"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Ada dua buku dan tiga lembar kertas di atas meja.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-direction-complements": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pergi keluar",
+            "Di sini",
+            "Naiklah",
+            "Kembali"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Naiklah",
+            "Kembali",
+            "Pergi keluar",
+            "Di sini"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kembali",
+            "Di sini",
+            "Pergi keluar",
+            "Naiklah"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kembali",
+            "Di sini",
+            "Pergi keluar",
+            "Naiklah"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Tolong bawa bukunya.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-result-complements": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Lihatlah; melihat tangkap",
+            "Anda memahami dengan mendengarkan",
+            "selesai dengan baik",
+            "Cari"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "selesai dengan baik",
+            "Cari",
+            "Lihatlah; melihat tangkap",
+            "Anda memahami dengan mendengarkan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Cari",
+            "Anda memahami dengan mendengarkan",
+            "Lihatlah; melihat tangkap",
+            "selesai dengan baik"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Cari",
+            "Anda memahami dengan mendengarkan",
+            "Lihatlah; melihat tangkap",
+            "selesai dengan baik"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Akhirnya saya memahami apa yang guru katakan.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-experiences-guo": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Saya sudah makan.",
+            "Saya pernah ke",
+            "Saya pernah bertemu dengannya.",
+            "Anda telah belajar"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Saya pernah bertemu dengannya.",
+            "Anda telah belajar",
+            "Saya sudah makan.",
+            "Saya pernah ke"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Anda telah belajar",
+            "Saya pernah ke",
+            "Saya sudah makan.",
+            "Saya pernah bertemu dengannya."
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Anda telah belajar",
+            "Saya pernah ke",
+            "Saya sudah makan.",
+            "Saya pernah bertemu dengannya."
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya pernah ke Beijing, tapi saya belum pernah ke Shanghai.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-sequencing-events": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Maka",
+            "Pertama-tama",
+            "Selanjutnya",
+            "Akhirnya"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Selanjutnya",
+            "Akhirnya",
+            "Maka",
+            "Pertama-tama"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Akhirnya",
+            "Pertama-tama",
+            "Maka",
+            "Selanjutnya"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Akhirnya",
+            "Pertama-tama",
+            "Maka",
+            "Selanjutnya"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Saya mengerjakan PR dahulu, lalu latihan.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-cause-effect": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Oleh kerana itu",
+            "Kerana",
+            "Oleh kerana itu",
+            "Alasan sebab; sebab"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Oleh kerana itu",
+            "Alasan sebab; sebab",
+            "Oleh kerana itu",
+            "Kerana"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Alasan sebab; sebab",
+            "Kerana",
+            "Oleh kerana itu",
+            "Oleh kerana itu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Alasan sebab; sebab",
+            "Kerana",
+            "Oleh kerana itu",
+            "Oleh kerana itu"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Kerana hujan, kita tinggal di rumah.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-degree-complements": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Serius",
+            "Jelas sekali",
+            "Cepat",
+            "Sangat baik"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Cepat",
+            "Sangat baik",
+            "Serius",
+            "Jelas sekali"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sangat baik",
+            "Jelas sekali",
+            "Serius",
+            "Cepat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sangat baik",
+            "Jelas sekali",
+            "Serius",
+            "Cepat"
+          ]
+        },
+        {
+          "q": "Ayat mana yang merupakan ungkapan alami dari pelajaran ini?",
+          "options": [
+            "Saya tidak tahu kata ini.",
+            "Dia bernyanyi sangat indah.",
+            "Tolong katakan lagi.",
+            "Hari apa sekarang?"
+          ]
+        },
+        {
+          "q": "Pendekatan mana yang lebih efektif sewaktu mempelajari kata - kata baru?",
+          "options": [
+            "Memorise bentuk tetapi mengabaikan makna.",
+            "Anggap semua perkataan sebagai sinonim.",
+            "Latihlah dalam ayat dan konteks.",
+            "Tak perlu berlatih pengucapan."
+          ]
+        }
+      ],
+      "zh-i-ba-construction": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tutup; tutup",
+            "Pembuangan konstruksi",
+            "organia; rapi",
+            "Dibuang dengan benar"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "organia; rapi",
+            "Dibuang dengan benar",
+            "Tutup; tutup",
+            "Pembuangan konstruksi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dibuang dengan benar",
+            "Pembuangan konstruksi",
+            "Tutup; tutup",
+            "organia; rapi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dibuang dengan benar",
+            "Pembuangan konstruksi",
+            "Tutup; tutup",
+            "organia; rapi"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Tolong tutup pintunya.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-passive-bei": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "menerima; menderita",
+            "markgraf pasif",
+            "Pengaruh yang dipengaruhi; mempengaruhi",
+            "Melindungi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pengaruh yang dipengaruhi; mempengaruhi",
+            "Melindungi",
+            "menerima; menderita",
+            "markgraf pasif"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Melindungi",
+            "markgraf pasif",
+            "menerima; menderita",
+            "Pengaruh yang dipengaruhi; mempengaruhi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Melindungi",
+            "markgraf pasif",
+            "menerima; menderita",
+            "Pengaruh yang dipengaruhi; mempengaruhi"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Sepedaku basah ketika hujan.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-conditionals": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Selama",
+            "Jika",
+            "kecuali jika kecuali",
+            "kondisi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kecuali jika kecuali",
+            "kondisi",
+            "Selama",
+            "Jika"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kondisi",
+            "Jika",
+            "Selama",
+            "kecuali jika kecuali"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kondisi",
+            "Jika",
+            "Selama",
+            "kecuali jika kecuali"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Selama Anda berlatih dengan hati-hati, Anda akan secara bertahap membaik.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-concession-contrast": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Walaupun",
+            "Walaupun",
+            "Namun, walaupun demikian",
+            "Walaupun demikian,"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Namun, walaupun demikian",
+            "Walaupun demikian,",
+            "Walaupun",
+            "Walaupun"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Walaupun demikian,",
+            "Walaupun",
+            "Walaupun",
+            "Namun, walaupun demikian"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Walaupun demikian,",
+            "Walaupun",
+            "Walaupun",
+            "Namun, walaupun demikian"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Walaupun jalannya panjang, kami masih sampai di sana.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-simultaneous-actions": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pada ketika yang bersamaan",
+            "manakala; pada waktu yang sama",
+            "Di satu sisi",
+            "koordinat; kerja sama"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Di satu sisi",
+            "koordinat; kerja sama",
+            "Pada ketika yang bersamaan",
+            "manakala; pada waktu yang sama"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "koordinat; kerja sama",
+            "manakala; pada waktu yang sama",
+            "Pada ketika yang bersamaan",
+            "Di satu sisi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "koordinat; kerja sama",
+            "manakala; pada waktu yang sama",
+            "Pada ketika yang bersamaan",
+            "Di satu sisi"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Dia mendengarkan musik sambil memasak.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-comparison-degree": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Bahkan lebih",
+            "bandingkan; relatif",
+            "kebanyakan",
+            "Hal yang sama"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kebanyakan",
+            "Hal yang sama",
+            "Bahkan lebih",
+            "bandingkan; relatif"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hal yang sama",
+            "bandingkan; relatif",
+            "Bahkan lebih",
+            "kebanyakan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hal yang sama",
+            "bandingkan; relatif",
+            "Bahkan lebih",
+            "kebanyakan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Hari ini sedikit lebih hangat dari kemarin.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-duration-frequency": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kadang-kadang",
+            "sering kali",
+            "terus-menerus",
+            "setengah jam"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "terus-menerus",
+            "setengah jam",
+            "Kadang-kadang",
+            "sering kali"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "setengah jam",
+            "sering kali",
+            "Kadang-kadang",
+            "terus-menerus"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "setengah jam",
+            "sering kali",
+            "Kadang-kadang",
+            "terus-menerus"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Saya berlatih selama setengah jam setiap hari.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-modal-particles": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Soalan mata atau partikel terus-topik",
+            "Sugehan analog atau partikel nada lembut",
+            "partikel nada yang eksklama atau lembut",
+            "Nada suara; suasana hati"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "partikel nada yang eksklama atau lembut",
+            "Nada suara; suasana hati",
+            "Soalan mata atau partikel terus-topik",
+            "Sugehan analog atau partikel nada lembut"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Nada suara; suasana hati",
+            "Sugehan analog atau partikel nada lembut",
+            "Soalan mata atau partikel terus-topik",
+            "partikel nada yang eksklama atau lembut"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Nada suara; suasana hati",
+            "Sugehan analog atau partikel nada lembut",
+            "Soalan mata atau partikel terus-topik",
+            "partikel nada yang eksklama atau lembut"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Mari berangkat sekarang.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-topic-comment": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Salah satu dari mereka adalah:",
+            "Dan untuk",
+            "aspek; respek",
+            "Sejauh ... yang bersangkutan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "aspek; respek",
+            "Sejauh ... yang bersangkutan",
+            "Salah satu dari mereka adalah:",
+            "Dan untuk"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sejauh ... yang bersangkutan",
+            "Dan untuk",
+            "Salah satu dari mereka adalah:",
+            "aspek; respek"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sejauh ... yang bersangkutan",
+            "Dan untuk",
+            "Salah satu dari mereka adalah:",
+            "aspek; respek"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Buku ini, saya sudah selesai membacanya.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-aspect-contrast": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Sudah",
+            "Sekarang ini; dalam proses",
+            "belum",
+            "Pernah sekali; sebelumnya"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "belum",
+            "Pernah sekali; sebelumnya",
+            "Sudah",
+            "Sekarang ini; dalam proses"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pernah sekali; sebelumnya",
+            "Sekarang ini; dalam proses",
+            "Sudah",
+            "belum"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Pernah sekali; sebelumnya",
+            "Sekarang ini; dalam proses",
+            "Sudah",
+            "belum"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Dia sedang rapat dan belum kembali.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-complement-potential": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tidak dapat melihat dengan jelas",
+            "Kefasihan dapat memahami dengan mendengarkan",
+            "Mampu mencapai tujuan",
+            "Anda punya cukup waktu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Mampu mencapai tujuan",
+            "Anda punya cukup waktu",
+            "Tidak dapat melihat dengan jelas",
+            "Kefasihan dapat memahami dengan mendengarkan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Anda punya cukup waktu",
+            "Kefasihan dapat memahami dengan mendengarkan",
+            "Tidak dapat melihat dengan jelas",
+            "Mampu mencapai tujuan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Anda punya cukup waktu",
+            "Kefasihan dapat memahami dengan mendengarkan",
+            "Tidak dapat melihat dengan jelas",
+            "Mampu mencapai tujuan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Saya dapat memahami rekaman ini.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-i-verbs-object-patterns": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tawaran pendapat",
+            "Tidak ada keputusan",
+            "Ada kemajuan",
+            "bertanggungjawab"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ada kemajuan",
+            "bertanggungjawab",
+            "Tawaran pendapat",
+            "Tidak ada keputusan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "bertanggungjawab",
+            "Tidak ada keputusan",
+            "Tawaran pendapat",
+            "Ada kemajuan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "bertanggungjawab",
+            "Tidak ada keputusan",
+            "Tawaran pendapat",
+            "Ada kemajuan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Kita harus membuat keputusan.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-register-formal-informal": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hanya formal",
+            "Orang yang santai; tidak resmi",
+            "register; gaya",
+            "kesempatan; pengaturan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kesempatan; pengaturan",
+            "Orang yang santai; tidak resmi",
+            "register; gaya",
+            "Hanya formal"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hanya formal",
+            "Orang yang santai; tidak resmi",
+            "register; gaya",
+            "kesempatan; pengaturan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kesempatan; pengaturan",
+            "Hanya formal",
+            "Orang yang santai; tidak resmi",
+            "register; gaya"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Dalam email formal, kita biasanya menggunakan ungkapan yang lebih lengkap.",
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hanya melihat karakter individu.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-polite-requests": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Apakah itu nyaman",
+            "Apakah ada yang dapat;",
+            "Mungkin saya akan menyusahkanmu",
+            "Permintaan dengan hormat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Mungkin saya akan menyusahkanmu",
+            "Permintaan dengan hormat",
+            "Apakah itu nyaman",
+            "Apakah ada yang dapat;"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Permintaan dengan hormat",
+            "Apakah ada yang dapat;",
+            "Apakah itu nyaman",
+            "Mungkin saya akan menyusahkanmu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Permintaan dengan hormat",
+            "Apakah ada yang dapat;",
+            "Apakah itu nyaman",
+            "Mungkin saya akan menyusahkanmu"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Boleh kutanya apa anda dapat menjawab besok?",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-hedging-certainty": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kemungkinan",
+            "Tampaknya",
+            "Tentu sahaja,",
+            "Belum tentu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tentu sahaja,",
+            "Belum tentu",
+            "kemungkinan",
+            "Tampaknya"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Belum tentu",
+            "Tampaknya",
+            "kemungkinan",
+            "Tentu sahaja,"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Belum tentu",
+            "Tampaknya",
+            "kemungkinan",
+            "Tentu sahaja,"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Informasi terkini tampaknya mendukung kesimpulan ini.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-argument-structure": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Alasan",
+            "argumen; tesis",
+            "Bukti",
+            "Kesimpulan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Bukti",
+            "Kesimpulan",
+            "Alasan",
+            "argumen; tesis"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kesimpulan",
+            "argumen; tesis",
+            "Alasan",
+            "Bukti"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kesimpulan",
+            "argumen; tesis",
+            "Alasan",
+            "Bukti"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Sebuah argumen persuasif perlu alasan yang jelas.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-evidence-sources": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dapat dipercaya",
+            "Sumber source",
+            "Dikaitkan",
+            "kutipan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dikaitkan",
+            "kutipan",
+            "Dapat dipercaya",
+            "Sumber source"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kutipan",
+            "Sumber source",
+            "Dapat dipercaya",
+            "Dikaitkan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "kutipan",
+            "Sumber source",
+            "Dapat dipercaya",
+            "Dikaitkan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "When criting information, state its source dan publikasi date.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-media-literacy": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Fakta",
+            "Tajuk utama; judul",
+            "pendapat",
+            "verify"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "pendapat",
+            "verify",
+            "Fakta",
+            "Tajuk utama; judul"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "verify",
+            "Tajuk utama; judul",
+            "Fakta",
+            "pendapat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "verify",
+            "Tajuk utama; judul",
+            "Fakta",
+            "pendapat"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Ketika membaca berita, jangan menilai isi dari tajuk berita sahaja.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-idioms-context": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Latihan membuat sempurna",
+            "iodiom; set ekspresi",
+            "Tunggu sebentar untuk keuntungan",
+            "Kehancuran merusak sesuatu dengan berlebihan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Tunggu sebentar untuk keuntungan",
+            "Kehancuran merusak sesuatu dengan berlebihan",
+            "Latihan membuat sempurna",
+            "iodiom; set ekspresi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kehancuran merusak sesuatu dengan berlebihan",
+            "iodiom; set ekspresi",
+            "Latihan membuat sempurna",
+            "Tunggu sebentar untuk keuntungan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kehancuran merusak sesuatu dengan berlebihan",
+            "iodiom; set ekspresi",
+            "Latihan membuat sempurna",
+            "Tunggu sebentar untuk keuntungan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "penekanan keterampilan yang diperoleh melalui praktek.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-four-character-expressions": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Diurus dengan baik",
+            "berlaku hati nurani dan bertanggung jawab",
+            "masing-masing memiliki kekuatan masing-masing",
+            "disesuaikan dengan kondisi setempat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "masing-masing memiliki kekuatan masing-masing",
+            "disesuaikan dengan kondisi setempat",
+            "Diurus dengan baik",
+            "berlaku hati nurani dan bertanggung jawab"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "disesuaikan dengan kondisi setempat",
+            "berlaku hati nurani dan bertanggung jawab",
+            "Diurus dengan baik",
+            "masing-masing memiliki kekuatan masing-masing"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "disesuaikan dengan kondisi setempat",
+            "berlaku hati nurani dan bertanggung jawab",
+            "Diurus dengan baik",
+            "masing-masing memiliki kekuatan masing-masing"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Ia selalu bersikap hati nurani dan bertanggung jawab.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-nuanced-synonyms": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Beda perbedaan",
+            "serupa; dekat",
+            "nada suara; register",
+            "Peruntukan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "nada suara; register",
+            "Peruntukan",
+            "Beda perbedaan",
+            "serupa; dekat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Peruntukan",
+            "serupa; dekat",
+            "Beda perbedaan",
+            "nada suara; register"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Peruntukan",
+            "serupa; dekat",
+            "Beda perbedaan",
+            "nada suara; register"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Kedua kata ini sama artinya, tetapi nada mereka tidak sama persis.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-cohesion-reference": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Akan tetapi",
+            "Ditambahkan",
+            "Oleh kerana itu",
+            "Dengan kata lain"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Oleh kerana itu",
+            "Dengan kata lain",
+            "Akan tetapi",
+            "Ditambahkan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dengan kata lain",
+            "Ditambahkan",
+            "Akan tetapi",
+            "Oleh kerana itu"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dengan kata lain",
+            "Ditambahkan",
+            "Akan tetapi",
+            "Oleh kerana itu"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Oleh kerana itu, rencana ini perlu diskusi lebih lanjut.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-reporting-views": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ekspresi; indikasi",
+            "negara",
+            "mempertimbangkan; percaya",
+            "Konon,"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "mempertimbangkan; percaya",
+            "Konon,",
+            "Ekspresi; indikasi",
+            "negara"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Konon,",
+            "negara",
+            "Ekspresi; indikasi",
+            "mempertimbangkan; percaya"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Konon,",
+            "negara",
+            "Ekspresi; indikasi",
+            "mempertimbangkan; percaya"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Laporan tersebut menyatakan bahawa peserta umumnya mendukung usulan tersebut.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-formal-email": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Lampiran",
+            "mata pelajaran",
+            "Penutupan huruf formal",
+            "Hormat Anda"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Penutupan huruf formal",
+            "Hormat Anda",
+            "Lampiran",
+            "mata pelajaran"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hormat Anda",
+            "mata pelajaran",
+            "Lampiran",
+            "Penutupan huruf formal"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Hormat Anda",
+            "mata pelajaran",
+            "Lampiran",
+            "Penutupan huruf formal"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Terima kasih sudah meluangkan waktu untuk membaca email ini.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-workplace-communication": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "pembagian kerja dibiak",
+            "Ada kemajuan",
+            "Umpan balik tidak merata",
+            "berkolaborasi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Umpan balik tidak merata",
+            "berkolaborasi",
+            "pembagian kerja dibiak",
+            "Ada kemajuan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "berkolaborasi",
+            "Ada kemajuan",
+            "pembagian kerja dibiak",
+            "Umpan balik tidak merata"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "berkolaborasi",
+            "Ada kemajuan",
+            "pembagian kerja dibiak",
+            "Umpan balik tidak merata"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Mari kita mengkonfirmasi tanggung jawab pertama, kemudian mengatur jadual.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-academic-explanation": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "konsep",
+            "definisi taksonan",
+            "faktor penyebab",
+            "Contoh ilustrasi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "faktor penyebab",
+            "Contoh ilustrasi",
+            "konsep",
+            "definisi taksonan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Contoh ilustrasi",
+            "definisi taksonan",
+            "konsep",
+            "faktor penyebab"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Contoh ilustrasi",
+            "definisi taksonan",
+            "konsep",
+            "faktor penyebab"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Teks ini akan membahas tiga faktor utama perubahan bahasa.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-editing-precision": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kemerah-merahan",
+            "Amunisi",
+            "[ Gambar di hlm.",
+            "Bacaan bukti-bukti"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "[ Gambar di hlm.",
+            "Bacaan bukti-bukti",
+            "Kemerah-merahan",
+            "Amunisi"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Bacaan bukti-bukti",
+            "Amunisi",
+            "Kemerah-merahan",
+            "[ Gambar di hlm."
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Bacaan bukti-bukti",
+            "Amunisi",
+            "Kemerah-merahan",
+            "[ Gambar di hlm."
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Setelah revisi, arti ayat lebih jelas.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-practical-problem-solving": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "proposal",
+            "delimit",
+            "perdagangan mewah; pilihan",
+            "efek anagon; hasil"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "perdagangan mewah; pilihan",
+            "efek anagon; hasil",
+            "proposal",
+            "delimit"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "efek anagon; hasil",
+            "delimit",
+            "proposal",
+            "perdagangan mewah; pilihan"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "efek anagon; hasil",
+            "delimit",
+            "proposal",
+            "perdagangan mewah; pilihan"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Kita perlu membandingkan biaya dan hasil praktis.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-cultural-context": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Kesopanan",
+            "bentuk alamat",
+            "Latar belakang font",
+            "tersendiri"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Latar belakang font",
+            "tersendiri",
+            "Kesopanan",
+            "bentuk alamat"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "tersendiri",
+            "bentuk alamat",
+            "Kesopanan",
+            "Latar belakang font"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "tersendiri",
+            "bentuk alamat",
+            "Kesopanan",
+            "Latar belakang font"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Bentuk perubahan alamat dengan hubungan dan situasi.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-integrated-reading": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Menyamarkan",
+            "after",
+            "Ide utama",
+            "petunjuk bidik"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ide utama",
+            "petunjuk bidik",
+            "Menyamarkan",
+            "after"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "petunjuk bidik",
+            "after",
+            "Menyamarkan",
+            "Ide utama"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "petunjuk bidik",
+            "after",
+            "Menyamarkan",
+            "Ide utama"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Informasi gabungan dari paragraf yang berbeza membantu mengidentifikasi ide utama.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
+          ]
+        }
+      ],
+      "zh-a-independent-expression": [
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Argentina; dukungan",
+            "position; stance",
+            "Dasar; dasar",
+            "Ukur"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Dasar; dasar",
+            "Ukur",
+            "Argentina; dukungan",
+            "position; stance"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ukur",
+            "position; stance",
+            "Argentina; dukungan",
+            "Dasar; dasar"
+          ]
+        },
+        {
+          "q": "Apa artinya?",
+          "options": [
+            "Ukur",
+            "position; stance",
+            "Argentina; dukungan",
+            "Dasar; dasar"
+          ]
+        },
+        {
+          "q": "Hukuman yang terbaik mencerminkan fokus pelajaran ini?",
+          "options": [
+            "Masalah ini perlu dipelajari lebih lanjut.",
+            "Saya setuju dengan pandangan ini kerana hal itu didukung dengan baik.",
+            "Kita bicarakan besok.",
+            "Tolong letakkan bahan di atas meja."
+          ]
+        },
+        {
+          "q": "Apa yang hendaknya Saudara perhatikan sewaktu menganalisis ungkapan yang lebih kompleks?",
+          "options": [
+            "Hanya melihat karakter individu.",
+            "Abaikan penonton.",
+            "Konteks, daftar dan ayat hubungan.",
+            "Hapus semua penyambung."
           ]
         }
       ]
@@ -7484,131 +10563,499 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
             "translation": "Dia memintaku menutup jendela. (Struktur error)"
           }
         }
+      },
+      "u31-en-beg-001": {
+        "promptLearning": "Bentuk present simple orang ketiga tunggal bagi kata kerja travel ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-001": {
+        "promptLearning": "Bentuk present simple orang ketiga tunggal bagi kata kerja travel ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-002": {
+        "promptLearning": "Bentuk asal kata kerja goes selepas does ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-002": {
+        "promptLearning": "Bentuk asal kata kerja goes selepas does ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-003": {
+        "promptLearning": "Kedai itu {{blank}} pada pukul sembilan setiap pagi.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-003": {
+        "promptLearning": "Kedai itu {{blank}} pada pukul sembilan setiap pagi.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-004": {
+        "promptLearning": "Dia biasanya {{blank}} teh pada waktu petang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-004": {
+        "promptLearning": "Dia biasanya {{blank}} teh pada waktu petang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-005": {
+        "promptLearning": "Isabella membaca sebuah {{blank}} setiap petang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-005": {
+        "promptLearning": "Isabella membaca sebuah {{blank}} setiap petang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-006": {
+        "promptLearning": "Kanak-kanak itu {{blank}} bunga di taman.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-006": {
+        "promptLearning": "Kanak-kanak itu {{blank}} bunga di taman.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-007": {
+        "promptLearning": "{{blank}} tiga buah kerusi di dalam bilik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-007": {
+        "promptLearning": "{{blank}} tiga buah kerusi di dalam bilik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-008": {
+        "promptLearning": "Kata sandang tak tentu sebelum perkataan umbrella ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-008": {
+        "promptLearning": "Kata sandang tak tentu sebelum perkataan umbrella ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-009": {
+        "promptLearning": "Kata sandang tak tentu sebelum perkataan owl ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-009": {
+        "promptLearning": "Kata sandang tak tentu sebelum perkataan owl ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-010": {
+        "promptLearning": "Kata sandang tentu untuk pintu khusus yang diketahui oleh kedua-dua penutur ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-010": {
+        "promptLearning": "Kata sandang tentu untuk pintu khusus yang diketahui oleh kedua-dua penutur ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-011": {
+        "promptLearning": "Kami memerlukan {{blank}} maklumat sebelum membuat keputusan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-011": {
+        "promptLearning": "Kami memerlukan {{blank}} maklumat sebelum membuat keputusan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-012": {
+        "promptLearning": "Dia memberikan saya dua {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-012": {
+        "promptLearning": "Dia memberikan saya dua {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-013": {
+        "promptLearning": "Tidak terdapat {{blank}} perabot di dalam bilik kecil ini.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-013": {
+        "promptLearning": "Tidak terdapat {{blank}} perabot di dalam bilik kecil ini.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-014": {
+        "promptLearning": "Kata kerja dalam ungkapan tetap pay attention ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-014": {
+        "promptLearning": "Kata kerja dalam ungkapan tetap pay attention ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-015": {
+        "promptLearning": "Semua orang boleh {{blank}} kesilapan apabila letih.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-015": {
+        "promptLearning": "Semua orang boleh {{blank}} kesilapan apabila letih.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-016": {
+        "promptLearning": "Kata kerja dalam ungkapan tetap take a break ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-016": {
+        "promptLearning": "Kata kerja dalam ungkapan tetap take a break ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-017": {
+        "promptLearning": "Balasan sopan dalam bahasa Inggeris kepada thank you ialah You’re {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-017": {
+        "promptLearning": "Balasan sopan dalam bahasa Inggeris kepada thank you ialah You’re {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-018": {
+        "promptLearning": "Ucapan bahasa Inggeris yang biasa digunakan sebelum tengah hari ialah Good {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-018": {
+        "promptLearning": "Ucapan bahasa Inggeris yang biasa digunakan sebelum tengah hari ialah Good {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-019": {
+        "promptLearning": "Anda boleh meminjam buku dari {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-019": {
+        "promptLearning": "Anda boleh meminjam buku dari {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-020": {
+        "promptLearning": "Sebuah {{blank}} menyediakan rawatan perubatan asas kepada pesakit.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-beg-en-020": {
+        "promptLearning": "Sebuah {{blank}} menyediakan rawatan perubatan asas kepada pesakit.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-001": {
+        "promptLearning": "Sebaik sahaja kami tiba, filem itu {{blank}} pun bermula.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-001": {
+        "promptLearning": "Sebaik sahaja kami tiba, filem itu {{blank}} pun bermula.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-002": {
+        "promptLearning": "Dia telah bekerja di syarikat ini {{blank}} tahun 2021.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-002": {
+        "promptLearning": "Dia telah bekerja di syarikat ini {{blank}} tahun 2021.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-003": {
+        "promptLearning": "Saya {{blank}} pernah melawat Pulau Pinang sebelum tahun lepas.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-003": {
+        "promptLearning": "Saya {{blank}} pernah melawat Pulau Pinang sebelum tahun lepas.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-004": {
+        "promptLearning": "Mereka telah tinggal di sini {{blank}} lima tahun.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-004": {
+        "promptLearning": "Mereka telah tinggal di sini {{blank}} lima tahun.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-005": {
+        "promptLearning": "Apabila telefon berdering, saya sedang {{blank}} makan malam.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-005": {
+        "promptLearning": "Apabila telefon berdering, saya sedang {{blank}} makan malam.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-006": {
+        "promptLearning": "Sila {{blank}} borang sebelum menghantarnya.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-006": {
+        "promptLearning": "Sila {{blank}} borang sebelum menghantarnya.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-007": {
+        "promptLearning": "Kami terpaksa {{blank}} mesyuarat kerana pengurus jatuh sakit.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-007": {
+        "promptLearning": "Kami terpaksa {{blank}} mesyuarat kerana pengurus jatuh sakit.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-008": {
+        "promptLearning": "Bolehkah anda {{blank}} perkataan ini dalam kamus?",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-008": {
+        "promptLearning": "Bolehkah anda {{blank}} perkataan ini dalam kamus?",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-009": {
+        "promptLearning": "Pesawat itu akan {{blank}} pada pukul 8:30 jika cuaca baik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-009": {
+        "promptLearning": "Pesawat itu akan {{blank}} pada pukul 8:30 jika cuaca baik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-010": {
+        "promptLearning": "Sila {{blank}} kasut anda sebelum memasuki bilik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-010": {
+        "promptLearning": "Sila {{blank}} kasut anda sebelum memasuki bilik.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-011": {
+        "promptLearning": "Pasukan itu perlu {{blank}} keputusan sebelum hari Jumaat.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-011": {
+        "promptLearning": "Pasukan itu perlu {{blank}} keputusan sebelum hari Jumaat.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-012": {
+        "promptLearning": "Dasar baharu itu akan {{blank}} kesan terhadap perniagaan kecil.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-012": {
+        "promptLearning": "Dasar baharu itu akan {{blank}} kesan terhadap perniagaan kecil.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-013": {
+        "promptLearning": "Sila {{blank}} perenggan terakhir dengan teliti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-013": {
+        "promptLearning": "Sila {{blank}} perenggan terakhir dengan teliti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-014": {
+        "promptLearning": "Penceramah itu akan {{blank}} pembentangan tentang penyesuaian iklim.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-014": {
+        "promptLearning": "Penceramah itu akan {{blank}} pembentangan tentang penyesuaian iklim.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-015": {
+        "promptLearning": "Arahan itu jelas, maka tugasan tersebut mudah untuk {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-015": {
+        "promptLearning": "Arahan itu jelas, maka tugasan tersebut mudah untuk {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-016": {
+        "promptLearning": "Latihan berkala boleh membawa kepada {{blank}} keyakinan yang berterusan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-016": {
+        "promptLearning": "Latihan berkala boleh membawa kepada {{blank}} keyakinan yang berterusan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-017": {
+        "promptLearning": "Laporan itu memberikan {{blank}} yang berguna tentang hasil tinjauan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-017": {
+        "promptLearning": "Laporan itu memberikan {{blank}} yang berguna tentang hasil tinjauan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-018": {
+        "promptLearning": "Arahan itu ditulis dengan {{blank}} bagi mengelakkan kekeliruan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-018": {
+        "promptLearning": "Arahan itu ditulis dengan {{blank}} bagi mengelakkan kekeliruan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-019": {
+        "promptLearning": "Jika kereta api lewat, kita boleh {{blank}} bas sebagai ganti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-019": {
+        "promptLearning": "Jika kereta api lewat, kita boleh {{blank}} bas sebagai ganti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-020": {
+        "promptLearning": "Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-int-en-020": {
+        "promptLearning": "Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-001": {
+        "promptLearning": "Jarang sekali kita {{blank}} analisis bukti yang begitu teliti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-001": {
+        "promptLearning": "Jarang sekali kita {{blank}} analisis bukti yang begitu teliti.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-002": {
+        "promptLearning": "Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-002": {
+        "promptLearning": "Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-003": {
+        "promptLearning": "Hanya selepas menyemak setiap angka, penganalisis itu {{blank}} laporan tersebut.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-003": {
+        "promptLearning": "Hanya selepas menyemak setiap angka, penganalisis itu {{blank}} laporan tersebut.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-004": {
+        "promptLearning": "Hanya pada bab terakhir pembaca {{blank}} maksud tajuk tersebut.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-004": {
+        "promptLearning": "Hanya pada bab terakhir pembaca {{blank}} maksud tajuk tersebut.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-005": {
+        "promptLearning": "Selepas beberapa pindaan, cadangan itu akhirnya {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-005": {
+        "promptLearning": "Selepas beberapa pindaan, cadangan itu akhirnya {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-006": {
+        "promptLearning": "Dia memutuskan untuk menerima kritikannya dengan {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-006": {
+        "promptLearning": "Dia memutuskan untuk menerima kritikannya dengan {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-007": {
+        "promptLearning": "Penjelasannya merupakan satu {{blank}} yang mengalihkan perhatian jawatankuasa daripada isu sebenar.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-007": {
+        "promptLearning": "Penjelasannya merupakan satu {{blank}} yang mengalihkan perhatian jawatankuasa daripada isu sebenar.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-008": {
+        "promptLearning": "Sebelum membuat tuduhan terbuka, kita tidak patut membuat {{blank}} terburu-buru.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-008": {
+        "promptLearning": "Sebelum membuat tuduhan terbuka, kita tidak patut membuat {{blank}} terburu-buru.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-009": {
+        "promptLearning": "Pengarah baharu itu cepat memahami selok-belok projek yang {{blank}} itu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-009": {
+        "promptLearning": "Pengarah baharu itu cepat memahami selok-belok projek yang {{blank}} itu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-010": {
+        "promptLearning": "Keputusan awal itu {{blank}} menunjukkan hubungan antara tidur dengan ingatan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-010": {
+        "promptLearning": "Keputusan awal itu {{blank}} menunjukkan hubungan antara tidur dengan ingatan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-011": {
+        "promptLearning": "Corak ini kelihatan {{blank}} dengan dapatan terdahulu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-011": {
+        "promptLearning": "Corak ini kelihatan {{blank}} dengan dapatan terdahulu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-012": {
+        "promptLearning": "Perbezaan yang diperhatikan agak {{blank}} dan mungkin tidak bermakna.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-012": {
+        "promptLearning": "Perbezaan yang diperhatikan agak {{blank}} dan mungkin tidak bermakna.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-013": {
+        "promptLearning": "Angka ini harus ditafsirkan dengan {{blank}} kerana sampelnya terhad.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-013": {
+        "promptLearning": "Angka ini harus ditafsirkan dengan {{blank}} kerana sampelnya terhad.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-014": {
+        "promptLearning": "Bukti yang ada {{blank}} untuk menyokong kesimpulan yang kukuh.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-014": {
+        "promptLearning": "Bukti yang ada {{blank}} untuk menyokong kesimpulan yang kukuh.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-015": {
+        "promptLearning": "Infer bermaksud membuat kesimpulan berdasarkan bukti; imply pula bermaksud {{blank}} sesuatu idea secara tidak langsung.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-015": {
+        "promptLearning": "Infer bermaksud membuat kesimpulan berdasarkan bukti; imply pula bermaksud {{blank}} sesuatu idea secara tidak langsung.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-016": {
+        "promptLearning": "Economic berkaitan dengan ekonomi, manakala pilihan economical bermaksud {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-016": {
+        "promptLearning": "Economic berkaitan dengan ekonomi, manakala pilihan economical bermaksud {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-017": {
+        "promptLearning": "Historic merujuk kepada peristiwa penting dalam sejarah; historical pula berkaitan dengan {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-017": {
+        "promptLearning": "Historic merujuk kepada peristiwa penting dalam sejarah; historical pula berkaitan dengan {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-018": {
+        "promptLearning": "Reluctant bermaksud tidak rela, manakala hesitant menunjukkan {{blank}} sebelum bertindak.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-018": {
+        "promptLearning": "Reluctant bermaksud tidak rela, manakala hesitant menunjukkan {{blank}} sebelum bertindak.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-019": {
+        "promptLearning": "Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-019": {
+        "promptLearning": "Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-020": {
+        "promptLearning": "Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-adv-en-020": {
+        "promptLearning": "Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."
+      },
+      "u31-en-sentence-en-001": {
+        "promptLearning": "Saya seorang pelajar universiti. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}",
+        "explanationLearning": "Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."
+      },
+      "u31-en-sentence-en-002": {
+        "promptLearning": "Esok, kami akan pergi ke perpustakaan untuk belajar. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}",
+        "explanationLearning": "Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."
+      },
+      "u31-en-sentence-en-003": {
+        "promptLearning": "Oleh sebab hujan turun hari ini, saya membawa payung. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}",
+        "explanationLearning": "Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."
       }
-    ,
-      "u31-en-beg-001": {"promptLearning":"Bentuk present simple orang ketiga tunggal bagi kata kerja travel ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-001": {"promptLearning":"Bentuk present simple orang ketiga tunggal bagi kata kerja travel ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-002": {"promptLearning":"Bentuk asal kata kerja goes selepas does ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-002": {"promptLearning":"Bentuk asal kata kerja goes selepas does ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-003": {"promptLearning":"Kedai itu {{blank}} pada pukul sembilan setiap pagi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-003": {"promptLearning":"Kedai itu {{blank}} pada pukul sembilan setiap pagi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-004": {"promptLearning":"Dia biasanya {{blank}} teh pada waktu petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-004": {"promptLearning":"Dia biasanya {{blank}} teh pada waktu petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-005": {"promptLearning":"Isabella membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-005": {"promptLearning":"Isabella membaca sebuah {{blank}} setiap petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-006": {"promptLearning":"Kanak-kanak itu {{blank}} bunga di taman.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-006": {"promptLearning":"Kanak-kanak itu {{blank}} bunga di taman.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-007": {"promptLearning":"{{blank}} tiga buah kerusi di dalam bilik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-007": {"promptLearning":"{{blank}} tiga buah kerusi di dalam bilik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-008": {"promptLearning":"Kata sandang tak tentu sebelum perkataan umbrella ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-008": {"promptLearning":"Kata sandang tak tentu sebelum perkataan umbrella ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-009": {"promptLearning":"Kata sandang tak tentu sebelum perkataan owl ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-009": {"promptLearning":"Kata sandang tak tentu sebelum perkataan owl ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-010": {"promptLearning":"Kata sandang tentu untuk pintu khusus yang diketahui oleh kedua-dua penutur ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-010": {"promptLearning":"Kata sandang tentu untuk pintu khusus yang diketahui oleh kedua-dua penutur ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-011": {"promptLearning":"Kami memerlukan {{blank}} maklumat sebelum membuat keputusan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-011": {"promptLearning":"Kami memerlukan {{blank}} maklumat sebelum membuat keputusan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-012": {"promptLearning":"Dia memberikan saya dua {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-012": {"promptLearning":"Dia memberikan saya dua {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-013": {"promptLearning":"Tidak terdapat {{blank}} perabot di dalam bilik kecil ini.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-013": {"promptLearning":"Tidak terdapat {{blank}} perabot di dalam bilik kecil ini.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-014": {"promptLearning":"Kata kerja dalam ungkapan tetap pay attention ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-014": {"promptLearning":"Kata kerja dalam ungkapan tetap pay attention ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-015": {"promptLearning":"Semua orang boleh {{blank}} kesilapan apabila letih.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-015": {"promptLearning":"Semua orang boleh {{blank}} kesilapan apabila letih.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-016": {"promptLearning":"Kata kerja dalam ungkapan tetap take a break ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-016": {"promptLearning":"Kata kerja dalam ungkapan tetap take a break ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-017": {"promptLearning":"Balasan sopan dalam bahasa Inggeris kepada thank you ialah You’re {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-017": {"promptLearning":"Balasan sopan dalam bahasa Inggeris kepada thank you ialah You’re {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-018": {"promptLearning":"Ucapan bahasa Inggeris yang biasa digunakan sebelum tengah hari ialah Good {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-018": {"promptLearning":"Ucapan bahasa Inggeris yang biasa digunakan sebelum tengah hari ialah Good {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-019": {"promptLearning":"Anda boleh meminjam buku dari {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-019": {"promptLearning":"Anda boleh meminjam buku dari {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-020": {"promptLearning":"Sebuah {{blank}} menyediakan rawatan perubatan asas kepada pesakit.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-beg-en-020": {"promptLearning":"Sebuah {{blank}} menyediakan rawatan perubatan asas kepada pesakit.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-001": {"promptLearning":"Sebaik sahaja kami tiba, filem itu {{blank}} pun bermula.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-001": {"promptLearning":"Sebaik sahaja kami tiba, filem itu {{blank}} pun bermula.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-002": {"promptLearning":"Dia telah bekerja di syarikat ini {{blank}} tahun 2021.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-002": {"promptLearning":"Dia telah bekerja di syarikat ini {{blank}} tahun 2021.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-003": {"promptLearning":"Saya {{blank}} pernah melawat Pulau Pinang sebelum tahun lepas.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-003": {"promptLearning":"Saya {{blank}} pernah melawat Pulau Pinang sebelum tahun lepas.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-004": {"promptLearning":"Mereka telah tinggal di sini {{blank}} lima tahun.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-004": {"promptLearning":"Mereka telah tinggal di sini {{blank}} lima tahun.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-005": {"promptLearning":"Apabila telefon berdering, saya sedang {{blank}} makan malam.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-005": {"promptLearning":"Apabila telefon berdering, saya sedang {{blank}} makan malam.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-006": {"promptLearning":"Sila {{blank}} borang sebelum menghantarnya.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-006": {"promptLearning":"Sila {{blank}} borang sebelum menghantarnya.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-007": {"promptLearning":"Kami terpaksa {{blank}} mesyuarat kerana pengurus jatuh sakit.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-007": {"promptLearning":"Kami terpaksa {{blank}} mesyuarat kerana pengurus jatuh sakit.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-008": {"promptLearning":"Bolehkah anda {{blank}} perkataan ini dalam kamus?","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-008": {"promptLearning":"Bolehkah anda {{blank}} perkataan ini dalam kamus?","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-009": {"promptLearning":"Pesawat itu akan {{blank}} pada pukul 8:30 jika cuaca baik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-009": {"promptLearning":"Pesawat itu akan {{blank}} pada pukul 8:30 jika cuaca baik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-010": {"promptLearning":"Sila {{blank}} kasut anda sebelum memasuki bilik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-010": {"promptLearning":"Sila {{blank}} kasut anda sebelum memasuki bilik.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-011": {"promptLearning":"Pasukan itu perlu {{blank}} keputusan sebelum hari Jumaat.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-011": {"promptLearning":"Pasukan itu perlu {{blank}} keputusan sebelum hari Jumaat.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-012": {"promptLearning":"Dasar baharu itu akan {{blank}} kesan terhadap perniagaan kecil.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-012": {"promptLearning":"Dasar baharu itu akan {{blank}} kesan terhadap perniagaan kecil.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-013": {"promptLearning":"Sila {{blank}} perenggan terakhir dengan teliti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-013": {"promptLearning":"Sila {{blank}} perenggan terakhir dengan teliti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-014": {"promptLearning":"Penceramah itu akan {{blank}} pembentangan tentang penyesuaian iklim.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-014": {"promptLearning":"Penceramah itu akan {{blank}} pembentangan tentang penyesuaian iklim.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-015": {"promptLearning":"Arahan itu jelas, maka tugasan tersebut mudah untuk {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-015": {"promptLearning":"Arahan itu jelas, maka tugasan tersebut mudah untuk {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-016": {"promptLearning":"Latihan berkala boleh membawa kepada {{blank}} keyakinan yang berterusan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-016": {"promptLearning":"Latihan berkala boleh membawa kepada {{blank}} keyakinan yang berterusan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-017": {"promptLearning":"Laporan itu memberikan {{blank}} yang berguna tentang hasil tinjauan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-017": {"promptLearning":"Laporan itu memberikan {{blank}} yang berguna tentang hasil tinjauan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-018": {"promptLearning":"Arahan itu ditulis dengan {{blank}} bagi mengelakkan kekeliruan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-018": {"promptLearning":"Arahan itu ditulis dengan {{blank}} bagi mengelakkan kekeliruan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-019": {"promptLearning":"Jika kereta api lewat, kita boleh {{blank}} bas sebagai ganti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-019": {"promptLearning":"Jika kereta api lewat, kita boleh {{blank}} bas sebagai ganti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-020": {"promptLearning":"Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-int-en-020": {"promptLearning":"Jika saya {{blank}} lebih banyak masa, saya akan menyertai kursus itu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-001": {"promptLearning":"Jarang sekali kita {{blank}} analisis bukti yang begitu teliti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-001": {"promptLearning":"Jarang sekali kita {{blank}} analisis bukti yang begitu teliti.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-002": {"promptLearning":"Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-002": {"promptLearning":"Dalam apa jua keadaan, fail sulit {{blank}} dikongsi di luar pasukan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-003": {"promptLearning":"Hanya selepas menyemak setiap angka, penganalisis itu {{blank}} laporan tersebut.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-003": {"promptLearning":"Hanya selepas menyemak setiap angka, penganalisis itu {{blank}} laporan tersebut.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-004": {"promptLearning":"Hanya pada bab terakhir pembaca {{blank}} maksud tajuk tersebut.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-004": {"promptLearning":"Hanya pada bab terakhir pembaca {{blank}} maksud tajuk tersebut.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-005": {"promptLearning":"Selepas beberapa pindaan, cadangan itu akhirnya {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-005": {"promptLearning":"Selepas beberapa pindaan, cadangan itu akhirnya {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-006": {"promptLearning":"Dia memutuskan untuk menerima kritikannya dengan {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-006": {"promptLearning":"Dia memutuskan untuk menerima kritikannya dengan {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-007": {"promptLearning":"Penjelasannya merupakan satu {{blank}} yang mengalihkan perhatian jawatankuasa daripada isu sebenar.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-007": {"promptLearning":"Penjelasannya merupakan satu {{blank}} yang mengalihkan perhatian jawatankuasa daripada isu sebenar.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-008": {"promptLearning":"Sebelum membuat tuduhan terbuka, kita tidak patut membuat {{blank}} terburu-buru.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-008": {"promptLearning":"Sebelum membuat tuduhan terbuka, kita tidak patut membuat {{blank}} terburu-buru.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-009": {"promptLearning":"Pengarah baharu itu cepat memahami selok-belok projek yang {{blank}} itu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-009": {"promptLearning":"Pengarah baharu itu cepat memahami selok-belok projek yang {{blank}} itu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-010": {"promptLearning":"Keputusan awal itu {{blank}} menunjukkan hubungan antara tidur dengan ingatan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-010": {"promptLearning":"Keputusan awal itu {{blank}} menunjukkan hubungan antara tidur dengan ingatan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-011": {"promptLearning":"Corak ini kelihatan {{blank}} dengan dapatan terdahulu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-011": {"promptLearning":"Corak ini kelihatan {{blank}} dengan dapatan terdahulu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-012": {"promptLearning":"Perbezaan yang diperhatikan agak {{blank}} dan mungkin tidak bermakna.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-012": {"promptLearning":"Perbezaan yang diperhatikan agak {{blank}} dan mungkin tidak bermakna.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-013": {"promptLearning":"Angka ini harus ditafsirkan dengan {{blank}} kerana sampelnya terhad.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-013": {"promptLearning":"Angka ini harus ditafsirkan dengan {{blank}} kerana sampelnya terhad.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-014": {"promptLearning":"Bukti yang ada {{blank}} untuk menyokong kesimpulan yang kukuh.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-014": {"promptLearning":"Bukti yang ada {{blank}} untuk menyokong kesimpulan yang kukuh.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-015": {"promptLearning":"Infer bermaksud membuat kesimpulan berdasarkan bukti; imply pula bermaksud {{blank}} sesuatu idea secara tidak langsung.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-015": {"promptLearning":"Infer bermaksud membuat kesimpulan berdasarkan bukti; imply pula bermaksud {{blank}} sesuatu idea secara tidak langsung.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-016": {"promptLearning":"Economic berkaitan dengan ekonomi, manakala pilihan economical bermaksud {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-016": {"promptLearning":"Economic berkaitan dengan ekonomi, manakala pilihan economical bermaksud {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-017": {"promptLearning":"Historic merujuk kepada peristiwa penting dalam sejarah; historical pula berkaitan dengan {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-017": {"promptLearning":"Historic merujuk kepada peristiwa penting dalam sejarah; historical pula berkaitan dengan {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-018": {"promptLearning":"Reluctant bermaksud tidak rela, manakala hesitant menunjukkan {{blank}} sebelum bertindak.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-018": {"promptLearning":"Reluctant bermaksud tidak rela, manakala hesitant menunjukkan {{blank}} sebelum bertindak.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-019": {"promptLearning":"Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-019": {"promptLearning":"Jika saya belajar perubatan dahulu, sekarang saya {{blank}} seorang doktor.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-020": {"promptLearning":"Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-adv-en-020": {"promptLearning":"Jika mereka tidak berpindah ke luar negara dahulu, sekarang mereka akan {{blank}} berhampiran kami.","explanationLearning":"Lengkapkan ayat dengan perkataan yang paling sesuai berdasarkan konteks."},
-      "u31-en-sentence-en-001": {"promptLearning":"Saya seorang pelajar universiti. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}","explanationLearning":"Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."},
-      "u31-en-sentence-en-002": {"promptLearning":"Esok, kami akan pergi ke perpustakaan untuk belajar. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}","explanationLearning":"Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."},
-      "u31-en-sentence-en-003": {"promptLearning":"Oleh sebab hujan turun hari ini, saya membawa payung. Tulis ayat penuh dalam bahasa Inggeris: {{blank}}","explanationLearning":"Terjemahkan keseluruhan ayat ke dalam bahasa Inggeris."}
     },
     "zh": {
       "zh-en-b-pinyin-foundations-01": {
@@ -11090,71 +14537,259 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
             "translation": "大家今天都休息了。"
           }
         }
+      },
+      "u31-zh-beg-001": {
+        "promptLearning": "Jika anda terlanggar rakan secara tidak sengaja di koridor, ucapkan maaf dalam bahasa Cina: {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-002": {
+        "promptLearning": "Apabila rakan berjaya memasuki universiti, lengkapkan ungkapan bahasa Cina untuk menyatakan rasa gembira: 高{{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-003": {
+        "promptLearning": "Untuk menyatakan tempat asal, lengkapkan ayat bahasa Cina: 我{{blank}}马来西亚。",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-004": {
+        "promptLearning": "“Apa {{blank}}?” ialah sapaan untuk bertanya keadaan seseorang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-005": {
+        "promptLearning": "Setahun mempunyai sepuluh tambah {{blank}} bulan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-006": {
+        "promptLearning": "Hari selepas Isnin ialah hari {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-007": {
+        "promptLearning": "Pukul dua belas tengah malam juga boleh disebut pukul {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-008": {
+        "promptLearning": "“Saya” dan “anda” ialah kata ganti nama {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-009": {
+        "promptLearning": "“他们” merujuk kepada beberapa {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-010": {
+        "promptLearning": "Dalam bahasa Mandarin, 他 dan 她 mempunyai sebutan yang sama: {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-011": {
+        "promptLearning": "Saya {{blank}} air setiap pagi.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-012": {
+        "promptLearning": "Dia suka membaca {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-013": {
+        "promptLearning": "Dia sedang {{blank}} nasi.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-014": {
+        "promptLearning": "Saya sedang {{blank}} bahasa Cina.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-015": {
+        "promptLearning": "Saya pergi ke {{blank}} untuk belajar setiap hari.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-016": {
+        "promptLearning": "Maaf, di manakah {{blank}} bas itu?",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-017": {
+        "promptLearning": "Saya pergi ke {{blank}} untuk meminjam buku.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-018": {
+        "promptLearning": "Dia {{blank}} seorang guru.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-019": {
+        "promptLearning": "Perkataan bahasa Cina {{blank}} boleh menyatakan niat untuk melakukan sesuatu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-beg-020": {
+        "promptLearning": "Awak suka teh {{blank}} kopi?",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-001": {
+        "promptLearning": "Dalam bahasa Cina, penjodoh bilangan untuk tiga meja baharu ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-002": {
+        "promptLearning": "Dalam bahasa Cina, helai kertas latihan dihitung dengan {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-003": {
+        "promptLearning": "Dalam bahasa Cina, penjodoh bilangan untuk dua basikal ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-004": {
+        "promptLearning": "Dalam bahasa Cina, penjodoh bilangan sebelum perkataan kamus ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-005": {
+        "promptLearning": "Dalam bahasa Cina, penjodoh bilangan untuk satu anak kunci ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-006": {
+        "promptLearning": "Saya telah {{blank}} kerja rumah, sekarang boleh berehat.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-007": {
+        "promptLearning": "Dia lebih tinggi {{blank}} daripada saya.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-008": {
+        "promptLearning": "Dalam bahasa Cina, partikel yang menandakan perbuatan selesai dalam ayat ini ialah {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-009": {
+        "promptLearning": "Dia sedang {{blank}} laporan, jangan ganggu dia.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-010": {
+        "promptLearning": "Jika anda mempunyai soalan, anda boleh bertanya kepada {{blank}} pada bila-bila masa.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-011": {
+        "promptLearning": "Mesyuarat berlangsung dari pukul 9 pagi {{blank}} pukul 4 petang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-012": {
+        "promptLearning": "Dalam ayat ini, {{blank}} menunjukkan tempoh yang berterusan hingga sekarang.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-013": {
+        "promptLearning": "Dia {{blank}} makan malam sebelum pergi berjalan-jalan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-014": {
+        "promptLearning": "Kita sebaik-baiknya {{blank}} sepuluh minit lebih awal supaya tidak lewat.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-015": {
+        "promptLearning": "Dia biasanya berlatih piano {{blank}} waktu malam.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-016": {
+        "promptLearning": "Jalan ini jauh lebih {{blank}} daripada jalan itu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-017": {
+        "promptLearning": "Cuaca hari ini tidak se{{blank}} semalam.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-018": {
+        "promptLearning": "Tugas ini lebih {{blank}} daripada yang saya sangkakan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-019": {
+        "promptLearning": "Dia bercakap dengan lebih {{blank}} daripada saya.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-int-020": {
+        "promptLearning": "Disebabkan hujan, perlawanan itu {{blank}} ke minggu hadapan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-001": {
+        "promptLearning": "Walaupun cuaca buruk, acara itu tetap diadakan mengikut {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-002": {
+        "promptLearning": "Dengan menyemak maklumat secara teliti, kita dapat mengelakkan {{blank}} yang tidak perlu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-003": {
+        "promptLearning": "Daripada terus mengeluh, lebih baik kita mencari {{blank}} penyelesaian.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-004": {
+        "promptLearning": "Peraturan itu mendapat {{blank}} meluas daripada masyarakat selepas diumumkan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-005": {
+        "promptLearning": "Disebabkan kekurangan bukti, siasatan itu telah {{blank}} buat sementara waktu.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-006": {
+        "promptLearning": "Walau apa pun keputusannya, kita harus kekal {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-007": {
+        "promptLearning": "Cadangan itu mengambil kira kos dan juga {{blank}} sebenar.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-008": {
+        "promptLearning": "Dia bukan sahaja menyelesaikan tugasan, malah mengemukakan cadangan yang {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-009": {
+        "promptLearning": "Peribahasa ini membawa maksud bahawa nasib malang mungkin menjadi {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-010": {
+        "promptLearning": "Perbuatan menambah perkara yang tidak perlu hanya menjadikan usaha itu suatu {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-011": {
+        "promptLearning": "Dia sentiasa berfikir dengan teliti sebelum {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-012": {
+        "promptLearning": "Masih belum terlalu {{blank}} untuk membetulkan kesilapan.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-013": {
+        "promptLearning": "Pemerhatiannya terhadap butiran sangat {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-014": {
+        "promptLearning": "Perkataan ini mempunyai konotasi yang jelas {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-015": {
+        "promptLearning": "Nada suaranya bukan menyalahkan, tetapi sedikit {{blank}}.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-016": {
+        "promptLearning": "Kesimpulan kajian ini masih perlu {{blank}} dengan lebih lanjut.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-017": {
+        "promptLearning": "Karya itu menggambarkan {{blank}} dalam jiwa watak melalui huraian yang halus.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-018": {
+        "promptLearning": "Penggunaan sudut pandangan orang pertama meningkatkan rasa {{blank}} dalam cerita.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-019": {
+        "promptLearning": "Petikan ini menyampaikan rasa {{blank}} akibat perpisahan secara tersirat.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-adv-020": {
+        "promptLearning": "Penulis menggunakan gambaran alam sebagai {{blank}} untuk menyampaikan emosi.",
+        "explanationLearning": "Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."
+      },
+      "u31-zh-sentence-en-001": {
+        "promptLearning": "Saya seorang pelajar universiti. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}",
+        "explanationLearning": "Terjemahkan seluruh ayat ke dalam bahasa Cina ringkas."
+      },
+      "u31-zh-sentence-en-002": {
+        "promptLearning": "Esok, kami akan pergi ke perpustakaan untuk belajar. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}",
+        "explanationLearning": "Masukkan ungkapan masa dan tulis seluruh ayat dalam bahasa Cina."
+      },
+      "u31-zh-sentence-en-003": {
+        "promptLearning": "Oleh sebab hujan turun hari ini, saya membawa payung. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}",
+        "explanationLearning": "Gunakan struktur sebab dan akibat dalam bahasa Cina untuk menulis seluruh ayat."
       }
-    ,
-      "u31-zh-beg-001": {"promptLearning":"Jika anda terlanggar rakan secara tidak sengaja di koridor, ucapkan maaf dalam bahasa Cina: {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-002": {"promptLearning":"Apabila rakan berjaya memasuki universiti, lengkapkan ungkapan bahasa Cina untuk menyatakan rasa gembira: 高{{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-003": {"promptLearning":"Untuk menyatakan tempat asal, lengkapkan ayat bahasa Cina: 我{{blank}}马来西亚。","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-004": {"promptLearning":"“Apa {{blank}}?” ialah sapaan untuk bertanya keadaan seseorang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-005": {"promptLearning":"Setahun mempunyai sepuluh tambah {{blank}} bulan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-006": {"promptLearning":"Hari selepas Isnin ialah hari {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-007": {"promptLearning":"Pukul dua belas tengah malam juga boleh disebut pukul {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-008": {"promptLearning":"“Saya” dan “anda” ialah kata ganti nama {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-009": {"promptLearning":"“他们” merujuk kepada beberapa {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-010": {"promptLearning":"Dalam bahasa Mandarin, 他 dan 她 mempunyai sebutan yang sama: {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-011": {"promptLearning":"Saya {{blank}} air setiap pagi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-012": {"promptLearning":"Dia suka membaca {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-013": {"promptLearning":"Dia sedang {{blank}} nasi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-014": {"promptLearning":"Saya sedang {{blank}} bahasa Cina.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-015": {"promptLearning":"Saya pergi ke {{blank}} untuk belajar setiap hari.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-016": {"promptLearning":"Maaf, di manakah {{blank}} bas itu?","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-017": {"promptLearning":"Saya pergi ke {{blank}} untuk meminjam buku.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-018": {"promptLearning":"Dia {{blank}} seorang guru.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-019": {"promptLearning":"Perkataan bahasa Cina {{blank}} boleh menyatakan niat untuk melakukan sesuatu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-beg-020": {"promptLearning":"Awak suka teh {{blank}} kopi?","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-001": {"promptLearning":"Dalam bahasa Cina, penjodoh bilangan untuk tiga meja baharu ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-002": {"promptLearning":"Dalam bahasa Cina, helai kertas latihan dihitung dengan {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-003": {"promptLearning":"Dalam bahasa Cina, penjodoh bilangan untuk dua basikal ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-004": {"promptLearning":"Dalam bahasa Cina, penjodoh bilangan sebelum perkataan kamus ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-005": {"promptLearning":"Dalam bahasa Cina, penjodoh bilangan untuk satu anak kunci ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-006": {"promptLearning":"Saya telah {{blank}} kerja rumah, sekarang boleh berehat.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-007": {"promptLearning":"Dia lebih tinggi {{blank}} daripada saya.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-008": {"promptLearning":"Dalam bahasa Cina, partikel yang menandakan perbuatan selesai dalam ayat ini ialah {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-009": {"promptLearning":"Dia sedang {{blank}} laporan, jangan ganggu dia.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-010": {"promptLearning":"Jika anda mempunyai soalan, anda boleh bertanya kepada {{blank}} pada bila-bila masa.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-011": {"promptLearning":"Mesyuarat berlangsung dari pukul 9 pagi {{blank}} pukul 4 petang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-012": {"promptLearning":"Dalam ayat ini, {{blank}} menunjukkan tempoh yang berterusan hingga sekarang.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-013": {"promptLearning":"Dia {{blank}} makan malam sebelum pergi berjalan-jalan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-014": {"promptLearning":"Kita sebaik-baiknya {{blank}} sepuluh minit lebih awal supaya tidak lewat.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-015": {"promptLearning":"Dia biasanya berlatih piano {{blank}} waktu malam.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-016": {"promptLearning":"Jalan ini jauh lebih {{blank}} daripada jalan itu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-017": {"promptLearning":"Cuaca hari ini tidak se{{blank}} semalam.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-018": {"promptLearning":"Tugas ini lebih {{blank}} daripada yang saya sangkakan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-019": {"promptLearning":"Dia bercakap dengan lebih {{blank}} daripada saya.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-int-020": {"promptLearning":"Disebabkan hujan, perlawanan itu {{blank}} ke minggu hadapan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-001": {"promptLearning":"Walaupun cuaca buruk, acara itu tetap diadakan mengikut {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-002": {"promptLearning":"Dengan menyemak maklumat secara teliti, kita dapat mengelakkan {{blank}} yang tidak perlu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-003": {"promptLearning":"Daripada terus mengeluh, lebih baik kita mencari {{blank}} penyelesaian.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-004": {"promptLearning":"Peraturan itu mendapat {{blank}} meluas daripada masyarakat selepas diumumkan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-005": {"promptLearning":"Disebabkan kekurangan bukti, siasatan itu telah {{blank}} buat sementara waktu.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-006": {"promptLearning":"Walau apa pun keputusannya, kita harus kekal {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-007": {"promptLearning":"Cadangan itu mengambil kira kos dan juga {{blank}} sebenar.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-008": {"promptLearning":"Dia bukan sahaja menyelesaikan tugasan, malah mengemukakan cadangan yang {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-009": {"promptLearning":"Peribahasa ini membawa maksud bahawa nasib malang mungkin menjadi {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-010": {"promptLearning":"Perbuatan menambah perkara yang tidak perlu hanya menjadikan usaha itu suatu {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-011": {"promptLearning":"Dia sentiasa berfikir dengan teliti sebelum {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-012": {"promptLearning":"Masih belum terlalu {{blank}} untuk membetulkan kesilapan.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-013": {"promptLearning":"Pemerhatiannya terhadap butiran sangat {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-014": {"promptLearning":"Perkataan ini mempunyai konotasi yang jelas {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-015": {"promptLearning":"Nada suaranya bukan menyalahkan, tetapi sedikit {{blank}}.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-016": {"promptLearning":"Kesimpulan kajian ini masih perlu {{blank}} dengan lebih lanjut.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-017": {"promptLearning":"Karya itu menggambarkan {{blank}} dalam jiwa watak melalui huraian yang halus.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-018": {"promptLearning":"Penggunaan sudut pandangan orang pertama meningkatkan rasa {{blank}} dalam cerita.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-019": {"promptLearning":"Petikan ini menyampaikan rasa {{blank}} akibat perpisahan secara tersirat.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-adv-020": {"promptLearning":"Penulis menggunakan gambaran alam sebagai {{blank}} untuk menyampaikan emosi.","explanationLearning":"Lengkapkan ayat dengan perkataan yang tepat berdasarkan maksud dan struktur ayat."},
-      "u31-zh-sentence-en-001": {"promptLearning":"Saya seorang pelajar universiti. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}","explanationLearning":"Terjemahkan seluruh ayat ke dalam bahasa Cina ringkas."},
-      "u31-zh-sentence-en-002": {"promptLearning":"Esok, kami akan pergi ke perpustakaan untuk belajar. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}","explanationLearning":"Masukkan ungkapan masa dan tulis seluruh ayat dalam bahasa Cina."},
-      "u31-zh-sentence-en-003": {"promptLearning":"Oleh sebab hujan turun hari ini, saya membawa payung. Tulis keseluruhan ayat dalam bahasa Cina: {{blank}}","explanationLearning":"Gunakan struktur sebab dan akibat dalam bahasa Cina untuk menulis seluruh ayat."}
     }
   },
   "flashcards": {
@@ -22312,7 +25947,45 @@ window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS = {
       "很高兴认识你": {
         "definitionMs": "Senang bertemu dengan anda dahulu.",
         "exampleMs": "Helo, senang bertemu dengan anda."
-      }
+      },
+      "当然可以": {"definitionMs":"Ungkapan untuk menyatakan persetujuan atau mengesahkan bahawa permintaan seseorang boleh dipenuhi.","exampleMs":"Jika anda perlukan bantuan, sudah tentu saya boleh membantu.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我来看看": {"definitionMs":"Ungkapan apabila seseorang menawarkan diri untuk memeriksa atau melihat sesuatu.","exampleMs":"Berikan dokumen ini kepada saya; biar saya semak.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "请稍等": {"definitionMs":"Permintaan sopan supaya seseorang menunggu seketika.","exampleMs":"Sila tunggu sebentar, saya akan menyemaknya untuk anda.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我马上回来": {"definitionMs":"Memberitahu seseorang bahawa anda akan pergi seketika dan segera kembali.","exampleMs":"Saya akan kembali sebentar lagi; tunggu saya di sini.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "你说得对": {"definitionMs":"Ungkapan untuk mengakui bahawa pandangan atau kenyataan seseorang adalah tepat.","exampleMs":"Apa yang anda katakan itu betul; kita patut menyemak data terlebih dahulu.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我同意": {"definitionMs":"Ungkapan untuk menyatakan persetujuan terhadap sesuatu pandangan atau keputusan.","exampleMs":"Saya setuju dengan cadangan ini kerana lebih selamat.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我不太确定": {"definitionMs":"Ungkapan untuk menunjukkan bahawa seseorang belum mempunyai keyakinan penuh tentang sesuatu.","exampleMs":"Saya kurang pasti tentang jawapan ini; kita perlu menyemaknya sekali lagi.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "这是什么意思": {"definitionMs":"Soalan untuk meminta penjelasan tentang maksud perkataan, ayat atau sesuatu perkara.","exampleMs":"Apabila anda bertanya “Apakah maksudnya?”, bahagian yang mana anda maksudkan?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "怎么使用": {"definitionMs":"Soalan untuk mengetahui cara mengendalikan atau menggunakan alat, kaedah atau perkhidmatan.","exampleMs":"Bagaimana cara menggunakan mesin ini?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "请慢一点": {"definitionMs":"Permintaan sopan supaya seseorang bercakap atau bergerak dengan lebih perlahan.","exampleMs":"Anda bercakap terlalu pantas; sila perlahankan sedikit.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我听不懂": {"definitionMs":"Ungkapan untuk menyatakan bahawa seseorang tidak dapat memahami perkara yang didengarnya.","exampleMs":"Dia bercakap terlalu pantas sehingga saya tidak faham.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "可以再解释一下吗": {"definitionMs":"Permintaan supaya seseorang mengulangi atau menjelaskan semula perkara yang telah diterangkan.","exampleMs":"Bolehkah anda menerangkan langkah ini sekali lagi?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我需要预约": {"definitionMs":"Ungkapan untuk menyatakan bahawa sesuatu pertemuan atau perkhidmatan perlu ditempah lebih awal.","exampleMs":"Saya perlu membuat janji temu sebelum berjumpa doktor.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我想改时间": {"definitionMs":"Ungkapan untuk meminta perubahan pada masa yang telah ditetapkan.","exampleMs":"Masa asal tidak sesuai; saya ingin menukar masa.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "请给我收据": {"definitionMs":"Permintaan kepada penjual atau penyedia perkhidmatan untuk memberikan bukti pembayaran.","exampleMs":"Selepas membuat pembayaran, sila berikan saya resit.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "可以刷卡吗": {"definitionMs":"Soalan untuk mengetahui sama ada pembayaran dengan kad bank diterima.","exampleMs":"Saya tidak membawa wang tunai; bolehkah saya membayar menggunakan kad?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我迷路了": {"definitionMs":"Ungkapan untuk memberitahu bahawa seseorang tidak tahu arah atau laluan ke destinasi.","exampleMs":"Saya sesat; boleh beritahu saya arah ke stesen?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "最近的车站在哪里": {"definitionMs":"Soalan untuk mengetahui lokasi stesen pengangkutan yang paling hampir.","exampleMs":"Maaf, di manakah stesen yang terdekat?","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我需要帮助": {"definitionMs":"Ungkapan untuk menyatakan bahawa seseorang memerlukan pertolongan.","exampleMs":"Telefon saya hilang; saya perlukan bantuan.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "请联系我": {"definitionMs":"Permintaan sopan supaya seseorang menghubungi anda melalui saluran komunikasi yang sesuai.","exampleMs":"Jika masa berubah, sila hubungi saya.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "这取决于情况": {"definitionMs":"Ungkapan untuk menjelaskan bahawa sesuatu keputusan atau hasil bergantung pada keadaan tertentu.","exampleMs":"Sama ada ditangguhkan atau tidak, hal itu bergantung pada keadaan.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "从我的角度来看": {"definitionMs":"Ungkapan untuk menyampaikan pendapat berdasarkan perspektif atau pendirian sendiri.","exampleMs":"Dari sudut pandangan saya, cadangan ini lebih adil.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "换句话说": {"definitionMs":"Ungkapan untuk menyatakan semula sesuatu menggunakan perkataan yang berbeza supaya lebih jelas.","exampleMs":"Dengan kata lain, kita memerlukan lebih banyak masa.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "总的来说": {"definitionMs":"Ungkapan untuk merumuskan perkara utama atau kesimpulan daripada penerangan sebelumnya.","exampleMs":"Secara keseluruhannya, kerjasama kali ini berjalan dengan baik.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "值得注意的是": {"definitionMs":"Ungkapan untuk menarik perhatian kepada maklumat yang penting.","exampleMs":"Perlu diberi perhatian bahawa keputusan ini masih belum muktamad.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "与此同时": {"definitionMs":"Ungkapan untuk menunjukkan bahawa dua perkara berlaku dalam tempoh yang sama.","exampleMs":"Pasukan itu terus mengumpulkan maklumat; pada masa yang sama, kami mula menganalisis hasilnya.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "另一方面": {"definitionMs":"Ungkapan untuk memperkenalkan sudut atau pertimbangan lain yang berbeza daripada perkara sebelumnya.","exampleMs":"Sebaliknya, kita juga perlu mempertimbangkan kos.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "根据目前的资料": {"definitionMs":"Ungkapan untuk menyatakan bahawa sesuatu penilaian dibuat berdasarkan maklumat yang tersedia pada masa ini.","exampleMs":"Berdasarkan maklumat yang ada setakat ini, kesimpulan ini masih munasabah.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "在这种情况下": {"definitionMs":"Ungkapan untuk memperkenalkan penjelasan atau tindakan yang sesuai dengan keadaan semasa.","exampleMs":"Dalam keadaan ini, kita patut menghentikan operasi buat sementara waktu.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "只要有机会": {"definitionMs":"Ungkapan untuk menunjukkan bahawa sesuatu tindakan akan dilakukan apabila peluang tersedia.","exampleMs":"Asalkan ada peluang, saya mahu terus belajar.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "除非有特殊情况": {"definitionMs":"Ungkapan untuk menyatakan bahawa sesuatu peraturan hanya berubah jika keadaan luar biasa berlaku.","exampleMs":"Melainkan terdapat keadaan khas, mesyuarat akan diteruskan seperti biasa.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "以免造成误会": {"definitionMs":"Ungkapan untuk menerangkan bahawa sesuatu tindakan diambil bagi mengelakkan kekeliruan atau tafsiran yang salah.","exampleMs":"Sila jelaskan permintaan itu supaya tidak timbul salah faham.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我会尽快处理": {"definitionMs":"Ungkapan untuk menyatakan komitmen menyelesaikan sesuatu urusan dalam masa terdekat.","exampleMs":"Selepas menerima e-mel anda, saya akan menguruskannya secepat mungkin.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "请确认一下": {"definitionMs":"Permintaan supaya seseorang menyemak dan mengesahkan ketepatan sesuatu maklumat.","exampleMs":"Sila sahkan maklumat sebelum menghantar borang.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "我们保持联系": {"definitionMs":"Ungkapan untuk mencadangkan supaya dua pihak terus berkomunikasi pada masa hadapan.","exampleMs":"Selepas projek selesai, mari kita terus berhubung.","exampleMsReviewed":false,"reviewStatus":"pending"},
+      "这只是一个建议": {"definitionMs":"Ungkapan untuk menjelaskan bahawa sesuatu idea dikemukakan sebagai pilihan untuk dipertimbangkan, bukan arahan.","exampleMs":"Anda boleh mempertimbangkannya; ini hanya cadangan.","exampleMsReviewed":false,"reviewStatus":"pending"}
     }
-  }
+  },
+  "ownerApprovalStatus": "approved_for_live_community_review",
+  "reviewBasis": "ai_assisted_owner_approved_for_live_review"
 };

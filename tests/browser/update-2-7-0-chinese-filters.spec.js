@@ -36,22 +36,33 @@ async function chooseDictionaryOption(page,id,label){
 
 async function resetChineseGridToFirstPage(page) {
   const previous = page.locator("#previousPage");
-  for (let i = 0; i < 10 && await previous.isEnabled(); i++) await previous.click();
+  const words = page.locator("#wordGrid .word-card .word-name");
+  for (let i = 0; i < 100 && await previous.isEnabled(); i++) {
+    const before = await words.allTextContents();
+    await previous.click();
+    await expect.poll(() => words.allTextContents()).not.toEqual(before);
+  }
 }
 
 async function expectChineseCharacterInFilteredGrid(page, character) {
+  // Course switching loads the Chinese package asynchronously. The filter
+  // controls can become interactive before the first grid render is ready.
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false");
   await resetChineseGridToFirstPage(page);
+  await expect(page.locator("#pageStatus")).toHaveText(/^Page 1 of \d+$/);
   const words = page.locator("#wordGrid .word-card .word-name");
   const next = page.locator("#nextPage");
-  for (let i = 0; i < 10; i++) {
-    if (await words.filter({ hasText: character }).count() === 1) return;
+  for (let i = 0; i < 100; i++) {
+    const current = await words.allTextContents();
+    if (current.some(value => value.trim() === character)) return;
     if (!(await next.isEnabled())) break;
     await next.click();
+    await expect.poll(() => words.allTextContents()).not.toEqual(current);
   }
-  await expect(words.filter({ hasText: character })).toHaveCount(1);
+  expect((await words.allTextContents()).some(value => value.trim() === character)).toBe(true);
 }
 
-test("Chinese grid contains 725 unique single-character cards across all pages", async ({ page }) => {
+test("Chinese grid contains 1,710 unique single-character cards across all pages after U3.5 expansion", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
@@ -59,7 +70,7 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
   const next = page.locator("#nextPage");
   const words = page.locator("#wordGrid .word-card .word-name");
   const seen = new Set();
-  for (let pageIndex = 0; pageIndex < 10; pageIndex++) {
+  for (let pageIndex = 0; pageIndex < 20; pageIndex++) {
     const current = await words.allTextContents();
     expect(current.length).toBeGreaterThan(0);
     for (const raw of current) {
@@ -71,7 +82,7 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
     if (!(await next.isEnabled())) break;
     await next.click();
   }
-  expect(seen.size).toBe(725);
+  expect(seen.size).toBe(1710);
 });
 
 

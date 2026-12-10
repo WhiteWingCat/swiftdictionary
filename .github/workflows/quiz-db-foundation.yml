@@ -142,7 +142,6 @@ jobs:
           eval "$(supabase status --output env)"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261117113912_swiftdictionary_update_2_4_0_quiz_authenticated_question_types.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261117132100_swiftdictionary_update_2_4_1_quiz_translation_language_fix.sql"
-          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/quiz_translation_language_eligibility_fix.sql"
 
       - name: Apply Flashcards schema, review history and 60/120-second challenge migration
         working-directory: ${{ runner.temp }}/swiftdictionary-quiz-supabase
@@ -214,6 +213,9 @@ jobs:
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124170000_swiftdictionary_update_2_8_0_quiz_active_option_pinyin_redaction.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124180000_swiftdictionary_update_2_8_0_chinese_quiz_draft_pinyin_leak_sweep.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261124190000_swiftdictionary_update_2_8_0_chinese_quiz_source_sync.sql"
+          # U3.5 selected-support-language functions are required by the current eligibility contract.
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql"
+          psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/quiz_translation_language_eligibility_fix.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/update_2_8_0_chinese_quiz_content_polish.sql"
           psql "$DB_URL" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/flashcards_chinese_runtime_u2_8_0.sql"
 
@@ -446,12 +448,14 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261117113904_swiftdictionary_update_2_4_0_quiz_authenticated_rpcs.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261117113912_swiftdictionary_update_2_4_0_quiz_authenticated_question_types.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261117132100_swiftdictionary_update_2_4_1_quiz_translation_language_fix.sql
-          psql -v ON_ERROR_STOP=1 -f supabase/tests/quiz_translation_language_eligibility_fix.sql
           # The focused PostgreSQL fixture models the pre-U2.8.0 table shape;
           # add the pinyin field consumed by the shared start-allowance migration.
           psql -v ON_ERROR_STOP=1 -c "alter table private.quiz_question_bank add column if not exists prompt_pinyin text"
           # Quiz allowance is charged on successful session creation in U2.8.0.
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261123140000_swiftdictionary_update_2_8_0_quiz_start_allowance_and_chinese_question_quality.sql
+          # U3.5 selected-support-language RPCs are part of the current Chinese Quiz contract.
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/quiz_translation_language_eligibility_fix.sql
 
       - name: Validate and import draft Quiz content in PostgreSQL
         run: |

@@ -4,7 +4,22 @@
     // by authenticated RPCs; the browser never queries the private Quiz tables.
     const quizDifficultyLabels = {beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced"};
     const quizMalaySupport=()=>window.SWIFT_MALAY_LEARNING_SUPPORT_TRANSLATIONS?.quiz||{};
-    function quizMalayQuestion(q,learningCode){return quizMalaySupport()[learningCode||"en"]?.[q?.question_id]||null;}
+    function quizMalayQuestion(q,learningCode){
+      const rows=quizMalaySupport()[learningCode||"en"]||{};
+      const id=q?.question_id;
+      const existing=rows[id];
+      if(existing)return existing;
+      if(learningCode==="zh"&&id?.startsWith("zh-ms-")){
+        const options={};
+        for(const option of q.options||[]){
+          options[option.id]=q.question_type==="chinese_translation"
+            ?{translation:option.learning_text||""}
+            :{learning:option.translation_text||""};
+        }
+        return {promptLearning:q.question_type==="chinese_translation"?"":(q.prompt_translation||""),explanationLearning:q.explanation_translation||"",options};
+      }
+      return null;
+    }
     function quizMalayOption(q,option,learningCode){const row=quizMalayQuestion(q,learningCode)?.options?.[option?.id];return q?.question_type==="chinese_translation"?(row?.translation||""):(row?.learning||"");}
     function quizEscape(value){return escapeHTML(value == null ? "" : String(value));}
     function quizTranslationVisible(code){return code === "zh" || code === "en" || code === "ms";}

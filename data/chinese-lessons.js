@@ -2237,6 +2237,4596 @@ window.SWIFT_CHINESE_LESSONS = {
           "answer": 0
         }
       ]
+    },
+    {
+      "id": "zh-b-family-relationships",
+      "topic_id": "zh-family-relationships",
+      "topic": "Family and relationships",
+      "topicDisplay": {
+        "zh": "家庭与关系",
+        "pinyin": "jiā tíng yǔ guān xì",
+        "en": "Family and relationships"
+      },
+      "title": {
+        "zh": "家庭成员与亲属称呼",
+        "pinyin": "jiā tíng chéng yuán yǔ qīn shǔ chēng hu",
+        "en": "Family members and kinship terms"
+      },
+      "summary": {
+        "zh": "本课学习家庭与关系中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí jiā tíng yǔ guān xì zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 家庭与关系, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括父母、哥哥和妹妹。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò fù mǔ, gē ge hé mèi mei.",
+          "en": "Key expressions include parents, older brother and younger sister."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“父母”表示parents。",
+          "pinyin": "“fù mǔ” biǎo shì parents.",
+          "en": "父母 means parents."
+        },
+        {
+          "zh": "“哥哥”表示older brother。",
+          "pinyin": "“gē ge” biǎo shì older brother.",
+          "en": "哥哥 means older brother."
+        },
+        {
+          "zh": "“妹妹”表示younger sister。",
+          "pinyin": "“mèi mei” biǎo shì younger sister.",
+          "en": "妹妹 means younger sister."
+        },
+        {
+          "zh": "“孩子”表示child。",
+          "pinyin": "“hái zi” biǎo shì child.",
+          "en": "孩子 means child."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我家有四口人。",
+          "pinyin": "wǒ jiā yǒu sì kǒu rén.",
+          "en": "There are four people in my family."
+        },
+        {
+          "zh": "你会在什么情况下使用“父母”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “fù mǔ”?",
+          "en": "In what situation would you use 父母?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“父母”是什么意思？",
+            "pinyin": "“fù mǔ” shì shén me yì si?",
+            "en": "What does 父母 mean?"
+          },
+          "options": [
+            {
+              "zh": "哥哥",
+              "pinyin": "gē ge",
+              "en": "older brother"
+            },
+            {
+              "zh": "父母",
+              "pinyin": "fù mǔ",
+              "en": "parents"
+            },
+            {
+              "zh": "妹妹",
+              "pinyin": "mèi mei",
+              "en": "younger sister"
+            },
+            {
+              "zh": "孩子",
+              "pinyin": "hái zi",
+              "en": "child"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“哥哥”是什么意思？",
+            "pinyin": "“gē ge” shì shén me yì si?",
+            "en": "What does 哥哥 mean?"
+          },
+          "options": [
+            {
+              "zh": "妹妹",
+              "pinyin": "mèi mei",
+              "en": "younger sister"
+            },
+            {
+              "zh": "孩子",
+              "pinyin": "hái zi",
+              "en": "child"
+            },
+            {
+              "zh": "哥哥",
+              "pinyin": "gē ge",
+              "en": "older brother"
+            },
+            {
+              "zh": "父母",
+              "pinyin": "fù mǔ",
+              "en": "parents"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“妹妹”是什么意思？",
+            "pinyin": "“mèi mei” shì shén me yì si?",
+            "en": "What does 妹妹 mean?"
+          },
+          "options": [
+            {
+              "zh": "孩子",
+              "pinyin": "hái zi",
+              "en": "child"
+            },
+            {
+              "zh": "父母",
+              "pinyin": "fù mǔ",
+              "en": "parents"
+            },
+            {
+              "zh": "哥哥",
+              "pinyin": "gē ge",
+              "en": "older brother"
+            },
+            {
+              "zh": "妹妹",
+              "pinyin": "mèi mei",
+              "en": "younger sister"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“孩子”是什么意思？",
+            "pinyin": "“hái zi” shì shén me yì si?",
+            "en": "What does 孩子 mean?"
+          },
+          "options": [
+            {
+              "zh": "孩子",
+              "pinyin": "hái zi",
+              "en": "child"
+            },
+            {
+              "zh": "父母",
+              "pinyin": "fù mǔ",
+              "en": "parents"
+            },
+            {
+              "zh": "哥哥",
+              "pinyin": "gē ge",
+              "en": "older brother"
+            },
+            {
+              "zh": "妹妹",
+              "pinyin": "mèi mei",
+              "en": "younger sister"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我家有四口人。",
+              "pinyin": "wǒ jiā yǒu sì kǒu rén.",
+              "en": "There are four people in my family."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-daily-routines",
+      "topic_id": "zh-daily-routines",
+      "topic": "Daily routines",
+      "topicDisplay": {
+        "zh": "日常作息",
+        "pinyin": "rì cháng zuò xī",
+        "en": "Daily routines"
+      },
+      "title": {
+        "zh": "描述每天的起床、吃饭、学习和休息",
+        "pinyin": "miáo shù měi tiān de qǐ chuáng, chī fàn, xué xí hé xiū xi",
+        "en": "Describing waking, meals, study and rest"
+      },
+      "summary": {
+        "zh": "本课学习日常作息中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí rì cháng zuò xī zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 日常作息, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括起床、刷牙和吃早饭。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò qǐ chuáng, shuā yá hé chī zǎo fàn.",
+          "en": "Key expressions include get up, brush teeth and eat breakfast."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“起床”表示get up。",
+          "pinyin": "“qǐ chuáng” biǎo shì get up.",
+          "en": "起床 means get up."
+        },
+        {
+          "zh": "“刷牙”表示brush teeth。",
+          "pinyin": "“shuā yá” biǎo shì brush teeth.",
+          "en": "刷牙 means brush teeth."
+        },
+        {
+          "zh": "“吃早饭”表示eat breakfast。",
+          "pinyin": "“chī zǎo fàn” biǎo shì eat breakfast.",
+          "en": "吃早饭 means eat breakfast."
+        },
+        {
+          "zh": "“睡觉”表示go to sleep。",
+          "pinyin": "“shuì jiào” biǎo shì go to sleep.",
+          "en": "睡觉 means go to sleep."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我每天七点起床。",
+          "pinyin": "wǒ měi tiān qī diǎn qǐ chuáng.",
+          "en": "I get up at seven every day."
+        },
+        {
+          "zh": "你会在什么情况下使用“起床”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “qǐ chuáng”?",
+          "en": "In what situation would you use 起床?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“起床”是什么意思？",
+            "pinyin": "“qǐ chuáng” shì shén me yì si?",
+            "en": "What does 起床 mean?"
+          },
+          "options": [
+            {
+              "zh": "刷牙",
+              "pinyin": "shuā yá",
+              "en": "brush teeth"
+            },
+            {
+              "zh": "起床",
+              "pinyin": "qǐ chuáng",
+              "en": "get up"
+            },
+            {
+              "zh": "吃早饭",
+              "pinyin": "chī zǎo fàn",
+              "en": "eat breakfast"
+            },
+            {
+              "zh": "睡觉",
+              "pinyin": "shuì jiào",
+              "en": "go to sleep"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“刷牙”是什么意思？",
+            "pinyin": "“shuā yá” shì shén me yì si?",
+            "en": "What does 刷牙 mean?"
+          },
+          "options": [
+            {
+              "zh": "吃早饭",
+              "pinyin": "chī zǎo fàn",
+              "en": "eat breakfast"
+            },
+            {
+              "zh": "睡觉",
+              "pinyin": "shuì jiào",
+              "en": "go to sleep"
+            },
+            {
+              "zh": "刷牙",
+              "pinyin": "shuā yá",
+              "en": "brush teeth"
+            },
+            {
+              "zh": "起床",
+              "pinyin": "qǐ chuáng",
+              "en": "get up"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“吃早饭”是什么意思？",
+            "pinyin": "“chī zǎo fàn” shì shén me yì si?",
+            "en": "What does 吃早饭 mean?"
+          },
+          "options": [
+            {
+              "zh": "睡觉",
+              "pinyin": "shuì jiào",
+              "en": "go to sleep"
+            },
+            {
+              "zh": "起床",
+              "pinyin": "qǐ chuáng",
+              "en": "get up"
+            },
+            {
+              "zh": "刷牙",
+              "pinyin": "shuā yá",
+              "en": "brush teeth"
+            },
+            {
+              "zh": "吃早饭",
+              "pinyin": "chī zǎo fàn",
+              "en": "eat breakfast"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“睡觉”是什么意思？",
+            "pinyin": "“shuì jiào” shì shén me yì si?",
+            "en": "What does 睡觉 mean?"
+          },
+          "options": [
+            {
+              "zh": "睡觉",
+              "pinyin": "shuì jiào",
+              "en": "go to sleep"
+            },
+            {
+              "zh": "起床",
+              "pinyin": "qǐ chuáng",
+              "en": "get up"
+            },
+            {
+              "zh": "刷牙",
+              "pinyin": "shuā yá",
+              "en": "brush teeth"
+            },
+            {
+              "zh": "吃早饭",
+              "pinyin": "chī zǎo fàn",
+              "en": "eat breakfast"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我每天七点起床。",
+              "pinyin": "wǒ měi tiān qī diǎn qǐ chuáng.",
+              "en": "I get up at seven every day."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-food-meals",
+      "topic_id": "zh-food-meals",
+      "topic": "Food and meals",
+      "topicDisplay": {
+        "zh": "食物与用餐",
+        "pinyin": "shí wù yǔ yòng cān",
+        "en": "Food and meals"
+      },
+      "title": {
+        "zh": "点餐并谈论常见食物和饮料",
+        "pinyin": "diǎn cān bìng tán lùn cháng jiàn shí wù hé yǐn liào",
+        "en": "Ordering and discussing common foods and drinks"
+      },
+      "summary": {
+        "zh": "本课学习食物与用餐中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí shí wù yǔ yòng cān zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 食物与用餐, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括米饭、面条和蔬菜。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò mǐ fàn, miàn tiáo hé shū cài.",
+          "en": "Key expressions include cooked rice, noodles and vegetables."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“米饭”表示cooked rice。",
+          "pinyin": "“mǐ fàn” biǎo shì cooked rice.",
+          "en": "米饭 means cooked rice."
+        },
+        {
+          "zh": "“面条”表示noodles。",
+          "pinyin": "“miàn tiáo” biǎo shì noodles.",
+          "en": "面条 means noodles."
+        },
+        {
+          "zh": "“蔬菜”表示vegetables。",
+          "pinyin": "“shū cài” biǎo shì vegetables.",
+          "en": "蔬菜 means vegetables."
+        },
+        {
+          "zh": "“饮料”表示drink; beverage。",
+          "pinyin": "“yǐn liào” biǎo shì drink; beverage.",
+          "en": "饮料 means drink; beverage."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我想吃米饭，也想喝茶。",
+          "pinyin": "wǒ xiǎng chī mǐ fàn, yě xiǎng hē chá.",
+          "en": "I would like rice and tea."
+        },
+        {
+          "zh": "你会在什么情况下使用“米饭”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “mǐ fàn”?",
+          "en": "In what situation would you use 米饭?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“米饭”是什么意思？",
+            "pinyin": "“mǐ fàn” shì shén me yì si?",
+            "en": "What does 米饭 mean?"
+          },
+          "options": [
+            {
+              "zh": "面条",
+              "pinyin": "miàn tiáo",
+              "en": "noodles"
+            },
+            {
+              "zh": "米饭",
+              "pinyin": "mǐ fàn",
+              "en": "cooked rice"
+            },
+            {
+              "zh": "蔬菜",
+              "pinyin": "shū cài",
+              "en": "vegetables"
+            },
+            {
+              "zh": "饮料",
+              "pinyin": "yǐn liào",
+              "en": "drink; beverage"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“面条”是什么意思？",
+            "pinyin": "“miàn tiáo” shì shén me yì si?",
+            "en": "What does 面条 mean?"
+          },
+          "options": [
+            {
+              "zh": "蔬菜",
+              "pinyin": "shū cài",
+              "en": "vegetables"
+            },
+            {
+              "zh": "饮料",
+              "pinyin": "yǐn liào",
+              "en": "drink; beverage"
+            },
+            {
+              "zh": "面条",
+              "pinyin": "miàn tiáo",
+              "en": "noodles"
+            },
+            {
+              "zh": "米饭",
+              "pinyin": "mǐ fàn",
+              "en": "cooked rice"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“蔬菜”是什么意思？",
+            "pinyin": "“shū cài” shì shén me yì si?",
+            "en": "What does 蔬菜 mean?"
+          },
+          "options": [
+            {
+              "zh": "饮料",
+              "pinyin": "yǐn liào",
+              "en": "drink; beverage"
+            },
+            {
+              "zh": "米饭",
+              "pinyin": "mǐ fàn",
+              "en": "cooked rice"
+            },
+            {
+              "zh": "面条",
+              "pinyin": "miàn tiáo",
+              "en": "noodles"
+            },
+            {
+              "zh": "蔬菜",
+              "pinyin": "shū cài",
+              "en": "vegetables"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“饮料”是什么意思？",
+            "pinyin": "“yǐn liào” shì shén me yì si?",
+            "en": "What does 饮料 mean?"
+          },
+          "options": [
+            {
+              "zh": "饮料",
+              "pinyin": "yǐn liào",
+              "en": "drink; beverage"
+            },
+            {
+              "zh": "米饭",
+              "pinyin": "mǐ fàn",
+              "en": "cooked rice"
+            },
+            {
+              "zh": "面条",
+              "pinyin": "miàn tiáo",
+              "en": "noodles"
+            },
+            {
+              "zh": "蔬菜",
+              "pinyin": "shū cài",
+              "en": "vegetables"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我想吃米饭，也想喝茶。",
+              "pinyin": "wǒ xiǎng chī mǐ fàn, yě xiǎng hē chá.",
+              "en": "I would like rice and tea."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-shopping-prices",
+      "topic_id": "zh-shopping-prices",
+      "topic": "Shopping and prices",
+      "topicDisplay": {
+        "zh": "购物与价格",
+        "pinyin": "gòu wù yǔ jià gé",
+        "en": "Shopping and prices"
+      },
+      "title": {
+        "zh": "询问商品、数量和价格",
+        "pinyin": "xún wèn shāng pǐn, shù liàng hé jià gé",
+        "en": "Asking about goods, quantities and prices"
+      },
+      "summary": {
+        "zh": "本课学习购物与价格中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí gòu wù yǔ jià gé zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 购物与价格, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括便宜、贵和现金。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò pián yi, guì hé xiàn jīn.",
+          "en": "Key expressions include inexpensive, expensive and cash."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“便宜”表示inexpensive。",
+          "pinyin": "“pián yi” biǎo shì inexpensive.",
+          "en": "便宜 means inexpensive."
+        },
+        {
+          "zh": "“贵”表示expensive。",
+          "pinyin": "“guì” biǎo shì expensive.",
+          "en": "贵 means expensive."
+        },
+        {
+          "zh": "“现金”表示cash。",
+          "pinyin": "“xiàn jīn” biǎo shì cash.",
+          "en": "现金 means cash."
+        },
+        {
+          "zh": "“打折”表示discount。",
+          "pinyin": "“dǎ zhé” biǎo shì discount.",
+          "en": "打折 means discount."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "这个多少钱？",
+          "pinyin": "zhè ge duō shǎo qián?",
+          "en": "How much is this?"
+        },
+        {
+          "zh": "你会在什么情况下使用“便宜”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “pián yi”?",
+          "en": "In what situation would you use 便宜?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“便宜”是什么意思？",
+            "pinyin": "“pián yi” shì shén me yì si?",
+            "en": "What does 便宜 mean?"
+          },
+          "options": [
+            {
+              "zh": "贵",
+              "pinyin": "guì",
+              "en": "expensive"
+            },
+            {
+              "zh": "便宜",
+              "pinyin": "pián yi",
+              "en": "inexpensive"
+            },
+            {
+              "zh": "现金",
+              "pinyin": "xiàn jīn",
+              "en": "cash"
+            },
+            {
+              "zh": "打折",
+              "pinyin": "dǎ zhé",
+              "en": "discount"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“贵”是什么意思？",
+            "pinyin": "“guì” shì shén me yì si?",
+            "en": "What does 贵 mean?"
+          },
+          "options": [
+            {
+              "zh": "现金",
+              "pinyin": "xiàn jīn",
+              "en": "cash"
+            },
+            {
+              "zh": "打折",
+              "pinyin": "dǎ zhé",
+              "en": "discount"
+            },
+            {
+              "zh": "贵",
+              "pinyin": "guì",
+              "en": "expensive"
+            },
+            {
+              "zh": "便宜",
+              "pinyin": "pián yi",
+              "en": "inexpensive"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“现金”是什么意思？",
+            "pinyin": "“xiàn jīn” shì shén me yì si?",
+            "en": "What does 现金 mean?"
+          },
+          "options": [
+            {
+              "zh": "打折",
+              "pinyin": "dǎ zhé",
+              "en": "discount"
+            },
+            {
+              "zh": "便宜",
+              "pinyin": "pián yi",
+              "en": "inexpensive"
+            },
+            {
+              "zh": "贵",
+              "pinyin": "guì",
+              "en": "expensive"
+            },
+            {
+              "zh": "现金",
+              "pinyin": "xiàn jīn",
+              "en": "cash"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“打折”是什么意思？",
+            "pinyin": "“dǎ zhé” shì shén me yì si?",
+            "en": "What does 打折 mean?"
+          },
+          "options": [
+            {
+              "zh": "打折",
+              "pinyin": "dǎ zhé",
+              "en": "discount"
+            },
+            {
+              "zh": "便宜",
+              "pinyin": "pián yi",
+              "en": "inexpensive"
+            },
+            {
+              "zh": "贵",
+              "pinyin": "guì",
+              "en": "expensive"
+            },
+            {
+              "zh": "现金",
+              "pinyin": "xiàn jīn",
+              "en": "cash"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "这个多少钱？",
+              "pinyin": "zhè ge duō shǎo qián?",
+              "en": "How much is this?"
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-clothing-colours",
+      "topic_id": "zh-clothing-colours",
+      "topic": "Clothing and colours",
+      "topicDisplay": {
+        "zh": "衣服与颜色",
+        "pinyin": "yī fu yǔ yán sè",
+        "en": "Clothing and colours"
+      },
+      "title": {
+        "zh": "描述衣物、颜色和简单穿着需求",
+        "pinyin": "miáo shù yī wù, yán sè hé jiǎn dān chuān zhuó xū qiú",
+        "en": "Describing clothes, colours and clothing needs"
+      },
+      "summary": {
+        "zh": "本课学习衣服与颜色中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí yī fu yǔ yán sè zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 衣服与颜色, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括衬衫、裤子和鞋子。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò chèn shān, kù zi hé xié zi.",
+          "en": "Key expressions include shirt, trousers and shoes."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“衬衫”表示shirt。",
+          "pinyin": "“chèn shān” biǎo shì shirt.",
+          "en": "衬衫 means shirt."
+        },
+        {
+          "zh": "“裤子”表示trousers。",
+          "pinyin": "“kù zi” biǎo shì trousers.",
+          "en": "裤子 means trousers."
+        },
+        {
+          "zh": "“鞋子”表示shoes。",
+          "pinyin": "“xié zi” biǎo shì shoes.",
+          "en": "鞋子 means shoes."
+        },
+        {
+          "zh": "“颜色”表示colour。",
+          "pinyin": "“yán sè” biǎo shì colour.",
+          "en": "颜色 means colour."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我想买一件蓝色的衬衫。",
+          "pinyin": "wǒ xiǎng mǎi yí jiàn lán sè de chèn shān.",
+          "en": "I want to buy a blue shirt."
+        },
+        {
+          "zh": "你会在什么情况下使用“衬衫”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “chèn shān”?",
+          "en": "In what situation would you use 衬衫?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“衬衫”是什么意思？",
+            "pinyin": "“chèn shān” shì shén me yì si?",
+            "en": "What does 衬衫 mean?"
+          },
+          "options": [
+            {
+              "zh": "裤子",
+              "pinyin": "kù zi",
+              "en": "trousers"
+            },
+            {
+              "zh": "衬衫",
+              "pinyin": "chèn shān",
+              "en": "shirt"
+            },
+            {
+              "zh": "鞋子",
+              "pinyin": "xié zi",
+              "en": "shoes"
+            },
+            {
+              "zh": "颜色",
+              "pinyin": "yán sè",
+              "en": "colour"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“裤子”是什么意思？",
+            "pinyin": "“kù zi” shì shén me yì si?",
+            "en": "What does 裤子 mean?"
+          },
+          "options": [
+            {
+              "zh": "鞋子",
+              "pinyin": "xié zi",
+              "en": "shoes"
+            },
+            {
+              "zh": "颜色",
+              "pinyin": "yán sè",
+              "en": "colour"
+            },
+            {
+              "zh": "裤子",
+              "pinyin": "kù zi",
+              "en": "trousers"
+            },
+            {
+              "zh": "衬衫",
+              "pinyin": "chèn shān",
+              "en": "shirt"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“鞋子”是什么意思？",
+            "pinyin": "“xié zi” shì shén me yì si?",
+            "en": "What does 鞋子 mean?"
+          },
+          "options": [
+            {
+              "zh": "颜色",
+              "pinyin": "yán sè",
+              "en": "colour"
+            },
+            {
+              "zh": "衬衫",
+              "pinyin": "chèn shān",
+              "en": "shirt"
+            },
+            {
+              "zh": "裤子",
+              "pinyin": "kù zi",
+              "en": "trousers"
+            },
+            {
+              "zh": "鞋子",
+              "pinyin": "xié zi",
+              "en": "shoes"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“颜色”是什么意思？",
+            "pinyin": "“yán sè” shì shén me yì si?",
+            "en": "What does 颜色 mean?"
+          },
+          "options": [
+            {
+              "zh": "颜色",
+              "pinyin": "yán sè",
+              "en": "colour"
+            },
+            {
+              "zh": "衬衫",
+              "pinyin": "chèn shān",
+              "en": "shirt"
+            },
+            {
+              "zh": "裤子",
+              "pinyin": "kù zi",
+              "en": "trousers"
+            },
+            {
+              "zh": "鞋子",
+              "pinyin": "xié zi",
+              "en": "shoes"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我想买一件蓝色的衬衫。",
+              "pinyin": "wǒ xiǎng mǎi yí jiàn lán sè de chèn shān.",
+              "en": "I want to buy a blue shirt."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-transportation",
+      "topic_id": "zh-transportation",
+      "topic": "Transport and travel",
+      "topicDisplay": {
+        "zh": "交通出行",
+        "pinyin": "jiāo tōng chū xíng",
+        "en": "Transport and travel"
+      },
+      "title": {
+        "zh": "谈论常见交通方式和出行地点",
+        "pinyin": "tán lùn cháng jiàn jiāo tōng fāng shì hé chū xíng dì diǎn",
+        "en": "Discussing common transport and destinations"
+      },
+      "summary": {
+        "zh": "本课学习交通出行中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí jiāo tōng chū xíng zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 交通出行, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括公共汽车、地铁和火车。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò gōng gòng qì chē, dì tiě hé huǒ chē.",
+          "en": "Key expressions include bus, metro and train."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“公共汽车”表示bus。",
+          "pinyin": "“gōng gòng qì chē” biǎo shì bus.",
+          "en": "公共汽车 means bus."
+        },
+        {
+          "zh": "“地铁”表示metro。",
+          "pinyin": "“dì tiě” biǎo shì metro.",
+          "en": "地铁 means metro."
+        },
+        {
+          "zh": "“火车”表示train。",
+          "pinyin": "“huǒ chē” biǎo shì train.",
+          "en": "火车 means train."
+        },
+        {
+          "zh": "“机场”表示airport。",
+          "pinyin": "“jī chǎng” biǎo shì airport.",
+          "en": "机场 means airport."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我坐公共汽车去学校。",
+          "pinyin": "wǒ zuò gōng gòng qì chē qù xué xiào.",
+          "en": "I take the bus to school."
+        },
+        {
+          "zh": "你会在什么情况下使用“公共汽车”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “gōng gòng qì chē”?",
+          "en": "In what situation would you use 公共汽车?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“公共汽车”是什么意思？",
+            "pinyin": "“gōng gòng qì chē” shì shén me yì si?",
+            "en": "What does 公共汽车 mean?"
+          },
+          "options": [
+            {
+              "zh": "地铁",
+              "pinyin": "dì tiě",
+              "en": "metro"
+            },
+            {
+              "zh": "公共汽车",
+              "pinyin": "gōng gòng qì chē",
+              "en": "bus"
+            },
+            {
+              "zh": "火车",
+              "pinyin": "huǒ chē",
+              "en": "train"
+            },
+            {
+              "zh": "机场",
+              "pinyin": "jī chǎng",
+              "en": "airport"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“地铁”是什么意思？",
+            "pinyin": "“dì tiě” shì shén me yì si?",
+            "en": "What does 地铁 mean?"
+          },
+          "options": [
+            {
+              "zh": "火车",
+              "pinyin": "huǒ chē",
+              "en": "train"
+            },
+            {
+              "zh": "机场",
+              "pinyin": "jī chǎng",
+              "en": "airport"
+            },
+            {
+              "zh": "地铁",
+              "pinyin": "dì tiě",
+              "en": "metro"
+            },
+            {
+              "zh": "公共汽车",
+              "pinyin": "gōng gòng qì chē",
+              "en": "bus"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“火车”是什么意思？",
+            "pinyin": "“huǒ chē” shì shén me yì si?",
+            "en": "What does 火车 mean?"
+          },
+          "options": [
+            {
+              "zh": "机场",
+              "pinyin": "jī chǎng",
+              "en": "airport"
+            },
+            {
+              "zh": "公共汽车",
+              "pinyin": "gōng gòng qì chē",
+              "en": "bus"
+            },
+            {
+              "zh": "地铁",
+              "pinyin": "dì tiě",
+              "en": "metro"
+            },
+            {
+              "zh": "火车",
+              "pinyin": "huǒ chē",
+              "en": "train"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“机场”是什么意思？",
+            "pinyin": "“jī chǎng” shì shén me yì si?",
+            "en": "What does 机场 mean?"
+          },
+          "options": [
+            {
+              "zh": "机场",
+              "pinyin": "jī chǎng",
+              "en": "airport"
+            },
+            {
+              "zh": "公共汽车",
+              "pinyin": "gōng gòng qì chē",
+              "en": "bus"
+            },
+            {
+              "zh": "地铁",
+              "pinyin": "dì tiě",
+              "en": "metro"
+            },
+            {
+              "zh": "火车",
+              "pinyin": "huǒ chē",
+              "en": "train"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我坐公共汽车去学校。",
+              "pinyin": "wǒ zuò gōng gòng qì chē qù xué xiào.",
+              "en": "I take the bus to school."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-weather-seasons",
+      "topic_id": "zh-weather-seasons",
+      "topic": "Weather and seasons",
+      "topicDisplay": {
+        "zh": "天气与季节",
+        "pinyin": "tiān qì yǔ jì jié",
+        "en": "Weather and seasons"
+      },
+      "title": {
+        "zh": "描述天气、温度和季节",
+        "pinyin": "miáo shù tiān qì, wēn dù hé jì jié",
+        "en": "Describing weather, temperature and seasons"
+      },
+      "summary": {
+        "zh": "本课学习天气与季节中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí tiān qì yǔ jì jié zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 天气与季节, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括晴天、下雨和刮风。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò qíng tiān, xià yǔ hé guā fēng.",
+          "en": "Key expressions include sunny weather, rain and windy."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“晴天”表示sunny weather。",
+          "pinyin": "“qíng tiān” biǎo shì sunny weather.",
+          "en": "晴天 means sunny weather."
+        },
+        {
+          "zh": "“下雨”表示rain。",
+          "pinyin": "“xià yǔ” biǎo shì rain.",
+          "en": "下雨 means rain."
+        },
+        {
+          "zh": "“刮风”表示windy。",
+          "pinyin": "“guā fēng” biǎo shì windy.",
+          "en": "刮风 means windy."
+        },
+        {
+          "zh": "“凉快”表示cool; pleasantly cool。",
+          "pinyin": "“liáng kuai” biǎo shì cool; pleasantly cool.",
+          "en": "凉快 means cool; pleasantly cool."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "今天很热，下午可能下雨。",
+          "pinyin": "jīn tiān hěn rè, xià wǔ kě néng xià yǔ.",
+          "en": "It is hot today; it may rain this afternoon."
+        },
+        {
+          "zh": "你会在什么情况下使用“晴天”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “qíng tiān”?",
+          "en": "In what situation would you use 晴天?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“晴天”是什么意思？",
+            "pinyin": "“qíng tiān” shì shén me yì si?",
+            "en": "What does 晴天 mean?"
+          },
+          "options": [
+            {
+              "zh": "下雨",
+              "pinyin": "xià yǔ",
+              "en": "rain"
+            },
+            {
+              "zh": "晴天",
+              "pinyin": "qíng tiān",
+              "en": "sunny weather"
+            },
+            {
+              "zh": "刮风",
+              "pinyin": "guā fēng",
+              "en": "windy"
+            },
+            {
+              "zh": "凉快",
+              "pinyin": "liáng kuai",
+              "en": "cool; pleasantly cool"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“下雨”是什么意思？",
+            "pinyin": "“xià yǔ” shì shén me yì si?",
+            "en": "What does 下雨 mean?"
+          },
+          "options": [
+            {
+              "zh": "刮风",
+              "pinyin": "guā fēng",
+              "en": "windy"
+            },
+            {
+              "zh": "凉快",
+              "pinyin": "liáng kuai",
+              "en": "cool; pleasantly cool"
+            },
+            {
+              "zh": "下雨",
+              "pinyin": "xià yǔ",
+              "en": "rain"
+            },
+            {
+              "zh": "晴天",
+              "pinyin": "qíng tiān",
+              "en": "sunny weather"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“刮风”是什么意思？",
+            "pinyin": "“guā fēng” shì shén me yì si?",
+            "en": "What does 刮风 mean?"
+          },
+          "options": [
+            {
+              "zh": "凉快",
+              "pinyin": "liáng kuai",
+              "en": "cool; pleasantly cool"
+            },
+            {
+              "zh": "晴天",
+              "pinyin": "qíng tiān",
+              "en": "sunny weather"
+            },
+            {
+              "zh": "下雨",
+              "pinyin": "xià yǔ",
+              "en": "rain"
+            },
+            {
+              "zh": "刮风",
+              "pinyin": "guā fēng",
+              "en": "windy"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“凉快”是什么意思？",
+            "pinyin": "“liáng kuai” shì shén me yì si?",
+            "en": "What does 凉快 mean?"
+          },
+          "options": [
+            {
+              "zh": "凉快",
+              "pinyin": "liáng kuai",
+              "en": "cool; pleasantly cool"
+            },
+            {
+              "zh": "晴天",
+              "pinyin": "qíng tiān",
+              "en": "sunny weather"
+            },
+            {
+              "zh": "下雨",
+              "pinyin": "xià yǔ",
+              "en": "rain"
+            },
+            {
+              "zh": "刮风",
+              "pinyin": "guā fēng",
+              "en": "windy"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "今天很热，下午可能下雨。",
+              "pinyin": "jīn tiān hěn rè, xià wǔ kě néng xià yǔ.",
+              "en": "It is hot today; it may rain this afternoon."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-calendar-appointments",
+      "topic_id": "zh-calendar-appointments",
+      "topic": "Calendar and appointments",
+      "topicDisplay": {
+        "zh": "日历与约会",
+        "pinyin": "rì lì yǔ yuē huì",
+        "en": "Calendar and appointments"
+      },
+      "title": {
+        "zh": "安排日期、星期和简单约会",
+        "pinyin": "ān pái rì qī, xīng qī hé jiǎn dān yuē huì",
+        "en": "Arranging dates, days and simple appointments"
+      },
+      "summary": {
+        "zh": "本课学习日历与约会中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí rì lì yǔ yuē huì zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 日历与约会, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括今天、明天和星期。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò jīn tiān, míng tiān hé xīng qī.",
+          "en": "Key expressions include today, tomorrow and week; day of week."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“今天”表示today。",
+          "pinyin": "“jīn tiān” biǎo shì today.",
+          "en": "今天 means today."
+        },
+        {
+          "zh": "“明天”表示tomorrow。",
+          "pinyin": "“míng tiān” biǎo shì tomorrow.",
+          "en": "明天 means tomorrow."
+        },
+        {
+          "zh": "“星期”表示week; day of week。",
+          "pinyin": "“xīng qī” biǎo shì week; day of week.",
+          "en": "星期 means week; day of week."
+        },
+        {
+          "zh": "“周末”表示weekend。",
+          "pinyin": "“zhōu mò” biǎo shì weekend.",
+          "en": "周末 means weekend."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我们星期六上午见面。",
+          "pinyin": "wǒ men xīng qī liù shàng wǔ jiàn miàn.",
+          "en": "Let's meet on Saturday morning."
+        },
+        {
+          "zh": "你会在什么情况下使用“今天”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “jīn tiān”?",
+          "en": "In what situation would you use 今天?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“今天”是什么意思？",
+            "pinyin": "“jīn tiān” shì shén me yì si?",
+            "en": "What does 今天 mean?"
+          },
+          "options": [
+            {
+              "zh": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "zh": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            },
+            {
+              "zh": "星期",
+              "pinyin": "xīng qī",
+              "en": "week; day of week"
+            },
+            {
+              "zh": "周末",
+              "pinyin": "zhōu mò",
+              "en": "weekend"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“明天”是什么意思？",
+            "pinyin": "“míng tiān” shì shén me yì si?",
+            "en": "What does 明天 mean?"
+          },
+          "options": [
+            {
+              "zh": "星期",
+              "pinyin": "xīng qī",
+              "en": "week; day of week"
+            },
+            {
+              "zh": "周末",
+              "pinyin": "zhōu mò",
+              "en": "weekend"
+            },
+            {
+              "zh": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "zh": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“星期”是什么意思？",
+            "pinyin": "“xīng qī” shì shén me yì si?",
+            "en": "What does 星期 mean?"
+          },
+          "options": [
+            {
+              "zh": "周末",
+              "pinyin": "zhōu mò",
+              "en": "weekend"
+            },
+            {
+              "zh": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            },
+            {
+              "zh": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "zh": "星期",
+              "pinyin": "xīng qī",
+              "en": "week; day of week"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“周末”是什么意思？",
+            "pinyin": "“zhōu mò” shì shén me yì si?",
+            "en": "What does 周末 mean?"
+          },
+          "options": [
+            {
+              "zh": "周末",
+              "pinyin": "zhōu mò",
+              "en": "weekend"
+            },
+            {
+              "zh": "今天",
+              "pinyin": "jīn tiān",
+              "en": "today"
+            },
+            {
+              "zh": "明天",
+              "pinyin": "míng tiān",
+              "en": "tomorrow"
+            },
+            {
+              "zh": "星期",
+              "pinyin": "xīng qī",
+              "en": "week; day of week"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我们星期六上午见面。",
+              "pinyin": "wǒ men xīng qī liù shàng wǔ jiàn miàn.",
+              "en": "Let's meet on Saturday morning."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-school-study",
+      "topic_id": "zh-school-study",
+      "topic": "School and study",
+      "topicDisplay": {
+        "zh": "学校与学习",
+        "pinyin": "xué xiào yǔ xué xí",
+        "en": "School and study"
+      },
+      "title": {
+        "zh": "谈论课程、课堂用品和学习活动",
+        "pinyin": "tán lùn kè chéng, kè táng yòng pǐn hé xué xí huó dòng",
+        "en": "Discussing subjects, classroom items and learning activities"
+      },
+      "summary": {
+        "zh": "本课学习学校与学习中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí xué xiào yǔ xué xí zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 学校与学习, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括老师、学生和作业。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò lǎo shī, xué sheng hé zuò yè.",
+          "en": "Key expressions include teacher, student and homework."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“老师”表示teacher。",
+          "pinyin": "“lǎo shī” biǎo shì teacher.",
+          "en": "老师 means teacher."
+        },
+        {
+          "zh": "“学生”表示student。",
+          "pinyin": "“xué sheng” biǎo shì student.",
+          "en": "学生 means student."
+        },
+        {
+          "zh": "“作业”表示homework。",
+          "pinyin": "“zuò yè” biǎo shì homework.",
+          "en": "作业 means homework."
+        },
+        {
+          "zh": "“图书馆”表示library。",
+          "pinyin": "“tú shū guǎn” biǎo shì library.",
+          "en": "图书馆 means library."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我在图书馆复习汉语。",
+          "pinyin": "wǒ zài tú shū guǎn fù xí hàn yǔ.",
+          "en": "I review Chinese in the library."
+        },
+        {
+          "zh": "你会在什么情况下使用“老师”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “lǎo shī”?",
+          "en": "In what situation would you use 老师?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“老师”是什么意思？",
+            "pinyin": "“lǎo shī” shì shén me yì si?",
+            "en": "What does 老师 mean?"
+          },
+          "options": [
+            {
+              "zh": "学生",
+              "pinyin": "xué sheng",
+              "en": "student"
+            },
+            {
+              "zh": "老师",
+              "pinyin": "lǎo shī",
+              "en": "teacher"
+            },
+            {
+              "zh": "作业",
+              "pinyin": "zuò yè",
+              "en": "homework"
+            },
+            {
+              "zh": "图书馆",
+              "pinyin": "tú shū guǎn",
+              "en": "library"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“学生”是什么意思？",
+            "pinyin": "“xué sheng” shì shén me yì si?",
+            "en": "What does 学生 mean?"
+          },
+          "options": [
+            {
+              "zh": "作业",
+              "pinyin": "zuò yè",
+              "en": "homework"
+            },
+            {
+              "zh": "图书馆",
+              "pinyin": "tú shū guǎn",
+              "en": "library"
+            },
+            {
+              "zh": "学生",
+              "pinyin": "xué sheng",
+              "en": "student"
+            },
+            {
+              "zh": "老师",
+              "pinyin": "lǎo shī",
+              "en": "teacher"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“作业”是什么意思？",
+            "pinyin": "“zuò yè” shì shén me yì si?",
+            "en": "What does 作业 mean?"
+          },
+          "options": [
+            {
+              "zh": "图书馆",
+              "pinyin": "tú shū guǎn",
+              "en": "library"
+            },
+            {
+              "zh": "老师",
+              "pinyin": "lǎo shī",
+              "en": "teacher"
+            },
+            {
+              "zh": "学生",
+              "pinyin": "xué sheng",
+              "en": "student"
+            },
+            {
+              "zh": "作业",
+              "pinyin": "zuò yè",
+              "en": "homework"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“图书馆”是什么意思？",
+            "pinyin": "“tú shū guǎn” shì shén me yì si?",
+            "en": "What does 图书馆 mean?"
+          },
+          "options": [
+            {
+              "zh": "图书馆",
+              "pinyin": "tú shū guǎn",
+              "en": "library"
+            },
+            {
+              "zh": "老师",
+              "pinyin": "lǎo shī",
+              "en": "teacher"
+            },
+            {
+              "zh": "学生",
+              "pinyin": "xué sheng",
+              "en": "student"
+            },
+            {
+              "zh": "作业",
+              "pinyin": "zuò yè",
+              "en": "homework"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我在图书馆复习汉语。",
+              "pinyin": "wǒ zài tú shū guǎn fù xí hàn yǔ.",
+              "en": "I review Chinese in the library."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-home-rooms",
+      "topic_id": "zh-home-rooms",
+      "topic": "Home and rooms",
+      "topicDisplay": {
+        "zh": "家与房间",
+        "pinyin": "jiā yǔ fáng jiān",
+        "en": "Home and rooms"
+      },
+      "title": {
+        "zh": "介绍家居空间和常见家具",
+        "pinyin": "jiè shào jiā jū kōng jiān hé cháng jiàn jiā jù",
+        "en": "Introducing living spaces and common furniture"
+      },
+      "summary": {
+        "zh": "本课学习家与房间中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí jiā yǔ fáng jiān zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 家与房间, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括客厅、卧室和厨房。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò kè tīng, wò shì hé chú fáng.",
+          "en": "Key expressions include living room, bedroom and kitchen."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“客厅”表示living room。",
+          "pinyin": "“kè tīng” biǎo shì living room.",
+          "en": "客厅 means living room."
+        },
+        {
+          "zh": "“卧室”表示bedroom。",
+          "pinyin": "“wò shì” biǎo shì bedroom.",
+          "en": "卧室 means bedroom."
+        },
+        {
+          "zh": "“厨房”表示kitchen。",
+          "pinyin": "“chú fáng” biǎo shì kitchen.",
+          "en": "厨房 means kitchen."
+        },
+        {
+          "zh": "“浴室”表示bathroom。",
+          "pinyin": "“yù shì” biǎo shì bathroom.",
+          "en": "浴室 means bathroom."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "厨房旁边有一个小餐厅。",
+          "pinyin": "chú fáng páng biān yǒu yí ge xiǎo cān tīng.",
+          "en": "There is a small dining room next to the kitchen."
+        },
+        {
+          "zh": "你会在什么情况下使用“客厅”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “kè tīng”?",
+          "en": "In what situation would you use 客厅?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“客厅”是什么意思？",
+            "pinyin": "“kè tīng” shì shén me yì si?",
+            "en": "What does 客厅 mean?"
+          },
+          "options": [
+            {
+              "zh": "卧室",
+              "pinyin": "wò shì",
+              "en": "bedroom"
+            },
+            {
+              "zh": "客厅",
+              "pinyin": "kè tīng",
+              "en": "living room"
+            },
+            {
+              "zh": "厨房",
+              "pinyin": "chú fáng",
+              "en": "kitchen"
+            },
+            {
+              "zh": "浴室",
+              "pinyin": "yù shì",
+              "en": "bathroom"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“卧室”是什么意思？",
+            "pinyin": "“wò shì” shì shén me yì si?",
+            "en": "What does 卧室 mean?"
+          },
+          "options": [
+            {
+              "zh": "厨房",
+              "pinyin": "chú fáng",
+              "en": "kitchen"
+            },
+            {
+              "zh": "浴室",
+              "pinyin": "yù shì",
+              "en": "bathroom"
+            },
+            {
+              "zh": "卧室",
+              "pinyin": "wò shì",
+              "en": "bedroom"
+            },
+            {
+              "zh": "客厅",
+              "pinyin": "kè tīng",
+              "en": "living room"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“厨房”是什么意思？",
+            "pinyin": "“chú fáng” shì shén me yì si?",
+            "en": "What does 厨房 mean?"
+          },
+          "options": [
+            {
+              "zh": "浴室",
+              "pinyin": "yù shì",
+              "en": "bathroom"
+            },
+            {
+              "zh": "客厅",
+              "pinyin": "kè tīng",
+              "en": "living room"
+            },
+            {
+              "zh": "卧室",
+              "pinyin": "wò shì",
+              "en": "bedroom"
+            },
+            {
+              "zh": "厨房",
+              "pinyin": "chú fáng",
+              "en": "kitchen"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“浴室”是什么意思？",
+            "pinyin": "“yù shì” shì shén me yì si?",
+            "en": "What does 浴室 mean?"
+          },
+          "options": [
+            {
+              "zh": "浴室",
+              "pinyin": "yù shì",
+              "en": "bathroom"
+            },
+            {
+              "zh": "客厅",
+              "pinyin": "kè tīng",
+              "en": "living room"
+            },
+            {
+              "zh": "卧室",
+              "pinyin": "wò shì",
+              "en": "bedroom"
+            },
+            {
+              "zh": "厨房",
+              "pinyin": "chú fáng",
+              "en": "kitchen"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "厨房旁边有一个小餐厅。",
+              "pinyin": "chú fáng páng biān yǒu yí ge xiǎo cān tīng.",
+              "en": "There is a small dining room next to the kitchen."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-hobbies-free-time",
+      "topic_id": "zh-hobbies-free-time",
+      "topic": "Hobbies and free time",
+      "topicDisplay": {
+        "zh": "爱好与休闲",
+        "pinyin": "ài hào yǔ xiū xián",
+        "en": "Hobbies and free time"
+      },
+      "title": {
+        "zh": "表达兴趣、休闲活动和喜好",
+        "pinyin": "biǎo dá xìng qù, xiū xián huó dòng hé xǐ hào",
+        "en": "Expressing interests and leisure activities"
+      },
+      "summary": {
+        "zh": "本课学习爱好与休闲中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí ài hào yǔ xiū xián zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 爱好与休闲, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括音乐、运动和画画。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò yīn yuè, yùn dòng hé huà huà.",
+          "en": "Key expressions include music, sports and draw; paint."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“音乐”表示music。",
+          "pinyin": "“yīn yuè” biǎo shì music.",
+          "en": "音乐 means music."
+        },
+        {
+          "zh": "“运动”表示sports。",
+          "pinyin": "“yùn dòng” biǎo shì sports.",
+          "en": "运动 means sports."
+        },
+        {
+          "zh": "“画画”表示draw; paint。",
+          "pinyin": "“huà huà” biǎo shì draw; paint.",
+          "en": "画画 means draw; paint."
+        },
+        {
+          "zh": "“旅行”表示travel。",
+          "pinyin": "“lǚ xíng” biǎo shì travel.",
+          "en": "旅行 means travel."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我喜欢听音乐和打篮球。",
+          "pinyin": "wǒ xǐ huan tīng yīn yuè hé dǎ lán qiú.",
+          "en": "I like listening to music and playing basketball."
+        },
+        {
+          "zh": "你会在什么情况下使用“音乐”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “yīn yuè”?",
+          "en": "In what situation would you use 音乐?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“音乐”是什么意思？",
+            "pinyin": "“yīn yuè” shì shén me yì si?",
+            "en": "What does 音乐 mean?"
+          },
+          "options": [
+            {
+              "zh": "运动",
+              "pinyin": "yùn dòng",
+              "en": "sports"
+            },
+            {
+              "zh": "音乐",
+              "pinyin": "yīn yuè",
+              "en": "music"
+            },
+            {
+              "zh": "画画",
+              "pinyin": "huà huà",
+              "en": "draw; paint"
+            },
+            {
+              "zh": "旅行",
+              "pinyin": "lǚ xíng",
+              "en": "travel"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“运动”是什么意思？",
+            "pinyin": "“yùn dòng” shì shén me yì si?",
+            "en": "What does 运动 mean?"
+          },
+          "options": [
+            {
+              "zh": "画画",
+              "pinyin": "huà huà",
+              "en": "draw; paint"
+            },
+            {
+              "zh": "旅行",
+              "pinyin": "lǚ xíng",
+              "en": "travel"
+            },
+            {
+              "zh": "运动",
+              "pinyin": "yùn dòng",
+              "en": "sports"
+            },
+            {
+              "zh": "音乐",
+              "pinyin": "yīn yuè",
+              "en": "music"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“画画”是什么意思？",
+            "pinyin": "“huà huà” shì shén me yì si?",
+            "en": "What does 画画 mean?"
+          },
+          "options": [
+            {
+              "zh": "旅行",
+              "pinyin": "lǚ xíng",
+              "en": "travel"
+            },
+            {
+              "zh": "音乐",
+              "pinyin": "yīn yuè",
+              "en": "music"
+            },
+            {
+              "zh": "运动",
+              "pinyin": "yùn dòng",
+              "en": "sports"
+            },
+            {
+              "zh": "画画",
+              "pinyin": "huà huà",
+              "en": "draw; paint"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“旅行”是什么意思？",
+            "pinyin": "“lǚ xíng” shì shén me yì si?",
+            "en": "What does 旅行 mean?"
+          },
+          "options": [
+            {
+              "zh": "旅行",
+              "pinyin": "lǚ xíng",
+              "en": "travel"
+            },
+            {
+              "zh": "音乐",
+              "pinyin": "yīn yuè",
+              "en": "music"
+            },
+            {
+              "zh": "运动",
+              "pinyin": "yùn dòng",
+              "en": "sports"
+            },
+            {
+              "zh": "画画",
+              "pinyin": "huà huà",
+              "en": "draw; paint"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我喜欢听音乐和打篮球。",
+              "pinyin": "wǒ xǐ huan tīng yīn yuè hé dǎ lán qiú.",
+              "en": "I like listening to music and playing basketball."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-body-health",
+      "topic_id": "zh-body-health",
+      "topic": "Body and health",
+      "topicDisplay": {
+        "zh": "身体与健康",
+        "pinyin": "shēn tǐ yǔ jiàn kāng",
+        "en": "Body and health"
+      },
+      "title": {
+        "zh": "表达身体部位和简单健康状况",
+        "pinyin": "biǎo dá shēn tǐ bù wèi hé jiǎn dān jiàn kāng zhuàng kuàng",
+        "en": "Describing body parts and basic health conditions"
+      },
+      "summary": {
+        "zh": "本课学习身体与健康中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí shēn tǐ yǔ jiàn kāng zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 身体与健康, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括头、眼睛和肚子。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò tóu, yǎn jing hé dù zi.",
+          "en": "Key expressions include head, eyes and stomach."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“头”表示head。",
+          "pinyin": "“tóu” biǎo shì head.",
+          "en": "头 means head."
+        },
+        {
+          "zh": "“眼睛”表示eyes。",
+          "pinyin": "“yǎn jing” biǎo shì eyes.",
+          "en": "眼睛 means eyes."
+        },
+        {
+          "zh": "“肚子”表示stomach。",
+          "pinyin": "“dù zi” biǎo shì stomach.",
+          "en": "肚子 means stomach."
+        },
+        {
+          "zh": "“休息”表示rest。",
+          "pinyin": "“xiū xi” biǎo shì rest.",
+          "en": "休息 means rest."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我头疼，想休息一下。",
+          "pinyin": "wǒ tóu téng, xiǎng xiū xi yí xià.",
+          "en": "I have a headache and want to rest."
+        },
+        {
+          "zh": "你会在什么情况下使用“头”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “tóu”?",
+          "en": "In what situation would you use 头?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“头”是什么意思？",
+            "pinyin": "“tóu” shì shén me yì si?",
+            "en": "What does 头 mean?"
+          },
+          "options": [
+            {
+              "zh": "眼睛",
+              "pinyin": "yǎn jing",
+              "en": "eyes"
+            },
+            {
+              "zh": "头",
+              "pinyin": "tóu",
+              "en": "head"
+            },
+            {
+              "zh": "肚子",
+              "pinyin": "dù zi",
+              "en": "stomach"
+            },
+            {
+              "zh": "休息",
+              "pinyin": "xiū xi",
+              "en": "rest"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“眼睛”是什么意思？",
+            "pinyin": "“yǎn jing” shì shén me yì si?",
+            "en": "What does 眼睛 mean?"
+          },
+          "options": [
+            {
+              "zh": "肚子",
+              "pinyin": "dù zi",
+              "en": "stomach"
+            },
+            {
+              "zh": "休息",
+              "pinyin": "xiū xi",
+              "en": "rest"
+            },
+            {
+              "zh": "眼睛",
+              "pinyin": "yǎn jing",
+              "en": "eyes"
+            },
+            {
+              "zh": "头",
+              "pinyin": "tóu",
+              "en": "head"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“肚子”是什么意思？",
+            "pinyin": "“dù zi” shì shén me yì si?",
+            "en": "What does 肚子 mean?"
+          },
+          "options": [
+            {
+              "zh": "休息",
+              "pinyin": "xiū xi",
+              "en": "rest"
+            },
+            {
+              "zh": "头",
+              "pinyin": "tóu",
+              "en": "head"
+            },
+            {
+              "zh": "眼睛",
+              "pinyin": "yǎn jing",
+              "en": "eyes"
+            },
+            {
+              "zh": "肚子",
+              "pinyin": "dù zi",
+              "en": "stomach"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“休息”是什么意思？",
+            "pinyin": "“xiū xi” shì shén me yì si?",
+            "en": "What does 休息 mean?"
+          },
+          "options": [
+            {
+              "zh": "休息",
+              "pinyin": "xiū xi",
+              "en": "rest"
+            },
+            {
+              "zh": "头",
+              "pinyin": "tóu",
+              "en": "head"
+            },
+            {
+              "zh": "眼睛",
+              "pinyin": "yǎn jing",
+              "en": "eyes"
+            },
+            {
+              "zh": "肚子",
+              "pinyin": "dù zi",
+              "en": "stomach"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我头疼，想休息一下。",
+              "pinyin": "wǒ tóu téng, xiǎng xiū xi yí xià.",
+              "en": "I have a headache and want to rest."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-directions-location",
+      "topic_id": "zh-directions-location",
+      "topic": "Directions and location",
+      "topicDisplay": {
+        "zh": "方向与位置",
+        "pinyin": "fāng xiàng yǔ wèi zhì",
+        "en": "Directions and location"
+      },
+      "title": {
+        "zh": "说明地点以及左右前后等方位",
+        "pinyin": "shuō míng dì diǎn yǐ jí zuǒ yòu qián hòu děng fāng wèi",
+        "en": "Explaining places and positions such as left, right, front and behind"
+      },
+      "summary": {
+        "zh": "本课学习方向与位置中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí fāng xiàng yǔ wèi zhì zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 方向与位置, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括左边、右边和前面。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò zuǒ biān, yòu biān hé qián miàn.",
+          "en": "Key expressions include left side, right side and in front."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“左边”表示left side。",
+          "pinyin": "“zuǒ biān” biǎo shì left side.",
+          "en": "左边 means left side."
+        },
+        {
+          "zh": "“右边”表示right side。",
+          "pinyin": "“yòu biān” biǎo shì right side.",
+          "en": "右边 means right side."
+        },
+        {
+          "zh": "“前面”表示in front。",
+          "pinyin": "“qián miàn” biǎo shì in front.",
+          "en": "前面 means in front."
+        },
+        {
+          "zh": "“对面”表示opposite。",
+          "pinyin": "“duì miàn” biǎo shì opposite.",
+          "en": "对面 means opposite."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "银行在学校的对面。",
+          "pinyin": "yín háng zài xué xiào de duì miàn.",
+          "en": "The bank is opposite the school."
+        },
+        {
+          "zh": "你会在什么情况下使用“左边”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “zuǒ biān”?",
+          "en": "In what situation would you use 左边?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“左边”是什么意思？",
+            "pinyin": "“zuǒ biān” shì shén me yì si?",
+            "en": "What does 左边 mean?"
+          },
+          "options": [
+            {
+              "zh": "右边",
+              "pinyin": "yòu biān",
+              "en": "right side"
+            },
+            {
+              "zh": "左边",
+              "pinyin": "zuǒ biān",
+              "en": "left side"
+            },
+            {
+              "zh": "前面",
+              "pinyin": "qián miàn",
+              "en": "in front"
+            },
+            {
+              "zh": "对面",
+              "pinyin": "duì miàn",
+              "en": "opposite"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“右边”是什么意思？",
+            "pinyin": "“yòu biān” shì shén me yì si?",
+            "en": "What does 右边 mean?"
+          },
+          "options": [
+            {
+              "zh": "前面",
+              "pinyin": "qián miàn",
+              "en": "in front"
+            },
+            {
+              "zh": "对面",
+              "pinyin": "duì miàn",
+              "en": "opposite"
+            },
+            {
+              "zh": "右边",
+              "pinyin": "yòu biān",
+              "en": "right side"
+            },
+            {
+              "zh": "左边",
+              "pinyin": "zuǒ biān",
+              "en": "left side"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“前面”是什么意思？",
+            "pinyin": "“qián miàn” shì shén me yì si?",
+            "en": "What does 前面 mean?"
+          },
+          "options": [
+            {
+              "zh": "对面",
+              "pinyin": "duì miàn",
+              "en": "opposite"
+            },
+            {
+              "zh": "左边",
+              "pinyin": "zuǒ biān",
+              "en": "left side"
+            },
+            {
+              "zh": "右边",
+              "pinyin": "yòu biān",
+              "en": "right side"
+            },
+            {
+              "zh": "前面",
+              "pinyin": "qián miàn",
+              "en": "in front"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“对面”是什么意思？",
+            "pinyin": "“duì miàn” shì shén me yì si?",
+            "en": "What does 对面 mean?"
+          },
+          "options": [
+            {
+              "zh": "对面",
+              "pinyin": "duì miàn",
+              "en": "opposite"
+            },
+            {
+              "zh": "左边",
+              "pinyin": "zuǒ biān",
+              "en": "left side"
+            },
+            {
+              "zh": "右边",
+              "pinyin": "yòu biān",
+              "en": "right side"
+            },
+            {
+              "zh": "前面",
+              "pinyin": "qián miàn",
+              "en": "in front"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "银行在学校的对面。",
+              "pinyin": "yín háng zài xué xiào de duì miàn.",
+              "en": "The bank is opposite the school."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-asking-help",
+      "topic_id": "zh-asking-help",
+      "topic": "Requests and asking for help",
+      "topicDisplay": {
+        "zh": "请求与寻求帮助",
+        "pinyin": "qǐng qiú yǔ xún qiú bāng zhù",
+        "en": "Requests and asking for help"
+      },
+      "title": {
+        "zh": "用礼貌表达提出请求并回应帮助",
+        "pinyin": "yòng lǐ mào biǎo dá tí chū qǐng qiú bìng huí yìng bāng zhù",
+        "en": "Making polite requests and responding to help"
+      },
+      "summary": {
+        "zh": "本课学习请求与寻求帮助中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí qǐng qiú yǔ xún qiú bāng zhù zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 请求与寻求帮助, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括请、帮忙和可以。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò qǐng, bāng máng hé kě yǐ.",
+          "en": "Key expressions include please; invite, help; lend a hand and can; may."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“请”表示please; invite。",
+          "pinyin": "“qǐng” biǎo shì please; invite.",
+          "en": "请 means please; invite."
+        },
+        {
+          "zh": "“帮忙”表示help; lend a hand。",
+          "pinyin": "“bāng máng” biǎo shì help; lend a hand.",
+          "en": "帮忙 means help; lend a hand."
+        },
+        {
+          "zh": "“可以”表示can; may。",
+          "pinyin": "“kě yǐ” biǎo shì can; may.",
+          "en": "可以 means can; may."
+        },
+        {
+          "zh": "“没关系”表示it is all right。",
+          "pinyin": "“méi guān xi” biǎo shì it is all right.",
+          "en": "没关系 means it is all right."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "请你帮我一下，好吗？",
+          "pinyin": "qǐng nǐ bāng wǒ yí xià, hǎo ma?",
+          "en": "Could you help me for a moment?"
+        },
+        {
+          "zh": "你会在什么情况下使用“请”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “qǐng”?",
+          "en": "In what situation would you use 请?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“请”是什么意思？",
+            "pinyin": "“qǐng” shì shén me yì si?",
+            "en": "What does 请 mean?"
+          },
+          "options": [
+            {
+              "zh": "帮忙",
+              "pinyin": "bāng máng",
+              "en": "help; lend a hand"
+            },
+            {
+              "zh": "请",
+              "pinyin": "qǐng",
+              "en": "please; invite"
+            },
+            {
+              "zh": "可以",
+              "pinyin": "kě yǐ",
+              "en": "can; may"
+            },
+            {
+              "zh": "没关系",
+              "pinyin": "méi guān xi",
+              "en": "it is all right"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“帮忙”是什么意思？",
+            "pinyin": "“bāng máng” shì shén me yì si?",
+            "en": "What does 帮忙 mean?"
+          },
+          "options": [
+            {
+              "zh": "可以",
+              "pinyin": "kě yǐ",
+              "en": "can; may"
+            },
+            {
+              "zh": "没关系",
+              "pinyin": "méi guān xi",
+              "en": "it is all right"
+            },
+            {
+              "zh": "帮忙",
+              "pinyin": "bāng máng",
+              "en": "help; lend a hand"
+            },
+            {
+              "zh": "请",
+              "pinyin": "qǐng",
+              "en": "please; invite"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“可以”是什么意思？",
+            "pinyin": "“kě yǐ” shì shén me yì si?",
+            "en": "What does 可以 mean?"
+          },
+          "options": [
+            {
+              "zh": "没关系",
+              "pinyin": "méi guān xi",
+              "en": "it is all right"
+            },
+            {
+              "zh": "请",
+              "pinyin": "qǐng",
+              "en": "please; invite"
+            },
+            {
+              "zh": "帮忙",
+              "pinyin": "bāng máng",
+              "en": "help; lend a hand"
+            },
+            {
+              "zh": "可以",
+              "pinyin": "kě yǐ",
+              "en": "can; may"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“没关系”是什么意思？",
+            "pinyin": "“méi guān xi” shì shén me yì si?",
+            "en": "What does 没关系 mean?"
+          },
+          "options": [
+            {
+              "zh": "没关系",
+              "pinyin": "méi guān xi",
+              "en": "it is all right"
+            },
+            {
+              "zh": "请",
+              "pinyin": "qǐng",
+              "en": "please; invite"
+            },
+            {
+              "zh": "帮忙",
+              "pinyin": "bāng máng",
+              "en": "help; lend a hand"
+            },
+            {
+              "zh": "可以",
+              "pinyin": "kě yǐ",
+              "en": "can; may"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "请你帮我一下，好吗？",
+              "pinyin": "qǐng nǐ bāng wǒ yí xià, hǎo ma?",
+              "en": "Could you help me for a moment?"
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-describing-people",
+      "topic_id": "zh-describing-people",
+      "topic": "Describing people",
+      "topicDisplay": {
+        "zh": "描述人物",
+        "pinyin": "miáo shù rén wù",
+        "en": "Describing people"
+      },
+      "title": {
+        "zh": "使用常见形容词描述人物外貌与性格",
+        "pinyin": "shǐ yòng cháng jiàn xíng róng cí miáo shù rén wù wài mào yǔ xìng gé",
+        "en": "Using common adjectives for appearance and personality"
+      },
+      "summary": {
+        "zh": "本课学习描述人物中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí miáo shù rén wù zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 描述人物, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括高、矮和友好。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò gāo, ǎi hé yǒu hǎo.",
+          "en": "Key expressions include tall, short and friendly."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“高”表示tall。",
+          "pinyin": "“gāo” biǎo shì tall.",
+          "en": "高 means tall."
+        },
+        {
+          "zh": "“矮”表示short。",
+          "pinyin": "“ǎi” biǎo shì short.",
+          "en": "矮 means short."
+        },
+        {
+          "zh": "“友好”表示friendly。",
+          "pinyin": "“yǒu hǎo” biǎo shì friendly.",
+          "en": "友好 means friendly."
+        },
+        {
+          "zh": "“认真”表示serious; conscientious。",
+          "pinyin": "“rèn zhēn” biǎo shì serious; conscientious.",
+          "en": "认真 means serious; conscientious."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "她很友好，也很认真。",
+          "pinyin": "tā hěn yǒu hǎo, yě hěn rèn zhēn.",
+          "en": "She is friendly and conscientious."
+        },
+        {
+          "zh": "你会在什么情况下使用“高”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “gāo”?",
+          "en": "In what situation would you use 高?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“高”是什么意思？",
+            "pinyin": "“gāo” shì shén me yì si?",
+            "en": "What does 高 mean?"
+          },
+          "options": [
+            {
+              "zh": "矮",
+              "pinyin": "ǎi",
+              "en": "short"
+            },
+            {
+              "zh": "高",
+              "pinyin": "gāo",
+              "en": "tall"
+            },
+            {
+              "zh": "友好",
+              "pinyin": "yǒu hǎo",
+              "en": "friendly"
+            },
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "serious; conscientious"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“矮”是什么意思？",
+            "pinyin": "“ǎi” shì shén me yì si?",
+            "en": "What does 矮 mean?"
+          },
+          "options": [
+            {
+              "zh": "友好",
+              "pinyin": "yǒu hǎo",
+              "en": "friendly"
+            },
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "serious; conscientious"
+            },
+            {
+              "zh": "矮",
+              "pinyin": "ǎi",
+              "en": "short"
+            },
+            {
+              "zh": "高",
+              "pinyin": "gāo",
+              "en": "tall"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“友好”是什么意思？",
+            "pinyin": "“yǒu hǎo” shì shén me yì si?",
+            "en": "What does 友好 mean?"
+          },
+          "options": [
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "serious; conscientious"
+            },
+            {
+              "zh": "高",
+              "pinyin": "gāo",
+              "en": "tall"
+            },
+            {
+              "zh": "矮",
+              "pinyin": "ǎi",
+              "en": "short"
+            },
+            {
+              "zh": "友好",
+              "pinyin": "yǒu hǎo",
+              "en": "friendly"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“认真”是什么意思？",
+            "pinyin": "“rèn zhēn” shì shén me yì si?",
+            "en": "What does 认真 mean?"
+          },
+          "options": [
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "serious; conscientious"
+            },
+            {
+              "zh": "高",
+              "pinyin": "gāo",
+              "en": "tall"
+            },
+            {
+              "zh": "矮",
+              "pinyin": "ǎi",
+              "en": "short"
+            },
+            {
+              "zh": "友好",
+              "pinyin": "yǒu hǎo",
+              "en": "friendly"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "她很友好，也很认真。",
+              "pinyin": "tā hěn yǒu hǎo, yě hěn rèn zhēn.",
+              "en": "She is friendly and conscientious."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-town-places",
+      "topic_id": "zh-town-places",
+      "topic": "Places around town",
+      "topicDisplay": {
+        "zh": "城镇里的常见地点",
+        "pinyin": "chéng zhèn lǐ de cháng jiàn dì diǎn",
+        "en": "Places around town"
+      },
+      "title": {
+        "zh": "认识城镇服务和公共场所",
+        "pinyin": "rèn shi chéng zhèn fú wù hé gōng gòng chǎng suǒ",
+        "en": "Recognising town services and public places"
+      },
+      "summary": {
+        "zh": "本课学习城镇里的常见地点中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí chéng zhèn lǐ de cháng jiàn dì diǎn zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 城镇里的常见地点, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括银行、药店和超市。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò yín háng, yào diàn hé chāo shì.",
+          "en": "Key expressions include bank, pharmacy and supermarket."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“银行”表示bank。",
+          "pinyin": "“yín háng” biǎo shì bank.",
+          "en": "银行 means bank."
+        },
+        {
+          "zh": "“药店”表示pharmacy。",
+          "pinyin": "“yào diàn” biǎo shì pharmacy.",
+          "en": "药店 means pharmacy."
+        },
+        {
+          "zh": "“超市”表示supermarket。",
+          "pinyin": "“chāo shì” biǎo shì supermarket.",
+          "en": "超市 means supermarket."
+        },
+        {
+          "zh": "“邮局”表示post office。",
+          "pinyin": "“yóu jú” biǎo shì post office.",
+          "en": "邮局 means post office."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我去药店买药。",
+          "pinyin": "wǒ qù yào diàn mǎi yào.",
+          "en": "I am going to the pharmacy to buy medicine."
+        },
+        {
+          "zh": "你会在什么情况下使用“银行”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “yín háng”?",
+          "en": "In what situation would you use 银行?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“银行”是什么意思？",
+            "pinyin": "“yín háng” shì shén me yì si?",
+            "en": "What does 银行 mean?"
+          },
+          "options": [
+            {
+              "zh": "药店",
+              "pinyin": "yào diàn",
+              "en": "pharmacy"
+            },
+            {
+              "zh": "银行",
+              "pinyin": "yín háng",
+              "en": "bank"
+            },
+            {
+              "zh": "超市",
+              "pinyin": "chāo shì",
+              "en": "supermarket"
+            },
+            {
+              "zh": "邮局",
+              "pinyin": "yóu jú",
+              "en": "post office"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“药店”是什么意思？",
+            "pinyin": "“yào diàn” shì shén me yì si?",
+            "en": "What does 药店 mean?"
+          },
+          "options": [
+            {
+              "zh": "超市",
+              "pinyin": "chāo shì",
+              "en": "supermarket"
+            },
+            {
+              "zh": "邮局",
+              "pinyin": "yóu jú",
+              "en": "post office"
+            },
+            {
+              "zh": "药店",
+              "pinyin": "yào diàn",
+              "en": "pharmacy"
+            },
+            {
+              "zh": "银行",
+              "pinyin": "yín háng",
+              "en": "bank"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“超市”是什么意思？",
+            "pinyin": "“chāo shì” shì shén me yì si?",
+            "en": "What does 超市 mean?"
+          },
+          "options": [
+            {
+              "zh": "邮局",
+              "pinyin": "yóu jú",
+              "en": "post office"
+            },
+            {
+              "zh": "银行",
+              "pinyin": "yín háng",
+              "en": "bank"
+            },
+            {
+              "zh": "药店",
+              "pinyin": "yào diàn",
+              "en": "pharmacy"
+            },
+            {
+              "zh": "超市",
+              "pinyin": "chāo shì",
+              "en": "supermarket"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“邮局”是什么意思？",
+            "pinyin": "“yóu jú” shì shén me yì si?",
+            "en": "What does 邮局 mean?"
+          },
+          "options": [
+            {
+              "zh": "邮局",
+              "pinyin": "yóu jú",
+              "en": "post office"
+            },
+            {
+              "zh": "银行",
+              "pinyin": "yín háng",
+              "en": "bank"
+            },
+            {
+              "zh": "药店",
+              "pinyin": "yào diàn",
+              "en": "pharmacy"
+            },
+            {
+              "zh": "超市",
+              "pinyin": "chāo shì",
+              "en": "supermarket"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我去药店买药。",
+              "pinyin": "wǒ qù yào diàn mǎi yào.",
+              "en": "I am going to the pharmacy to buy medicine."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-b-phone-messages",
+      "topic_id": "zh-phone-messages",
+      "topic": "Phone and digital communication",
+      "topicDisplay": {
+        "zh": "电话与数字沟通",
+        "pinyin": "diàn huà yǔ shù zì gōu tōng",
+        "en": "Phone and digital communication"
+      },
+      "title": {
+        "zh": "进行简单电话交流和数字沟通",
+        "pinyin": "jìn xíng jiǎn dān diàn huà jiāo liú hé shù zì gōu tōng",
+        "en": "Handling simple phone and digital conversations"
+      },
+      "summary": {
+        "zh": "本课学习电话与数字沟通中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí diàn huà yǔ shù zì gōu tōng zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 电话与数字沟通, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括电话、消息和号码。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò diàn huà, xiāo xi hé hào mǎ.",
+          "en": "Key expressions include telephone; call, message; news and number."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“电话”表示telephone; call。",
+          "pinyin": "“diàn huà” biǎo shì telephone; call.",
+          "en": "电话 means telephone; call."
+        },
+        {
+          "zh": "“消息”表示message; news。",
+          "pinyin": "“xiāo xi” biǎo shì message; news.",
+          "en": "消息 means message; news."
+        },
+        {
+          "zh": "“号码”表示number。",
+          "pinyin": "“hào mǎ” biǎo shì number.",
+          "en": "号码 means number."
+        },
+        {
+          "zh": "“回复”表示reply。",
+          "pinyin": "“huí fù” biǎo shì reply.",
+          "en": "回复 means reply."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我可以给你发一条消息吗？",
+          "pinyin": "wǒ kě yǐ gěi nǐ fā yì tiáo xiāo xi ma?",
+          "en": "May I send you a message?"
+        },
+        {
+          "zh": "你会在什么情况下使用“电话”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “diàn huà”?",
+          "en": "In what situation would you use 电话?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“电话”是什么意思？",
+            "pinyin": "“diàn huà” shì shén me yì si?",
+            "en": "What does 电话 mean?"
+          },
+          "options": [
+            {
+              "zh": "消息",
+              "pinyin": "xiāo xi",
+              "en": "message; news"
+            },
+            {
+              "zh": "电话",
+              "pinyin": "diàn huà",
+              "en": "telephone; call"
+            },
+            {
+              "zh": "号码",
+              "pinyin": "hào mǎ",
+              "en": "number"
+            },
+            {
+              "zh": "回复",
+              "pinyin": "huí fù",
+              "en": "reply"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“消息”是什么意思？",
+            "pinyin": "“xiāo xi” shì shén me yì si?",
+            "en": "What does 消息 mean?"
+          },
+          "options": [
+            {
+              "zh": "号码",
+              "pinyin": "hào mǎ",
+              "en": "number"
+            },
+            {
+              "zh": "回复",
+              "pinyin": "huí fù",
+              "en": "reply"
+            },
+            {
+              "zh": "消息",
+              "pinyin": "xiāo xi",
+              "en": "message; news"
+            },
+            {
+              "zh": "电话",
+              "pinyin": "diàn huà",
+              "en": "telephone; call"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“号码”是什么意思？",
+            "pinyin": "“hào mǎ” shì shén me yì si?",
+            "en": "What does 号码 mean?"
+          },
+          "options": [
+            {
+              "zh": "回复",
+              "pinyin": "huí fù",
+              "en": "reply"
+            },
+            {
+              "zh": "电话",
+              "pinyin": "diàn huà",
+              "en": "telephone; call"
+            },
+            {
+              "zh": "消息",
+              "pinyin": "xiāo xi",
+              "en": "message; news"
+            },
+            {
+              "zh": "号码",
+              "pinyin": "hào mǎ",
+              "en": "number"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“回复”是什么意思？",
+            "pinyin": "“huí fù” shì shén me yì si?",
+            "en": "What does 回复 mean?"
+          },
+          "options": [
+            {
+              "zh": "回复",
+              "pinyin": "huí fù",
+              "en": "reply"
+            },
+            {
+              "zh": "电话",
+              "pinyin": "diàn huà",
+              "en": "telephone; call"
+            },
+            {
+              "zh": "消息",
+              "pinyin": "xiāo xi",
+              "en": "message; news"
+            },
+            {
+              "zh": "号码",
+              "pinyin": "hào mǎ",
+              "en": "number"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我可以给你发一条消息吗？",
+              "pinyin": "wǒ kě yǐ gěi nǐ fā yì tiáo xiāo xi ma?",
+              "en": "May I send you a message?"
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
     }
   ],
   "intermediate": [
@@ -3839,6 +8429,5136 @@ window.SWIFT_CHINESE_LESSONS = {
           "answer": 0
         }
       ]
+    },
+    {
+      "id": "zh-i-measure-objects",
+      "topic_id": "zh-measure-objects",
+      "topic": "Measure words for everyday objects",
+      "topicDisplay": {
+        "zh": "日常物品的量词",
+        "pinyin": "rì cháng wù pǐn de liàng cí",
+        "en": "Measure words for everyday objects"
+      },
+      "title": {
+        "zh": "根据物品类别选择常见量词",
+        "pinyin": "gēn jù wù pǐn lèi bié xuǎn zé cháng jiàn liàng cí",
+        "en": "Choosing measure words for different object categories"
+      },
+      "summary": {
+        "zh": "本课学习日常物品的量词中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí rì cháng wù pǐn de liàng cí zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 日常物品的量词, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括本、张和把。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò běn, zhāng hé bǎ.",
+          "en": "Key expressions include measure word for books, measure word for flat objects and measure word for handled objects."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“本”表示measure word for books。",
+          "pinyin": "“běn” biǎo shì measure word for books.",
+          "en": "本 means measure word for books."
+        },
+        {
+          "zh": "“张”表示measure word for flat objects。",
+          "pinyin": "“zhāng” biǎo shì measure word for flat objects.",
+          "en": "张 means measure word for flat objects."
+        },
+        {
+          "zh": "“把”表示measure word for handled objects。",
+          "pinyin": "“bǎ” biǎo shì measure word for handled objects.",
+          "en": "把 means measure word for handled objects."
+        },
+        {
+          "zh": "“条”表示measure word for long flexible objects。",
+          "pinyin": "“tiáo” biǎo shì measure word for long flexible objects.",
+          "en": "条 means measure word for long flexible objects."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "桌子上有两本书和三张纸。",
+          "pinyin": "zhuō zi shàng yǒu liǎng běn shū hé sān zhāng zhǐ.",
+          "en": "There are two books and three sheets of paper on the table."
+        },
+        {
+          "zh": "你会在什么情况下使用“本”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “běn”?",
+          "en": "In what situation would you use 本?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“本”是什么意思？",
+            "pinyin": "“běn” shì shén me yì si?",
+            "en": "What does 本 mean?"
+          },
+          "options": [
+            {
+              "zh": "张",
+              "pinyin": "zhāng",
+              "en": "measure word for flat objects"
+            },
+            {
+              "zh": "本",
+              "pinyin": "běn",
+              "en": "measure word for books"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "measure word for handled objects"
+            },
+            {
+              "zh": "条",
+              "pinyin": "tiáo",
+              "en": "measure word for long flexible objects"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“张”是什么意思？",
+            "pinyin": "“zhāng” shì shén me yì si?",
+            "en": "What does 张 mean?"
+          },
+          "options": [
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "measure word for handled objects"
+            },
+            {
+              "zh": "条",
+              "pinyin": "tiáo",
+              "en": "measure word for long flexible objects"
+            },
+            {
+              "zh": "张",
+              "pinyin": "zhāng",
+              "en": "measure word for flat objects"
+            },
+            {
+              "zh": "本",
+              "pinyin": "běn",
+              "en": "measure word for books"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“把”是什么意思？",
+            "pinyin": "“bǎ” shì shén me yì si?",
+            "en": "What does 把 mean?"
+          },
+          "options": [
+            {
+              "zh": "条",
+              "pinyin": "tiáo",
+              "en": "measure word for long flexible objects"
+            },
+            {
+              "zh": "本",
+              "pinyin": "běn",
+              "en": "measure word for books"
+            },
+            {
+              "zh": "张",
+              "pinyin": "zhāng",
+              "en": "measure word for flat objects"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "measure word for handled objects"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“条”是什么意思？",
+            "pinyin": "“tiáo” shì shén me yì si?",
+            "en": "What does 条 mean?"
+          },
+          "options": [
+            {
+              "zh": "条",
+              "pinyin": "tiáo",
+              "en": "measure word for long flexible objects"
+            },
+            {
+              "zh": "本",
+              "pinyin": "běn",
+              "en": "measure word for books"
+            },
+            {
+              "zh": "张",
+              "pinyin": "zhāng",
+              "en": "measure word for flat objects"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "measure word for handled objects"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "桌子上有两本书和三张纸。",
+              "pinyin": "zhuō zi shàng yǒu liǎng běn shū hé sān zhāng zhǐ.",
+              "en": "There are two books and three sheets of paper on the table."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-direction-complements",
+      "topic_id": "zh-direction-complements",
+      "topic": "Directional complements",
+      "topicDisplay": {
+        "zh": "趋向补语",
+        "pinyin": "qū xiàng bǔ yǔ",
+        "en": "Directional complements"
+      },
+      "title": {
+        "zh": "用来、去、上、下、进、出等补语说明动作方向",
+        "pinyin": "yòng lái, qù, shàng, xià, jìn, chū děng bǔ yǔ shuō míng dòng zuò fāng xiàng",
+        "en": "Using 来、去、上、下、进 and 出 to show direction"
+      },
+      "summary": {
+        "zh": "本课学习趋向补语中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí qū xiàng bǔ yǔ zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 趋向补语, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括进来、出去和上来。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò jìn lái, chū qu hé shàng lái.",
+          "en": "Key expressions include come in, go out and come up."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“进来”表示come in。",
+          "pinyin": "“jìn lái” biǎo shì come in.",
+          "en": "进来 means come in."
+        },
+        {
+          "zh": "“出去”表示go out。",
+          "pinyin": "“chū qu” biǎo shì go out.",
+          "en": "出去 means go out."
+        },
+        {
+          "zh": "“上来”表示come up。",
+          "pinyin": "“shàng lái” biǎo shì come up.",
+          "en": "上来 means come up."
+        },
+        {
+          "zh": "“回去”表示go back。",
+          "pinyin": "“huí qu” biǎo shì go back.",
+          "en": "回去 means go back."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "请把书拿进来。",
+          "pinyin": "qǐng bǎ shū ná jìn lái.",
+          "en": "Please bring the book in."
+        },
+        {
+          "zh": "你会在什么情况下使用“进来”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “jìn lái”?",
+          "en": "In what situation would you use 进来?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“进来”是什么意思？",
+            "pinyin": "“jìn lái” shì shén me yì si?",
+            "en": "What does 进来 mean?"
+          },
+          "options": [
+            {
+              "zh": "出去",
+              "pinyin": "chū qu",
+              "en": "go out"
+            },
+            {
+              "zh": "进来",
+              "pinyin": "jìn lái",
+              "en": "come in"
+            },
+            {
+              "zh": "上来",
+              "pinyin": "shàng lái",
+              "en": "come up"
+            },
+            {
+              "zh": "回去",
+              "pinyin": "huí qu",
+              "en": "go back"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“出去”是什么意思？",
+            "pinyin": "“chū qu” shì shén me yì si?",
+            "en": "What does 出去 mean?"
+          },
+          "options": [
+            {
+              "zh": "上来",
+              "pinyin": "shàng lái",
+              "en": "come up"
+            },
+            {
+              "zh": "回去",
+              "pinyin": "huí qu",
+              "en": "go back"
+            },
+            {
+              "zh": "出去",
+              "pinyin": "chū qu",
+              "en": "go out"
+            },
+            {
+              "zh": "进来",
+              "pinyin": "jìn lái",
+              "en": "come in"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“上来”是什么意思？",
+            "pinyin": "“shàng lái” shì shén me yì si?",
+            "en": "What does 上来 mean?"
+          },
+          "options": [
+            {
+              "zh": "回去",
+              "pinyin": "huí qu",
+              "en": "go back"
+            },
+            {
+              "zh": "进来",
+              "pinyin": "jìn lái",
+              "en": "come in"
+            },
+            {
+              "zh": "出去",
+              "pinyin": "chū qu",
+              "en": "go out"
+            },
+            {
+              "zh": "上来",
+              "pinyin": "shàng lái",
+              "en": "come up"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“回去”是什么意思？",
+            "pinyin": "“huí qu” shì shén me yì si?",
+            "en": "What does 回去 mean?"
+          },
+          "options": [
+            {
+              "zh": "回去",
+              "pinyin": "huí qu",
+              "en": "go back"
+            },
+            {
+              "zh": "进来",
+              "pinyin": "jìn lái",
+              "en": "come in"
+            },
+            {
+              "zh": "出去",
+              "pinyin": "chū qu",
+              "en": "go out"
+            },
+            {
+              "zh": "上来",
+              "pinyin": "shàng lái",
+              "en": "come up"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "请把书拿进来。",
+              "pinyin": "qǐng bǎ shū ná jìn lái.",
+              "en": "Please bring the book in."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-result-complements",
+      "topic_id": "zh-result-complements",
+      "topic": "Result complements",
+      "topicDisplay": {
+        "zh": "结果补语",
+        "pinyin": "jié guǒ bǔ yǔ",
+        "en": "Result complements"
+      },
+      "title": {
+        "zh": "用结果补语表达动作是否完成或产生结果",
+        "pinyin": "yòng jié guǒ bǔ yǔ biǎo dá dòng zuò shì fǒu wán chéng huò chǎn shēng jié guǒ",
+        "en": "Using result complements to show completion or outcome"
+      },
+      "summary": {
+        "zh": "本课学习结果补语中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí jié guǒ bǔ yǔ zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 结果补语, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括听懂、看见和做好。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò tīng dǒng, kàn jiàn hé zuò hǎo.",
+          "en": "Key expressions include understand by listening, see; catch sight of and finish properly."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“听懂”表示understand by listening。",
+          "pinyin": "“tīng dǒng” biǎo shì understand by listening.",
+          "en": "听懂 means understand by listening."
+        },
+        {
+          "zh": "“看见”表示see; catch sight of。",
+          "pinyin": "“kàn jiàn” biǎo shì see; catch sight of.",
+          "en": "看见 means see; catch sight of."
+        },
+        {
+          "zh": "“做好”表示finish properly。",
+          "pinyin": "“zuò hǎo” biǎo shì finish properly.",
+          "en": "做好 means finish properly."
+        },
+        {
+          "zh": "“找到”表示find。",
+          "pinyin": "“zhǎo dào” biǎo shì find.",
+          "en": "找到 means find."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我终于听懂了老师的话。",
+          "pinyin": "wǒ zhōng yú tīng dǒng le lǎo shī de huà.",
+          "en": "I finally understood what the teacher said."
+        },
+        {
+          "zh": "你会在什么情况下使用“听懂”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “tīng dǒng”?",
+          "en": "In what situation would you use 听懂?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“听懂”是什么意思？",
+            "pinyin": "“tīng dǒng” shì shén me yì si?",
+            "en": "What does 听懂 mean?"
+          },
+          "options": [
+            {
+              "zh": "看见",
+              "pinyin": "kàn jiàn",
+              "en": "see; catch sight of"
+            },
+            {
+              "zh": "听懂",
+              "pinyin": "tīng dǒng",
+              "en": "understand by listening"
+            },
+            {
+              "zh": "做好",
+              "pinyin": "zuò hǎo",
+              "en": "finish properly"
+            },
+            {
+              "zh": "找到",
+              "pinyin": "zhǎo dào",
+              "en": "find"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“看见”是什么意思？",
+            "pinyin": "“kàn jiàn” shì shén me yì si?",
+            "en": "What does 看见 mean?"
+          },
+          "options": [
+            {
+              "zh": "做好",
+              "pinyin": "zuò hǎo",
+              "en": "finish properly"
+            },
+            {
+              "zh": "找到",
+              "pinyin": "zhǎo dào",
+              "en": "find"
+            },
+            {
+              "zh": "看见",
+              "pinyin": "kàn jiàn",
+              "en": "see; catch sight of"
+            },
+            {
+              "zh": "听懂",
+              "pinyin": "tīng dǒng",
+              "en": "understand by listening"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“做好”是什么意思？",
+            "pinyin": "“zuò hǎo” shì shén me yì si?",
+            "en": "What does 做好 mean?"
+          },
+          "options": [
+            {
+              "zh": "找到",
+              "pinyin": "zhǎo dào",
+              "en": "find"
+            },
+            {
+              "zh": "听懂",
+              "pinyin": "tīng dǒng",
+              "en": "understand by listening"
+            },
+            {
+              "zh": "看见",
+              "pinyin": "kàn jiàn",
+              "en": "see; catch sight of"
+            },
+            {
+              "zh": "做好",
+              "pinyin": "zuò hǎo",
+              "en": "finish properly"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“找到”是什么意思？",
+            "pinyin": "“zhǎo dào” shì shén me yì si?",
+            "en": "What does 找到 mean?"
+          },
+          "options": [
+            {
+              "zh": "找到",
+              "pinyin": "zhǎo dào",
+              "en": "find"
+            },
+            {
+              "zh": "听懂",
+              "pinyin": "tīng dǒng",
+              "en": "understand by listening"
+            },
+            {
+              "zh": "看见",
+              "pinyin": "kàn jiàn",
+              "en": "see; catch sight of"
+            },
+            {
+              "zh": "做好",
+              "pinyin": "zuò hǎo",
+              "en": "finish properly"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我终于听懂了老师的话。",
+              "pinyin": "wǒ zhōng yú tīng dǒng le lǎo shī de huà.",
+              "en": "I finally understood what the teacher said."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-experiences-guo",
+      "topic_id": "zh-experiences-guo",
+      "topic": "Past experiences with the guo marker",
+      "topicDisplay": {
+        "zh": "用过表达经历",
+        "pinyin": "yòng guo biǎo dá jīng lì",
+        "en": "Past experiences with the guo marker"
+      },
+      "title": {
+        "zh": "用过说明曾经有过某种经历",
+        "pinyin": "yòng guo shuō míng céng jīng yǒu guò mǒu zhǒng jīng lì",
+        "en": "Using 过 to describe experiences one has had"
+      },
+      "summary": {
+        "zh": "本课学习用过表达经历中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí yòng guo biǎo dá jīng lì zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 用过表达经历, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括去过、吃过和见过。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò qù guo, chī guo hé jiàn guo.",
+          "en": "Key expressions include have been to, have eaten and have met; seen."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“去过”表示have been to。",
+          "pinyin": "“qù guo” biǎo shì have been to.",
+          "en": "去过 means have been to."
+        },
+        {
+          "zh": "“吃过”表示have eaten。",
+          "pinyin": "“chī guo” biǎo shì have eaten.",
+          "en": "吃过 means have eaten."
+        },
+        {
+          "zh": "“见过”表示have met; seen。",
+          "pinyin": "“jiàn guo” biǎo shì have met; seen.",
+          "en": "见过 means have met; seen."
+        },
+        {
+          "zh": "“学过”表示have studied。",
+          "pinyin": "“xué guo” biǎo shì have studied.",
+          "en": "学过 means have studied."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我去过北京，但是没去过上海。",
+          "pinyin": "wǒ qù guo běi jīng, dàn shì méi qù guo shàng hǎi.",
+          "en": "I have been to Beijing, but I have not been to Shanghai."
+        },
+        {
+          "zh": "你会在什么情况下使用“去过”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “qù guo”?",
+          "en": "In what situation would you use 去过?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“去过”是什么意思？",
+            "pinyin": "“qù guo” shì shén me yì si?",
+            "en": "What does 去过 mean?"
+          },
+          "options": [
+            {
+              "zh": "吃过",
+              "pinyin": "chī guo",
+              "en": "have eaten"
+            },
+            {
+              "zh": "去过",
+              "pinyin": "qù guo",
+              "en": "have been to"
+            },
+            {
+              "zh": "见过",
+              "pinyin": "jiàn guo",
+              "en": "have met; seen"
+            },
+            {
+              "zh": "学过",
+              "pinyin": "xué guo",
+              "en": "have studied"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“吃过”是什么意思？",
+            "pinyin": "“chī guo” shì shén me yì si?",
+            "en": "What does 吃过 mean?"
+          },
+          "options": [
+            {
+              "zh": "见过",
+              "pinyin": "jiàn guo",
+              "en": "have met; seen"
+            },
+            {
+              "zh": "学过",
+              "pinyin": "xué guo",
+              "en": "have studied"
+            },
+            {
+              "zh": "吃过",
+              "pinyin": "chī guo",
+              "en": "have eaten"
+            },
+            {
+              "zh": "去过",
+              "pinyin": "qù guo",
+              "en": "have been to"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“见过”是什么意思？",
+            "pinyin": "“jiàn guo” shì shén me yì si?",
+            "en": "What does 见过 mean?"
+          },
+          "options": [
+            {
+              "zh": "学过",
+              "pinyin": "xué guo",
+              "en": "have studied"
+            },
+            {
+              "zh": "去过",
+              "pinyin": "qù guo",
+              "en": "have been to"
+            },
+            {
+              "zh": "吃过",
+              "pinyin": "chī guo",
+              "en": "have eaten"
+            },
+            {
+              "zh": "见过",
+              "pinyin": "jiàn guo",
+              "en": "have met; seen"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“学过”是什么意思？",
+            "pinyin": "“xué guo” shì shén me yì si?",
+            "en": "What does 学过 mean?"
+          },
+          "options": [
+            {
+              "zh": "学过",
+              "pinyin": "xué guo",
+              "en": "have studied"
+            },
+            {
+              "zh": "去过",
+              "pinyin": "qù guo",
+              "en": "have been to"
+            },
+            {
+              "zh": "吃过",
+              "pinyin": "chī guo",
+              "en": "have eaten"
+            },
+            {
+              "zh": "见过",
+              "pinyin": "jiàn guo",
+              "en": "have met; seen"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我去过北京，但是没去过上海。",
+              "pinyin": "wǒ qù guo běi jīng, dàn shì méi qù guo shàng hǎi.",
+              "en": "I have been to Beijing, but I have not been to Shanghai."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-sequencing-events",
+      "topic_id": "zh-sequencing-events",
+      "topic": "Sequencing events",
+      "topicDisplay": {
+        "zh": "事件顺序与叙述",
+        "pinyin": "shì jiàn shùn xù yǔ xù shù",
+        "en": "Sequencing events"
+      },
+      "title": {
+        "zh": "用先、然后、最后组织有顺序的叙述",
+        "pinyin": "yòng xiān, rán hòu, zuì hòu zǔ zhī yǒu shùn xù de xù shù",
+        "en": "Using 先、然后 and 最后 to organise a narrative"
+      },
+      "summary": {
+        "zh": "本课学习事件顺序与叙述中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí shì jiàn shùn xù yǔ xù shù zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 事件顺序与叙述, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括首先、然后和接着。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò shǒu xiān, rán hòu hé jiē zhe.",
+          "en": "Key expressions include first of all, then and next."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“首先”表示first of all。",
+          "pinyin": "“shǒu xiān” biǎo shì first of all.",
+          "en": "首先 means first of all."
+        },
+        {
+          "zh": "“然后”表示then。",
+          "pinyin": "“rán hòu” biǎo shì then.",
+          "en": "然后 means then."
+        },
+        {
+          "zh": "“接着”表示next。",
+          "pinyin": "“jiē zhe” biǎo shì next.",
+          "en": "接着 means next."
+        },
+        {
+          "zh": "“最后”表示finally。",
+          "pinyin": "“zuì hòu” biǎo shì finally.",
+          "en": "最后 means finally."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我先做作业，然后出去运动。",
+          "pinyin": "wǒ xiān zuò zuò yè, rán hòu chū qù yùn dòng.",
+          "en": "I do my homework first, then go out to exercise."
+        },
+        {
+          "zh": "你会在什么情况下使用“首先”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “shǒu xiān”?",
+          "en": "In what situation would you use 首先?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“首先”是什么意思？",
+            "pinyin": "“shǒu xiān” shì shén me yì si?",
+            "en": "What does 首先 mean?"
+          },
+          "options": [
+            {
+              "zh": "然后",
+              "pinyin": "rán hòu",
+              "en": "then"
+            },
+            {
+              "zh": "首先",
+              "pinyin": "shǒu xiān",
+              "en": "first of all"
+            },
+            {
+              "zh": "接着",
+              "pinyin": "jiē zhe",
+              "en": "next"
+            },
+            {
+              "zh": "最后",
+              "pinyin": "zuì hòu",
+              "en": "finally"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“然后”是什么意思？",
+            "pinyin": "“rán hòu” shì shén me yì si?",
+            "en": "What does 然后 mean?"
+          },
+          "options": [
+            {
+              "zh": "接着",
+              "pinyin": "jiē zhe",
+              "en": "next"
+            },
+            {
+              "zh": "最后",
+              "pinyin": "zuì hòu",
+              "en": "finally"
+            },
+            {
+              "zh": "然后",
+              "pinyin": "rán hòu",
+              "en": "then"
+            },
+            {
+              "zh": "首先",
+              "pinyin": "shǒu xiān",
+              "en": "first of all"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“接着”是什么意思？",
+            "pinyin": "“jiē zhe” shì shén me yì si?",
+            "en": "What does 接着 mean?"
+          },
+          "options": [
+            {
+              "zh": "最后",
+              "pinyin": "zuì hòu",
+              "en": "finally"
+            },
+            {
+              "zh": "首先",
+              "pinyin": "shǒu xiān",
+              "en": "first of all"
+            },
+            {
+              "zh": "然后",
+              "pinyin": "rán hòu",
+              "en": "then"
+            },
+            {
+              "zh": "接着",
+              "pinyin": "jiē zhe",
+              "en": "next"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“最后”是什么意思？",
+            "pinyin": "“zuì hòu” shì shén me yì si?",
+            "en": "What does 最后 mean?"
+          },
+          "options": [
+            {
+              "zh": "最后",
+              "pinyin": "zuì hòu",
+              "en": "finally"
+            },
+            {
+              "zh": "首先",
+              "pinyin": "shǒu xiān",
+              "en": "first of all"
+            },
+            {
+              "zh": "然后",
+              "pinyin": "rán hòu",
+              "en": "then"
+            },
+            {
+              "zh": "接着",
+              "pinyin": "jiē zhe",
+              "en": "next"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "我先做作业，然后出去运动。",
+              "pinyin": "wǒ xiān zuò zuò yè, rán hòu chū qù yùn dòng.",
+              "en": "I do my homework first, then go out to exercise."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-cause-effect",
+      "topic_id": "zh-cause-effect",
+      "topic": "Expressing cause and effect",
+      "topicDisplay": {
+        "zh": "表达原因与结果",
+        "pinyin": "biǎo dá yuán yīn yǔ jié guǒ",
+        "en": "Expressing cause and effect"
+      },
+      "title": {
+        "zh": "用因为、所以和因此表达原因与结果",
+        "pinyin": "yòng yīn wèi, suǒ yǐ hé yīn cǐ biǎo dá yuán yīn yǔ jié guǒ",
+        "en": "Using 因为、所以 and 因此 to express reasons and results"
+      },
+      "summary": {
+        "zh": "本课学习表达原因与结果中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí biǎo dá yuán yīn yǔ jié guǒ zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 表达原因与结果, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括因为、所以和因此。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò yīn wèi, suǒ yǐ hé yīn cǐ.",
+          "en": "Key expressions include because, so; therefore and therefore."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“因为”表示because。",
+          "pinyin": "“yīn wèi” biǎo shì because.",
+          "en": "因为 means because."
+        },
+        {
+          "zh": "“所以”表示so; therefore。",
+          "pinyin": "“suǒ yǐ” biǎo shì so; therefore.",
+          "en": "所以 means so; therefore."
+        },
+        {
+          "zh": "“因此”表示therefore。",
+          "pinyin": "“yīn cǐ” biǎo shì therefore.",
+          "en": "因此 means therefore."
+        },
+        {
+          "zh": "“原因”表示reason; cause。",
+          "pinyin": "“yuán yīn” biǎo shì reason; cause.",
+          "en": "原因 means reason; cause."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "因为下雨，所以我们留在家里。",
+          "pinyin": "yīn wèi xià yǔ, suǒ yǐ wǒ men liú zài jiā lǐ.",
+          "en": "Because it is raining, we are staying at home."
+        },
+        {
+          "zh": "你会在什么情况下使用“因为”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “yīn wèi”?",
+          "en": "In what situation would you use 因为?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“因为”是什么意思？",
+            "pinyin": "“yīn wèi” shì shén me yì si?",
+            "en": "What does 因为 mean?"
+          },
+          "options": [
+            {
+              "zh": "所以",
+              "pinyin": "suǒ yǐ",
+              "en": "so; therefore"
+            },
+            {
+              "zh": "因为",
+              "pinyin": "yīn wèi",
+              "en": "because"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            },
+            {
+              "zh": "原因",
+              "pinyin": "yuán yīn",
+              "en": "reason; cause"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“所以”是什么意思？",
+            "pinyin": "“suǒ yǐ” shì shén me yì si?",
+            "en": "What does 所以 mean?"
+          },
+          "options": [
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            },
+            {
+              "zh": "原因",
+              "pinyin": "yuán yīn",
+              "en": "reason; cause"
+            },
+            {
+              "zh": "所以",
+              "pinyin": "suǒ yǐ",
+              "en": "so; therefore"
+            },
+            {
+              "zh": "因为",
+              "pinyin": "yīn wèi",
+              "en": "because"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“因此”是什么意思？",
+            "pinyin": "“yīn cǐ” shì shén me yì si?",
+            "en": "What does 因此 mean?"
+          },
+          "options": [
+            {
+              "zh": "原因",
+              "pinyin": "yuán yīn",
+              "en": "reason; cause"
+            },
+            {
+              "zh": "因为",
+              "pinyin": "yīn wèi",
+              "en": "because"
+            },
+            {
+              "zh": "所以",
+              "pinyin": "suǒ yǐ",
+              "en": "so; therefore"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“原因”是什么意思？",
+            "pinyin": "“yuán yīn” shì shén me yì si?",
+            "en": "What does 原因 mean?"
+          },
+          "options": [
+            {
+              "zh": "原因",
+              "pinyin": "yuán yīn",
+              "en": "reason; cause"
+            },
+            {
+              "zh": "因为",
+              "pinyin": "yīn wèi",
+              "en": "because"
+            },
+            {
+              "zh": "所以",
+              "pinyin": "suǒ yǐ",
+              "en": "so; therefore"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "因为下雨，所以我们留在家里。",
+              "pinyin": "yīn wèi xià yǔ, suǒ yǐ wǒ men liú zài jiā lǐ.",
+              "en": "Because it is raining, we are staying at home."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-degree-complements",
+      "topic_id": "zh-degree-complements",
+      "topic": "Degree complements using de",
+      "topicDisplay": {
+        "zh": "用得表达程度",
+        "pinyin": "yòng de biǎo dá chéng dù",
+        "en": "Degree complements using de"
+      },
+      "title": {
+        "zh": "用动词加得和补充说明描述动作程度",
+        "pinyin": "yòng dòng cí jiā de hé bǔ chōng shuō míng miáo shù dòng zuò chéng dù",
+        "en": "Using 得 after verbs to describe the degree of an action"
+      },
+      "summary": {
+        "zh": "本课学习用得表达程度中的常用词语和表达，并练习在真实情境中使用。",
+        "pinyin": "běn kè xué xí yòng de biǎo dá chéng dù zhōng de cháng yòng cí yǔ hé biǎo dá, bìng liàn xí zài zhēn shí qíng jìng zhōng shǐ yòng.",
+        "en": "Learn useful words and expressions for 用得表达程度, and practise using them in realistic situations."
+      },
+      "explanation": [
+        {
+          "zh": "汉语词语要放在具体语境中理解。",
+          "pinyin": "hàn yǔ cí yǔ yào fàng zài jù tǐ yǔ jìng zhōng lǐ jiě.",
+          "en": "Chinese words are best understood in a specific context."
+        },
+        {
+          "zh": "本课的重点表达包括清楚、认真和很快。",
+          "pinyin": "běn kè de zhòng diǎn biǎo dá bāo kuò qīng chu, rèn zhēn hé hěn kuài.",
+          "en": "Key expressions include clearly, seriously and quickly."
+        },
+        {
+          "zh": "朗读例句时，注意词语的搭配和句子的自然语序。",
+          "pinyin": "lǎng dú lì jù shí, zhù yì cí yǔ de dā pèi hé jù zi de zì rán yǔ xù.",
+          "en": "When reading examples, notice collocations and natural word order."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“清楚”表示clearly。",
+          "pinyin": "“qīng chu” biǎo shì clearly.",
+          "en": "清楚 means clearly."
+        },
+        {
+          "zh": "“认真”表示seriously。",
+          "pinyin": "“rèn zhēn” biǎo shì seriously.",
+          "en": "认真 means seriously."
+        },
+        {
+          "zh": "“很快”表示quickly。",
+          "pinyin": "“hěn kuài” biǎo shì quickly.",
+          "en": "很快 means quickly."
+        },
+        {
+          "zh": "“很好”表示very well。",
+          "pinyin": "“hěn hǎo” biǎo shì very well.",
+          "en": "很好 means very well."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "她唱歌唱得很好听。",
+          "pinyin": "tā chàng gē chàng de hěn hǎo tīng.",
+          "en": "She sings very beautifully."
+        },
+        {
+          "zh": "你会在什么情况下使用“清楚”？",
+          "pinyin": "nǐ huì zài shén me qíng kuàng xià shǐ yòng “qīng chu”?",
+          "en": "In what situation would you use 清楚?"
+        },
+        {
+          "zh": "我们可以用这些词语谈论日常生活。",
+          "pinyin": "wǒ men kě yǐ yòng zhè xiē cí yǔ tán lùn rì cháng shēng huó.",
+          "en": "We can use these words to talk about everyday life."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要只背诵孤立的词语，要同时学习例句。",
+          "pinyin": "bú yào zhǐ bèi sòng gū lì de cí yǔ, yào tóng shí xué xí lì jù.",
+          "en": "Do not memorise isolated words only; learn them in example sentences."
+        },
+        {
+          "zh": "不要忽略语境，因为同一个词语在不同句子中可能有不同用法。",
+          "pinyin": "bú yào hū lüè yǔ jìng, yīn wèi tóng yí gè cí yǔ zài bù tóng jù zi zhōng kě néng yǒu bù tóng yòng fǎ.",
+          "en": "Do not ignore context: a word can be used differently in different sentences."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“清楚”是什么意思？",
+            "pinyin": "“qīng chu” shì shén me yì si?",
+            "en": "What does 清楚 mean?"
+          },
+          "options": [
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "seriously"
+            },
+            {
+              "zh": "清楚",
+              "pinyin": "qīng chu",
+              "en": "clearly"
+            },
+            {
+              "zh": "很快",
+              "pinyin": "hěn kuài",
+              "en": "quickly"
+            },
+            {
+              "zh": "很好",
+              "pinyin": "hěn hǎo",
+              "en": "very well"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“认真”是什么意思？",
+            "pinyin": "“rèn zhēn” shì shén me yì si?",
+            "en": "What does 认真 mean?"
+          },
+          "options": [
+            {
+              "zh": "很快",
+              "pinyin": "hěn kuài",
+              "en": "quickly"
+            },
+            {
+              "zh": "很好",
+              "pinyin": "hěn hǎo",
+              "en": "very well"
+            },
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "seriously"
+            },
+            {
+              "zh": "清楚",
+              "pinyin": "qīng chu",
+              "en": "clearly"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“很快”是什么意思？",
+            "pinyin": "“hěn kuài” shì shén me yì si?",
+            "en": "What does 很快 mean?"
+          },
+          "options": [
+            {
+              "zh": "很好",
+              "pinyin": "hěn hǎo",
+              "en": "very well"
+            },
+            {
+              "zh": "清楚",
+              "pinyin": "qīng chu",
+              "en": "clearly"
+            },
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "seriously"
+            },
+            {
+              "zh": "很快",
+              "pinyin": "hěn kuài",
+              "en": "quickly"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“很好”是什么意思？",
+            "pinyin": "“hěn hǎo” shì shén me yì si?",
+            "en": "What does 很好 mean?"
+          },
+          "options": [
+            {
+              "zh": "很好",
+              "pinyin": "hěn hǎo",
+              "en": "very well"
+            },
+            {
+              "zh": "清楚",
+              "pinyin": "qīng chu",
+              "en": "clearly"
+            },
+            {
+              "zh": "认真",
+              "pinyin": "rèn zhēn",
+              "en": "seriously"
+            },
+            {
+              "zh": "很快",
+              "pinyin": "hěn kuài",
+              "en": "quickly"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句是本课的自然表达？",
+            "pinyin": "nǎ yí jù shì běn kè de zì rán biǎo dá?",
+            "en": "Which sentence is a natural expression from this lesson?"
+          },
+          "options": [
+            {
+              "zh": "我不知道这个词。",
+              "pinyin": "wǒ bù zhī dào zhè ge cí.",
+              "en": "I do not know this word."
+            },
+            {
+              "zh": "她唱歌唱得很好听。",
+              "pinyin": "tā chàng gē chàng de hěn hǎo tīng.",
+              "en": "She sings very beautifully."
+            },
+            {
+              "zh": "请再说一遍。",
+              "pinyin": "qǐng zài shuō yí biàn.",
+              "en": "Please say it again."
+            },
+            {
+              "zh": "今天是星期几？",
+              "pinyin": "jīn tiān shì xīng qī jǐ?",
+              "en": "What day is it today?"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "学习新词时，哪种方法更有效？",
+            "pinyin": "xué xí xīn cí shí, nǎ zhǒng fāng fǎ gèng yǒu xiào?",
+            "en": "Which approach is more effective when learning new words?"
+          },
+          "options": [
+            {
+              "zh": "只记字形，不看意思。",
+              "pinyin": "zhǐ jì zì xíng, bú kàn yì si.",
+              "en": "Memorise shapes but ignore meaning."
+            },
+            {
+              "zh": "把所有词语当作同义词。",
+              "pinyin": "bǎ suǒ yǒu cí yǔ dàng zuò tóng yì cí.",
+              "en": "Treat all words as synonyms."
+            },
+            {
+              "zh": "结合句子和上下文练习。",
+              "pinyin": "jié hé jù zi hé shàng xià wén liàn xí.",
+              "en": "Practise in sentences and context."
+            },
+            {
+              "zh": "不需要练习发音。",
+              "pinyin": "bú xū yào liàn xí fā yīn.",
+              "en": "There is no need to practise pronunciation."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-ba-construction",
+      "topic_id": "zh-ba-construction",
+      "topic": "The ba construction",
+      "topicDisplay": {
+        "zh": "把字句",
+        "pinyin": "bǎ zì jù",
+        "en": "The ba construction"
+      },
+      "title": {
+        "zh": "把字句的基本语序与使用条件",
+        "pinyin": "bǎ zì jù de jī běn yǔ xù yǔ shǐ yòng tiáo jiàn",
+        "en": "Word order and conditions for the ba construction"
+      },
+      "summary": {
+        "zh": "本课学习把字句的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí bǎ zì jù de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for the ba construction and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解把字句时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě bǎ zì jù shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with the ba construction, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括把、关上和整理。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò bǎ, guān shàng hé zhěng lǐ.",
+          "en": "Key expressions include disposal construction marker, close; shut and organise; tidy."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“把”表示disposal construction marker。",
+          "pinyin": "“bǎ” biǎo shì disposal construction marker.",
+          "en": "把 means disposal construction marker."
+        },
+        {
+          "zh": "“关上”表示close; shut。",
+          "pinyin": "“guān shàng” biǎo shì close; shut.",
+          "en": "关上 means close; shut."
+        },
+        {
+          "zh": "“整理”表示organise; tidy。",
+          "pinyin": "“zhěng lǐ” biǎo shì organise; tidy.",
+          "en": "整理 means organise; tidy."
+        },
+        {
+          "zh": "“放好”表示put away properly。",
+          "pinyin": "“fàng hǎo” biǎo shì put away properly.",
+          "en": "放好 means put away properly."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "请把门关上。",
+          "pinyin": "qǐng bǎ mén guān shàng.",
+          "en": "Please close the door."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“把”是什么意思？",
+            "pinyin": "“bǎ” shì shén me yì si?",
+            "en": "What does 把 mean?"
+          },
+          "options": [
+            {
+              "zh": "关上",
+              "pinyin": "guān shàng",
+              "en": "close; shut"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "disposal construction marker"
+            },
+            {
+              "zh": "整理",
+              "pinyin": "zhěng lǐ",
+              "en": "organise; tidy"
+            },
+            {
+              "zh": "放好",
+              "pinyin": "fàng hǎo",
+              "en": "put away properly"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“关上”是什么意思？",
+            "pinyin": "“guān shàng” shì shén me yì si?",
+            "en": "What does 关上 mean?"
+          },
+          "options": [
+            {
+              "zh": "整理",
+              "pinyin": "zhěng lǐ",
+              "en": "organise; tidy"
+            },
+            {
+              "zh": "放好",
+              "pinyin": "fàng hǎo",
+              "en": "put away properly"
+            },
+            {
+              "zh": "关上",
+              "pinyin": "guān shàng",
+              "en": "close; shut"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "disposal construction marker"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“整理”是什么意思？",
+            "pinyin": "“zhěng lǐ” shì shén me yì si?",
+            "en": "What does 整理 mean?"
+          },
+          "options": [
+            {
+              "zh": "放好",
+              "pinyin": "fàng hǎo",
+              "en": "put away properly"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "disposal construction marker"
+            },
+            {
+              "zh": "关上",
+              "pinyin": "guān shàng",
+              "en": "close; shut"
+            },
+            {
+              "zh": "整理",
+              "pinyin": "zhěng lǐ",
+              "en": "organise; tidy"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“放好”是什么意思？",
+            "pinyin": "“fàng hǎo” shì shén me yì si?",
+            "en": "What does 放好 mean?"
+          },
+          "options": [
+            {
+              "zh": "放好",
+              "pinyin": "fàng hǎo",
+              "en": "put away properly"
+            },
+            {
+              "zh": "把",
+              "pinyin": "bǎ",
+              "en": "disposal construction marker"
+            },
+            {
+              "zh": "关上",
+              "pinyin": "guān shàng",
+              "en": "close; shut"
+            },
+            {
+              "zh": "整理",
+              "pinyin": "zhěng lǐ",
+              "en": "organise; tidy"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "请把门关上。",
+              "pinyin": "qǐng bǎ mén guān shàng.",
+              "en": "Please close the door."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-passive-bei",
+      "topic_id": "zh-passive-bei",
+      "topic": "The bei passive construction",
+      "topicDisplay": {
+        "zh": "被字句与受事表达",
+        "pinyin": "bèi zì jù yǔ shòu shì biǎo dá",
+        "en": "The bei passive construction"
+      },
+      "title": {
+        "zh": "用被字句突出动作的承受者",
+        "pinyin": "yòng bèi zì jù tū chū dòng zuò de chéng shòu zhě",
+        "en": "Using the bei construction to foreground the receiver of an action"
+      },
+      "summary": {
+        "zh": "本课学习被字句与受事表达的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí bèi zì jù yǔ shòu shì biǎo dá de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for the bei passive construction and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解被字句与受事表达时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě bèi zì jù yǔ shòu shì biǎo dá shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with the bei passive construction, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括被、受到和影响。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò bèi, shòu dào hé yǐng xiǎng.",
+          "en": "Key expressions include passive marker, receive; suffer and influence; affect."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“被”表示passive marker。",
+          "pinyin": "“bèi” biǎo shì passive marker.",
+          "en": "被 means passive marker."
+        },
+        {
+          "zh": "“受到”表示receive; suffer。",
+          "pinyin": "“shòu dào” biǎo shì receive; suffer.",
+          "en": "受到 means receive; suffer."
+        },
+        {
+          "zh": "“影响”表示influence; affect。",
+          "pinyin": "“yǐng xiǎng” biǎo shì influence; affect.",
+          "en": "影响 means influence; affect."
+        },
+        {
+          "zh": "“保护”表示protect。",
+          "pinyin": "“bǎo hù” biǎo shì protect.",
+          "en": "保护 means protect."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我的自行车被雨淋湿了。",
+          "pinyin": "wǒ de zì xíng chē bèi yǔ lín shī le.",
+          "en": "My bicycle got wet in the rain."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“被”是什么意思？",
+            "pinyin": "“bèi” shì shén me yì si?",
+            "en": "What does 被 mean?"
+          },
+          "options": [
+            {
+              "zh": "受到",
+              "pinyin": "shòu dào",
+              "en": "receive; suffer"
+            },
+            {
+              "zh": "被",
+              "pinyin": "bèi",
+              "en": "passive marker"
+            },
+            {
+              "zh": "影响",
+              "pinyin": "yǐng xiǎng",
+              "en": "influence; affect"
+            },
+            {
+              "zh": "保护",
+              "pinyin": "bǎo hù",
+              "en": "protect"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“受到”是什么意思？",
+            "pinyin": "“shòu dào” shì shén me yì si?",
+            "en": "What does 受到 mean?"
+          },
+          "options": [
+            {
+              "zh": "影响",
+              "pinyin": "yǐng xiǎng",
+              "en": "influence; affect"
+            },
+            {
+              "zh": "保护",
+              "pinyin": "bǎo hù",
+              "en": "protect"
+            },
+            {
+              "zh": "受到",
+              "pinyin": "shòu dào",
+              "en": "receive; suffer"
+            },
+            {
+              "zh": "被",
+              "pinyin": "bèi",
+              "en": "passive marker"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“影响”是什么意思？",
+            "pinyin": "“yǐng xiǎng” shì shén me yì si?",
+            "en": "What does 影响 mean?"
+          },
+          "options": [
+            {
+              "zh": "保护",
+              "pinyin": "bǎo hù",
+              "en": "protect"
+            },
+            {
+              "zh": "被",
+              "pinyin": "bèi",
+              "en": "passive marker"
+            },
+            {
+              "zh": "受到",
+              "pinyin": "shòu dào",
+              "en": "receive; suffer"
+            },
+            {
+              "zh": "影响",
+              "pinyin": "yǐng xiǎng",
+              "en": "influence; affect"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“保护”是什么意思？",
+            "pinyin": "“bǎo hù” shì shén me yì si?",
+            "en": "What does 保护 mean?"
+          },
+          "options": [
+            {
+              "zh": "保护",
+              "pinyin": "bǎo hù",
+              "en": "protect"
+            },
+            {
+              "zh": "被",
+              "pinyin": "bèi",
+              "en": "passive marker"
+            },
+            {
+              "zh": "受到",
+              "pinyin": "shòu dào",
+              "en": "receive; suffer"
+            },
+            {
+              "zh": "影响",
+              "pinyin": "yǐng xiǎng",
+              "en": "influence; affect"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我的自行车被雨淋湿了。",
+              "pinyin": "wǒ de zì xíng chē bèi yǔ lín shī le.",
+              "en": "My bicycle got wet in the rain."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-conditionals",
+      "topic_id": "zh-conditionals",
+      "topic": "Conditions and hypotheses",
+      "topicDisplay": {
+        "zh": "条件与假设",
+        "pinyin": "tiáo jiàn yǔ jiǎ shè",
+        "en": "Conditions and hypotheses"
+      },
+      "title": {
+        "zh": "用如果、只要和除非表达不同条件",
+        "pinyin": "yòng rú guǒ, zhǐ yào hé chú fēi biǎo dá bù tóng tiáo jiàn",
+        "en": "Expressing conditions with if, as long as and unless"
+      },
+      "summary": {
+        "zh": "本课学习条件与假设的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí tiáo jiàn yǔ jiǎ shè de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for conditions and hypotheses and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解条件与假设时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě tiáo jiàn yǔ jiǎ shè shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with conditions and hypotheses, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括如果、只要和除非。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò rú guǒ, zhǐ yào hé chú fēi.",
+          "en": "Key expressions include if, as long as and unless."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“如果”表示if。",
+          "pinyin": "“rú guǒ” biǎo shì if.",
+          "en": "如果 means if."
+        },
+        {
+          "zh": "“只要”表示as long as。",
+          "pinyin": "“zhǐ yào” biǎo shì as long as.",
+          "en": "只要 means as long as."
+        },
+        {
+          "zh": "“除非”表示unless。",
+          "pinyin": "“chú fēi” biǎo shì unless.",
+          "en": "除非 means unless."
+        },
+        {
+          "zh": "“条件”表示condition。",
+          "pinyin": "“tiáo jiàn” biǎo shì condition.",
+          "en": "条件 means condition."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "只要认真练习，就会慢慢进步。",
+          "pinyin": "zhǐ yào rèn zhēn liàn xí, jiù huì màn màn jìn bù.",
+          "en": "As long as you practise carefully, you will gradually improve."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“如果”是什么意思？",
+            "pinyin": "“rú guǒ” shì shén me yì si?",
+            "en": "What does 如果 mean?"
+          },
+          "options": [
+            {
+              "zh": "只要",
+              "pinyin": "zhǐ yào",
+              "en": "as long as"
+            },
+            {
+              "zh": "如果",
+              "pinyin": "rú guǒ",
+              "en": "if"
+            },
+            {
+              "zh": "除非",
+              "pinyin": "chú fēi",
+              "en": "unless"
+            },
+            {
+              "zh": "条件",
+              "pinyin": "tiáo jiàn",
+              "en": "condition"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“只要”是什么意思？",
+            "pinyin": "“zhǐ yào” shì shén me yì si?",
+            "en": "What does 只要 mean?"
+          },
+          "options": [
+            {
+              "zh": "除非",
+              "pinyin": "chú fēi",
+              "en": "unless"
+            },
+            {
+              "zh": "条件",
+              "pinyin": "tiáo jiàn",
+              "en": "condition"
+            },
+            {
+              "zh": "只要",
+              "pinyin": "zhǐ yào",
+              "en": "as long as"
+            },
+            {
+              "zh": "如果",
+              "pinyin": "rú guǒ",
+              "en": "if"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“除非”是什么意思？",
+            "pinyin": "“chú fēi” shì shén me yì si?",
+            "en": "What does 除非 mean?"
+          },
+          "options": [
+            {
+              "zh": "条件",
+              "pinyin": "tiáo jiàn",
+              "en": "condition"
+            },
+            {
+              "zh": "如果",
+              "pinyin": "rú guǒ",
+              "en": "if"
+            },
+            {
+              "zh": "只要",
+              "pinyin": "zhǐ yào",
+              "en": "as long as"
+            },
+            {
+              "zh": "除非",
+              "pinyin": "chú fēi",
+              "en": "unless"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“条件”是什么意思？",
+            "pinyin": "“tiáo jiàn” shì shén me yì si?",
+            "en": "What does 条件 mean?"
+          },
+          "options": [
+            {
+              "zh": "条件",
+              "pinyin": "tiáo jiàn",
+              "en": "condition"
+            },
+            {
+              "zh": "如果",
+              "pinyin": "rú guǒ",
+              "en": "if"
+            },
+            {
+              "zh": "只要",
+              "pinyin": "zhǐ yào",
+              "en": "as long as"
+            },
+            {
+              "zh": "除非",
+              "pinyin": "chú fēi",
+              "en": "unless"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "只要认真练习，就会慢慢进步。",
+              "pinyin": "zhǐ yào rèn zhēn liàn xí, jiù huì màn màn jìn bù.",
+              "en": "As long as you practise carefully, you will gradually improve."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-concession-contrast",
+      "topic_id": "zh-concession-contrast",
+      "topic": "Concession and contrast",
+      "topicDisplay": {
+        "zh": "让步与转折",
+        "pinyin": "ràng bù yǔ zhuǎn zhé",
+        "en": "Concession and contrast"
+      },
+      "title": {
+        "zh": "用虽然、尽管和不过表达让步与转折",
+        "pinyin": "yòng suī rán, jǐn guǎn hé bú guò biǎo dá ràng bù yǔ zhuǎn zhé",
+        "en": "Expressing concession and contrast"
+      },
+      "summary": {
+        "zh": "本课学习让步与转折的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí ràng bù yǔ zhuǎn zhé de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for concession and contrast and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解让步与转折时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě ràng bù yǔ zhuǎn zhé shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with concession and contrast, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括虽然、尽管和不过。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò suī rán, jǐn guǎn hé bú guò.",
+          "en": "Key expressions include although, even though and however; nevertheless."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“虽然”表示although。",
+          "pinyin": "“suī rán” biǎo shì although.",
+          "en": "虽然 means although."
+        },
+        {
+          "zh": "“尽管”表示even though。",
+          "pinyin": "“jǐn guǎn” biǎo shì even though.",
+          "en": "尽管 means even though."
+        },
+        {
+          "zh": "“不过”表示however; nevertheless。",
+          "pinyin": "“bú guò” biǎo shì however; nevertheless.",
+          "en": "不过 means however; nevertheless."
+        },
+        {
+          "zh": "“仍然”表示still; nevertheless。",
+          "pinyin": "“réng rán” biǎo shì still; nevertheless.",
+          "en": "仍然 means still; nevertheless."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "虽然路很远，但是我们还是走到了。",
+          "pinyin": "suī rán lù hěn yuǎn, dàn shì wǒ men hái shì zǒu dào le.",
+          "en": "Although the road was long, we still made it there."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“虽然”是什么意思？",
+            "pinyin": "“suī rán” shì shén me yì si?",
+            "en": "What does 虽然 mean?"
+          },
+          "options": [
+            {
+              "zh": "尽管",
+              "pinyin": "jǐn guǎn",
+              "en": "even though"
+            },
+            {
+              "zh": "虽然",
+              "pinyin": "suī rán",
+              "en": "although"
+            },
+            {
+              "zh": "不过",
+              "pinyin": "bú guò",
+              "en": "however; nevertheless"
+            },
+            {
+              "zh": "仍然",
+              "pinyin": "réng rán",
+              "en": "still; nevertheless"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“尽管”是什么意思？",
+            "pinyin": "“jǐn guǎn” shì shén me yì si?",
+            "en": "What does 尽管 mean?"
+          },
+          "options": [
+            {
+              "zh": "不过",
+              "pinyin": "bú guò",
+              "en": "however; nevertheless"
+            },
+            {
+              "zh": "仍然",
+              "pinyin": "réng rán",
+              "en": "still; nevertheless"
+            },
+            {
+              "zh": "尽管",
+              "pinyin": "jǐn guǎn",
+              "en": "even though"
+            },
+            {
+              "zh": "虽然",
+              "pinyin": "suī rán",
+              "en": "although"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“不过”是什么意思？",
+            "pinyin": "“bú guò” shì shén me yì si?",
+            "en": "What does 不过 mean?"
+          },
+          "options": [
+            {
+              "zh": "仍然",
+              "pinyin": "réng rán",
+              "en": "still; nevertheless"
+            },
+            {
+              "zh": "虽然",
+              "pinyin": "suī rán",
+              "en": "although"
+            },
+            {
+              "zh": "尽管",
+              "pinyin": "jǐn guǎn",
+              "en": "even though"
+            },
+            {
+              "zh": "不过",
+              "pinyin": "bú guò",
+              "en": "however; nevertheless"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“仍然”是什么意思？",
+            "pinyin": "“réng rán” shì shén me yì si?",
+            "en": "What does 仍然 mean?"
+          },
+          "options": [
+            {
+              "zh": "仍然",
+              "pinyin": "réng rán",
+              "en": "still; nevertheless"
+            },
+            {
+              "zh": "虽然",
+              "pinyin": "suī rán",
+              "en": "although"
+            },
+            {
+              "zh": "尽管",
+              "pinyin": "jǐn guǎn",
+              "en": "even though"
+            },
+            {
+              "zh": "不过",
+              "pinyin": "bú guò",
+              "en": "however; nevertheless"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "虽然路很远，但是我们还是走到了。",
+              "pinyin": "suī rán lù hěn yuǎn, dàn shì wǒ men hái shì zǒu dào le.",
+              "en": "Although the road was long, we still made it there."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-simultaneous-actions",
+      "topic_id": "zh-simultaneous-actions",
+      "topic": "Simultaneous actions",
+      "topicDisplay": {
+        "zh": "同时发生的动作",
+        "pinyin": "tóng shí fā shēng de dòng zuò",
+        "en": "Simultaneous actions"
+      },
+      "title": {
+        "zh": "用一边……一边……描述同时进行的活动",
+        "pinyin": "yòng yì biān yì biān miáo shù tóng shí jìn xíng de huó dòng",
+        "en": "Describing two actions happening at the same time"
+      },
+      "summary": {
+        "zh": "本课学习同时发生的动作的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí tóng shí fā shēng de dòng zuò de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for simultaneous actions and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解同时发生的动作时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě tóng shí fā shēng de dòng zuò shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with simultaneous actions, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括一边、同时和一面。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò yì biān, tóng shí hé yí miàn.",
+          "en": "Key expressions include while; at the same time, at the same time and while; on the one hand."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“一边”表示while; at the same time。",
+          "pinyin": "“yì biān” biǎo shì while; at the same time.",
+          "en": "一边 means while; at the same time."
+        },
+        {
+          "zh": "“同时”表示at the same time。",
+          "pinyin": "“tóng shí” biǎo shì at the same time.",
+          "en": "同时 means at the same time."
+        },
+        {
+          "zh": "“一面”表示while; on the one hand。",
+          "pinyin": "“yí miàn” biǎo shì while; on the one hand.",
+          "en": "一面 means while; on the one hand."
+        },
+        {
+          "zh": "“配合”表示coordinate; cooperate。",
+          "pinyin": "“pèi hé” biǎo shì coordinate; cooperate.",
+          "en": "配合 means coordinate; cooperate."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "她一边听音乐，一边做饭。",
+          "pinyin": "tā yì biān tīng yīn yuè, yì biān zuò fàn.",
+          "en": "She listens to music while cooking."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“一边”是什么意思？",
+            "pinyin": "“yì biān” shì shén me yì si?",
+            "en": "What does 一边 mean?"
+          },
+          "options": [
+            {
+              "zh": "同时",
+              "pinyin": "tóng shí",
+              "en": "at the same time"
+            },
+            {
+              "zh": "一边",
+              "pinyin": "yì biān",
+              "en": "while; at the same time"
+            },
+            {
+              "zh": "一面",
+              "pinyin": "yí miàn",
+              "en": "while; on the one hand"
+            },
+            {
+              "zh": "配合",
+              "pinyin": "pèi hé",
+              "en": "coordinate; cooperate"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“同时”是什么意思？",
+            "pinyin": "“tóng shí” shì shén me yì si?",
+            "en": "What does 同时 mean?"
+          },
+          "options": [
+            {
+              "zh": "一面",
+              "pinyin": "yí miàn",
+              "en": "while; on the one hand"
+            },
+            {
+              "zh": "配合",
+              "pinyin": "pèi hé",
+              "en": "coordinate; cooperate"
+            },
+            {
+              "zh": "同时",
+              "pinyin": "tóng shí",
+              "en": "at the same time"
+            },
+            {
+              "zh": "一边",
+              "pinyin": "yì biān",
+              "en": "while; at the same time"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“一面”是什么意思？",
+            "pinyin": "“yí miàn” shì shén me yì si?",
+            "en": "What does 一面 mean?"
+          },
+          "options": [
+            {
+              "zh": "配合",
+              "pinyin": "pèi hé",
+              "en": "coordinate; cooperate"
+            },
+            {
+              "zh": "一边",
+              "pinyin": "yì biān",
+              "en": "while; at the same time"
+            },
+            {
+              "zh": "同时",
+              "pinyin": "tóng shí",
+              "en": "at the same time"
+            },
+            {
+              "zh": "一面",
+              "pinyin": "yí miàn",
+              "en": "while; on the one hand"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“配合”是什么意思？",
+            "pinyin": "“pèi hé” shì shén me yì si?",
+            "en": "What does 配合 mean?"
+          },
+          "options": [
+            {
+              "zh": "配合",
+              "pinyin": "pèi hé",
+              "en": "coordinate; cooperate"
+            },
+            {
+              "zh": "一边",
+              "pinyin": "yì biān",
+              "en": "while; at the same time"
+            },
+            {
+              "zh": "同时",
+              "pinyin": "tóng shí",
+              "en": "at the same time"
+            },
+            {
+              "zh": "一面",
+              "pinyin": "yí miàn",
+              "en": "while; on the one hand"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "她一边听音乐，一边做饭。",
+              "pinyin": "tā yì biān tīng yīn yuè, yì biān zuò fàn.",
+              "en": "She listens to music while cooking."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-comparison-degree",
+      "topic_id": "zh-comparison-degree",
+      "topic": "Comparing degree and difference",
+      "topicDisplay": {
+        "zh": "比较程度与差异",
+        "pinyin": "bǐ jiào chéng dù yǔ chā yì",
+        "en": "Comparing degree and difference"
+      },
+      "title": {
+        "zh": "使用比、更、最和没有那么比较程度",
+        "pinyin": "shǐ yòng bǐ, gèng, zuì hé méi yǒu nà me bǐ jiào chéng dù",
+        "en": "Comparing degrees and differences"
+      },
+      "summary": {
+        "zh": "本课学习比较程度与差异的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí bǐ jiào chéng dù yǔ chā yì de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for comparing degree and difference and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解比较程度与差异时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě bǐ jiào chéng dù yǔ chā yì shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with comparing degree and difference, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括比较、更和最。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò bǐ jiào, gèng hé zuì.",
+          "en": "Key expressions include compare; relatively, even more and most."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“比较”表示compare; relatively。",
+          "pinyin": "“bǐ jiào” biǎo shì compare; relatively.",
+          "en": "比较 means compare; relatively."
+        },
+        {
+          "zh": "“更”表示even more。",
+          "pinyin": "“gèng” biǎo shì even more.",
+          "en": "更 means even more."
+        },
+        {
+          "zh": "“最”表示most。",
+          "pinyin": "“zuì” biǎo shì most.",
+          "en": "最 means most."
+        },
+        {
+          "zh": "“一样”表示the same。",
+          "pinyin": "“yí yàng” biǎo shì the same.",
+          "en": "一样 means the same."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "今天比昨天暖和一些。",
+          "pinyin": "jīn tiān bǐ zuó tiān nuǎn huo yì xiē.",
+          "en": "Today is a little warmer than yesterday."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“比较”是什么意思？",
+            "pinyin": "“bǐ jiào” shì shén me yì si?",
+            "en": "What does 比较 mean?"
+          },
+          "options": [
+            {
+              "zh": "更",
+              "pinyin": "gèng",
+              "en": "even more"
+            },
+            {
+              "zh": "比较",
+              "pinyin": "bǐ jiào",
+              "en": "compare; relatively"
+            },
+            {
+              "zh": "最",
+              "pinyin": "zuì",
+              "en": "most"
+            },
+            {
+              "zh": "一样",
+              "pinyin": "yí yàng",
+              "en": "the same"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“更”是什么意思？",
+            "pinyin": "“gèng” shì shén me yì si?",
+            "en": "What does 更 mean?"
+          },
+          "options": [
+            {
+              "zh": "最",
+              "pinyin": "zuì",
+              "en": "most"
+            },
+            {
+              "zh": "一样",
+              "pinyin": "yí yàng",
+              "en": "the same"
+            },
+            {
+              "zh": "更",
+              "pinyin": "gèng",
+              "en": "even more"
+            },
+            {
+              "zh": "比较",
+              "pinyin": "bǐ jiào",
+              "en": "compare; relatively"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“最”是什么意思？",
+            "pinyin": "“zuì” shì shén me yì si?",
+            "en": "What does 最 mean?"
+          },
+          "options": [
+            {
+              "zh": "一样",
+              "pinyin": "yí yàng",
+              "en": "the same"
+            },
+            {
+              "zh": "比较",
+              "pinyin": "bǐ jiào",
+              "en": "compare; relatively"
+            },
+            {
+              "zh": "更",
+              "pinyin": "gèng",
+              "en": "even more"
+            },
+            {
+              "zh": "最",
+              "pinyin": "zuì",
+              "en": "most"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“一样”是什么意思？",
+            "pinyin": "“yí yàng” shì shén me yì si?",
+            "en": "What does 一样 mean?"
+          },
+          "options": [
+            {
+              "zh": "一样",
+              "pinyin": "yí yàng",
+              "en": "the same"
+            },
+            {
+              "zh": "比较",
+              "pinyin": "bǐ jiào",
+              "en": "compare; relatively"
+            },
+            {
+              "zh": "更",
+              "pinyin": "gèng",
+              "en": "even more"
+            },
+            {
+              "zh": "最",
+              "pinyin": "zuì",
+              "en": "most"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "今天比昨天暖和一些。",
+              "pinyin": "jīn tiān bǐ zuó tiān nuǎn huo yì xiē.",
+              "en": "Today is a little warmer than yesterday."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-duration-frequency",
+      "topic_id": "zh-duration-frequency",
+      "topic": "Duration and frequency",
+      "topicDisplay": {
+        "zh": "时长与频率",
+        "pinyin": "shí cháng yǔ pín lǜ",
+        "en": "Duration and frequency"
+      },
+      "title": {
+        "zh": "表达动作持续时间和发生频率",
+        "pinyin": "biǎo dá dòng zuò chí xù shí jiān hé fā shēng pín lǜ",
+        "en": "Expressing how long and how often an action occurs"
+      },
+      "summary": {
+        "zh": "本课学习时长与频率的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí shí cháng yǔ pín lǜ de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for duration and frequency and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解时长与频率时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě shí cháng yǔ pín lǜ shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with duration and frequency, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括经常、偶尔和一直。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò jīng cháng, ǒu ěr hé yì zhí.",
+          "en": "Key expressions include often, occasionally and continuously."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“经常”表示often。",
+          "pinyin": "“jīng cháng” biǎo shì often.",
+          "en": "经常 means often."
+        },
+        {
+          "zh": "“偶尔”表示occasionally。",
+          "pinyin": "“ǒu ěr” biǎo shì occasionally.",
+          "en": "偶尔 means occasionally."
+        },
+        {
+          "zh": "“一直”表示continuously。",
+          "pinyin": "“yì zhí” biǎo shì continuously.",
+          "en": "一直 means continuously."
+        },
+        {
+          "zh": "“半小时”表示half an hour。",
+          "pinyin": "“bàn xiǎo shí” biǎo shì half an hour.",
+          "en": "半小时 means half an hour."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我每天练习半个小时。",
+          "pinyin": "wǒ měi tiān liàn xí bàn ge xiǎo shí.",
+          "en": "I practise for half an hour every day."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“经常”是什么意思？",
+            "pinyin": "“jīng cháng” shì shén me yì si?",
+            "en": "What does 经常 mean?"
+          },
+          "options": [
+            {
+              "zh": "偶尔",
+              "pinyin": "ǒu ěr",
+              "en": "occasionally"
+            },
+            {
+              "zh": "经常",
+              "pinyin": "jīng cháng",
+              "en": "often"
+            },
+            {
+              "zh": "一直",
+              "pinyin": "yì zhí",
+              "en": "continuously"
+            },
+            {
+              "zh": "半小时",
+              "pinyin": "bàn xiǎo shí",
+              "en": "half an hour"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“偶尔”是什么意思？",
+            "pinyin": "“ǒu ěr” shì shén me yì si?",
+            "en": "What does 偶尔 mean?"
+          },
+          "options": [
+            {
+              "zh": "一直",
+              "pinyin": "yì zhí",
+              "en": "continuously"
+            },
+            {
+              "zh": "半小时",
+              "pinyin": "bàn xiǎo shí",
+              "en": "half an hour"
+            },
+            {
+              "zh": "偶尔",
+              "pinyin": "ǒu ěr",
+              "en": "occasionally"
+            },
+            {
+              "zh": "经常",
+              "pinyin": "jīng cháng",
+              "en": "often"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“一直”是什么意思？",
+            "pinyin": "“yì zhí” shì shén me yì si?",
+            "en": "What does 一直 mean?"
+          },
+          "options": [
+            {
+              "zh": "半小时",
+              "pinyin": "bàn xiǎo shí",
+              "en": "half an hour"
+            },
+            {
+              "zh": "经常",
+              "pinyin": "jīng cháng",
+              "en": "often"
+            },
+            {
+              "zh": "偶尔",
+              "pinyin": "ǒu ěr",
+              "en": "occasionally"
+            },
+            {
+              "zh": "一直",
+              "pinyin": "yì zhí",
+              "en": "continuously"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“半小时”是什么意思？",
+            "pinyin": "“bàn xiǎo shí” shì shén me yì si?",
+            "en": "What does 半小时 mean?"
+          },
+          "options": [
+            {
+              "zh": "半小时",
+              "pinyin": "bàn xiǎo shí",
+              "en": "half an hour"
+            },
+            {
+              "zh": "经常",
+              "pinyin": "jīng cháng",
+              "en": "often"
+            },
+            {
+              "zh": "偶尔",
+              "pinyin": "ǒu ěr",
+              "en": "occasionally"
+            },
+            {
+              "zh": "一直",
+              "pinyin": "yì zhí",
+              "en": "continuously"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我每天练习半个小时。",
+              "pinyin": "wǒ měi tiān liàn xí bàn ge xiǎo shí.",
+              "en": "I practise for half an hour every day."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-modal-particles",
+      "topic_id": "zh-modal-particles",
+      "topic": "Modal particles and tone",
+      "topicDisplay": {
+        "zh": "语气助词与语气",
+        "pinyin": "yǔ qì zhù cí yǔ yǔ qì",
+        "en": "Modal particles and tone"
+      },
+      "title": {
+        "zh": "辨别吧、呢、啊等语气助词的常见作用",
+        "pinyin": "biàn bié ba, ne, a děng yǔ qì zhù cí de cháng jiàn zuò yòng",
+        "en": "Understanding common uses of ba, ne and a"
+      },
+      "summary": {
+        "zh": "本课学习语气助词与语气的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí yǔ qì zhù cí yǔ yǔ qì de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for modal particles and tone and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解语气助词与语气时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě yǔ qì zhù cí yǔ yǔ qì shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with modal particles and tone, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括吧、呢和啊。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò ba, ne hé a.",
+          "en": "Key expressions include suggestion or softened tone particle, question or continuing-topic particle and exclamatory or softened tone particle."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“吧”表示suggestion or softened tone particle。",
+          "pinyin": "“ba” biǎo shì suggestion or softened tone particle.",
+          "en": "吧 means suggestion or softened tone particle."
+        },
+        {
+          "zh": "“呢”表示question or continuing-topic particle。",
+          "pinyin": "“ne” biǎo shì question or continuing-topic particle.",
+          "en": "呢 means question or continuing-topic particle."
+        },
+        {
+          "zh": "“啊”表示exclamatory or softened tone particle。",
+          "pinyin": "“a” biǎo shì exclamatory or softened tone particle.",
+          "en": "啊 means exclamatory or softened tone particle."
+        },
+        {
+          "zh": "“语气”表示tone; mood。",
+          "pinyin": "“yǔ qì” biǎo shì tone; mood.",
+          "en": "语气 means tone; mood."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我们现在出发吧。",
+          "pinyin": "wǒ men xiàn zài chū fā ba.",
+          "en": "Let's set off now."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“吧”是什么意思？",
+            "pinyin": "“ba” shì shén me yì si?",
+            "en": "What does 吧 mean?"
+          },
+          "options": [
+            {
+              "zh": "呢",
+              "pinyin": "ne",
+              "en": "question or continuing-topic particle"
+            },
+            {
+              "zh": "吧",
+              "pinyin": "ba",
+              "en": "suggestion or softened tone particle"
+            },
+            {
+              "zh": "啊",
+              "pinyin": "a",
+              "en": "exclamatory or softened tone particle"
+            },
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; mood"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“呢”是什么意思？",
+            "pinyin": "“ne” shì shén me yì si?",
+            "en": "What does 呢 mean?"
+          },
+          "options": [
+            {
+              "zh": "啊",
+              "pinyin": "a",
+              "en": "exclamatory or softened tone particle"
+            },
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; mood"
+            },
+            {
+              "zh": "呢",
+              "pinyin": "ne",
+              "en": "question or continuing-topic particle"
+            },
+            {
+              "zh": "吧",
+              "pinyin": "ba",
+              "en": "suggestion or softened tone particle"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“啊”是什么意思？",
+            "pinyin": "“a” shì shén me yì si?",
+            "en": "What does 啊 mean?"
+          },
+          "options": [
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; mood"
+            },
+            {
+              "zh": "吧",
+              "pinyin": "ba",
+              "en": "suggestion or softened tone particle"
+            },
+            {
+              "zh": "呢",
+              "pinyin": "ne",
+              "en": "question or continuing-topic particle"
+            },
+            {
+              "zh": "啊",
+              "pinyin": "a",
+              "en": "exclamatory or softened tone particle"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“语气”是什么意思？",
+            "pinyin": "“yǔ qì” shì shén me yì si?",
+            "en": "What does 语气 mean?"
+          },
+          "options": [
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; mood"
+            },
+            {
+              "zh": "吧",
+              "pinyin": "ba",
+              "en": "suggestion or softened tone particle"
+            },
+            {
+              "zh": "呢",
+              "pinyin": "ne",
+              "en": "question or continuing-topic particle"
+            },
+            {
+              "zh": "啊",
+              "pinyin": "a",
+              "en": "exclamatory or softened tone particle"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我们现在出发吧。",
+              "pinyin": "wǒ men xiàn zài chū fā ba.",
+              "en": "Let's set off now."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-topic-comment",
+      "topic_id": "zh-topic-comment",
+      "topic": "Topic-comment structure",
+      "topicDisplay": {
+        "zh": "话题与说明结构",
+        "pinyin": "huà tí yǔ shuō míng jié gòu",
+        "en": "Topic-comment structure"
+      },
+      "title": {
+        "zh": "理解先提出话题再作说明的句子组织方式",
+        "pinyin": "lǐ jiě xiān tí chū huà tí zài zuò shuō míng de jù zi zǔ zhī fāng shì",
+        "en": "Organising sentences by introducing a topic before commenting on it"
+      },
+      "summary": {
+        "zh": "本课学习话题与说明结构的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí huà tí yǔ shuō míng jié gòu de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for topic-comment structure and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解话题与说明结构时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě huà tí yǔ shuō míng jié gòu shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with topic-comment structure, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括至于、关于和方面。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zhì yú, guān yú hé fāng miàn.",
+          "en": "Key expressions include as for, regarding and aspect; respect."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“至于”表示as for。",
+          "pinyin": "“zhì yú” biǎo shì as for.",
+          "en": "至于 means as for."
+        },
+        {
+          "zh": "“关于”表示regarding。",
+          "pinyin": "“guān yú” biǎo shì regarding.",
+          "en": "关于 means regarding."
+        },
+        {
+          "zh": "“方面”表示aspect; respect。",
+          "pinyin": "“fāng miàn” biǎo shì aspect; respect.",
+          "en": "方面 means aspect; respect."
+        },
+        {
+          "zh": "“至于说”表示as far as ... is concerned。",
+          "pinyin": "“zhì yú shuō” biǎo shì as far as ... is concerned.",
+          "en": "至于说 means as far as ... is concerned."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "这本书，我已经看完了。",
+          "pinyin": "zhè běn shū, wǒ yǐ jīng kàn wán le.",
+          "en": "This book, I have already finished reading it."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“至于”是什么意思？",
+            "pinyin": "“zhì yú” shì shén me yì si?",
+            "en": "What does 至于 mean?"
+          },
+          "options": [
+            {
+              "zh": "关于",
+              "pinyin": "guān yú",
+              "en": "regarding"
+            },
+            {
+              "zh": "至于",
+              "pinyin": "zhì yú",
+              "en": "as for"
+            },
+            {
+              "zh": "方面",
+              "pinyin": "fāng miàn",
+              "en": "aspect; respect"
+            },
+            {
+              "zh": "至于说",
+              "pinyin": "zhì yú shuō",
+              "en": "as far as ... is concerned"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“关于”是什么意思？",
+            "pinyin": "“guān yú” shì shén me yì si?",
+            "en": "What does 关于 mean?"
+          },
+          "options": [
+            {
+              "zh": "方面",
+              "pinyin": "fāng miàn",
+              "en": "aspect; respect"
+            },
+            {
+              "zh": "至于说",
+              "pinyin": "zhì yú shuō",
+              "en": "as far as ... is concerned"
+            },
+            {
+              "zh": "关于",
+              "pinyin": "guān yú",
+              "en": "regarding"
+            },
+            {
+              "zh": "至于",
+              "pinyin": "zhì yú",
+              "en": "as for"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“方面”是什么意思？",
+            "pinyin": "“fāng miàn” shì shén me yì si?",
+            "en": "What does 方面 mean?"
+          },
+          "options": [
+            {
+              "zh": "至于说",
+              "pinyin": "zhì yú shuō",
+              "en": "as far as ... is concerned"
+            },
+            {
+              "zh": "至于",
+              "pinyin": "zhì yú",
+              "en": "as for"
+            },
+            {
+              "zh": "关于",
+              "pinyin": "guān yú",
+              "en": "regarding"
+            },
+            {
+              "zh": "方面",
+              "pinyin": "fāng miàn",
+              "en": "aspect; respect"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“至于说”是什么意思？",
+            "pinyin": "“zhì yú shuō” shì shén me yì si?",
+            "en": "What does 至于说 mean?"
+          },
+          "options": [
+            {
+              "zh": "至于说",
+              "pinyin": "zhì yú shuō",
+              "en": "as far as ... is concerned"
+            },
+            {
+              "zh": "至于",
+              "pinyin": "zhì yú",
+              "en": "as for"
+            },
+            {
+              "zh": "关于",
+              "pinyin": "guān yú",
+              "en": "regarding"
+            },
+            {
+              "zh": "方面",
+              "pinyin": "fāng miàn",
+              "en": "aspect; respect"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "这本书，我已经看完了。",
+              "pinyin": "zhè běn shū, wǒ yǐ jīng kàn wán le.",
+              "en": "This book, I have already finished reading it."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-aspect-contrast",
+      "topic_id": "zh-aspect-contrast",
+      "topic": "Aspect and action states",
+      "topicDisplay": {
+        "zh": "动作状态与体貌对比",
+        "pinyin": "dòng zuò zhuàng tài yǔ tǐ mào duì bǐ",
+        "en": "Aspect and action states"
+      },
+      "title": {
+        "zh": "区分正在、已经、还没和曾经的语境",
+        "pinyin": "qū fēn zhèng zài, yǐ jīng, hái méi hé céng jīng de yǔ jìng",
+        "en": "Distinguishing ongoing, completed, not-yet and prior actions"
+      },
+      "summary": {
+        "zh": "本课学习动作状态与体貌对比的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí dòng zuò zhuàng tài yǔ tǐ mào duì bǐ de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for aspect and action states and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解动作状态与体貌对比时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě dòng zuò zhuàng tài yǔ tǐ mào duì bǐ shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with aspect and action states, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括正在、已经和还没。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zhèng zài, yǐ jīng hé hái méi.",
+          "en": "Key expressions include currently; in the process of, already and not yet."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“正在”表示currently; in the process of。",
+          "pinyin": "“zhèng zài” biǎo shì currently; in the process of.",
+          "en": "正在 means currently; in the process of."
+        },
+        {
+          "zh": "“已经”表示already。",
+          "pinyin": "“yǐ jīng” biǎo shì already.",
+          "en": "已经 means already."
+        },
+        {
+          "zh": "“还没”表示not yet。",
+          "pinyin": "“hái méi” biǎo shì not yet.",
+          "en": "还没 means not yet."
+        },
+        {
+          "zh": "“曾经”表示once; previously。",
+          "pinyin": "“céng jīng” biǎo shì once; previously.",
+          "en": "曾经 means once; previously."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "他正在开会，还没有回来。",
+          "pinyin": "tā zhèng zài kāi huì, hái méi yǒu huí lái.",
+          "en": "He is in a meeting and has not returned yet."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“正在”是什么意思？",
+            "pinyin": "“zhèng zài” shì shén me yì si?",
+            "en": "What does 正在 mean?"
+          },
+          "options": [
+            {
+              "zh": "已经",
+              "pinyin": "yǐ jīng",
+              "en": "already"
+            },
+            {
+              "zh": "正在",
+              "pinyin": "zhèng zài",
+              "en": "currently; in the process of"
+            },
+            {
+              "zh": "还没",
+              "pinyin": "hái méi",
+              "en": "not yet"
+            },
+            {
+              "zh": "曾经",
+              "pinyin": "céng jīng",
+              "en": "once; previously"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“已经”是什么意思？",
+            "pinyin": "“yǐ jīng” shì shén me yì si?",
+            "en": "What does 已经 mean?"
+          },
+          "options": [
+            {
+              "zh": "还没",
+              "pinyin": "hái méi",
+              "en": "not yet"
+            },
+            {
+              "zh": "曾经",
+              "pinyin": "céng jīng",
+              "en": "once; previously"
+            },
+            {
+              "zh": "已经",
+              "pinyin": "yǐ jīng",
+              "en": "already"
+            },
+            {
+              "zh": "正在",
+              "pinyin": "zhèng zài",
+              "en": "currently; in the process of"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“还没”是什么意思？",
+            "pinyin": "“hái méi” shì shén me yì si?",
+            "en": "What does 还没 mean?"
+          },
+          "options": [
+            {
+              "zh": "曾经",
+              "pinyin": "céng jīng",
+              "en": "once; previously"
+            },
+            {
+              "zh": "正在",
+              "pinyin": "zhèng zài",
+              "en": "currently; in the process of"
+            },
+            {
+              "zh": "已经",
+              "pinyin": "yǐ jīng",
+              "en": "already"
+            },
+            {
+              "zh": "还没",
+              "pinyin": "hái méi",
+              "en": "not yet"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“曾经”是什么意思？",
+            "pinyin": "“céng jīng” shì shén me yì si?",
+            "en": "What does 曾经 mean?"
+          },
+          "options": [
+            {
+              "zh": "曾经",
+              "pinyin": "céng jīng",
+              "en": "once; previously"
+            },
+            {
+              "zh": "正在",
+              "pinyin": "zhèng zài",
+              "en": "currently; in the process of"
+            },
+            {
+              "zh": "已经",
+              "pinyin": "yǐ jīng",
+              "en": "already"
+            },
+            {
+              "zh": "还没",
+              "pinyin": "hái méi",
+              "en": "not yet"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "他正在开会，还没有回来。",
+              "pinyin": "tā zhèng zài kāi huì, hái méi yǒu huí lái.",
+              "en": "He is in a meeting and has not returned yet."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-complement-potential",
+      "topic_id": "zh-complement-potential",
+      "topic": "Potential complements",
+      "topicDisplay": {
+        "zh": "可能补语",
+        "pinyin": "kě néng bǔ yǔ",
+        "en": "Potential complements"
+      },
+      "title": {
+        "zh": "用得和不表示动作结果是否可能实现",
+        "pinyin": "yòng de hé bù biǎo shì dòng zuò jié guǒ shì fǒu kě néng shí xiàn",
+        "en": "Expressing whether an action's result is achievable"
+      },
+      "summary": {
+        "zh": "本课学习可能补语的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí kě néng bǔ yǔ de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for potential complements and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解可能补语时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě kě néng bǔ yǔ shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with potential complements, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括听得懂、看不清和做得到。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò tīng de dǒng, kàn bu qīng hé zuò de dào.",
+          "en": "Key expressions include can understand by listening, cannot see clearly and be able to accomplish."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“听得懂”表示can understand by listening。",
+          "pinyin": "“tīng de dǒng” biǎo shì can understand by listening.",
+          "en": "听得懂 means can understand by listening."
+        },
+        {
+          "zh": "“看不清”表示cannot see clearly。",
+          "pinyin": "“kàn bu qīng” biǎo shì cannot see clearly.",
+          "en": "看不清 means cannot see clearly."
+        },
+        {
+          "zh": "“做得到”表示be able to accomplish。",
+          "pinyin": "“zuò de dào” biǎo shì be able to accomplish.",
+          "en": "做得到 means be able to accomplish."
+        },
+        {
+          "zh": "“来得及”表示have enough time。",
+          "pinyin": "“lái de jí” biǎo shì have enough time.",
+          "en": "来得及 means have enough time."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "这段录音我听得懂。",
+          "pinyin": "zhè duàn lù yīn wǒ tīng de dǒng.",
+          "en": "I can understand this recording."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“听得懂”是什么意思？",
+            "pinyin": "“tīng de dǒng” shì shén me yì si?",
+            "en": "What does 听得懂 mean?"
+          },
+          "options": [
+            {
+              "zh": "看不清",
+              "pinyin": "kàn bu qīng",
+              "en": "cannot see clearly"
+            },
+            {
+              "zh": "听得懂",
+              "pinyin": "tīng de dǒng",
+              "en": "can understand by listening"
+            },
+            {
+              "zh": "做得到",
+              "pinyin": "zuò de dào",
+              "en": "be able to accomplish"
+            },
+            {
+              "zh": "来得及",
+              "pinyin": "lái de jí",
+              "en": "have enough time"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“看不清”是什么意思？",
+            "pinyin": "“kàn bu qīng” shì shén me yì si?",
+            "en": "What does 看不清 mean?"
+          },
+          "options": [
+            {
+              "zh": "做得到",
+              "pinyin": "zuò de dào",
+              "en": "be able to accomplish"
+            },
+            {
+              "zh": "来得及",
+              "pinyin": "lái de jí",
+              "en": "have enough time"
+            },
+            {
+              "zh": "看不清",
+              "pinyin": "kàn bu qīng",
+              "en": "cannot see clearly"
+            },
+            {
+              "zh": "听得懂",
+              "pinyin": "tīng de dǒng",
+              "en": "can understand by listening"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“做得到”是什么意思？",
+            "pinyin": "“zuò de dào” shì shén me yì si?",
+            "en": "What does 做得到 mean?"
+          },
+          "options": [
+            {
+              "zh": "来得及",
+              "pinyin": "lái de jí",
+              "en": "have enough time"
+            },
+            {
+              "zh": "听得懂",
+              "pinyin": "tīng de dǒng",
+              "en": "can understand by listening"
+            },
+            {
+              "zh": "看不清",
+              "pinyin": "kàn bu qīng",
+              "en": "cannot see clearly"
+            },
+            {
+              "zh": "做得到",
+              "pinyin": "zuò de dào",
+              "en": "be able to accomplish"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“来得及”是什么意思？",
+            "pinyin": "“lái de jí” shì shén me yì si?",
+            "en": "What does 来得及 mean?"
+          },
+          "options": [
+            {
+              "zh": "来得及",
+              "pinyin": "lái de jí",
+              "en": "have enough time"
+            },
+            {
+              "zh": "听得懂",
+              "pinyin": "tīng de dǒng",
+              "en": "can understand by listening"
+            },
+            {
+              "zh": "看不清",
+              "pinyin": "kàn bu qīng",
+              "en": "cannot see clearly"
+            },
+            {
+              "zh": "做得到",
+              "pinyin": "zuò de dào",
+              "en": "be able to accomplish"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "这段录音我听得懂。",
+              "pinyin": "zhè duàn lù yīn wǒ tīng de dǒng.",
+              "en": "I can understand this recording."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-i-verbs-object-patterns",
+      "topic_id": "zh-verbs-object-patterns",
+      "topic": "Verb-object collocations",
+      "topicDisplay": {
+        "zh": "动词与宾语搭配",
+        "pinyin": "dòng cí yǔ bīn yǔ dā pèi",
+        "en": "Verb-object collocations"
+      },
+      "title": {
+        "zh": "掌握常见动宾搭配，避免逐字翻译",
+        "pinyin": "zhǎng wò cháng jiàn dòng bīn dā pèi, bì miǎn zhú zì fān yì",
+        "en": "Learning common verb-object combinations instead of translating word by word"
+      },
+      "summary": {
+        "zh": "本课学习动词与宾语搭配的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí dòng cí yǔ bīn yǔ dā pèi de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for verb-object collocations and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解动词与宾语搭配时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě dòng cí yǔ bīn yǔ dā pèi shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with verb-object collocations, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括做决定、提意见和取得进步。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zuò jué dìng, tí yì jiàn hé qǔ dé jìn bù.",
+          "en": "Key expressions include make a decision, offer an opinion and make progress."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“做决定”表示make a decision。",
+          "pinyin": "“zuò jué dìng” biǎo shì make a decision.",
+          "en": "做决定 means make a decision."
+        },
+        {
+          "zh": "“提意见”表示offer an opinion。",
+          "pinyin": "“tí yì jiàn” biǎo shì offer an opinion.",
+          "en": "提意见 means offer an opinion."
+        },
+        {
+          "zh": "“取得进步”表示make progress。",
+          "pinyin": "“qǔ dé jìn bù” biǎo shì make progress.",
+          "en": "取得进步 means make progress."
+        },
+        {
+          "zh": "“承担责任”表示take responsibility。",
+          "pinyin": "“chéng dān zé rèn” biǎo shì take responsibility.",
+          "en": "承担责任 means take responsibility."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我们需要做决定。",
+          "pinyin": "wǒ men xū yào zuò jué dìng.",
+          "en": "We need to make a decision."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“做决定”是什么意思？",
+            "pinyin": "“zuò jué dìng” shì shén me yì si?",
+            "en": "What does 做决定 mean?"
+          },
+          "options": [
+            {
+              "zh": "提意见",
+              "pinyin": "tí yì jiàn",
+              "en": "offer an opinion"
+            },
+            {
+              "zh": "做决定",
+              "pinyin": "zuò jué dìng",
+              "en": "make a decision"
+            },
+            {
+              "zh": "取得进步",
+              "pinyin": "qǔ dé jìn bù",
+              "en": "make progress"
+            },
+            {
+              "zh": "承担责任",
+              "pinyin": "chéng dān zé rèn",
+              "en": "take responsibility"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“提意见”是什么意思？",
+            "pinyin": "“tí yì jiàn” shì shén me yì si?",
+            "en": "What does 提意见 mean?"
+          },
+          "options": [
+            {
+              "zh": "取得进步",
+              "pinyin": "qǔ dé jìn bù",
+              "en": "make progress"
+            },
+            {
+              "zh": "承担责任",
+              "pinyin": "chéng dān zé rèn",
+              "en": "take responsibility"
+            },
+            {
+              "zh": "提意见",
+              "pinyin": "tí yì jiàn",
+              "en": "offer an opinion"
+            },
+            {
+              "zh": "做决定",
+              "pinyin": "zuò jué dìng",
+              "en": "make a decision"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“取得进步”是什么意思？",
+            "pinyin": "“qǔ dé jìn bù” shì shén me yì si?",
+            "en": "What does 取得进步 mean?"
+          },
+          "options": [
+            {
+              "zh": "承担责任",
+              "pinyin": "chéng dān zé rèn",
+              "en": "take responsibility"
+            },
+            {
+              "zh": "做决定",
+              "pinyin": "zuò jué dìng",
+              "en": "make a decision"
+            },
+            {
+              "zh": "提意见",
+              "pinyin": "tí yì jiàn",
+              "en": "offer an opinion"
+            },
+            {
+              "zh": "取得进步",
+              "pinyin": "qǔ dé jìn bù",
+              "en": "make progress"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“承担责任”是什么意思？",
+            "pinyin": "“chéng dān zé rèn” shì shén me yì si?",
+            "en": "What does 承担责任 mean?"
+          },
+          "options": [
+            {
+              "zh": "承担责任",
+              "pinyin": "chéng dān zé rèn",
+              "en": "take responsibility"
+            },
+            {
+              "zh": "做决定",
+              "pinyin": "zuò jué dìng",
+              "en": "make a decision"
+            },
+            {
+              "zh": "提意见",
+              "pinyin": "tí yì jiàn",
+              "en": "offer an opinion"
+            },
+            {
+              "zh": "取得进步",
+              "pinyin": "qǔ dé jìn bù",
+              "en": "make progress"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我们需要做决定。",
+              "pinyin": "wǒ men xū yào zuò jué dìng.",
+              "en": "We need to make a decision."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
     }
   ],
   "advanced": [
@@ -5355,6 +15075,5136 @@ window.SWIFT_CHINESE_LESSONS = {
             }
           ],
           "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-a-register-formal-informal",
+      "topic_id": "zh-register-formal-informal",
+      "topic": "Formal and informal register",
+      "topicDisplay": {
+        "zh": "正式与非正式语体",
+        "pinyin": "zhèng shì yǔ fēi zhèng shì yǔ tǐ",
+        "en": "Formal and informal register"
+      },
+      "title": {
+        "zh": "根据对象、场合和目的选择语言语体",
+        "pinyin": "gēn jù duì xiàng, chǎng hé hé mù dì xuǎn zé yǔ yán yǔ tǐ",
+        "en": "Choosing language according to audience, occasion and purpose"
+      },
+      "summary": {
+        "zh": "本课学习正式与非正式语体的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zhèng shì yǔ fēi zhèng shì yǔ tǐ de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for formal and informal register and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解正式与非正式语体时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zhèng shì yǔ fēi zhèng shì yǔ tǐ shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with formal and informal register, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括正式、随意和语体。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zhèng shì, suí yì hé yǔ tǐ.",
+          "en": "Key expressions include formal, casual; informal and register; style."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“正式”表示formal。",
+          "pinyin": "“zhèng shì” biǎo shì formal.",
+          "en": "正式 means formal."
+        },
+        {
+          "zh": "“随意”表示casual; informal。",
+          "pinyin": "“suí yì” biǎo shì casual; informal.",
+          "en": "随意 means casual; informal."
+        },
+        {
+          "zh": "“语体”表示register; style。",
+          "pinyin": "“yǔ tǐ” biǎo shì register; style.",
+          "en": "语体 means register; style."
+        },
+        {
+          "zh": "“场合”表示occasion; setting。",
+          "pinyin": "“chǎng hé” biǎo shì occasion; setting.",
+          "en": "场合 means occasion; setting."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "在正式邮件中，我们通常使用较完整的表达。",
+          "pinyin": "zài zhèng shì yóu jiàn zhōng, wǒ men tōng cháng shǐ yòng jiào wán zhěng de biǎo dá.",
+          "en": "In formal emails, we usually use more complete expressions."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“正式”是什么意思？",
+            "pinyin": "“zhèng shì” shì shén me yì si?",
+            "en": "What does 正式 mean?"
+          },
+          "options": [
+            {
+              "zh": "正式",
+              "pinyin": "zhèng shì",
+              "en": "formal"
+            },
+            {
+              "zh": "随意",
+              "pinyin": "suí yì",
+              "en": "casual; informal"
+            },
+            {
+              "zh": "语体",
+              "pinyin": "yǔ tǐ",
+              "en": "register; style"
+            },
+            {
+              "zh": "场合",
+              "pinyin": "chǎng hé",
+              "en": "occasion; setting"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“随意”是什么意思？",
+            "pinyin": "“suí yì” shì shén me yì si?",
+            "en": "What does 随意 mean?"
+          },
+          "options": [
+            {
+              "zh": "场合",
+              "pinyin": "chǎng hé",
+              "en": "occasion; setting"
+            },
+            {
+              "zh": "随意",
+              "pinyin": "suí yì",
+              "en": "casual; informal"
+            },
+            {
+              "zh": "语体",
+              "pinyin": "yǔ tǐ",
+              "en": "register; style"
+            },
+            {
+              "zh": "正式",
+              "pinyin": "zhèng shì",
+              "en": "formal"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“语体”是什么意思？",
+            "pinyin": "“yǔ tǐ” shì shén me yì si?",
+            "en": "What does 语体 mean?"
+          },
+          "options": [
+            {
+              "zh": "正式",
+              "pinyin": "zhèng shì",
+              "en": "formal"
+            },
+            {
+              "zh": "随意",
+              "pinyin": "suí yì",
+              "en": "casual; informal"
+            },
+            {
+              "zh": "语体",
+              "pinyin": "yǔ tǐ",
+              "en": "register; style"
+            },
+            {
+              "zh": "场合",
+              "pinyin": "chǎng hé",
+              "en": "occasion; setting"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“场合”是什么意思？",
+            "pinyin": "“chǎng hé” shì shén me yì si?",
+            "en": "What does 场合 mean?"
+          },
+          "options": [
+            {
+              "zh": "场合",
+              "pinyin": "chǎng hé",
+              "en": "occasion; setting"
+            },
+            {
+              "zh": "正式",
+              "pinyin": "zhèng shì",
+              "en": "formal"
+            },
+            {
+              "zh": "随意",
+              "pinyin": "suí yì",
+              "en": "casual; informal"
+            },
+            {
+              "zh": "语体",
+              "pinyin": "yǔ tǐ",
+              "en": "register; style"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "在正式邮件中，我们通常使用较完整的表达。",
+              "pinyin": "zài zhèng shì yóu jiàn zhōng, wǒ men tōng cháng shǐ yòng jiào wán zhěng de biǎo dá.",
+              "en": "In formal emails, we usually use more complete expressions."
+            },
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-polite-requests",
+      "topic_id": "zh-polite-requests",
+      "topic": "Polite and indirect requests",
+      "topicDisplay": {
+        "zh": "委婉请求与礼貌表达",
+        "pinyin": "wěi wǎn qǐng qiú yǔ lǐ mào biǎo dá",
+        "en": "Polite and indirect requests"
+      },
+      "title": {
+        "zh": "使用能否、是否方便和麻烦您等委婉表达",
+        "pinyin": "shǐ yòng néng fǒu, shì fǒu fāng biàn hé má fan nín děng wěi wǎn biǎo dá",
+        "en": "Using indirect expressions to make courteous requests"
+      },
+      "summary": {
+        "zh": "本课学习委婉请求与礼貌表达的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí wěi wǎn qǐng qiú yǔ lǐ mào biǎo dá de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for polite and indirect requests and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解委婉请求与礼貌表达时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě wěi wǎn qǐng qiú yǔ lǐ mào biǎo dá shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with polite and indirect requests, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括能否、是否方便和麻烦您。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò néng fǒu, shì fǒu fāng biàn hé má fan nín.",
+          "en": "Key expressions include whether one can; could, whether it is convenient and may I trouble you."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“能否”表示whether one can; could。",
+          "pinyin": "“néng fǒu” biǎo shì whether one can; could.",
+          "en": "能否 means whether one can; could."
+        },
+        {
+          "zh": "“是否方便”表示whether it is convenient。",
+          "pinyin": "“shì fǒu fāng biàn” biǎo shì whether it is convenient.",
+          "en": "是否方便 means whether it is convenient."
+        },
+        {
+          "zh": "“麻烦您”表示may I trouble you。",
+          "pinyin": "“má fan nín” biǎo shì may I trouble you.",
+          "en": "麻烦您 means may I trouble you."
+        },
+        {
+          "zh": "“敬请”表示respectfully request。",
+          "pinyin": "“jìng qǐng” biǎo shì respectfully request.",
+          "en": "敬请 means respectfully request."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "请问您是否方便明天回复？",
+          "pinyin": "qǐng wèn nín shì fǒu fāng biàn míng tiān huí fù?",
+          "en": "May I ask whether it would be convenient for you to reply tomorrow?"
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“能否”是什么意思？",
+            "pinyin": "“néng fǒu” shì shén me yì si?",
+            "en": "What does 能否 mean?"
+          },
+          "options": [
+            {
+              "zh": "是否方便",
+              "pinyin": "shì fǒu fāng biàn",
+              "en": "whether it is convenient"
+            },
+            {
+              "zh": "能否",
+              "pinyin": "néng fǒu",
+              "en": "whether one can; could"
+            },
+            {
+              "zh": "麻烦您",
+              "pinyin": "má fan nín",
+              "en": "may I trouble you"
+            },
+            {
+              "zh": "敬请",
+              "pinyin": "jìng qǐng",
+              "en": "respectfully request"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“是否方便”是什么意思？",
+            "pinyin": "“shì fǒu fāng biàn” shì shén me yì si?",
+            "en": "What does 是否方便 mean?"
+          },
+          "options": [
+            {
+              "zh": "麻烦您",
+              "pinyin": "má fan nín",
+              "en": "may I trouble you"
+            },
+            {
+              "zh": "敬请",
+              "pinyin": "jìng qǐng",
+              "en": "respectfully request"
+            },
+            {
+              "zh": "是否方便",
+              "pinyin": "shì fǒu fāng biàn",
+              "en": "whether it is convenient"
+            },
+            {
+              "zh": "能否",
+              "pinyin": "néng fǒu",
+              "en": "whether one can; could"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“麻烦您”是什么意思？",
+            "pinyin": "“má fan nín” shì shén me yì si?",
+            "en": "What does 麻烦您 mean?"
+          },
+          "options": [
+            {
+              "zh": "敬请",
+              "pinyin": "jìng qǐng",
+              "en": "respectfully request"
+            },
+            {
+              "zh": "能否",
+              "pinyin": "néng fǒu",
+              "en": "whether one can; could"
+            },
+            {
+              "zh": "是否方便",
+              "pinyin": "shì fǒu fāng biàn",
+              "en": "whether it is convenient"
+            },
+            {
+              "zh": "麻烦您",
+              "pinyin": "má fan nín",
+              "en": "may I trouble you"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“敬请”是什么意思？",
+            "pinyin": "“jìng qǐng” shì shén me yì si?",
+            "en": "What does 敬请 mean?"
+          },
+          "options": [
+            {
+              "zh": "敬请",
+              "pinyin": "jìng qǐng",
+              "en": "respectfully request"
+            },
+            {
+              "zh": "能否",
+              "pinyin": "néng fǒu",
+              "en": "whether one can; could"
+            },
+            {
+              "zh": "是否方便",
+              "pinyin": "shì fǒu fāng biàn",
+              "en": "whether it is convenient"
+            },
+            {
+              "zh": "麻烦您",
+              "pinyin": "má fan nín",
+              "en": "may I trouble you"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "请问您是否方便明天回复？",
+              "pinyin": "qǐng wèn nín shì fǒu fāng biàn míng tiān huí fù?",
+              "en": "May I ask whether it would be convenient for you to reply tomorrow?"
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-hedging-certainty",
+      "topic_id": "zh-hedging-certainty",
+      "topic": "Degrees of certainty",
+      "topicDisplay": {
+        "zh": "表达推测与确定程度",
+        "pinyin": "biǎo dá tuī cè yǔ què dìng chéng dù",
+        "en": "Degrees of certainty"
+      },
+      "title": {
+        "zh": "用似乎、可能、必然和未必表达不同把握程度",
+        "pinyin": "yòng sì hū, kě néng, bì rán hé wèi bì biǎo dá bù tóng bǎ wò chéng dù",
+        "en": "Expressing different levels of probability and certainty"
+      },
+      "summary": {
+        "zh": "本课学习表达推测与确定程度的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí biǎo dá tuī cè yǔ què dìng chéng dù de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for degrees of certainty and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解表达推测与确定程度时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě biǎo dá tuī cè yǔ què dìng chéng dù shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with degrees of certainty, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括似乎、可能和必然。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò sì hū, kě néng hé bì rán.",
+          "en": "Key expressions include seemingly, possibly and inevitably; certainly."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“似乎”表示seemingly。",
+          "pinyin": "“sì hū” biǎo shì seemingly.",
+          "en": "似乎 means seemingly."
+        },
+        {
+          "zh": "“可能”表示possibly。",
+          "pinyin": "“kě néng” biǎo shì possibly.",
+          "en": "可能 means possibly."
+        },
+        {
+          "zh": "“必然”表示inevitably; certainly。",
+          "pinyin": "“bì rán” biǎo shì inevitably; certainly.",
+          "en": "必然 means inevitably; certainly."
+        },
+        {
+          "zh": "“未必”表示not necessarily。",
+          "pinyin": "“wèi bì” biǎo shì not necessarily.",
+          "en": "未必 means not necessarily."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "目前的资料似乎支持这个结论。",
+          "pinyin": "mù qián de zī liào sì hū zhī chí zhè ge jié lùn.",
+          "en": "The current information seems to support this conclusion."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“似乎”是什么意思？",
+            "pinyin": "“sì hū” shì shén me yì si?",
+            "en": "What does 似乎 mean?"
+          },
+          "options": [
+            {
+              "zh": "可能",
+              "pinyin": "kě néng",
+              "en": "possibly"
+            },
+            {
+              "zh": "似乎",
+              "pinyin": "sì hū",
+              "en": "seemingly"
+            },
+            {
+              "zh": "必然",
+              "pinyin": "bì rán",
+              "en": "inevitably; certainly"
+            },
+            {
+              "zh": "未必",
+              "pinyin": "wèi bì",
+              "en": "not necessarily"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“可能”是什么意思？",
+            "pinyin": "“kě néng” shì shén me yì si?",
+            "en": "What does 可能 mean?"
+          },
+          "options": [
+            {
+              "zh": "必然",
+              "pinyin": "bì rán",
+              "en": "inevitably; certainly"
+            },
+            {
+              "zh": "未必",
+              "pinyin": "wèi bì",
+              "en": "not necessarily"
+            },
+            {
+              "zh": "可能",
+              "pinyin": "kě néng",
+              "en": "possibly"
+            },
+            {
+              "zh": "似乎",
+              "pinyin": "sì hū",
+              "en": "seemingly"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“必然”是什么意思？",
+            "pinyin": "“bì rán” shì shén me yì si?",
+            "en": "What does 必然 mean?"
+          },
+          "options": [
+            {
+              "zh": "未必",
+              "pinyin": "wèi bì",
+              "en": "not necessarily"
+            },
+            {
+              "zh": "似乎",
+              "pinyin": "sì hū",
+              "en": "seemingly"
+            },
+            {
+              "zh": "可能",
+              "pinyin": "kě néng",
+              "en": "possibly"
+            },
+            {
+              "zh": "必然",
+              "pinyin": "bì rán",
+              "en": "inevitably; certainly"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“未必”是什么意思？",
+            "pinyin": "“wèi bì” shì shén me yì si?",
+            "en": "What does 未必 mean?"
+          },
+          "options": [
+            {
+              "zh": "未必",
+              "pinyin": "wèi bì",
+              "en": "not necessarily"
+            },
+            {
+              "zh": "似乎",
+              "pinyin": "sì hū",
+              "en": "seemingly"
+            },
+            {
+              "zh": "可能",
+              "pinyin": "kě néng",
+              "en": "possibly"
+            },
+            {
+              "zh": "必然",
+              "pinyin": "bì rán",
+              "en": "inevitably; certainly"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "目前的资料似乎支持这个结论。",
+              "pinyin": "mù qián de zī liào sì hū zhī chí zhè ge jié lùn.",
+              "en": "The current information seems to support this conclusion."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-argument-structure",
+      "topic_id": "zh-argument-structure",
+      "topic": "Argument structure",
+      "topicDisplay": {
+        "zh": "论点与论证结构",
+        "pinyin": "lùn diǎn yǔ lùn zhèng jié gòu",
+        "en": "Argument structure"
+      },
+      "title": {
+        "zh": "组织论点、理由和结论",
+        "pinyin": "zǔ zhī lùn diǎn, lǐ yóu hé jié lùn",
+        "en": "Organising claims, reasons and conclusions"
+      },
+      "summary": {
+        "zh": "本课学习论点与论证结构的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí lùn diǎn yǔ lùn zhèng jié gòu de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for argument structure and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解论点与论证结构时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě lùn diǎn yǔ lùn zhèng jié gòu shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with argument structure, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括论点、理由和证据。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò lùn diǎn, lǐ yóu hé zhèng jù.",
+          "en": "Key expressions include argument; thesis, reason and evidence."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“论点”表示argument; thesis。",
+          "pinyin": "“lùn diǎn” biǎo shì argument; thesis.",
+          "en": "论点 means argument; thesis."
+        },
+        {
+          "zh": "“理由”表示reason。",
+          "pinyin": "“lǐ yóu” biǎo shì reason.",
+          "en": "理由 means reason."
+        },
+        {
+          "zh": "“证据”表示evidence。",
+          "pinyin": "“zhèng jù” biǎo shì evidence.",
+          "en": "证据 means evidence."
+        },
+        {
+          "zh": "“结论”表示conclusion。",
+          "pinyin": "“jié lùn” biǎo shì conclusion.",
+          "en": "结论 means conclusion."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "一个有说服力的论证需要清楚的理由。",
+          "pinyin": "yí ge yǒu shuō fú lì de lùn zhèng xū yào qīng chu de lǐ yóu.",
+          "en": "A persuasive argument needs clear reasons."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“论点”是什么意思？",
+            "pinyin": "“lùn diǎn” shì shén me yì si?",
+            "en": "What does 论点 mean?"
+          },
+          "options": [
+            {
+              "zh": "理由",
+              "pinyin": "lǐ yóu",
+              "en": "reason"
+            },
+            {
+              "zh": "论点",
+              "pinyin": "lùn diǎn",
+              "en": "argument; thesis"
+            },
+            {
+              "zh": "证据",
+              "pinyin": "zhèng jù",
+              "en": "evidence"
+            },
+            {
+              "zh": "结论",
+              "pinyin": "jié lùn",
+              "en": "conclusion"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“理由”是什么意思？",
+            "pinyin": "“lǐ yóu” shì shén me yì si?",
+            "en": "What does 理由 mean?"
+          },
+          "options": [
+            {
+              "zh": "证据",
+              "pinyin": "zhèng jù",
+              "en": "evidence"
+            },
+            {
+              "zh": "结论",
+              "pinyin": "jié lùn",
+              "en": "conclusion"
+            },
+            {
+              "zh": "理由",
+              "pinyin": "lǐ yóu",
+              "en": "reason"
+            },
+            {
+              "zh": "论点",
+              "pinyin": "lùn diǎn",
+              "en": "argument; thesis"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“证据”是什么意思？",
+            "pinyin": "“zhèng jù” shì shén me yì si?",
+            "en": "What does 证据 mean?"
+          },
+          "options": [
+            {
+              "zh": "结论",
+              "pinyin": "jié lùn",
+              "en": "conclusion"
+            },
+            {
+              "zh": "论点",
+              "pinyin": "lùn diǎn",
+              "en": "argument; thesis"
+            },
+            {
+              "zh": "理由",
+              "pinyin": "lǐ yóu",
+              "en": "reason"
+            },
+            {
+              "zh": "证据",
+              "pinyin": "zhèng jù",
+              "en": "evidence"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“结论”是什么意思？",
+            "pinyin": "“jié lùn” shì shén me yì si?",
+            "en": "What does 结论 mean?"
+          },
+          "options": [
+            {
+              "zh": "结论",
+              "pinyin": "jié lùn",
+              "en": "conclusion"
+            },
+            {
+              "zh": "论点",
+              "pinyin": "lùn diǎn",
+              "en": "argument; thesis"
+            },
+            {
+              "zh": "理由",
+              "pinyin": "lǐ yóu",
+              "en": "reason"
+            },
+            {
+              "zh": "证据",
+              "pinyin": "zhèng jù",
+              "en": "evidence"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "一个有说服力的论证需要清楚的理由。",
+              "pinyin": "yí ge yǒu shuō fú lì de lùn zhèng xū yào qīng chu de lǐ yóu.",
+              "en": "A persuasive argument needs clear reasons."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-evidence-sources",
+      "topic_id": "zh-evidence-sources",
+      "topic": "Evidence and sources",
+      "topicDisplay": {
+        "zh": "证据与资料来源",
+        "pinyin": "zhèng jù yǔ zī liào lái yuán",
+        "en": "Evidence and sources"
+      },
+      "title": {
+        "zh": "判断证据是否相关、可靠且足以支持主张",
+        "pinyin": "pàn duàn zhèng jù shì fǒu xiāng guān, kě kào qiě zú yǐ zhī chí zhǔ zhāng",
+        "en": "Assessing whether evidence is relevant, reliable and sufficient"
+      },
+      "summary": {
+        "zh": "本课学习证据与资料来源的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zhèng jù yǔ zī liào lái yuán de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for evidence and sources and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解证据与资料来源时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zhèng jù yǔ zī liào lái yuán shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with evidence and sources, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括来源、可靠和相关。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò lái yuán, kě kào hé xiāng guān.",
+          "en": "Key expressions include source, reliable and relevant."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“来源”表示source。",
+          "pinyin": "“lái yuán” biǎo shì source.",
+          "en": "来源 means source."
+        },
+        {
+          "zh": "“可靠”表示reliable。",
+          "pinyin": "“kě kào” biǎo shì reliable.",
+          "en": "可靠 means reliable."
+        },
+        {
+          "zh": "“相关”表示relevant。",
+          "pinyin": "“xiāng guān” biǎo shì relevant.",
+          "en": "相关 means relevant."
+        },
+        {
+          "zh": "“引用”表示cite; quote。",
+          "pinyin": "“yǐn yòng” biǎo shì cite; quote.",
+          "en": "引用 means cite; quote."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "引用资料时，应说明来源和发布日期。",
+          "pinyin": "yǐn yòng zī liào shí, yīng shuō míng lái yuán hé fā bù rì qī.",
+          "en": "When citing information, state its source and publication date."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“来源”是什么意思？",
+            "pinyin": "“lái yuán” shì shén me yì si?",
+            "en": "What does 来源 mean?"
+          },
+          "options": [
+            {
+              "zh": "可靠",
+              "pinyin": "kě kào",
+              "en": "reliable"
+            },
+            {
+              "zh": "来源",
+              "pinyin": "lái yuán",
+              "en": "source"
+            },
+            {
+              "zh": "相关",
+              "pinyin": "xiāng guān",
+              "en": "relevant"
+            },
+            {
+              "zh": "引用",
+              "pinyin": "yǐn yòng",
+              "en": "cite; quote"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“可靠”是什么意思？",
+            "pinyin": "“kě kào” shì shén me yì si?",
+            "en": "What does 可靠 mean?"
+          },
+          "options": [
+            {
+              "zh": "相关",
+              "pinyin": "xiāng guān",
+              "en": "relevant"
+            },
+            {
+              "zh": "引用",
+              "pinyin": "yǐn yòng",
+              "en": "cite; quote"
+            },
+            {
+              "zh": "可靠",
+              "pinyin": "kě kào",
+              "en": "reliable"
+            },
+            {
+              "zh": "来源",
+              "pinyin": "lái yuán",
+              "en": "source"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“相关”是什么意思？",
+            "pinyin": "“xiāng guān” shì shén me yì si?",
+            "en": "What does 相关 mean?"
+          },
+          "options": [
+            {
+              "zh": "引用",
+              "pinyin": "yǐn yòng",
+              "en": "cite; quote"
+            },
+            {
+              "zh": "来源",
+              "pinyin": "lái yuán",
+              "en": "source"
+            },
+            {
+              "zh": "可靠",
+              "pinyin": "kě kào",
+              "en": "reliable"
+            },
+            {
+              "zh": "相关",
+              "pinyin": "xiāng guān",
+              "en": "relevant"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“引用”是什么意思？",
+            "pinyin": "“yǐn yòng” shì shén me yì si?",
+            "en": "What does 引用 mean?"
+          },
+          "options": [
+            {
+              "zh": "引用",
+              "pinyin": "yǐn yòng",
+              "en": "cite; quote"
+            },
+            {
+              "zh": "来源",
+              "pinyin": "lái yuán",
+              "en": "source"
+            },
+            {
+              "zh": "可靠",
+              "pinyin": "kě kào",
+              "en": "reliable"
+            },
+            {
+              "zh": "相关",
+              "pinyin": "xiāng guān",
+              "en": "relevant"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "引用资料时，应说明来源和发布日期。",
+              "pinyin": "yǐn yòng zī liào shí, yīng shuō míng lái yuán hé fā bù rì qī.",
+              "en": "When citing information, state its source and publication date."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-media-literacy",
+      "topic_id": "zh-media-literacy",
+      "topic": "Media literacy",
+      "topicDisplay": {
+        "zh": "媒体信息与辨识",
+        "pinyin": "méi tǐ xìn xī yǔ biàn shí",
+        "en": "Media literacy"
+      },
+      "title": {
+        "zh": "分析标题、事实、意见和未经证实的信息",
+        "pinyin": "fēn xī biāo tí, shì shí, yì jiàn hé wèi jīng zhèng shí de xìn xī",
+        "en": "Analysing headlines, facts, opinions and unverified information"
+      },
+      "summary": {
+        "zh": "本课学习媒体信息与辨识的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí méi tǐ xìn xī yǔ biàn shí de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for media literacy and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解媒体信息与辨识时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě méi tǐ xìn xī yǔ biàn shí shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with media literacy, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括标题、事实和意见。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò biāo tí, shì shí hé yì jiàn.",
+          "en": "Key expressions include headline; title, fact and opinion."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“标题”表示headline; title。",
+          "pinyin": "“biāo tí” biǎo shì headline; title.",
+          "en": "标题 means headline; title."
+        },
+        {
+          "zh": "“事实”表示fact。",
+          "pinyin": "“shì shí” biǎo shì fact.",
+          "en": "事实 means fact."
+        },
+        {
+          "zh": "“意见”表示opinion。",
+          "pinyin": "“yì jiàn” biǎo shì opinion.",
+          "en": "意见 means opinion."
+        },
+        {
+          "zh": "“核实”表示verify。",
+          "pinyin": "“hé shí” biǎo shì verify.",
+          "en": "核实 means verify."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "阅读新闻时，不要只根据标题判断内容。",
+          "pinyin": "yuè dú xīn wén shí, bú yào zhǐ gēn jù biāo tí pàn duàn nèi róng.",
+          "en": "When reading news, do not judge the content from the headline alone."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“标题”是什么意思？",
+            "pinyin": "“biāo tí” shì shén me yì si?",
+            "en": "What does 标题 mean?"
+          },
+          "options": [
+            {
+              "zh": "事实",
+              "pinyin": "shì shí",
+              "en": "fact"
+            },
+            {
+              "zh": "标题",
+              "pinyin": "biāo tí",
+              "en": "headline; title"
+            },
+            {
+              "zh": "意见",
+              "pinyin": "yì jiàn",
+              "en": "opinion"
+            },
+            {
+              "zh": "核实",
+              "pinyin": "hé shí",
+              "en": "verify"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“事实”是什么意思？",
+            "pinyin": "“shì shí” shì shén me yì si?",
+            "en": "What does 事实 mean?"
+          },
+          "options": [
+            {
+              "zh": "意见",
+              "pinyin": "yì jiàn",
+              "en": "opinion"
+            },
+            {
+              "zh": "核实",
+              "pinyin": "hé shí",
+              "en": "verify"
+            },
+            {
+              "zh": "事实",
+              "pinyin": "shì shí",
+              "en": "fact"
+            },
+            {
+              "zh": "标题",
+              "pinyin": "biāo tí",
+              "en": "headline; title"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“意见”是什么意思？",
+            "pinyin": "“yì jiàn” shì shén me yì si?",
+            "en": "What does 意见 mean?"
+          },
+          "options": [
+            {
+              "zh": "核实",
+              "pinyin": "hé shí",
+              "en": "verify"
+            },
+            {
+              "zh": "标题",
+              "pinyin": "biāo tí",
+              "en": "headline; title"
+            },
+            {
+              "zh": "事实",
+              "pinyin": "shì shí",
+              "en": "fact"
+            },
+            {
+              "zh": "意见",
+              "pinyin": "yì jiàn",
+              "en": "opinion"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“核实”是什么意思？",
+            "pinyin": "“hé shí” shì shén me yì si?",
+            "en": "What does 核实 mean?"
+          },
+          "options": [
+            {
+              "zh": "核实",
+              "pinyin": "hé shí",
+              "en": "verify"
+            },
+            {
+              "zh": "标题",
+              "pinyin": "biāo tí",
+              "en": "headline; title"
+            },
+            {
+              "zh": "事实",
+              "pinyin": "shì shí",
+              "en": "fact"
+            },
+            {
+              "zh": "意见",
+              "pinyin": "yì jiàn",
+              "en": "opinion"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "阅读新闻时，不要只根据标题判断内容。",
+              "pinyin": "yuè dú xīn wén shí, bú yào zhǐ gēn jù biāo tí pàn duàn nèi róng.",
+              "en": "When reading news, do not judge the content from the headline alone."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-idioms-context",
+      "topic_id": "zh-idioms-context",
+      "topic": "Idioms in context",
+      "topicDisplay": {
+        "zh": "成语与语境",
+        "pinyin": "chéng yǔ yǔ yǔ jìng",
+        "en": "Idioms in context"
+      },
+      "title": {
+        "zh": "理解成语的整体意义并避免望文生义",
+        "pinyin": "lǐ jiě chéng yǔ de zhěng tǐ yì yì bìng bì miǎn wàng wén shēng yì",
+        "en": "Understanding idioms as whole expressions in context"
+      },
+      "summary": {
+        "zh": "本课学习成语与语境的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí chéng yǔ yǔ yǔ jìng de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for idioms in context and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解成语与语境时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě chéng yǔ yǔ yǔ jìng shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with idioms in context, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括成语、熟能生巧和守株待兔。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò chéng yǔ, shú néng shēng qiǎo hé shǒu zhū dài tù.",
+          "en": "Key expressions include idiom; set expression, practice makes perfect and wait idly for gains."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“成语”表示idiom; set expression。",
+          "pinyin": "“chéng yǔ” biǎo shì idiom; set expression.",
+          "en": "成语 means idiom; set expression."
+        },
+        {
+          "zh": "“熟能生巧”表示practice makes perfect。",
+          "pinyin": "“shú néng shēng qiǎo” biǎo shì practice makes perfect.",
+          "en": "熟能生巧 means practice makes perfect."
+        },
+        {
+          "zh": "“守株待兔”表示wait idly for gains。",
+          "pinyin": "“shǒu zhū dài tù” biǎo shì wait idly for gains.",
+          "en": "守株待兔 means wait idly for gains."
+        },
+        {
+          "zh": "“画蛇添足”表示spoil something by overdoing it。",
+          "pinyin": "“huà shé tiān zú” biǎo shì spoil something by overdoing it.",
+          "en": "画蛇添足 means spoil something by overdoing it."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "熟能生巧强调练习带来的熟练。",
+          "pinyin": "shú néng shēng qiǎo qiáng diào liàn xí dài lái de shú liàn.",
+          "en": "熟能生巧 emphasises skill gained through practice."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“成语”是什么意思？",
+            "pinyin": "“chéng yǔ” shì shén me yì si?",
+            "en": "What does 成语 mean?"
+          },
+          "options": [
+            {
+              "zh": "熟能生巧",
+              "pinyin": "shú néng shēng qiǎo",
+              "en": "practice makes perfect"
+            },
+            {
+              "zh": "成语",
+              "pinyin": "chéng yǔ",
+              "en": "idiom; set expression"
+            },
+            {
+              "zh": "守株待兔",
+              "pinyin": "shǒu zhū dài tù",
+              "en": "wait idly for gains"
+            },
+            {
+              "zh": "画蛇添足",
+              "pinyin": "huà shé tiān zú",
+              "en": "spoil something by overdoing it"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“熟能生巧”是什么意思？",
+            "pinyin": "“shú néng shēng qiǎo” shì shén me yì si?",
+            "en": "What does 熟能生巧 mean?"
+          },
+          "options": [
+            {
+              "zh": "守株待兔",
+              "pinyin": "shǒu zhū dài tù",
+              "en": "wait idly for gains"
+            },
+            {
+              "zh": "画蛇添足",
+              "pinyin": "huà shé tiān zú",
+              "en": "spoil something by overdoing it"
+            },
+            {
+              "zh": "熟能生巧",
+              "pinyin": "shú néng shēng qiǎo",
+              "en": "practice makes perfect"
+            },
+            {
+              "zh": "成语",
+              "pinyin": "chéng yǔ",
+              "en": "idiom; set expression"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“守株待兔”是什么意思？",
+            "pinyin": "“shǒu zhū dài tù” shì shén me yì si?",
+            "en": "What does 守株待兔 mean?"
+          },
+          "options": [
+            {
+              "zh": "画蛇添足",
+              "pinyin": "huà shé tiān zú",
+              "en": "spoil something by overdoing it"
+            },
+            {
+              "zh": "成语",
+              "pinyin": "chéng yǔ",
+              "en": "idiom; set expression"
+            },
+            {
+              "zh": "熟能生巧",
+              "pinyin": "shú néng shēng qiǎo",
+              "en": "practice makes perfect"
+            },
+            {
+              "zh": "守株待兔",
+              "pinyin": "shǒu zhū dài tù",
+              "en": "wait idly for gains"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“画蛇添足”是什么意思？",
+            "pinyin": "“huà shé tiān zú” shì shén me yì si?",
+            "en": "What does 画蛇添足 mean?"
+          },
+          "options": [
+            {
+              "zh": "画蛇添足",
+              "pinyin": "huà shé tiān zú",
+              "en": "spoil something by overdoing it"
+            },
+            {
+              "zh": "成语",
+              "pinyin": "chéng yǔ",
+              "en": "idiom; set expression"
+            },
+            {
+              "zh": "熟能生巧",
+              "pinyin": "shú néng shēng qiǎo",
+              "en": "practice makes perfect"
+            },
+            {
+              "zh": "守株待兔",
+              "pinyin": "shǒu zhū dài tù",
+              "en": "wait idly for gains"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "熟能生巧强调练习带来的熟练。",
+              "pinyin": "shú néng shēng qiǎo qiáng diào liàn xí dài lái de shú liàn.",
+              "en": "熟能生巧 emphasises skill gained through practice."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-four-character-expressions",
+      "topic_id": "zh-four-character-expressions",
+      "topic": "Four-character expressions and rhetoric",
+      "topicDisplay": {
+        "zh": "四字表达与修辞",
+        "pinyin": "sì zì biǎo dá yǔ xiū cí",
+        "en": "Four-character expressions and rhetoric"
+      },
+      "title": {
+        "zh": "辨析四字短语的节奏、修辞和适用语境",
+        "pinyin": "biàn xī sì zì duǎn yǔ de jié zòu, xiū cí hé shì yòng yǔ jìng",
+        "en": "Analysing rhythm, rhetoric and context in four-character expressions"
+      },
+      "summary": {
+        "zh": "本课学习四字表达与修辞的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí sì zì biǎo dá yǔ xiū cí de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for four-character expressions and rhetoric and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解四字表达与修辞时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě sì zì biǎo dá yǔ xiū cí shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with four-character expressions and rhetoric, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括认真负责、井井有条和各有千秋。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò rèn zhēn fù zé, jǐng jǐng yǒu tiáo hé gè yǒu qiān qiū.",
+          "en": "Key expressions include conscientious and responsible, well organised and each has its own strengths."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“认真负责”表示conscientious and responsible。",
+          "pinyin": "“rèn zhēn fù zé” biǎo shì conscientious and responsible.",
+          "en": "认真负责 means conscientious and responsible."
+        },
+        {
+          "zh": "“井井有条”表示well organised。",
+          "pinyin": "“jǐng jǐng yǒu tiáo” biǎo shì well organised.",
+          "en": "井井有条 means well organised."
+        },
+        {
+          "zh": "“各有千秋”表示each has its own strengths。",
+          "pinyin": "“gè yǒu qiān qiū” biǎo shì each has its own strengths.",
+          "en": "各有千秋 means each has its own strengths."
+        },
+        {
+          "zh": "“因地制宜”表示adapt to local conditions。",
+          "pinyin": "“yīn dì zhì yí” biǎo shì adapt to local conditions.",
+          "en": "因地制宜 means adapt to local conditions."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "他做事一向认真负责。",
+          "pinyin": "tā zuò shì yí xiàng rèn zhēn fù zé.",
+          "en": "He has always been conscientious and responsible."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“认真负责”是什么意思？",
+            "pinyin": "“rèn zhēn fù zé” shì shén me yì si?",
+            "en": "What does 认真负责 mean?"
+          },
+          "options": [
+            {
+              "zh": "井井有条",
+              "pinyin": "jǐng jǐng yǒu tiáo",
+              "en": "well organised"
+            },
+            {
+              "zh": "认真负责",
+              "pinyin": "rèn zhēn fù zé",
+              "en": "conscientious and responsible"
+            },
+            {
+              "zh": "各有千秋",
+              "pinyin": "gè yǒu qiān qiū",
+              "en": "each has its own strengths"
+            },
+            {
+              "zh": "因地制宜",
+              "pinyin": "yīn dì zhì yí",
+              "en": "adapt to local conditions"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“井井有条”是什么意思？",
+            "pinyin": "“jǐng jǐng yǒu tiáo” shì shén me yì si?",
+            "en": "What does 井井有条 mean?"
+          },
+          "options": [
+            {
+              "zh": "各有千秋",
+              "pinyin": "gè yǒu qiān qiū",
+              "en": "each has its own strengths"
+            },
+            {
+              "zh": "因地制宜",
+              "pinyin": "yīn dì zhì yí",
+              "en": "adapt to local conditions"
+            },
+            {
+              "zh": "井井有条",
+              "pinyin": "jǐng jǐng yǒu tiáo",
+              "en": "well organised"
+            },
+            {
+              "zh": "认真负责",
+              "pinyin": "rèn zhēn fù zé",
+              "en": "conscientious and responsible"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“各有千秋”是什么意思？",
+            "pinyin": "“gè yǒu qiān qiū” shì shén me yì si?",
+            "en": "What does 各有千秋 mean?"
+          },
+          "options": [
+            {
+              "zh": "因地制宜",
+              "pinyin": "yīn dì zhì yí",
+              "en": "adapt to local conditions"
+            },
+            {
+              "zh": "认真负责",
+              "pinyin": "rèn zhēn fù zé",
+              "en": "conscientious and responsible"
+            },
+            {
+              "zh": "井井有条",
+              "pinyin": "jǐng jǐng yǒu tiáo",
+              "en": "well organised"
+            },
+            {
+              "zh": "各有千秋",
+              "pinyin": "gè yǒu qiān qiū",
+              "en": "each has its own strengths"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“因地制宜”是什么意思？",
+            "pinyin": "“yīn dì zhì yí” shì shén me yì si?",
+            "en": "What does 因地制宜 mean?"
+          },
+          "options": [
+            {
+              "zh": "因地制宜",
+              "pinyin": "yīn dì zhì yí",
+              "en": "adapt to local conditions"
+            },
+            {
+              "zh": "认真负责",
+              "pinyin": "rèn zhēn fù zé",
+              "en": "conscientious and responsible"
+            },
+            {
+              "zh": "井井有条",
+              "pinyin": "jǐng jǐng yǒu tiáo",
+              "en": "well organised"
+            },
+            {
+              "zh": "各有千秋",
+              "pinyin": "gè yǒu qiān qiū",
+              "en": "each has its own strengths"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "他做事一向认真负责。",
+              "pinyin": "tā zuò shì yí xiàng rèn zhēn fù zé.",
+              "en": "He has always been conscientious and responsible."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-nuanced-synonyms",
+      "topic_id": "zh-nuanced-synonyms",
+      "topic": "Synonyms and shades of meaning",
+      "topicDisplay": {
+        "zh": "近义词与语义细微差别",
+        "pinyin": "jìn yì cí yǔ yǔ yì xì wēi chā bié",
+        "en": "Synonyms and shades of meaning"
+      },
+      "title": {
+        "zh": "比较近义词的搭配、语气和适用范围",
+        "pinyin": "bǐ jiào jìn yì cí de dā pèi, yǔ qì hé shì yòng fàn wéi",
+        "en": "Comparing collocation, tone and range of near-synonyms"
+      },
+      "summary": {
+        "zh": "本课学习近义词与语义细微差别的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí jìn yì cí yǔ yǔ yì xì wēi chā bié de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for synonyms and shades of meaning and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解近义词与语义细微差别时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě jìn yì cí yǔ yǔ yì xì wēi chā bié shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with synonyms and shades of meaning, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括相近、差异和语气。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò xiāng jìn, chā yì hé yǔ qì.",
+          "en": "Key expressions include similar; close, difference and tone; register."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“相近”表示similar; close。",
+          "pinyin": "“xiāng jìn” biǎo shì similar; close.",
+          "en": "相近 means similar; close."
+        },
+        {
+          "zh": "“差异”表示difference。",
+          "pinyin": "“chā yì” biǎo shì difference.",
+          "en": "差异 means difference."
+        },
+        {
+          "zh": "“语气”表示tone; register。",
+          "pinyin": "“yǔ qì” biǎo shì tone; register.",
+          "en": "语气 means tone; register."
+        },
+        {
+          "zh": "“搭配”表示collocation。",
+          "pinyin": "“dā pèi” biǎo shì collocation.",
+          "en": "搭配 means collocation."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "这两个词意思相近，但语气并不完全一样。",
+          "pinyin": "zhè liǎng ge cí yì si xiāng jìn, dàn yǔ qì bìng bù wán quán yí yàng.",
+          "en": "These two words are similar in meaning, but their tone is not exactly the same."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“相近”是什么意思？",
+            "pinyin": "“xiāng jìn” shì shén me yì si?",
+            "en": "What does 相近 mean?"
+          },
+          "options": [
+            {
+              "zh": "差异",
+              "pinyin": "chā yì",
+              "en": "difference"
+            },
+            {
+              "zh": "相近",
+              "pinyin": "xiāng jìn",
+              "en": "similar; close"
+            },
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; register"
+            },
+            {
+              "zh": "搭配",
+              "pinyin": "dā pèi",
+              "en": "collocation"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“差异”是什么意思？",
+            "pinyin": "“chā yì” shì shén me yì si?",
+            "en": "What does 差异 mean?"
+          },
+          "options": [
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; register"
+            },
+            {
+              "zh": "搭配",
+              "pinyin": "dā pèi",
+              "en": "collocation"
+            },
+            {
+              "zh": "差异",
+              "pinyin": "chā yì",
+              "en": "difference"
+            },
+            {
+              "zh": "相近",
+              "pinyin": "xiāng jìn",
+              "en": "similar; close"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“语气”是什么意思？",
+            "pinyin": "“yǔ qì” shì shén me yì si?",
+            "en": "What does 语气 mean?"
+          },
+          "options": [
+            {
+              "zh": "搭配",
+              "pinyin": "dā pèi",
+              "en": "collocation"
+            },
+            {
+              "zh": "相近",
+              "pinyin": "xiāng jìn",
+              "en": "similar; close"
+            },
+            {
+              "zh": "差异",
+              "pinyin": "chā yì",
+              "en": "difference"
+            },
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; register"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“搭配”是什么意思？",
+            "pinyin": "“dā pèi” shì shén me yì si?",
+            "en": "What does 搭配 mean?"
+          },
+          "options": [
+            {
+              "zh": "搭配",
+              "pinyin": "dā pèi",
+              "en": "collocation"
+            },
+            {
+              "zh": "相近",
+              "pinyin": "xiāng jìn",
+              "en": "similar; close"
+            },
+            {
+              "zh": "差异",
+              "pinyin": "chā yì",
+              "en": "difference"
+            },
+            {
+              "zh": "语气",
+              "pinyin": "yǔ qì",
+              "en": "tone; register"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "这两个词意思相近，但语气并不完全一样。",
+              "pinyin": "zhè liǎng ge cí yì si xiāng jìn, dàn yǔ qì bìng bù wán quán yí yàng.",
+              "en": "These two words are similar in meaning, but their tone is not exactly the same."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-cohesion-reference",
+      "topic_id": "zh-cohesion-reference",
+      "topic": "Text cohesion and reference",
+      "topicDisplay": {
+        "zh": "篇章衔接与指代",
+        "pinyin": "piān zhāng xián jiē yǔ zhǐ dài",
+        "en": "Text cohesion and reference"
+      },
+      "title": {
+        "zh": "使用指代、连接和重复关键词保持篇章连贯",
+        "pinyin": "shǐ yòng zhǐ dài, lián jiē hé chóng fù guān jiàn cí bǎo chí piān zhāng lián guàn",
+        "en": "Maintaining cohesion through reference, connectors and key terms"
+      },
+      "summary": {
+        "zh": "本课学习篇章衔接与指代的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí piān zhāng xián jiē yǔ zhǐ dài de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for text cohesion and reference and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解篇章衔接与指代时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě piān zhāng xián jiē yǔ zhǐ dài shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with text cohesion and reference, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括此外、然而和因此。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò cǐ wài, rán ér hé yīn cǐ.",
+          "en": "Key expressions include in addition, however and therefore."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“此外”表示in addition。",
+          "pinyin": "“cǐ wài” biǎo shì in addition.",
+          "en": "此外 means in addition."
+        },
+        {
+          "zh": "“然而”表示however。",
+          "pinyin": "“rán ér” biǎo shì however.",
+          "en": "然而 means however."
+        },
+        {
+          "zh": "“因此”表示therefore。",
+          "pinyin": "“yīn cǐ” biǎo shì therefore.",
+          "en": "因此 means therefore."
+        },
+        {
+          "zh": "“换言之”表示in other words。",
+          "pinyin": "“huàn yán zhī” biǎo shì in other words.",
+          "en": "换言之 means in other words."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "因此，这项计划需要进一步讨论。",
+          "pinyin": "yīn cǐ, zhè xiàng jì huà xū yào jìn yí bù tǎo lùn.",
+          "en": "Therefore, this plan needs further discussion."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“此外”是什么意思？",
+            "pinyin": "“cǐ wài” shì shén me yì si?",
+            "en": "What does 此外 mean?"
+          },
+          "options": [
+            {
+              "zh": "然而",
+              "pinyin": "rán ér",
+              "en": "however"
+            },
+            {
+              "zh": "此外",
+              "pinyin": "cǐ wài",
+              "en": "in addition"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            },
+            {
+              "zh": "换言之",
+              "pinyin": "huàn yán zhī",
+              "en": "in other words"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“然而”是什么意思？",
+            "pinyin": "“rán ér” shì shén me yì si?",
+            "en": "What does 然而 mean?"
+          },
+          "options": [
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            },
+            {
+              "zh": "换言之",
+              "pinyin": "huàn yán zhī",
+              "en": "in other words"
+            },
+            {
+              "zh": "然而",
+              "pinyin": "rán ér",
+              "en": "however"
+            },
+            {
+              "zh": "此外",
+              "pinyin": "cǐ wài",
+              "en": "in addition"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“因此”是什么意思？",
+            "pinyin": "“yīn cǐ” shì shén me yì si?",
+            "en": "What does 因此 mean?"
+          },
+          "options": [
+            {
+              "zh": "换言之",
+              "pinyin": "huàn yán zhī",
+              "en": "in other words"
+            },
+            {
+              "zh": "此外",
+              "pinyin": "cǐ wài",
+              "en": "in addition"
+            },
+            {
+              "zh": "然而",
+              "pinyin": "rán ér",
+              "en": "however"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“换言之”是什么意思？",
+            "pinyin": "“huàn yán zhī” shì shén me yì si?",
+            "en": "What does 换言之 mean?"
+          },
+          "options": [
+            {
+              "zh": "换言之",
+              "pinyin": "huàn yán zhī",
+              "en": "in other words"
+            },
+            {
+              "zh": "此外",
+              "pinyin": "cǐ wài",
+              "en": "in addition"
+            },
+            {
+              "zh": "然而",
+              "pinyin": "rán ér",
+              "en": "however"
+            },
+            {
+              "zh": "因此",
+              "pinyin": "yīn cǐ",
+              "en": "therefore"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "因此，这项计划需要进一步讨论。",
+              "pinyin": "yīn cǐ, zhè xiàng jì huà xū yào jìn yí bù tǎo lùn.",
+              "en": "Therefore, this plan needs further discussion."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-reporting-views",
+      "topic_id": "zh-reporting-views",
+      "topic": "Reporting views and quotations",
+      "topicDisplay": {
+        "zh": "转述观点与引用",
+        "pinyin": "zhuǎn shù guān diǎn yǔ yǐn yòng",
+        "en": "Reporting views and quotations"
+      },
+      "title": {
+        "zh": "准确转述他人观点并区分直接引用和间接引述",
+        "pinyin": "zhǔn què zhuǎn shù tā rén guān diǎn bìng qū fēn zhí jiē yǐn yòng hé jiàn jiē yǐn shù",
+        "en": "Accurately reporting others' views and distinguishing direct and indirect quotation"
+      },
+      "summary": {
+        "zh": "本课学习转述观点与引用的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zhuǎn shù guān diǎn yǔ yǐn yòng de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for reporting views and quotations and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解转述观点与引用时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zhuǎn shù guān diǎn yǔ yǐn yòng shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with reporting views and quotations, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括指出、表示和认为。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zhǐ chū, biǎo shì hé rèn wéi.",
+          "en": "Key expressions include point out; state, express; indicate and consider; believe."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“指出”表示point out; state。",
+          "pinyin": "“zhǐ chū” biǎo shì point out; state.",
+          "en": "指出 means point out; state."
+        },
+        {
+          "zh": "“表示”表示express; indicate。",
+          "pinyin": "“biǎo shì” biǎo shì express; indicate.",
+          "en": "表示 means express; indicate."
+        },
+        {
+          "zh": "“认为”表示consider; believe。",
+          "pinyin": "“rèn wéi” biǎo shì consider; believe.",
+          "en": "认为 means consider; believe."
+        },
+        {
+          "zh": "“据称”表示reportedly; it is said。",
+          "pinyin": "“jù chēng” biǎo shì reportedly; it is said.",
+          "en": "据称 means reportedly; it is said."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "报告指出，参与者普遍支持这项建议。",
+          "pinyin": "bào gào zhǐ chū, cān yù zhě pǔ biàn zhī chí zhè xiàng jiàn yì.",
+          "en": "The report states that participants generally support the proposal."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“指出”是什么意思？",
+            "pinyin": "“zhǐ chū” shì shén me yì si?",
+            "en": "What does 指出 mean?"
+          },
+          "options": [
+            {
+              "zh": "表示",
+              "pinyin": "biǎo shì",
+              "en": "express; indicate"
+            },
+            {
+              "zh": "指出",
+              "pinyin": "zhǐ chū",
+              "en": "point out; state"
+            },
+            {
+              "zh": "认为",
+              "pinyin": "rèn wéi",
+              "en": "consider; believe"
+            },
+            {
+              "zh": "据称",
+              "pinyin": "jù chēng",
+              "en": "reportedly; it is said"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“表示”是什么意思？",
+            "pinyin": "“biǎo shì” shì shén me yì si?",
+            "en": "What does 表示 mean?"
+          },
+          "options": [
+            {
+              "zh": "认为",
+              "pinyin": "rèn wéi",
+              "en": "consider; believe"
+            },
+            {
+              "zh": "据称",
+              "pinyin": "jù chēng",
+              "en": "reportedly; it is said"
+            },
+            {
+              "zh": "表示",
+              "pinyin": "biǎo shì",
+              "en": "express; indicate"
+            },
+            {
+              "zh": "指出",
+              "pinyin": "zhǐ chū",
+              "en": "point out; state"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“认为”是什么意思？",
+            "pinyin": "“rèn wéi” shì shén me yì si?",
+            "en": "What does 认为 mean?"
+          },
+          "options": [
+            {
+              "zh": "据称",
+              "pinyin": "jù chēng",
+              "en": "reportedly; it is said"
+            },
+            {
+              "zh": "指出",
+              "pinyin": "zhǐ chū",
+              "en": "point out; state"
+            },
+            {
+              "zh": "表示",
+              "pinyin": "biǎo shì",
+              "en": "express; indicate"
+            },
+            {
+              "zh": "认为",
+              "pinyin": "rèn wéi",
+              "en": "consider; believe"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“据称”是什么意思？",
+            "pinyin": "“jù chēng” shì shén me yì si?",
+            "en": "What does 据称 mean?"
+          },
+          "options": [
+            {
+              "zh": "据称",
+              "pinyin": "jù chēng",
+              "en": "reportedly; it is said"
+            },
+            {
+              "zh": "指出",
+              "pinyin": "zhǐ chū",
+              "en": "point out; state"
+            },
+            {
+              "zh": "表示",
+              "pinyin": "biǎo shì",
+              "en": "express; indicate"
+            },
+            {
+              "zh": "认为",
+              "pinyin": "rèn wéi",
+              "en": "consider; believe"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "报告指出，参与者普遍支持这项建议。",
+              "pinyin": "bào gào zhǐ chū, cān yù zhě pǔ biàn zhī chí zhè xiàng jiàn yì.",
+              "en": "The report states that participants generally support the proposal."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-formal-email",
+      "topic_id": "zh-formal-email",
+      "topic": "Formal email and written communication",
+      "topicDisplay": {
+        "zh": "正式邮件与书面沟通",
+        "pinyin": "zhèng shì yóu jiàn yǔ shū miàn gōu tōng",
+        "en": "Formal email and written communication"
+      },
+      "title": {
+        "zh": "组织主题、称呼、正文和结尾礼貌用语",
+        "pinyin": "zǔ zhī zhǔ tí, chēng hu, zhèng wén hé jié wěi lǐ mào yòng yǔ",
+        "en": "Organising subject lines, salutations, body text and polite closings"
+      },
+      "summary": {
+        "zh": "本课学习正式邮件与书面沟通的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zhèng shì yóu jiàn yǔ shū miàn gōu tōng de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for formal email and written communication and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解正式邮件与书面沟通时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zhèng shì yóu jiàn yǔ shū miàn gōu tōng shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with formal email and written communication, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括主题、附件和此致。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò zhǔ tí, fù jiàn hé cǐ zhì.",
+          "en": "Key expressions include subject, attachment and formal letter closing."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“主题”表示subject。",
+          "pinyin": "“zhǔ tí” biǎo shì subject.",
+          "en": "主题 means subject."
+        },
+        {
+          "zh": "“附件”表示attachment。",
+          "pinyin": "“fù jiàn” biǎo shì attachment.",
+          "en": "附件 means attachment."
+        },
+        {
+          "zh": "“此致”表示formal letter closing。",
+          "pinyin": "“cǐ zhì” biǎo shì formal letter closing.",
+          "en": "此致 means formal letter closing."
+        },
+        {
+          "zh": "“敬上”表示respectfully yours。",
+          "pinyin": "“jìng shàng” biǎo shì respectfully yours.",
+          "en": "敬上 means respectfully yours."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "感谢您抽空阅读这封邮件。",
+          "pinyin": "gǎn xiè nín chōu kōng yuè dú zhè fēng yóu jiàn.",
+          "en": "Thank you for taking the time to read this email."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“主题”是什么意思？",
+            "pinyin": "“zhǔ tí” shì shén me yì si?",
+            "en": "What does 主题 mean?"
+          },
+          "options": [
+            {
+              "zh": "附件",
+              "pinyin": "fù jiàn",
+              "en": "attachment"
+            },
+            {
+              "zh": "主题",
+              "pinyin": "zhǔ tí",
+              "en": "subject"
+            },
+            {
+              "zh": "此致",
+              "pinyin": "cǐ zhì",
+              "en": "formal letter closing"
+            },
+            {
+              "zh": "敬上",
+              "pinyin": "jìng shàng",
+              "en": "respectfully yours"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“附件”是什么意思？",
+            "pinyin": "“fù jiàn” shì shén me yì si?",
+            "en": "What does 附件 mean?"
+          },
+          "options": [
+            {
+              "zh": "此致",
+              "pinyin": "cǐ zhì",
+              "en": "formal letter closing"
+            },
+            {
+              "zh": "敬上",
+              "pinyin": "jìng shàng",
+              "en": "respectfully yours"
+            },
+            {
+              "zh": "附件",
+              "pinyin": "fù jiàn",
+              "en": "attachment"
+            },
+            {
+              "zh": "主题",
+              "pinyin": "zhǔ tí",
+              "en": "subject"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“此致”是什么意思？",
+            "pinyin": "“cǐ zhì” shì shén me yì si?",
+            "en": "What does 此致 mean?"
+          },
+          "options": [
+            {
+              "zh": "敬上",
+              "pinyin": "jìng shàng",
+              "en": "respectfully yours"
+            },
+            {
+              "zh": "主题",
+              "pinyin": "zhǔ tí",
+              "en": "subject"
+            },
+            {
+              "zh": "附件",
+              "pinyin": "fù jiàn",
+              "en": "attachment"
+            },
+            {
+              "zh": "此致",
+              "pinyin": "cǐ zhì",
+              "en": "formal letter closing"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“敬上”是什么意思？",
+            "pinyin": "“jìng shàng” shì shén me yì si?",
+            "en": "What does 敬上 mean?"
+          },
+          "options": [
+            {
+              "zh": "敬上",
+              "pinyin": "jìng shàng",
+              "en": "respectfully yours"
+            },
+            {
+              "zh": "主题",
+              "pinyin": "zhǔ tí",
+              "en": "subject"
+            },
+            {
+              "zh": "附件",
+              "pinyin": "fù jiàn",
+              "en": "attachment"
+            },
+            {
+              "zh": "此致",
+              "pinyin": "cǐ zhì",
+              "en": "formal letter closing"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "感谢您抽空阅读这封邮件。",
+              "pinyin": "gǎn xiè nín chōu kōng yuè dú zhè fēng yóu jiàn.",
+              "en": "Thank you for taking the time to read this email."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-workplace-communication",
+      "topic_id": "zh-workplace-communication",
+      "topic": "Workplace communication and collaboration",
+      "topicDisplay": {
+        "zh": "职场沟通与协作",
+        "pinyin": "zhí chǎng gōu tōng yǔ xié zuò",
+        "en": "Workplace communication and collaboration"
+      },
+      "title": {
+        "zh": "表达进度、分工、反馈和协作需求",
+        "pinyin": "biǎo dá jìn dù, fēn gōng, fǎn kuì hé xié zuò xū qiú",
+        "en": "Communicating progress, responsibilities, feedback and collaboration"
+      },
+      "summary": {
+        "zh": "本课学习职场沟通与协作的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zhí chǎng gōu tōng yǔ xié zuò de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for workplace communication and collaboration and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解职场沟通与协作时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zhí chǎng gōu tōng yǔ xié zuò shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with workplace communication and collaboration, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括进度、分工和反馈。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò jìn dù, fēn gōng hé fǎn kuì.",
+          "en": "Key expressions include progress, division of work and feedback."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“进度”表示progress。",
+          "pinyin": "“jìn dù” biǎo shì progress.",
+          "en": "进度 means progress."
+        },
+        {
+          "zh": "“分工”表示division of work。",
+          "pinyin": "“fēn gōng” biǎo shì division of work.",
+          "en": "分工 means division of work."
+        },
+        {
+          "zh": "“反馈”表示feedback。",
+          "pinyin": "“fǎn kuì” biǎo shì feedback.",
+          "en": "反馈 means feedback."
+        },
+        {
+          "zh": "“协作”表示collaborate。",
+          "pinyin": "“xié zuò” biǎo shì collaborate.",
+          "en": "协作 means collaborate."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我们先确认分工，再安排时间表。",
+          "pinyin": "wǒ men xiān què rèn fēn gōng, zài ān pái shí jiān biǎo.",
+          "en": "Let's confirm responsibilities first, then arrange the schedule."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“进度”是什么意思？",
+            "pinyin": "“jìn dù” shì shén me yì si?",
+            "en": "What does 进度 mean?"
+          },
+          "options": [
+            {
+              "zh": "分工",
+              "pinyin": "fēn gōng",
+              "en": "division of work"
+            },
+            {
+              "zh": "进度",
+              "pinyin": "jìn dù",
+              "en": "progress"
+            },
+            {
+              "zh": "反馈",
+              "pinyin": "fǎn kuì",
+              "en": "feedback"
+            },
+            {
+              "zh": "协作",
+              "pinyin": "xié zuò",
+              "en": "collaborate"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“分工”是什么意思？",
+            "pinyin": "“fēn gōng” shì shén me yì si?",
+            "en": "What does 分工 mean?"
+          },
+          "options": [
+            {
+              "zh": "反馈",
+              "pinyin": "fǎn kuì",
+              "en": "feedback"
+            },
+            {
+              "zh": "协作",
+              "pinyin": "xié zuò",
+              "en": "collaborate"
+            },
+            {
+              "zh": "分工",
+              "pinyin": "fēn gōng",
+              "en": "division of work"
+            },
+            {
+              "zh": "进度",
+              "pinyin": "jìn dù",
+              "en": "progress"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“反馈”是什么意思？",
+            "pinyin": "“fǎn kuì” shì shén me yì si?",
+            "en": "What does 反馈 mean?"
+          },
+          "options": [
+            {
+              "zh": "协作",
+              "pinyin": "xié zuò",
+              "en": "collaborate"
+            },
+            {
+              "zh": "进度",
+              "pinyin": "jìn dù",
+              "en": "progress"
+            },
+            {
+              "zh": "分工",
+              "pinyin": "fēn gōng",
+              "en": "division of work"
+            },
+            {
+              "zh": "反馈",
+              "pinyin": "fǎn kuì",
+              "en": "feedback"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“协作”是什么意思？",
+            "pinyin": "“xié zuò” shì shén me yì si?",
+            "en": "What does 协作 mean?"
+          },
+          "options": [
+            {
+              "zh": "协作",
+              "pinyin": "xié zuò",
+              "en": "collaborate"
+            },
+            {
+              "zh": "进度",
+              "pinyin": "jìn dù",
+              "en": "progress"
+            },
+            {
+              "zh": "分工",
+              "pinyin": "fēn gōng",
+              "en": "division of work"
+            },
+            {
+              "zh": "反馈",
+              "pinyin": "fǎn kuì",
+              "en": "feedback"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我们先确认分工，再安排时间表。",
+              "pinyin": "wǒ men xiān què rèn fēn gōng, zài ān pái shí jiān biǎo.",
+              "en": "Let's confirm responsibilities first, then arrange the schedule."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-academic-explanation",
+      "topic_id": "zh-academic-explanation",
+      "topic": "Academic explanation and definition",
+      "topicDisplay": {
+        "zh": "学术说明与定义",
+        "pinyin": "xué shù shuō míng yǔ dìng yì",
+        "en": "Academic explanation and definition"
+      },
+      "title": {
+        "zh": "用定义、分类和例证清楚解释概念",
+        "pinyin": "yòng dìng yì, fēn lèi hé lì zhèng qīng chu jiě shì gài niàn",
+        "en": "Explaining concepts through definitions, categories and examples"
+      },
+      "summary": {
+        "zh": "本课学习学术说明与定义的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí xué shù shuō míng yǔ dìng yì de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for academic explanation and definition and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解学术说明与定义时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě xué shù shuō míng yǔ dìng yì shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with academic explanation and definition, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括定义、概念和因素。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò dìng yì, gài niàn hé yīn sù.",
+          "en": "Key expressions include definition, concept and factor."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“定义”表示definition。",
+          "pinyin": "“dìng yì” biǎo shì definition.",
+          "en": "定义 means definition."
+        },
+        {
+          "zh": "“概念”表示concept。",
+          "pinyin": "“gài niàn” biǎo shì concept.",
+          "en": "概念 means concept."
+        },
+        {
+          "zh": "“因素”表示factor。",
+          "pinyin": "“yīn sù” biǎo shì factor.",
+          "en": "因素 means factor."
+        },
+        {
+          "zh": "“例证”表示illustrative example。",
+          "pinyin": "“lì zhèng” biǎo shì illustrative example.",
+          "en": "例证 means illustrative example."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "本文将讨论语言变化的三个主要因素。",
+          "pinyin": "běn wén jiāng tǎo lùn yǔ yán biàn huà de sān ge zhǔ yào yīn sù.",
+          "en": "This text will discuss three main factors in language change."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“定义”是什么意思？",
+            "pinyin": "“dìng yì” shì shén me yì si?",
+            "en": "What does 定义 mean?"
+          },
+          "options": [
+            {
+              "zh": "概念",
+              "pinyin": "gài niàn",
+              "en": "concept"
+            },
+            {
+              "zh": "定义",
+              "pinyin": "dìng yì",
+              "en": "definition"
+            },
+            {
+              "zh": "因素",
+              "pinyin": "yīn sù",
+              "en": "factor"
+            },
+            {
+              "zh": "例证",
+              "pinyin": "lì zhèng",
+              "en": "illustrative example"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“概念”是什么意思？",
+            "pinyin": "“gài niàn” shì shén me yì si?",
+            "en": "What does 概念 mean?"
+          },
+          "options": [
+            {
+              "zh": "因素",
+              "pinyin": "yīn sù",
+              "en": "factor"
+            },
+            {
+              "zh": "例证",
+              "pinyin": "lì zhèng",
+              "en": "illustrative example"
+            },
+            {
+              "zh": "概念",
+              "pinyin": "gài niàn",
+              "en": "concept"
+            },
+            {
+              "zh": "定义",
+              "pinyin": "dìng yì",
+              "en": "definition"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“因素”是什么意思？",
+            "pinyin": "“yīn sù” shì shén me yì si?",
+            "en": "What does 因素 mean?"
+          },
+          "options": [
+            {
+              "zh": "例证",
+              "pinyin": "lì zhèng",
+              "en": "illustrative example"
+            },
+            {
+              "zh": "定义",
+              "pinyin": "dìng yì",
+              "en": "definition"
+            },
+            {
+              "zh": "概念",
+              "pinyin": "gài niàn",
+              "en": "concept"
+            },
+            {
+              "zh": "因素",
+              "pinyin": "yīn sù",
+              "en": "factor"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“例证”是什么意思？",
+            "pinyin": "“lì zhèng” shì shén me yì si?",
+            "en": "What does 例证 mean?"
+          },
+          "options": [
+            {
+              "zh": "例证",
+              "pinyin": "lì zhèng",
+              "en": "illustrative example"
+            },
+            {
+              "zh": "定义",
+              "pinyin": "dìng yì",
+              "en": "definition"
+            },
+            {
+              "zh": "概念",
+              "pinyin": "gài niàn",
+              "en": "concept"
+            },
+            {
+              "zh": "因素",
+              "pinyin": "yīn sù",
+              "en": "factor"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "本文将讨论语言变化的三个主要因素。",
+              "pinyin": "běn wén jiāng tǎo lùn yǔ yán biàn huà de sān ge zhǔ yào yīn sù.",
+              "en": "This text will discuss three main factors in language change."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-editing-precision",
+      "topic_id": "zh-editing-precision",
+      "topic": "Editing and precision",
+      "topicDisplay": {
+        "zh": "文字校订与表达精确",
+        "pinyin": "wén zì jiào dìng yǔ biǎo dá jīng què",
+        "en": "Editing and precision"
+      },
+      "title": {
+        "zh": "检查歧义、冗词、标点和逻辑关系",
+        "pinyin": "jiǎn chá qí yì, rǒng cí, biāo diǎn hé luó jí guān xì",
+        "en": "Checking ambiguity, redundancy, punctuation and logic"
+      },
+      "summary": {
+        "zh": "本课学习文字校订与表达精确的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí wén zì jiào dìng yǔ biǎo dá jīng què de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for editing and precision and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解文字校订与表达精确时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě wén zì jiào dìng yǔ biǎo dá jīng què shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with editing and precision, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括歧义、冗余和标点。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò qí yì, rǒng yú hé biāo diǎn.",
+          "en": "Key expressions include ambiguity, redundancy and punctuation."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“歧义”表示ambiguity。",
+          "pinyin": "“qí yì” biǎo shì ambiguity.",
+          "en": "歧义 means ambiguity."
+        },
+        {
+          "zh": "“冗余”表示redundancy。",
+          "pinyin": "“rǒng yú” biǎo shì redundancy.",
+          "en": "冗余 means redundancy."
+        },
+        {
+          "zh": "“标点”表示punctuation。",
+          "pinyin": "“biāo diǎn” biǎo shì punctuation.",
+          "en": "标点 means punctuation."
+        },
+        {
+          "zh": "“校对”表示proofread。",
+          "pinyin": "“jiào duì” biǎo shì proofread.",
+          "en": "校对 means proofread."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "修改后，句子的意思更加明确。",
+          "pinyin": "xiū gǎi hòu, jù zi de yì si gèng jiā míng què.",
+          "en": "After revision, the sentence's meaning is clearer."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“歧义”是什么意思？",
+            "pinyin": "“qí yì” shì shén me yì si?",
+            "en": "What does 歧义 mean?"
+          },
+          "options": [
+            {
+              "zh": "冗余",
+              "pinyin": "rǒng yú",
+              "en": "redundancy"
+            },
+            {
+              "zh": "歧义",
+              "pinyin": "qí yì",
+              "en": "ambiguity"
+            },
+            {
+              "zh": "标点",
+              "pinyin": "biāo diǎn",
+              "en": "punctuation"
+            },
+            {
+              "zh": "校对",
+              "pinyin": "jiào duì",
+              "en": "proofread"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“冗余”是什么意思？",
+            "pinyin": "“rǒng yú” shì shén me yì si?",
+            "en": "What does 冗余 mean?"
+          },
+          "options": [
+            {
+              "zh": "标点",
+              "pinyin": "biāo diǎn",
+              "en": "punctuation"
+            },
+            {
+              "zh": "校对",
+              "pinyin": "jiào duì",
+              "en": "proofread"
+            },
+            {
+              "zh": "冗余",
+              "pinyin": "rǒng yú",
+              "en": "redundancy"
+            },
+            {
+              "zh": "歧义",
+              "pinyin": "qí yì",
+              "en": "ambiguity"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“标点”是什么意思？",
+            "pinyin": "“biāo diǎn” shì shén me yì si?",
+            "en": "What does 标点 mean?"
+          },
+          "options": [
+            {
+              "zh": "校对",
+              "pinyin": "jiào duì",
+              "en": "proofread"
+            },
+            {
+              "zh": "歧义",
+              "pinyin": "qí yì",
+              "en": "ambiguity"
+            },
+            {
+              "zh": "冗余",
+              "pinyin": "rǒng yú",
+              "en": "redundancy"
+            },
+            {
+              "zh": "标点",
+              "pinyin": "biāo diǎn",
+              "en": "punctuation"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“校对”是什么意思？",
+            "pinyin": "“jiào duì” shì shén me yì si?",
+            "en": "What does 校对 mean?"
+          },
+          "options": [
+            {
+              "zh": "校对",
+              "pinyin": "jiào duì",
+              "en": "proofread"
+            },
+            {
+              "zh": "歧义",
+              "pinyin": "qí yì",
+              "en": "ambiguity"
+            },
+            {
+              "zh": "冗余",
+              "pinyin": "rǒng yú",
+              "en": "redundancy"
+            },
+            {
+              "zh": "标点",
+              "pinyin": "biāo diǎn",
+              "en": "punctuation"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "修改后，句子的意思更加明确。",
+              "pinyin": "xiū gǎi hòu, jù zi de yì si gèng jiā míng què.",
+              "en": "After revision, the sentence's meaning is clearer."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-practical-problem-solving",
+      "topic_id": "zh-practical-problem-solving",
+      "topic": "Problem analysis and proposals",
+      "topicDisplay": {
+        "zh": "分析问题与提出方案",
+        "pinyin": "fēn xī wèn tí yǔ tí chū fāng àn",
+        "en": "Problem analysis and proposals"
+      },
+      "title": {
+        "zh": "界定问题、比较方案并说明取舍",
+        "pinyin": "jiè dìng wèn tí, bǐ jiào fāng àn bìng shuō míng qǔ shě",
+        "en": "Defining problems, comparing solutions and explaining trade-offs"
+      },
+      "summary": {
+        "zh": "本课学习分析问题与提出方案的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí fēn xī wèn tí yǔ tí chū fāng àn de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for problem analysis and proposals and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解分析问题与提出方案时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě fēn xī wèn tí yǔ tí chū fāng àn shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with problem analysis and proposals, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括界定、方案和取舍。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò jiè dìng, fāng àn hé qǔ shě.",
+          "en": "Key expressions include define; delimit, plan; proposal and trade-off; choice."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“界定”表示define; delimit。",
+          "pinyin": "“jiè dìng” biǎo shì define; delimit.",
+          "en": "界定 means define; delimit."
+        },
+        {
+          "zh": "“方案”表示plan; proposal。",
+          "pinyin": "“fāng àn” biǎo shì plan; proposal.",
+          "en": "方案 means plan; proposal."
+        },
+        {
+          "zh": "“取舍”表示trade-off; choice。",
+          "pinyin": "“qǔ shě” biǎo shì trade-off; choice.",
+          "en": "取舍 means trade-off; choice."
+        },
+        {
+          "zh": "“效果”表示effect; result。",
+          "pinyin": "“xiào guǒ” biǎo shì effect; result.",
+          "en": "效果 means effect; result."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我们需要比较成本和实际效果。",
+          "pinyin": "wǒ men xū yào bǐ jiào chéng běn hé shí jì xiào guǒ.",
+          "en": "We need to compare costs and practical results."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“界定”是什么意思？",
+            "pinyin": "“jiè dìng” shì shén me yì si?",
+            "en": "What does 界定 mean?"
+          },
+          "options": [
+            {
+              "zh": "方案",
+              "pinyin": "fāng àn",
+              "en": "plan; proposal"
+            },
+            {
+              "zh": "界定",
+              "pinyin": "jiè dìng",
+              "en": "define; delimit"
+            },
+            {
+              "zh": "取舍",
+              "pinyin": "qǔ shě",
+              "en": "trade-off; choice"
+            },
+            {
+              "zh": "效果",
+              "pinyin": "xiào guǒ",
+              "en": "effect; result"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“方案”是什么意思？",
+            "pinyin": "“fāng àn” shì shén me yì si?",
+            "en": "What does 方案 mean?"
+          },
+          "options": [
+            {
+              "zh": "取舍",
+              "pinyin": "qǔ shě",
+              "en": "trade-off; choice"
+            },
+            {
+              "zh": "效果",
+              "pinyin": "xiào guǒ",
+              "en": "effect; result"
+            },
+            {
+              "zh": "方案",
+              "pinyin": "fāng àn",
+              "en": "plan; proposal"
+            },
+            {
+              "zh": "界定",
+              "pinyin": "jiè dìng",
+              "en": "define; delimit"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“取舍”是什么意思？",
+            "pinyin": "“qǔ shě” shì shén me yì si?",
+            "en": "What does 取舍 mean?"
+          },
+          "options": [
+            {
+              "zh": "效果",
+              "pinyin": "xiào guǒ",
+              "en": "effect; result"
+            },
+            {
+              "zh": "界定",
+              "pinyin": "jiè dìng",
+              "en": "define; delimit"
+            },
+            {
+              "zh": "方案",
+              "pinyin": "fāng àn",
+              "en": "plan; proposal"
+            },
+            {
+              "zh": "取舍",
+              "pinyin": "qǔ shě",
+              "en": "trade-off; choice"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“效果”是什么意思？",
+            "pinyin": "“xiào guǒ” shì shén me yì si?",
+            "en": "What does 效果 mean?"
+          },
+          "options": [
+            {
+              "zh": "效果",
+              "pinyin": "xiào guǒ",
+              "en": "effect; result"
+            },
+            {
+              "zh": "界定",
+              "pinyin": "jiè dìng",
+              "en": "define; delimit"
+            },
+            {
+              "zh": "方案",
+              "pinyin": "fāng àn",
+              "en": "plan; proposal"
+            },
+            {
+              "zh": "取舍",
+              "pinyin": "qǔ shě",
+              "en": "trade-off; choice"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我们需要比较成本和实际效果。",
+              "pinyin": "wǒ men xū yào bǐ jiào chéng běn hé shí jì xiào guǒ.",
+              "en": "We need to compare costs and practical results."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-cultural-context",
+      "topic_id": "zh-cultural-context",
+      "topic": "Cultural context and expression",
+      "topicDisplay": {
+        "zh": "文化语境与表达差异",
+        "pinyin": "wén huà yǔ jìng yǔ biǎo dá chā yì",
+        "en": "Cultural context and expression"
+      },
+      "title": {
+        "zh": "理解文化背景如何影响称呼、礼貌和表达",
+        "pinyin": "lǐ jiě wén huà bèi jǐng rú hé yǐng xiǎng chēng hu, lǐ mào hé biǎo dá",
+        "en": "Understanding how culture influences address, politeness and expression"
+      },
+      "summary": {
+        "zh": "本课学习文化语境与表达差异的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí wén huà yǔ jìng yǔ biǎo dá chā yì de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for cultural context and expression and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解文化语境与表达差异时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě wén huà yǔ jìng yǔ biǎo dá chā yì shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with cultural context and expression, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括称呼、礼貌和背景。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò chēng hu, lǐ mào hé bèi jǐng.",
+          "en": "Key expressions include form of address, politeness and background."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“称呼”表示form of address。",
+          "pinyin": "“chēng hu” biǎo shì form of address.",
+          "en": "称呼 means form of address."
+        },
+        {
+          "zh": "“礼貌”表示politeness。",
+          "pinyin": "“lǐ mào” biǎo shì politeness.",
+          "en": "礼貌 means politeness."
+        },
+        {
+          "zh": "“背景”表示background。",
+          "pinyin": "“bèi jǐng” biǎo shì background.",
+          "en": "背景 means background."
+        },
+        {
+          "zh": "“习俗”表示custom。",
+          "pinyin": "“xí sú” biǎo shì custom.",
+          "en": "习俗 means custom."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "称呼方式会随着关系和场合而改变。",
+          "pinyin": "chēng hu fāng shì huì suí zhe guān xì hé chǎng hé ér gǎi biàn.",
+          "en": "Forms of address change with relationships and situations."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“称呼”是什么意思？",
+            "pinyin": "“chēng hu” shì shén me yì si?",
+            "en": "What does 称呼 mean?"
+          },
+          "options": [
+            {
+              "zh": "礼貌",
+              "pinyin": "lǐ mào",
+              "en": "politeness"
+            },
+            {
+              "zh": "称呼",
+              "pinyin": "chēng hu",
+              "en": "form of address"
+            },
+            {
+              "zh": "背景",
+              "pinyin": "bèi jǐng",
+              "en": "background"
+            },
+            {
+              "zh": "习俗",
+              "pinyin": "xí sú",
+              "en": "custom"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“礼貌”是什么意思？",
+            "pinyin": "“lǐ mào” shì shén me yì si?",
+            "en": "What does 礼貌 mean?"
+          },
+          "options": [
+            {
+              "zh": "背景",
+              "pinyin": "bèi jǐng",
+              "en": "background"
+            },
+            {
+              "zh": "习俗",
+              "pinyin": "xí sú",
+              "en": "custom"
+            },
+            {
+              "zh": "礼貌",
+              "pinyin": "lǐ mào",
+              "en": "politeness"
+            },
+            {
+              "zh": "称呼",
+              "pinyin": "chēng hu",
+              "en": "form of address"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“背景”是什么意思？",
+            "pinyin": "“bèi jǐng” shì shén me yì si?",
+            "en": "What does 背景 mean?"
+          },
+          "options": [
+            {
+              "zh": "习俗",
+              "pinyin": "xí sú",
+              "en": "custom"
+            },
+            {
+              "zh": "称呼",
+              "pinyin": "chēng hu",
+              "en": "form of address"
+            },
+            {
+              "zh": "礼貌",
+              "pinyin": "lǐ mào",
+              "en": "politeness"
+            },
+            {
+              "zh": "背景",
+              "pinyin": "bèi jǐng",
+              "en": "background"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“习俗”是什么意思？",
+            "pinyin": "“xí sú” shì shén me yì si?",
+            "en": "What does 习俗 mean?"
+          },
+          "options": [
+            {
+              "zh": "习俗",
+              "pinyin": "xí sú",
+              "en": "custom"
+            },
+            {
+              "zh": "称呼",
+              "pinyin": "chēng hu",
+              "en": "form of address"
+            },
+            {
+              "zh": "礼貌",
+              "pinyin": "lǐ mào",
+              "en": "politeness"
+            },
+            {
+              "zh": "背景",
+              "pinyin": "bèi jǐng",
+              "en": "background"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "称呼方式会随着关系和场合而改变。",
+              "pinyin": "chēng hu fāng shì huì suí zhe guān xì hé chǎng hé ér gǎi biàn.",
+              "en": "Forms of address change with relationships and situations."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-integrated-reading",
+      "topic_id": "zh-integrated-reading",
+      "topic": "Integrated reading and synthesis",
+      "topicDisplay": {
+        "zh": "综合阅读与信息整合",
+        "pinyin": "zōng hé yuè dú yǔ xìn xī zhěng hé",
+        "en": "Integrated reading and synthesis"
+      },
+      "title": {
+        "zh": "结合上下文推断、比较信息并概括主旨",
+        "pinyin": "jié hé shàng xià wén tuī duàn, bǐ jiào xìn xī bìng gài kuò zhǔ zhǐ",
+        "en": "Inferring from context, comparing information and identifying main ideas"
+      },
+      "summary": {
+        "zh": "本课学习综合阅读与信息整合的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí zōng hé yuè dú yǔ xìn xī zhěng hé de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for integrated reading and synthesis and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解综合阅读与信息整合时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě zōng hé yuè dú yǔ xìn xī zhěng hé shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with integrated reading and synthesis, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括推断、概括和主旨。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò tuī duàn, gài kuò hé zhǔ zhǐ.",
+          "en": "Key expressions include infer, summarise and main idea."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“推断”表示infer。",
+          "pinyin": "“tuī duàn” biǎo shì infer.",
+          "en": "推断 means infer."
+        },
+        {
+          "zh": "“概括”表示summarise。",
+          "pinyin": "“gài kuò” biǎo shì summarise.",
+          "en": "概括 means summarise."
+        },
+        {
+          "zh": "“主旨”表示main idea。",
+          "pinyin": "“zhǔ zhǐ” biǎo shì main idea.",
+          "en": "主旨 means main idea."
+        },
+        {
+          "zh": "“线索”表示clue。",
+          "pinyin": "“xiàn suǒ” biǎo shì clue.",
+          "en": "线索 means clue."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "综合不同段落的信息，才能把握文章主旨。",
+          "pinyin": "zōng hé bù tóng duàn luò de xìn xī, cái néng bǎ wò wén zhāng zhǔ zhǐ.",
+          "en": "Combining information from different paragraphs helps identify the main idea."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“推断”是什么意思？",
+            "pinyin": "“tuī duàn” shì shén me yì si?",
+            "en": "What does 推断 mean?"
+          },
+          "options": [
+            {
+              "zh": "概括",
+              "pinyin": "gài kuò",
+              "en": "summarise"
+            },
+            {
+              "zh": "推断",
+              "pinyin": "tuī duàn",
+              "en": "infer"
+            },
+            {
+              "zh": "主旨",
+              "pinyin": "zhǔ zhǐ",
+              "en": "main idea"
+            },
+            {
+              "zh": "线索",
+              "pinyin": "xiàn suǒ",
+              "en": "clue"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“概括”是什么意思？",
+            "pinyin": "“gài kuò” shì shén me yì si?",
+            "en": "What does 概括 mean?"
+          },
+          "options": [
+            {
+              "zh": "主旨",
+              "pinyin": "zhǔ zhǐ",
+              "en": "main idea"
+            },
+            {
+              "zh": "线索",
+              "pinyin": "xiàn suǒ",
+              "en": "clue"
+            },
+            {
+              "zh": "概括",
+              "pinyin": "gài kuò",
+              "en": "summarise"
+            },
+            {
+              "zh": "推断",
+              "pinyin": "tuī duàn",
+              "en": "infer"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“主旨”是什么意思？",
+            "pinyin": "“zhǔ zhǐ” shì shén me yì si?",
+            "en": "What does 主旨 mean?"
+          },
+          "options": [
+            {
+              "zh": "线索",
+              "pinyin": "xiàn suǒ",
+              "en": "clue"
+            },
+            {
+              "zh": "推断",
+              "pinyin": "tuī duàn",
+              "en": "infer"
+            },
+            {
+              "zh": "概括",
+              "pinyin": "gài kuò",
+              "en": "summarise"
+            },
+            {
+              "zh": "主旨",
+              "pinyin": "zhǔ zhǐ",
+              "en": "main idea"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“线索”是什么意思？",
+            "pinyin": "“xiàn suǒ” shì shén me yì si?",
+            "en": "What does 线索 mean?"
+          },
+          "options": [
+            {
+              "zh": "线索",
+              "pinyin": "xiàn suǒ",
+              "en": "clue"
+            },
+            {
+              "zh": "推断",
+              "pinyin": "tuī duàn",
+              "en": "infer"
+            },
+            {
+              "zh": "概括",
+              "pinyin": "gài kuò",
+              "en": "summarise"
+            },
+            {
+              "zh": "主旨",
+              "pinyin": "zhǔ zhǐ",
+              "en": "main idea"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "综合不同段落的信息，才能把握文章主旨。",
+              "pinyin": "zōng hé bù tóng duàn luò de xìn xī, cái néng bǎ wò wén zhāng zhǔ zhǐ.",
+              "en": "Combining information from different paragraphs helps identify the main idea."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "zh-a-independent-expression",
+      "topic_id": "zh-independent-expression",
+      "topic": "Independent expression and opinion writing",
+      "topicDisplay": {
+        "zh": "独立表达与观点写作",
+        "pinyin": "dú lì biǎo dá yǔ guān diǎn xiě zuò",
+        "en": "Independent expression and opinion writing"
+      },
+      "title": {
+        "zh": "形成清晰立场并用例子支持个人观点",
+        "pinyin": "xíng chéng qīng xī lì chǎng bìng yòng lì zi zhī chí gè rén guān diǎn",
+        "en": "Developing a clear position and supporting it with examples"
+      },
+      "summary": {
+        "zh": "本课学习独立表达与观点写作的核心表达，并练习在复杂或真实语境中准确使用。",
+        "pinyin": "běn kè xué xí dú lì biǎo dá yǔ guān diǎn xiě zuò de hé xīn biǎo dá, bìng liàn xí zài fù zá huò zhēn shí yǔ jìng zhōng zhǔn què shǐ yòng.",
+        "en": "Study the key expressions for independent expression and opinion writing and practise using them accurately in realistic contexts."
+      },
+      "explanation": [
+        {
+          "zh": "理解独立表达与观点写作时，要同时考虑词语意义、句子结构和交际目的。",
+          "pinyin": "lǐ jiě dú lì biǎo dá yǔ guān diǎn xiě zuò shí, yào tóng shí kǎo lǜ cí yǔ yì yì, jù zi jié gòu hé jiāo jì mù dì.",
+          "en": "When working with independent expression and opinion writing, consider meaning, sentence structure and communicative purpose together."
+        },
+        {
+          "zh": "本课的重点词语包括立场、赞成和依据。",
+          "pinyin": "běn kè de zhòng diǎn cí yǔ bāo kuò lì chǎng, zàn chéng hé yī jù.",
+          "en": "Key expressions include position; stance, agree; support and basis; grounds."
+        },
+        {
+          "zh": "请比较不同例句，判断表达在具体语境中是否准确、自然。",
+          "pinyin": "qǐng bǐ jiào bù tóng lì jù, pàn duàn biǎo dá zài jù tǐ yǔ jìng zhōng shì fǒu zhǔn què, zì rán.",
+          "en": "Compare examples and judge whether each expression is accurate and natural in context."
+        }
+      ],
+      "points": [
+        {
+          "zh": "“立场”表示position; stance。",
+          "pinyin": "“lì chǎng” biǎo shì position; stance.",
+          "en": "立场 means position; stance."
+        },
+        {
+          "zh": "“赞成”表示agree; support。",
+          "pinyin": "“zàn chéng” biǎo shì agree; support.",
+          "en": "赞成 means agree; support."
+        },
+        {
+          "zh": "“依据”表示basis; grounds。",
+          "pinyin": "“yī jù” biǎo shì basis; grounds.",
+          "en": "依据 means basis; grounds."
+        },
+        {
+          "zh": "“反驳”表示refute。",
+          "pinyin": "“fǎn bó” biǎo shì refute.",
+          "en": "反驳 means refute."
+        }
+      ],
+      "examples": [
+        {
+          "zh": "我赞成这个观点，因为它有充分的依据。",
+          "pinyin": "wǒ zàn chéng zhè ge guān diǎn, yīn wèi tā yǒu chōng fèn de yī jù.",
+          "en": "I agree with this view because it is well supported."
+        },
+        {
+          "zh": "在正式或复杂的语境中，选择准确的表达很重要。",
+          "pinyin": "zài zhèng shì huò fù zá de yǔ jìng zhōng, xuǎn zé zhǔn què de biǎo dá hěn zhòng yào.",
+          "en": "Choosing precise expressions matters in formal or complex contexts."
+        },
+        {
+          "zh": "先理解整句话，再判断关键词的作用。",
+          "pinyin": "xiān lǐ jiě zhěng jù huà, zài pàn duàn guān jiàn cí de zuò yòng.",
+          "en": "Understand the whole sentence before analysing the role of key words."
+        }
+      ],
+      "mistakes": [
+        {
+          "zh": "不要脱离上下文解释表达，也不要把相近词语随意互换。",
+          "pinyin": "bú yào tuō lí shàng xià wén jiě shì biǎo dá, yě bú yào bǎ xiāng jìn cí yǔ suí yì hù huàn.",
+          "en": "Do not interpret expressions outside context or freely substitute near-synonyms."
+        },
+        {
+          "zh": "正式写作和日常对话的语气可能不同，选择时要考虑读者和目的。",
+          "pinyin": "zhèng shì xiě zuò hé rì cháng duì huà de yǔ qì kě néng bù tóng, xuǎn zé shí yào kǎo lǜ dú zhě hé mù dì.",
+          "en": "Formal writing and everyday conversation may require different registers; consider audience and purpose."
+        }
+      ],
+      "practices": [
+        {
+          "q": {
+            "zh": "“立场”是什么意思？",
+            "pinyin": "“lì chǎng” shì shén me yì si?",
+            "en": "What does 立场 mean?"
+          },
+          "options": [
+            {
+              "zh": "赞成",
+              "pinyin": "zàn chéng",
+              "en": "agree; support"
+            },
+            {
+              "zh": "立场",
+              "pinyin": "lì chǎng",
+              "en": "position; stance"
+            },
+            {
+              "zh": "依据",
+              "pinyin": "yī jù",
+              "en": "basis; grounds"
+            },
+            {
+              "zh": "反驳",
+              "pinyin": "fǎn bó",
+              "en": "refute"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "“赞成”是什么意思？",
+            "pinyin": "“zàn chéng” shì shén me yì si?",
+            "en": "What does 赞成 mean?"
+          },
+          "options": [
+            {
+              "zh": "依据",
+              "pinyin": "yī jù",
+              "en": "basis; grounds"
+            },
+            {
+              "zh": "反驳",
+              "pinyin": "fǎn bó",
+              "en": "refute"
+            },
+            {
+              "zh": "赞成",
+              "pinyin": "zàn chéng",
+              "en": "agree; support"
+            },
+            {
+              "zh": "立场",
+              "pinyin": "lì chǎng",
+              "en": "position; stance"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "q": {
+            "zh": "“依据”是什么意思？",
+            "pinyin": "“yī jù” shì shén me yì si?",
+            "en": "What does 依据 mean?"
+          },
+          "options": [
+            {
+              "zh": "反驳",
+              "pinyin": "fǎn bó",
+              "en": "refute"
+            },
+            {
+              "zh": "立场",
+              "pinyin": "lì chǎng",
+              "en": "position; stance"
+            },
+            {
+              "zh": "赞成",
+              "pinyin": "zàn chéng",
+              "en": "agree; support"
+            },
+            {
+              "zh": "依据",
+              "pinyin": "yī jù",
+              "en": "basis; grounds"
+            }
+          ],
+          "answer": 3
+        },
+        {
+          "q": {
+            "zh": "“反驳”是什么意思？",
+            "pinyin": "“fǎn bó” shì shén me yì si?",
+            "en": "What does 反驳 mean?"
+          },
+          "options": [
+            {
+              "zh": "反驳",
+              "pinyin": "fǎn bó",
+              "en": "refute"
+            },
+            {
+              "zh": "立场",
+              "pinyin": "lì chǎng",
+              "en": "position; stance"
+            },
+            {
+              "zh": "赞成",
+              "pinyin": "zàn chéng",
+              "en": "agree; support"
+            },
+            {
+              "zh": "依据",
+              "pinyin": "yī jù",
+              "en": "basis; grounds"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "zh": "哪一句最符合本课的表达重点？",
+            "pinyin": "nǎ yí jù zuì fú hé běn kè de biǎo dá zhòng diǎn?",
+            "en": "Which sentence best reflects this lesson's focus?"
+          },
+          "options": [
+            {
+              "zh": "这个问题还需要进一步研究。",
+              "pinyin": "zhè ge wèn tí hái xū yào jìn yí bù yán jiū.",
+              "en": "This issue needs further study."
+            },
+            {
+              "zh": "我赞成这个观点，因为它有充分的依据。",
+              "pinyin": "wǒ zàn chéng zhè ge guān diǎn, yīn wèi tā yǒu chōng fèn de yī jù.",
+              "en": "I agree with this view because it is well supported."
+            },
+            {
+              "zh": "我们明天再讨论吧。",
+              "pinyin": "wǒ men míng tiān zài tǎo lùn ba.",
+              "en": "Let's discuss it tomorrow."
+            },
+            {
+              "zh": "请把资料放在桌上。",
+              "pinyin": "qǐng bǎ zī liào fàng zài zhuō shàng.",
+              "en": "Please put the materials on the table."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "zh": "分析较复杂的表达时，应该注意什么？",
+            "pinyin": "fēn xī jiào fù zá de biǎo dá shí, yīng gāi zhù yì shén me?",
+            "en": "What should you consider when analysing a more complex expression?"
+          },
+          "options": [
+            {
+              "zh": "只看单个汉字。",
+              "pinyin": "zhǐ kàn dān gè hàn zì.",
+              "en": "Look only at individual characters."
+            },
+            {
+              "zh": "忽略说话对象。",
+              "pinyin": "hū lüè shuō huà duì xiàng.",
+              "en": "Ignore the audience."
+            },
+            {
+              "zh": "语境、语气和句子关系。",
+              "pinyin": "yǔ jìng, yǔ qì hé jù zi guān xì.",
+              "en": "Context, register and sentence relationships."
+            },
+            {
+              "zh": "把所有连接词删掉。",
+              "pinyin": "bǎ suǒ yǒu lián jiē cí shān diào.",
+              "en": "Delete all connectors."
+            }
+          ],
+          "answer": 2
         }
       ]
     }

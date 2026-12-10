@@ -1,0 +1,59 @@
+name: U3.5 Phase 7 Candidate Regression
+
+on:
+  pull_request:
+    branches:
+      - u3.5-phase6-linguistic-qa
+      - main
+    paths:
+      - "tests/browser/u3-5-phase7-candidate-regression.spec.js"
+      - "tests/browser/u3-5-phase7-candidate-responsive.spec.js"
+      - ".github/workflows/u3-5-phase7-candidate-regression.yml"
+  push:
+    branches:
+      - u3.5-phase6-linguistic-qa
+      - release/u3.5-phase8-preview
+    paths:
+      - "tests/browser/u3-5-phase7-candidate-regression.spec.js"
+      - "tests/browser/u3-5-phase7-candidate-responsive.spec.js"
+      - ".github/workflows/u3-5-phase7-candidate-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-phase7-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Validate accessibility test JavaScript
+        run: |
+          node --check lessons.js
+          node --check flashcards.js
+          node --check tests/browser/u3-5-phase7-candidate-regression.spec.js
+          node --check tests/browser/u3-5-phase7-candidate-responsive.spec.js
+      - name: Run Phase 7 candidate browser regressions
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-phase7-candidate-regression.spec.js
+          tests/browser/u3-5-phase7-candidate-responsive.spec.js
+          tests/browser/u3-4-global-shell.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-4-quiz-design.spec.js
+          tests/browser/u3-3-games-hub.spec.js
+          tests/browser/u3-2-feature-loading.spec.js
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-5-chinese-lesson-malay.spec.js
+          tests/browser/u3-5-chinese-quiz-content.spec.js
+          --grep "lesson detail region is labelled|Flashcards setup modal traps|page loading surface fully conceals the previous page while a feature is delayed|cold Dictionary load records synthetic browser performance and resource metrics|Dictionary, Lessons, Quiz and Games hub have no horizontal overflow|all nine English, Chinese and Malay course/translation pairs remain selectable|Malay course supports Malay as its own translation|Responsive shared shell keeps selectors|Lessons help and collapsible activity controls fit narrow mobile screens|Mobile shell keeps title and account aligned|Dictionary detail navigation is at the top|Quiz difficulty navigation remains compact and readable on mobile|Shared page banners remain within mobile viewport without horizontal overflow|Quiz answer cards remain readable without horizontal overflow on mobile|EducationTile uses document scrolling and keeps the viewport position|inactive feature runtimes stay off the cold Dictionary path and load once on demand|precomputed Dictionary index preserves search semantics and logs constrained mobile latency|Chinese detail enrichment and Pinyin Family remain inside a narrow mobile viewport|Chinese Lesson topic, title and summary render in Malaysian Malay|Chinese–Chinese Pinyin questions render Chinese prompts|Chinese–English sentence translation questions render Chinese answers|Chinese–Malay Pinyin questions render Chinese prompts|Chinese–Malay translation questions render Malay prompts"
+          --config=playwright.config.js --workers=2 --retries=0

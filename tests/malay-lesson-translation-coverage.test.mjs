@@ -35,3 +35,13 @@ test("Lesson renderer selects Malay translations for English and Chinese learnin
  assert.match(lessons,/function lessonTopicText\(x\)/);
  assert.match(lessons,/lessonMsTextLookup\.get\(value\.zh\)/);
 });
+
+
+test("Malay Lesson and support assets use refreshed cache revisions",()=>{
+ const loader=fs.readFileSync("js/core/content-loader.js","utf8");
+ assert.match(loader,/malay-lesson-translations\.js\?v=3\.5\.0-p2/);
+ assert.match(loader,/malay-learning-support-lessons\.js\?v=3\.2\.0-p2/);
+ assert.match(loader,/malay-learning-support-quiz\.js\?v=3\.2\.0-p2/);
+ assert.match(loader,/malay-learning-support-flashcards\.js\?v=3\.2\.0-p2/);
+ assert.match(loader,/malay-learning-support-overrides\.js\?v=3\.0\.0-ms6/);
+});

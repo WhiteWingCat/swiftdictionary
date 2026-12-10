@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10141c">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.4-ui-polish-09">
+  <meta name="swift-build-revision" content="u3.5-dictionary-p3">
   <title>SwiftDictionary — Everyday English</title>
   <style>:root{
       color-scheme: dark;
@@ -41,7 +41,7 @@
       line-height: 1.55;
     }button,
 input{ font: inherit; }button{ cursor: pointer; }.wrap{ width: min(1120px, calc(100% - 36px)); margin: 0 auto; }header{ border-bottom: 1px solid var(--border); background: rgba(17,19,24,.94); }.hero-banner{ position: relative; overflow: hidden; margin: 18px auto 0; border: 1px solid var(--border); border-radius: 18px; min-height: 220px; background: #183b43 url("banner.svg?v=3.2.0-p2") center 55% / cover no-repeat; box-shadow: var(--shadow); }.hero-banner::before{ content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,19,24,.76), rgba(7,19,24,.22) 75%); }.hero-banner-content{ position: relative; z-index: 1; padding: 36px clamp(22px, 5vw, 58px); color: #fff; max-width: 850px; }.hero-banner h1{ margin: 7px 0 8px; text-shadow: 0 2px 14px rgba(0,0,0,.4); }.hero-banner p{ color: #edf4f0; max-width: 620px; margin: 0; text-shadow: 0 1px 8px rgba(0,0,0,.45); }footer a{ color: var(--accent); }.topbar{ min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }.brand{ display: flex; align-items: center; gap: 11px; font-size: 1.15rem; font-weight: 750; letter-spacing: -.035em; }.brand-icon{ width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-bg); color: var(--accent); font-weight: 800; }.top-note{ color: var(--muted); font-size: .88rem; }.top-actions{ display:flex; align-items:center; gap:12px; }.account-menu-wrap{ position:relative; flex:0 0 auto; }.account-menu-trigger{ display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; background:var(--panel); color:var(--text); padding:6px 11px 6px 7px; min-height:42px; }.account-avatar{ width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--accent-bg); font-size:1.15rem; }.account-menu{ position:absolute; z-index:30; top:calc(100% + 9px); right:0; width:min(270px, calc(100vw - 36px)); padding:8px; border:1px solid var(--border); border-radius:14px; background:var(--panel); box-shadow:var(--shadow); }.account-menu[hidden]{ display:none !important; }.account-menu button{ display:flex; width:100%; align-items:center; gap:10px; border:0; border-radius:9px; padding:10px 11px; background:transparent; color:var(--text); text-align:left; }.account-menu button[hidden]{ display:none !important; }.account-menu button:hover,
-.avatar-choice:hover{ background:var(--panel-hover); }.account-menu .menu-email{ padding:8px 11px 10px; color:var(--muted); font-size:.82rem; overflow-wrap:anywhere; }.account-menu .menu-divider{ height:1px; margin:5px 4px; background:var(--border); }.avatar-picker{ display:flex; flex-wrap:wrap; gap:6px; padding:8px 9px 10px; }.avatar-choice{ width:34px !important; height:34px; justify-content:center; padding:3px !important; border:1px solid var(--border) !important; border-radius:50% !important; font-size:1.1rem; }.avatar-choice[aria-pressed="true"]{ border-color:var(--accent) !important; background:var(--accent-bg) !important; }.character-grid .word-card{ display:grid; grid-template:1fr / 1fr; place-items:center; text-align:center; }.character-grid .word-name{ grid-area:1 / 1; justify-self:center; align-self:center; margin:0; transform:none; }.character-grid .saved-mark{ z-index:1; }.visual-lesson{ display:grid; grid-template-columns:100px 1fr; gap:14px; align-items:center; padding:16px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(135deg,#20242d,#171a21); }.visual-glyph{ display:grid; place-items:center; min-height:100px; border-radius:12px; background:#2a3040; color:#dbe3ff; font-size:3.3rem; line-height:1; }.stroke-lesson{ display:grid; grid-template-columns:minmax(150px,190px) 1fr; gap:16px; align-items:center; padding:16px; margin-bottom:12px; border:1px solid var(--border); border-radius:14px; background:#171b24; }.stroke-canvas{ width:100%; max-width:190px; aspect-ratio:1/1; min-height:150px; display:grid; place-items:center; border-radius:12px; background:#f7f7f2; color:#20242d; overflow:hidden; }.stroke-canvas svg{ width:100%; height:100%; }.stroke-controls{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }.stroke-controls button{ border:1px solid var(--border); border-radius:9px; background:var(--panel-hover); color:var(--text); padding:8px 11px; }.stroke-controls button:disabled{ opacity:.4; cursor:not-allowed; }.stroke-status{ color:var(--muted); font-size:.88rem; }.stroke-fallback{ color:var(--muted); font-size:.9rem; }@media(max-width:650px){.stroke-lesson{grid-template-columns:1fr}.stroke-canvas{max-width:180px;margin:auto;} }.sense-examples{ margin: 6px 0 8px 1.2rem; padding-left: 1rem; color: var(--muted); }.sense-examples li{ margin: 3px 0; }.visual-parts{ display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }.visual-part{ border:1px solid #52618a; background:#252e4a; color:#dbe3ff; border-radius:8px; padding:5px 9px; font-size:.9rem; }.tense-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }.tense-card{ padding:12px; border-radius:10px; background:#20242d; border:1px solid var(--border); }.tense-card strong{ display:block; color:var(--accent); font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; }.account-status{ color:var(--muted); font-size:.85rem; }.swift-auth-loading[hidden]{ display:none !important; }.swift-auth-loading{ position:fixed; inset:0; z-index:30000; display:grid; place-items:center; padding:24px; background:rgba(10,13,19,.96); backdrop-filter:blur(10px); }.swift-auth-loading-card{ width:min(420px,100%); display:grid; justify-items:center; gap:14px; padding:30px 24px; border:1px solid #3b465b; border-radius:20px; background:linear-gradient(145deg,#202a3b,#171d29); box-shadow:0 24px 70px #0009; text-align:center; }.swift-auth-spinner{ width:38px; height:38px; border:3px solid #52617a; border-top-color:#b7caff; border-radius:50%; animation:swiftAuthSpin .8s linear infinite; }.swift-auth-loading h2{ margin:0; font-size:1.15rem; }.swift-auth-loading p{ margin:0; color:#b9c6da; font-size:.92rem; }.swift-page-loading[hidden]{ display:none !important; }.swift-page-loading{ position:fixed; inset:0; z-index:29000; display:grid; place-items:center; padding:24px; background:rgba(8,12,20,.58); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); }.swift-page-loading .swift-auth-loading-card{ width:min(390px,100%); padding:26px 22px; }.swift-page-loading h2{ color:#f3f6ff; }.swift-page-loading p{ color:#bdc9dd; }@keyframes swiftAuthSpin{ to { transform:rotate(360deg); } }@media(prefers-reduced-motion:reduce){.swift-auth-spinner{animation:none;border-top-color:#b7caff;}}.primary-nav{ display:flex; gap:8px; align-items:center; overflow-x:auto; padding:5px 0 12px; scrollbar-width:thin; }.primary-nav button{ flex:0 0 auto; display:inline-flex;align-items:center;gap:9px;border:1px solid #7185ad;border-radius:12px;background:linear-gradient(145deg,#2b3854,#1d293f);color:#fff;padding:10px 17px;font-weight:850;letter-spacing:.01em;box-shadow:0 5px 0 #111a2b,0 9px 18px #0004;transition:transform .15s,filter .15s; }.primary-nav button:hover{transform:translateY(-2px);filter:brightness(1.12)}.primary-nav button[aria-current="page"]{ color:#fff;background:linear-gradient(145deg,#526c9f,#30466e);border-color:#9bb5e9;box-shadow:0 5px 0 #17243c,0 10px 20px #0006; }.primary-nav .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;font-size:1.08rem;line-height:1;filter:drop-shadow(0 2px 2px #0007)}.learning-banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px;padding:28px 32px;border:1px solid #344a68;border-radius:22px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004;color:#f4f8ff}.learning-banner h1{font-size:clamp(1.8rem,4vw,2.3rem);margin:0 0 8px;color:#f4f8ff}.learning-banner p{margin:0;color:#c4d4ea;max-width:720px}.learning-banner .eyebrow{color:#a9c3e5;font-weight:800;letter-spacing:.1em}.learning-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.learning-banner .learning-help-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}.learning-banner .secondary-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}.category-button,
+.avatar-choice:hover{ background:var(--panel-hover); }.account-menu .menu-email{ padding:8px 11px 10px; color:var(--muted); font-size:.82rem; overflow-wrap:anywhere; }.account-menu .menu-divider{ height:1px; margin:5px 4px; background:var(--border); }.avatar-picker{ display:flex; flex-wrap:wrap; gap:6px; padding:8px 9px 10px; }.avatar-choice{ width:34px !important; height:34px; justify-content:center; padding:3px !important; border:1px solid var(--border) !important; border-radius:50% !important; font-size:1.1rem; }.avatar-choice[aria-pressed="true"]{ border-color:var(--accent) !important; background:var(--accent-bg) !important; }.character-grid .word-card{ display:grid; grid-template:1fr / 1fr; place-items:center; text-align:center; }.character-grid .word-name{ grid-area:1 / 1; justify-self:center; align-self:center; margin:0; transform:none; }.character-grid .saved-mark{ z-index:1; }.visual-lesson{ display:grid; grid-template-columns:100px 1fr; gap:14px; align-items:center; padding:16px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(135deg,#20242d,#171a21); }.visual-glyph{ display:grid; place-items:center; min-height:100px; border-radius:12px; background:#2a3040; color:#dbe3ff; font-size:3.3rem; line-height:1; }.stroke-lesson{ display:grid; grid-template-columns:minmax(150px,190px) 1fr; gap:16px; align-items:center; padding:16px; margin-bottom:12px; border:1px solid var(--border); border-radius:14px; background:#171b24; }.stroke-canvas{ width:100%; max-width:190px; aspect-ratio:1/1; min-height:150px; display:grid; place-items:center; border-radius:12px; background:#f7f7f2; color:#20242d; overflow:hidden; }.stroke-canvas svg{ width:100%; height:100%; }.stroke-controls{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }.stroke-controls button{ border:1px solid var(--border); border-radius:9px; background:var(--panel-hover); color:var(--text); padding:8px 11px; }.stroke-controls button:disabled{ opacity:.4; cursor:not-allowed; }.stroke-status{ color:var(--muted); font-size:.88rem; }.stroke-fallback{ color:var(--muted); font-size:.9rem; }@media(max-width:650px){.stroke-lesson{grid-template-columns:1fr}.stroke-canvas{max-width:180px;margin:auto;} }.sense-examples{ margin: 6px 0 8px 1.2rem; padding-left: 1rem; color: var(--muted); }.sense-examples li{ margin: 3px 0; }.visual-parts{ display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }.visual-part{ border:1px solid #52618a; background:#252e4a; color:#dbe3ff; border-radius:8px; padding:5px 9px; font-size:.9rem; }.tense-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }.tense-card{ padding:12px; border-radius:10px; background:#20242d; border:1px solid var(--border); }.tense-card strong{ display:block; color:var(--accent); font-size:.76rem; text-transform:uppercase; letter-spacing:.07em; }.account-status{ color:var(--muted); font-size:.85rem; }.swift-auth-loading[hidden]{ display:none !important; }.swift-auth-loading{ position:fixed; inset:0; z-index:30000; display:grid; place-items:center; padding:24px; background:rgba(10,13,19,.96); backdrop-filter:blur(10px); }.swift-auth-loading-card{ width:min(420px,100%); display:grid; justify-items:center; gap:14px; padding:30px 24px; border:1px solid #3b465b; border-radius:20px; background:linear-gradient(145deg,#202a3b,#171d29); box-shadow:0 24px 70px #0009; text-align:center; }.swift-auth-spinner{ width:38px; height:38px; border:3px solid #52617a; border-top-color:#b7caff; border-radius:50%; animation:swiftAuthSpin .8s linear infinite; }.swift-auth-loading h2{ margin:0; font-size:1.15rem; }.swift-auth-loading p{ margin:0; color:#b9c6da; font-size:.92rem; }.swift-page-loading[hidden]{ display:none !important; }.swift-page-loading{ position:fixed; inset:0; z-index:29000; display:grid; place-items:center; padding:24px; background:#101722; backdrop-filter:none; -webkit-backdrop-filter:none; }.swift-page-loading .swift-auth-loading-card{ width:min(390px,100%); padding:26px 22px; }.swift-page-loading h2{ color:#f3f6ff; }.swift-page-loading p{ color:#bdc9dd; }@keyframes swiftAuthSpin{ to { transform:rotate(360deg); } }@media(prefers-reduced-motion:reduce){.swift-auth-spinner{animation:none;border-top-color:#b7caff;}}.primary-nav{ display:flex; gap:8px; align-items:center; overflow-x:auto; padding:5px 0 12px; scrollbar-width:thin; }.primary-nav button{ flex:0 0 auto; display:inline-flex;align-items:center;gap:9px;border:1px solid #7185ad;border-radius:12px;background:linear-gradient(145deg,#2b3854,#1d293f);color:#fff;padding:10px 17px;font-weight:850;letter-spacing:.01em;box-shadow:0 5px 0 #111a2b,0 9px 18px #0004;transition:transform .15s,filter .15s; }.primary-nav button:hover{transform:translateY(-2px);filter:brightness(1.12)}.primary-nav button[aria-current="page"]{ color:#fff;background:linear-gradient(145deg,#526c9f,#30466e);border-color:#9bb5e9;box-shadow:0 5px 0 #17243c,0 10px 20px #0006; }.primary-nav .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;font-size:1.08rem;line-height:1;filter:drop-shadow(0 2px 2px #0007)}.learning-banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px;padding:28px 32px;border:1px solid #344a68;border-radius:22px;background:radial-gradient(circle at 88% 15%,#7096bd55,transparent 25%),linear-gradient(120deg,#15263b,#203c58 60%,#1b2941);box-shadow:0 16px 30px #0004;color:#f4f8ff}.learning-banner h1{font-size:clamp(1.8rem,4vw,2.3rem);margin:0 0 8px;color:#f4f8ff}.learning-banner p{margin:0;color:#c4d4ea;max-width:720px}.learning-banner .eyebrow{color:#a9c3e5;font-weight:800;letter-spacing:.1em}.learning-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.learning-banner .learning-help-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}.learning-banner .secondary-button{background:#ffffff18;border-color:#ffffff55;color:#fff;box-shadow:0 4px 0 #0c1728}.category-button,
 .filter-button,
 .secondary-button,
 .difficulty-tabs button{box-shadow:0 3px 0 #0004,0 6px 12px #0002;font-weight:700}.dictionary-filter-panel{position:relative;z-index:1;width:100%;box-sizing:border-box;margin:12px 0 0;padding:18px;border:1px solid #3a4558;border-radius:16px;background:var(--panel);box-shadow:0 10px 24px #0003;animation:dictionaryFilterExpand .18s ease-out}.dictionary-filter-panel[hidden],
@@ -376,7 +376,7 @@ Lessons and Quiz use one text anchor and size. */
 .section-banner .section-banner-copy>p:not(.eyebrow){font-size:.96rem}}
 
 </style>
-  <link rel="stylesheet" href="ui-polish.css?v=3.4.0-p9">
+  <link rel="stylesheet" href="ui-polish.css?v=3.4.0-p10">
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3.2.0-p1">
 </head>
@@ -719,6 +719,7 @@ Lessons and Quiz use one text anchor and size. */
         <p>SwiftDictionary was originally created by its owner as a personal project, guided by individual interests and creative direction. It is also made available to the wider public for anyone who finds value in its dictionary, language-learning resources, and interactive features.</p>
         <p>As an independently developed project, SwiftDictionary will continue to evolve through ongoing improvements, new features, and user feedback. Your suggestions and feedback are greatly appreciated and will help improve the platform's reliability, content quality, and overall experience.</p>
         <p>Our long-term vision is to make SwiftDictionary a convenient and flexible learning environment where users can explore languages and gradually personalise their experience.</p>
+        <p>Chinese Related Words includes adapted data from <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener noreferrer">CC-CEDICT contributors</a> (published by MDBG and building on CEDICT by Paul Andrew Denisowski; 20 November 2026 snapshot mirrored at <a href="https://github.com/rhcarvalho/cedict" target="_blank" rel="noopener noreferrer">rhcarvalho/cedict</a>) and the <a href="https://github.com/jiong3/fmld/tree/de1a3c543fb35ede7f46e335d12f28572578c2b6" target="_blank" rel="noopener noreferrer">Free Mandarin Learner's Dictionary (FMLD)</a> by Jiong3 and contributors. Both sources are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0</a>, and the adapted Related Words dataset is distributed under the same licence. FMLD incorporates English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT. Pinyin and English glosses are adapted from these sources; Chinese and Malaysian Malay explanations are machine-assisted and may contain errors.</p>
         <p class="swift-about-signoff">SwiftDictionary · Independently developed and continuously improving.</p>
       </div>
       <p id="swiftAboutStatus" class="swift-about-status" role="status" aria-live="polite"></p>
@@ -758,10 +759,14 @@ Lessons and Quiz use one text anchor and size. */
           <div id="modalDefinition" class="definition"></div>
         </section>
         <section class="detail-section">
-          <h3>Common context</h3>
+          <h3>Examples</h3>
           <ul id="modalExamples" class="example-list"></ul>
         </section>
-        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related words</h3><div id="modalRelated" class="tip"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
+        <section id="chineseContextsSection" class="detail-section" hidden>
+          <h3>Common Contexts</h3>
+          <div id="modalChineseContexts" class="chinese-enrichment-list"></div>
+        </section>
+        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
@@ -822,7 +827,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/languages/adapters.js?v=3.0.0-ms2"></script>
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
-  <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
+  <script src="js/core/content-loader.js?v=3.5.0-p2"></script>
   <script src="js/core/feature-loader.js?v=3.2.1-p81"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
   <script>
@@ -873,24 +878,15 @@ Lessons and Quiz use one text anchor and size. */
       }
     }
     function syncMalayTargetOptionAvailability() {
-      // Malay is a valid support language for English and Chinese courses.
-      // In the Malay course itself, English or Chinese is the support language.
-      const profileLearningCode=document.getElementById("preferenceLearning")?.value||course;
-      const activeLearningCode=course==="ms"?"ms":profileLearningCode;
-      const available=activeLearningCode!=="ms";
+      // All registered learning languages may also be selected as the support language.
+      // In particular, Malay–Malay is a supported same-language pair; do not silently
+      // disable it or rewrite the user's selection to English.
       for (const selectorId of ["translationSelect","preferenceTranslation"]) {
         const option=document.querySelector("#"+selectorId+' option[value="ms"]');
         if(option){
-          option.disabled=!available;
-          option.title=available?"":"Choose English or Simplified Chinese as the support language for the Malay course.";
+          option.disabled=false;
+          option.removeAttribute("title");
         }
-      }
-      if(!available&&translationLanguage==="ms"){
-        translationLanguage="en";
-        const main=document.getElementById("translationSelect");
-        const preference=document.getElementById("preferenceTranslation");
-        if(main)main.value="en";
-        if(preference)preference.value="en";
       }
       window.SwiftGlobalSelectors?.sync();
     }
@@ -1233,25 +1229,55 @@ Lessons and Quiz use one text anchor and size. */
       "他是我的好朋友。":"tā shì wǒ de hǎo péngyou.",
       "这家店几点关门？":"zhè jiā diàn jǐ diǎn guānmén?"
     });
+    // Supplemental single-character readings checked against the pinned CC-CEDICT 2026-11-20 snapshot; polyphonic choices follow the audited example context.
     const extraSensePinyin = {
       "夫":"fū","京":"jīng","办":"bàn","室":"shì","桥":"qiáo","阵":"zhèn","哀":"āi","假":"jiǎ","穷":"qióng","灾":"zāi",
       "锦":"jǐn","炒":"chǎo","博":"bó","胡":"hú","银":"yín","深":"shēn","练":"liàn","诉":"sù","宵":"xiāo","李":"lǐ",
       "玩":"wán","街":"jiē","坊":"fāng","峰":"fēng","妥":"tuǒ","填":"tián","载":"zài","吹":"chuī","温":"wēn","揣":"chuǎi",
       "邮":"yóu","控":"kòng","春":"chūn","林":"lín","堂":"táng","衬":"chèn","衫":"shān","幅":"fú","千":"qiān","俟":"sì",
       "遵":"zūn","守":"shǒu","封":"fēng","船":"chuán","尖":"jiān","艳":"yàn","拿":"ná","戏":"xì","广":"guǎng","喂":"wèi",
-      "煮":"zhǔ","偷":"tōu","龟":"guī","甲":"jiǎ","卜":"bǔ","孙":"sūn","篇":"piān","枕":"zhěn","便":"biàn","倒":"dào","凉":"liáng","片":"piàn","万":"wàn","省":"shěng","刚":"gāng","占":"zhàn","曾":"céng","猜":"cāi","齐":"qí","匀":"yún","牌":"pái","泼":"pō","诗":"shī"
+      "煮":"zhǔ","偷":"tōu","龟":"guī","甲":"jiǎ","卜":"bǔ","孙":"sūn","篇":"piān","枕":"zhěn","便":"biàn","倒":"dào","凉":"liáng","片":"piàn","万":"wàn","省":"shěng","刚":"gāng","占":"zhàn","曾":"céng","猜":"cāi","齐":"qí","匀":"yún","牌":"pái","泼":"pō","诗":"shī",
+      "蔼":"ǎi","踢":"tī","祝":"zhù","暑":"shǔ","铃":"líng","链":"liàn","钮":"niǔ","虹":"hóng","庄":"zhuāng","恼":"nǎo","征":"zhēng","伍":"wǔ","迫":"pò","倔":"jué","朗":"lǎng","槟":"bīn","悠":"yōu","遇":"yù","欧":"ōu","氏":"shì","井":"jǐng","界":"jiè","趋":"qū","颇":"pō","捆":"kǔn","舞":"wǔ","剥":"bāo","碎":"suì","玉":"yù","颗":"kē","蝴":"hú","帐":"zhàng","枝":"zhī","寻":"xún","塘":"táng","漠":"mò","鸣":"míng","蚂":"mǎ","伸":"shēn","摇":"yáo","烟":"yān","循":"xún","滋":"zī","咙":"lóng","哑":"yǎ","咳":"ké","叮":"dīng","逐":"zhú","痊":"quán","艾":"ài","阶":"jiē","栏":"lán","杆":"gān","筐":"kuāng","檐":"yán","枚":"méi","戒":"jiè","炭":"tàn","艘":"sōu","耍":"shuǎ","蝙":"biān","蝠":"fú","争":"zhēng","团":"tuán","爽":"shuǎng","倾":"qīng","栋":"dòng","骄":"jiāo","胳":"gē","捉":"zhuō","剪":"jiǎn","愧":"kuì","抖":"dǒu","盛":"shèng","赔":"péi","陋":"lòu","愚":"yú","逃":"táo","妨":"fáng","秘":"mì","窃":"qiè","炼":"liàn","冠":"guàn","励":"lì","侣":"lǚ","蕴":"yùn","塔":"tǎ","皱":"zhòu","绘":"huì","券":"quàn","秦":"qín","皇":"huáng","匠":"jiàng","欺":"qī","凌":"líng","飘":"piāo","撒":"sǎ","幽":"yōu","默":"mò","凰":"huáng","寺":"sì","庙":"miào","颊":"jiá","嘱":"zhǔ","缴":"jiǎo","税":"shuì","驱":"qū","匹":"pǐ","簸":"bǒ","厉":"lì","礁":"jiāo","圃":"pǔ","央":"yāng","蹈":"dǎo","众":"zhòng","松":"sōng","筑":"zhù","仁":"rén","琴":"qín","吉":"jí","瑟":"sè","赞":"zàn","沾":"zhān","距":"jù","洼":"wā","疲":"pí","苗":"miáo","辽":"liáo","阔":"kuò","蔽":"bì",
+      "颁":"bān","违":"wéi","卫":"wèi","训":"xùn","渔":"yú","旋":"xuán","倦":"juàn"
     };
+    let dictionaryCharacterPinyin = null;
+    let dictionaryPinyinEntryCount = -1;
+    function pinyinForCharacter(character) {
+      if (hanziPinyin[character]) return hanziPinyin[character];
+      if (extraSensePinyin[character]) return extraSensePinyin[character];
+      const entries = [
+        ...(Array.isArray(window.SWIFT_CHINESE_WORDS) ? window.SWIFT_CHINESE_WORDS : []),
+        ...(Array.isArray(window.SWIFT_CHINESE_BASE_DICTIONARY) ? window.SWIFT_CHINESE_BASE_DICTIONARY : [])
+      ];
+      if (!dictionaryCharacterPinyin || dictionaryPinyinEntryCount !== entries.length) {
+        dictionaryCharacterPinyin = new Map();
+        dictionaryPinyinEntryCount = entries.length;
+        for (const entry of entries) {
+          const word = String(entry?.word || "");
+          if ([...word].length !== 1 || !entry?.phonetic) continue;
+          const reading = String(entry.phonetic).split(/[\/／]/u)[0].trim();
+          if (reading && !dictionaryCharacterPinyin.has(word)) dictionaryCharacterPinyin.set(word,reading);
+        }
+      }
+      return dictionaryCharacterPinyin?.get(character) || "";
+    }
     function pinyinForText(text) {
       if (phrasePinyin[text]) return phrasePinyin[text];
-      return [...text].map(ch => /[\u3400-\u9fff]/.test(ch) ? (hanziPinyin[ch] || extraSensePinyin[ch] || "") : "")
+      const characters = [...String(text || "")];
+      // Never render a misleading partial transcription: every Han character
+      // must have a known reading before a line receives pinyin.
+      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && !pinyinForCharacter(ch))) return "";
+      return characters.map(ch => /[\u3400-\u9fff]/.test(ch) ? pinyinForCharacter(ch) : "")
         .filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
     window.SwiftDictionaryPinyin = Object.freeze({forText:pinyinForText});
     function pinyinForSenseExample(text, targetCharacter, senseLabel) {
       const reading = String(senseLabel || "").match(/读音\s+([^\s/]+)/)?.[1] || "";
       if (!reading) return pinyinForText(text);
-      return [...String(text)].map(ch => /[\u3400-\u9fff]/.test(ch)
-        ? (ch === targetCharacter ? reading : (hanziPinyin[ch] || extraSensePinyin[ch] || "")) : "").filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+      const characters = [...String(text || "")];
+      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && ch !== targetCharacter && !pinyinForCharacter(ch))) return "";
+      return characters.map(ch => /[\u3400-\u9fff]/.test(ch)
+        ? (ch === targetCharacter ? reading : pinyinForCharacter(ch)) : "").filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
     function renderChineseLine(text, suppliedPinyin = "") {
       const wrapper = document.createElement("div"); wrapper.className = "hanzi-line";
@@ -1505,6 +1531,24 @@ Lessons and Quiz use one text anchor and size. */
         tenseSection.hidden = !forms;
         if (forms) { const t=document.getElementById("modalTenses"); t.innerHTML=""; forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);}); }
       }
+      const chineseContextsSection = document.getElementById("chineseContextsSection");
+      const pinyinFamilySection = document.getElementById("pinyinFamilySection");
+      if (isChineseCourse() && window.SwiftChineseDictionaryDetail?.render) {
+        void window.SwiftChineseDictionaryDetail.render({
+          item,
+          entries: words,
+          translationLanguage,
+          onSelectCharacter: character => {
+            const target = words.find(entry => entry?.word === character);
+            if (target) openWord(target);
+          }
+        });
+      } else {
+        if (chineseContextsSection) chineseContextsSection.hidden = true;
+        if (pinyinFamilySection) pinyinFamilySection.hidden = true;
+        const relatedSection = document.getElementById("relatedSection");
+        if (relatedSection) relatedSection.querySelector("h3").textContent = "Related Words";
+      }
       updateSaveButton();
       document.getElementById("previousButton").hidden = dashboardFavoriteModal;
       document.getElementById("nextButton").hidden = dashboardFavoriteModal;
@@ -1671,7 +1715,7 @@ Lessons and Quiz use one text anchor and size. */
         : null;
       const selector=document.getElementById("translationSelect");
       const requestedLanguage=nextLanguage || selector.value || "en";
-      translationLanguage=requestedLanguage==="ms" && course==="ms" ? "en" : requestedLanguage;
+      translationLanguage=requestedLanguage;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();
@@ -2376,6 +2420,10 @@ Lessons and Quiz use one text anchor and size. */
     let profilePreferences = null;
     let pageNavigationVersion = 0;
     let pageLoadingState = null;
+    // The first route must be covered immediately: the account overlay can finish
+    // before its selected-course package, exposing the unhydrated page for 120ms.
+    // Keep the short debounce only for subsequent user-initiated navigation.
+    let hasActivatedInitialPage = false;
     function pageLoadingCopy(page) {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
       const pageNames = {
@@ -2433,10 +2481,13 @@ Lessons and Quiz use one text anchor and size. */
         if (main) { main.inert = true; main.setAttribute("aria-busy","true"); }
         if (header) header.inert = true;
         token.visible = true;
-      }, 120);
+      }, hasActivatedInitialPage ? 120 : 0);
       Promise.allSettled(pending).then(() => {
         if (pageLoadingState === token) hidePageLoading(token);
-        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) activatePage(page);
+        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) {
+          activatePage(page);
+          hasActivatedInitialPage = true;
+        }
       });
     }
     function runWithPageLoading(page, version, task) {

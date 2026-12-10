@@ -75,3 +75,19 @@ Every pack has 10 questions per difficulty band for each type and an 80/20 origi
 - Avoid cultural stereotypes, political persuasion, sensitive personal data, copyrighted exercises and third-party copied text.
 - Keep difficulty progression meaningful: Beginner is concrete and common; Intermediate combines rules/context; Advanced tests nuance, register, complex forms or close semantic distinctions.
 - Keep within-session no-repeat and cross-feature exposure rotation in the backend; authoring IDs/revisions must remain stable.
+
+## U3.5 Phase 5 Chinese supplemental packs (2026-12-09)
+
+Three separate additive draft packs are stored under `content/educationtile/phase5/` so they do not overwrite or masquerade as the original 120-question authoring packs.
+
+| Pair | Existing Staging baseline | Phase 5 supplement | Planned total after separately authorized import |
+|---|---:|---:|---:|
+| Chinese → English | 240 | 60 | 300 |
+| Chinese → Malaysian Malay | 240 | 60 | 300 |
+| Chinese → Chinese | 240 | 60 | 300 |
+
+Each cross-language supplement contains 48 new EducationTile-original items and 12 source-attributed Quiz-reuse candidates (80/20). It has 24 Q, 12 T, 12 L and 12 B items, with 20 items per difficulty. The source IDs for the two cross-language pairs are distinct. The same-language supplement has 60 native Chinese questions (15 per type); its `adapted_from` links point to the new Chinese–English EducationTile-original items. It contains no fabricated support-language fields.
+
+The supplemental packs are validated separately by `scripts/educationtile/validate-phase5-expansion.mjs` because they are additive batches rather than replacements for the 120-question base packs. `scripts/educationtile/report-phase5-expansion.mjs` audits source identity and the planned 300-question inventory.
+
+All 180 Phase 5 additions remain `draft` with `review.status: pending`. The existing Staging 240-question banks were not modified or queried for writes. No Phase 5 import, approval, promotion or Production change has been made; a separate owner authorization is required before any Staging write or preview.

@@ -1,0 +1,120 @@
+name: U3.5 Phase 6 Chinese Linguistic and Content Integrity
+
+on:
+  push:
+    branches:
+      - u3.5-phase6-linguistic-qa
+    paths:
+      - "daily-learning.js"
+      - "quiz.js"
+      - "build.sh"
+      - "index.html"
+      - "js/core/content-loader.js"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "data/chinese-dictionary-u3-5*.js"
+      - "data/languages/malay-learning-support-*.js"
+      - "scripts/content/**"
+      - "scripts/generate-content-chunks.mjs"
+      - "tests/quiz/**"
+      - "tests/lessons/**"
+      - "tests/update-2-7-0/check-chinese-lessons.mjs"
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "tests/build/**"
+      - "tests/browser/u3-5-chinese-*.spec.js"
+      - "data/chinese-lessons.js"
+      - "data/chinese-flashcards.js"
+      - "data/languages/chinese-dictionary.js"
+      - "data/languages/malay-lesson-translations.js"
+      - "content/quiz/**"
+      - "content/flashcards/**"
+      - "content/educationtile/**"
+      - "scripts/quiz/**"
+      - "scripts/flashcards/**"
+      - "scripts/educationtile/**"
+      - "tests/daily-application-reader-hotfix.test.mjs"
+      - "tests/malay-lesson-translation-coverage.test.mjs"
+      - "tests/malay-quiz-support-translation-coverage.test.mjs"
+      - "tests/quiz/**"
+      - "tests/build/**"
+      - "tests/browser/u3-5-chinese-*.spec.js"
+      - "tests/u35-phase6-linguistic-integrity.test.mjs"
+      - "tests/flashcards-chinese-mode-coverage.test.mjs"
+      - "tests/flashcard-malay-support-coverage.test.mjs"
+      - "tests/u35-phase5-educationtile-expansion.test.mjs"
+      - ".github/workflows/u3-5-phase6-linguistic-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural-and-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate derived Malay support slices and verify committed output
+        run: |
+          node scripts/generate-content-chunks.mjs
+          git diff --exit-code -- data/languages/malay-learning-support-flashcards.js data/languages/malay-learning-support-lessons.js data/languages/malay-learning-support-quiz.js
+      - name: Validate Chinese Quiz English bank
+        run: node scripts/quiz/validate-chinese-question-bank.mjs
+      - name: Validate Chinese Quiz Malay support bank
+        run: node scripts/quiz/validate-chinese-malay-question-bank.mjs
+      - name: Validate Chinese lesson Malay body and practice support
+        run: |
+          node scripts/content/validate-chinese-malay-lesson-body.mjs
+          node scripts/content/validate-chinese-malay-practice-support.mjs
+      - name: Validate Chinese Flashcard bank and runtime sync
+        run: node scripts/flashcards/validate-chinese-card-bank.mjs
+      - name: Validate existing EducationTile packs
+        run: |
+          for pack in content/educationtile/*.draft.json; do
+            node scripts/educationtile/validate-content.mjs "$pack"
+          done
+      - name: Validate Phase 5 EducationTile packs
+        run: |
+          for pack in content/educationtile/phase5/*.draft.json; do
+            node scripts/educationtile/validate-phase5-expansion.mjs "$pack"
+          done
+      - name: Run consolidated Chinese linguistic integrity checks
+        run: node --test tests/u35-phase6-linguistic-integrity.test.mjs
+      - name: Validate Chinese Dictionary structure and pinyin families
+        run: node --test tests/chinese-dictionary-u3-5.test.cjs
+      - name: Validate Chinese permanent lesson inventory
+        run: node tests/update-2-7-0/check-chinese-lessons.mjs
+      - name: Run Malay lesson and Quiz translation coverage checks
+        run: node --test tests/malay-lesson-translation-coverage.test.mjs tests/malay-quiz-support-translation-coverage.test.mjs tests/quiz/chinese-malay-question-bank.test.mjs tests/quiz/chinese-selected-translation-language.test.mjs tests/quiz/chinese-phase4-bank.test.mjs tests/lessons/chinese-malay-practice-support.test.mjs tests/build/cloudflare-prunes-draft-content.test.mjs
+      - name: Run focused Flashcard, EducationTile and daily activity tests
+        run: |
+          node --test tests/flashcards-chinese-mode-coverage.test.mjs tests/flashcard-malay-support-coverage.test.mjs tests/u35-phase5-educationtile-expansion.test.mjs tests/educationtile-content-validator.test.mjs tests/daily-application-reader-hotfix.test.mjs
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Chinese Dictionary and Lessons browser regression
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-5-chinese-lesson-malay.spec.js
+          tests/browser/u3-5-chinese-quiz-content.spec.js
+          tests/browser/update-2-7-0-chinese-filters.spec.js
+          --config=playwright.config.js --workers=2 --retries=0
+      - name: Validate JavaScript syntax
+        run: |
+          node --check daily-learning.js
+          node --check quiz.js
+          node --check data/chinese-lessons.js
+          node --check data/chinese-daily-learning.js
+          node --check data/chinese-dictionary-u3-5.js
+          node --check data/chinese-dictionary-u3-5-details.js
+          node --check data/chinese-dictionary-u3-5-reading-overrides.js
+          node --check js/languages/chinese-dictionary-detail.js
+          node --check js/core/content-loader.js

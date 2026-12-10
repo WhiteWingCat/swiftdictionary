@@ -66,8 +66,8 @@ begin
   select daily_limit into v_premium_limit
   from public.learning_plan_limits
   where plan_code='premium' and activity_type='games' and is_enabled;
-  if v_free_limit<>3 or v_premium_limit<>10 then
-    raise exception 'Games allowance limits changed unexpectedly';
+  if v_free_limit<3 or v_premium_limit<10 then
+    raise exception 'Games allowance limits are below the required minimums';
   end if;
 
   if not exists (

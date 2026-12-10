@@ -180,9 +180,12 @@ body.sd-premium-page .premium-page{background:transparent}
 .sd-premium-page .premium-capacity{border-color:#91addd;background:#355b8a;color:#fff}
 
 /* Loading overlays, What's New, About and notification pop-outs */
-.swift-auth-loading,.swift-page-loading{
+.swift-auth-loading{
   background:#070b12c7;backdrop-filter:blur(12px) saturate(.82);
   -webkit-backdrop-filter:blur(12px) saturate(.82);
+}
+.swift-page-loading{
+  background:#101722;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .swift-auth-loading-card,.swift-about-dialog,body .swift-release-dialog{
   border:1px solid var(--sd-dict-border);border-radius:18px;

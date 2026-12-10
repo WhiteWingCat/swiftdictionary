@@ -153,9 +153,9 @@ test("updated auth-sensitive scripts use fresh cache-busting versions", () => {
   assert.ok(featureLoader.includes('flashcards.js?v=3.2.1-p57'));
   assert.ok(!index.includes('<script src="data/languages/malay-learning-support-'));
   assert.ok(!index.includes('<script src="data/languages/malay-dictionary-manual-overrides.js'));
-  assert.ok(contentLoader.includes('malay-learning-support-quiz.js?v=3.2.0-p1'));
-  assert.ok(contentLoader.includes('malay-learning-support-flashcards.js?v=3.2.0-p1'));
-  assert.ok(contentLoader.includes('malay-learning-support-overrides.js?v=3.0.0-ms5'));
+  assert.ok(contentLoader.includes('malay-learning-support-quiz.js?v=3.2.0-p2'));
+  assert.ok(contentLoader.includes('malay-learning-support-flashcards.js?v=3.2.0-p2'));
+  assert.ok(contentLoader.includes('malay-learning-support-overrides.js?v=3.0.0-ms6'));
   assert.ok(contentLoader.includes('malay-dictionary-manual-overrides.js?v=3.0.0-ms2'));
   assert.ok(index.includes('<script src="account-deletion.js?v=2.6.0-r4"></script>'));
   assert.match(build, /account-deletion\[\.\]js.*2\.6\.0-r5/);
