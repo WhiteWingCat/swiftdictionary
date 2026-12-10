@@ -367,3 +367,8 @@ Related Words enrichment remains in progress on `fix/u3.5-related-word-completen
 Cache invalidation was advanced for the modified Chinese detail renderer and content loader (`p7` / `p2` respectively); HTML build revision is `u3.5-dictionary-p2`. The current HTML source is 429,493 UTF-8 bytes (419.4 KiB), with 269,216 inline JavaScript bytes and 102,427 inline CSS bytes. Prior synthetic browser metrics are historical lab results, not current real-user measurements.
 
 Next gates: finish and inspect the generated lexicon; run Node and focused Chromium tests; integrate only the verified changes into `release/u3.5-phase8-preview`; verify the Pages preview; then prepare (but do not execute) the `main` merge pending explicit owner approval. No Production Supabase changes, migration, main merge or Production deployment are authorized.
+
+
+## 2026-12-10 — Related Words generator validation update
+
+Run #24 produced **2,085** complete records (2,480 candidates; 395 skipped) and a full-catalogue coverage result of **3,080/3,506 rows (87.8%)**. Structural validation passed; 28/29 Node tests passed. The only failing test caught the malformed Argos Malay phrase `Bukuno kuno` in 旧书. The generator was corrected to normalize this specific token fusion to `Buku kuno`, retaining the duplicate-token quality gate. Workflow #25 [#48477621503](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48477621503) is validating the correction. No output has been promoted or merged yet.
