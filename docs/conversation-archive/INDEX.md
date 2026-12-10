@@ -2,6 +2,9 @@
 
 ## 2026-12-10
 
+- [U3.5 release readiness and Production migration gate (2026-12-10)](2026-12-10-u3-5-release-readiness-and-production-migration-gate.md) — records PR #46 consolidation into the release branch, latest PR #42 candidate and Pages preview, current exact-head CI status, README/What's New updates, read-only Production/Staging migration comparison, and the explicit Production migration/content-promotion authorization boundary.
+
+
 - [U3.5 Phase 8 Related Words enrichment and Chinese example pinyin follow-up](2026-12-10-u3-5-phase8-related-words-continuation.md) — records the 2,116-record validated lexicon, 3,119/3,506 coverage, Pages preview, and final example-pinyin remediation (1,676/1,676 covered; 18/18 Chromium tests passed).
 
 - [U3.5 Phase 8 Staging preview and regression checkpoint (2026-12-10)](2026-12-10-u3-5-phase8-staging-preview.md) — records the Cloudflare Pages Staging preview/PR #42, reversible Staging Quiz and EducationTile content activation, all-pair/all-type RPC checks, artifact hygiene, CI pass/in-progress evidence, the legacy Worker build that was not deployed, security warnings and Production boundary.
