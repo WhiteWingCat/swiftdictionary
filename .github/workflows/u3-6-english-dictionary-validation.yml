@@ -36,4 +36,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs
+      - run: node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
