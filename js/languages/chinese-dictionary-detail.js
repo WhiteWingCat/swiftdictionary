@@ -191,11 +191,11 @@
     return String(value || "").split(/[；;]/).map(part => {
       const source = part.trim();
       if (!source) return null;
-      const match = source.match(/^([\\p{Script=Han}]+)\\s*(.*)$/u);
+      const match = source.match(/^([\p{Script=Han}]+)\s*(.*)$/u);
       const word = match?.[1] || source;
       const tail = (match?.[2] || "").trim();
       const lexical = index.get(word);
-      const pinyinMatch = tail.match(/^[\\p{Script=Latin}üÜ:]+(?:[ \\-’'][\\p{Script=Latin}üÜ:]+)*/u);
+      const pinyinMatch = tail.match(/^([A-Za-zÀ-žüÜ:]+(?:[ -’'][A-Za-zÀ-žüÜ:]+)*)/u);
       return {word,pinyin:lexical?.pinyin || pinyinMatch?.[0] || "",translations:lexical?.translations || {}};
     }).filter(Boolean);
   }
