@@ -6,7 +6,7 @@
   "locale": "en",
   "script": "Latn",
   "status": "active",
-  "contentVersion": "legacy-u2.9.1",
+  "contentVersion": "u3.6.0-phase2-p1",
   "capabilities": {
     "dictionary": true,
     "lessons": true,
@@ -22,10 +22,12 @@
       "files": [
         "data/languages/english-dictionary.js",
         "data/english-expansion.js",
-        "data/english-baseline-categories.js"
+        "data/english-baseline-categories.js",
+        "data/english-expansion-u3-6-batch-01.js",
+        "data/languages/english-u3-6-malay-translations.js"
       ],
-      "knownHeadwordCount": 1316,
-      "sourceComposition": "810 inline baseline records plus 506 expansion records; source count from Phase 0 audit"
+      "knownHeadwordCount": 1341,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 25 U3.6 tranche-01 records"
     },
     "lessons": {
       "files": [
@@ -84,7 +86,9 @@
     }
   },
   "translationTargets": [
-    "zh"
+    "en",
+    "zh",
+    "ms"
   ],
   "notes": [
     "Dictionary search remains free and unlimited.",
