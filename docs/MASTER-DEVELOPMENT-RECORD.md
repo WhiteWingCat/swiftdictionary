@@ -1,3 +1,9 @@
+## 2026-12-10 — U3.6 Phase 0 Daily Discovery audit correction (LATEST)
+
+- A deeper source inspection corrected the prior suspected discrepancy: English Daily Discovery consists of 12 core + 81 additional records = 93 active payloads. Production's 93 catalogue IDs match the source sequence. `dailyContentFor(language)` is defined in `daily-learning.js`.
+- The earlier 39-record estimate and unresolved-helper warning were caused by a static audit parsing/search error and are withdrawn. Browser-level runtime execution remains Not Run; a focused exact-main test is still required.
+- Corrected evidence is in [U3.6 Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md). No application or database changes were made.
+
 ## 2026-12-10 — U3.6 owner expansion targets (LATEST)
 
 - Owner target: English Dictionary to at least 2,000 unique headwords total (current baseline 1,316; minimum +684 net-new). Shared British/American headwords should be counted once where possible, with explicit variant metadata rather than duplicate padding.
