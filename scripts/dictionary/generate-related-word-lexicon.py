@@ -163,6 +163,10 @@ CONTEXT_OVERRIDES = {
   "书本": [
     "书籍；通常指书或读物。",
     "buku; bahan bacaan."
+  ],
+  "乖巧": [
+    "形容人聪明懂事，行为温顺得体。",
+    "bijak, patuh dan berkelakuan baik."
   ]
 }
 CONTEXT_EN_OVERRIDES = {
@@ -170,7 +174,8 @@ CONTEXT_EN_OVERRIDES = {
   "朋友": "friend; companion",
   "书本": "book; books; printed material",
   "堆积": "to pile up; to heap; accumulation",
-  "乌龟": "tortoise; turtle"
+  "乌龟": "tortoise; turtle",
+  "乖巧": "clever; well-behaved; obedient; endearing"
 }
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
@@ -461,6 +466,7 @@ def main():
     ]
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"supplementalSourceSnapshot":FMLD_SOURCE,"sourceNotices":source_notices,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped,"sourceCounts":source_counts}}
     OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
-    print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"bytes":OUT.stat().st_size}))
+    missing_overrides=sorted(set(CONTEXT_OVERRIDES)-set(records))
+    print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"missingContextualOverrides":missing_overrides,"bytes":OUT.stat().st_size}))
     if len(records)<2000: raise RuntimeError("Enrichment below 2,000-record acceptance floor; do not publish partial output")
 if __name__=="__main__":main()
