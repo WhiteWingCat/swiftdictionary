@@ -8,6 +8,144 @@ CEDICT=Path(os.environ.get("CC_CEDICT_PATH","tmp/cedict.txt"))
 OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
 FILES=[ROOT/"data/languages/chinese-dictionary.js",ROOT/"data/chinese-characters.js",ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
+CONTEXT_OVERRIDES = {
+  "一套": [
+    "一组相互配套的物品或一系列相关事物。",
+    "一套；一组配套的物品。"
+  ],
+  "上坡": [
+    "沿着斜坡向上行走或行驶；也指向上的坡道。",
+    "mendaki cerun; jalan yang menaik."
+  ],
+  "一元": [
+    "数学中指只含一个变量的。",
+    "berpemboleh ubah tunggal; univariat."
+  ],
+  "主人": [
+    "拥有某物的人；也指接待客人的东道主。",
+    "pemilik; tuan rumah."
+  ],
+  "乌龟": [
+    "一种有坚硬甲壳的爬行动物。",
+    "kura-kura."
+  ],
+  "事项": [
+    "需要处理、考虑或记录的事情。",
+    "perkara; hal yang perlu diuruskan."
+  ],
+  "人员": [
+    "从事某项工作或属于某个组织的人。",
+    "kakitangan; anggota; personel."
+  ],
+  "仓库": [
+    "用于储存货物或物品的场所。",
+    "gudang; tempat penyimpanan."
+  ],
+  "仔细": [
+    "认真细致，不粗心。",
+    "teliti; cermat."
+  ],
+  "传递": [
+    "把信息、物品或信号从一方送到另一方。",
+    "menyampaikan; menghantar."
+  ],
+  "位置": [
+    "人或物所在的地方；也指所处的地位。",
+    "kedudukan; lokasi."
+  ],
+  "体育": [
+    "体育活动；通过运动锻炼身体。",
+    "sukan; pendidikan jasmani."
+  ],
+  "侧面": [
+    "物体的侧边；也指事情的一个方面。",
+    "sisi; aspek."
+  ],
+  "兔子": [
+    "兔形目动物，通常有长耳和强壮后腿。",
+    "arnab."
+  ],
+  "典范": [
+    "值得学习或仿效的榜样。",
+    "teladan; contoh yang baik."
+  ],
+  "内脏": [
+    "人体或动物体内的器官。",
+    "organ dalaman."
+  ],
+  "刺痛": [
+    "像针刺一样的疼痛；也指使人感到强烈痛苦。",
+    "rasa sakit seperti dicucuk; menyakitkan."
+  ],
+  "前辈": [
+    "在年龄、资历或经验上较早的人。",
+    "orang terdahulu; senior."
+  ],
+  "劳动": [
+    "通过体力或脑力付出进行工作。",
+    "kerja; buruh; usaha."
+  ],
+  "匪徒": [
+    "从事抢劫或暴力犯罪的人。",
+    "penyamun; penjenayah."
+  ],
+  "博物馆": [
+    "收藏、研究和展示文物或标本的机构。",
+    "muzium."
+  ],
+  "印章": [
+    "用于盖印的工具或印记。",
+    "meterai; cop."
+  ],
+  "原来": [
+    "表示以前的情况；也用于发现真相时，意为原来如此。",
+    "asal; dahulu; rupanya."
+  ],
+  "厨师": [
+    "以烹饪为职业的人。",
+    "tukang masak; cef."
+  ],
+  "员工": [
+    "在机构或企业工作的人。",
+    "pekerja; kakitangan."
+  ],
+  "响亮": [
+    "声音高而清晰。",
+    "lantang; nyaring."
+  ],
+  "哎哟": [
+    "表示疼痛、惊讶或不满的感叹词。",
+    "aduh; alamak."
+  ],
+  "哦豁": [
+    "表示意外、懊恼或惊讶的感叹词。",
+    "alamak; oh tidak."
+  ],
+  "嗯哼": [
+    "表示同意、回应或确认的声音。",
+    "ya; hmm."
+  ],
+  "嘴馋": [
+    "喜欢吃东西，容易想吃美食。",
+    "suka makan; kuat selera."
+  ],
+  "固定": [
+    "使某物保持在某一位置；也指不变的状态。",
+    "tetap; menetapkan; memasang."
+  ],
+  "土匪": [
+    "在乡村或山区从事抢劫的匪徒。",
+    "penyamun; perompak."
+  ],
+  "地图": [
+    "显示地理位置、地形或路线的图。",
+    "peta."
+  ],
+  "坚硬": [
+    "质地坚固，不容易变形或破损。",
+    "keras; pejal."
+  ]
+}
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
     x=re.sub(r"\bCL\s*:\s*[^;]*","",str(x or ""),flags=re.I)
@@ -153,12 +291,19 @@ def main():
         gloss="; ".join(source for source,_,_ in translated)
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
+        contextual_override=CONTEXT_OVERRIDES.get(word)
+        if contextual_override:
+            z,m=contextual_override
         han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
         output_numbers=set(re.findall(r"\d+",z))
         bad_quality=repeated_words(z) or repeated_words(m)
         if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
-        records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
+        method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms"
+        note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if contextual_override else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
+        provenance={"contentOrigin":"cc_cedict_adapted","translationMethod":method,"sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":note}
+        if contextual_override: provenance["contextualOverride"]=True
+        records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":provenance}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
     OUT.write_text("/* Generated CC-CEDICT-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
     print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"bytes":OUT.stat().st_size}))
