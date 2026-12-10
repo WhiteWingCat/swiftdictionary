@@ -2374,6 +2374,481 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
+  },
+  "craft": {
+    "entryId": "u36.en.dictionary.craft",
+    "headwordMs": "kraf; kemahiran; seni tangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.craft.sense.1",
+        "definitionMs": "Aktiviti menghasilkan sesuatu dengan kemahiran menggunakan tangan; atau kemahiran yang dibina melalui latihan.",
+        "examplesMs": [
+          "Dia mempelajari seni tembikar.",
+          "Kemahiran itu memerlukan kesabaran dan kerja yang teliti."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "theatre": {
+    "entryId": "u36.en.dictionary.theatre",
+    "headwordMs": "teater; panggung",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.theatre.sense.1",
+        "definitionMs": "Bangunan atau tempat untuk mempersembahkan drama, persembahan atau pertunjukan secara langsung.",
+        "examplesMs": [
+          "Kami pergi ke teater untuk menonton muzikal.",
+          "Teater itu penuh pada malam pembukaan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "fiction": {
+    "entryId": "u36.en.dictionary.fiction",
+    "headwordMs": "fiksyen; cerita rekaan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fiction.sense.1",
+        "definitionMs": "Cerita atau penulisan tentang watak dan peristiwa khayalan, bukannya kejadian sebenar.",
+        "examplesMs": [
+          "Dia gemar membaca fiksyen sains.",
+          "Buku itu ialah karya fiksyen sejarah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "folklore": {
+    "entryId": "u36.en.dictionary.folklore",
+    "headwordMs": "cerita rakyat; folklor",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.folklore.sense.1",
+        "definitionMs": "Cerita, kepercayaan dan adat tradisional yang dikongsi oleh sesebuah masyarakat dari semasa ke semasa.",
+        "examplesMs": [
+          "Muzium itu mengadakan pameran tentang cerita rakyat tempatan.",
+          "Kisah itu sebahagian daripada cerita rakyat di rantau tersebut."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "generation": {
+    "entryId": "u36.en.dictionary.generation",
+    "headwordMs": "generasi; keturunan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.generation.sense.1",
+        "definitionMs": "Semua orang yang lahir dan hidup dalam tempoh yang hampir sama; atau jarak masa antara ibu bapa dengan anak-anak mereka.",
+        "examplesMs": [
+          "Generasi muda menggunakan alat digital setiap hari.",
+          "Tradisi itu telah diteruskan selama beberapa generasi."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "identity": {
+    "entryId": "u36.en.dictionary.identity",
+    "headwordMs": "identiti; jati diri",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.identity.sense.1",
+        "definitionMs": "Ciri, kepercayaan atau sifat yang membezakan seseorang atau kumpulan daripada yang lain.",
+        "examplesMs": [
+          "Bahasa boleh menjadi sebahagian penting daripada identiti budaya.",
+          "Organisasi itu melindungi identiti ahli-ahlinya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "myth": {
+    "entryId": "u36.en.dictionary.myth",
+    "headwordMs": "mitos; cerita mitos",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.myth.sense.1",
+        "definitionMs": "Cerita tradisional yang menerangkan kepercayaan atau kejadian alam; atau tanggapan umum yang sebenarnya tidak benar.",
+        "examplesMs": [
+          "Mitos itu menceritakan bagaimana gunung tersebut terbentuk.",
+          "Anggapan bahawa semua gurun panas ialah satu mitos."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "novel": {
+    "entryId": "u36.en.dictionary.novel",
+    "headwordMs": "novel; karya fiksyen",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.novel.sense.1",
+        "definitionMs": "Cerita bertulis yang panjang tentang watak dan peristiwa rekaan.",
+        "examplesMs": [
+          "Dia meminjam sebuah novel dari perpustakaan.",
+          "Novel pertamanya memenangi anugerah sastera."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "painting": {
+    "entryId": "u36.en.dictionary.painting",
+    "headwordMs": "lukisan; seni lukis",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.painting.sense.1",
+        "definitionMs": "Gambar yang dihasilkan menggunakan cat; atau aktiviti menghasilkan gambar dengan cat.",
+        "examplesMs": [
+          "Galeri itu mempamerkan sebuah lukisan yang terkenal.",
+          "Aktiviti melukis membantunya menyampaikan idea dan perasaan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "poem": {
+    "entryId": "u36.en.dictionary.poem",
+    "headwordMs": "puisi; sajak",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.poem.sense.1",
+        "definitionMs": "Karya penulisan yang menggunakan irama, bunyi atau pilihan bahasa yang teliti untuk menyampaikan idea atau perasaan.",
+        "examplesMs": [
+          "Dia menulis sebuah puisi pendek tentang laut.",
+          "Puisi itu menggunakan bahasa yang mudah dan gambaran yang kuat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "poet": {
+    "entryId": "u36.en.dictionary.poet",
+    "headwordMs": "penyair; pujangga",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.poet.sense.1",
+        "definitionMs": "Seseorang yang menulis puisi.",
+        "examplesMs": [
+          "Penyair itu membacakan karyanya kepada para hadirin.",
+          "Dia berharap dapat menjadi penyair suatu hari nanti."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "religion": {
+    "entryId": "u36.en.dictionary.religion",
+    "headwordMs": "agama; kepercayaan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.religion.sense.1",
+        "definitionMs": "Sistem kepercayaan dan amalan yang berkaitan dengan perkara kerohanian atau suci.",
+        "examplesMs": [
+          "Agama telah mempengaruhi seni dalam banyak budaya.",
+          "Kursus itu mengkaji sejarah agama."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "ritual": {
+    "entryId": "u36.en.dictionary.ritual",
+    "headwordMs": "ritual; upacara; amalan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.ritual.sense.1",
+        "definitionMs": "Rangkaian tindakan yang dilakukan mengikut susunan tetap, selalunya sebagai sebahagian daripada tradisi atau majlis.",
+        "examplesMs": [
+          "Majlis itu merangkumi satu upacara tradisional.",
+          "Membaca sebelum tidur ialah rutin malamnya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sculpture": {
+    "entryId": "u36.en.dictionary.sculpture",
+    "headwordMs": "arca; seni arca",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sculpture.sense.1",
+        "definitionMs": "Karya seni yang dihasilkan dengan membentuk bahan seperti batu、kayu、logam atau tanah liat.",
+        "examplesMs": [
+          "Taman itu mempunyai arca logam yang besar.",
+          "Dia mempelajari seni arca di sekolah seni."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "symbol": {
+    "entryId": "u36.en.dictionary.symbol",
+    "headwordMs": "simbol; lambang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.symbol.sense.1",
+        "definitionMs": "Tanda, objek atau imej yang mewakili idea, sifat atau organisasi.",
+        "examplesMs": [
+          "Bentuk hati sering digunakan sebagai simbol kasih sayang.",
+          "Bendera kebangsaan ialah lambang negara."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "tribe": {
+    "entryId": "u36.en.dictionary.tribe",
+    "headwordMs": "suku; puak; kaum",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.tribe.sense.1",
+        "definitionMs": "Kumpulan masyarakat yang mempunyai pertalian keturunan、budaya、bahasa atau tradisi yang sama.",
+        "examplesMs": [
+          "Buku itu menerangkan sejarah suku tempatan.",
+          "Suku itu mengekalkan muzik tradisional mereka."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "war": {
+    "entryId": "u36.en.dictionary.war",
+    "headwordMs": "perang; peperangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.war.sense.1",
+        "definitionMs": "Keadaan konflik bersenjata antara negara atau kumpulan.",
+        "examplesMs": [
+          "Peperangan itu menjejaskan jutaan orang.",
+          "Muzium itu menceritakan sejarah peperangan tersebut."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sunrise": {
+    "entryId": "u36.en.dictionary.sunrise",
+    "headwordMs": "matahari terbit; waktu fajar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sunrise.sense.1",
+        "definitionMs": "Waktu matahari mula kelihatan di atas ufuk pada waktu pagi.",
+        "examplesMs": [
+          "Kami menyaksikan matahari terbit dari pantai.",
+          "Para pendaki mula berjalan sebelum matahari terbit."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sunset": {
+    "entryId": "u36.en.dictionary.sunset",
+    "headwordMs": "matahari terbenam; waktu senja",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sunset.sense.1",
+        "definitionMs": "Waktu matahari menghilang di bawah ufuk pada waktu petang.",
+        "examplesMs": [
+          "Langit bertukar jingga ketika matahari terbenam.",
+          "Kami pulang sebelum matahari terbenam."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "thunder": {
+    "entryId": "u36.en.dictionary.thunder",
+    "headwordMs": "guruh; bunyi guruh",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.thunder.sense.1",
+        "definitionMs": "Bunyi kuat yang kedengaran selepas kilat semasa ribut.",
+        "examplesMs": [
+          "Kami terdengar bunyi guruh pada waktu malam.",
+          "Bunyi guruh itu cukup kuat sehingga tingkap bergegar."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "vegetation": {
+    "entryId": "u36.en.dictionary.vegetation",
+    "headwordMs": "tumbuh-tumbuhan; vegetasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.vegetation.sense.1",
+        "definitionMs": "Tumbuhan yang tumbuh di sesuatu tempat atau persekitaran.",
+        "examplesMs": [
+          "Tumbuh-tumbuhan yang lebat menutupi lereng bukit itu.",
+          "Kawasan itu mempunyai tumbuh-tumbuhan tropika."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "volcano": {
+    "entryId": "u36.en.dictionary.volcano",
+    "headwordMs": "gunung berapi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.volcano.sense.1",
+        "definitionMs": "Gunung atau bukaan pada permukaan Bumi yang mengeluarkan lava、abu dan gas.",
+        "examplesMs": [
+          "Gunung berapi itu meletus selepas beberapa tahun tidak aktif.",
+          "Para saintis memantau gunung berapi itu untuk mengesan tanda-tanda aktiviti."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "water": {
+    "entryId": "u36.en.dictionary.water",
+    "headwordMs": "air; air minuman",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.water.sense.1",
+        "definitionMs": "Cecair jernih yang penting untuk kehidupan dan membentuk sungai、tasik serta lautan.",
+        "examplesMs": [
+          "Tumbuhan memerlukan air untuk tumbuh.",
+          "Sila minum air yang mencukupi sepanjang hari."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "wind": {
+    "entryId": "u36.en.dictionary.wind",
+    "headwordMs": "angin",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.wind.sense.1",
+        "definitionMs": "Udara yang bergerak, khususnya apabila cukup kuat untuk dirasai.",
+        "examplesMs": [
+          "Angin meniup daun-daun melintasi jalan.",
+          "Angin kencang dijangka berlaku di sepanjang pantai."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "winter": {
+    "entryId": "u36.en.dictionary.winter",
+    "headwordMs": "musim sejuk",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.winter.sense.1",
+        "definitionMs": "Musim paling sejuk dalam setahun di banyak kawasan, selepas musim luruh.",
+        "examplesMs": [
+          "Tasik itu sering membeku pada musim sejuk.",
+          "Mereka berpindah ke negara yang lebih panas untuk musim sejuk."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
   }
 });
 })();
