@@ -1,3 +1,18 @@
+## 2026-12-10 — U3.6 Phase 2 implementation checkpoint (LATEST)
+
+- The owner explicitly approved the complete Phase 1 requirements on 2026-12-10 and authorized Phase 2. Phase 1 status is now APPROVED; Phase 2 is in progress.
+- Application work is isolated on `u3.6-phase2-english-dictionary`, based on main `301997e3d8ee9efa7c27f57a975c6e68663d0035`. Checkpoint commit: `74d17beda7285001f3e97b83bed307e0668c0ca1`.
+- Added seven translated English Dictionary tranches / 175 new unique headwords. Current audited total: **1,491 unique English headwords** (810 baseline + 506 legacy expansion + 175 U3.6); 509 remain to reach the 2,000+ target.
+- Every new record has English definition and two examples, Simplified Chinese definition and two example translations, plus Malaysian Standard Malay headword, definition and two example translations. AI-assisted provenance/review-pending metadata is recorded. No human/native-speaker review is claimed.
+- English manifest and runtime support en→en, en→zh and en→ms. Malay overlay remains lazy-loaded; Dictionary examples render selected Chinese/Malay translations below English examples. English→English has no duplicate translation lines.
+- UK/US linked spelling and search alias support has begun for civilization/civilisation and theatre/theater. Full variety selector and whole-catalogue audit remain outstanding.
+- CI passed at checkpoint: legacy dictionary validator, U3.6 validator (1,491 unique; 175/175 zh and 175/175 ms translation records; zero failures), 9 Node tests and 4 English Dictionary Playwright browser tests.
+- The U2.9 legacy validator reports its original 1,316 projected count because it intentionally covers only the old 810+506 source package; the new U3.6 validator separately accounts for the seven U3.6 tranches and 1,491 total. Do not conflate the two reports.
+- Known corrected test/content issues: early tranche Malay definition/example field mapping and CJK/Latin contamination were corrected; browser count assertions were changed from hard-coded 1,316 to wait for and calculate the live count/page total; content-loader script version assertions and cache-busting were advanced to U3.6 p2. An intermediate CI run failed on the stale 3.5 script-version assertion; the validator was corrected and the final checkpoint CI passed.
+- A draft PR #49 was opened to trigger PR regression; Cloudflare automatically generated a temporary Pages branch preview. The PR was closed immediately and is not a Staging acceptance preview. No Production deployment, merge, Staging data operation, Supabase migration or database write occurred. Do not reopen PR/create preview until required later gates.
+- Legacy retained-catalogue example translation completeness, full UK/US preference UI, whole-catalogue regional audit, performance benchmarking and mobile acceptance remain outstanding. Phase 2 is not complete; 509 unique headwords remain to the Dictionary target.
+- Requirements and recovery: [Phase 1 requirements](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md), [Phase 2 development plan/checkpoint](UPDATE-3.6.0-DEVELOPMENT-PLAN.md), [Phase 2 archive](conversation-archive/2026-12-10-u3-6-phase2-dictionary-foundation.md).
+
 ## 2026-12-10 — U3.6 Phase 1 proposal COMPLETE; awaiting owner approval (LATEST)
 
 - Read MDR Section 2 standing rules in full, the U3.6 plan, Phase 0 audit and latest U3.6 scope/target archives before planning.
