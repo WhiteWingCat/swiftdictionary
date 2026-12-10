@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # U3.5 related-word generator: per-gloss translation and duplicate-output quality gates.
-import json, os, re, subprocess, unicodedata
+import json, os, re, subprocess, unicodedata, sys, types
 from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[2]
@@ -338,6 +338,9 @@ def main():
         m=re.match(r"^\S+\s+(\S+)\s+\[([^\]]+)\]\s+/(.*)/$",line)
         if m and re.search(r"[\u3400-\u9fff]",m.group(1)):
             ced.setdefault(m.group(1),[]).append((m.group(2).split(),[clean(x) for x in m.group(3).split("/") if clean(x)]))
+    # This generator batches short glosses directly with CTranslate2; it does not use Argos sentence splitting.
+    os.environ["ARGOS_STANZA_AVAILABLE"]="0"
+    sys.modules.setdefault("stanza",types.ModuleType("stanza"))
     import argostranslate.package as pkg, argostranslate.translate as tr
     pkg.update_package_index()
     for a,b in [("en","zh"),("en","ms")]:
