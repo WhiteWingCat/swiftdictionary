@@ -2,6 +2,9 @@
 
 ## 2026-12-10
 
+- [U3.5 Phase 8 Staging preview and regression checkpoint (2026-12-10)](2026-12-10-u3-5-phase8-staging-preview.md) — records the Cloudflare Pages Staging preview/PR #42, reversible Staging Quiz and EducationTile content activation, all-pair/all-type RPC checks, artifact hygiene, CI pass/in-progress evidence, the legacy Worker build that was not deployed, security warnings and Production boundary.
+- [U3.5 Phase 8 Staging rollback SQL](2026-12-10-u3-5-phase8-staging-rollback.sql) — exact ID-scoped SQL to revert the U3.5 Quiz preview activation and remove the 180 pending EducationTile preview rows without touching older approved revisions.
+
 - [U3.5 Phase 7 regression closeout and deferred privacy/legal readiness (2026-12-10)](2026-12-10-u3-5-phase7-regression-closeout.md) — records exact-candidate 21/21 Chromium regression, axe-core no-critical/serious result, responsive/lazy-loading checks, triage of 20 stale historical-suite failures, owner-directed internal operator/contact placeholders, Phase 7 completion and Phase 8/release boundaries.
 
 ## 2026-12-09
