@@ -23,7 +23,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "在“一___水”中，哪个量词最适合表示一杯水？",
+      "prompt_translation": "Frasa “一___水” memerlukan penjodoh bilangan yang manakah paling sesuai?",
       "explanation_translation": "杯 digunakan untuk minuman; 一杯水 ialah ungkapan yang lazim.",
       "options": [
         {
@@ -66,7 +66,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句正确表示说话者在图书馆学习？",
+      "prompt_translation": "Ayat yang manakah menunjukkan bahawa penutur sedang belajar di perpustakaan?",
       "explanation_translation": "Pola “在 + tempat + kata kerja” menunjukkan lokasi sesuatu tindakan.",
       "options": [
         {
@@ -109,7 +109,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一个词语表示事情到现在还没有发生？",
+      "prompt_translation": "Perkataan yang manakah bermaksud “belum”?",
       "explanation_translation": "还没 bermaksud sesuatu belum berlaku atau selesai sehingga sekarang.",
       "options": [
         {
@@ -152,7 +152,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪个词通常放在原因分句的开头？",
+      "prompt_translation": "Kata hubung yang manakah digunakan untuk memperkenalkan sebab?",
       "explanation_translation": "因为 memperkenalkan sebab dan sering dipadankan dengan 所以 untuk menyatakan hasil.",
       "options": [
         {
@@ -195,7 +195,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句把“窗户”放在动词前，并表达关窗的结果？",
+      "prompt_translation": "Ayat yang manakah menggunakan struktur 把 dengan betul untuk menyatakan bahawa tingkap telah ditutup?",
       "explanation_translation": "Binaan 把 meletakkan objek sebelum kata kerja; 关上 menunjukkan hasil perbuatan menutup.",
       "options": [
         {
@@ -238,7 +238,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句表示说话者有去北京的经历？",
+      "prompt_translation": "Ayat yang manakah menunjukkan bahawa penutur pernah pergi ke Beijing?",
       "explanation_translation": "过 selepas kata kerja lazimnya menandakan pengalaman yang pernah dialami.",
       "options": [
         {
@@ -281,7 +281,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句使用关联结构表示一边听音乐，一边做作业？",
+      "prompt_translation": "Ayat yang manakah menunjukkan dua perbuatan berlaku serentak?",
       "explanation_translation": "一边……一边…… menunjukkan dua tindakan berlaku serentak.",
       "options": [
         {
@@ -324,7 +324,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句最清楚地表达先后顺序？",
+      "prompt_translation": "Ayat yang manakah menunjukkan urutan membasuh tangan dahulu, kemudian makan?",
       "explanation_translation": "先……再…… digunakan untuk menerangkan urutan dua tindakan.",
       "options": [
         {
@@ -367,7 +367,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪个关联结构表示后半句在前半句基础上进一步补充？",
+      "prompt_translation": "Struktur yang manakah digunakan untuk menambah maklumat secara bertahap?",
       "explanation_translation": "不但……而且…… menunjukkan hubungan penambahan; klausa kedua memberikan maklumat lanjutan.",
       "options": [
         {
@@ -410,7 +410,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪一句表示虽然下雨，出发的决定仍然不变？",
+      "prompt_translation": "Ayat yang manakah menyatakan konsesi, iaitu tetap bertolak walaupun hujan?",
       "explanation_translation": "尽管……仍然…… menunjukkan keadaan yang tidak mengubah hasil atau keputusan.",
       "options": [
         {
@@ -453,7 +453,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪个关联结构表示既然某个条件已经成立，就据此得出结果？",
+      "prompt_translation": "Struktur yang manakah menerima sesuatu premis sebelum membuat kesimpulan?",
       "explanation_translation": "既然……就…… menerima sesuatu premis dan membuat kesimpulan daripadanya.",
       "options": [
         {
@@ -496,7 +496,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "哪个结构表示与其选择前者，不如选择后者？",
+      "prompt_translation": "Ungkapan yang manakah menegaskan kecenderungan memilih pilihan kedua daripada dua pilihan?",
       "explanation_translation": "与其……不如…… membandingkan dua pilihan dan mencadangkan pilihan yang kedua.",
       "options": [
         {
@@ -539,7 +539,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：量词“张”常用于纸张等扁平物品。",
+      "prompt_translation": "“张” lazimnya digunakan sebagai penjodoh bilangan untuk benda leper seperti kertas.",
       "explanation_translation": "张 lazim digunakan untuk benda leper seperti kertas dan tiket.",
       "expected_boolean": true
     },
@@ -560,7 +560,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“昨天”表示说话当天的前一天。",
+      "prompt_translation": "“昨天” bermaksud hari selepas esok.",
       "explanation_translation": "昨天 bermaksud semalam, manakala 明天 bermaksud esok.",
       "expected_boolean": false
     },
@@ -581,7 +581,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：在动词前使用“在 + 地点”，可以说明动作发生的位置。",
+      "prompt_translation": "“在” boleh diletakkan sebelum nama tempat untuk menunjukkan lokasi sesuatu perbuatan.",
       "explanation_translation": "Dalam 我在学校学习, 在学校 menunjukkan tempat aktiviti belajar berlaku.",
       "expected_boolean": true
     },
@@ -602,7 +602,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“一杯水”是自然、常见的表达。",
+      "prompt_translation": "“一杯水” ialah gabungan penjodoh bilangan yang semula jadi.",
       "explanation_translation": "杯 digunakan untuk minuman, jadi 一杯水 ialah padanan yang betul.",
       "expected_boolean": true
     },
@@ -623,7 +623,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：动词后面的“过”常用于表示曾经经历过某事。",
+      "prompt_translation": "“过” diletakkan selepas kata kerja untuk menunjukkan pengalaman yang pernah dialami.",
       "explanation_translation": "去过北京 menunjukkan pengalaman pernah melawat Beijing, bukan sekadar satu tindakan lampau tertentu.",
       "expected_boolean": true
     },
@@ -644,7 +644,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“了”在所有语境中都只表示过去时。",
+      "prompt_translation": "“了” hanya menunjukkan masa lampau dalam semua ayat.",
       "explanation_translation": "了 juga boleh menandakan perubahan keadaan atau situasi baharu; ia bukan sekadar penanda kala lampau.",
       "expected_boolean": false
     },
@@ -665,7 +665,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“A比B + 形容词”可以比较A和B的某种性质。",
+      "prompt_translation": "“比” lazim digunakan untuk membandingkan perbezaan sesuatu sifat antara dua objek.",
       "explanation_translation": "A比B高 bermaksud A lebih tinggi daripada B.",
       "expected_boolean": true
     },
@@ -686,7 +686,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“一边……一边……”通常连接同时进行的两个动作。",
+      "prompt_translation": "“一边……一边……” biasanya menunjukkan dua tindakan berlaku serentak.",
       "explanation_translation": "Contohnya, mendengar muzik sambil membuat kerja rumah menunjukkan dua tindakan serentak.",
       "expected_boolean": true
     },
@@ -707,7 +707,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“除非……否则……”常用于说明某个必要条件及其结果。",
+      "prompt_translation": "“除非……否则……” boleh digunakan untuk menyatakan syarat yang perlu dipenuhi.",
       "explanation_translation": "“除非你提前预约，否则可能没有座位” menunjukkan tempahan awal ialah syarat untuk mengelakkan kehabisan tempat.",
       "expected_boolean": true
     },
@@ -728,7 +728,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“不但……而且……”通常表示递进，而不是单纯的因果关系。",
+      "prompt_translation": "“不但……而且……” digunakan untuk menambah maklumat yang lebih lanjut.",
       "explanation_translation": "Klausa kedua menambahkan maklumat lanjutan kepada klausa pertama.",
       "expected_boolean": true
     },
@@ -749,7 +749,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“尽管……但是……”可以连接让步关系的两个分句。",
+      "prompt_translation": "“尽管……但是……” digunakan untuk menyatakan hubungan pertentangan atau konsesi.",
       "explanation_translation": "Klausa pertama menyatakan keadaan yang mencabar; klausa kedua menerangkan perkara yang tetap berlaku.",
       "expected_boolean": true
     },
@@ -770,7 +770,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "判断：“以免”通常表示某件不希望发生的事已经发生。",
+      "prompt_translation": "“以免” lazimnya digunakan untuk menjelaskan tindakan bagi mengelakkan sesuatu yang tidak diingini.",
       "explanation_translation": "以免 memperkenalkan hasil yang ingin dielakkan, bukannya menyatakan hasil itu sudah berlaku.",
       "expected_boolean": false
     },
@@ -791,7 +791,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "请把水倒进这个{{blank}}里。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut dengan perkataan yang sesuai: “请把水倒进这个{{blank}}里。”",
       "explanation_translation": "杯子 ialah bekas untuk mengisi minuman.",
       "accepted_answers": [
         "杯子"
@@ -814,7 +814,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "我每天早上乘{{blank}}去学校。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “我每天早上乘{{blank}}去学校。”",
       "explanation_translation": "乘公共汽车 bermaksud menaiki bas.",
       "accepted_answers": [
         "公共汽车"
@@ -837,7 +837,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "她把书放在桌子{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “她把书放在桌子{{blank}}。”",
       "explanation_translation": "桌子上 bermaksud di atas permukaan meja.",
       "accepted_answers": [
         "上"
@@ -860,7 +860,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "我们星期六去公园{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “我们星期六去公园{{blank}}。”",
       "explanation_translation": "去公园玩 bermaksud pergi ke taman untuk beriadah.",
       "accepted_answers": [
         "玩"
@@ -883,7 +883,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "这份报告需要先检查，再进行{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “这份报告需要先检查，再进行{{blank}}。”",
       "explanation_translation": "修改 bermaksud membuat pembetulan selepas semakan.",
       "accepted_answers": [
         "修改"
@@ -906,7 +906,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "如果没有提前预约，可能需要{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “如果没有提前预约，可能需要{{blank}}。”",
       "explanation_translation": "等待 bermaksud menunggu sesuatu.",
       "accepted_answers": [
         "等待"
@@ -929,7 +929,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "他一边听讲，一边认真做{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “他一边听讲，一边认真做{{blank}}。”",
       "explanation_translation": "做笔记 bermaksud mencatat isi penting.",
       "accepted_answers": [
         "笔记"
@@ -952,7 +952,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "这项决定会对后续工作产生重要{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “这项决定会对后续工作产生重要{{blank}}。”",
       "explanation_translation": "产生影响 bermaksud memberikan kesan terhadap sesuatu.",
       "accepted_answers": [
         "影响"
@@ -975,7 +975,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "研究结论必须建立在充分的实证{{blank}}之上。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “研究结论必须建立在充分的实证{{blank}}之上。”",
       "explanation_translation": "证据 ialah bukti yang menyokong penilaian atau kesimpulan.",
       "accepted_answers": [
         "证据"
@@ -998,7 +998,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "在比较不同方案时，应先明确评价{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “在比较不同方案时，应先明确评价{{blank}}。”",
       "explanation_translation": "标准 bermaksud kriteria yang digunakan untuk membuat penilaian atau perbandingan.",
       "accepted_answers": [
         "标准"
@@ -1021,7 +1021,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "即使存在不确定性，也应清楚说明推论的{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “即使存在不确定性，也应清楚说明推论的{{blank}}。”",
       "explanation_translation": "限制 menerangkan batas sesuatu inferens.",
       "accepted_answers": [
         "限制"
@@ -1044,7 +1044,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "为避免误读，作者需要进一步界定核心{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “为避免误读，作者需要进一步界定核心{{blank}}。”",
       "explanation_translation": "概念 ialah idea asas yang digunakan dalam pemikiran atau perbincangan.",
       "accepted_answers": [
         "概念"
@@ -1067,7 +1067,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "出门前，我会检查手机、钱包和{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “出门前，我会检查手机、钱包和{{blank}}。”",
       "explanation_translation": "Kunci ialah barang yang lazim diperiksa sebelum keluar.",
       "accepted_answers": [
         "钥匙"
@@ -1090,7 +1090,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "天气很热，我们想喝一杯{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “天气很热，我们想喝一杯{{blank}}。”",
       "explanation_translation": "冰水 bermaksud air sejuk yang sesuai diminum ketika cuaca panas.",
       "accepted_answers": [
         "冰水"
@@ -1113,7 +1113,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "图书馆里应该保持{{blank}}，不要大声说话。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “图书馆里应该保持{{blank}}，不要大声说话。”",
       "explanation_translation": "安静 bermaksud sunyi atau tidak bising.",
       "accepted_answers": [
         "安静"
@@ -1136,7 +1136,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "我每天晚上十点左右{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “我每天晚上十点左右{{blank}}。”",
       "explanation_translation": "睡觉 bermaksud tidur.",
       "accepted_answers": [
         "睡觉"
@@ -1159,7 +1159,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "虽然已经很晚了，{{blank}}他仍然继续复习。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “虽然已经很晚了，{{blank}}他仍然继续复习。”",
       "explanation_translation": "但是 memperkenalkan keadaan yang berbeza daripada jangkaan dalam klausa pertama.",
       "accepted_answers": [
         "但是"
@@ -1182,7 +1182,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "她先整理资料，{{blank}}开始写报告。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “她先整理资料，{{blank}}开始写报告。”",
       "explanation_translation": "然后 memperkenalkan tindakan seterusnya dalam urutan.",
       "accepted_answers": [
         "然后"
@@ -1205,7 +1205,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "我不但会说中文，{{blank}}会写汉字。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “我不但会说中文，{{blank}}会写汉字。”",
       "explanation_translation": "而且 dipadankan dengan 不但 untuk menambahkan maklumat.",
       "accepted_answers": [
         "而且"
@@ -1228,7 +1228,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "这道题比上一道{{blank}}，需要更多时间思考。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “这道题比上一道{{blank}}，需要更多时间思考。”",
       "explanation_translation": "复杂 bermaksud rumit atau melibatkan banyak bahagian atau hubungan.",
       "accepted_answers": [
         "复杂"
@@ -1251,7 +1251,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "由于样本规模有限，这项研究的结论仍需进一步{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “由于样本规模有限，这项研究的结论仍需进一步{{blank}}。”",
       "explanation_translation": "验证 bermaksud mengesahkan sesuatu melalui semakan atau bukti.",
       "accepted_answers": [
         "验证"
@@ -1274,7 +1274,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "该论点看似合理，却缺少足够的数据{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “该论点看似合理，却缺少足够的数据{{blank}}。”",
       "explanation_translation": "支持 bermaksud menyokong sesuatu dakwaan dengan alasan atau bukti.",
       "accepted_answers": [
         "支持"
@@ -1297,7 +1297,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "在提出结论之前，研究者必须明确说明论证的{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “在提出结论之前，研究者必须明确说明论证的{{blank}}。”",
       "explanation_translation": "前提 ialah andaian atau syarat yang menjadi asas penaakulan.",
       "accepted_answers": [
         "前提"
@@ -1320,7 +1320,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "与其追求表面上的速度，不如优先确保结果的{{blank}}。",
+      "prompt_translation": "Lengkapkan ayat bahasa Cina berikut: “与其追求表面上的速度，不如优先确保结果的{{blank}}。”",
       "explanation_translation": "准确性 menekankan bahawa hasil sepadan dengan fakta atau piawaian.",
       "accepted_answers": [
         "准确性"
@@ -1343,7 +1343,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Pada peta, arah yang bertentangan dengan sebelah kanan ialah yang mana?",
+      "prompt_translation": "Pada peta, arah manakah yang biasanya bertentangan dengan arah kanan?",
       "explanation_translation": "左边 bermaksud sebelah kiri, iaitu arah yang bertentangan dengan sebelah kanan.",
       "options": [
         {
@@ -1386,7 +1386,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata kerja manakah menghubungkan subjek dengan identiti atau sifat, seperti dalam 我是学生?",
+      "prompt_translation": "Dalam ayat penyata bahasa Cina, kata kerja manakah yang lazimnya menghubungkan subjek dengan identiti atau sifatnya?",
       "explanation_translation": "是 menghubungkan subjek dengan identiti atau frasa nama.",
       "options": [
         {
@@ -1429,7 +1429,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata ganti nama manakah merujuk kepada penutur bersama sekurang-kurangnya seorang yang lain?",
+      "prompt_translation": "Apabila merujuk kepada diri sendiri bersama sekurang-kurangnya seorang yang lain, kata ganti nama diri pertama jamak manakah yang biasanya digunakan?",
       "explanation_translation": "我们 merujuk kepada penutur dan sekurang-kurangnya seorang yang lain.",
       "options": [
         {
@@ -1472,7 +1472,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Apabila seseorang sakit atau cedera, ke manakah mereka biasanya pergi untuk mendapatkan pemeriksaan dan rawatan?",
+      "prompt_translation": "Apabila seseorang jatuh sakit atau cedera, ke manakah mereka biasanya pergi untuk mendapatkan diagnosis dan rawatan?",
       "explanation_translation": "医院 ialah tempat untuk mendapatkan pemeriksaan, diagnosis dan rawatan.",
       "options": [
         {
@@ -1515,7 +1515,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Penjodoh bilangan manakah digunakan secara sopan apabila merujuk kepada seseorang?",
+      "prompt_translation": "Penjodoh bilangan manakah digunakan untuk menyapa seseorang secara sopan?",
       "explanation_translation": "位 ialah penjodoh bilangan yang sopan apabila merujuk kepada orang.",
       "options": [
         {
@@ -1558,7 +1558,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Angka manakah lazim digunakan sebelum penjodoh bilangan untuk menyatakan dua?",
+      "prompt_translation": "Apabila angka “dua” digunakan sebelum penjodoh bilangan, angka manakah yang biasanya digunakan?",
       "explanation_translation": "两 lazim digunakan sebelum penjodoh bilangan, contohnya 两本书.",
       "options": [
         {
@@ -1601,7 +1601,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Apakah nama bagi tempoh selepas tengah hari dan sebelum malam?",
+      "prompt_translation": "Apakah nama bagi tempoh selepas makan tengah hari dan sebelum waktu senja?",
       "explanation_translation": "下午 merujuk kepada tempoh selepas tengah hari dan sebelum malam.",
       "options": [
         {
@@ -1644,7 +1644,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata keterangan manakah menunjukkan sesuatu telah berlaku sebelum masa sekarang?",
+      "prompt_translation": "Kata keterangan manakah yang biasanya digunakan untuk menunjukkan bahawa sesuatu berlaku atau telah selesai sebelum masa sekarang?",
       "explanation_translation": "已经 menunjukkan sesuatu telah berlaku sebelum masa sekarang.",
       "options": [
         {
@@ -1687,7 +1687,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata hubung manakah menambahkan maklumat baharu kepada perkara yang telah dinyatakan?",
+      "prompt_translation": "Kata hubung manakah yang boleh digunakan untuk menambah satu lagi maklumat selepas pernyataan sebelumnya?",
       "explanation_translation": "此外 digunakan untuk menambahkan maklumat, seerti dengan “selain itu”.",
       "options": [
         {
@@ -1730,7 +1730,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Kata keterangan manakah boleh memperkenalkan contoh yang ekstrem atau di luar jangkaan?",
+      "prompt_translation": "Kata keterangan manakah yang boleh memperkenalkan contoh yang ekstrem atau tidak dijangka?",
       "explanation_translation": "甚至 digunakan untuk memperkenalkan contoh atau keadaan yang lebih ekstrem atau di luar jangkaan.",
       "options": [
         {
@@ -1773,7 +1773,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Ayat manakah menggunakan binaan 把 dan menyatakan kerja rumah telah disiapkan sepenuhnya?",
+      "prompt_translation": "Ayat yang manakah menggunakan struktur 把 dengan betul dan menyatakan dengan jelas bahawa kerja rumah telah disiapkan sepenuhnya?",
       "explanation_translation": "Dalam 我把作业写完了, 写完 menunjukkan kerja rumah telah disiapkan.",
       "options": [
         {
@@ -1816,7 +1816,7 @@
         "reviewer_id": null,
         "reviewed_at": null
       },
-      "prompt_translation": "Puisi manakah mengandungi baris 床前明月光，疑是地上霜?",
+      "prompt_translation": "Puisi yang manakah mengandungi baris “床前明月光，疑是地上霜”?",
       "explanation_translation": "Dua baris itu ialah pembukaan puisi 静夜思 karya Li Bai.",
       "options": [
         {
