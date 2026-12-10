@@ -164,3 +164,15 @@ The following are questions for Phase 0 evidence and Phase 1 owner review, not d
 - U3.6 planning is opened on `docs/master-development-record`.
 - Phase 0 is started as a read-only audit; the owner has approved British and American English support and expansion of Daily Learning, Quiz and Games content. No U3.6 application branch or database/hosting operation has been created.
 - Next task: complete the Phase 0 English content/runtime/Production inventory and produce a gap/target recommendation for owner review.
+
+
+## Phase 0 evidence checkpoint — 2026-12-10
+
+- Read-only audit report: [U3.6 Phase 0 English content, runtime and feasibility audit](UPDATE-3.6.0-PHASE-0-AUDIT.md).
+- Current application baseline: `main` `301997e3d8ee9efa7c27f57a975c6e68663d0035`.
+- Reconciled source/Production counts: 1,316 English Dictionary headwords; 20 permanent Lessons (8/6/6); Production Daily Learning catalogue 28 Topics / 25 Applications / 93 Discovery IDs / adaptive Revision; 388 approved English Quiz rows across en→en/ms/zh; 720 approved English EducationTile rows across those three pairs; English Flashcards derive from Dictionary plus 25 curated phrase candidates, with 73 machine-assisted English→Malay support glosses.
+- Key gaps: no explicit UK/US variant metadata or dialect-labelled IPA; en→en and en→ms Quiz banks are fill-blank only; only 17/20 Lessons have Malay support translations; Flashcard Malay translation coverage is limited; Quiz authoring README count is stale (214 vs 229 source/manifest).
+- High-priority Daily Discovery reconciliation: explicit English runtime payload array has 39 records while Production catalogue and schedule constant say 93; `dailyContentFor(...)` helper reference was not resolved in inspected loaded source. Static finding only; browser confirmation remains Not Run.
+- Current-main source sizes and lazy-loading boundaries are recorded in the audit. Exact-main browser/performance measurements remain Not Run; do not substitute historical U3.5 candidate metrics.
+- **Phase 0 remains OPEN.** Continue with Daily Discovery wiring/payload reconciliation, Flashcard mode eligibility, exact-main browser/performance baseline, variant-pair audit and provenance review. Do not set numerical expansion targets or start implementation until the audit is reconciled and Phase 1 receives owner approval.
+- No application code, Staging, Production data, migration, branch or deployment changed.
