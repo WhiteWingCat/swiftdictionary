@@ -571,7 +571,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
   assert.ok(lexicon.audit.sourceCounts?.["fmld-2026-05-17-de1a3c5"] > 0, "FMLD fallback was not exercised");
   assert.equal(Object.values(lexicon.audit.sourceCounts || {}).reduce((sum, count) => sum + count, 0), rows.length, "source counts must account for every generated record");
   const contextualOverrides = {
-    "一套": ["一组相互配套的物品或一系列相关事物。", "一套；一组配套的物品。"],
+    "一套": ["一组相互配套的物品或一系列相关事物。", "satu set; satu kumpulan barangan yang sepadan."],
     "上坡": ["沿着斜坡向上行走或行驶；也指向上的坡道。", "mendaki cerun; jalan yang menaik."],
     "一元": ["数学中指只含一个变量的。", "berpemboleh ubah tunggal; univariat."],
     "主人": ["拥有某物的人；也指接待客人的东道主。", "pemilik; tuan rumah."],
