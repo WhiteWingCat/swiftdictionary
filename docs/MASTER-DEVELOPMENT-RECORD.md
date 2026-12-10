@@ -3648,3 +3648,12 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 - Node tests passed 28/29; the only failure was a malformed Malay fusion `Bukuno kuno` for 旧书. This was caught by the repeated-token quality assertion. No generated file was committed because the gate failed.
 - Generator now normalizes that specific Argos fusion to `Buku kuno`; the assertion remains enabled. Workflow #25 [#48477621503](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48477621503) is in progress on branch head `8383e69014db09e9574bb7d4cbd102f80f45005c`.
 - Phase 8 remains open until the corrected run, generated data inspection, Node/Chromium tests and Pages preview verification pass.
+
+
+## 2026-12-10 — U3.5 Phase 8 latest regression checkpoint
+
+- Corrected the duplicate-token validation to compare exact adjacent tokens, avoiding false positives across legitimate Malay phrases. The generator and Node test now split on whitespace and punctuation before comparing tokens.
+- Latest focused Chromium workflow [#48479005208](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48479005208) passed **17/17 tests** on `f273e658e572aa63b9e951672a55ebde61241286`. This includes immediate first-load cover visibility, translated Common Contexts/Related Words, narrow mobile layout, lazy loading, pinyin-family behavior and translation-language switching.
+- Draft staging PR [#44](https://github.com/WhiteWingCat/swiftdictionary/pull/44) targets only `release/u3.5-phase8-preview`. Cloudflare Pages preview deployment for `f273e65` succeeded at [a3d4b80f.swiftdictionary.pages.dev](https://a3d4b80f.swiftdictionary.pages.dev). The generated lexicon is not yet in this preview; it remains a placeholder pending CI generation.
+- Related Words generation workflow #30 [#48478998554](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48478998554) is currently running its Argos translation generation step. Earlier attempts either failed the 2,000-record floor or caught a Malay token-quality issue; thresholds have not been relaxed.
+- **Phase 8 remains IN PROGRESS** until workflow #30 generates and validates the lexicon, all generated samples are inspected, the full Node suite passes, a final-head Chromium regression passes and a refreshed Pages preview is verified. No `main` merge, Production migration/write/deployment or Production Supabase change has occurred.
