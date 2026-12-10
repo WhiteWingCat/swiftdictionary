@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const containsHan = value => [...String(value || "")].some(char => char.codePointAt(0) >= 0x3400 && char.codePointAt(0) <= 0x9fff);
 
 global.window = {};
 require("../data/languages/english-dictionary.js");
@@ -66,8 +67,8 @@ test("U3.6 English-to-Malay overlay supplies headwords, definitions and both tra
     assert.equal(item.translationStatus?.ms, "machine_assisted_draft");
     assert.doesNotMatch(item.definitionZh, /[A-Za-z]/, item.word + " Chinese definition must not contain untranslated English");
     assert.ok(item.examplesZh.every(value => !/[A-Za-z]/.test(value)), item.word + " Chinese examples");
-    assert.doesNotMatch(item.definitionMs, /[\\u3400-\\u9fff]/, item.word + " Malay definition must not contain Chinese");
-    assert.ok(item.examplesMs.every(value => !/[\\u3400-\\u9fff]/.test(value)), item.word + " Malay examples");
+    assert.equal(containsHan(item.definitionMs), false, item.word + " Malay definition must not contain Chinese");
+    assert.ok(item.examplesMs.every(value => !containsHan(value)), item.word + " Malay examples");
   }
 });
 
