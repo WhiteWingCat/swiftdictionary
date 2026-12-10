@@ -1,0 +1,122 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const failures = [];
+
+function extractJsonLiteral(source, marker, opener) {
+  const markerAt = source.indexOf(marker);
+  if (markerAt < 0) throw new Error("Missing source marker: " + marker);
+  const start = source.indexOf(opener, markerAt);
+  if (start < 0) throw new Error("Missing JSON literal after: " + marker);
+  const closer = opener === "[" ? "]" : "}";
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = start; i < source.length; i += 1) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+    if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i += 1; } continue; }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "/" && next === "/") { lineComment = true; i += 1; continue; }
+    if (ch === "/" && next === "*") { blockComment = true; i += 1; continue; }
+    if (ch === '"' || ch === "'" || ch === "`") { quote = ch; continue; }
+    if (ch === opener) depth += 1;
+    else if (ch === closer) {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(source.slice(start, i + 1));
+    }
+  }
+  throw new Error("Unclosed JSON literal after: " + marker);
+}
+
+const base = extractJsonLiteral(read("data/languages/english-dictionary.js"), "window.SWIFT_ENGLISH_BASE_DICTIONARY =", "[");
+const expansionSource = read("data/english-expansion.js");
+const expansion = extractJsonLiteral(expansionSource, "window.SWIFT_ENGLISH_EXPANSION =", "[");
+const batches = [];
+for (let n = 1; n <= 7; n += 1) {
+  const file = `data/english-expansion-u3-6-batch-0${n}.js`;
+  const batch = extractJsonLiteral(read(file), `window.SWIFT_ENGLISH_U36_BATCH_0${n} =`, "[");
+  batches.push({ file, entries: batch });
+}
+const translationsSource = read("data/languages/english-u3-6-malay-translations.js");
+const translations = extractJsonLiteral(translationsSource, "Object.assign(root.languages.en,", "{");
+const allEntries = [...base, ...expansion, ...batches.flatMap(batch => batch.entries)];
+const newEntries = batches.flatMap(batch => batch.entries);
+const normalizedWords = allEntries.map(entry => String(entry.word || "").normalize("NFKC").toLowerCase().trim());
+const duplicateWords = normalizedWords.filter((word, index) => normalizedWords.indexOf(word) !== index);
+const missing = [];
+
+if (base.length !== 810) failures.push("Unexpected baseline count: " + base.length);
+if (expansion.length !== 506) failures.push("Unexpected legacy expansion count: " + expansion.length);
+if (batches.some(batch => batch.entries.length !== 25)) failures.push("Each of the seven U3.6 tranches must contain 25 entries.");
+if (allEntries.length !== 1491) failures.push("Expected 1,491 total unique English headwords; found " + allEntries.length + ".");
+if (duplicateWords.length) failures.push("Duplicate headwords: " + [...new Set(duplicateWords)].join(", "));
+
+for (const entry of newEntries) {
+  const translation = translations[entry.word];
+  const sense = translation?.senses?.[0];
+  if (!entry.id || !entry.word || !entry.part || !entry.definition || !entry.phonetic || !entry.definitionZh) missing.push(entry.word + ": core fields");
+  if (!Array.isArray(entry.examples) || entry.examples.length !== 2 || !Array.isArray(entry.examplesZh) || entry.examplesZh.length !== 2) missing.push(entry.word + ": English/Chinese examples");
+  if (!entry.categories?.length) missing.push(entry.word + ": category");
+  if (entry.sourceMetadata?.authoringMethod !== "ai-assisted" || entry.sourceMetadata?.reviewStatus !== "draft") missing.push(entry.word + ": content provenance");
+  if (entry.translationMetadata?.zh?.status !== "machine_assisted_draft" || entry.translationMetadata?.ms?.status !== "machine_assisted_draft") missing.push(entry.word + ": translation provenance");
+  if (!translation?.headwordMs || typeof sense?.definitionMs !== "string" || !sense.definitionMs.trim() || !Array.isArray(sense.examplesMs) || sense.examplesMs.length !== 2) missing.push(entry.word + ": Malay headword/definition/examples");
+  if (/[A-Za-z]/.test(String(entry.definitionZh || "")) || (entry.examplesZh || []).some(value => /[A-Za-z]/.test(value))) missing.push(entry.word + ": Chinese text contains untranslated Latin text");
+  const hasHan = value => [...String(value || "")].some(char => {
+    const cp = char.codePointAt(0);
+    return (cp >= 0x3400 && cp <= 0x9fff) || (cp >= 0x3000 && cp <= 0x303f);
+  });
+  if (hasHan(sense?.definitionMs) || (sense?.examplesMs || []).some(hasHan)) missing.push(entry.word + ": Malay text contains CJK characters");
+}
+if (missing.length) failures.push(...missing);
+
+for (const [word, uk, us, alias] of [
+  ["civilization", "civilisation", "civilization", "civilisation"],
+  ["theatre", "theatre", "theater", "theater"]
+]) {
+  const entry = newEntries.find(item => item.word === word);
+  if (!entry || entry.variantPolicy !== "linked-variant" || entry.variants?.uk?.spelling !== uk || entry.variants?.us?.spelling !== us || !entry.searchAliases?.includes(alias)) {
+    failures.push("Incomplete UK/US spelling metadata or alias for " + word);
+  }
+}
+const manifest = JSON.parse(read("content/languages/en/manifest.json"));
+const loader = read("js/core/content-loader.js");
+const app = read("index.html");
+const adapters = read("js/languages/adapters.js");
+if (manifest.contentVersion !== "u3.6.0-phase2-p2" || manifest.packages?.dictionary?.knownHeadwordCount !== 1491) failures.push("English manifest version/count does not match the current package.");
+if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
+for (let n = 1; n <= 7; n += 1) {
+  if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-0${n}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_0${n}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
+}
+if (!loader.includes("english-u3-6-malay-translations.js?v=3.6.0-p2")) failures.push("English Malay overlay is not cache-versioned in the loader.");
+if (!loader.includes('en: "u3.6.0-phase2-p2"')) failures.push("English content loader cache version is stale.");
+if (!adapters.includes("entry?.searchAliases") || !adapters.includes("entry?.variants?.uk?.spelling") || !adapters.includes("entry?.variants?.us?.spelling")) failures.push("English dictionary search does not index linked spelling aliases.");
+if (!app.includes("item.examplesZh?.[exampleIndex]") || !app.includes("item.examplesMs?.[exampleIndex]")) failures.push("Dictionary example translations are not rendered for the selected support language.");
+if (!app.includes("js/core/content-loader.js?v=3.6.0-p2") || !app.includes("js/languages/adapters.js?v=3.6.0-p2") || !app.includes("js/core/dictionary-translation-overlay.js?v=3.6.0-p2")) failures.push("Changed English runtime scripts are not cache-busted.");
+
+const report = {
+  update: "U3.6 Phase 2",
+  baselineCount: base.length,
+  legacyExpansionCount: expansion.length,
+  newTranches: batches.map(batch => ({ file: batch.file, entries: batch.entries.length })),
+  newHeadwords: newEntries.length,
+  projectedUniqueHeadwords: allEntries.length,
+  uniqueHeadwords: new Set(normalizedWords).size,
+  newChineseTranslations: newEntries.length,
+  newMalayTranslations: newEntries.filter(entry => Boolean(translations[entry.word]?.senses?.[0]?.definitionMs) && translations[entry.word].senses[0].examplesMs?.length === 2).length,
+  translationTargets: manifest.translationTargets,
+  variantPairs: ["civilization", "theatre"],
+  failures
+};
+console.log(JSON.stringify(report, null, 2));
+if (failures.length) process.exitCode = 1;
