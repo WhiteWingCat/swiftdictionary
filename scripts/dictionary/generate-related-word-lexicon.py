@@ -144,6 +144,7 @@ def main():
                 numbers_part.issubset(source_numbers(source_gloss)) and
                 not re.search(r"[\u3400-\u9fff]",m_part) and
                 not repeated_words(z_part) and not repeated_words(m_part) and
+                not has_translation_artifact(z_part) and not has_translation_artifact(m_part) and
                 not untranslated_phrase)
             if valid_pair:
                 translated.append((source_gloss,z_part,m_part))
