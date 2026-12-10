@@ -35,7 +35,10 @@ jobs:
           python-version: "3.11"
       - name: Validate generator syntax before installing translation models
         run: python -m py_compile scripts/dictionary/generate-related-word-lexicon.py
-      - run: python -m pip install --prefer-binary --timeout 20 --retries 1 argostranslate==1.9.6
+      - name: Install Argos Translate without optional Stanza/PyTorch dependencies
+        run: python -m pip install --no-deps argostranslate==1.9.6
+      - name: Install only the required offline translation runtime
+        run: python -m pip install --prefer-binary --timeout 20 --retries 1 ctranslate2 sentencepiece==0.2.0 packaging sacremoses==0.0.53
       - name: Download pinned CC-CEDICT snapshot
         run: |
           mkdir -p tmp
