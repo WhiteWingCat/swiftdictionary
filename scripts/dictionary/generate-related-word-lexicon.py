@@ -471,9 +471,7 @@ def main():
         {"sourceId":FMLD_SOURCE,"license":"CC BY-SA 4.0","attribution":"Free Mandarin Learner's Dictionary (FMLD), based on English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT; source tags w/m retained.","commit":FMLD_COMMIT}
     ]
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"supplementalSourceSnapshot":FMLD_SOURCE,"sourceNotices":source_notices,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped,"sourceCounts":source_counts}}
-    OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */
-window.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";
-",encoding="utf-8")
+    OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
     missing_overrides=sorted(set(CONTEXT_OVERRIDES)-set(records))
     print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"missingContextualOverrides":missing_overrides,"bytes":OUT.stat().st_size}))
     if len(records)<2000: raise RuntimeError("Enrichment below 2,000-record acceptance floor; do not publish partial output")
