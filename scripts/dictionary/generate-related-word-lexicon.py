@@ -5,6 +5,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[2]
 CEDICT=Path(os.environ.get("CC_CEDICT_PATH","tmp/cedict.txt"))
+FMLD=Path(os.environ.get("FMLD_PATH","tmp/fmld.en.txt"))
+FMLD_COMMIT="de1a3c543fb35ede7f46e335d12f28572578c2b6"
+FMLD_SOURCE="fmld-2026-05-17-de1a3c5"
 OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
 FILES=[ROOT/"data/languages/chinese-dictionary.js",ROOT/"data/chinese-characters.js",ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
@@ -213,6 +216,75 @@ def tone_mark(token):
             base=base.replace(vowel+mark,char)
     return base
 
+def parse_fmld(path):
+    entries={}
+    current=None
+    current_class=""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("W|"):
+            parts=line.split("|",2)
+            word=parts[2].split(";")[0].strip() if len(parts)>2 else ""
+            current={"sourceTag":parts[1].strip() if len(parts)>1 else "","pinyin":[],"definitions":[]}
+            current_class=""
+            if word: entries[word]=current
+            continue
+        if not current: continue
+        indent=len(line)-len(line.lstrip(" "))
+        stripped=line.strip()
+        if not stripped: continue
+        if indent==1 and stripped.startswith("P|"):
+            parts=stripped.split("|")
+            if len(parts)>2 and parts[2].strip(): current["pinyin"].append(parts[2].strip())
+        elif indent==2 and stripped.startswith("C "):
+            current_class=stripped[2:].strip()
+        elif indent==3 and re.match(r"^D\d+\\|",stripped):
+            parts=stripped.split("|")
+            tag=parts[1] if len(parts)>1 else ""
+            tag_tokens=set(re.findall(r"(?<!\\w)[aA](?!\\w)",tag))
+            if tag_tokens or re.search(r"#(?:obsolete|archaic|dated)",tag,re.I): continue
+            definition="|".join(parts[2:]).strip()
+            if definition: current["definitions"].append((current_class,definition))
+    return entries
+
+def fmld_pinyin_options(entry):
+    options=[]
+    for raw in entry.get("pinyin",[]):
+        for alt in str(raw).split(";"):
+            alt=alt.strip().lower().replace("u:","ü").replace("v","ü")
+            compact=re.sub(r"[\\s\\-']", "", alt)
+            tokens=re.findall(r"[a-züê]+[1-5]",alt)
+            if not tokens or "".join(tokens)!=compact: continue
+            syllables=[]
+            for token in tokens:
+                if token=="r5" and syllables: syllables[-1]+="r"
+                else: syllables.append(tone_mark(token))
+            value=" ".join(syllables)
+            if value and normalize_pinyin(value) not in {normalize_pinyin(x) for x in options}: options.append(value)
+    return options
+
+def select_fmld(entry,hint):
+    if not entry: return None
+    options=fmld_pinyin_options(entry)
+    if not options: return None
+    if hint:
+        target=normalize_pinyin(hint)
+        pinyin=next((x for x in options if normalize_pinyin(x)==target),None)
+        if not pinyin: return None
+    else:
+        if len({normalize_pinyin(x) for x in options})>1: return None
+        pinyin=options[0]
+    definitions=entry.get("definitions",[])
+    non_name=[item for item in definitions if item[0].lower() not in {"name","proper noun","surname"}]
+    if non_name: definitions=non_name
+    meanings=[]
+    for _,definition in definitions:
+        for part in re.split(r"[;；]",definition):
+            value=clean_gloss(part)
+            if value and value.casefold() not in {x.casefold() for x in meanings}: meanings.append(value)
+    meanings=meanings[:4]
+    if not meanings: return None
+    return {"pinyin":pinyin,"meanings":meanings,"sourceTag":entry.get("sourceTag","")}
+
 def main():
     js="const fs=require('fs'),vm=require('vm'),w={SWIFT_CHINESE_WORDS:[]};const files=JSON.parse(process.argv[1]);for(const f of files.slice(0,2))vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:w});const base=w.SWIFT_CHINESE_BASE_DICTIONARY||[];const legacy=w.SWIFT_CHINESE_WORDS;w.SWIFT_CHINESE_WORDS=[];for(const f of files.slice(2))vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:w});process.stdout.write(JSON.stringify({words:[...base,...legacy,...w.SWIFT_CHINESE_WORDS],details:w.SWIFT_CHINESE_DETAIL_U35||{}}));"
     data=json.loads(subprocess.run(["node","-e",js,json.dumps([str(x) for x in FILES])],cwd=ROOT,check=True,capture_output=True,text=True).stdout)
@@ -240,34 +312,12 @@ def main():
         if not p: raise RuntimeError("Missing Argos model "+a+"->"+b)
         pkg.install_from_path(p.download())
     ls={x.code:x for x in tr.get_installed_languages()}; zh=ls["en"].get_translation(ls["zh"]);ms=ls["en"].get_translation(ls["ms"])
-    records={}; skipped=[]; translation_cache={}
-    for word,hint in sorted(terms.items()):
-        choices=ced.get(word)
-        if not choices: skipped.append({"word":word,"reason":"no exact CC-CEDICT match"});continue
-        reading,meanings=choices[0]
-        if not hint:
-            signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
-            if len(signatures)>1:
-                skipped.append({"word":word,"reason":"ambiguous CC-CEDICT readings without contextual pinyin"})
-                continue
-        if hint:
-            target=normalize_pinyin(hint)
-            matched=None
-            for r,g in choices:
-                source="".join(normalize_pinyin(x) for x in r)
-                if target and target==source: matched=(r,g);break
-            if not matched:
-                skipped.append({"word":word,"reason":"legacy pinyin does not match an exact CC-CEDICT reading"})
-                continue
-            reading,meanings=matched
-        pinyin=" ".join(tone_mark(x) for x in reading)
-        cleaned=[clean_gloss(value) for value in meanings]
-        cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
-        def repeated_words(value):
-            tokens=[token.casefold() for token in re.split(r"[\s;；,，、]+",str(value or "")) if token]
-            return any(left==right for left,right in zip(tokens,tokens[1:]))
-        # Cache translations by gloss because many headwords reuse the same meanings.
-        # Retain valid gloss pairs instead of discarding a whole word for one bad gloss.
+    fmld_entries=parse_fmld(FMLD)
+    records={}; skipped=[]; translation_cache={}; source_counts={SOURCE:0,FMLD_SOURCE:0}
+    def repeated_words(value):
+        tokens=[token.casefold() for token in re.split(r"[\s;；,，、]+",str(value or "")) if token]
+        return any(left==right for left,right in zip(tokens,tokens[1:]))
+    def translate_glosses(cleaned):
         translated=[]
         for source_gloss in cleaned:
             cache_key=source_gloss.casefold()
@@ -284,10 +334,48 @@ def main():
                 not repeated_words(z_part) and not repeated_words(m_part) and
                 not has_translation_artifact(z_part) and not has_translation_artifact(m_part) and
                 not untranslated_phrase)
-            if valid_pair:
-                translated.append((source_gloss,z_part,m_part))
+            if valid_pair: translated.append((source_gloss,z_part,m_part))
+        return translated
+    for word,hint in sorted(terms.items()):
+        choices=ced.get(word)
+        source_id=SOURCE
+        source_tag=""
+        pinyin=""
+        cleaned=[]
+        if choices:
+            reading,meanings=choices[0]
+            if not hint:
+                signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
+                if len(signatures)>1: choices=None
+            if choices and hint:
+                target=normalize_pinyin(hint)
+                matched=None
+                for r,g in choices:
+                    source="".join(normalize_pinyin(x) for x in r)
+                    if target and target==source: matched=(r,g);break
+                if not matched: choices=None
+                else: reading,meanings=matched
+            if choices:
+                pinyin=" ".join(tone_mark(x) for x in reading)
+                cleaned=[clean_gloss(value) for value in meanings]
+                cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
+        translated=translate_glosses(cleaned) if cleaned else []
+        # Use FMLD as a second CC BY-SA 4.0 source when CC-CEDICT has no exact
+        # headword, an ambiguous reading, or no translation pair passes quality gates.
         if not translated:
-            skipped.append({"word":word,"reason":"no gloss passed paired translation validation"});continue
+            fallback=select_fmld(fmld_entries.get(word),hint)
+            if fallback:
+                fallback_translated=translate_glosses(fallback["meanings"])
+                if fallback_translated:
+                    pinyin=fallback["pinyin"]
+                    cleaned=fallback["meanings"]
+                    translated=fallback_translated
+                    source_id=FMLD_SOURCE
+                    source_tag=fallback["sourceTag"]
+        if not translated:
+            reason="no exact CC-CEDICT/FMLD match" if not choices else "no gloss passed paired translation validation"
+            skipped.append({"word":word,"reason":reason})
+            continue
         gloss="; ".join(source for source,_,_ in translated)
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
@@ -299,13 +387,28 @@ def main():
         bad_quality=repeated_words(z) or repeated_words(m)
         if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
-        method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms"
-        note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if contextual_override else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
-        provenance={"contentOrigin":"cc_cedict_adapted","translationMethod":method,"sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":note}
+        if source_id==SOURCE:
+            content_origin="cc_cedict_adapted"
+            attribution="CC-CEDICT snapshot 2026-11-20"
+            method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms"
+            note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if contextual_override else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
+        else:
+            content_origin="fmld_wiktionary" if source_tag=="w" else "fmld_mdbg_cedict"
+            attribution="English-Chinese Wiktionary via Kaikki (January 2025), FMLD source tag w" if source_tag=="w" else "MDBG/CEDICT via FMLD, source tag m"
+            method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms from FMLD definitions"
+            note="FMLD CC BY-SA 4.0 definition/pinyin fallback; translations machine-assisted and not independently human-reviewed."
+            if contextual_override: note="FMLD fallback plus contextual override; still not independently human-reviewed."
+        provenance={"contentOrigin":content_origin,"translationMethod":method,"sourceId":source_id,"licence":"CC BY-SA 4.0","sourceAttribution":attribution,"note":note}
+        if source_id==FMLD_SOURCE: provenance["sourceTag"]=source_tag
         if contextual_override: provenance["contextualOverride"]=True
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":provenance}
-    payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
-    OUT.write_text("/* Generated CC-CEDICT-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
+        source_counts[source_id]+=1
+    source_notices=[
+        {"sourceId":SOURCE,"license":"CC BY-SA 4.0","attribution":"CC-CEDICT snapshot 2026-11-20"},
+        {"sourceId":FMLD_SOURCE,"license":"CC BY-SA 4.0","attribution":"Free Mandarin Learner's Dictionary (FMLD), based on English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT; source tags w/m retained.","commit":FMLD_COMMIT}
+    ]
+    payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"supplementalSourceSnapshot":FMLD_SOURCE,"sourceNotices":source_notices,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped,"sourceCounts":source_counts}}
+    OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
     print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"bytes":OUT.stat().st_size}))
     if len(records)<2000: raise RuntimeError("Enrichment below 2,000-record acceptance floor; do not publish partial output")
 if __name__=="__main__":main()
