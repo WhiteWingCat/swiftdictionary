@@ -28,6 +28,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -58,6 +70,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -87,6 +111,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -117,6 +153,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -147,6 +195,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -177,6 +237,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -207,6 +279,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -236,6 +320,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -266,6 +362,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -295,6 +403,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -325,6 +445,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -355,6 +487,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -384,6 +528,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -414,6 +570,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -444,6 +612,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -474,6 +654,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -504,6 +696,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -533,6 +737,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -562,6 +778,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -591,6 +819,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -620,6 +860,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -650,6 +902,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -679,6 +943,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -709,6 +985,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   },
   {
@@ -739,6 +1027,18 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
       "revision": 1,
       "sourceReference": "U3.6 Phase 2 tranche 01",
       "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
     }
   }
 ];
