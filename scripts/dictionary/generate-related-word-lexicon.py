@@ -8,6 +8,25 @@ OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
 FILES=[ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
+def tone_mark(token):
+    token=token.lower().replace("u:","ü").replace("v","ü")
+    match=re.match(r"^(.*?)([1-5])$",token)
+    tone=int(match.group(2)) if match else 5
+    base=match.group(1) if match else token
+    if tone==5: return base
+    index=base.find("a")
+    if index<0: index=base.find("e")
+    if index<0 and "ou" in base: index=base.find("ou")
+    if index<0:
+        vowels=[i for i,ch in enumerate(base) if ch in "aeiouü"]
+        if not vowels: return base
+        index=vowels[-1]
+    base=base[:index]+base[index]+{1:"\u0304",2:"\u0301",3:"\u030c",4:"\u0300"}[tone]+base[index+1:]
+    for vowel,marks in {"a":"āáǎà","e":"ēéěè","i":"īíǐì","o":"ōóǒò","u":"ūúǔù","ü":"ǖǘǚǜ"}.items():
+        for mark,char in zip(("\u0304","\u0301","\u030c","\u0300"),marks):
+            base=base.replace(vowel+mark,char)
+    return base
+
 def main():
     js="const fs=require('fs'),vm=require('vm'),w={SWIFT_CHINESE_WORDS:[]};for(const f of JSON.parse(process.argv[1]))vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:w});process.stdout.write(JSON.stringify({words:w.SWIFT_CHINESE_WORDS,details:w.SWIFT_CHINESE_DETAIL_U35||{}}));"
     data=json.loads(subprocess.run(["node","-e",js,json.dumps([str(x) for x in FILES])],cwd=ROOT,check=True,capture_output=True,text=True).stdout)
@@ -44,7 +63,7 @@ def main():
             target=re.sub(r"[^a-zü]","",hint.lower().replace("u:","ü").replace("v","ü"))
             for r,g in choices:
                 if target and target in "".join(re.sub(r"[^a-zü]","",x.lower().replace("u:","ü").replace("v","ü")) for x in r): reading,meanings=r,g;break
-        pinyin=" ".join(reading)
+        pinyin=" ".join(tone_mark(x) for x in reading)
         gloss="; ".join(meanings[:3])
         z=clean(zh.translate(gloss));m=clean(ms.translate(gloss))
         if not pinyin or not gloss or not z or not m or re.search(r"[\u3400-\u9fff]",m):
