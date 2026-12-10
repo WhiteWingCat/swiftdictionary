@@ -585,6 +585,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     "书本": ["书籍；通常指书或读物。", "buku; bahan bacaan."],
     "乖巧": ["形容人聪明懂事，行为温顺得体。", "bijak, patuh dan berkelakuan baik."]
   };
+  assert.equal(lexicon.records["一套"].pinyin, "yī tào", "contextual pinyin missing for 一套");
   for (const [word, translations] of Object.entries(contextualOverrides)) {
     assert.ok(lexicon.records[word], "contextual record missing for " + word);
     assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
