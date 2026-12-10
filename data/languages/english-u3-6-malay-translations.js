@@ -1414,7 +1414,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.summer.sense.1",
-        "definitionMs": "Musim paling panas dalam setahun，通常接在春季之後。",
+        "definitionMs": "Musim paling panas dalam setahun, yang menyusuli musim bunga.",
         "examplesMs": [
           "Kami biasanya melancong pada musim panas.",
           "Waktu siang lebih panjang pada musim panas."
