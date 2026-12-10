@@ -12,6 +12,8 @@ on:
       - "js/core/content-loader.js"
       - "js/languages/adapters.js"
       - "tests/dictionary-search-index.test.cjs"
+      - "tests/browser/u2-9-0-english-expansion.spec.js"
+      - "playwright.config.js"
       - "js/core/dictionary-translation-overlay.js"
       - "content/languages/en/manifest.json"
       - "index.html"
@@ -41,3 +43,11 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs tests/dictionary-search-index.test.cjs
+      - name: Install Playwright test runner
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run English Dictionary browser regression
+        run: npx playwright test tests/browser/u2-9-0-english-expansion.spec.js
