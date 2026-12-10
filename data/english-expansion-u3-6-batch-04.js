@@ -130,7 +130,7 @@ window.SWIFT_ENGLISH_U36_BATCH_04 = [
     "part": "adjective",
     "phonetic": "/dɑːrk/",
     "definition": "Having little or no light; or having a colour close to black.",
-    "definitionZh": " gelap；深色的",
+    "definitionZh": "黑暗的；深色的",
     "examples": [
       "It gets dark early in winter.",
       "She wore a dark blue jacket."
