@@ -11,6 +11,9 @@ function loadChineseDetail() {
   const window = { SWIFT_CHINESE_WORDS: [] };
   const context = vm.createContext({ window });
   vm.runInContext(read("data/languages/chinese-dictionary.js"), context);
+  vm.runInContext(read("data/chinese-characters.js"), context);
+  window.SWIFT_CHINESE_LEGACY_WORDS = window.SWIFT_CHINESE_WORDS;
+  window.SWIFT_CHINESE_WORDS = [];
   vm.runInContext(read("data/chinese-dictionary-u3-5.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-tranche6.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-tranche7.js"), context);
@@ -548,7 +551,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
 test("legacy Related Words resolver never returns a row without pinyin and all selected-language translations", () => {
   const window = loadChineseDetail();
   const api = window.SwiftChineseDictionaryDetail;
-  const allEntries = [...window.SWIFT_CHINESE_BASE_DICTIONARY, ...window.SWIFT_CHINESE_WORDS];
+  const allEntries = [...window.SWIFT_CHINESE_BASE_DICTIONARY, ...window.SWIFT_CHINESE_LEGACY_WORDS, ...window.SWIFT_CHINESE_WORDS];
   const index = api.buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, allEntries);
   let sourceRows = 0, resolvedRows = 0;
   for (const entry of allEntries) {
