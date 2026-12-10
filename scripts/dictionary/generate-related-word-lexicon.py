@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, os, re, subprocess
+import json, os, re, subprocess, unicodedata
 from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[2]
@@ -8,6 +8,11 @@ OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
 FILES=[ROOT/"data/languages/chinese-dictionary.js",ROOT/"data/chinese-characters.js",ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
+def normalize_pinyin(value):
+    value=str(value or "").lower().replace("u:","ü").replace("v","ü")
+    value=unicodedata.normalize("NFD",value).replace("u\\u0308","ü")
+    return "".join(ch for ch in value if ch in "abcdefghijklmnopqrstuvwxyzü")
+
 def tone_mark(token):
     token=token.lower().replace("u:","ü").replace("v","ü")
     match=re.match(r"^(.*?)([1-5])$",token)
@@ -60,9 +65,15 @@ def main():
         if not choices: skipped.append({"word":word,"reason":"no exact CC-CEDICT match"});continue
         reading,meanings=choices[0]
         if hint:
-            target=re.sub(r"[^a-zü]","",hint.lower().replace("u:","ü").replace("v","ü"))
+            target=normalize_pinyin(hint)
+            matched=None
             for r,g in choices:
-                if target and target in "".join(re.sub(r"[^a-zü]","",x.lower().replace("u:","ü").replace("v","ü")) for x in r): reading,meanings=r,g;break
+                source="".join(normalize_pinyin(x) for x in r)
+                if target and target==source: matched=(r,g);break
+            if not matched:
+                skipped.append({"word":word,"reason":"legacy pinyin does not match an exact CC-CEDICT reading"})
+                continue
+            reading,meanings=matched
         pinyin=" ".join(tone_mark(x) for x in reading)
         gloss="; ".join(meanings[:3])
         z=clean(zh.translate(gloss));m=clean(ms.translate(gloss))
