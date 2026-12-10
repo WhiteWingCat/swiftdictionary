@@ -10,6 +10,8 @@ on:
       - "data/languages/english-dictionary.js"
       - "data/english-expansion.js"
       - "js/core/content-loader.js"
+      - "js/languages/adapters.js"
+      - "tests/dictionary-search-index.test.cjs"
       - "js/core/dictionary-translation-overlay.js"
       - "content/languages/en/manifest.json"
       - "index.html"
