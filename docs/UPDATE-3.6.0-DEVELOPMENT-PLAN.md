@@ -1,7 +1,7 @@
 # U3.6 — English Expansion Development Plan
 
 **Planning opened:** 2026-12-10  
-**Status:** Phase 0 closed for planning; Phase 1 detailed requirements/curriculum/data-contract proposal is the next step and requires owner approval before implementation  
+**Status:** Phase 1 approved on 2026-12-10; Phase 2 English Dictionary foundation and expansion in progress  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
@@ -18,7 +18,7 @@ The owner has approved the sequence:
 
 U3.6's approved purpose is to expand English dictionary content, vocabulary, permanent Lessons, Daily Learning activities, Quiz and Games (including existing Flashcards/Recall and EducationTile experiences where Phase 0 demonstrates a content need), and overall content quality. The English language experience must support both British English and American English.
 
-The high-level direction and inclusion of both English variants plus Daily Learning, Quiz and Games expansion are approved. Detailed content targets, curriculum structure, variant-selection/presentation details, language-pair coverage, exact feature deliverables and phase acceptance criteria are **not yet approved**. Do not infer them from the roadmap or invent volume targets.
+The high-level direction and the detailed Phase 1 requirements, targets, curriculum structure, language-pair coverage, variant-selection recommendation, feature deliverables and phase acceptance criteria were explicitly approved by the owner on 2026-12-10. Follow the approved requirements document; do not change approved targets without a new owner decision.
 
 ## 2. Planning principles and hard constraints
 
@@ -206,7 +206,7 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 **Approval gate:** return the complete Phase 1 proposal to the owner for explicit approval before beginning Phase 2 or making any implementation/content/database change.
 
 
-## Phase 1 proposal — 2026-12-10 (COMPLETE / AWAITING OWNER APPROVAL)
+## Phase 1 proposal — 2026-12-10 (COMPLETE / APPROVED BY OWNER)
 
 - Detailed requirements and content contract: [U3.6 Phase 1 requirements proposal](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md).
 - Operationalises the owner's 2,000+ unique headword, 72 permanent Lesson (24/24/24), 56+ Topic, 50+ Application and 186+ Discovery targets.
@@ -214,4 +214,22 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Requires Chinese and Malay translations for each new dictionary sense and both examples; retained records with missing Malay support are completed. Lesson support covers all lesson/practice fields, not just title/summary.
 - Recommends Quiz floors of 120 approved unique questions per pair and three meaningful types per pair, subject to quality/session viability. Retains EducationTile's existing 240 approved questions per pair as the floor; additions remain evidence-led. Flashcard pools must be measured after distinct-choice filtering; Malay Sentence Recall retains its reviewed-example gate.
 - Adds UK/US spelling/IPA/usage metadata, variant-fair assessment rules, provenance/review-state requirements, lazy-loading/performance safeguards, privacy/licensing checks and measurable acceptance criteria.
-- Phase 1 exit: proposal complete; explicit owner approval is required before Phase 2. No app code/content generation, database or Staging/Production write, migration, preview, hosting change or deployment occurred.
+- Owner explicitly approved the proposal on 2026-12-10; Phase 2 is authorized. The original Phase 1 exit gate is satisfied.
+
+
+## Phase 2 implementation checkpoint — 2026-12-10 (IN PROGRESS)
+
+**Application branch:** `u3.6-phase2-english-dictionary`  
+**Checkpoint commit:** `74d17beda7285001f3e97b83bed307e0668c0ca1`  
+**Application base:** Production `main` `301997e3d8ee9efa7c27f57a975c6e68663d0035`
+
+- Added seven additive U3.6 English Dictionary tranches containing **175 new unique headwords**. The audited catalogue is now **1,491 unique English headwords** (810 baseline + 506 existing expansion + 175 U3.6); **509 additional unique headwords** remain to reach 2,000.
+- Every new headword includes an English definition and two examples, Simplified Chinese definition and two Chinese example translations, plus Malaysian Standard Malay headword/definition and two Malay example translations. AI-assisted provenance and draft/review-pending status are explicit; no independent native-speaker review is claimed.
+- English manifest declares `en`, `zh`, and `ms` translation targets. The English→Malay overlay remains language/feature-scoped and lazy-loaded. Dictionary detail rendering displays the selected Chinese or Malay example translation below the English example; English→English does not render duplicate translation lines.
+- Added British/American linked spelling metadata and searchable aliases for `civilization/civilisation` and `theatre/theater`; the English search adapter indexes aliases and linked variant spellings. The full Both/British/American preference UI and broader whole-catalogue variant audit remain outstanding.
+- Added a full U3.6 batch validator, Node regression coverage and an English Dictionary browser regression workflow. At checkpoint `74d17beda7285001f3e97b83bed307e0668c0ca1`, CI passed: legacy expansion validator, U3.6 validator (1,491 unique; 175/175 Chinese and 175/175 Malay translations; zero validator failures), 9 Node tests and 4 Playwright browser tests.
+- The legacy English catalogue's example-level Chinese/Malay translation audit is not yet complete. The existing Malay definition overlay is present and the runtime coverage test passes for all 1,491 entries, but this does not certify that every legacy example has a translated counterpart. Continue the retained-catalogue translation audit in Phase 2.
+- A draft PR (#49) was briefly opened only to trigger the existing PR regression workflow. GitHub/Cloudflare automatically generated a temporary Pages branch preview; the PR was closed immediately. This was **not** a Staging acceptance preview. No Production deployment or Staging data operation was performed. Do not reopen a PR or request a preview before the Phase 5/7 gates.
+- No Supabase migration, Production/Staging database write, application merge or release occurred. Performance benchmarking and mobile-device acceptance remain Not Run and are scheduled for later integration/performance gates.
+
+**Phase 2 remains in progress.** Continue toward 2,000+ unique headwords and complete the wider retained-catalogue translation, UK/US preference, and quality audits before moving to later phases.
