@@ -3687,3 +3687,8 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 - Current staging HTML source: **429,872 bytes (419.8 KiB)**; inline JS **269,595 bytes (263.3 KiB)**; inline CSS **102,427 bytes (100.0 KiB)**. These are uncompressed source sizes. The 379-byte increase over the earlier HTML baseline is the retained immediate-first-load guard. The Related Words lexicon remains lazy-loaded on first Chinese detail view, not on the initial dictionary grid.
 - No fresh real-user performance sample was taken in this checkpoint; prior synthetic baseline remains 188 ms LCP, 0.0002 CLS and 53 ms maximum long task, and should not be represented as a new field measurement.
 - U3.5 Phase 8 technical gates are **passed on the staging preview**; PR #46 is intentionally not merged pending user review. No `main` merge, Production Supabase change/migration or Production deployment has occurred. Machine-assisted translations and contextual overrides are not independently human-reviewed.
+
+
+### Residual coverage boundary
+
+The final 3,119/3,506 result leaves **387 legacy rows unresolved** (11.0%). The 364 skipped unique terms are mostly absent from the pinned exact-match CC-CEDICT source (208), or fail paired translation/quality validation (153); three additional cases fail exact/ambiguous pinyin validation. The resolver omits these rows rather than displaying missing pinyin/translations or guessing. Reaching 100% requires an additional appropriately licensed Chinese lexical source and/or human-reviewed translations; this is a documented data-coverage limitation, not an incomplete-field row returned by the resolver.
