@@ -29,6 +29,8 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
     assert.ok(item.categories.length > 0);
     assert.equal(item.sourceMetadata?.authoringMethod, "ai-assisted");
     assert.equal(item.sourceMetadata?.reviewStatus, "draft");
+    assert.equal(item.translationMetadata?.zh?.status, "machine_assisted_draft");
+    assert.equal(item.translationMetadata?.ms?.reviewerId, null);
   }
 });
 
