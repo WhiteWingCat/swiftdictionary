@@ -275,7 +275,7 @@ if (!fs.existsSync(runtimePath)) {
 
 const appSource = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const contentLoaderSource = fs.readFileSync(path.join(root, "js", "core", "content-loader.js"), "utf8");
-const contentLoaderScriptMatch = appSource.match(/js\\/core\\/content-loader\\.js\\?v=3\\.5\\.0-p\\d+/);
+const contentLoaderScriptMatch = appSource.match(/js\/core\/content-loader\.js\?v=3\.5\.0-p\d+/);
 const contentLoaderScriptAt = contentLoaderScriptMatch?.index ?? -1;
 const featureLoaderScriptAt = appSource.indexOf('js/core/feature-loader.js?v=3.2.1-p81');
 const baseAssetAt = contentLoaderSource.indexOf('"data/languages/english-dictionary.js?v=3.0.0"');
