@@ -11,9 +11,20 @@ def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
     x=re.sub(r"\bCL\s*:\s*[^;]*","",str(x or ""),flags=re.I)
     x=re.sub(r"\[[^\]]*\]","",x)
+    x=re.sub(r"\b(?:sb|sth)(?:'s)?\b","",x,flags=re.I)
+    x=re.sub(r"\bpr\.\s*","",x,flags=re.I)
+    x=re.sub(r"\((?:Tw|dialect|idiom|colloquial|literary)\)","",x,flags=re.I)
     x=re.sub(r"^\s*\((?:math|pron|med|physics|chem|biol|ling)\.\)\s*","",x,flags=re.I)
     x=re.sub(r"\s+"," ",x)
     return x.strip(" ;")
+
+def source_numbers(gloss):
+    numbers=set(re.findall(r"\d+",gloss))
+    words={"zero":"0","one":"1","two":"2","three":"3","four":"4","five":"5","six":"6","seven":"7","eight":"8","nine":"9","ten":"10","first":"1","second":"2","third":"3","fourth":"4","fifth":"5","sixth":"6","seventh":"7","eighth":"8","ninth":"9","tenth":"10","quarter":"15"}
+    for word,number in words.items():
+        if re.search(r"\b"+word+r"\b",gloss,re.I): numbers.add(number)
+    if re.search(r"\b(noon|midday)\b",gloss,re.I): numbers.add("12")
+    return numbers
 def clean_translation(x):
     parts=[]
     for part in str(x or "").split(";"):
@@ -97,7 +108,8 @@ def main():
         gloss="; ".join(cleaned[:3])
         z=clean_translation(zh.translate(gloss));m=clean_translation(ms.translate(gloss))
         han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
-        if not pinyin or not gloss or not z or han<1 or latin>han or not m or re.search(r"[\u3400-\u9fff]",m):
+        output_numbers=set(re.findall(r"\d+",z))
+        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m):
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
