@@ -144,7 +144,26 @@ CONTEXT_OVERRIDES = {
   "坚硬": [
     "质地坚固，不容易变形或破损。",
     "keras; pejal."
+  ],
+  "一个": [
+    "用于数量表达，表示一个人或一件事物。",
+    "satu; seorang; sebuah."
+  ],
+  "朋友": [
+    "关系亲近、彼此友好的人。",
+    "rakan; sahabat."
+  ],
+  "堆积": [
+    "把许多东西一层层地放在一起。",
+    "menimbun; longgokan."
   ]
+}
+CONTEXT_EN_OVERRIDES = {
+  "一个": "one; a/an; a single person or thing",
+  "朋友": "friend; companion",
+  "书本": "book; books; printed material",
+  "堆积": "to pile up; to heap; accumulation",
+  "乌龟": "tortoise; turtle"
 }
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
@@ -154,6 +173,8 @@ def clean_gloss(x):
     x=re.sub(r"\bpr\.\s*","",x,flags=re.I)
     x=re.sub(r"\((?:Tw|dialect|idiom|colloquial|literary)\)","",x,flags=re.I)
     x=re.sub(r"^\s*\((?:math|pron|med|physics|chem|biol|ling)\.\)\s*","",x,flags=re.I)
+    # Long editorial parentheticals add noise and are translated badly by offline MT.
+    x=re.sub(r"\((?:chiefly|often|usually|mainly|mostly|typically|used|in compounds|in the sense|as a|etc\.).*?\)","",x,flags=re.I)
     x=re.sub(r"\s+"," ",x)
     return x.strip(" ;")
 
@@ -224,6 +245,14 @@ def main():
         for part in re.split(r"[；;]",str(e.get("related") or "")):
             m=re.match(r"^([\u3400-\u9fff]+)\s*(.*)$",part.strip())
             if m and m.group(1) not in known: terms.setdefault(m.group(1),m.group(2).strip())
+    # Reuse complete translations from an exact existing dictionary headword
+    # rather than replacing owner-curated meanings with offline machine output.
+    dictionary_entries={}
+    for entry in data["words"]:
+        word=clean(entry.get("word"))
+        translations={"en":clean(entry.get("definition")),"zh":clean(entry.get("definitionZh")),"ms":clean(entry.get("definitionMs"))}
+        if word and entry.get("phonetic") and all(translations.values()):
+            dictionary_entries.setdefault(word,{"pinyin":entry.get("phonetic"),"translations":translations})
     ced={}
     for line in CEDICT.read_text(encoding="utf-8").splitlines():
         m=re.match(r"^\S+\s+(\S+)\s+\[([^\]]+)\]\s+/(.*)/$",line)
@@ -245,22 +274,32 @@ def main():
         choices=ced.get(word)
         if not choices: skipped.append({"word":word,"reason":"no exact CC-CEDICT match"});continue
         reading,meanings=choices[0]
+        matching_choices=choices
         if not hint:
             signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
             if len(signatures)>1:
                 skipped.append({"word":word,"reason":"ambiguous CC-CEDICT readings without contextual pinyin"})
                 continue
+            selected_signature=next(iter(signatures))
+            matching_choices=[option for option in choices if tuple(normalize_pinyin(x) for x in option[0])==selected_signature]
         if hint:
             target=normalize_pinyin(hint)
-            matched=None
+            matching_choices=[]
             for r,g in choices:
                 source="".join(normalize_pinyin(x) for x in r)
-                if target and target==source: matched=(r,g);break
-            if not matched:
+                if target and target==source: matching_choices.append((r,g))
+            if not matching_choices:
                 skipped.append({"word":word,"reason":"legacy pinyin does not match an exact CC-CEDICT reading"})
                 continue
-            reading,meanings=matched
+        reading=matching_choices[0][0]
+        # Preserve every sense attached to the selected pronunciation instead
+        # of taking only the first CC-CEDICT record for a simplified headword.
+        meanings=list(dict.fromkeys(gloss for _,glosses in matching_choices for gloss in glosses))
         pinyin=" ".join(tone_mark(x) for x in reading)
+        curated=dictionary_entries.get(word)
+        if curated and "".join(normalize_pinyin(x) for x in re.split(r"[ /]+",curated["pinyin"]))=="".join(normalize_pinyin(x) for x in reading):
+            records[word]={"word":word,"pinyin":pinyin,"translations":curated["translations"],"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"swift_dictionary_existing_record","translationMethod":"existing curated dictionary translations","sourceId":SOURCE,"translationSourceId":"swift-dictionary-existing-record","licence":"CC BY-SA 4.0","note":"Pinyin cross-checked against pinned CC-CEDICT; translations reused from an existing owner-approved SwiftDictionary dictionary record."}}
+            continue
         cleaned=[clean_gloss(value) for value in meanings]
         cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
         def repeated_words(value):
@@ -281,6 +320,7 @@ def main():
             valid_pair=bool(z_part and m_part and han_part>0 and latin_part==0 and
                 numbers_part.issubset(source_numbers(source_gloss)) and
                 not re.search(r"[\u3400-\u9fff]",m_part) and
+                not any(unicodedata.category(ch).startswith("S") for ch in z_part+m_part) and
                 not repeated_words(z_part) and not repeated_words(m_part) and
                 not has_translation_artifact(z_part) and not has_translation_artifact(m_part) and
                 not untranslated_phrase)
@@ -292,17 +332,21 @@ def main():
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
         contextual_override=CONTEXT_OVERRIDES.get(word)
+        english_override=CONTEXT_EN_OVERRIDES.get(word)
         if contextual_override:
             z,m=contextual_override
+        if english_override:
+            gloss=english_override
+        override_applied=bool(contextual_override or english_override)
         han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
         output_numbers=set(re.findall(r"\d+",z))
         bad_quality=repeated_words(z) or repeated_words(m)
-        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
+        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or any(unicodedata.category(ch).startswith("S") for ch in z+m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
-        method="contextual override (machine-assisted)" if contextual_override else "Argos offline en-zh/en-ms"
-        note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if contextual_override else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
+        method="contextual override (machine-assisted)" if override_applied else "Argos offline en-zh/en-ms"
+        note="Contextual override applied to disambiguate this headword; still not independently human-reviewed." if override_applied else "Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."
         provenance={"contentOrigin":"cc_cedict_adapted","translationMethod":method,"sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":note}
-        if contextual_override: provenance["contextualOverride"]=True
+        if override_applied: provenance["contextualOverride"]=True
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":provenance}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
     OUT.write_text("/* Generated CC-CEDICT-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
