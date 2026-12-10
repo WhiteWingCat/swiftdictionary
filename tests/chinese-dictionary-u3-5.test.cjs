@@ -551,7 +551,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
     assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
     assert.doesNotMatch(row.translations.zh + row.translations.ms, /[♪♫♬]/u, "translation model artefact in " + row.word);
-    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\\bFiji\\b|DENGAN\\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i, "known translation artefact in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\bFiji\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i, "known translation artefact in " + row.word);
   }
 });
 
