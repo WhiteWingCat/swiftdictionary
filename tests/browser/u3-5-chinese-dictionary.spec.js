@@ -24,6 +24,27 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/**", route => route.abort());
 });
 
+test("initial loading cover appears immediately while the first dictionary package is pending", async ({ page }) => {
+  let releaseAsset;
+  const assetGate = new Promise(resolve => { releaseAsset = resolve; });
+  await page.route("**/data/languages/english-dictionary.js**", async route => {
+    await assetGate;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  try {
+    // The test fixture disables Supabase, so the account overlay exits quickly.
+    // The first-page cover must already be present rather than waiting for the
+    // ordinary 120ms navigation debounce while dictionary data is still pending.
+    await expect(page.locator("#swiftAuthLoading")).toBeHidden({ timeout: 3000 });
+    await expect(page.locator("#swiftPageLoading")).toBeVisible({ timeout: 100 });
+  } finally {
+    releaseAsset();
+  }
+  await expect(page.locator("#swiftPageLoading")).toBeHidden({ timeout: 15000 });
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false");
+});
+
 test("Chinese Dictionary shows translated Common Contexts and Related Words and refreshes on translation change", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("zh");
