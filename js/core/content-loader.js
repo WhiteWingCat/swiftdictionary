@@ -25,6 +25,7 @@
         "data/english-expansion-u3-6-batch-01.js?v=3.6.0-p1",
         "data/english-expansion-u3-6-batch-02.js?v=3.6.0-p1",
         "data/english-expansion-u3-6-batch-03.js?v=3.6.0-p1",
+        "data/english-expansion-u3-6-batch-04.js?v=3.6.0-p1",
         "data/english-baseline-categories.js?v=2.9.0-p3"
       ]),
       zh: Object.freeze([
@@ -144,7 +145,8 @@
         ...(window.SWIFT_ENGLISH_EXPANSION || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_01 || []),
         ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []),
-        ...(window.SWIFT_ENGLISH_U36_BATCH_03 || [])
+        ...(window.SWIFT_ENGLISH_U36_BATCH_03 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_04 || [])
       ];
     }
     if (code === "zh") {
