@@ -1477,7 +1477,20 @@ Lessons and Quiz use one text anchor and size. */
           block.appendChild(text);
           if (Array.isArray(sense.examples) && sense.examples.length) {
             const senseExamples = document.createElement("ul"); senseExamples.className = "sense-examples";
-            sense.examples.forEach(example => { const li = document.createElement("li"); li.appendChild(renderChineseLine(example,pinyinForSenseExample(example,item.word,sense.part))); senseExamples.appendChild(li); });
+            sense.examples.forEach((example, exampleIndex) => {
+              const li = document.createElement("li");
+              li.appendChild(renderChineseLine(example,pinyinForSenseExample(example,item.word,sense.part)));
+              const translated = translationLanguage === "zh" ? sense.examplesZh?.[exampleIndex]
+                : translationLanguage === "ms" ? sense.examplesMs?.[exampleIndex] : "";
+              if (translated && !isMalayCourse() && !isChineseCourse()) {
+                const translation = document.createElement("div");
+                translation.className = "dictionary-example-translation";
+                if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
+                else translation.textContent = translated;
+                li.appendChild(translation);
+              }
+              senseExamples.appendChild(li);
+            });
             block.appendChild(senseExamples);
           }
           if (/[\u3400-\u9fff]/.test(text.textContent)) {
@@ -1506,9 +1519,23 @@ Lessons and Quiz use one text anchor and size. */
       }
       const examples = document.getElementById("modalExamples");
       examples.innerHTML = "";
-      item.examples.forEach(sentence => {
+      item.examples.forEach((sentence, exampleIndex) => {
         const li = document.createElement("li");
-        if (isChineseCourse()) { li.appendChild(renderChineseLine(sentence)); } else { li.textContent = sentence; }
+        if (isChineseCourse()) { li.appendChild(renderChineseLine(sentence)); }
+        else {
+          li.textContent = sentence;
+          const translated = !isMalayCourse() && !isChineseCourse()
+            ? translationLanguage === "zh" ? item.examplesZh?.[exampleIndex]
+              : translationLanguage === "ms" ? item.examplesMs?.[exampleIndex] : ""
+            : "";
+          if (translated) {
+            const translation = document.createElement("div");
+            translation.className = "dictionary-example-translation";
+            if (translationLanguage === "zh") translation.appendChild(renderChineseLine(translated));
+            else translation.textContent = translated;
+            li.appendChild(translation);
+          }
+        }
         examples.appendChild(li);
       });
       const structureSection = document.getElementById("structureSection"), relatedSection = document.getElementById("relatedSection"), tenseSection = document.getElementById("tenseSection");
