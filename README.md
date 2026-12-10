@@ -1,6 +1,6 @@
 # SwiftDictionary — Update 3.5.0 Release Candidate
 
-> **Release status (2026-12-10):** The three U3.5 Production Supabase migrations were applied and verified before the application merge. Production now has 72 active Chinese permanent Lessons and the selected-translation Quiz runtime. The approved Quiz content promotion added 440 new zh→en questions and 585 new zh→ms questions; the existing approved baseline was preserved. PR #42 is ready for merge to `main`; Cloudflare Pages Production deployment and live-site smoke verification follow the merge. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
+> **Current production release (2026-12-10):** SwiftDictionary Update 3.5.0 was squash-merged to `main` as `5f62f10e7d2f10e5211d9cf5128f520c2e0b108f` via [PR #42](https://github.com/WhiteWingCat/swiftdictionary/pull/42). The three Live Supabase migrations were applied and verified before merge; Production has 72 active Chinese permanent Lessons and the selected-translation Quiz runtime. The approved Quiz promotion added 440 new zh→en and 585 new zh→ms questions; the existing approved baseline was preserved. The 180 new EducationTile questions remain pending review and were not promoted. Cloudflare Pages reported a successful Production deployment for the merge commit. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
 
 ## Update 3.5.0 — Chinese Expansion
 
