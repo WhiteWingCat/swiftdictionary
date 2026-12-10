@@ -45,7 +45,11 @@ async function resetChineseGridToFirstPage(page) {
 }
 
 async function expectChineseCharacterInFilteredGrid(page, character) {
+  // Course switching loads the Chinese package asynchronously. The filter
+  // controls can become interactive before the first grid render is ready.
+  await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy", "false");
   await resetChineseGridToFirstPage(page);
+  await expect(page.locator("#pageStatus")).toHaveText(/^Page 1 of \d+$/);
   const words = page.locator("#wordGrid .word-card .word-name");
   const next = page.locator("#nextPage");
   for (let i = 0; i < 100; i++) {
