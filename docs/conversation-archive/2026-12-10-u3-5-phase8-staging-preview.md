@@ -66,14 +66,17 @@ Target project: **SwiftDictionary Indie Staging**, project ref `ivatvkfrtifgfhee
 - English Dictionary QA: [#48458931490](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931490) — passed.
 - Cloudflare Pages build-routing and internal-artifact exclusion: [#48458931460](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931460) — passed.
 - EducationTile Phase 5 content validation, including the Malay support-prompt check: [#48458931435](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931435) — passed.
-- Quiz database foundation job: [#48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590) — database foundation job passed; local authenticated Chromium Quiz runtime job remains in progress at this checkpoint.
+- Quiz database foundation and local authenticated Chromium Quiz runtime: [#48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590) — both jobs passed.
 - Authenticated Staging Quiz integration SQL test: passed.
 - Authenticated Staging EducationTile overview, Q/T/L/B answer and terminal-state RPC smoke tests: passed for all three Chinese language pairs.
 
 ### In progress at checkpoint
 
-- [U3.5 Phase 5 Flashcards and EducationTile browser regression #48458931461](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931461): content validation passed; Games/EducationTile browser step passed and Flashcards/Recall browser step is running.
-- [Quiz database foundation #48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590): database foundation job passed; authenticated Chromium Quiz runtime tests against local Supabase are running.
+- [U3.5 Phase 5 Flashcards and EducationTile browser regression #48458931461](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931461): content validation passed; Games/EducationTile browser step passed; Flashcards/Recall browser step remains in progress.
+
+### Completed after initial checkpoint
+
+- [Quiz database foundation #48458931590](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48458931590): both the database foundation job and authenticated Chromium Quiz runtime tests against local Supabase passed.
 
 ### Historical suite triage
 
