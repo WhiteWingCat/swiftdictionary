@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[2]
 CEDICT=Path(os.environ.get("CC_CEDICT_PATH","tmp/cedict.txt"))
 OUT=ROOT/"data/chinese-dictionary-u3-5-related-lexicon.js"
-FILES=[ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
+FILES=[ROOT/"data/chinese-characters.js",ROOT/"data/chinese-dictionary-u3-5.js"]+[ROOT/f"data/chinese-dictionary-u3-5-tranche{i}.js" for i in range(6,14)]+[ROOT/"data/chinese-dictionary-u3-5-details.js"]
 SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
 def tone_mark(token):
@@ -28,7 +28,7 @@ def tone_mark(token):
     return base
 
 def main():
-    js="const fs=require('fs'),vm=require('vm'),w={SWIFT_CHINESE_WORDS:[]};for(const f of JSON.parse(process.argv[1]))vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:w});process.stdout.write(JSON.stringify({words:w.SWIFT_CHINESE_WORDS,details:w.SWIFT_CHINESE_DETAIL_U35||{}}));"
+    js="const fs=require('fs'),vm=require('vm'),w={SWIFT_CHINESE_WORDS:[]};const files=JSON.parse(process.argv[1]);vm.runInNewContext(fs.readFileSync(files[0],'utf8'),{window:w});const legacy=w.SWIFT_CHINESE_WORDS;w.SWIFT_CHINESE_WORDS=[];for(const f of files.slice(1))vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:w});process.stdout.write(JSON.stringify({words:[...legacy,...w.SWIFT_CHINESE_WORDS],details:w.SWIFT_CHINESE_DETAIL_U35||{}}));"
     data=json.loads(subprocess.run(["node","-e",js,json.dumps([str(x) for x in FILES])],cwd=ROOT,check=True,capture_output=True,text=True).stdout)
     known=set()
     for d in data["details"].values():
