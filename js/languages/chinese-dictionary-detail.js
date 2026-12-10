@@ -318,6 +318,8 @@
     parseReading,
     readingsFor,
     buildPinyinFamilyIndex,
+    buildRelatedWordIndex,
+    parseLegacyRelated,
     render
   });
 })();
