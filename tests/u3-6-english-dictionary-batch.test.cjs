@@ -87,6 +87,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   const loader = fs.readFileSync("js/core/content-loader.js", "utf8");
   const overlay = fs.readFileSync("index.html", "utf8");
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
+  assert.equal(manifest.contentVersion, "u3.6.0-phase2-p2");
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));
