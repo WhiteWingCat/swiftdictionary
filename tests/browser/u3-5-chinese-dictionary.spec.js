@@ -359,7 +359,7 @@ test("all Chinese dictionary examples have complete pinyin coverage", async ({ p
     const examples = entries.flatMap(entry => [
       ...(entry.examples || []),
       ...(entry.senses || []).flatMap(sense => sense.examples || [])
-    ]).filter(sentence => /[\\u3400-\\u9fff]/u.test(sentence));
+    ]).filter(sentence => /\p{Script=Han}/u.test(sentence));
     return {
       total: examples.length,
       missing: examples.filter(sentence => !window.SwiftDictionaryPinyin.forText(sentence)).slice(0, 30)
