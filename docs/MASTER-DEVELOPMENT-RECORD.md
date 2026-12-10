@@ -1,3 +1,11 @@
+## 2026-12-10 — U3.6 owner expansion targets (LATEST)
+
+- Owner target: English Dictionary to at least 2,000 unique headwords total (current baseline 1,316; minimum +684 net-new). Shared British/American headwords should be counted once where possible, with explicit variant metadata rather than duplicate padding.
+- Owner target: English permanent Lessons should aim to match Chinese and Malay at 72 each. Read-only Production catalogue confirms Chinese 72 and Malay 72, each 24 Beginner / 24 Intermediate / 24 Advanced; English currently 20 (8/6/6), implying up to 52 additions.
+- Owner target: Daily Learning should at least double English catalogue counts: Topics 28→56, Applications 25→50 and Discovery 93→186. Explore beyond double only if source/runtime reconciliation, variety and quality support it. Revision remains adaptive.
+- Owner target: Quiz and Games should expand to a sustainable comfortable amount rather than arbitrary quotas, balancing objectives, types, difficulty, translation pairs, answer fairness, review capacity and repetition.
+- These are planning targets only. No content generation, imports, schema changes, Staging, Production writes or deployments were authorized. Phase 0 remains read-only and Phase 1 still requires owner review/approval.
+
 ## 2026-12-10 — U3.6 Phase 0 English baseline audit checkpoint (LATEST)
 
 - Read-only Phase 0 inventory completed across English Dictionary/vocabulary, permanent Lessons, Daily Learning, Quiz, Flashcards/Recall, EducationTile, British/American representation, provenance/licensing and performance architecture. Detailed evidence: [U3.6 Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md).
