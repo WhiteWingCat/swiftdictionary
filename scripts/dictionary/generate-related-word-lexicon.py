@@ -505,14 +505,16 @@ def main():
                     cleaned=fallback["meanings"]
                     source_id=FMLD_SOURCE
                     source_tag=fallback["sourceTag"]
-        if not translated and word in CONTEXT_FMLD_FALLBACKS and contextual_override:
-            # This exact FMLD entry is pinned here because legacy related-word hints
-            # can disagree with its one-word reading; values mirror the licensed source.
+        if not pinyin and word in CONTEXT_FMLD_FALLBACKS and contextual_override:
+            # The CC-CEDICT line for this term has no usable reading; use the exact
+            # licensed FMLD reading/gloss and replace any MT-only translation.
             fallback=CONTEXT_FMLD_FALLBACKS[word]
             pinyin=fallback["pinyin"]
             cleaned=fallback["meanings"]
             source_id=FMLD_SOURCE
             source_tag=fallback["sourceTag"]
+            source_gloss=english_override or "; ".join(cleaned[:4])
+            translated=[(source_gloss,contextual_override[0],contextual_override[1])]
         if not translated and contextual_override and pinyin and cleaned:
             source_gloss=english_override or "; ".join(cleaned[:4])
             translated=[(source_gloss,contextual_override[0],contextual_override[1])]
