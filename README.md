@@ -8,7 +8,7 @@
 - Expanded the Chinese Dictionary to **1,710 unique characters**, including enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.
 - Added a translated Related Words lexicon with **2,116 complete records** (2,115 CC-CEDICT and 1 FMLD source records), each with pinyin and English, Chinese and Malaysian Malay values. The full catalogue resolves **3,119 of 3,506 legacy rows (89.0%)**; 387 unresolved or ambiguous rows remain hidden rather than showing guessed or incomplete metadata.
 - Expanded the permanent Chinese Lessons library to **72 lessons** (24 Beginner, 24 Intermediate, 24 Advanced), with **442 practice questions** and Malaysian Standard Malay support across all 72 lessons.
-- Expanded Chinese Quiz authoring banks to **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72-lesson curriculum. Production bank promotion remains a separate approval/release step; answer keys remain server-side.
+- Prepared expanded Chinese Quiz authoring banks of **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72-lesson curriculum. These banks are not yet imported/promoted in Production; answer keys remain server-side.
 - Expanded the Chinese Flashcards runtime bank to **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. Eligible modes: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
 - Added **180 additive EducationTile draft questions** for Chinese→English, Chinese→Malay and Chinese→Chinese (60 per pair). These remain preview/pending-review content in isolated Staging, not Production-approved content.
 
