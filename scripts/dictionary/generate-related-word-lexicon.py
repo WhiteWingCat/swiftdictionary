@@ -313,7 +313,7 @@ def select_fmld(entry,hint):
         for part in re.split(r"[;；]",definition):
             value=clean_gloss(part)
             if value and value.casefold() not in {x.casefold() for x in meanings}: meanings.append(value)
-    meanings=meanings[:4]
+    meanings=meanings[:2]
     if not meanings: return None
     return {"pinyin":pinyin,"meanings":meanings,"sourceTag":entry.get("sourceTag","")}
 
@@ -373,7 +373,7 @@ def main():
                 not untranslated_phrase)
             if valid_pair: translated.append((source_gloss,z_part,m_part))
         return translated
-    for word,hint in sorted(terms.items()):
+    for index,(word,hint) in enumerate(sorted(terms.items()),1):\n        if index % 100 == 0: print(json.dumps({"processed":index,"total":len(terms),"enriched":len(records),"skipped":len(skipped)}),flush=True)
         choices=ced.get(word)
         source_id=SOURCE
         source_tag=""
@@ -401,10 +401,10 @@ def main():
                 meanings=list(dict.fromkeys(gloss for _,glosses in matching_choices for gloss in glosses))
                 pinyin=" ".join(tone_mark(x) for x in reading)
                 cleaned=[clean_gloss(value) for value in meanings]
-                cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
+                cleaned=list(dict.fromkeys(value for value in cleaned if value))[:2]
         contextual_override=CONTEXT_OVERRIDES.get(word)
         english_override=CONTEXT_EN_OVERRIDES.get(word)
-        translated=translate_glosses(cleaned) if cleaned else []
+        # Curated contextual entries already have reviewed en/zh/ms output; avoid\n        # spending offline MT time on glosses that will be replaced by the override.\n        if contextual_override and pinyin and cleaned:\n            translated=[(english_override or "; ".join(cleaned),contextual_override[0],contextual_override[1])]\n        else:\n            translated=translate_glosses(cleaned) if cleaned else []
         # Use FMLD as a second CC BY-SA 4.0 source when CC-CEDICT has no exact
         # headword, an ambiguous reading, or no translation pair passes quality gates.
         if not translated:
