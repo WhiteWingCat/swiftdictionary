@@ -395,3 +395,10 @@ Clean PR #46 [link](https://github.com/WhiteWingCat/swiftdictionary/pull/46) is 
 
 
 Residual coverage: 387/3,506 legacy rows remain unresolved (11.0%) because their terms are absent from the pinned exact-match CC-CEDICT source or fail paired translation quality checks. The resolver omits them rather than exposing incomplete or guessed content. Full coverage requires another compatible licensed lexicon and/or human review.
+
+
+## Phase 8 final translation-quality correction — pending final gates
+
+Manual sample review of the PR #46 candidate found semantic quality gaps beyond the automated structure/artifact checks. Draft PR #48 (branch `fix/u3.5-related-word-final-quality`) preserves the 34 existing contextual overrides and adds same-reading gloss aggregation, exact existing dictionary-record translation fallback, editorial-parenthetical cleanup, and contextual English/Chinese/Malay corrections for `一个`, `朋友`, `书本`, `堆积`, and `乌龟`. Symbol and formatting artefacts are now rejected/cleaned with explicit regression assertions. PR #47 was closed as a redundant branch; PR #46 remains open until the superset PR #48 completes all gates.
+
+The parent PR #46 candidate baseline: 2,116 records from 2,480 unique terms; 3,119/3,506 legacy rows resolved (89.0%); 364 unique terms skipped; 29/29 Node and 17/17 Chromium tests passed; 34 contextual overrides; 0 music-note/known malformed artefacts. The 387 unresolved legacy rows are omitted rather than guessed. PR #48 generator, fresh Node/browser regression and refreshed Cloudflare Pages preview are pending. Preliminary preview for commit `766890f`: https://2d5c95f9.swiftdictionary.pages.dev; this is not the final regenerated-data preview. No main or Production changes.
