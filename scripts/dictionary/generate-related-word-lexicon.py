@@ -373,7 +373,8 @@ def main():
                 not untranslated_phrase)
             if valid_pair: translated.append((source_gloss,z_part,m_part))
         return translated
-    for index,(word,hint) in enumerate(sorted(terms.items()),1):\n        if index % 100 == 0: print(json.dumps({"processed":index,"total":len(terms),"enriched":len(records),"skipped":len(skipped)}),flush=True)
+    for index,(word,hint) in enumerate(sorted(terms.items()),1):
+        if index % 100 == 0: print(json.dumps({"processed":index,"total":len(terms),"enriched":len(records),"skipped":len(skipped)}),flush=True)
         choices=ced.get(word)
         source_id=SOURCE
         source_tag=""
@@ -404,7 +405,12 @@ def main():
                 cleaned=list(dict.fromkeys(value for value in cleaned if value))[:2]
         contextual_override=CONTEXT_OVERRIDES.get(word)
         english_override=CONTEXT_EN_OVERRIDES.get(word)
-        # Curated contextual entries already have reviewed en/zh/ms output; avoid\n        # spending offline MT time on glosses that will be replaced by the override.\n        if contextual_override and pinyin and cleaned:\n            translated=[(english_override or "; ".join(cleaned),contextual_override[0],contextual_override[1])]\n        else:\n            translated=translate_glosses(cleaned) if cleaned else []
+        # Curated contextual entries already have reviewed en/zh/ms output; avoid
+        # spending offline MT time on glosses that will be replaced by the override.
+        if contextual_override and pinyin and cleaned:
+            translated=[(english_override or "; ".join(cleaned),contextual_override[0],contextual_override[1])]
+        else:
+            translated=translate_glosses(cleaned) if cleaned else []
         # Use FMLD as a second CC BY-SA 4.0 source when CC-CEDICT has no exact
         # headword, an ambiguous reading, or no translation pair passes quality gates.
         if not translated:
@@ -465,7 +471,9 @@ def main():
         {"sourceId":FMLD_SOURCE,"license":"CC BY-SA 4.0","attribution":"Free Mandarin Learner's Dictionary (FMLD), based on English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT; source tags w/m retained.","commit":FMLD_COMMIT}
     ]
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"supplementalSourceSnapshot":FMLD_SOURCE,"sourceNotices":source_notices,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped,"sourceCounts":source_counts}}
-    OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */\nwindow.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
+    OUT.write_text("/* Generated CC-CEDICT and FMLD-derived Related Words lexicon; lazy-loaded. */
+window.SWIFT_CHINESE_RELATED_LEXICON_U35 = "+json.dumps(payload,ensure_ascii=False,separators=(",",":"))+";
+",encoding="utf-8")
     missing_overrides=sorted(set(CONTEXT_OVERRIDES)-set(records))
     print(json.dumps({"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":len(skipped),"missingContextualOverrides":missing_overrides,"bytes":OUT.stat().st_size}))
     if len(records)<2000: raise RuntimeError("Enrichment below 2,000-record acceptance floor; do not publish partial output")
