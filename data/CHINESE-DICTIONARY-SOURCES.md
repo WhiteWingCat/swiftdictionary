@@ -210,3 +210,10 @@ Added two Common Contexts and three Related Words, each translated into English,
 ### Final Dictionary catalogue totals
 
 The complete Chinese Dictionary catalogue now contains **1,710 unique single-character headwords**, comprising the 725-character Phase 0 baseline plus **985 net U3.5 additions**. The final tranche is integrated through the selected-Chinese package loader and covered by focused Node/Chromium regression and CI path/syntax checks. Phase 2 exit-gate verification remains pending until the final focused workflow completes; broader translation-pair refresh, provenance/licensing review, linguistic review, performance and responsive QA remain subsequent U3.5 phases.
+
+
+### U3.5 Phase 8 legacy Related Words enrichment — candidate
+
+The Phase 8 remediation adds a separate, lazy-loaded data/chinese-dictionary-u3-5-related-lexicon.js generated from the pinned CC-CEDICT snapshot above. Exact simplified-headword matches provide source pinyin and adapted English glosses; offline Argos en→zh and en→ms translations provide the Chinese explanation and Malaysian Malay meaning. Each generated record retains the CC-CEDICT source ID, CC BY-SA 4.0 licence, machine-assisted translation method and owner-approved live-review basis. This is not independent native-speaker verification.
+
+The generator includes the full 1,710-character catalogue when auditing legacy Related Words. A legacy item is eligible for display only when a pinyin reading and all three en/zh/ms translations are available. Unmatched terms and pinyin conflicts are recorded in the generated audit and omitted from the display rather than guessed. The lexicon is fetched only after a Chinese character detail panel opens; it is not part of the initial Dictionary shell or search package. The generated inventory and final coverage figures are recorded after the focused CI workflow completes.
