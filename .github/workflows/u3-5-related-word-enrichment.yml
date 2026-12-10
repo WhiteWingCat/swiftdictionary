@@ -1,13 +1,13 @@
 name: U3.5 Related Words enrichment
 on:
   push:
-    branches: [fix/u3.5-related-word-completeness]
+    branches: [fix/u3.5-related-word-completeness, fix/u3.5-related-word-quality]
     paths:
       - "scripts/dictionary/generate-related-word-lexicon.py"
       - "tests/chinese-dictionary-u3-5.test.cjs"
       - ".github/workflows/u3-5-related-word-enrichment.yml"
   pull_request:
-    branches: [main]
+    branches: [main, release/u3.5-phase8-preview]
     paths:
       - "scripts/dictionary/generate-related-word-lexicon.py"
       - "data/chinese-dictionary-u3-5-related-lexicon.js"
