@@ -1,5 +1,7 @@
 # SwiftDictionary conversation archive index
 
+- [U3.6 scope clarification — British and American English plus Daily Learning, Quiz and Games](2026-12-10-u3-6-english-variants-and-activity-scope.md) — records owner approval for both English varieties and content expansion across Daily Learning, Quiz and Games; captures variant-aware design principles and the Phase 0 boundary.
+
 ## 2026-12-10
 
 - [U3.5 closeout and U3.6 English Expansion planning kickoff](2026-12-10-u3-5-closeout-u3-6-english-planning.md) — records U3.5 Production closeout, verified migration/content/deployment sequence, residual follow-ups, preliminary English source inventory and the U3.6 Phase 0 planning boundary.
