@@ -1561,7 +1561,7 @@
     {
       "word": "craft",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-06",
       "categories": [
         "Activities",
         "History & Culture"
@@ -1999,7 +1999,7 @@
     {
       "word": "theatre",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-06",
       "categories": [
         "Places",
         "History & Culture"
@@ -2786,19 +2786,19 @@
       "word": "fiction",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "folklore",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "generation",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "heritage",
@@ -2816,7 +2816,7 @@
       "word": "identity",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "language",
@@ -2846,7 +2846,7 @@
       "word": "myth",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "nation",
@@ -2858,61 +2858,61 @@
       "word": "novel",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "painting",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "poem",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "poet",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "religion",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "ritual",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "sculpture",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "symbol",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "tribe",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "war",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "animal",
@@ -3236,19 +3236,19 @@
       "word": "sunrise",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "sunset",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "thunder",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "tree",
@@ -3266,31 +3266,31 @@
       "word": "vegetation",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "volcano",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "water",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "wind",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "winter",
       "category": "Nature & Environment",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-06"
     },
     {
       "word": "wood",
