@@ -407,3 +407,8 @@ The parent PR #46 candidate baseline: 2,116 records from 2,480 unique terms; 3,1
 ### Consolidation update — 2026-12-10
 
 PR #48 was closed as redundant. Its final sample-quality fixes have been ported into PR #46's newer branch, alongside a supplemental FMLD fallback pinned to the upstream CC BY-SA 4.0 source commit. The enrichment workflow now downloads the FMLD snapshot, validates both CC-CEDICT and FMLD provenance, and requires the fallback to be exercised. Final generation/coverage and fresh browser regression are pending; the prior 89.0% figure is only a baseline and must not be reported as the consolidated result.
+
+
+### Source/workflow hardening checkpoint
+
+The consolidated candidate now downloads CC-CEDICT from pinned raw commit `9f027e342cc57310780f4db0355f54f90d33674d` with blob SHA verification (avoiding API rate limits), and downloads the pinned FMLD CC BY-SA 4.0 file. The generated-data workflow rebases before pushing to avoid non-fast-forward failures. The About dialog now gives visible source/author attribution, links the CC BY-SA 4.0 licence, and states the adapted lexicon is distributed under the same share-alike licence. Final generation and regression remain pending.
