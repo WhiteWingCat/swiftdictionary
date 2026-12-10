@@ -546,6 +546,8 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
     assert.doesNotMatch(row.translations.zh, /[A-Za-z]/);
     assert.doesNotMatch(row.translations.ms, /\p{Script=Han}/u);
+    assert.doesNotMatch(row.translations.zh, /([\p{Script=Han}]{2,})\s+\1/u, "repeated Chinese phrase in " + row.word);
+    assert.doesNotMatch(row.translations.ms, /([\p{L}\p{M}]{2,})\s+\1/iu, "repeated Malay word in " + row.word);
   }
 });
 
@@ -567,6 +569,9 @@ test("legacy Related Words resolver never returns a row without pinyin and all s
     }
   }
   assert.equal(sourceRows, 3506, "legacy Related Words source inventory changed; update the audit intentionally");
-  assert.ok(resolvedRows >= 2000, "resolved legacy Related Words coverage below acceptance floor");
+  const coveragePercent = Number((resolvedRows / sourceRows * 100).toFixed(1));
+  console.log("Related Words full-catalogue coverage:", JSON.stringify({sourceRows,resolvedRows,unresolvedRows:sourceRows-resolvedRows,coveragePercent}));
+  assert.ok(resolvedRows >= 3000, "resolved legacy Related Words coverage below 3,000-row acceptance floor");
+  assert.ok(coveragePercent >= 85, "resolved legacy Related Words coverage below 85%");
   assert.ok(sourceRows >= resolvedRows);
 });
