@@ -204,3 +204,14 @@ Phase 0 is closed for planning. The evidence-based baseline and unresolved verif
 The proposal must operationalize the owner's targets: 2,000+ unique English headwords (minimum +684), aim for 72 permanent English Lessons (24 per level; up to +52), Daily Topics 56+, Applications 50+, Discovery 186+, and quality-led Quiz/Games expansion. British and American English remain first-class variants; shared entries are counted once. Include a source/provenance contract, explicit human/AI review states, translation-pair matrix, answer fairness, repetition limits, content validation, lazy-loading/performance budgets, regression plan and exact acceptance criteria. Preserve the known limitations: only 43 English→Malay reviewed example sentences are currently eligible at source level; runtime pool viability still needs testing; Daily Discovery browser behaviour and exact-main performance remain Not Run; 17/20 English Lessons have Malay support; en→en/en→ms Quiz banks lack question-type diversity; English source records lack per-record provenance metadata.
 
 **Approval gate:** return the complete Phase 1 proposal to the owner for explicit approval before beginning Phase 2 or making any implementation/content/database change.
+
+
+## Phase 1 proposal — 2026-12-10 (COMPLETE / AWAITING OWNER APPROVAL)
+
+- Detailed requirements and content contract: [U3.6 Phase 1 requirements proposal](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md).
+- Operationalises the owner's 2,000+ unique headword, 72 permanent Lesson (24/24/24), 56+ Topic, 50+ Application and 186+ Discovery targets.
+- Defines English → English, English → Simplified Chinese and English → Malaysian Standard Malay support as separate from British/American variety preference. Proposes Both (default), British and American display preference for owner review.
+- Requires Chinese and Malay translations for each new dictionary sense and both examples; retained records with missing Malay support are completed. Lesson support covers all lesson/practice fields, not just title/summary.
+- Recommends Quiz floors of 120 approved unique questions per pair and three meaningful types per pair, subject to quality/session viability. Retains EducationTile's existing 240 approved questions per pair as the floor; additions remain evidence-led. Flashcard pools must be measured after distinct-choice filtering; Malay Sentence Recall retains its reviewed-example gate.
+- Adds UK/US spelling/IPA/usage metadata, variant-fair assessment rules, provenance/review-state requirements, lazy-loading/performance safeguards, privacy/licensing checks and measurable acceptance criteria.
+- Phase 1 exit: proposal complete; explicit owner approval is required before Phase 2. No app code/content generation, database or Staging/Production write, migration, preview, hosting change or deployment occurred.
