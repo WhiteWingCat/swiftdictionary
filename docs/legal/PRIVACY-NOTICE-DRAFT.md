@@ -2,15 +2,17 @@
 
 > **STATUS: INTERNAL DRAFT — NOT FOR PUBLICATION, NOT LEGAL ADVICE, AND NOT AN OWNER-APPROVED NOTICE.**
 >
-> This document is a working draft to identify the information that a future public Privacy Notice may need to disclose. All `[OWNER CONFIRMATION REQUIRED]` and `[LEGAL REVIEW REQUIRED]` items must be resolved before publication. Do not link this file from the website or treat it as an effective privacy notice.
+ > This document is a working draft to identify the information that a future public Privacy Notice may need to disclose. The public operator name and contact email are intentionally reserved for the owner to provide later. All `[OWNER CONFIRMATION REQUIRED]` and `[LEGAL REVIEW REQUIRED]` items must be resolved before publication. Do not link this file from the website or treat it as an effective privacy notice.
+>
+> **2026-12-10 owner direction:** Privacy/legal publication readiness is deferred and must not block U3.5 Phase 7 regression closeout. This placeholder is internal only; it does not authorize publication or imply legal compliance.
 
 **Draft date:** 2026-12-09  
 **Service:** SwiftDictionary (free, owner-operated, global audience)  
-**Proposed operator/contact:** [OWNER CONFIRMATION REQUIRED]
+**Proposed operator/contact:** [PUBLIC OPERATOR NAME — TO BE PROVIDED BY OWNER] / [PUBLIC CONTACT EMAIL — TO BE PROVIDED BY OWNER]
 
 ## 1. Who operates SwiftDictionary
 
-SwiftDictionary is operated by [OWNER'S LEGAL/PUBLIC NAME OR ENTITY — OWNER CONFIRMATION REQUIRED]. The public privacy contact is [PUBLIC CONTACT EMAIL OR OTHER CHANNEL — OWNER CONFIRMATION REQUIRED]. Do not publish until the operator identity and contact channel are confirmed.
+SwiftDictionary is operated by [PUBLIC OPERATOR NAME — TO BE PROVIDED BY OWNER]. The public privacy contact is [PUBLIC CONTACT EMAIL — TO BE PROVIDED BY OWNER]. Do not publish until the operator identity and contact channel are confirmed.
 
 ## 2. Information that may be processed
 
