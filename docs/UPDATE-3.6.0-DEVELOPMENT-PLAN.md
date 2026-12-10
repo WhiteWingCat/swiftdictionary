@@ -1,0 +1,144 @@
+# U3.6 — English Expansion Development Plan
+
+**Planning opened:** 2026-12-10  
+**Status:** Phase 0 — baseline and feasibility audit initiated  
+**Documentation branch:** `docs/master-development-record`  
+**Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
+
+## 1. Owner-approved roadmap position
+
+The owner has approved the sequence:
+
+- U3.5 — Chinese Expansion (**complete and released**)
+- **U3.6 — English Expansion** (current planning focus)
+- U3.7 — Malay Expansion
+- U3.8 — Subscriptions
+- U3.9 — Japanese preparation and performance
+- U4.0 — Japanese Expansion
+
+U3.6's approved high-level purpose is to expand English dictionary content, vocabulary, lessons, learning materials, exercises and overall content quality.
+
+The high-level direction is approved; detailed content targets, curriculum structure, language-pair coverage, exact feature deliverables and phase acceptance criteria are **not yet approved**. Do not infer them from the roadmap or invent volume targets.
+
+## 2. Planning principles and hard constraints
+
+Apply MDR Section 2 in full. In particular:
+
+- Keep dictionary word-grid search free and unlimited; do not place dictionary lookup behind subscription allowances.
+- Preserve Google sign-in, sign-out, account switching, account-isolated saved words, cross-device synchronisation, language preferences, Dictionary search and stroke-order functionality.
+- Treat English as an independently authored learning curriculum. Do not make English the master curriculum for other languages.
+- Verify every course/translation pair, including same-language pairs, and refresh all dependent content immediately when either selector changes.
+- Keep language and feature datasets independently packaged and lazy-loaded. Do not increase the initial `index.html` shell with large English content or feature code.
+- Prefer free/current infrastructure and avoid new recurring paid services without explicit approval. Do not assume paid Supabase branches/backups are available.
+- Use website-built prompts/dropdowns, preserve the established UI language, and verify desktop/mobile and reduced-motion behaviour for changed UI.
+- Include Malaysia-specific and international legal/privacy, age, cross-border processing, consumer/payment (where relevant), copyright and content-licensing risk review. This is not legal certification.
+- No Production database, Auth, hosting or deployment changes without explicit owner approval. Assess whether migrations are required; do not create them speculatively.
+- Use one focused temporary application branch from current `main` per active task. Keep documentation and archives on this docs branch only.
+- Use risk-based regression. Report exact test scope and distinguish Passed, Failed, Blocked, Not Applicable and Not Run.
+
+## 3. Existing English content — preliminary read-only inventory
+
+The following figures are from the current `main` source files inspected on 2026-12-10. They are inventory clues, **not yet a U3.6-approved baseline or release target**.
+
+### Dictionary and vocabulary
+
+- The archived U2.9 English baseline QA report records **810 unique baseline headwords**, no duplicate headwords, and no entries with fewer than two examples.
+- That audit also records 508 entries without an explicit sense array, 302 with explicit senses (657 total explicit senses), 38 missing optional breakdown/related fields, and no category assignments across the baseline at the time of that audit.
+- Seven existing editorial expansion batches contain **506 records** in total (20 + 20 + 21 + 19 + 20 + 177 + 229). The generated runtime file `data/english-expansion.js` is 488,826 source bytes and identifies those batches as its source of truth.
+- The internal candidate inventory records 660 candidates, 185 existing duplicates rejected, 506 authored and 154 still marked candidate as of 2026-11-24.
+- The existing candidate rules require reviewed definitions, part of speech, pronunciation, Simplified Chinese sense translation and examples; reject inflectional variants better represented under a lemma; prefer useful common vocabulary and reject weak entries rather than padding a target.
+- Existing source files include English baseline category data, sense/example correction patches and the seven expansion batch JSON files. Their current integration, editorial status, field completeness, provenance and runtime use must be revalidated against current `main` before U3.6 scope is fixed.
+
+### Lessons and learning content
+
+- `data/english-lessons-expansion.js` is present (22,038 source bytes) and identifies itself as a U2.9 curriculum-led English permanent-lesson expansion.
+- The current number and level distribution of active English permanent Lessons, practice questions, Daily Topics, Applications, Discovery and other learning materials have **not yet been independently reconciled** against the live runtime and Production content catalogue.
+- No current English Quiz, Flashcard or EducationTile content totals are asserted by this preliminary inventory. These require separate source/runtime/Production reconciliation.
+
+### Important interpretation
+
+The 810 baseline and 506 expansion-batch figures come from the U2.9 audit and source inventory. Do not simply add them and announce a current live count. First establish duplicate handling, source-to-runtime mapping, active/approved state, production availability, and whether all expansion records are currently searchable/rendered.
+
+## 4. Phase structure
+
+### Phase 0 — Baseline, gap and feasibility audit (STARTED)
+
+Read-only inspection of current Production `main`, content sources, runtime loaders, tests and (where available) aggregate Production/Staging catalogue metadata.
+
+Audit:
+
+1. English Dictionary headwords, lemmas, parts of speech, senses, IPA/pronunciation conventions, examples, categories, related terms, usage notes, source provenance and duplicate/variant handling.
+2. Current U2.9 expansion batches, candidate backlog, baseline correction patches and generated runtime data; reconcile source, build artifact, actual runtime and searchable counts.
+3. English permanent Lessons by level, curriculum sequence, objectives, explanation/example/practice quality, translation support and progress compatibility.
+4. Daily Learning coverage (Topics, Applications, Discovery and Revision where applicable), assignment persistence and allowances.
+5. English Quiz content by type/difficulty and selected translation language; confirm answer-key privacy, RPC/session behaviour and same-language handling.
+6. Flashcards/Recall mode coverage and eligibility; EducationTile Q/T/L/B/R coverage, difficulty balance, source reuse and no-repeat behaviour.
+7. Translation matrix for English learning with English, Simplified Chinese and Malaysian Malay support, including English–English same-language behaviour. Confirm actual supported pairs rather than assuming availability.
+8. Content source licensing, attribution, provenance and editorial status; distinguish owner-approved AI-assisted live-review content from independently human-reviewed content.
+9. Existing feature/data contracts, lazy-loading boundaries, package sizes, HTML/JS/CSS/data transfer, current test coverage and regression dependencies.
+10. Malaysia PDPA and international privacy/age considerations if U3.6 introduces any new personal-data processing; avoid adding tracking or raw-answer collection without a demonstrated need.
+
+**Phase 0 deliverable:** an evidence-backed inventory, gap register, risk/licensing register, current performance baseline, recommended U3.6 scope options and measurable content targets. Do not start bulk content generation or application implementation before the Phase 0 findings and Phase 1 scope are reviewed.
+
+### Phase 1 — Requirements, curriculum and data contracts
+
+Define the English curriculum and dictionary content contracts from Phase 0 evidence. Set explicit content targets and quality thresholds only after duplicate, demand, source and coverage analysis. Define language-pair support and editorial/review metadata. Preserve compatibility with existing Lessons, Quiz, Flashcards, EducationTile, Daily Learning and Dashboard contracts.
+
+**Exit gate:** owner approval of the detailed scope, content targets, curriculum structure, language matrix, implementation phases and any database/hosting implications.
+
+### Phase 2 — English Dictionary and vocabulary expansion
+
+Implement the approved high-value dictionary/content gaps. Require complete and context-appropriate senses, pronunciation, examples, categories, related vocabulary and source provenance as specified by the approved contract. Maintain free unlimited search, lazy loading, search/index correctness and translation refresh.
+
+### Phase 3 — English Lessons and curriculum expansion
+
+Expand independently authored English learning content against the approved curriculum. Validate level progression, objectives, explanations, examples, practice questions, learner progress, translation refresh and same-language behaviour.
+
+### Phase 4 — Exercises and learning materials
+
+Only implement the exercise/material types explicitly approved after Phase 0/1. Potentially affected existing systems include Quiz, Flashcards/Recall, EducationTile and Daily Learning. Preserve server-side answer privacy, account isolation, session restoration, allowances and existing gameplay/learning contracts. Do not assume every system needs expansion.
+
+### Phase 5 — Automated content, provenance and licensing QA
+
+Validate structure, uniqueness, answer keys, distractors, language correctness, translations, examples, curriculum alignment, source/licence attribution and runtime/source parity. Machine-assisted content must be labelled accurately and must not be described as native-speaker certified. Keep unresolved content hidden or clearly pending rather than guessing.
+
+### Phase 6 — Integration, responsive, accessibility, performance and regression
+
+Use focused/cross-feature regression based on actual changed dependencies. Verify selector refresh across all supported English course/translation pairs, same-language paths, desktop/mobile layout, accessibility, feature loading and account/data isolation. Measure like-for-like cold/warm performance and initial/feature transfer; report synthetic lab limitations.
+
+### Phase 7 — Staging acceptance
+
+Only after implementation and automated/integration/browser verification are complete, prepare an isolated Staging preview with the exact tested code/configuration and reversible data operations. No preview should be used as a substitute for unfinished implementation. Obtain owner review and resolve feedback before release preparation.
+
+### Phase 8 — Release readiness and Production
+
+Reconcile exact-head CI, migrations, content promotion, README and What's New. Apply any required Live Supabase migration only after explicit owner approval and verify it **before** merging dependent application code to `main`. Obtain explicit release approval, merge and verify Cloudflare Pages Production deployment. Keep MDR, plans and archives off `main`.
+
+## 5. Initial open decisions (not assumed)
+
+The following are questions for Phase 0 evidence and Phase 1 owner review, not decisions already made:
+
+- What should be the primary English variety and pronunciation convention (for example, British, American or a clearly labelled mixed/variant approach)?
+- Which current dictionary gaps matter most: everyday coverage, multi-sense depth, collocations/phrases, phrasal verbs, academic/work vocabulary, pronunciation or contextual usage?
+- What are the desired net-new dictionary and vocabulary targets after deduplication and candidate backlog review?
+- How should the English curriculum be structured by level and topic, and how many permanent lessons are justified?
+- Which English Daily Learning types and content gaps should be addressed?
+- Which Quiz, Flashcard/Recall and EducationTile types genuinely need new English content, and what per-pair/per-difficulty balance is useful?
+- What English-to-Chinese and English-to-Malay support coverage is required, and which same-language behaviours should apply?
+- Which existing U2.9 content can be retained after QA, corrected, enriched or retired rather than duplicated?
+
+## 6. Explicit non-goals and authorization boundaries
+
+- This plan does not authorize application code changes, content imports, database writes, schema/RLS/RPC/Auth changes, migrations, Staging preview, main merge or Production deployment.
+- No subscription gating or paid feature work is included in U3.6 by implication; U3.8 remains a separate roadmap item.
+- No Japanese or Korean learning-course launch is included; Japanese preparation is later U3.9/U4.0 work.
+- No new tracking, analytics collection or personal-data fields are approved by this plan.
+- No fixed dictionary/lesson/question volume is approved yet.
+- Do not expand the scope to a general UI redesign. Keep any necessary UI changes focused on approved English learning/content workflows.
+
+## 7. Current recovery point
+
+- U3.5 is complete and released to Production as recorded in the MDR.
+- U3.6 planning is opened on `docs/master-development-record`.
+- Phase 0 is started as a read-only audit; no U3.6 application branch or database/hosting operation has been created.
+- Next task: complete the Phase 0 English content/runtime/Production inventory and produce a gap/target recommendation for owner review.
