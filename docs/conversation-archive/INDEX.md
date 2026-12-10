@@ -1,3 +1,4 @@
+- [U3.6 Phase 0 English baseline audit checkpoint](2026-12-10-u3-6-phase-0-baseline-audit.md) — records the read-only current-main and Production inventory for English Dictionary, Lessons, Daily Learning, Quiz, Flashcards and EducationTile; British/American representation gaps; Daily Discovery discrepancy; source-size/lazy-loading findings; and remaining Phase 0 verification gates.
 # SwiftDictionary conversation archive index
 
 - [U3.6 scope clarification — British and American English plus Daily Learning, Quiz and Games](2026-12-10-u3-6-english-variants-and-activity-scope.md) — records owner approval for both English varieties and content expansion across Daily Learning, Quiz and Games; captures variant-aware design principles and the Phase 0 boundary.
