@@ -38,11 +38,19 @@ def normalize_malay_translation(value):
     return re.sub(r"\bBukuno\b","Buku",value,flags=re.I)
 
 def clean_translation(x):
+    # Argos sometimes emits music-note tokens around untranslated source phrases.
+    # Remove the marker before validation so the unchanged-phrase gate can reject
+    # the untranslated gloss instead of allowing the artefact into live content.
+    x=re.sub(r"[♪♫♬]+", "", str(x or ""))
     parts=[]
-    for part in str(x or "").split(";"):
+    for part in x.split(";"):
         part=clean(part)
         if part and part.casefold() not in {v.casefold() for v in parts}: parts.append(part)
     return "; ".join(parts)
+
+def has_translation_artifact(value):
+    text=str(value or "")
+    return bool(re.search(r"\\b(?:Fiji|DENGAN)\\b|DENGAN\\s*=|BAHASA[- ]atas|bergerake|mengangkatangan", text, re.I))
 def normalize_pinyin(value):
     value=str(value or "").lower().replace("u:","ü").replace("v","ü")
     value=unicodedata.normalize("NFD",value).replace("ü","ü")
