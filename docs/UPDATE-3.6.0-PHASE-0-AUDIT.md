@@ -60,9 +60,7 @@ Read-only Production `private.learning_content_catalog` counts:
 | Daily Discovery | 93 | Catalogue IDs only; not proof of 93 complete runtime payloads |
 | Daily Revision | Adaptive | No fixed content catalogue; selected from learner activity/revision evidence |
 
-The 28 Topic and 25 Application IDs reconcile with the English arrays in `daily-learning.js`. However, the English `dailyDiscoveryVocabulary` array currently contains **39 explicit word payload records**, while the same file declares `DAILY_DISCOVERY_SCHEDULE_POOL_SIZE = 93` and the Production catalogue lists 93 Discovery IDs. The database catalogue is an ID/topic allowlist and stores no answer-level content, so its 93 rows cannot independently prove that 93 complete payloads exist.
-
-The Daily Learning module's pool helpers call `dailyContentFor(...)`; no definition was found in the module or the inspected shell, feature-loader, content-loader, content-package or language helper files. The module also contains a legacy Discovery backlog array that is not referenced elsewhere in the file. This is a **static runtime-wiring/content-reconciliation risk**, not yet a browser-confirmed defect. A focused exact-head browser test and source-to-catalogue reconciliation are required before relying on the 93 count.
+The 28 Topic and 25 Application IDs reconcile with the English arrays in `daily-learning.js`. The active English `dailyDiscoveryVocabulary` is assembled from **12 core object records + 81 additional-word tuples = 93 complete runtime payload records**. The `dailyContentFor(language)` helper is defined in `daily-learning.js` and resolves the language package/feature payload. The read-only Production catalogue contains 93 English Discovery IDs matching the source sequence. The earlier 39-record estimate and missing-helper finding were a static audit parsing/search error and are withdrawn. Browser-level execution and content-quality/repetition checks remain Not Run. A separate legacy backlog is unused and contains external source references; it is not part of the active 93-item payload.
 
 ### 2.4 Quiz
 
