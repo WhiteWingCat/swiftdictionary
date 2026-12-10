@@ -582,9 +582,11 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     "一个": ["用于数量表达，表示一个人或一件事物。", "satu; seorang; sebuah."],
     "朋友": ["关系亲近、彼此友好的人。", "rakan; sahabat."],
     "堆积": ["把许多东西一层层地放在一起。", "menimbun; longgokan."],
-    "书本": ["书籍；通常指书或读物。", "buku; bahan bacaan."]
+    "书本": ["书籍；通常指书或读物。", "buku; bahan bacaan."],
+    "乖巧": ["形容人聪明懂事，行为温顺得体。", "bijak, patuh dan berkelakuan baik."]
   };
   for (const [word, translations] of Object.entries(contextualOverrides)) {
+    assert.ok(lexicon.records[word], "contextual record missing for " + word);
     assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
     assert.equal(lexicon.records[word].provenance.contextualOverride, true, "override provenance missing for " + word);
   }
@@ -593,9 +595,11 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     "朋友": "friend; companion",
     "书本": "book; books; printed material",
     "堆积": "to pile up; to heap; accumulation",
-    "乌龟": "tortoise; turtle"
+    "乌龟": "tortoise; turtle",
+    "乖巧": "clever; well-behaved; obedient; endearing"
   };
   for (const [word, meaning] of Object.entries(englishOverrides)) {
+    assert.ok(lexicon.records[word], "English override record missing for " + word);
     assert.equal(lexicon.records[word].translations.en, meaning, "English sense override missing for " + word);
   }
 });
