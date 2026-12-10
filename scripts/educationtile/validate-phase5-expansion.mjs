@@ -41,6 +41,10 @@ for(const [i,q] of questions.entries()){
  }else{
   add(typeof q.prompt_translation==="string"&&q.prompt_translation.trim().length>0,at+" needs prompt_translation");
   add(typeof q.explanation_translation==="string"&&q.explanation_translation.trim().length>0,at+" needs explanation_translation");
+  if(pack.translation_language_code==="ms"){
+   const malayMarker=/\\b(?:yang|ialah|apakah|manakah|untuk|dalam|pada|sebelum|selepas|walaupun|kerana|boleh|biasanya|menunjukkan|digunakan|dengan|perlu|lengkapkan|ayat|kata|hubung|apabila|daripada|lebih|sebagai|pernyataan|frasa|memerlukan|penjodoh|bilangan|perkataan|bahawa|sedang|penutur|struktur|mereka|seseorang|tempoh|waktu|senja|masa|menyatakan|tindakan|tidak|bertentangan|dahulu|kemudian|sakit|cedera|rawatan|identiti|sifat|pertama|jamak|pilihan|kedua|bertolak|perbuatan|serentak|perpustakaan|kertas|leper|esok|menerangkan|maklumat|contoh|puisi|baris|mengandungi|sopan|menambah|menjelaskan|mengelakkan|sekolah|taman|laporan|keputusan|kajian|berasaskan|empirikal|mencukupi|penilaian|ketidakpastian|inferens|penulis|mentakrifkan|konsep|utama|dompet|cuaca|panas|minum|gelas|suasana|kuat|setiap|malam|lewat|mengulang|menyusun|bahan|mula|menulis|bertutur|data|hujah|munasabah|mempunyai|penyelidik|mesti|kelajuan|hasil|peta|arah|kanan|kiri|bahasa|cina|kerja|subjek|menghubungkan|merujuk|diri|bersama|sekurang|seorang|pergi|mendapatkan|angka|tengah|petang|berlaku|selesai|sebelumnya|ekstrem|dijangka|rumah|disiapkan|sepenuhnya)\\b/i;
+   add(malayMarker.test(q.prompt_translation),at+" support-language prompt must contain Malaysian Malay text");
+  }
  }
  if(q.source_kind==="educationtile_original"){
   sources.educationtile_original++;
