@@ -3,17 +3,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.sort",
     "word": "sort",
-    "part": "verb / noun",
+    "part": "verb",
     "phonetic": "/sɔːrt/",
-    "definition": "To arrange things in groups or order; or a type of something.",
-    "definitionZh": "分类；整理；种类",
+    "definition": "To arrange things in groups or in a particular order.",
+    "definitionZh": "分类；整理",
     "examples": [
       "Please sort the forms by date.",
-      "What sort of music do you enjoy?"
+      "Sort the files into folders before sharing them."
     ],
     "examplesZh": [
       "请按日期整理这些表格。",
-      "你喜欢哪种音乐？"
+      "分享文件前，请先把文件分类放入文件夹。"
     ],
     "tip": "Use “sort something by” for a method and “sort of” for a type.",
     "course": "en",
@@ -45,17 +45,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.stage",
     "word": "stage",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/steɪdʒ/",
-    "definition": "A point in a process or development; or to organise and present an event.",
-    "definitionZh": "阶段；舞台；举办",
+    "definition": "A particular point or period in a process or development.",
+    "definitionZh": "阶段；时期",
     "examples": [
       "The project is still at an early stage.",
-      "The school will stage a concert next month."
+      "The final stage of the journey was difficult."
     ],
     "examplesZh": [
       "这个项目仍处于早期阶段。",
-      "学校将在下个月举办一场音乐会。"
+      "旅程的最后阶段很艰难。"
     ],
     "tip": "Common patterns: at this stage, stage a performance, and on stage.",
     "course": "en",
@@ -87,17 +87,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.state",
     "word": "state",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/steɪt/",
-    "definition": "A condition or situation; a region within a country; or to express something formally.",
-    "definitionZh": "状态；州；陈述",
+    "definition": "A condition or situation; or a region within a country.",
+    "definitionZh": "状态；状况；州",
     "examples": [
       "The building is in a poor state of repair.",
-      "Please state your full name on the form."
+      "The state introduced a new education policy."
     ],
     "examplesZh": [
       "这栋建筑的维修状况很差。",
-      "请在表格上填写您的全名。"
+      "该州推出了一项新的教育政策。"
     ],
     "tip": "The verb “state” means to say something clearly or formally.",
     "course": "en",
@@ -218,11 +218,11 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
     "definitionZh": "术语；学期；期限",
     "examples": [
       "The term “bilingual” describes someone who uses two languages.",
-      "The new rule applies for a term of six months."
+      "The contract has a term of six months."
     ],
     "examplesZh": [
       "“双语”一词用来形容会使用两种语言的人。",
-      "这项新规定的有效期限为六个月。"
+      "这份合同的期限为六个月。"
     ],
     "tip": "In education, “term” can mean one part of the academic year.",
     "course": "en",
@@ -254,17 +254,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.test",
     "word": "test",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/test/",
     "definition": "An examination or trial used to check knowledge, quality, or performance.",
     "definitionZh": "测试；考试；检验",
     "examples": [
       "We have an English test on Friday.",
-      "The engineer will test the new equipment."
+      "The test showed that the equipment was safe."
     ],
     "examplesZh": [
       "我们星期五有英语考试。",
-      "工程师将测试这台新设备。"
+      "测试结果显示设备是安全的。"
     ],
     "tip": "Use “take a test” for a learner and “give a test” for the assessor.",
     "course": "en",
@@ -504,17 +504,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.total",
     "word": "total",
-    "part": "noun / adjective / verb",
+    "part": "noun",
     "phonetic": "/ˈtoʊ.t̬əl/",
-    "definition": "The complete amount or number; or to add up to a particular amount.",
-    "definitionZh": "总数；全部的；合计",
+    "definition": "The complete amount or number of something.",
+    "definitionZh": "总数；总额",
     "examples": [
       "The total cost includes delivery.",
-      "The repairs totalled two hundred ringgit."
+      "The final total was two hundred ringgit."
     ],
     "examplesZh": [
       "总费用包括运费。",
-      "维修费用合计两百令吉。"
+      "最终总额是两百令吉。"
     ],
     "tip": "“In total” means altogether; “a total of” introduces a complete amount.",
     "course": "en",
@@ -545,17 +545,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.touch",
     "word": "touch",
-    "part": "verb / noun",
+    "part": "verb",
     "phonetic": "/tʌtʃ/",
-    "definition": "To put a body part or object against something; or the act of physical contact.",
-    "definitionZh": "触摸；接触；触感",
+    "definition": "To put a body part or object against something.",
+    "definitionZh": "触摸；接触",
     "examples": [
       "Please do not touch the wet paint.",
-      "The fabric feels soft to the touch."
+      "She touched the screen to open the map."
     ],
     "examplesZh": [
       "请不要触摸未干的油漆。",
-      "这种布料摸起来很柔软。"
+      "她触碰屏幕以打开地图。"
     ],
     "tip": "“Touch on” can also mean to mention a subject briefly.",
     "course": "en",
@@ -629,17 +629,17 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.trouble",
     "word": "trouble",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/ˈtrʌb.əl/",
     "definition": "A problem, difficulty, or situation that causes worry or inconvenience.",
-    "definitionZh": "麻烦；困难；使烦恼",
+    "definitionZh": "麻烦；困难；问题",
     "examples": [
       "We had trouble finding the correct address.",
-      "I am sorry to trouble you with another request."
+      "The delay caused trouble for several passengers."
     ],
     "examplesZh": [
       "我们很难找到正确的地址。",
-      "很抱歉又要麻烦你帮忙处理另一项请求。"
+      "这次延误给几名乘客带来了麻烦。"
     ],
     "tip": "Common phrases include have trouble doing something and get into trouble.",
     "course": "en",
@@ -671,7 +671,7 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.view",
     "word": "view",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/vjuː/",
     "definition": "An opinion or way of thinking; or what can be seen from a particular place.",
     "definitionZh": "观点；看法；景色",
@@ -713,7 +713,7 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.voice",
     "word": "voice",
-    "part": "noun / verb",
+    "part": "noun",
     "phonetic": "/vɔɪs/",
     "definition": "The sound produced when a person speaks or sings; or the ability to express an opinion.",
     "definitionZh": "声音；嗓音；表达意见的权利",
@@ -919,13 +919,13 @@ window.SWIFT_ENGLISH_U36_BATCH_01 = [
   {
     "id": "u36.en.dictionary.whole",
     "word": "whole",
-    "part": "adjective / noun",
+    "part": "adjective",
     "phonetic": "/hoʊl/",
-    "definition": "Complete, with every part included; or the entirety of something.",
-    "definitionZh": "全部的；完整的；整体",
+    "definition": "Complete, with every part included.",
+    "definitionZh": "全部的；完整的",
     "examples": [
       "She read the whole book in two days.",
-      "The whole of the team agreed with the decision."
+      "The whole team agreed with the decision."
     ],
     "examplesZh": [
       "她在两天内读完整本书。",
