@@ -51,3 +51,12 @@ Feature branch: `fix/u3.5-related-word-completeness`.
 - Run #24 generated **2,085** complete records from 2,480 candidate unique terms (395 skipped), output size 1,136,273 bytes. Structural lexicon validation passed. Full legacy coverage audit resolved **3,080/3,506 rows (87.8%)**, exceeding both the 3,000-row and 85% floors.
 - The Node suite passed **28/29**. Its only failure was the Argos Malay token fusion `Bukuno kuno` for 旧书; the duplicate-token check correctly caught the suffix repetition. The generated output remained on the CI runner and was not committed because the quality gate failed.
 - Corrected the generator to normalize this known fused form to `Buku kuno`, without weakening the repeated-token assertion. Latest branch head: `8383e69014db09e9574bb7d4cbd102f80f45005c`. Workflow #25 [#48477621503](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48477621503) is running against that latest head. If it passes, inspect the committed data and samples before opening the staging PR.
+
+
+## Latest corrected-token and browser-regression checkpoint
+
+- Replaced the too-broad repeated-token regular expression with exact adjacent-token comparisons in both the generator and Node tests. This avoids rejecting valid Malay phrase lists such as `Buku bekas; buku lama; buku kuno` while preserving detection of genuinely duplicated adjacent terms.
+- Focused Chromium workflow [#48479005208](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48479005208) passed **17/17** on `f273e658e572aa63b9e951672a55ebde61241286`. It covers first-load overlay visibility, the Chinese Dictionary detail UI, mobile viewport behavior, lazy asset loading and pinyin/translation switching.
+- Draft PR [#44](https://github.com/WhiteWingCat/swiftdictionary/pull/44) targets `release/u3.5-phase8-preview`. Cloudflare Pages deployed commit `f273e65` successfully to [https://a3d4b80f.swiftdictionary.pages.dev](https://a3d4b80f.swiftdictionary.pages.dev). That deployment predates the generated lexicon commit and is not the final staging preview.
+- Related Words generation workflow #30 [#48478998554](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48478998554) is running the Argos generation step. The next gates are output count, full 3,506-row coverage, exact-token quality, provenance/sample inspection, 29/29 Node tests, final-head Chromium tests and refreshed Pages preview.
+- No `main` merge, Production Supabase change, migration or deployment occurred.
