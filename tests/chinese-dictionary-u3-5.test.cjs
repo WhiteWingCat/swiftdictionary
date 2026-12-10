@@ -587,6 +587,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
   };
   assert.equal(lexicon.records["一套"].pinyin, "yī tào", "contextual pinyin missing for 一套");
   assert.equal(lexicon.records["一套"].provenance.sourceId, "fmld-2026-05-17-de1a3c5", "一套 should retain FMLD source provenance");
+  assert.equal(lexicon.records["一套"].translations.en, "suit; a set", "一套 should retain the pinned FMLD English gloss");
   for (const [word, translations] of Object.entries(contextualOverrides)) {
     assert.ok(lexicon.records[word], "contextual record missing for " + word);
     assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
