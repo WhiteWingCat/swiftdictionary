@@ -107,7 +107,7 @@ def main():
         cleaned=[clean_gloss(value) for value in meanings]
         cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
         def repeated_words(value):
-            tokens=re.findall(r"[A-Za-zÀ-žüÜ]+|[\\u3400-\\u9fff]{2,}",str(value).casefold())
+            tokens=re.findall(r"[A-Za-zÀ-žüÜ]+|[\u3400-\u9fff]{2,}",str(value).casefold())
             return any(left==right for left,right in zip(tokens,tokens[1:]))
         # Cache translations by gloss because many headwords reuse the same meanings.
         # Retain valid gloss pairs instead of discarding a whole word for one bad gloss.
@@ -118,13 +118,13 @@ def main():
             if cache_key not in translation_cache:
                 translation_cache[cache_key]=(clean_translation(zh.translate(source_gloss)),clean_translation(ms.translate(source_gloss)))
             z_part,m_part=translation_cache[cache_key]
-            han_part=len(re.findall(r"[\\u3400-\\u9fff]",z_part))
+            han_part=len(re.findall(r"[\u3400-\u9fff]",z_part))
             latin_part=len(re.findall(r"[A-Za-z]",z_part))
-            numbers_part=set(re.findall(r"\\d+",z_part))
+            numbers_part=set(re.findall(r"\d+",z_part))
             untranslated_phrase=len(source_gloss.split())>1 and source_gloss.casefold()==m_part.casefold()
             valid_pair=bool(z_part and m_part and han_part>0 and latin_part==0 and
                 numbers_part.issubset(source_numbers(source_gloss)) and
-                not re.search(r"[\\u3400-\\u9fff]",m_part) and
+                not re.search(r"[\u3400-\u9fff]",m_part) and
                 not repeated_words(z_part) and not repeated_words(m_part) and
                 not untranslated_phrase)
             if valid_pair:
@@ -134,10 +134,10 @@ def main():
         gloss="; ".join(source for source,_,_ in translated)
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
-        han=len(re.findall(r"[\\u3400-\\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
-        output_numbers=set(re.findall(r"\\d+",z))
+        han=len(re.findall(r"[\u3400-\u9fff]",z));latin=len(re.findall(r"[A-Za-z]",z))
+        output_numbers=set(re.findall(r"\d+",z))
         bad_quality=repeated_words(z) or repeated_words(m)
-        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\\u3400-\\u9fff]",m) or bad_quality:
+        if not pinyin or not gloss or not z or han<1 or latin>0 or not output_numbers.issubset(source_numbers(gloss)) or not m or re.search(r"[\u3400-\u9fff]",m) or bad_quality:
             skipped.append({"word":word,"reason":"translation validation failed"});continue
         records[word]={"word":word,"pinyin":pinyin,"translations":{"en":gloss,"zh":z,"ms":m},"contentStatus":"approved","reviewBasis":"ai_assisted_owner_approved_for_live_review","provenance":{"contentOrigin":"cc_cedict_adapted","translationMethod":"Argos offline en-zh/en-ms","sourceId":SOURCE,"licence":"CC BY-SA 4.0","note":"Adapted from pinned CC-CEDICT gloss; translations are machine-assisted, not independently human-reviewed."}}
     payload={"schemaVersion":1,"sourceSnapshot":SOURCE,"generatedAt":datetime.now(timezone.utc).isoformat(),"records":records,"audit":{"candidateUniqueTerms":len(terms),"enriched":len(records),"skipped":skipped}}
