@@ -156,6 +156,10 @@ CONTEXT_OVERRIDES = {
   "堆积": [
     "把许多东西一层层地放在一起。",
     "menimbun; longgokan."
+  ],
+  "书本": [
+    "书籍；通常指书或读物。",
+    "buku; bahan bacaan."
   ]
 }
 CONTEXT_EN_OVERRIDES = {
