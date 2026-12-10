@@ -190,3 +190,8 @@ These are planning targets to guide Phase 0/1, not authorization for content gen
 
 ### Verified benchmarks
 A read-only Production query of `private.learning_content_catalog` confirms 72 active permanent lessons for Chinese and 72 for Malay, each split 24/24/24 by level. English has 20 (8/6/6). Current Daily Learning counts are 28 Topics (10/12/6), 25 Applications (9/12/4), and 93 Discovery IDs (no difficulty field). The Discovery discrepancy recorded in the Phase 0 audit must be resolved before treating 186 as an authoring commitment.
+
+
+## Daily Discovery audit correction — 2026-12-10
+
+A deeper inspection corrected the earlier static audit estimate. The active English Discovery pool is 12 core records plus 81 additional-word records = 93 complete payloads. Production's 93 English Discovery catalogue IDs match the active source sequence. `dailyContentFor(language)` is defined in `daily-learning.js`; the earlier report that the helper was missing and only 39 payloads existed was an audit parsing/search error. Browser-level execution remains Not Run. See the corrected Phase 0 audit report.
