@@ -22,6 +22,8 @@ function loadChineseDetail() {
   vm.runInContext(read("data/chinese-dictionary-u3-5-reading-overrides.js"), context);
   vm.runInContext(read("data/chinese-dictionary-u3-5-details.js"), context);
   vm.runInContext(read("js/languages/chinese-dictionary-detail.js"), context);
+  const lexiconPath = path.join(root, "data/chinese-dictionary-u3-5-related-lexicon.js");
+  if (fs.existsSync(lexiconPath)) vm.runInContext(read("data/chinese-dictionary-u3-5-related-lexicon.js"), context);
   return window;
 }
 
@@ -521,4 +523,43 @@ test("all Chinese Dictionary records are owner-approved and legacy base provenan
   assert.ok(base.every(entry => entry.sourceIds?.includes("cc-cedict-2026-11-20")));
   assert.ok(base.every(entry => entry.provenance?.auditStatus === "headword_pinyin_tone_match"));
   assert.ok(expansion.every(entry => entry.sourceIds?.length));
+});
+
+
+test("generated Related Words lexicon is provenance-backed and complete in all display languages", () => {
+  const window = loadChineseDetail();
+  const lexicon = window.SWIFT_CHINESE_RELATED_LEXICON_U35;
+  assert.ok(lexicon, "generated related-word lexicon must be present");
+  const rows = Object.values(lexicon.records || {});
+  assert.ok(rows.length >= 2000, "at least 2,000 exact-match terms must be enriched");
+  assert.equal(new Set(rows.map(row => row.word)).size, rows.length);
+  for (const row of rows) {
+    assert.ok(row.pinyin, "pinyin missing for " + row.word);
+    for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for " + row.word);
+    assert.equal(row.contentStatus, "approved");
+    assert.equal(row.reviewBasis, "ai_assisted_owner_approved_for_live_review");
+    assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
+    assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
+    assert.doesNotMatch(row.translations.ms, /\p{Script=Han}/u);
+  }
+});
+
+test("legacy Related Words resolver never returns a row without pinyin and all selected-language translations", () => {
+  const window = loadChineseDetail();
+  const api = window.SwiftChineseDictionaryDetail;
+  const index = api.buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, window.SWIFT_CHINESE_WORDS);
+  const allEntries = [...window.SWIFT_CHINESE_BASE_DICTIONARY, ...window.SWIFT_CHINESE_WORDS];
+  let sourceRows = 0, resolvedRows = 0;
+  for (const entry of allEntries) {
+    const parts = String(entry.related || "").split(/[；;]/).filter(Boolean);
+    sourceRows += parts.length;
+    const resolved = api.parseLegacyRelated(entry.related, index);
+    resolvedRows += resolved.length;
+    for (const row of resolved) {
+      assert.ok(row.pinyin, "pinyin missing for displayed " + row.word);
+      for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for displayed " + row.word);
+    }
+  }
+  assert.ok(resolvedRows >= 2000, "resolved legacy Related Words coverage below acceptance floor");
+  assert.ok(sourceRows >= resolvedRows);
 });
