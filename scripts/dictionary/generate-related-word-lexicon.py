@@ -339,7 +339,7 @@ def main():
         if m and re.search(r"[\u3400-\u9fff]",m.group(1)):
             ced.setdefault(m.group(1),[]).append((m.group(2).split(),[clean(x) for x in m.group(3).split("/") if clean(x)]))
     # This generator batches short glosses directly with CTranslate2; it does not use Argos sentence splitting.
-    os.environ["ARGOS_STANZA_AVAILABLE"]="0"
+    os.environ["ARGOS_STANZA_AVAILABLE"]="1"
     sys.modules.setdefault("stanza",types.ModuleType("stanza"))
     import argostranslate.package as pkg, argostranslate.translate as tr
     pkg.update_package_index()
@@ -429,8 +429,8 @@ def main():
         for source_gloss in cleaned:
             cache_key=source_gloss.casefold()
             if cache_key not in translation_cache:
-                z_value=clean_translation(remove_adjacent_duplicates(zh.translate(source_gloss)))
-                m_value=clean_translation(normalize_malay_translation(ms.translate(source_gloss)))
+                z_value=clean_translation(remove_adjacent_duplicates(batch_translate(zh,[source_gloss],"zh")[0]))
+                m_value=clean_translation(normalize_malay_translation(batch_translate(ms,[source_gloss],"ms")[0]))
                 translation_cache[cache_key]=(z_value,m_value)
             z_part,m_part=translation_cache[cache_key]
             han_part=len(re.findall(r"[\u3400-\u9fff]",z_part))
