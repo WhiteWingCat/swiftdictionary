@@ -237,10 +237,10 @@ def parse_fmld(path):
             if len(parts)>2 and parts[2].strip(): current["pinyin"].append(parts[2].strip())
         elif indent==2 and stripped.startswith("C "):
             current_class=stripped[2:].strip()
-        elif indent==3 and re.match(r"^D\d+\\|",stripped):
+        elif indent==3 and re.match(r"^D\d+\|",stripped):
             parts=stripped.split("|")
             tag=parts[1] if len(parts)>1 else ""
-            tag_tokens=set(re.findall(r"(?<!\\w)[aA](?!\\w)",tag))
+            tag_tokens=set(re.findall(r"(?<!\w)[aA](?!\w)",tag))
             if tag_tokens or re.search(r"#(?:obsolete|archaic|dated)",tag,re.I): continue
             definition="|".join(parts[2:]).strip()
             if definition: current["definitions"].append((current_class,definition))
@@ -251,7 +251,7 @@ def fmld_pinyin_options(entry):
     for raw in entry.get("pinyin",[]):
         for alt in str(raw).split(";"):
             alt=alt.strip().lower().replace("u:","ü").replace("v","ü")
-            compact=re.sub(r"[\\s\\-']", "", alt)
+            compact=re.sub(r"[\s\-']", "", alt)
             tokens=re.findall(r"[a-züê]+[1-5]",alt)
             if not tokens or "".join(tokens)!=compact: continue
             syllables=[]
