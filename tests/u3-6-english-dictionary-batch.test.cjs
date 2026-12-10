@@ -64,6 +64,10 @@ test("U3.6 English-to-Malay overlay supplies headwords, definitions and both tra
     assert.equal(item.examplesMs.length, 2, item.word + " Malay examples");
     assert.ok(item.examplesMs.every(value => typeof value === "string" && value.trim()));
     assert.equal(item.translationStatus?.ms, "machine_assisted_draft");
+    assert.doesNotMatch(item.definitionZh, /[A-Za-z]/, item.word + " Chinese definition must not contain untranslated English");
+    assert.ok(item.examplesZh.every(value => !/[A-Za-z]/.test(value)), item.word + " Chinese examples");
+    assert.doesNotMatch(item.definitionMs, /[\\u3400-\\u9fff]/, item.word + " Malay definition must not contain Chinese");
+    assert.ok(item.examplesMs.every(value => !/[\\u3400-\\u9fff]/.test(value)), item.word + " Malay examples");
   }
 });
 
