@@ -36,6 +36,11 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
     assert.equal(item.translationMetadata?.zh?.status, "machine_assisted_draft");
     assert.equal(item.translationMetadata?.ms?.reviewerId, null);
   }
+  const regional = batch.find(item => item.word === "civilization");
+  assert.equal(regional.variantPolicy, "linked-variant");
+  assert.equal(regional.variants.uk.spelling, "civilisation");
+  assert.equal(regional.variants.us.spelling, "civilization");
+  assert.ok(regional.searchAliases.includes("civilisation"));
 });
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
