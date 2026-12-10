@@ -11,6 +11,13 @@ The owner requested completion of remaining U3.5 Phase 8 work before preparing f
 - Application branch: `fix/u3.5-related-translation-artifacts`; open [PR #46](https://github.com/WhiteWingCat/swiftdictionary/pull/46) targets `release/u3.5-phase8-preview`. Current branch head: `a8a982e8f307a67d068cbfa2ecf52ba7984d8007`.
 - Commits: `45865a3` generator override/diagnostic; `0123471` override tests; `a8a982e` CI ordering correction.
 
+## Optimized generation and refreshed browser verification (2026-12-10)
+
+- Added generator performance changes on application branch: retain at most two useful glosses per term, skip Argos MT for contextual overrides that already have complete en/zh/ms values, and print progress every 100 terms. Commit `dbd1827`.
+- A follow-up workflow-trigger commit `14dfb1b` starts the fresh generation run [#48500322609](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48500322609). At checkpoint, the Argos installation step was still running; dictionary generation/validation not yet complete.
+- The revised branch browser workflow [#48500297855](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48500297855) completed successfully: **17/17 Chromium tests**.
+- Cloudflare Pages deployed commit `14dfb1b` successfully: https://49ecb585.swiftdictionary.pages.dev. This is the optimized application preview but predates the regenerated lexicon commit. A fresh Pages preview must be confirmed after the generator commits its output.
+
 ## Verification
 - Earlier generator run [#48496553937](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48496553937) produced diagnostic output of 2,202 records / 2,480 candidates (278 skipped; 1,316,811 bytes), but post-generation validation failed on a contextual override record. Output was not committed; these are not accepted final metrics.
 - Earlier startup-cover run [#48496563012](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48496563012) failed because the pre-generation Node test read the old lexicon and detected the `乖巧` artefact. Classified as stale-data/workflow-ordering failure, not a browser defect.
