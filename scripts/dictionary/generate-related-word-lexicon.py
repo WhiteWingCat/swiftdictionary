@@ -167,6 +167,78 @@ CONTEXT_OVERRIDES = {
   "乖巧": [
     "形容人聪明懂事，行为温顺得体。",
     "bijak, patuh dan berkelakuan baik."
+  ],
+  "创新": [
+    "提出新想法或采用新方法；创新。",
+    "mencetuskan idea baharu; berinovasi."
+  ],
+  "另外": [
+    "除此之外；也表示与其他事物分开。",
+    "selain itu; tambahan pula; berasingan."
+  ],
+  "后面": [
+    "物体或队伍的后方；也指时间上较后的部分。",
+    "bahagian belakang; selepas itu; kemudian."
+  ],
+  "嘴唇": [
+    "口部周围的柔软组织，上下各一片。",
+    "bibir."
+  ],
+  "壮大": [
+    "使力量、规模或队伍变得更强大。",
+    "mengukuhkan; membesarkan; berkembang kuat."
+  ],
+  "多少": [
+    "询问数量或程度；也可表示不确定的数量。",
+    "berapa banyak; jumlah; agak."
+  ],
+  "嫌弃": [
+    "因不喜欢或认为不好而表示厌恶或排斥。",
+    "tidak menyukai; berasa jijik; memandang rendah."
+  ],
+  "延期": [
+    "把原定的时间向后推迟。",
+    "menangguhkan; melanjutkan tempoh."
+  ],
+  "着急": [
+    "因担心或时间紧迫而感到焦虑。",
+    "bimbang; cemas; tergesa-gesa."
+  ],
+  "精彩": [
+    "表现出色，令人赞赏或感到兴奋。",
+    "hebat; menarik; mengagumkan."
+  ],
+  "纠缠": [
+    "互相缠绕；也指不断打扰或纠缠某人。",
+    "berbelit; mengganggu berulang kali."
+  ],
+  "老人": [
+    "年纪较大的人；老年人。",
+    "orang tua; warga emas."
+  ],
+  "补充": [
+    "增加所缺少的部分，使内容或数量更完整。",
+    "menambah; melengkapkan; mengisi semula."
+  ],
+  "衬托": [
+    "通过对比或陪衬，使主体更加突出。",
+    "menonjolkan; menjadi latar atau unsur perbandingan."
+  ],
+  "解渴": [
+    "消除口渴的感觉。",
+    "menghilangkan dahaga."
+  ],
+  "连续": [
+    "一个接一个，中间没有间断。",
+    "berterusan; berturut-turut."
+  ],
+  "锋利": [
+    "刀刃尖锐，容易切割；也形容言辞敏锐。",
+    "tajam; runcing; bernas."
+  ],
+  "鞭打": [
+    "用鞭子抽打。",
+    "mencambuk; merotan."
   ]
 }
 CONTEXT_PINYIN_OVERRIDES = {"一套": "yī tào"}
@@ -177,7 +249,25 @@ CONTEXT_EN_OVERRIDES = {
   "书本": "book; books; printed material",
   "堆积": "to pile up; to heap; accumulation",
   "乌龟": "tortoise; turtle",
-  "乖巧": "clever; well-behaved; obedient; endearing"
+  "乖巧": "clever; well-behaved; obedient; endearing",
+  "创新": "to innovate; innovation; to introduce new ideas",
+  "另外": "in addition; besides; separate; another",
+  "后面": "behind; at the back; later; afterwards",
+  "嘴唇": "lip; lips",
+  "壮大": "to strengthen; to build up; to grow stronger",
+  "多少": "how many; how much; amount; somewhat",
+  "嫌弃": "to dislike; to despise; to find objectionable",
+  "延期": "to delay; to extend; to postpone; to defer",
+  "着急": "to worry; to feel anxious; to be in a hurry",
+  "精彩": "wonderful; marvelous; brilliant; splendid",
+  "纠缠": "to entangle; to pester; to bother repeatedly",
+  "老人": "elderly person; older people; old man or woman",
+  "补充": "to supplement; to replenish; to add",
+  "衬托": "to highlight; to set off; to serve as a backdrop",
+  "解渴": "to quench thirst; to relieve thirst",
+  "连续": "continuous; in a row; serial; consecutive",
+  "锋利": "sharp; keen; incisive; to the point",
+  "鞭打": "to whip; to lash; to flog; to thrash"
 }
 def clean(x): return " ".join(str(x or "").split()).strip()
 def clean_gloss(x):
