@@ -41,7 +41,8 @@ test("U3.6 English-to-Malay overlay supplies headwords, definitions and both tra
   assert.equal(coverage.complete, true);
   for (const item of batch) {
     assert.ok(item.headwordMs, item.word + " Malay headword");
-    assert.ok(item.definitionMs, item.word + " Malay definition");
+    assert.equal(typeof item.definitionMs, "string", item.word + " Malay definition");
+    assert.ok(item.definitionMs.trim());
     assert.equal(item.examplesMs.length, 2, item.word + " Malay examples");
     assert.ok(item.examplesMs.every(value => typeof value === "string" && value.trim()));
     assert.equal(item.translationStatus?.ms, "machine_assisted_draft");
