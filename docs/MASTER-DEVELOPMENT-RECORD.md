@@ -18,7 +18,21 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-## 2026-12-10 — U3.5 Phase 8 Related Words final staging checkpoint (CURRENT)
+## 2026-12-10 — U3.5 release readiness and Production migration gate (LATEST)
+
+- Owner reviewed the latest MDR/development rules/Phase 8 archives and indicated readiness to merge U3.5 to `main`. PR #46 (`fix/u3.5-related-translation-artifacts`) was squash-merged into the release branch only as `9008b80fc7137547c3c9a0cc9a6304bad0b00e16`; it was not merged to `main`.
+- Release branch `release/u3.5-phase8-preview`, PR #42, current head `2a0826918106e883504a216c4bf0a1a46a52a6dc`, remains draft/open against `main`. `main` remains `4428bf4f1dbff204eca97caf8aa384942cfa7beb`.
+- Latest Cloudflare Pages Staging preview deployed successfully: https://6dc4afc1.swiftdictionary.pages.dev (branch alias https://release-u3-5-phase8-preview.swiftdictionary.pages.dev). README and What's New were updated to include the final Related Words/Pinyin/loading fixes and to distinguish Staging content from Production promotion.
+- Phase 8 Related Words: 2,116 complete records, 3,119/3,506 legacy rows resolved (89.0%); 387 unresolved/ambiguous rows remain hidden. Full example-Pinyin audit covers 1,676/1,676. Exact-candidate artifact/Node and Chromium evidence: 30/30 Node and 18/18 Chromium.
+- Latest consolidated-head checks at `2a08269`: Cloudflare Pages, build-routing guard, generic validation, Phase 5 content validation, Phase 7 candidate regression, Chinese Dictionary static/Chromium checks, U2.7 Chinese filters and U2.9 English Dictionary QA passed. Quiz database foundation/local Auth-RPC, Chinese Dictionary focused workflow, Games/Flashcards Chromium and ACL migration regression were still in progress at the checkpoint; no latest-head failure was observed.
+- Read-only Production/Staging migration comparison found three U3.5 migrations present in Staging but absent in Production: selected-translation Quiz RPC replacement; Chinese Lessons catalogue batch 01; Chinese Lessons catalogue batch 02. Production currently has 17 active Chinese permanent lesson catalogue entries (Staging has 72), 208 approved zh→en Quiz rows and 63 approved zh→ms legacy fill-blank rows. Production EducationTile retains 2,160 approved questions.
+- The three migrations were reviewed and verified on Staging. They are additive lesson-catalogue inserts and private RPC function replacements with authenticated-only implementation grants. No Production migration/write was made. They require separate explicit owner authorization before main merge.
+- The 585 zh→en and 585 zh→ms Quiz banks are activated in Staging for review but have not been imported/promoted to Production. The 180 EducationTile additions remain Staging preview/pending; Production content is unchanged. These content-promotion decisions are separate from applying the three runtime/catalogue migrations.
+- Privacy Notice remains unpublished; legal/privacy publication readiness is not certified. AI-assisted content is not independently human/native-speaker certified. The Argos full-model regeneration was not completed; the committed artifact was deterministically corrected and validated.
+- Detailed archive: [U3.5 release readiness and Production migration gate](conversation-archive/2026-12-10-u3-5-release-readiness-and-production-migration-gate.md).
+- **Current release gate:** wait for the remaining exact-head CI checks and obtain explicit owner authorization for the three Production migrations before applying them. Then complete the approved main-merge/Pages release sequence. No main merge or Production deployment has occurred.
+
+## 2026-12-10 — U3.5 Phase 8 Related Words final staging checkpoint (HISTORICAL CHECKPOINT — SUPERSEDED)
 
 - Candidate branch `fix/u3.5-related-translation-artifacts`, commit `cecaddfd638fb0280c11071b4e56f8f3e752977c`; open PR [#46](https://github.com/WhiteWingCat/swiftdictionary/pull/46) targets `release/u3.5-phase8-preview` only.
 - Final checked-in Related Words lexicon: **2,116 complete records**, **2,115 CC-CEDICT + 1 FMLD** records, 57 contextual override records, 364 skipped candidate terms. Source counts reconcile with all records; both sources are pinned and CC BY-SA 4.0 with About-dialog attribution.
