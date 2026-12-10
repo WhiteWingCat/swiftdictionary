@@ -1,3 +1,9 @@
+## 2026-12-10 — U3.6 Phase 0 Daily Discovery correction supersedes prior checkpoint (LATEST)
+
+- Confirmed active English Discovery payloads: 12 core + 81 additional = 93. Production has the matching 93 IDs in source rotation order. `dailyContentFor(language)` is defined in `daily-learning.js`.
+- The earlier 39-record and missing-helper warning was a static audit parsing/search error; it is withdrawn. Browser runtime verification remains Not Run. The corrected Phase 0 audit is authoritative.
+- This correction supersedes the prior U3.6 audit warning above in the MDR history.
+
 ## 2026-12-10 — U3.6 Phase 0 Daily Discovery audit correction (LATEST)
 
 - A deeper source inspection corrected the prior suspected discrepancy: English Daily Discovery consists of 12 core + 81 additional records = 93 active payloads. Production's 93 catalogue IDs match the source sequence. `dailyContentFor(language)` is defined in `daily-learning.js`.
