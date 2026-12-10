@@ -949,7 +949,21 @@ window.SWIFT_ENGLISH_U36_BATCH_02 = [
         "reviewerId": null,
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
-    }
+    },
+    "variantPolicy": "linked-variant",
+    "variants": {
+      "uk": {
+        "spelling": "civilisation",
+        "label": "British English"
+      },
+      "us": {
+        "spelling": "civilization",
+        "label": "American English"
+      }
+    },
+    "searchAliases": [
+      "civilisation"
+    ]
   },
   {
     "id": "u36.en.dictionary.costume",
