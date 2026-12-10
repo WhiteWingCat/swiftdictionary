@@ -8,10 +8,10 @@
     "senses": [
       {
         "id": "u36.en.dictionary.sort.sense.1",
-        "definitionMs": "Mengasingkan atau menyusun sesuatu mengikut kumpulan atau aturan tertentu; atau jenis sesuatu.",
+        "definitionMs": "Mengasingkan atau menyusun sesuatu mengikut kumpulan atau aturan tertentu.",
         "examplesMs": [
           "Susun borang itu mengikut tarikh.",
-          "Apakah jenis muzik yang anda gemari?"
+          "Asingkan fail ke dalam folder sebelum berkongsinya."
         ],
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
@@ -27,13 +27,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.stage.sense.1",
-        "definitionMs": "Peringkat dalam proses atau perkembangan; atau acara yang dianjurkan dan dipersembahkan.",
+        "definitionMs": "Peringkat tertentu dalam sesuatu proses atau perkembangan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Projek itu masih pada peringkat awal.",
-          "Pihak sekolah akan mengadakan konsert pada bulan hadapan."
+          "Peringkat terakhir perjalanan itu agak sukar."
         ]
       }
     ]
@@ -46,13 +46,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.state.sense.1",
-        "definitionMs": "Keadaan atau situasi; negeri dalam sesebuah negara; atau menyatakan sesuatu secara jelas dan rasmi.",
+        "definitionMs": "Keadaan atau situasi; atau wilayah dalam sesebuah negara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Bangunan itu berada dalam keadaan penyelenggaraan yang kurang baik.",
-          "Sila nyatakan nama penuh anda pada borang."
+          "Negeri itu memperkenalkan dasar pendidikan yang baharu."
         ]
       }
     ]
@@ -103,13 +103,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.term.sense.1",
-        "definitionMs": "Perkataan atau ungkapan dengan makna tertentu; atau tempoh masa yang ditetapkan.",
+        "definitionMs": "Perkataan atau ungkapan yang mempunyai makna tertentu; atau tempoh masa yang ditetapkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Istilah “dwibahasa” menggambarkan seseorang yang menggunakan dua bahasa.",
-          "Peraturan baharu itu berkuat kuasa selama enam bulan."
+          "Kontrak itu mempunyai tempoh selama enam bulan."
         ]
       }
     ]
@@ -128,7 +128,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kami akan menduduki ujian bahasa Inggeris pada hari Jumaat.",
-          "Jurutera itu akan menguji peralatan baharu tersebut."
+          "Ujian itu menunjukkan bahawa peralatan tersebut selamat."
         ]
       }
     ]
@@ -236,13 +236,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.total.sense.1",
-        "definitionMs": "Jumlah keseluruhan; atau hasil penambahan yang mencapai sesuatu jumlah.",
+        "definitionMs": "Jumlah keseluruhan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Jumlah kos itu termasuk caj penghantaran.",
-          "Kos pembaikan berjumlah dua ratus ringgit."
+          "Jumlah akhirnya ialah dua ratus ringgit."
         ]
       }
     ]
@@ -255,13 +255,13 @@
     "senses": [
       {
         "id": "u36.en.dictionary.touch.sense.1",
-        "definitionMs": "Menyentuh sesuatu dengan anggota badan atau objek; atau sentuhan fizikal.",
+        "definitionMs": "Meletakkan anggota badan atau objek pada sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Sila jangan sentuh cat yang masih basah itu.",
-          "Kain itu terasa lembut apabila disentuh."
+          "Dia menyentuh skrin untuk membuka peta."
         ]
       }
     ]
@@ -299,7 +299,7 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
         "examplesMs": [
           "Kami menghadapi kesukaran untuk mencari alamat yang betul.",
-          "Maaf kerana menyusahkan anda dengan satu lagi permintaan."
+          "Kelewatan itu menimbulkan masalah kepada beberapa orang penumpang."
         ]
       }
     ]
@@ -426,7 +426,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.whole.sense.1",
-        "definitionMs": "Lengkap dengan setiap bahagian disertakan; atau keseluruhan sesuatu.",
+        "definitionMs": "Lengkap dengan setiap bahagian disertakan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
