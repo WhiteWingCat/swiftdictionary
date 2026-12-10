@@ -565,7 +565,8 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     "地图": ["显示地理位置、地形或路线的图。", "peta."],
     "一个": ["用于数量表达，表示一个人或一件事物。", "satu; seorang; sebuah."],
     "朋友": ["关系亲近、彼此友好的人。", "rakan; sahabat."],
-    "堆积": ["把许多东西一层层地放在一起。", "menimbun; longgokan."]
+    "堆积": ["把许多东西一层层地放在一起。", "menimbun; longgokan."],
+    "书本": ["书籍；通常指书或读物。", "buku; bahan bacaan."]
   };
   for (const [word, translations] of Object.entries(contextualOverrides)) {
     assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
