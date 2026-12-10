@@ -7,6 +7,7 @@ require("../data/languages/english-dictionary.js");
 require("../data/english-expansion.js");
 require("../data/english-expansion-u3-6-batch-01.js");
 require("../data/english-expansion-u3-6-batch-02.js");
+require("../data/english-expansion-u3-6-batch-03.js");
 require("../data/languages/malay-dictionary-translations-en.js");
 require("../data/languages/english-u3-6-malay-translations.js");
 require("../js/core/dictionary-translation-overlay.js");
@@ -15,16 +16,18 @@ const entries = [
   ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
   ...(window.SWIFT_ENGLISH_EXPANSION || []),
   ...(window.SWIFT_ENGLISH_U36_BATCH_01 || []),
-  ...(window.SWIFT_ENGLISH_U36_BATCH_02 || [])
+  ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []),
+  ...(window.SWIFT_ENGLISH_U36_BATCH_03 || [])
 ];
-const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || [])];
+const batch = [...(window.SWIFT_ENGLISH_U36_BATCH_01 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_02 || []), ...(window.SWIFT_ENGLISH_U36_BATCH_03 || [])];
 
 test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", () => {
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_01.length, 25);
   assert.equal(window.SWIFT_ENGLISH_U36_BATCH_02.length, 25);
-  assert.equal(batch.length, 50);
-  assert.equal(entries.length, 1366);
-  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1366);
+  assert.equal(window.SWIFT_ENGLISH_U36_BATCH_03.length, 25);
+  assert.equal(batch.length, 75);
+  assert.equal(entries.length, 1391);
+  assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1391);
   for (const item of batch) {
     assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
     assert.ok(item.phonetic.startsWith("/") && item.phonetic.endsWith("/") && item.phonetic.length > 2, item.word + " IPA");
@@ -45,8 +48,8 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
 
 test("U3.6 English-to-Malay overlay supplies headwords, definitions and both translated examples", () => {
   const coverage = window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(entries, "en");
-  assert.equal(coverage.totalEntries, 1366);
-  assert.equal(coverage.translatedEntries, 1366);
+  assert.equal(coverage.totalEntries, 1391);
+  assert.equal(coverage.translatedEntries, 1391);
   assert.equal(coverage.complete, true);
   for (const item of batch) {
     assert.ok(item.headwordMs, item.word + " Malay headword");
@@ -65,6 +68,7 @@ test("English manifest and loader expose English, Simplified Chinese and Malay t
   assert.deepEqual(manifest.translationTargets, ["en", "zh", "ms"]);
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-01.js"));
   assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-02.js"));
+  assert.ok(manifest.packages.dictionary.files.includes("data/english-expansion-u3-6-batch-03.js"));
   assert.ok(loader.includes("SWIFT_ENGLISH_U36_BATCH_01"));
   assert.ok(loader.includes("english-u3-6-malay-translations.js"));
   assert.ok(overlay.includes("item.examplesZh?.[exampleIndex]"));
