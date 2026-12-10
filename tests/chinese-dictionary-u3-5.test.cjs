@@ -554,6 +554,7 @@ test("legacy Related Words resolver never returns a row without pinyin and all s
   const allEntries = [...window.SWIFT_CHINESE_BASE_DICTIONARY, ...window.SWIFT_CHINESE_LEGACY_WORDS, ...window.SWIFT_CHINESE_WORDS];
   const index = api.buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, allEntries);
   let sourceRows = 0, resolvedRows = 0;
+  assert.equal(allEntries.length, 1710, "coverage audit must include the full Chinese Dictionary catalogue");
   for (const entry of allEntries) {
     const parts = String(entry.related || "").split(/[；;]/).filter(Boolean);
     sourceRows += parts.length;
@@ -564,6 +565,7 @@ test("legacy Related Words resolver never returns a row without pinyin and all s
       for (const language of ["en", "zh", "ms"]) assert.ok(row.translations?.[language], language + " missing for displayed " + row.word);
     }
   }
+  assert.equal(sourceRows, 3506, "legacy Related Words source inventory changed; update the audit intentionally");
   assert.ok(resolvedRows >= 2000, "resolved legacy Related Words coverage below acceptance floor");
   assert.ok(sourceRows >= resolvedRows);
 });
