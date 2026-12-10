@@ -1,5 +1,9 @@
 # SwiftDictionary conversation archive index
 
+## 2026-12-10
+
+- [U3.5 Phase 7 regression closeout and deferred privacy/legal readiness (2026-12-10)](2026-12-10-u3-5-phase7-regression-closeout.md) — records exact-candidate 21/21 Chromium regression, axe-core no-critical/serious result, responsive/lazy-loading checks, triage of 20 stale historical-suite failures, owner-directed internal operator/contact placeholders, Phase 7 completion and Phase 8/release boundaries.
+
 ## 2026-12-09
 
 - [U3.5 Phase 6 automated content QA and Daily Learning completion behaviour](2026-12-09-u3-5-phase6-automated-qa.md) — consolidates the Phase 2–5 candidate, preserves unfinished Topic/Application/Revision assignments across midnight, fixes duplicate Malay Quiz answer glosses and adds missing Malay phrase-card support; records exact-head CI (102 Node + 37 Chromium tests passed) and the still-open Argos package/corpus licensing review.
