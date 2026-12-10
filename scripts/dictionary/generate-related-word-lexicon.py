@@ -355,6 +355,8 @@ def main():
     # dictionary glosses per model call avoids thousands of tiny inference calls.
     translation_inputs={}
     for word,hint in sorted(terms.items()):
+        if word in CONTEXT_OVERRIDES:
+            continue
         choices=ced.get(word)
         if choices:
             matching_choices=choices
@@ -377,12 +379,8 @@ def main():
                 cleaned=[clean_gloss(value) for value in meanings]
                 for value in list(dict.fromkeys(x for x in cleaned if x))[:2]:
                     translation_inputs.setdefault(value.casefold(),value)
-        fallback=select_fmld(fmld_entries.get(word),hint)
-        if fallback:
-            for value in fallback["meanings"][:2]:
-                translation_inputs.setdefault(value.casefold(),value)
     gloss_values=list(translation_inputs.values())
-    def batch_translate(translation, values):
+    def batch_translate(translation, values, label):
         raw=getattr(translation,"underlying",None)
         if raw is None or not hasattr(raw,"pkg"):
             return [translation.translate(value) for value in values]
@@ -402,10 +400,11 @@ def main():
                 length_penalty=0.2,return_scores=True
             )
             translated.extend(tokenizer.decode(result.hypotheses[0]) for result in results)
+            if (offset // 32) % 10 == 0: print(json.dumps({"translationLanguage":label,"translated":min(offset+32,len(values)),"total":len(values)}),flush=True)
         return translated
     if gloss_values:
-        zh_batch=batch_translate(zh,gloss_values)
-        ms_batch=batch_translate(ms,gloss_values)
+        zh_batch=batch_translate(zh,gloss_values,"zh")
+        ms_batch=batch_translate(ms,gloss_values,"ms")
         for source_gloss,z_value,m_value in zip(gloss_values,zh_batch,ms_batch):
             translation_cache[source_gloss.casefold()]=(
                 clean_translation(remove_adjacent_duplicates(z_value)),
@@ -480,7 +479,7 @@ def main():
         if not translated:
             fallback=select_fmld(fmld_entries.get(word),hint)
             if fallback:
-                fallback_translated=translate_glosses(fallback["meanings"])
+                fallback_translated=[] if contextual_override else translate_glosses(fallback["meanings"])
                 if fallback_translated:
                     pinyin=fallback["pinyin"]
                     cleaned=fallback["meanings"]
