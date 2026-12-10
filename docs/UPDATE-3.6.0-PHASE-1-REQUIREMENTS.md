@@ -39,7 +39,7 @@ Dictionary headwords are counted after full-catalogue deduplication. A UK/US spe
 
 ### 3.1 Proposed learner behaviour
 
-**Recommendation for owner approval:** Keep one English course and provide an English-variety preference with three values: **Both (default), British English, American English**. The setting is separate from the translation-language selector.
+**Owner-approved design:** Keep one English course and provide an English-variety preference with three values: **Both (default), British English, American English**. The setting is separate from the translation-language selector.
 
 - Both displays shared content once and labels UK/US differences side by side where useful.
 - British English prioritises UK spelling, IPA, vocabulary and usage while still showing a valid US counterpart.
@@ -47,7 +47,7 @@ Dictionary headwords are counted after full-catalogue deduplication. A UK/US spe
 - A preference change refreshes dependent Dictionary, Lessons, Quiz, Flashcards and EducationTile content without requiring unrelated navigation.
 - Existing users with no saved variety preference resolve to Both; no account migration is required if the preference can remain a local/account preference using the existing preference mechanism. Any schema requirement must be separately assessed and owner-approved.
 
-This is a recommendation, not an already-approved UI decision.
+The owner approved this design on 2026-12-10; its implementation remains outstanding.
 
 ### 3.2 Content contract
 
