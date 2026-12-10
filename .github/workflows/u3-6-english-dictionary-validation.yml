@@ -1,0 +1,39 @@
+name: U3.6 English Dictionary validation
+
+on:
+  push:
+    branches:
+      - u3.6-phase2-english-dictionary
+    paths:
+      - "data/english-expansion-u3-6-batch-*.js"
+      - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-dictionary.js"
+      - "data/english-expansion.js"
+      - "js/core/content-loader.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "content/languages/en/manifest.json"
+      - "index.html"
+      - "tests/u3-6-english-dictionary-batch.test.cjs"
+      - ".github/workflows/u3-6-english-dictionary-validation.yml"
+  pull_request:
+    paths:
+      - "data/english-expansion-u3-6-batch-*.js"
+      - "data/languages/english-u3-6-malay-translations.js"
+      - "data/languages/english-dictionary.js"
+      - "data/english-expansion.js"
+      - "js/core/content-loader.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "content/languages/en/manifest.json"
+      - "index.html"
+      - "tests/u3-6-english-dictionary-batch.test.cjs"
+      - ".github/workflows/u3-6-english-dictionary-validation.yml"
+
+jobs:
+  validate-english-dictionary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/u3-6-english-dictionary-batch.test.cjs tests/dictionary-translation-overlay.test.cjs
