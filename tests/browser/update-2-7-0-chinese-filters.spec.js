@@ -36,7 +36,12 @@ async function chooseDictionaryOption(page,id,label){
 
 async function resetChineseGridToFirstPage(page) {
   const previous = page.locator("#previousPage");
-  for (let i = 0; i < 100 && await previous.isEnabled(); i++) await previous.click();
+  const words = page.locator("#wordGrid .word-card .word-name");
+  for (let i = 0; i < 100 && await previous.isEnabled(); i++) {
+    const before = await words.allTextContents();
+    await previous.click();
+    await expect.poll(() => words.allTextContents()).not.toEqual(before);
+  }
 }
 
 async function expectChineseCharacterInFilteredGrid(page, character) {
@@ -44,11 +49,13 @@ async function expectChineseCharacterInFilteredGrid(page, character) {
   const words = page.locator("#wordGrid .word-card .word-name");
   const next = page.locator("#nextPage");
   for (let i = 0; i < 100; i++) {
-    if (await words.filter({ hasText: character }).count() === 1) return;
+    const current = await words.allTextContents();
+    if (current.some(value => value.trim() === character)) return;
     if (!(await next.isEnabled())) break;
     await next.click();
+    await expect.poll(() => words.allTextContents()).not.toEqual(current);
   }
-  await expect(words.filter({ hasText: character })).toHaveCount(1);
+  expect((await words.allTextContents()).some(value => value.trim() === character)).toBe(true);
 }
 
 test("Chinese grid contains 1,710 unique single-character cards across all pages after U3.5 expansion", async ({ page }) => {
