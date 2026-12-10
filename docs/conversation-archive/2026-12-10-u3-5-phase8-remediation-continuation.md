@@ -1,0 +1,46 @@
+# U3.5 Phase 8 remediation continuation — 2026-12-10
+
+## Owner feedback and scope
+
+The owner asked to complete the remaining Phase 8 remediation before preparing any merge to `main`. Scope remains limited to the Chinese Dictionary Related Words completeness gap and the brief initial-load UI flash. The user also asked how dictionary data is loaded and whether HTML size can be compared with other dictionary sites.
+
+## Dictionary loading architecture clarified
+
+- The selected course's full dictionary dataset is loaded into browser memory; pagination limits rendered cards, not the in-memory data set.
+- Current page sizes: English 100 entries, Chinese 144 entries, Malay 100 entries. Search indexes the full selected-course data.
+- Other courses are not preloaded; they are fetched when selected. Assets are cached within the browser session after first load.
+- Chinese detail data and the Related Words lexicon are fetched on demand when a character detail panel opens.
+- Recommendation: keep this model at current scale; plan chunked/incremental data loading and indexed search as the catalogue expands.
+
+## Related Words remediation — still in progress
+
+Feature branch: `fix/u3.5-related-word-completeness`.
+
+- Runtime resolver builds a complete-word index from approved structured details, exact Dictionary entries and the separate generated lexicon. A row is shown only when pinyin and en/zh/ms translations are all present; missing values are not fabricated.
+- Generator uses the pinned CC-CEDICT snapshot (`cc-cedict-2026-11-20`, CC BY-SA 4.0) for exact headword/pinyin matching and Argos offline en→zh/en→ms translations. Provenance states machine-assisted translation and does not claim independent human/native-speaker review.
+- Generator was revised to translate individual glosses, retain valid gloss pairs when another gloss fails, cache translations globally by normalized source gloss, and remove obvious adjacent duplicate Chinese/Malay tokens before validation.
+- Tests now check pinyin and all three translations, script validity, repeated adjacent translation phrases, and full-catalogue coverage (at least 3,000/3,506 legacy rows and 85%).
+- Prior exact-head generation run #19 failed its 2,000-record floor with 1,751 records / 2,480 candidate terms. That run preceded the per-gloss retention/cache and duplicate-normalization corrections.
+- Latest generator workflow run #24 [#48475907631](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48475907631) was still generating at the time of this archive update. It checked out commit `6cfe021ff7d5cbc2838bd6e3b1994f7defea3343`. The branch subsequently advanced with cache invalidation commits, so the workflow's final push may need a fresh run/reconciliation. No new generated output or full coverage result is claimed yet.
+- The feature branch also bumps the detail renderer cache to `p7`, the content-loader script cache to `p2`, and the build revision to `u3.5-dictionary-p2` so browsers fetch the updated resolver.
+
+## Initial loading flash — implemented and verified
+
+- Root cause: the page-loading cover's normal 120 ms debounce can expose the first unhydrated route briefly if account initialization completes before the selected-course package.
+- Added an immediate cover for the first route only; subsequent user navigation retains the 120 ms debounce.
+- Added a delayed-English-dictionary browser regression and a focused CI workflow.
+- Draft PR #43 was marked ready and squash-merged into `release/u3.5-phase8-preview` as `12cb9d992aa74afaff55e618828bc88c1d8e9068`. It does not touch `main`, Production, or Supabase.
+- Full focused Chinese Dictionary browser workflow #48477055239 passed **16/16 Chromium tests**; push workflow #48477047716 also passed. The browser test deliberately holds the first dictionary asset, confirms the cover appears while it is pending, then confirms the cover clears after the page becomes ready.
+
+## HTML and performance context
+
+- Current staging-candidate `index.html` source remains **429,493 UTF-8 bytes (419.4 KiB)**, with 269,216 inline JavaScript bytes and 102,427 inline CSS bytes. This is a source-file size, not total network transfer.
+- Previously recorded synthetic local Chromium baseline: LCP 188 ms, CLS 0.0002, one 53 ms long task, 1,231 DOM elements, 25 resources and about 1.48 MB aggregate resource transfer. These are lab metrics, not real-user or Cloudflare-network measurements.
+- Public dictionary-site HTML byte counts could not be retrieved consistently with the available page-reading environment, so no guessed competitor comparison is recorded.
+
+## Current state and next steps
+
+- Phase 8 remains **IN PROGRESS**. The Related Words generator, generated data, full-catalogue coverage and browser regression must pass before final staging acceptance.
+- The startup-loading fix is already in the release candidate branch. The Related Words branch is separate and has not been merged.
+- Reconcile the generator run against the latest branch head; inspect record counts, skipped reasons, translation quality patterns and provenance; run Node and Chromium regressions; then open a PR into `release/u3.5-phase8-preview`.
+- Verify the Pages staging preview after the release-branch update. No `main` merge, Production migration/write/deployment or Production Supabase change is authorized by this work.
