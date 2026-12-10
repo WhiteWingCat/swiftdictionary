@@ -169,6 +169,7 @@ CONTEXT_OVERRIDES = {
     "bijak, patuh dan berkelakuan baik."
   ]
 }
+CONTEXT_PINYIN_OVERRIDES = {"一套": "yī tào"}
 CONTEXT_EN_OVERRIDES = {
   "一个": "one; a/an; a single person or thing",
   "朋友": "friend; companion",
@@ -437,6 +438,7 @@ def main():
             if valid_pair: translated.append((source_gloss,z_part,m_part))
         return translated
     for index,(word,hint) in enumerate(sorted(terms.items()),1):
+        hint=CONTEXT_PINYIN_OVERRIDES.get(word,hint)
         if index % 100 == 0: print(json.dumps({"processed":index,"total":len(terms),"enriched":len(records),"skipped":len(skipped)}),flush=True)
         choices=ced.get(word)
         source_id=SOURCE
