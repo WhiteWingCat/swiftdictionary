@@ -2389,6 +2389,10 @@ Lessons and Quiz use one text anchor and size. */
     let profilePreferences = null;
     let pageNavigationVersion = 0;
     let pageLoadingState = null;
+    // The first route must be covered immediately: the account overlay can finish
+    // before its selected-course package, exposing the unhydrated page for 120ms.
+    // Keep the short debounce only for subsequent user-initiated navigation.
+    let hasActivatedInitialPage = false;
     function pageLoadingCopy(page) {
       const language = translationLanguage === "zh" ? "zh" : translationLanguage === "ms" ? "ms" : "en";
       const pageNames = {
@@ -2446,10 +2450,13 @@ Lessons and Quiz use one text anchor and size. */
         if (main) { main.inert = true; main.setAttribute("aria-busy","true"); }
         if (header) header.inert = true;
         token.visible = true;
-      }, 120);
+      }, hasActivatedInitialPage ? 120 : 0);
       Promise.allSettled(pending).then(() => {
         if (pageLoadingState === token) hidePageLoading(token);
-        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) activatePage(page);
+        if (version === pageNavigationVersion && !document.getElementById(pageIds[page])?.hidden) {
+          activatePage(page);
+          hasActivatedInitialPage = true;
+        }
       });
     }
     function runWithPageLoading(page, version, task) {
