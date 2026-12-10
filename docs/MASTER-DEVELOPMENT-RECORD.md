@@ -3704,3 +3704,8 @@ A manual sample audit of the first 2,099-record generated lexicon found semantic
 - Preliminary Pages preview for PR #48 commit `766890f`: https://2d5c95f9.swiftdictionary.pages.dev (branch alias https://fix-u3-5-related-word-final.swiftdictionary.pages.dev). This preview predates the latest generated-data commit and is not yet the final preview.
 - The resolver continues to omit unresolved legacy rows rather than display missing pinyin/translations or guess. The 387-row residual boundary from the PR #46 baseline is a source-coverage limitation requiring another compatible licensed lexicon and/or human review.
 - No `main` merge, Production Supabase change/migration, or Production deployment has occurred.
+
+
+### Correction to the Phase 8 checkpoint above — consolidated candidate
+
+PR #48 has been closed as redundant. Its semantic-quality fixes have been ported directly into the newer PR #46 branch, which now also contains the supplemental FMLD fallback work. The FMLD source is pinned to `jiong3/fmld` commit `de1a3c543fb35ede7f46e335d12f28572578c2b6`, CC BY-SA 4.0; source tags `w` and `m` are retained in provenance. The generator workflow now downloads the pinned FMLD text file and validates both source IDs/licence notices. The PR #46 generator and browser workflows are rerunning against the consolidated candidate; the earlier 89.0%/387-row baseline is no longer the final coverage figure. Do not use the preliminary PR #48 preview as the release preview.
