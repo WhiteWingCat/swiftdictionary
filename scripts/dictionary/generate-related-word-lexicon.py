@@ -50,7 +50,7 @@ def clean_translation(x):
 
 def has_translation_artifact(value):
     text=str(value or "")
-    return bool(re.search(r"\\b(?:Fiji|DENGAN)\\b|DENGAN\\s*=|BAHASA[- ]atas|bergerake|mengangkatangan", text, re.I))
+    return bool(re.search(r"\b(?:Fiji|DENGAN)\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan", text, re.I))
 def normalize_pinyin(value):
     value=str(value or "").lower().replace("u:","ü").replace("v","ü")
     value=unicodedata.normalize("NFD",value).replace("ü","ü")
