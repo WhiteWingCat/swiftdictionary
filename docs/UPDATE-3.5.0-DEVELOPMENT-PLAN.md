@@ -372,3 +372,8 @@ Next gates: finish and inspect the generated lexicon; run Node and focused Chrom
 ## 2026-12-10 — Related Words generator validation update
 
 Run #24 produced **2,085** complete records (2,480 candidates; 395 skipped) and a full-catalogue coverage result of **3,080/3,506 rows (87.8%)**. Structural validation passed; 28/29 Node tests passed. The only failing test caught the malformed Argos Malay phrase `Bukuno kuno` in 旧书. The generator was corrected to normalize this specific token fusion to `Buku kuno`, retaining the duplicate-token quality gate. Workflow #25 [#48477621503](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48477621503) is validating the correction. No output has been promoted or merged yet.
+
+
+## 2026-12-10 — Latest Phase 8 regression checkpoint
+
+The corrected exact-token duplicate checks are committed on `fix/u3.5-related-word-completeness`. Focused Chromium workflow [#48479005208](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48479005208) passed **17/17**, including the initial loading cover and Chinese Dictionary mobile/translation regressions. Draft PR #44 targets `release/u3.5-phase8-preview` only; its current Pages preview for `f273e65` deployed successfully at [a3d4b80f.swiftdictionary.pages.dev](https://a3d4b80f.swiftdictionary.pages.dev). This preview still contains the placeholder lexicon. Related Words generation workflow #30 [#48478998554](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48478998554) is in progress. Keep the PR draft and do not prepare the main merge until generated-data validation and final-head regression/preview gates pass.
