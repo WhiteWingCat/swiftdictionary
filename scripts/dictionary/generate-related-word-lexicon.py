@@ -323,6 +323,10 @@ def main():
         for part in re.split(r"[；;]",str(e.get("related") or "")):
             m=re.match(r"^([\u3400-\u9fff]+)\s*(.*)$",part.strip())
             if m and m.group(1) not in known: terms.setdefault(m.group(1),m.group(2).strip())
+    # Contextual editorial overrides are mandatory lexicon entries even if an upstream
+    # detail package later starts carrying the same word or its source gloss is rejected.
+    for word in CONTEXT_OVERRIDES:
+        terms.setdefault(word, "")
     ced={}
     for line in CEDICT.read_text(encoding="utf-8").splitlines():
         m=re.match(r"^\S+\s+(\S+)\s+\[([^\]]+)\]\s+/(.*)/$",line)
@@ -393,6 +397,8 @@ def main():
                 pinyin=" ".join(tone_mark(x) for x in reading)
                 cleaned=[clean_gloss(value) for value in meanings]
                 cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
+        contextual_override=CONTEXT_OVERRIDES.get(word)
+        english_override=CONTEXT_EN_OVERRIDES.get(word)
         translated=translate_glosses(cleaned) if cleaned else []
         # Use FMLD as a second CC BY-SA 4.0 source when CC-CEDICT has no exact
         # headword, an ambiguous reading, or no translation pair passes quality gates.
@@ -406,6 +412,16 @@ def main():
                     translated=fallback_translated
                     source_id=FMLD_SOURCE
                     source_tag=fallback["sourceTag"]
+                elif contextual_override:
+                    # A curated contextual translation can rescue a term when its
+                    # licensed source provides an exact pinyin but MT output fails.
+                    pinyin=fallback["pinyin"]
+                    cleaned=fallback["meanings"]
+                    source_id=FMLD_SOURCE
+                    source_tag=fallback["sourceTag"]
+        if not translated and contextual_override and pinyin and cleaned:
+            source_gloss=english_override or "; ".join(cleaned[:4])
+            translated=[(source_gloss,contextual_override[0],contextual_override[1])]
         if not translated:
             reason="no exact CC-CEDICT/FMLD match" if not choices else "no gloss passed paired translation validation"
             skipped.append({"word":word,"reason":reason})
@@ -413,8 +429,6 @@ def main():
         gloss="; ".join(source for source,_,_ in translated)
         z=clean_translation("; ".join(dict.fromkeys(z_part for _,z_part,_ in translated)))
         m=clean_translation("; ".join(dict.fromkeys(m_part for _,_,m_part in translated)))
-        contextual_override=CONTEXT_OVERRIDES.get(word)
-        english_override=CONTEXT_EN_OVERRIDES.get(word)
         if contextual_override:
             z,m=contextual_override
         if english_override:
