@@ -344,6 +344,13 @@ test("all Chinese dictionary examples have complete pinyin coverage", async ({ p
   await page.goto("/");
   await expect(page.locator("#search")).toBeVisible();
   await page.waitForFunction(() => typeof window.SwiftDictionaryPinyin?.forText === "function");
+  const dataScripts = [
+    "/data/languages/chinese-dictionary.js",
+    "/data/chinese-characters.js",
+    "/data/chinese-dictionary-u3-5.js",
+    ...Array.from({ length: 8 }, (_, index) => "/data/chinese-dictionary-u3-5-tranche" + (index + 6) + ".js")
+  ];
+  for (const url of dataScripts) await page.addScriptTag({ url });
   const audit = await page.evaluate(() => {
     const entries = [
       ...(window.SWIFT_CHINESE_WORDS || []),
