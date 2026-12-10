@@ -381,7 +381,7 @@ test("Malay Flashcard course and support-language content are loaded",async({pag
   await expect.poll(()=>page.evaluate(()=>window.SwiftDictionaryContentLoader.isLoaded("ms","flashcards","en"))).toBe(true);
   await expect.poll(()=>page.locator(".flash-mode").evaluateAll(nodes=>nodes.map(n=>n.dataset.mode))).toEqual(["word","definition","mixed","sentence"]);
   await expect(page.locator("#translationSelect")).toHaveValue("en");
-  await expect(page.locator("#translationSelect option[value='ms']")).toBeDisabled();
+  await expect(page.locator("#translationSelect option[value='ms']")).toBeEnabled();
 });
 test("Malay Lesson practice support covers all approved questions in both courses",async({page})=>{
   await openMockFlashcards(page);
@@ -391,9 +391,9 @@ test("Malay Lesson practice support covers all approved questions in both course
   });
   const coverage=await page.evaluate(()=>window.SWIFT_MALAY_LEARNING_SUPPORT_CORRECTIONS.lessonCoverage);
   expect(coverage.en).toHaveLength(17);
-  expect(coverage.zh).toHaveLength(17);
+  expect(coverage.zh).toHaveLength(19);
   expect(coverage.en.reduce((sum,item)=>sum+item.questionCount,0)).toBe(112);
-  expect(coverage.zh.reduce((sum,item)=>sum+item.questionCount,0)).toBe(112);
+  expect(coverage.zh.reduce((sum,item)=>sum+item.questionCount,0)).toBe(124);
   expect(coverage.en.every(item=>item.questionCount>0)).toBe(true);
   expect(coverage.zh.every(item=>item.questionCount>0)).toBe(true);
 });
