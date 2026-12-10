@@ -14,15 +14,15 @@ Privacy/legal publication readiness remains deferred per the owner's 2026-12-10 
 
 - Application branch: `release/u3.5-phase8-preview`.
 - Draft PR: [#42 — U3.5 consolidated staging preview candidate](https://github.com/WhiteWingCat/swiftdictionary/pull/42).
-- Current candidate commit: `d1695e2901d1f1a623b4e18518298b332195ad08`.
+- Current candidate commit: `60d262fd00992fed750c48e4e6701a232879e7dd`.
 - The branch is based on current `main`; compare status is ahead with zero commits behind. No merge has occurred.
-- Cloudflare Pages confirmed a successful preview deployment for commit `d1695e2`:
+- Cloudflare Pages confirmed a successful preview deployment for commit `60d262f`:
   - Branch preview: https://release-u3-5-phase8-preview.swiftdictionary.pages.dev
-  - Exact commit preview: https://f6deaf1f.swiftdictionary.pages.dev
+  - Exact commit preview: https://01df56a5.swiftdictionary.pages.dev
   - Cloudflare deployment log: https://dash.cloudflare.com/?to=/4095c6f30d6c1e0454918d2f9726ff6a/pages/view/swiftdictionary/f6deaf1f-c79b-4510-b728-8e3aece0d269
 - The branch build routes non-`main` Pages previews to the isolated Staging Supabase environment and fails closed if required Staging values are absent. The Cloudflare build-routing regression passed.
 - Build artifact hygiene was corrected: all Pages previews and Production builds remove internal docs/archive, `.github`, test tooling, migration sources, staging operations, draft authoring packs, answer-key sources and mock adapters. The build-routing test asserts these paths are absent from preview and Production artifacts.
-- The Cloudflare GitHub app also reported a build for legacy Worker service `swiftdictionary-testing`; for candidate commit `d1695e2`, that Worker build **FAILED / NOT DEPLOYED**. No Worker deployment URL was produced. The successful Pages deployment is separate. Keep the release unmerged; the stale Worker integration should be disconnected in Cloudflare/GitHub settings if the owner wants it fully retired.
+- The Cloudflare GitHub app also reported a build for legacy Worker service `swiftdictionary-testing`; for candidate commit `60d262f`, that Worker build **FAILED / NOT DEPLOYED**. No Worker deployment URL was produced. The successful Pages deployment is separate. Keep the release unmerged; the stale Worker integration should be disconnected in Cloudflare/GitHub settings if the owner wants it fully retired.
 - The remote Pages deployment was confirmed by Cloudflare's deployment status, but this environment's web fetcher could not independently retrieve the rendered `pages.dev` page. Automated Chromium browser tests run against the candidate locally; owner visual review of the live preview remains required.
 
 ## Staging Supabase content and checks
@@ -96,7 +96,7 @@ Target project: **SwiftDictionary Indie Staging**, project ref `ivatvkfrtifgfhee
 
 - Exact Staging data rollback SQL: [2026-12-10 U3.5 Phase 8 rollback](2026-12-10-u3-5-phase8-staging-rollback.sql). It reverts only the exact U3.5 Quiz revision-1 pack rows and removes only the 180 new pending EducationTile preview IDs. It does not touch Production or pre-existing approved Quiz revisions.
 - Application recovery branch: `release/u3.5-phase8-preview`.
-- Current candidate commit: `d1695e2901d1f1a623b4e18518298b332195ad08`.
+- Current candidate commit: `60d262fd00992fed750c48e4e6701a232879e7dd`.
 - Draft PR: [#42](https://github.com/WhiteWingCat/swiftdictionary/pull/42).
 - Preview: https://release-u3-5-phase8-preview.swiftdictionary.pages.dev.
 - Documentation branch: `docs/master-development-record`.
