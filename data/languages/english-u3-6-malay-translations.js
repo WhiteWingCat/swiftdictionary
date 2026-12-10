@@ -2849,6 +2849,481 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
+  },
+  "wood": {
+    "entryId": "u36.en.dictionary.wood",
+    "headwordMs": "kayu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.wood.sense.1",
+        "definitionMs": "Bahan keras yang membentuk batang dan dahan pokok serta digunakan untuk membuat pelbagai benda.",
+        "examplesMs": [
+          "Meja itu diperbuat daripada kayu padu.",
+          "Kami mengumpulkan kayu kering untuk unggun api."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "shy": {
+    "entryId": "u36.en.dictionary.shy",
+    "headwordMs": "pemalu; segan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.shy.sense.1",
+        "definitionMs": "Berasa gementar atau tidak selesa apabila bersama orang lain, khususnya orang yang belum dikenali.",
+        "examplesMs": [
+          "Kanak-kanak yang pemalu itu sentiasa berada dekat dengan ibunya.",
+          "Dia terlalu malu untuk bertanya soalan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "smart": {
+    "entryId": "u36.en.dictionary.smart",
+    "headwordMs": "bijak; pintar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.smart.sense.1",
+        "definitionMs": "Cerdik dan mampu belajar atau memahami sesuatu dengan cepat.",
+        "examplesMs": [
+          "Dia pelajar yang bijak dan sering mengemukakan soalan yang bernas.",
+          "Memeriksa butiran sebelum menandatangani dokumen ialah tindakan yang bijak."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "soft": {
+    "entryId": "u36.en.dictionary.soft",
+    "headwordMs": "lembut; empuk",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.soft.sense.1",
+        "definitionMs": "Tidak keras atau tegang; atau terasa, didengar atau dialami dengan lembut dan menyenangkan.",
+        "examplesMs": [
+          "Bayi itu tidur di atas selimut yang lembut.",
+          "Sila gunakan suara yang perlahan di perpustakaan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "appliance": {
+    "entryId": "u36.en.dictionary.appliance",
+    "headwordMs": "perkakas; peralatan elektrik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.appliance.sense.1",
+        "definitionMs": "Mesin atau peranti yang digunakan di rumah untuk tugas tertentu.",
+        "examplesMs": [
+          "Dapur itu mempunyai peralatan elektrik yang baharu.",
+          "Cabut plag perkakas sebelum membersihkannya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "charger": {
+    "entryId": "u36.en.dictionary.charger",
+    "headwordMs": "pengecas",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.charger.sense.1",
+        "definitionMs": "Peranti yang digunakan untuk membekalkan kuasa elektrik kepada bateri atau produk elektronik.",
+        "examplesMs": [
+          "Saya tertinggal pengecas telefon di rumah.",
+          "Pengecas ini boleh digunakan dengan beberapa peranti."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "mouse": {
+    "entryId": "u36.en.dictionary.mouse",
+    "headwordMs": "tetikus",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.mouse.sense.1",
+        "definitionMs": "Peranti kecil yang digerakkan dengan tangan untuk mengawal penunjuk pada skrin komputer.",
+        "examplesMs": [
+          "Gerakkan tetikus untuk memilih fail itu.",
+          "Tetikus tanpa wayar itu memerlukan bateri baharu."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "account": {
+    "entryId": "u36.en.dictionary.account",
+    "headwordMs": "akaun",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.account.sense.1",
+        "definitionMs": "Rekod atau aturan yang berkaitan dengan seseorang、organisasi atau perkhidmatan dalam talian.",
+        "examplesMs": [
+          "Anda memerlukan akaun untuk menyimpan kemajuan anda.",
+          "Dia menyemak akaun banknya dalam talian."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "folder": {
+    "entryId": "u36.en.dictionary.folder",
+    "headwordMs": "folder; fail",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.folder.sense.1",
+        "definitionMs": "Bekas fizikal atau digital yang digunakan untuk menyimpan dokumen atau fail bersama-sama.",
+        "examplesMs": [
+          "Letakkan dokumen itu di dalam folder biru.",
+          "Cipta folder untuk fail projek anda."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "message": {
+    "entryId": "u36.en.dictionary.message",
+    "headwordMs": "mesej; pesanan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.message.sense.1",
+        "definitionMs": "Maklumat atau komunikasi yang dihantar daripada seseorang atau sistem kepada pihak lain.",
+        "examplesMs": [
+          "Saya menerima mesej daripada rakan sekerja.",
+          "Aplikasi itu memaparkan mesej apabila muat naik selesai."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "notification": {
+    "entryId": "u36.en.dictionary.notification",
+    "headwordMs": "pemberitahuan; notifikasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.notification.sense.1",
+        "definitionMs": "Mesej atau amaran yang memaklumkan seseorang tentang peristiwa、kemas kini atau tindakan.",
+        "examplesMs": [
+          "Saya mematikan pemberitahuan semasa mesyuarat.",
+          "Aplikasi itu menghantar notifikasi tentang kemas kini baharu."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "security": {
+    "entryId": "u36.en.dictionary.security",
+    "headwordMs": "keselamatan; sekuriti",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.security.sense.1",
+        "definitionMs": "Perlindungan daripada bahaya、jenayah atau akses tanpa kebenaran; atau langkah yang digunakan untuk menyediakannya.",
+        "examplesMs": [
+          "Laman web itu menggunakan pemeriksaan keselamatan untuk melindungi akaun.",
+          "Pengawal keselamatan bangunan memeriksa pas pelawat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "subscription": {
+    "entryId": "u36.en.dictionary.subscription",
+    "headwordMs": "langganan; yuran langganan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.subscription.sense.1",
+        "definitionMs": "Aturan seseorang membuat bayaran atau pendaftaran secara berkala untuk menerima perkhidmatan atau penerbitan.",
+        "examplesMs": [
+          "Majalah itu menawarkan langganan tahunan.",
+          "Anda boleh membatalkan langganan pada bila-bila masa."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "payment": {
+    "entryId": "u36.en.dictionary.payment",
+    "headwordMs": "bayaran; pembayaran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.payment.sense.1",
+        "definitionMs": "Wang yang diberikan sebagai商品、perkhidmatan atau kerja; atau tindakan membayar.",
+        "examplesMs": [
+          "Bayaran perlu dibuat sebelum akhir bulan.",
+          "Kami menerima pembayaran anda semalam."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "receipt": {
+    "entryId": "u36.en.dictionary.receipt",
+    "headwordMs": "resit",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.receipt.sense.1",
+        "definitionMs": "Rekod bertulis atau digital yang menunjukkan bahawa wang atau barangan telah diterima.",
+        "examplesMs": [
+          "Simpan resit sekiranya anda memerlukan bayaran balik.",
+          "Kedai itu menghantar resit digital kepada saya melalui e-mel."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "invoice": {
+    "entryId": "u36.en.dictionary.invoice",
+    "headwordMs": "invois; bil",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.invoice.sense.1",
+        "definitionMs": "Dokumen yang menyenaraikan barangan atau perkhidmatan yang dibekalkan serta jumlah wang yang perlu dibayar.",
+        "examplesMs": [
+          "Pembekal menghantar invois melalui e-mel.",
+          "Sila semak invois sebelum membuat pembayaran."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "salary": {
+    "entryId": "u36.en.dictionary.salary",
+    "headwordMs": "gaji; pendapatan tetap",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.salary.sense.1",
+        "definitionMs": "Jumlah wang tetap yang dibayar secara berkala kepada seseorang untuk pekerjaannya.",
+        "examplesMs": [
+          "Gajinya dibayar pada penghujung setiap bulan.",
+          "Dia menerima kenaikan gaji selepas penilaian."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "resume": {
+    "entryId": "u36.en.dictionary.resume",
+    "headwordMs": "resume; riwayat hidup",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.resume.sense.1",
+        "definitionMs": "Dokumen yang merumuskan pendidikan、pengalaman kerja dan kemahiran seseorang untuk memohon pekerjaan.",
+        "examplesMs": [
+          "Dia mengemas kini resumenya sebelum memohon jawatan itu.",
+          "Majikan meminta resume dan maklumat pemberi rujukan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "training": {
+    "entryId": "u36.en.dictionary.training",
+    "headwordMs": "latihan; kursus latihan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.training.sense.1",
+        "definitionMs": "Proses mempelajari dan mempraktikkan kemahiran yang diperlukan untuk pekerjaan atau aktiviti.",
+        "examplesMs": [
+          "Kakitangan baharu menerima latihan keselamatan.",
+          "Pasukan itu menjalani latihan dua kali seminggu."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "client": {
+    "entryId": "u36.en.dictionary.client",
+    "headwordMs": "klien; pelanggan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.client.sense.1",
+        "definitionMs": "Individu atau organisasi yang menerima perkhidmatan profesional daripada seseorang atau perniagaan lain.",
+        "examplesMs": [
+          "Pereka itu membincangkan projek dengan seorang klien.",
+          "Firma guaman itu mempunyai beberapa klien antarabangsa."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "employer": {
+    "entryId": "u36.en.dictionary.employer",
+    "headwordMs": "majikan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.employer.sense.1",
+        "definitionMs": "Individu atau organisasi yang memberikan pekerjaan dan membayar seseorang untuk kerja mereka.",
+        "examplesMs": [
+          "Majikan menyediakan latihan kesihatan dan keselamatan.",
+          "Dia meminta waktu kerja yang fleksibel daripada majikannya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "employee": {
+    "entryId": "u36.en.dictionary.employee",
+    "headwordMs": "pekerja; kakitangan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.employee.sense.1",
+        "definitionMs": "Seseorang yang dibayar untuk bekerja bagi individu atau organisasi.",
+        "examplesMs": [
+          "Setiap pekerja mesti menghadiri taklimat keselamatan.",
+          "Syarikat itu mengambil sepuluh orang pekerja baharu."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "contract": {
+    "entryId": "u36.en.dictionary.contract",
+    "headwordMs": "kontrak; perjanjian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.contract.sense.1",
+        "definitionMs": "Perjanjian rasmi antara individu atau organisasi yang mewujudkan kewajipan atau tanggungjawab.",
+        "examplesMs": [
+          "Kedua-dua pihak menandatangani kontrak itu.",
+          "Kontrak tersebut menerangkan syarat pembayaran."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "promotion": {
+    "entryId": "u36.en.dictionary.promotion",
+    "headwordMs": "kenaikan pangkat; promosi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.promotion.sense.1",
+        "definitionMs": "Peralihan ke jawatan yang lebih tinggi di tempat kerja; atau aktiviti yang menggalakkan orang membeli atau menggunakan sesuatu.",
+        "examplesMs": [
+          "Dia menerima kenaikan pangkat selepas dua tahun.",
+          "Kedai itu mengadakan promosi pada hujung minggu ini."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "vacancy": {
+    "entryId": "u36.en.dictionary.vacancy",
+    "headwordMs": "kekosongan jawatan; jawatan kosong",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.vacancy.sense.1",
+        "definitionMs": "Jawatan yang tersedia dalam sesebuah organisasi, khususnya pekerjaan yang perlu diisi.",
+        "examplesMs": [
+          "Syarikat itu mengiklankan kekosongan jawatan pereka.",
+          "Sila hubungi kami jika jawatan itu masih kosong."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
   }
 });
 })();
