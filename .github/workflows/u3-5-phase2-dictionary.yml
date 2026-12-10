@@ -1,0 +1,109 @@
+name: SwiftDictionary U3.5 Phase 2 Chinese Dictionary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [u3.5-phase2-dictionary]
+    paths:
+      - "index.html"
+      - "data/chinese-dictionary-u3-5.js"
+      - "data/chinese-dictionary-u3-5-tranche6.js"
+      - "data/chinese-dictionary-u3-5-tranche7.js"
+      - "data/chinese-dictionary-u3-5-tranche8.js"
+      - "data/chinese-dictionary-u3-5-tranche9.js"
+      - "data/chinese-dictionary-u3-5-tranche10.js"
+      - "data/chinese-dictionary-u3-5-tranche11.js"
+      - "data/chinese-dictionary-u3-5-tranche12.js"
+      - "data/chinese-dictionary-u3-5-tranche13.js"
+      - "data/chinese-dictionary-u3-5-details.js"
+      - "data/chinese-dictionary-u3-5-reading-overrides.js"
+      - "data/languages/chinese-dictionary.js"
+      - "data/chinese-characters.js"
+      - "data/languages/malay-dictionary-translations-zh.js"
+      - "js/core/content-packages.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "js/core/global-language-selectors.js"
+      - "tests/browser/u3-4-dictionary.spec.js"
+      - "tests/browser/update-2-7-0-chinese-filters.spec.js"
+      - "data/chinese-dictionary-u3-5.css"
+      - "js/core/content-loader.js"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "tests/chinese-dictionary-u3-5.test.cjs"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-phase2-dictionary.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/chinese-dictionary-u3-5.js"
+      - "data/chinese-dictionary-u3-5-tranche6.js"
+      - "data/chinese-dictionary-u3-5-tranche7.js"
+      - "data/chinese-dictionary-u3-5-tranche8.js"
+      - "data/chinese-dictionary-u3-5-tranche9.js"
+      - "data/chinese-dictionary-u3-5-tranche10.js"
+      - "data/chinese-dictionary-u3-5-details.js"
+      - "data/chinese-dictionary-u3-5-reading-overrides.js"
+      - "data/languages/chinese-dictionary.js"
+      - "data/chinese-characters.js"
+      - "data/languages/malay-dictionary-translations-zh.js"
+      - "js/core/content-packages.js"
+      - "js/core/dictionary-translation-overlay.js"
+      - "js/core/global-language-selectors.js"
+      - "tests/browser/u3-4-dictionary.spec.js"
+      - "tests/browser/update-2-7-0-chinese-filters.spec.js"
+      - "data/chinese-dictionary-u3-5.css"
+      - "js/core/content-loader.js"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "tests/chinese-dictionary-u3-5.test.cjs"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-phase2-dictionary.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u3-5-phase2-dictionary-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chinese-dictionary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check changed JavaScript syntax
+        run: |
+          node --check data/chinese-dictionary-u3-5.js
+          node --check data/chinese-dictionary-u3-5-tranche6.js
+          node --check data/chinese-dictionary-u3-5-tranche7.js
+          node --check data/chinese-dictionary-u3-5-tranche8.js
+          node --check data/chinese-dictionary-u3-5-tranche9.js
+          node --check data/chinese-dictionary-u3-5-tranche10.js
+          node --check data/chinese-dictionary-u3-5-tranche11.js
+          node --check data/chinese-dictionary-u3-5-tranche12.js
+          node --check data/chinese-dictionary-u3-5-tranche13.js
+          node --check data/chinese-dictionary-u3-5-details.js
+          node --check data/chinese-dictionary-u3-5-reading-overrides.js
+          node --check js/languages/chinese-dictionary-detail.js
+          node --check js/core/content-loader.js
+          node --check tests/chinese-dictionary-u3-5.test.cjs
+          node --check tests/browser/u3-5-chinese-dictionary.spec.js
+      - name: Validate structured content and pinyin families
+        run: node --test tests/chinese-dictionary-u3-5.test.cjs
+      - name: Install focused browser dependencies
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run focused Chinese Dictionary and regression browser tests
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-4-dictionary.spec.js
+          tests/browser/update-2-7-0-chinese-filters.spec.js
+          --config=playwright.config.js --workers=1 --retries=0

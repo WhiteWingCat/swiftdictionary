@@ -93,8 +93,8 @@ function lessonPractice(x){
 }
 function allLessonsForTypedReadiness(){
   const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-  if(Array.isArray(contentPackage?.lessons?.permanent))return contentPackage.lessons.permanent.map(item=>item.legacySource||item);
-  const catalogue=isChineseCourse()?chineseLessonData:lessonData;
+  if(Array.isArray(contentPackage?.lessons?.permanent)&&contentPackage.lessons.permanent.length)return contentPackage.lessons.permanent.map(item=>item.legacySource||item);
+  const catalogue=isChineseCourse()?chineseLessonData():lessonData;
   return Object.values(catalogue||{}).flat();
 }
 function lessonTypedPractice(x){
@@ -106,15 +106,15 @@ function lessonTypedPractice(x){
 function lessonTypingCopy(en,zh,ms){return course==="zh"?zh:course==="ms"?ms:en;}
 function lessonTypedText(q,field){const translations=q?.[field+"Translations"];const code=translationLanguage||course;return translations&&typeof translations[code]==="string"?translations[code]:(q?.[field]||"");}
     function shuffleLessonOptionOrders(x){const src=x.practices||[x.practice],previous=ls.lastPracticeOptionOrders?.[x.id]||[];const orders=src.map((q,i)=>{const base=q.options.map((_,j)=>j);let order=base.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.length>1&&previous[i]&&order.every((v,j)=>v===previous[i][j])){for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]];}if(order.every((v,j)=>v===previous[i][j]))order.push(order.shift());}return order;});ls.lastPracticeOptionOrders={...(ls.lastPracticeOptionOrders||{}),[x.id]:orders.map(a=>a.slice())};ls.practiceOptionOrders={...(ls.practiceOptionOrders||{}),[x.id]:orders};}
-    const chineseLessonData=window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
+    const chineseLessonData=()=>window.SWIFT_CHINESE_LESSONS||{beginner:[],intermediate:[],advanced:[]};
     const lessons=()=>{
       const contentPackage=window.SWIFT_CONTENT_PACKAGES?.get(course);
-      if(contentPackage?.lessons?.permanent){
+      if(Array.isArray(contentPackage?.lessons?.permanent)&&contentPackage.lessons.permanent.length){
         return contentPackage.lessons.permanent
           .filter(item=>item.difficulty===ls.difficulty)
           .map(item=>item.legacySource||item);
       }
-      if(isChineseCourse())return chineseLessonData[ls.difficulty]||[];
+      if(isChineseCourse())return chineseLessonData()[ls.difficulty]||[];
       if(isEnglishCourse())return lessonData[ls.difficulty]||[];
       throw new Error("Lessons are not available for language: "+course);
     };
@@ -247,7 +247,7 @@ function lessonTopicKey(x){
       }).join("");
       const practiceBox='<div class="lesson-practice-box"><h3>'+(zh?"练习":"Practice")+'</h3><p class="lesson-practice-intro">'+(zh?"完成所有题目并答对，才能结束本课。":"Answer each question correctly. You can retry a question at any time.")+'</p><div class="lesson-practice-progress"><span>'+(zh?"练习进度":"Practice progress")+'</span><strong id="lessonPracticeProgress">0 / '+practiceTotal+' correct</strong></div>'+qs.map((q,i)=>{const compactAnswers=q.options.every(o=>String(o&&typeof o==="object"?(o.zh||o.en||""):o).length<=24);return '<div class="lesson-question" role="group" aria-labelledby="lessonQuestionTitle'+i+'"><h4 class="lesson-question-title" id="lessonQuestionTitle'+i+'">'+(i+1)+'. '+lessonRenderText(q.q)+'</h4><div class="lesson-answer-options'+(compactAnswers?' compact':'')+'">'+q.options.map((o,j)=>'<label><input type="radio" name="lessonAnswer'+i+'" value="'+j+'"> '+lessonRenderText(o)+'</label>').join("")+'</div><button class="secondary-button check-lesson-answer" type="button" data-question="'+i+'">'+(zh?"检查答案":"Check answer")+'</button><p class="lesson-question-feedback" id="lessonAnswerFeedback'+i+'" role="status"></p></div>';}).join("")+typedPracticeHtml+'</div>';
       const practiceTranslationNotice=translationLanguage==="ms"&&!lessonMsRecord(x)?.practices?'<p class="muted-note">Malay translation for practice questions is still being prepared; practice questions remain in their original language.</p>':"";
-       el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2>'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
+       el("lessonReaderContent").innerHTML='<p class="eyebrow">'+ls.difficulty.toUpperCase()+' · '+topicHtml+'</p><h2 id="lessonDetailHeading">'+lessonRenderText(lessonField(x,"title"))+'</h2><p class="page-intro">'+lessonRenderText(lessonField(x,"summary"))+'</p>'+contentBox+practiceTranslationNotice+practiceBox+'<div class="lesson-completion-state" id="lessonCompletionState" aria-live="polite"><span class="lesson-completion-icon">'+(done?"✓":"○")+'</span><p class="lesson-finish-note" id="lessonFinishNote" role="status">'+(done?(zh?"本课已完成。你可以随时免费重新学习。":"Lesson completed. You can revisit it for free."):(zh?"答对所有练习题后，本课会自动标记为已完成。":"Answer every practice question correctly. Your lesson will then be marked complete automatically."))+'</p></div>'+(done?'<div class="lesson-reader-bottom-actions"><button type="button" class="secondary-button" id="lessonBackBottom">'+(zh?"返回课程列表":"Back to lessons")+' →</button></div>':"");
       document.querySelectorAll("#lessonReaderContent [data-lesson-list-toggle]").forEach(button=>button.addEventListener("click",()=>{
         const expanded=button.getAttribute("aria-expanded")==="true";
         button.closest(".lesson-expandable-group").querySelectorAll("[data-expandable-extra]").forEach(item=>{item.hidden=expanded;});
@@ -539,7 +539,7 @@ function openDashboardLessonReview(lessonId,difficulty,languageCode){
       const targetCourse=activeLanguage(languageCode)?languageCode:null;
       if(!targetCourse){openDashboardReview("Lesson review",'<p class="muted-note">This lesson belongs to a language that is not currently active.</p>');return;}
       const lessonCatalogue=targetCourse==="zh"
-        ? (chineseLessonData[difficulty]||[])
+        ? (chineseLessonData()[difficulty]||[])
         : targetCourse==="ms"
           ? (window.SWIFT_MALAY_LESSONS?.[difficulty]||[])
           : (lessonData[difficulty]||[]);

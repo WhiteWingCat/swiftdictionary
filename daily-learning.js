@@ -802,11 +802,13 @@
         .filter(row => row.activity_type === activityType)
         .map(row => row.content_id));
       const available = pool.filter(item => !completedIds.has(item.id));
-      // Never surface yesterday's completed Premium slot as today's first item.
-      // If the curated pool is exhausted, fall back to a free replay.
+      // Selection is completion-driven, not date-driven. The caller passes a
+      // zero-based position within the currently uncompleted daily slots.
+      // Once a learner completes an item it leaves this pool; otherwise the
+      // same assignment remains first after midnight.
       return available.length
-        ? available[(baseIndex + slot + accountOffset) % available.length]
-        : {...pool[(baseIndex + slot + accountOffset) % pool.length],__freeReplay:true};
+        ? available[(slot + accountOffset) % available.length]
+        : {...pool[accountOffset % pool.length],__freeReplay:true};
     }
     const candidates = revisionCandidates(snapshot.lessonResults, snapshot.dailyResults, snapshot.completedToday);
     const best = candidates[0];
@@ -824,13 +826,16 @@
     const previouslyUsedSources = new Set((snapshot.dailyResults || [])
       .filter(row => row.activity_type === "daily_revision" && row.topic_id === candidate.topicId)
       .map(row => {
-        const match = String(row.content_id || "").match(/^revision:[^:]+:([^:]+):/);
+        const match = String(row.content_id || "").match(/^revision:[^:]+:([^:]+)(?::|$)/);
         return match ? match[1] : null;
       }).filter(Boolean));
     const unusedSources = topicPool.filter(item => !previouslyUsedSources.has(item.id));
     const sourcePool = unusedSources.length ? unusedSources : topicPool;
     const source = sourcePool[(dayOrdinal(day) + slot + accountOffset) % sourcePool.length] || dailyApplicationPool()[0];
-    const id = ["revision",candidate.topicId,source.id,day,String(slot+1)].join(":");
+    // Do not encode the calendar date or daily slot in the assignment ID.
+    // With unchanged learning evidence, an uncompleted revision remains the
+    // same across resets; completion updates the evidence and unlocks another.
+    const id = ["revision",candidate.topicId,source.id].join(":");
     return makeRevisionContent(candidate.topicId,id,candidate.reason);
   }
   function resolveSessionContent(activityType, session, fallback) {
@@ -956,7 +961,12 @@
     const activeSessions = [];
     for (const session of openSessionResult.data || []) {
       const startedAt = Date.parse(session.started_at || "");
-      if (!Number.isFinite(startedAt) || startedAt < Date.parse(start) || startedAt >= Date.parse(finish)) {
+      // Daily Topic, Application and Revision assignments survive midnight.
+      // Their allowance still resets independently at the user's local day.
+      // Daily Discovery remains a date-bound global schedule and expires at
+      // the next local allowance boundary if it was left unfinished.
+      const expiresAtReset = session.activity_type === "daily_discovery";
+      if (!Number.isFinite(startedAt) || (expiresAtReset && (startedAt < Date.parse(start) || startedAt >= Date.parse(finish)))) {
         if (!session.id) throw new Error("An expired daily activity session could not be identified for reset.");
         const {error} = await supabaseClient.rpc("abandon_daily_activity_session",{p_session_id:session.id});
         if (error) throw error;
@@ -978,7 +988,7 @@
 
     const slots = {};
     for (const type of Object.keys(activityMeta)) slots[type] = completed[type] || 0;
-    for (const type of Object.keys(activityMeta)) snapshot.content[type] = chooseContent(type,slots[type]);
+    for (const type of Object.keys(activityMeta)) snapshot.content[type] = chooseContent(type,0);
     renderDailyStatus();
     renderCards();
     scheduleDailyReset();
@@ -1079,11 +1089,14 @@
       const seen = new Set();
       completedRows.forEach(row => { if(seen.has(row.content_id)) return; seen.add(row.content_id); const item=resolveSessionContent(type,row,snapshot.content[type]); if(item) cards.push(renderCard(item,null,true)); });
       activeRows.forEach(row => { if(seen.has(row.content_id)) return; seen.add(row.content_id); const item=resolveSessionContent(type,row,snapshot.content[type]); if(item) cards.push(renderCard(item,null,false)); });
-      const completedTodayCount = (snapshot.completedToday || []).filter(row => row.activity_type === type && row.content_id).length;
-      const visibleDailySlots = Math.min(3,limit || 1);
-      const newSlots = Math.max(0,Math.min(remaining-activeRows.length,visibleDailySlots-activeRows.length-completedTodayCount));
+      // Daily Topic, Application and Revision are a sequential queue:
+      // one outstanding assignment is shown at a time. Completing it unlocks
+      // the next item (up to the plan's daily completion limit). Midnight
+      // resets allowance, not the uncompleted assignment. The server-derived
+      // remaining allowance already includes completions across all courses.
+      const newSlots = remaining > 0 && activeRows.length === 0 ? 1 : 0;
       let added = 0;
-      for(let slot=used;added<newSlots && slot<used+20;slot++){
+      for(let slot=0;added<newSlots && slot<1;slot++){
         const item=chooseContent(type,slot);
         if(!item || seen.has(item.id)) continue;
         seen.add(item.id);

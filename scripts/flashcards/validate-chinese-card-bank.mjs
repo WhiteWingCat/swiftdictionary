@@ -15,7 +15,7 @@ catch{errors.push("Generated Chinese Flashcard bank is not valid JSON");}
 const commonSyncFields=["word","pinyin","translationEn","translationZh","availableModes","difficulty","translationLanguages","sourceIds","contentStatus","examplePinyin","sentenceExampleZh"];
 const syncFieldsByGroup={
  characters:[...commonSyncFields,"definitionCueZh","definitionZh","exampleZh","related","hskLevel"],
- vocabulary:[...commonSyncFields,"pinyinNumeric"],
+ vocabulary:[...commonSyncFields,"pinyinNumeric","definitionZh","exampleZh"],
  phrases:[...commonSyncFields,"definitionCueZh","exampleZh"]
 };
 if(generated.status!==pack.status)errors.push("Generated Chinese Flashcard bank draft status does not match its source.");
@@ -62,8 +62,8 @@ for(const [i,c] of (pack.characters||[]).entries()){
   if(c.availableModes.includes("translation")&&c.translationLanguages?.includes("zh")&&!String(c.translationZh||"").trim())errors.push("Character "+c.word+" enables Chinese Translation Recall without a distinct cue");
   if(c.availableModes.includes("translation")&&c.translationLanguages?.includes("zh")&&norm(c.definitionCueZh)===norm(c.translationZh))errors.push("Character "+c.word+" reuses its definition cue as its Chinese translation cue");
   for(const mode of c.availableModes)if(mode!=="translation")modes[mode]++;
-  if(c.translationLanguages?.includes("en")&&c.translationEn)modes.translation_en++;
-  if(c.translationLanguages?.includes("zh")&&c.translationZh&&norm(c.definitionCueZh||c.definitionZh)!==norm(c.translationZh))modes.translation_zh++;
+  if(c.availableModes?.includes("translation")&&c.translationLanguages?.includes("en")&&c.translationEn)modes.translation_en++;
+  if(c.availableModes?.includes("translation")&&c.translationLanguages?.includes("zh")&&c.translationZh&&norm(c.definitionCueZh||c.definitionZh)!==norm(c.translationZh))modes.translation_zh++;
  }
  if(c.translationLanguages?.includes("zh")&&!c.translationZh)errors.push("Character "+c.word+" advertises a missing Chinese equivalent");
 }
@@ -75,14 +75,16 @@ for(const [i,v] of (pack.vocabulary||[]).entries()){
  if(!v.pinyinNumeric||!v.translationEn)errors.push("Vocabulary "+v.word+" needs pinyin and an English gloss");
  if(typeof v.examplePinyin!=="string"||!v.examplePinyin.trim())optionalWarnings.push("Vocabulary "+v.word+" has no sentence Pinyin (not used by current Sentence Recall).");
  if(!Array.isArray(v.sourceIds)||!v.sourceIds.includes("cc-cedict-2026-11-20"))errors.push("Vocabulary "+v.word+" is missing CC-CEDICT provenance");
- if(!Array.isArray(v.availableModes)||v.availableModes.some(mode=>!["word","translation"].includes(mode)))errors.push("Vocabulary "+v.word+" has invalid mode eligibility");
+ if(!Array.isArray(v.availableModes)||v.availableModes.some(mode=>!["word","definition","translation","sentence"].includes(mode)))errors.push("Vocabulary "+v.word+" has invalid mode eligibility");
  if(v.availableModes?.includes("word")&&(!v.pinyin||!v.pinyin.trim()))errors.push("Vocabulary "+v.word+" enables Word Recall without Pinyin");
+ if(v.availableModes?.includes("definition")&&(!v.definitionZh||norm(v.definitionZh).includes(norm(v.word))))errors.push("Vocabulary "+v.word+" enables Definition Recall without a distinct Chinese definition cue");
+ if(v.availableModes?.includes("sentence")&&(!v.exampleZh||!v.exampleZh.includes(v.word)))errors.push("Vocabulary "+v.word+" enables Sentence Recall without a target-bearing Chinese example");
  if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("en")&&!String(v.translationEn||"").trim())errors.push("Vocabulary "+v.word+" enables English Translation Recall without a direct gloss");
  if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("zh")&&!String(v.translationZh||"").trim())errors.push("Vocabulary "+v.word+" enables Chinese Translation Recall without a direct equivalent");
  if(v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionZh)===norm(v.translationZh))errors.push("Vocabulary "+v.word+" reuses its definition cue as its Chinese translation cue");
- if(v.availableModes?.includes("word"))modes.word++;
- if(v.translationLanguages?.includes("en")&&v.translationEn)modes.translation_en++;
- if(v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionCueZh||v.definitionZh)!==norm(v.translationZh))modes.translation_zh++;
+ for(const mode of v.availableModes||[])if(mode!=="translation")modes[mode]++;
+ if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("en")&&v.translationEn)modes.translation_en++;
+ if(v.availableModes?.includes("translation")&&v.translationLanguages?.includes("zh")&&v.translationZh&&norm(v.definitionCueZh||v.definitionZh)!==norm(v.translationZh))modes.translation_zh++;
 }
 for(const [i,p] of (pack.phrases||[]).entries()){
  if(!p.id||ids.has(p.id))errors.push("Phrase "+i+" has a missing or duplicate ID");ids.add(p.id);
@@ -91,8 +93,8 @@ for(const [i,p] of (pack.phrases||[]).entries()){
  if(norm(p.definitionCueZh)===norm(p.translationZh))errors.push("Phrase "+p.word+" reuses its definition cue as its translation cue");
  if(!Array.isArray(p.availableModes)||["word","definition","translation","sentence"].some(mode=>!p.availableModes.includes(mode)))errors.push("Phrase "+p.word+" does not support all four Chinese modes");
  for(const mode of p.availableModes||[])if(mode!=="translation")modes[mode]++;
- if(p.translationLanguages?.includes("en")&&p.translationEn)modes.translation_en++;
- if(p.translationLanguages?.includes("zh")&&p.translationZh&&norm(p.definitionCueZh||p.definitionZh)!==norm(p.translationZh))modes.translation_zh++;
+ if(p.availableModes?.includes("translation")&&p.translationLanguages?.includes("en")&&p.translationEn)modes.translation_en++;
+ if(p.availableModes?.includes("translation")&&p.translationLanguages?.includes("zh")&&p.translationZh&&norm(p.definitionCueZh||p.definitionZh)!==norm(p.translationZh))modes.translation_zh++;
 }
 
 const normPinyin=x=>String(x||"").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"");
@@ -138,7 +140,8 @@ function blankAllOccurrencesForCheck(sentence,word){
  const blanked=source.split(target).join("_____").replace(/(?:_____){2,}/g,"_____");
  return blanked===source?source+" _____":blanked;
 }
-for(const c of [...(pack.characters||[]),...(pack.phrases||[])]){
+for(const c of [...(pack.characters||[]),...(pack.vocabulary||[]),...(pack.phrases||[])]){
+ if(!c.availableModes?.includes("sentence"))continue;
  const sourceExample=String(c.exampleZh||""),sentence=String(c.sentenceExampleZh||sourceExample),word=String(c.word||"");
  if(!sourceExample.includes(word))errors.push("Source example does not contain its target: "+word);
  if(!sentence.includes(word))errors.push("Sentence Recall example does not contain its target: "+word);
@@ -200,7 +203,12 @@ for(const [mode,language,key] of [["word","zh","word"],["definition","zh","defin
 }
 if(characterSourceMatches!==(pack.characters||[]).length)errors.push("Not all Chinese character cards were source-checked");
 if(vocabularyPinyinMatches!==(pack.vocabulary||[]).length)errors.push("Not all vocabulary Pinyin pairs were checked");
-if((pack.characters||[]).length!==519||(pack.vocabulary||[]).length!==904||(pack.phrases||[]).length!==24)errors.push("Chinese Flashcard content counts changed without updating the QA baseline");
+if((pack.characters||[]).length!==519||(pack.vocabulary||[]).length!==904||(pack.phrases||[]).length!==60)errors.push("Chinese Flashcard content counts changed without updating the QA baseline");
+if(coverage.word!==1483||coverage.definition!==201||coverage.translation_en!==1451||coverage.translation_zh!==227||coverage.sentence!==697)errors.push("Chinese Flashcard mode coverage differs from the Phase 5 audited targets.");
+const eligibleZhCues=allCards.filter(card=>supports(card,"translation","zh")).map(card=>norm(cueFor(card,"translation","zh")));
+if(new Set(eligibleZhCues).size!==eligibleZhCues.length)errors.push("Chinese same-language Translation Recall cues must be unique.");
+const eligibleSentenceCues=allCards.filter(card=>supports(card,"sentence")).map(card=>norm(String(card.sentenceExampleZh||card.exampleZh||"").split(card.word).join("{{blank}}")));
+if(new Set(eligibleSentenceCues).size!==eligibleSentenceCues.length)errors.push("Chinese Sentence Recall cues must be unique after answer blanking.");
 
 if(release&&warnings.length)errors.push("Release mode requires all mode-specific Chinese definitions, examples and pinyin to be complete.");
 if(errors.length){console.error("Chinese Flashcard validation failed:");for(const e of errors)console.error(" - "+e);process.exit(1);}

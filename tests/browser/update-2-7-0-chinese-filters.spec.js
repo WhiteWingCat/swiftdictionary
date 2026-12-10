@@ -36,14 +36,14 @@ async function chooseDictionaryOption(page,id,label){
 
 async function resetChineseGridToFirstPage(page) {
   const previous = page.locator("#previousPage");
-  for (let i = 0; i < 10 && await previous.isEnabled(); i++) await previous.click();
+  for (let i = 0; i < 20 && await previous.isEnabled(); i++) await previous.click();
 }
 
 async function expectChineseCharacterInFilteredGrid(page, character) {
   await resetChineseGridToFirstPage(page);
   const words = page.locator("#wordGrid .word-card .word-name");
   const next = page.locator("#nextPage");
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 20; i++) {
     if (await words.filter({ hasText: character }).count() === 1) return;
     if (!(await next.isEnabled())) break;
     await next.click();
@@ -51,7 +51,7 @@ async function expectChineseCharacterInFilteredGrid(page, character) {
   await expect(words.filter({ hasText: character })).toHaveCount(1);
 }
 
-test("Chinese grid contains 725 unique single-character cards across all pages", async ({ page }) => {
+test("Chinese grid contains 1,710 unique single-character cards across all pages after U3.5 expansion", async ({ page }) => {
   await page.goto("/");
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
@@ -59,7 +59,7 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
   const next = page.locator("#nextPage");
   const words = page.locator("#wordGrid .word-card .word-name");
   const seen = new Set();
-  for (let pageIndex = 0; pageIndex < 10; pageIndex++) {
+  for (let pageIndex = 0; pageIndex < 20; pageIndex++) {
     const current = await words.allTextContents();
     expect(current.length).toBeGreaterThan(0);
     for (const raw of current) {
@@ -71,7 +71,7 @@ test("Chinese grid contains 725 unique single-character cards across all pages",
     if (!(await next.isEnabled())) break;
     await next.click();
   }
-  expect(seen.size).toBe(725);
+  expect(seen.size).toBe(1710);
 });
 
 

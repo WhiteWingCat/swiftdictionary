@@ -1121,6 +1121,22 @@ window.applySwiftMalayLearningSupportOverrides = function() {
         {q:"Kata hubung manakah memperkenalkan tindakan yang berlaku selepas sesuatu keadaan, dengan maksud “lalu” atau “maka”?",options:["于是 — lalu; maka","尽管 — walaupun","然而 — namun begitu","尤其 — terutamanya"]}
 ],
       
+      "zh-i-cause-effect": [
+        {q:"Apakah maksud 因为?",options:["jadi; oleh itu","kerana","oleh itu","sebab; punca"]},
+        {q:"Apakah maksud 所以?",options:["oleh itu","sebab; punca","jadi; oleh itu","kerana"]},
+        {q:"Apakah maksud 因此?",options:["sebab; punca","kerana","jadi; oleh itu","oleh itu"]},
+        {q:"Apakah maksud 原因?",options:["sebab; punca","kerana","jadi; oleh itu","oleh itu"]},
+        {q:"Ayat manakah merupakan ungkapan yang semula jadi daripada pelajaran ini?",options:["Saya tidak tahu perkataan ini.","Oleh sebab hujan, kita tinggal di rumah.","Sila ulang sekali lagi.","Hari ini hari apa?"]},
+        {q:"Apakah pendekatan yang lebih berkesan ketika mempelajari perkataan baharu?",options:["Hafal bentuk aksara tetapi abaikan maknanya.","Anggap semua perkataan sebagai sinonim.","Berlatih menggunakan ayat dan konteks.","Tidak perlu berlatih sebutan."]}
+      ],
+      "zh-i-concession-contrast": [
+        {q:"Apakah maksud 虽然?",options:["walaupun","biarpun","namun begitu","masih; tetap"]},
+        {q:"Apakah maksud 尽管?",options:["namun begitu","masih; tetap","walaupun","biarpun"]},
+        {q:"Apakah maksud 不过?",options:["masih; tetap","biarpun","walaupun","namun begitu"]},
+        {q:"Apakah maksud 仍然?",options:["masih; tetap","biarpun","walaupun","namun begitu"]},
+        {q:"Ayat manakah paling mencerminkan fokus pelajaran ini?",options:["Isu ini memerlukan kajian lanjut.","Walaupun perjalanan itu jauh, kami tetap berjaya sampai ke sana.","Mari kita bincangkan perkara ini esok.","Sila letakkan bahan-bahan itu di atas meja."]},
+        {q:"Apakah yang perlu dipertimbangkan ketika menganalisis ungkapan yang lebih kompleks?",options:["Lihat aksara secara berasingan sahaja.","Abaikan sasaran pembaca atau pendengar.","Konteks, laras bahasa dan hubungan antara ayat.","Gugurkan semua kata hubung."]}
+      ],
       "zh-b-pinyin-foundations": [
         {q:"Suku kata yang manakah menggunakan nada pertama?",options:["ibu (mā)","rami; kebas (má)","kuda (mǎ)","memarahi (mà)"]},
         {q:"Aksara Cina manakah disebut mǎ dengan nada ketiga?",options:["ibu (mā)","rami; kebas (má)","kuda (mǎ)","memarahi (mà)"]},

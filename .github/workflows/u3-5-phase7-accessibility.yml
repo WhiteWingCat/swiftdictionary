@@ -1,0 +1,72 @@
+name: U3.5 Phase 7 Accessibility Regression
+
+on:
+  push:
+    branches:
+      - u3.5-phase7-accessibility-fixes
+      - u3.5-phase6-linguistic-qa
+      - u3.5-phase7-candidate-regression
+      - u3.5-phase7-axe-audit
+      - u3.5-phase7-axe-audit
+    paths:
+      - "lessons.js"
+      - "release-notes.js"
+      - "flashcards.js"
+      - "games.js"
+      - "index.html"
+      - "mock-testing.js"
+      - "tests/browser/u3-4-global-shell.spec.js"
+      - "tests/browser/u3-4-lessons.spec.js"
+      - "tests/browser/u3-2-feature-loading.spec.js"
+      - "tests/browser/u3-3-games-hub.spec.js"
+      - "tests/browser/u3-4-quiz-design.spec.js"
+      - "tests/browser/u3-5-phase7-accessibility.spec.js"
+      - "tests/browser/u3-5-phase7-axe.spec.js"
+      - ".github/workflows/u3-5-phase7-accessibility.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  accessibility-browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test axe-core
+          npx playwright install --with-deps chromium
+      - name: Validate changed JavaScript syntax
+        run: |
+          node --check lessons.js
+          node --check release-notes.js
+          node --check flashcards.js
+          node --check games.js
+          node --check mock-testing.js
+      - name: Run Phase 7 accessibility browser regression
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-5-phase7-accessibility.spec.js --config=playwright.config.js --workers=2 --retries=0
+      - name: Run axe-core accessibility audit
+        env:
+          CI: "true"
+        run: npx playwright test tests/browser/u3-5-phase7-axe.spec.js --config=playwright.config.js --workers=1 --retries=0
+      - name: Run focused language-pair and responsive regressions
+        if: always()
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-2-feature-loading.spec.js
+          tests/browser/u3-3-games-hub.spec.js
+          tests/browser/u3-4-quiz-design.spec.js
+          tests/browser/u3-4-global-shell.spec.js
+          tests/browser/u3-4-lessons.spec.js
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          tests/browser/u3-5-chinese-quiz-content.spec.js
+          --grep "Global course and translation selectors|Malay course supports Malay|Responsive shared shell|all nine English, Chinese and Malay course/translation pairs|Chinese Lessons refresh English, Chinese and Malay translations|Malay Lessons keep native Malay titles and explanations|Chinese Dictionary shows translated Common Contexts|Chinese detail enrichment and Pinyin Family remain inside a narrow mobile viewport|Chinese–Chinese Pinyin questions|Chinese–English sentence translation questions|Chinese–Malay Pinyin questions|Chinese–Malay translation questions|inactive feature runtimes stay off the cold Dictionary path and load once on demand|precomputed Dictionary index preserves search semantics and logs constrained mobile latency|direct Quiz hash navigation loads the Quiz feature on demand|direct Lessons hash navigation loads Lessons and Daily Learning on demand|direct Games hash navigation loads the Games hub on demand|Chinese expansion and detail assets remain lazy until the Chinese Dictionary is opened|Quiz difficulty navigation remains compact and readable on mobile|Shared page banners remain within mobile viewport without horizontal overflow|Quiz answer cards remain readable without horizontal overflow on mobile|Desktop EducationTile question layout moves the unchanged board left|EducationTile visibly slides the nine-tile board and fades the question panel in and out|EducationTile uses document scrolling and keeps the viewport position when answers rerender|Rapid course switching followed by EducationTile start never leaves a loading screen"
+          --config=playwright.config.js --workers=2 --retries=0

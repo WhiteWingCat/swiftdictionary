@@ -545,3 +545,39 @@ test("permanent lesson category pills provide readable bilingual spacing", async
   expect(parseFloat(styles.padding)).toBeGreaterThanOrEqual(8);
   expect(parseFloat(styles.gap)).toBeGreaterThanOrEqual(3);
 });
+
+
+test("Malay Lessons keep native Malay titles and explanations in the Malay–Malay pair",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator("#courseSelect").selectOption("ms");
+  await page.locator("#translationSelect").selectOption("ms");
+  await page.locator('[data-page="lessons"]').click();
+  const card=page.locator('#lessonCards [data-lesson-id="ms-b-greetings"]');
+  await expect(card).toBeVisible({timeout:15000});
+  await expect(page.locator("#courseSelect")).toHaveValue("ms");
+  await expect(page.locator("#translationSelect")).toHaveValue("ms");
+  await expect(card.locator("h3")).toContainText("Memberi salam dan menyapa");
+  await expect(card.locator("p")).toContainText("Pelajari sapaan biasa");
+  await expect(card.locator(".lesson-chip")).toContainText("Salam dan sapaan");
+});
+
+test("Chinese Lessons refresh English, Chinese and Malay translations without stale content",async({page})=>{
+  await prepareLessonsShell(page);
+  await page.locator("#courseSelect").selectOption("zh");
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(page.locator("#courseSelect")).toHaveValue("zh");
+  await expect(page.locator("#translationSelect")).toHaveValue("en");
+  const card=page.locator('#lessonCards [data-lesson-id="zh-b-family-relationships"]');
+  await expect(card).toBeVisible({timeout:15000});
+  await expect(card.locator("h3")).toContainText("Family members and kinship terms");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(card.locator("h3")).toContainText("家庭成员与亲属称呼");
+  await expect(page.locator("#lessonsBannerDescription")).toContainText("通过讲解");
+  await page.locator("#translationSelect").selectOption("ms");
+  await expect(card.locator("h3")).toHaveText("Ahli keluarga dan panggilan saudara-mara");
+  await page.locator("#translationSelect").selectOption("en");
+  await expect(card.locator("h3")).toContainText("Family members and kinship terms");
+  await page.locator("#translationSelect").selectOption("zh");
+  await expect(card.locator("h3")).toContainText("家庭成员与亲属称呼");
+  await expect(page.locator("#lessonCards [data-lesson-id]")).toHaveCount(24);
+});

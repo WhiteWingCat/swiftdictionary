@@ -1,0 +1,1846 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u3.5-phase5-zh-en-expansion-0.1",
+  "learning_language_code": "zh",
+  "translation_language_code": "en",
+  "notes": "Phase 5 additive draft supplement: 48 EducationTile-original questions and 12 Quiz-reuse candidates (80/20). All items remain pending review. Do not import or approve without a separate owner-authorized staging gate.",
+  "questions": [
+    {
+      "question_id": "et-zh-en-u35-o-q-b-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "日常量词",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一___水”中，哪个量词最自然？",
+      "explanation_learning": "“杯”用于饮料；“一杯水”是常见搭配。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which measure word naturally completes “一___水” (a cup of water)?",
+      "explanation_translation": "杯 is used for drinks; 一杯水 is a common expression.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "杯",
+          "translation_text": "cup measure word"
+        },
+        {
+          "id": "b",
+          "learning_text": "张",
+          "translation_text": "measure word for flat objects"
+        },
+        {
+          "id": "c",
+          "learning_text": "本",
+          "translation_text": "measure word for books"
+        },
+        {
+          "id": "d",
+          "learning_text": "条",
+          "translation_text": "measure word for long objects"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-b-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "地点表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者正在图书馆学习？",
+      "explanation_learning": "“在 + 地点 + 动词”表示动作发生的地点。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence says that the speaker is studying at the library?",
+      "explanation_translation": "在 + place + verb identifies where an action takes place.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我在图书馆学习。",
+          "translation_text": "I study at the library."
+        },
+        {
+          "id": "b",
+          "learning_text": "我图书馆在学习。",
+          "translation_text": "Unnatural order: “I library at study.”"
+        },
+        {
+          "id": "c",
+          "learning_text": "我在学习图书馆。",
+          "translation_text": "I am studying the library."
+        },
+        {
+          "id": "d",
+          "learning_text": "图书馆我学习在。",
+          "translation_text": "Unnatural order: “Library I study at.”"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-b-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "时间副词",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个词表示“not yet”？",
+      "explanation_learning": "“还没”表示某件事到目前为止尚未发生或完成。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which expression means “not yet”?",
+      "explanation_translation": "还没 means that something has not happened or been completed yet.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "还没",
+          "translation_text": "not yet"
+        },
+        {
+          "id": "b",
+          "learning_text": "已经",
+          "translation_text": "already"
+        },
+        {
+          "id": "c",
+          "learning_text": "马上",
+          "translation_text": "immediately; soon"
+        },
+        {
+          "id": "d",
+          "learning_text": "刚才",
+          "translation_text": "just now"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-b-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "因果连接词",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个连接词用于引出原因？",
+      "explanation_learning": "“因为”引出原因，常与“所以”搭配表示结果。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which connector introduces a reason?",
+      "explanation_translation": "因为 introduces a reason and often pairs with 所以 for the result.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "因为",
+          "translation_text": "because"
+        },
+        {
+          "id": "b",
+          "learning_text": "所以",
+          "translation_text": "therefore; so"
+        },
+        {
+          "id": "c",
+          "learning_text": "但是",
+          "translation_text": "but; however"
+        },
+        {
+          "id": "d",
+          "learning_text": "然后",
+          "translation_text": "then; afterwards"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-i-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "把字句",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话正确使用“把”字句表示关上窗户？",
+      "explanation_learning": "“把”字句把受事放在动词前；“关上”表示动作达到关闭的结果。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence correctly uses the 把 construction to say that the window was closed?",
+      "explanation_translation": "The 把 construction places the object before the verb; 关上 expresses the result of closing.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我把窗户关上了。",
+          "translation_text": "I closed the window."
+        },
+        {
+          "id": "b",
+          "learning_text": "我关把窗户上了。",
+          "translation_text": "I close the window with 把 in the wrong position."
+        },
+        {
+          "id": "c",
+          "learning_text": "我把关上窗户了。",
+          "translation_text": "把 is placed before 关上, which makes the sentence ungrammatical."
+        },
+        {
+          "id": "d",
+          "learning_text": "我窗户把关了上。",
+          "translation_text": "The object and 把 are placed in the wrong order."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-i-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "经验体",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示说话者曾经去过北京？",
+      "explanation_learning": "动词后加“过”常表示曾经有过某种经历。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence says that the speaker has been to Beijing before?",
+      "explanation_translation": "过 after a verb commonly marks a past experience.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我去过北京。",
+          "translation_text": "I have been to Beijing."
+        },
+        {
+          "id": "b",
+          "learning_text": "我去了北京。",
+          "translation_text": "I went to Beijing."
+        },
+        {
+          "id": "c",
+          "learning_text": "我正在去北京。",
+          "translation_text": "I am on my way to Beijing."
+        },
+        {
+          "id": "d",
+          "learning_text": "我想去北京。",
+          "translation_text": "I want to go to Beijing."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-i-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "同时动作",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表示两个动作同时进行？",
+      "explanation_learning": "“一边……一边……”表示两个动作同时进行。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence describes two actions happening at the same time?",
+      "explanation_translation": "一边……一边…… describes two actions happening simultaneously.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我一边听音乐，一边做作业。",
+          "translation_text": "I listen to music while doing homework."
+        },
+        {
+          "id": "b",
+          "learning_text": "我先听音乐，再做作业。",
+          "translation_text": "I listen to music first, then do homework."
+        },
+        {
+          "id": "c",
+          "learning_text": "我因为听音乐，所以做作业。",
+          "translation_text": "Because I listen to music, I do homework."
+        },
+        {
+          "id": "d",
+          "learning_text": "我虽然听音乐，但是做作业。",
+          "translation_text": "Although I listen to music, I do homework."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-i-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "动作顺序",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个句子表示先洗手，再吃饭？",
+      "explanation_learning": "“先……再……”用于说明两个动作的先后顺序。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence says to wash hands first and eat afterwards?",
+      "explanation_translation": "先……再…… marks the order of two actions.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "我先洗手，再吃饭。",
+          "translation_text": "I wash my hands first, then eat."
+        },
+        {
+          "id": "b",
+          "learning_text": "我一边洗手，一边吃饭。",
+          "translation_text": "I wash my hands while eating."
+        },
+        {
+          "id": "c",
+          "learning_text": "我因为洗手，所以吃饭。",
+          "translation_text": "Because I wash my hands, I eat."
+        },
+        {
+          "id": "d",
+          "learning_text": "我洗手比吃饭。",
+          "translation_text": "I wash hands more than eat."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-a-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "递进关联",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个结构表示递进补充信息？",
+      "explanation_learning": "“不但……而且……”表示递进关系，后半句补充更进一步的信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which paired structure adds information in an escalating way?",
+      "explanation_translation": "不但……而且…… expresses addition or progression, with the second clause adding further information.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "不但……而且……",
+          "translation_text": "not only... but also..."
+        },
+        {
+          "id": "b",
+          "learning_text": "虽然……但是……",
+          "translation_text": "although... nevertheless..."
+        },
+        {
+          "id": "c",
+          "learning_text": "因为……所以……",
+          "translation_text": "because... therefore..."
+        },
+        {
+          "id": "d",
+          "learning_text": "如果……就……",
+          "translation_text": "if... then..."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-a-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "让步关系",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话表达让步，即使下雨仍然出发？",
+      "explanation_learning": "“尽管……仍然……”表示让步，后半句说明结果没有因此改变。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence expresses concession: leaving even though it is raining?",
+      "explanation_translation": "尽管……仍然…… expresses concession: the result remains despite the condition.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "尽管下雨，我们仍然出发。",
+          "translation_text": "Although it is raining, we are still leaving."
+        },
+        {
+          "id": "b",
+          "learning_text": "因为下雨，我们仍然出发。",
+          "translation_text": "Because it is raining, we are still leaving."
+        },
+        {
+          "id": "c",
+          "learning_text": "如果下雨，我们仍然出发。",
+          "translation_text": "If it rains, we still leave."
+        },
+        {
+          "id": "d",
+          "learning_text": "不但下雨，而且我们出发。",
+          "translation_text": "Not only rain, but we leave."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-a-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "前提与结果",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个结构表示接受前提后推出结果？",
+      "explanation_learning": "“既然……就……”表示承认某个前提，并据此推出结果。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which structure introduces a premise and then draws a consequence?",
+      "explanation_translation": "既然……就…… accepts a premise and draws a consequence from it.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "既然……就……",
+          "translation_text": "since... then..."
+        },
+        {
+          "id": "b",
+          "learning_text": "虽然……但是……",
+          "translation_text": "although... nevertheless..."
+        },
+        {
+          "id": "c",
+          "learning_text": "一边……一边……",
+          "translation_text": "while... at the same time..."
+        },
+        {
+          "id": "d",
+          "learning_text": "与其……不如……",
+          "translation_text": "rather than... it is better to..."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-q-a-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "取舍表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个表达强调两种选择中更倾向后者？",
+      "explanation_learning": "“与其……不如……”用于比较两种选择，并提出更倾向的方案。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which structure recommends the second option over the first?",
+      "explanation_translation": "与其……不如…… compares two choices and recommends the latter.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "与其……不如……",
+          "translation_text": "rather than... it is better to..."
+        },
+        {
+          "id": "b",
+          "learning_text": "不但……而且……",
+          "translation_text": "not only... but also..."
+        },
+        {
+          "id": "c",
+          "learning_text": "因为……所以……",
+          "translation_text": "because... therefore..."
+        },
+        {
+          "id": "d",
+          "learning_text": "无论……都……",
+          "translation_text": "no matter... all..."
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-b-13",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "量词用法",
+      "answer_language_code": "zh",
+      "prompt_learning": "“张”常用于量度纸张等扁平物品。",
+      "explanation_learning": "“张”常用于纸、票、桌子等扁平或表面较平的物品。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "张 is commonly used to count flat objects such as sheets of paper.",
+      "explanation_translation": "张 commonly counts flat or sheet-like items such as paper and tickets.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-b-14",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "日期表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "“前天”表示昨天之后的一天。",
+      "explanation_learning": "“前天”表示今天之前的第二天；昨天才是今天之前的一天。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "前天 means the day after yesterday.",
+      "explanation_translation": "前天 means the day before yesterday, not the day after yesterday.",
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-b-15",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "地点介词",
+      "answer_language_code": "zh",
+      "prompt_learning": "“在”可以放在地点前，说明动作发生的位置。",
+      "explanation_learning": "“我在学校学习”中的“在学校”说明学习发生的地点。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "在 can appear before a place to show where an action occurs.",
+      "explanation_translation": "In 我在学校学习, 在学校 identifies where the studying takes place.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-b-16",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "量词搭配",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一杯水”是自然的量词搭配。",
+      "explanation_learning": "“杯”常用于饮料，所以“一杯水”是正确搭配。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "一杯水 is a natural measure-word expression.",
+      "explanation_translation": "杯 is used for drinks, so 一杯水 is a correct collocation.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-i-17",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "经验体",
+      "answer_language_code": "zh",
+      "prompt_learning": "“过”放在动词后，常表示曾经有过某种经历。",
+      "explanation_learning": "“去过北京”表示以前有去北京的经历，不只是说明一次具体的过去动作。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "过 after a verb often marks an experience someone has had before.",
+      "explanation_translation": "去过北京 means having had the experience of visiting Beijing, not merely describing one specific past action.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-i-18",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "动态助词",
+      "answer_language_code": "zh",
+      "prompt_learning": "“了”在所有句子中都只表示过去时。",
+      "explanation_learning": "“了”还可以表示情况变化或新状态，不能简单等同于过去时。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "了 only marks past tense in every sentence.",
+      "explanation_translation": "了 can also mark a change or a new situation; it is not simply a past-tense marker.",
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-i-19",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "比较句式",
+      "answer_language_code": "zh",
+      "prompt_learning": "“比”常用于比较两个对象在某种性质上的差异。",
+      "explanation_learning": "“A比B高”表示A在高度上超过B。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "比 is commonly used to compare a quality between two things.",
+      "explanation_translation": "A比B高 means A is taller than B.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-i-20",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "同时动作",
+      "answer_language_code": "zh",
+      "prompt_learning": "“一边……一边……”通常表示两个动作同时进行。",
+      "explanation_learning": "例如“一边听音乐，一边做作业”表示两个动作同时发生。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "一边……一边…… usually describes two actions happening at the same time.",
+      "explanation_translation": "For example, listening to music while doing homework describes simultaneous actions.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-a-21",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "必要条件",
+      "answer_language_code": "zh",
+      "prompt_learning": "“除非……否则……”可用于表达必要条件。",
+      "explanation_learning": "“除非你提前预约，否则可能没有座位”说明预约是避免没有座位的必要条件。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "除非……否则…… can express a necessary condition.",
+      "explanation_translation": "Unless you book ahead, there may be no seats; booking is the necessary condition.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-a-22",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "递进关系",
+      "answer_language_code": "zh",
+      "prompt_learning": "“不但……而且……”用于补充递进的信息。",
+      "explanation_learning": "后半句通常在前半句基础上补充更进一步的信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "不但……而且…… adds further information in an escalating relationship.",
+      "explanation_translation": "The second clause adds further information to the first.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-a-23",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "让步关系",
+      "answer_language_code": "zh",
+      "prompt_learning": "“尽管……但是……”用于表达转折或让步关系。",
+      "explanation_learning": "前半句提出不利条件，后半句说明结果或行动仍然成立。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "尽管……但是…… expresses contrast or concession.",
+      "explanation_translation": "The first clause presents an adverse condition; the second states what still holds.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "et-zh-en-u35-o-t-a-24",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "目的表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "“以免”常用于说明为了避免某种不希望发生的情况。",
+      "explanation_learning": "“以免”引出希望避免的结果，而不是说明结果已经发生。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "以免 is often used to describe an action taken to prevent an unwanted outcome.",
+      "explanation_translation": "以免 introduces an outcome one hopes to avoid; it does not say that it has already happened.",
+      "expected_boolean": false
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-b-25",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "饮食词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "请把水倒进这个{{blank}}里。",
+      "explanation_learning": "“杯子”是盛放饮料的容器。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: Please pour the water into this {{blank}}.",
+      "explanation_translation": "杯子 is a container for holding a drink.",
+      "accepted_answers": [
+        "杯子"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-b-26",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "交通词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天早上乘{{blank}}去学校。",
+      "explanation_learning": "“乘公共汽车”表示乘坐巴士出行。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: I take the {{blank}} to school every morning.",
+      "explanation_translation": "乘公共汽车 means to travel by bus.",
+      "accepted_answers": [
+        "公共汽车"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-b-27",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "方位词",
+      "answer_language_code": "zh",
+      "prompt_learning": "她把书放在桌子{{blank}}。",
+      "explanation_learning": "“桌子上”表示物品位于桌面。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: She puts the book {{blank}} the table.",
+      "explanation_translation": "桌子上 means on the surface of the table.",
+      "accepted_answers": [
+        "上"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-b-28",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "休闲活动",
+      "answer_language_code": "zh",
+      "prompt_learning": "我们星期六去公园{{blank}}。",
+      "explanation_learning": "“去公园玩”表示到公园进行休闲活动。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: We go to the park to {{blank}} on Saturday.",
+      "explanation_translation": "去公园玩 means going to the park for leisure.",
+      "accepted_answers": [
+        "玩"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-i-29",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "报告写作",
+      "answer_language_code": "zh",
+      "prompt_learning": "这份报告需要先检查，再进行{{blank}}。",
+      "explanation_learning": "“修改”表示根据检查结果作出调整。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: This report needs to be checked before it is {{blank}}.",
+      "explanation_translation": "修改 means to revise something after checking it.",
+      "accepted_answers": [
+        "修改"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-i-30",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "预约安排",
+      "answer_language_code": "zh",
+      "prompt_learning": "如果没有提前预约，可能需要{{blank}}。",
+      "explanation_learning": "“等待”表示在某事发生前暂时停留。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: Without an appointment, you may need to {{blank}}.",
+      "explanation_translation": "等待 means to wait for something.",
+      "accepted_answers": [
+        "等待"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-i-31",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "课堂学习",
+      "answer_language_code": "zh",
+      "prompt_learning": "他一边听讲，一边认真做{{blank}}。",
+      "explanation_learning": "“做笔记”表示记录课堂或阅读中的重点。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: He listens carefully while taking {{blank}}.",
+      "explanation_translation": "做笔记 means to take notes.",
+      "accepted_answers": [
+        "笔记"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-i-32",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "工作影响",
+      "answer_language_code": "zh",
+      "prompt_learning": "这项决定会对后续工作产生重要{{blank}}。",
+      "explanation_learning": "“产生影响”表示对其他事情造成作用或改变。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: This decision will have an important {{blank}} on later work.",
+      "explanation_translation": "产生影响 means to have an effect on something.",
+      "accepted_answers": [
+        "影响"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-a-33",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "实证论证",
+      "answer_language_code": "zh",
+      "prompt_learning": "研究结论必须建立在充分的实证{{blank}}之上。",
+      "explanation_learning": "“证据”是支持判断或结论的材料。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: Research conclusions must be based on sufficient empirical {{blank}}.",
+      "explanation_translation": "证据 is evidence that supports a judgement or conclusion.",
+      "accepted_answers": [
+        "证据"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-a-34",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "评价方法",
+      "answer_language_code": "zh",
+      "prompt_learning": "在比较不同方案时，应先明确评价{{blank}}。",
+      "explanation_learning": "“标准”是判断或比较时采用的准则。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: When comparing proposals, clarify the evaluation {{blank}} first.",
+      "explanation_translation": "标准 means the criteria used for judgement or comparison.",
+      "accepted_answers": [
+        "标准"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-a-35",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "论证边界",
+      "answer_language_code": "zh",
+      "prompt_learning": "即使存在不确定性，也应清楚说明推论的{{blank}}。",
+      "explanation_learning": "“限制”说明某个推论适用的边界。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: Even when uncertainty exists, the {{blank}} of an inference should be stated clearly.",
+      "explanation_translation": "限制 identifies the limits within which an inference applies.",
+      "accepted_answers": [
+        "限制"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-l-a-36",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "概念界定",
+      "answer_language_code": "zh",
+      "prompt_learning": "为避免误读，作者需要进一步界定核心{{blank}}。",
+      "explanation_learning": "“概念”是思考或讨论中的基本观念。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Complete the sentence: To avoid misinterpretation, the author needs to define the central {{blank}} more precisely.",
+      "explanation_translation": "概念 is a basic idea used in thought or discussion.",
+      "accepted_answers": [
+        "概念"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-b-37",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常物品",
+      "answer_language_code": "zh",
+      "prompt_learning": "出门前，我会检查手机、钱包和{{blank}}。",
+      "explanation_learning": "钥匙是出门时常要携带的物品。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Before leaving home, I check my phone, wallet and {{blank}}.",
+      "explanation_translation": "Keys are commonly checked before leaving home.",
+      "accepted_answers": [
+        "钥匙"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-b-38",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "饮料词汇",
+      "answer_language_code": "zh",
+      "prompt_learning": "天气很热，我们想喝一杯{{blank}}。",
+      "explanation_learning": "“冰水”表示冷却的水，适合炎热天气饮用。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "It is very hot, so we want a glass of {{blank}}.",
+      "explanation_translation": "冰水 means chilled water, which is suitable in hot weather.",
+      "accepted_answers": [
+        "冰水"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-b-39",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "公共场所礼仪",
+      "answer_language_code": "zh",
+      "prompt_learning": "图书馆里应该保持{{blank}}，不要大声说话。",
+      "explanation_learning": "“安静”表示没有明显噪声。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "In a library, people should remain {{blank}} and avoid speaking loudly.",
+      "explanation_translation": "安静 means quiet or free from noticeable noise.",
+      "accepted_answers": [
+        "安静"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-b-40",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "日常作息",
+      "answer_language_code": "zh",
+      "prompt_learning": "我每天晚上十点左右{{blank}}。",
+      "explanation_learning": "“睡觉”表示进入睡眠状态。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "I usually {{blank}} at around ten every night.",
+      "explanation_translation": "睡觉 means to go to sleep.",
+      "accepted_answers": [
+        "睡觉"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-i-41",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "转折连接",
+      "answer_language_code": "zh",
+      "prompt_learning": "虽然已经很晚了，{{blank}}他仍然继续复习。",
+      "explanation_learning": "“但是”引出与前文预期不同的情况。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Although it was already late, {{blank}} he continued revising.",
+      "explanation_translation": "但是 introduces a contrast with the expectation in the first clause.",
+      "accepted_answers": [
+        "但是"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-i-42",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "动作顺序",
+      "answer_language_code": "zh",
+      "prompt_learning": "她先整理资料，{{blank}}开始写报告。",
+      "explanation_learning": "“然后”表示接着发生的动作。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "She organised the materials first and {{blank}} began writing the report.",
+      "explanation_translation": "然后 introduces the next action in a sequence.",
+      "accepted_answers": [
+        "然后"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-i-43",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "递进表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "我不但会说中文，{{blank}}会写汉字。",
+      "explanation_learning": "“而且”与“不但”搭配，补充递进的信息。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "I can not only speak Chinese, {{blank}} I can also write Chinese characters.",
+      "explanation_translation": "而且 pairs with 不但 to add further information.",
+      "accepted_answers": [
+        "而且"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-i-44",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "程度比较",
+      "answer_language_code": "zh",
+      "prompt_learning": "这道题比上一道{{blank}}，需要更多时间思考。",
+      "explanation_learning": "“复杂”表示组成或关系较多，不容易理解。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "This question is {{blank}} than the previous one and needs more thought.",
+      "explanation_translation": "复杂 means complicated or involving many parts or relationships.",
+      "accepted_answers": [
+        "复杂"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-a-45",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "研究方法",
+      "answer_language_code": "zh",
+      "prompt_learning": "由于样本规模有限，这项研究的结论仍需进一步{{blank}}。",
+      "explanation_learning": "“验证”表示通过检查或证据确认是否正确。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Because the sample is limited, the study's conclusion still needs further {{blank}}.",
+      "explanation_translation": "验证 means to verify something through checks or evidence.",
+      "accepted_answers": [
+        "验证"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-a-46",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "论点支持",
+      "answer_language_code": "zh",
+      "prompt_learning": "该论点看似合理，却缺少足够的数据{{blank}}。",
+      "explanation_learning": "“支持”表示提供理由或证据来帮助某个观点成立。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "The argument seems reasonable but lacks sufficient data {{blank}}.",
+      "explanation_translation": "支持 means to support a claim with reasons or evidence.",
+      "accepted_answers": [
+        "支持"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-a-47",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "论证前提",
+      "answer_language_code": "zh",
+      "prompt_learning": "在提出结论之前，研究者必须明确说明论证的{{blank}}。",
+      "explanation_learning": "“前提”是推理或论证成立所依据的条件。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Before presenting a conclusion, researchers must state the argument's {{blank}} clearly.",
+      "explanation_translation": "前提 is an assumption or condition on which reasoning is based.",
+      "accepted_answers": [
+        "前提"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-o-b-a-48",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "准确表达",
+      "answer_language_code": "zh",
+      "prompt_learning": "与其追求表面上的速度，不如优先确保结果的{{blank}}。",
+      "explanation_learning": "“准确性”强调结果与事实或标准相符。",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Rather than pursuing superficial speed, prioritise the {{blank}} of the result.",
+      "explanation_translation": "准确性 emphasises that a result matches the facts or a standard.",
+      "accepted_answers": [
+        "准确性"
+      ]
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-01",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "zh-b-numbers-dates-time",
+      "answer_language_code": "zh",
+      "prompt_learning": "中文日期通常按什么顺序排列？",
+      "explanation_learning": "中文日期通常按从大到小的顺序排列：年、月、日。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-numbers-dates-time-05",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "What is the usual Chinese date order?",
+      "explanation_translation": "Chinese dates normally follow a largest-to-smallest order: year, month, then day.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "年、月、日",
+          "translation_text": "Year, month, day"
+        },
+        {
+          "id": "o2",
+          "learning_text": "月、日、年",
+          "translation_text": "Month, day, year"
+        },
+        {
+          "id": "o3",
+          "learning_text": "日、月、年",
+          "translation_text": "Day, month, year"
+        },
+        {
+          "id": "o4",
+          "learning_text": "年、日、月",
+          "translation_text": "Year, day, month"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-02",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "zh-b-common-actions",
+      "answer_language_code": "zh",
+      "prompt_learning": "在学校或自学中获取知识、练习技能，通常用哪个动词？",
+      "explanation_learning": "“学习”表示获取知识或练习技能，可以作动词使用，例如“学习中文”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-common-actions-06",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which word means “to study” or “to learn”?",
+      "explanation_translation": "学习 means “to study” or “to learn” and can be used as a verb, as in 学习中文.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "学习",
+          "translation_text": "To study; learn"
+        },
+        {
+          "id": "o2",
+          "learning_text": "休息",
+          "translation_text": "To rest"
+        },
+        {
+          "id": "o3",
+          "learning_text": "工作",
+          "translation_text": "To work"
+        },
+        {
+          "id": "o4",
+          "learning_text": "睡觉",
+          "translation_text": "To sleep"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-03",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "zh-b-places-getting-around",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话询问地铁站的位置？",
+      "explanation_learning": "“地铁站在哪里？”用“地点 + 在哪里”询问某个地方的位置。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-places-getting-around-04",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence asks where the subway station is?",
+      "explanation_translation": "地铁站在哪里? asks for a location using the pattern “place + 在哪里” (where is the place?).",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "地铁站在哪里？",
+          "translation_text": "Where is the subway station?"
+        },
+        {
+          "id": "o2",
+          "learning_text": "地铁站是什么？",
+          "translation_text": "What is a subway station?"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我去地铁站。",
+          "translation_text": "I am going to the subway station."
+        },
+        {
+          "id": "o4",
+          "learning_text": "地铁站很大。",
+          "translation_text": "The subway station is large."
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-04",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "zh-b-places-getting-around",
+      "answer_language_code": "zh",
+      "prompt_learning": "乘客等候火车或公共交通工具的地方通常叫什么？",
+      "explanation_learning": "“车站”泛指车辆停靠和乘客上下车的站点；具体可用“火车站”或“汽车站”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-b-places-getting-around-03",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "At what place do passengers wait for trains or public transport?",
+      "explanation_translation": "车站 is a general term for a transport station where vehicles stop and passengers board or alight; specific types include train and bus stations.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "车站",
+          "translation_text": "Station"
+        },
+        {
+          "id": "o2",
+          "learning_text": "学校",
+          "translation_text": "School"
+        },
+        {
+          "id": "o3",
+          "learning_text": "医院",
+          "translation_text": "Hospital"
+        },
+        {
+          "id": "o4",
+          "learning_text": "家",
+          "translation_text": "Home; family"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-05",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "zh-i-comparisons",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种句型表示A的某种性质程度低于B？",
+      "explanation_learning": "“A没有B那么 + 形容词”表示A不具备B那么高的某种程度，即A不如B……。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-comparisons-06",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence pattern indicates that A has a lower degree of a quality than B?",
+      "explanation_translation": "A没有B那么 + adjective means A is not as [adjective] as B.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "A没有B那么 + adjective",
+          "translation_text": "A is not as ... as B"
+        },
+        {
+          "id": "o2",
+          "learning_text": "A比B + adjective",
+          "translation_text": "A is more ... than B"
+        },
+        {
+          "id": "o3",
+          "learning_text": "A跟B一样 + adjective",
+          "translation_text": "A is as ... as B"
+        },
+        {
+          "id": "o4",
+          "learning_text": "A最 + adjective",
+          "translation_text": "A is the most ..."
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-06",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "zh-i-grammar-particles",
+      "answer_language_code": "zh",
+      "prompt_learning": "在中文名词短语中，哪个结构助词通常连接修饰语与中心名词？",
+      "explanation_learning": "“的”连接修饰语和名词，也常用来标记所属关系；“我的书”表示这本书属于我。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-grammar-particles-01",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which particle commonly marks possession in 我的书?",
+      "explanation_translation": "的 links a modifier to a noun and often marks possession. 我的书 means the book belongs to me.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "的",
+          "translation_text": "Possessive/attributive particle"
+        },
+        {
+          "id": "o2",
+          "learning_text": "了",
+          "translation_text": "Completion or change"
+        },
+        {
+          "id": "o3",
+          "learning_text": "过",
+          "translation_text": "Experience"
+        },
+        {
+          "id": "o4",
+          "learning_text": "着",
+          "translation_text": "Ongoing state"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-07",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "zh-i-grammar-particles",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪句话说明说话者在前一天观看了一部电影？",
+      "explanation_learning": "“了”放在动词“看”后，表示看电影这一动作已经发生或完成。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-grammar-particles-02",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which sentence reports that the speaker viewed a film on the previous day?",
+      "explanation_translation": "了 after the verb 看 marks the movie-watching event as having occurred or been completed.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "我昨天看了电影",
+          "translation_text": "I watched a movie yesterday"
+        },
+        {
+          "id": "o2",
+          "learning_text": "我昨天看过电影吗",
+          "translation_text": "Awkward tense and question: “Did I have the experience of watching a movie yesterday?”"
+        },
+        {
+          "id": "o3",
+          "learning_text": "我电影昨天看着",
+          "translation_text": "Unnatural order: “I movie yesterday watch (ongoing).”"
+        },
+        {
+          "id": "o4",
+          "learning_text": "我昨天电影了看",
+          "translation_text": "Unnatural order: “I yesterday movie completed-watch.”"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-08",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "zh-i-sentence-expansion",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪一组关联词表示条件及其结果？",
+      "explanation_learning": "“如果”提出条件，“就”引出该条件成立时的结果。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-i-sentence-expansion-03",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which pair expresses a condition and its result?",
+      "explanation_translation": "如果 states a condition, and 就 introduces the result if that condition is met.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "如果……就……",
+          "translation_text": "If... then..."
+        },
+        {
+          "id": "o2",
+          "learning_text": "虽然……但是……",
+          "translation_text": "Although... however..."
+        },
+        {
+          "id": "o3",
+          "learning_text": "先……然后……",
+          "translation_text": "First... then..."
+        },
+        {
+          "id": "o4",
+          "learning_text": "一边……一边……",
+          "translation_text": "Simultaneous actions"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-09",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "zh-a-connectors",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个词常用于简要归纳前文的主要观点？",
+      "explanation_learning": "“总之”用于概括前面的讨论或重点，并引出简要总结。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-connectors-04",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which expression is commonly used to briefly sum up the main idea?",
+      "explanation_translation": "总之 signals a summary of the preceding discussion or main points.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "总之",
+          "translation_text": "In short"
+        },
+        {
+          "id": "o2",
+          "learning_text": "于是",
+          "translation_text": "Thereupon"
+        },
+        {
+          "id": "o3",
+          "learning_text": "然而",
+          "translation_text": "However"
+        },
+        {
+          "id": "o4",
+          "learning_text": "尤其",
+          "translation_text": "Especially"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-10",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "zh-a-nuanced-vocabulary",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪个词常表示某事发生得比预期晚？",
+      "explanation_learning": "“才”在时间表达中常强调事情发生得较晚，或比预期更迟，例如“他十点才来”。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-nuanced-vocabulary-01",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which word often suggests that something happened later than expected?",
+      "explanation_translation": "In time expressions, 才 often emphasises that something happens late or later than expected, as in 他十点才来.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "才",
+          "translation_text": "Only then; not until"
+        },
+        {
+          "id": "o2",
+          "learning_text": "就",
+          "translation_text": "Already; then; soon"
+        },
+        {
+          "id": "o3",
+          "learning_text": "最",
+          "translation_text": "Most"
+        },
+        {
+          "id": "o4",
+          "learning_text": "更",
+          "translation_text": "Even more"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-11",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "zh-a-nuanced-vocabulary",
+      "answer_language_code": "zh",
+      "prompt_learning": "哪种表达可以说明一本书的内容或难度适合刚开始学习该主题的人？",
+      "explanation_learning": "“适合”表示某人或某物符合特定需要或条件；“适合初学者”就是适用于刚开始学习的人。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-a-nuanced-vocabulary-05",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which expression tells a reader that a book is appropriate for someone beginning the subject?",
+      "explanation_translation": "适合 means to be suitable for a particular need or condition. 适合初学者 means suitable for beginners.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "这本书适合初学者",
+          "translation_text": "This book is suitable for beginners"
+        },
+        {
+          "id": "o2",
+          "learning_text": "这本书发现初学者",
+          "translation_text": "This book discovers beginners"
+        },
+        {
+          "id": "o3",
+          "learning_text": "这本书发明初学者",
+          "translation_text": "This book invents beginners"
+        },
+        {
+          "id": "o4",
+          "learning_text": "这本书终于初学者",
+          "translation_text": "This book finally beginners"
+        }
+      ],
+      "correct_option_id": "o1"
+    },
+    {
+      "question_id": "et-zh-en-u35-reuse-12",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "zh-a-connectors",
+      "answer_language_code": "zh",
+      "prompt_learning": "要表达“条件如何变化，结果始终相同”，通常使用哪种关联词结构？",
+      "explanation_learning": "“无论多忙”表示忙碌程度不构成限制，“都会回信”说明结果始终如此。",
+      "source_kind": "quiz_reuse",
+      "source_question_id": "zh-en-extra-06",
+      "source_revision": 1,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "prompt_translation": "Which paired structure expresses that the result stays the same regardless of changing conditions?",
+      "explanation_translation": "无论多忙 means that any level of busyness is no obstacle; 都会回信 states the consistent result.",
+      "options": [
+        {
+          "id": "o1",
+          "learning_text": "无论……都……",
+          "translation_text": "No matter... all..."
+        },
+        {
+          "id": "o2",
+          "learning_text": "因为……所以……",
+          "translation_text": "Because... therefore..."
+        },
+        {
+          "id": "o3",
+          "learning_text": "既然……就……",
+          "translation_text": "Since... then..."
+        },
+        {
+          "id": "o4",
+          "learning_text": "除非……否则……",
+          "translation_text": "Unless... otherwise..."
+        }
+      ],
+      "correct_option_id": "o1"
+    }
+  ]
+}

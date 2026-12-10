@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10141c">
   <meta name="description" content="SwiftDictionary helps you explore English, Simplified Chinese and Malaysian Standard Malay vocabulary, pinyin, meanings, examples, and character structure.">
-  <meta name="swift-build-revision" content="u3.4-ui-polish-09">
+  <meta name="swift-build-revision" content="u3.5-dictionary-p1">
   <title>SwiftDictionary — Everyday English</title>
   <style>:root{
       color-scheme: dark;
@@ -758,10 +758,14 @@ Lessons and Quiz use one text anchor and size. */
           <div id="modalDefinition" class="definition"></div>
         </section>
         <section class="detail-section">
-          <h3>Common context</h3>
+          <h3>Examples</h3>
           <ul id="modalExamples" class="example-list"></ul>
         </section>
-        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related words</h3><div id="modalRelated" class="tip"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
+        <section id="chineseContextsSection" class="detail-section" hidden>
+          <h3>Common Contexts</h3>
+          <div id="modalChineseContexts" class="chinese-enrichment-list"></div>
+        </section>
+        <section id="structureSection" class="detail-section"><h3>Stroke order &amp; character structure</h3><div class="stroke-lesson"><div id="strokeCanvas" class="stroke-canvas" aria-label="Chinese character stroke-order animation"></div><div><strong>Stroke-by-stroke practice</strong><p id="strokeStatus" class="stroke-status" aria-live="polite">Preparing stroke data…</p><div class="stroke-controls"><button id="strokePlay" type="button">▶ Play</button><button id="strokePause" type="button" disabled>Ⅱ Pause</button><button id="strokeReplay" type="button" disabled>↻ Replay</button><button id="strokePrevious" type="button" disabled>← Previous</button><button id="strokeNext" type="button" disabled>Next →</button></div><p class="stroke-fallback">Stroke data is loaded from the Hanzi Writer data service. An internet connection is required for the animation.</p></div></div><div id="modalBreakdown" class="tip"></div></section><section id="relatedSection" class="detail-section"><h3>Related Words</h3><div id="modalRelated" class="chinese-enrichment-list"></div></section><section id="pinyinFamilySection" class="detail-section" hidden><h3>Pinyin Family</h3><div id="modalPinyinFamily"></div></section><section id="tenseSection" class="detail-section" hidden><h3>Verb forms</h3><div id="modalTenses" class="tense-grid"></div></section>
         
         <div class="modal-footer">
           <span id="modalNavigationStatus" class="modal-navigation-status" aria-live="polite"></span>
@@ -822,7 +826,7 @@ Lessons and Quiz use one text anchor and size. */
   <script src="js/languages/adapters.js?v=3.0.0-ms2"></script>
   <script src="js/core/dictionary-search-index.js?v=3.2.0-p1"></script>
   <script src="js/core/content-packages.js?v=3.0.0"></script>
-  <script src="js/core/content-loader.js?v=3.2.0-p2"></script>
+  <script src="js/core/content-loader.js?v=3.5.0-p1"></script>
   <script src="js/core/feature-loader.js?v=3.2.1-p81"></script>
   <script src="js/core/ui-notifications.js?v=3.2.0-p2"></script>
   <script>
@@ -873,24 +877,15 @@ Lessons and Quiz use one text anchor and size. */
       }
     }
     function syncMalayTargetOptionAvailability() {
-      // Malay is a valid support language for English and Chinese courses.
-      // In the Malay course itself, English or Chinese is the support language.
-      const profileLearningCode=document.getElementById("preferenceLearning")?.value||course;
-      const activeLearningCode=course==="ms"?"ms":profileLearningCode;
-      const available=activeLearningCode!=="ms";
+      // All registered learning languages may also be selected as the support language.
+      // In particular, Malay–Malay is a supported same-language pair; do not silently
+      // disable it or rewrite the user's selection to English.
       for (const selectorId of ["translationSelect","preferenceTranslation"]) {
         const option=document.querySelector("#"+selectorId+' option[value="ms"]');
         if(option){
-          option.disabled=!available;
-          option.title=available?"":"Choose English or Simplified Chinese as the support language for the Malay course.";
+          option.disabled=false;
+          option.removeAttribute("title");
         }
-      }
-      if(!available&&translationLanguage==="ms"){
-        translationLanguage="en";
-        const main=document.getElementById("translationSelect");
-        const preference=document.getElementById("preferenceTranslation");
-        if(main)main.value="en";
-        if(preference)preference.value="en";
       }
       window.SwiftGlobalSelectors?.sync();
     }
@@ -1505,6 +1500,24 @@ Lessons and Quiz use one text anchor and size. */
         tenseSection.hidden = !forms;
         if (forms) { const t=document.getElementById("modalTenses"); t.innerHTML=""; forms.forEach(([label,value])=>{const card=document.createElement("div");card.className="tense-card";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;card.append(strong,span);t.appendChild(card);}); }
       }
+      const chineseContextsSection = document.getElementById("chineseContextsSection");
+      const pinyinFamilySection = document.getElementById("pinyinFamilySection");
+      if (isChineseCourse() && window.SwiftChineseDictionaryDetail?.render) {
+        void window.SwiftChineseDictionaryDetail.render({
+          item,
+          entries: words,
+          translationLanguage,
+          onSelectCharacter: character => {
+            const target = words.find(entry => entry?.word === character);
+            if (target) openWord(target);
+          }
+        });
+      } else {
+        if (chineseContextsSection) chineseContextsSection.hidden = true;
+        if (pinyinFamilySection) pinyinFamilySection.hidden = true;
+        const relatedSection = document.getElementById("relatedSection");
+        if (relatedSection) relatedSection.querySelector("h3").textContent = "Related Words";
+      }
       updateSaveButton();
       document.getElementById("previousButton").hidden = dashboardFavoriteModal;
       document.getElementById("nextButton").hidden = dashboardFavoriteModal;
@@ -1671,7 +1684,7 @@ Lessons and Quiz use one text anchor and size. */
         : null;
       const selector=document.getElementById("translationSelect");
       const requestedLanguage=nextLanguage || selector.value || "en";
-      translationLanguage=requestedLanguage==="ms" && course==="ms" ? "en" : requestedLanguage;
+      translationLanguage=requestedLanguage;
       window.SWIFT_ACTIVE_COURSE = course;
       window.SWIFT_ACTIVE_TRANSLATION = translationLanguage;
       syncMalayTargetOptionAvailability();

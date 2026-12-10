@@ -9590,7 +9590,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "translationLanguages": [
         "en"
       ],
-      "sentenceExampleZh": "这家商店离地铁站很近。"
+      "sentenceExampleZh": "这家商店离地铁站很近。",
+      "sentenceExamplePinyin": "Zhè jiā shāngdiàn lí dìtiězhàn hěn jìn."
     },
     {
       "id": "zh-char-7ecf",
@@ -9844,7 +9845,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
         "en",
         "zh"
       ],
-      "sentenceExampleZh": "这件行李很轻，可以自己拿。"
+      "sentenceExampleZh": "这本书很轻，放进包里不会累。",
+      "sentenceExamplePinyin": "Zhè běn shū hěn qīng, fàng jìn bāo lǐ bú huì lèi."
     },
     {
       "id": "zh-char-6e05",
@@ -9928,7 +9930,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "translationLanguages": [
         "en"
       ],
-      "sentenceExampleZh": "雨停后，天气终于放晴了。"
+      "sentenceExampleZh": "明天放晴以后，我们去公园散步。",
+      "sentenceExamplePinyin": "Míngtiān fàngqíng yǐhòu, wǒmen qù gōngyuán sànbù."
     },
     {
       "id": "zh-char-79cb",
@@ -14502,7 +14505,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "difficulty": "advanced",
       "translationLanguages": [
-        "en"
+        "en",
+        "zh"
       ]
     },
     {
@@ -14607,12 +14611,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Bā yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公历一年中的第八个月，通常位于夏末。"
     },
     {
       "id": "zh-vocab-0002",
@@ -14630,12 +14638,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāng máng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "替他人分担任务或提供协助。"
     },
     {
       "id": "zh-vocab-0003",
@@ -14653,12 +14665,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāng zhù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "给予他人支持，让事情能够顺利完成。"
     },
     {
       "id": "zh-vocab-0004",
@@ -14676,12 +14691,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shū bāo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学生携带课本和文具的背袋。"
     },
     {
       "id": "zh-vocab-0005",
@@ -14699,12 +14718,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bāo zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "外皮包裹馅料并经过蒸制的面食。"
     },
     {
       "id": "zh-vocab-0006",
@@ -14722,12 +14745,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhǔn bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "事先安排并备妥所需事项。"
     },
     {
       "id": "zh-vocab-0007",
@@ -14745,12 +14772,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shè bèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "完成特定任务所需要的器材和工具。"
     },
     {
       "id": "zh-vocab-0008",
@@ -14768,12 +14799,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bǐ jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把两个对象放在一起，找出它们的异同。"
     },
     {
       "id": "zh-vocab-0009",
@@ -14791,12 +14826,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Bǐ rú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "举出具体例子时使用的表达。"
     },
     {
       "id": "zh-vocab-0010",
@@ -14814,12 +14853,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zuǒ bian",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "与右侧相对的方向。"
     },
     {
       "id": "zh-vocab-0011",
@@ -14837,12 +14880,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "páng biān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "紧邻某人或某物的位置。"
     },
     {
       "id": "zh-vocab-0012",
@@ -14860,12 +14907,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīng cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "频繁地、按照规律反复发生。"
     },
     {
       "id": "zh-vocab-0013",
@@ -14883,12 +14934,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "cháng jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "容易遇到或看到的情况。"
     },
     {
       "id": "zh-vocab-0014",
@@ -14906,12 +14961,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "供飞机起降以及旅客乘搭的场所。"
     },
     {
       "id": "zh-vocab-0015",
@@ -14929,12 +14988,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guǎng chǎng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公众聚集、休息或举办活动的开放空间。"
     },
     {
       "id": "zh-vocab-0016",
@@ -14952,12 +15015,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "chàng gē",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "以声音演唱旋律。"
     },
     {
       "id": "zh-vocab-0017",
@@ -14975,12 +15042,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hé chàng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "多人共同演唱同一首作品。"
     },
     {
       "id": "zh-vocab-0018",
@@ -14998,12 +15069,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某个动作或事件发生的一回。"
     },
     {
       "id": "zh-vocab-0019",
@@ -15021,12 +15096,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xià cì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前之后的下一回机会。"
     },
     {
       "id": "zh-vocab-0020",
@@ -15044,12 +15123,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dǎ diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过电话设备与他人通话。"
     },
     {
       "id": "zh-vocab-0021",
@@ -15067,12 +15150,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dǎ qiú",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "进行篮球、足球等球类运动。"
     },
     {
       "id": "zh-vocab-0022",
@@ -15090,12 +15177,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dà jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "谈话或活动中涉及的所有人。"
     },
     {
       "id": "zh-vocab-0023",
@@ -15113,12 +15204,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dà xiǎo",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "物体的尺寸或规模程度。"
     },
     {
       "id": "zh-vocab-0024",
@@ -15136,12 +15231,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì fāng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某人或某物所在的位置。"
     },
     {
       "id": "zh-vocab-0025",
@@ -15159,12 +15258,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "房间或道路最下方的表面。"
     },
     {
       "id": "zh-vocab-0026",
@@ -15182,12 +15285,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì di",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "家中年纪较小的男性手足。"
     },
     {
       "id": "zh-vocab-0027",
@@ -15205,12 +15312,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xiōng dì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "同一父母所生的男性手足。"
     },
     {
       "id": "zh-vocab-0028",
@@ -15228,12 +15339,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì yī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "排列或名次中位于最前的位置。"
     },
     {
       "id": "zh-vocab-0029",
@@ -15251,12 +15366,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dì èr",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "紧接首位之后的次序。"
     },
     {
       "id": "zh-vocab-0030",
@@ -15274,12 +15393,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī diǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "数量或程度不多的少量。"
     },
     {
       "id": "zh-vocab-0031",
@@ -15297,12 +15420,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "diǎn xin",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "正餐以外食用的小份糕点或零食。"
     },
     {
       "id": "zh-vocab-0032",
@@ -15320,12 +15447,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "dòng wù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "能够活动并感知周围环境的生物。"
     },
     {
       "id": "zh-vocab-0033",
@@ -15343,12 +15474,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huó dòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "为某种目的安排的事情或集体项目。"
     },
     {
       "id": "zh-vocab-0034",
@@ -15366,12 +15501,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shǒu dū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "中央政府所在地的主要城市。"
     },
     {
       "id": "zh-vocab-0035",
@@ -15389,12 +15528,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī è",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "长时间未进食后想要食物的状态。"
     },
     {
       "id": "zh-vocab-0036",
@@ -15412,12 +15555,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "ér zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "父母所生的男性孩子。"
     },
     {
       "id": "zh-vocab-0037",
@@ -15435,10 +15582,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "ér tóng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "尚未长大的孩子群体。"
     },
     {
       "id": "zh-vocab-0038",
@@ -15456,12 +15608,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàng xué",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当天课程结束后，学生可以离开学校。"
     },
     {
       "id": "zh-vocab-0039",
@@ -15479,12 +15635,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàng xīn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "不再担忧，心情变得安稳。"
     },
     {
       "id": "zh-vocab-0040",
@@ -15502,12 +15662,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi jī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在空中运送乘客或货物的交通工具。"
     },
     {
       "id": "zh-vocab-0041",
@@ -15525,12 +15689,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi xíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在空中移动的过程。"
     },
     {
       "id": "zh-vocab-0042",
@@ -15548,12 +15716,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi cháng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示程度很高的副词。"
     },
     {
       "id": "zh-vocab-0043",
@@ -15571,12 +15742,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēi fǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "违反法律或正式规定的。"
     },
     {
       "id": "zh-vocab-0044",
@@ -15594,12 +15769,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fēn zhōng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "等于六十秒的时间单位。"
     },
     {
       "id": "zh-vocab-0045",
@@ -15617,12 +15795,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bù fen",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "整体中的一份或其中一段。"
     },
     {
       "id": "zh-vocab-0046",
@@ -15640,12 +15822,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gān jìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "没有灰尘、污渍或杂质的状态。"
     },
     {
       "id": "zh-vocab-0047",
@@ -15663,12 +15849,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gàn huó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从事体力劳动或实际工作。"
     },
     {
       "id": "zh-vocab-0048",
@@ -15686,12 +15876,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gāo xìng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "心情愉悦，情绪明朗。"
     },
     {
       "id": "zh-vocab-0049",
@@ -15709,12 +15903,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gāo shān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "海拔明显高于周围地势的山体。"
     },
     {
       "id": "zh-vocab-0050",
@@ -15732,12 +15929,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gào sù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把消息或想法传达给别人。"
     },
     {
       "id": "zh-vocab-0051",
@@ -15755,12 +15956,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gōng gào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "面向公众发布的正式通知。"
     },
     {
       "id": "zh-vocab-0052",
@@ -15778,12 +15983,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "gē qǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "带有旋律、可以演唱的音乐作品。"
     },
     {
       "id": "zh-vocab-0053",
@@ -15801,12 +16010,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "tú shū guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "收藏书籍并供人阅读、借阅的场所。"
     },
     {
       "id": "zh-vocab-0054",
@@ -15824,12 +16037,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fàn guǎn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "提供饭菜并供顾客用餐的地方。"
     },
     {
       "id": "zh-vocab-0055",
@@ -15847,12 +16064,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guì zhòng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "价值较高、值得小心保管的物品。"
     },
     {
       "id": "zh-vocab-0056",
@@ -15870,12 +16091,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "bǎo guì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "具有重要价值、值得珍惜的。"
     },
     {
       "id": "zh-vocab-0057",
@@ -15893,12 +16118,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guó jiā",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "拥有领土、人民和政府的政治实体。"
     },
     {
       "id": "zh-vocab-0058",
@@ -15916,12 +16145,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "wài guó",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "本国疆域之外的国家。"
     },
     {
       "id": "zh-vocab-0059",
@@ -15939,12 +16172,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "guò nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "庆祝农历新年的节日活动。"
     },
     {
       "id": "zh-vocab-0060",
@@ -15962,12 +16199,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīng guò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从某处通过，或事情发展的过程。"
     },
     {
       "id": "zh-vocab-0061",
@@ -15975,8 +16216,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "孩子",
       "pinyinNumeric": "hai2 zi5",
       "translationEn": "child",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "父母所生的子女，也可以泛指年纪较小的人。",
+      "exampleZh": "孩子们在院子里开心地玩耍。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -15985,12 +16226,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hái zi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "父母所生的子女，也泛指年幼的人。"
     },
     {
       "id": "zh-vocab-0062",
@@ -15998,8 +16243,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "女孩",
       "pinyinNumeric": "nu:3 hai2",
       "translationEn": "girl; lass",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "年纪较小的女性孩子。",
+      "exampleZh": "那个女孩正在图书馆看书。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16008,12 +16253,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "nǚ hái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "年纪较小的女性未成年人。"
     },
     {
       "id": "zh-vocab-0063",
@@ -16021,8 +16270,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "漢語",
       "pinyinNumeric": "Han4 yu3",
       "translationEn": "Chinese language",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国汉族使用的语言，也常指现代标准汉语。",
+      "exampleZh": "我每天花半小时学习汉语。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16031,10 +16280,14 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Hàn yǔ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "beginner",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "中国汉族使用的语言，也常指标准普通话。"
     },
     {
       "id": "zh-vocab-0064",
@@ -16042,8 +16295,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "漢字",
       "pinyinNumeric": "han4 zi4",
       "translationEn": "Chinese character(s)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "记录汉语的文字，一个汉字通常对应一个音节。",
+      "exampleZh": "这个汉字有十二画。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16052,12 +16305,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hàn zì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "记录汉语的文字单位。"
     },
     {
       "id": "zh-vocab-0065",
@@ -16065,8 +16321,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "號碼",
       "pinyinNumeric": "hao4 ma3",
       "translationEn": "number",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用来识别、排列或联系事物的一组数字。",
+      "exampleZh": "请把你的电话号码写在这里。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16075,12 +16331,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "hào mǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用于识别、排序或联系的一组数字。"
     },
     {
       "id": "zh-vocab-0066",
@@ -16088,8 +16348,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "問號",
       "pinyinNumeric": "wen4 hao4",
       "translationEn": "question mark (punct.); unknown factor; unsolved problem; interrogation",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示疑问句结束的标点符号，形状是“？”。",
+      "exampleZh": "这个句子最后要加一个问号。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16098,12 +16358,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "wèn hào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示疑问句结束的标点符号。"
     },
     {
       "id": "zh-vocab-0067",
@@ -16111,8 +16375,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "時候",
       "pinyinNumeric": "shi2 hou5",
       "translationEn": "time; length of time; moment; period",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事情发生的时间或某一段时期。",
+      "exampleZh": "小时候，我常和爷爷去公园。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16121,12 +16385,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shí hou",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事情发生的时间或一段时期。"
     },
     {
       "id": "zh-vocab-0068",
@@ -16134,8 +16402,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "等候",
       "pinyinNumeric": "deng3 hou4",
       "translationEn": "to wait; to wait for",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "停下来等待某人或某件事发生。",
+      "exampleZh": "请在门口等候。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16144,10 +16412,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "děng hòu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "停留一段时间，等待某人或某件事。"
     },
     {
       "id": "zh-vocab-0069",
@@ -16155,8 +16428,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "說話",
       "pinyinNumeric": "shuo1 hua4",
       "translationEn": "to speak; to say; to talk; to gossip; to tell stories; talk; word",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用语言表达想法、消息或意见。",
+      "exampleZh": "上课时不要大声说话。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16165,12 +16438,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shuō huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "以口头语言交流想法或信息。"
     },
     {
       "id": "zh-vocab-0070",
@@ -16178,8 +16455,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "電話",
       "pinyinNumeric": "dian4 hua4",
       "translationEn": "telephone; phone call; phone number",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "通过声音传递信息的通信设备，也可指电话联系。",
+      "exampleZh": "桌上有一部电话。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16188,12 +16465,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "diàn huà",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过声音传递信息的通信工具。"
     },
     {
       "id": "zh-vocab-0071",
@@ -16201,8 +16481,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "壞人",
       "pinyinNumeric": "huai4 ren2",
       "translationEn": "bad person; villain",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "做坏事或对别人造成伤害的人。",
+      "exampleZh": "警察很快抓住了坏人。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16211,12 +16491,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huài rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "做坏事或伤害他人的人。"
     },
     {
       "id": "zh-vocab-0072",
@@ -16224,8 +16508,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "壞處",
       "pinyinNumeric": "huai4 chu5",
       "translationEn": "harm; troubles",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事带来的不良影响或不利之处。",
+      "exampleZh": "熬夜对身体有坏处。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16234,12 +16518,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huài chu",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事带来的不利影响。"
     },
     {
       "id": "zh-vocab-0073",
@@ -16247,8 +16535,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "歡迎",
       "pinyinNumeric": "huan1 ying2",
       "translationEn": "to welcome; welcome",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示乐意接待某人或接受某人到来。",
+      "exampleZh": "欢迎你来我家做客。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16257,12 +16545,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "huān yíng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示乐意接待某人到来。"
     },
     {
       "id": "zh-vocab-0074",
@@ -16270,8 +16562,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "喜歡",
       "pinyinNumeric": "xi3 huan5",
       "translationEn": "to like; to be fond of; to be happy; to be pleased; to tend to",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "对某人、某物或某种活动有好感。",
+      "exampleZh": "妹妹喜欢画画。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16280,12 +16572,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "xǐ huan",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "对某人、事物或活动有好感。"
     },
     {
       "id": "zh-vocab-0075",
@@ -16293,8 +16589,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "機器",
       "pinyinNumeric": "ji1 qi4",
       "translationEn": "machine",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "由多个部件组成、能够完成特定工作的装置。",
+      "exampleZh": "这台机器可以自动包装食品。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16303,12 +16599,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī qì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "由多个部件组成、能完成特定工作的装置。"
     },
     {
       "id": "zh-vocab-0076",
@@ -16316,8 +16616,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "機會",
       "pinyinNumeric": "ji1 hui4",
       "translationEn": "opportunity; chance; occasion",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "可以做某件事或实现某个目标的有利时机。",
+      "exampleZh": "这是一次学习新技能的好机会。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16326,12 +16626,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī huì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "可以实现目标的有利时机。"
     },
     {
       "id": "zh-vocab-0077",
@@ -16339,8 +16643,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "幾個",
       "pinyinNumeric": "ji3 ge5",
       "translationEn": "a few; several; how many",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示数量不多的几个，通常指三到九个左右。",
+      "exampleZh": "桌子上放着几个苹果。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16349,12 +16653,15 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jǐ ge",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "数量不多的若干个。"
     },
     {
       "id": "zh-vocab-0078",
@@ -16362,8 +16669,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "幾乎",
       "pinyinNumeric": "ji1 hu1",
       "translationEn": "almost; nearly; practically",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示非常接近某种程度或情况，但还没有完全达到。",
+      "exampleZh": "他几乎每天都来图书馆。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16372,12 +16679,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jī hū",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "非常接近某种程度，但尚未完全达到。"
     },
     {
       "id": "zh-vocab-0079",
@@ -16385,8 +16696,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "記得",
       "pinyinNumeric": "ji4 de5",
       "translationEn": "to remember",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "把事情或信息留在记忆中，没有忘记。",
+      "exampleZh": "请记得带上你的学生证。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16395,12 +16706,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jì de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "把信息保留在记忆中，没有忘记。"
     },
     {
       "id": "zh-vocab-0080",
@@ -16408,8 +16723,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "日記",
       "pinyinNumeric": "ri4 ji4",
       "translationEn": "diary",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "按日期记录个人经历、想法或感受的文字。",
+      "exampleZh": "她每天晚上写日记。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16418,12 +16733,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "rì jì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "按日期记录个人经历和想法的文字。"
     },
     {
       "id": "zh-vocab-0081",
@@ -16431,8 +16750,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "假期",
       "pinyinNumeric": "jia4 qi1",
       "translationEn": "holiday period; vacation",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "工作或学习暂停的一段休息时间。",
+      "exampleZh": "假期我们打算去海边。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16441,12 +16760,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jià qī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "暂时停止工作或学习的休息时段。"
     },
     {
       "id": "zh-vocab-0082",
@@ -16454,8 +16777,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "真假",
       "pinyinNumeric": "zhen1 jia3",
       "translationEn": "genuine or fake; true or false",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "某件事或某个说法是真实还是虚假的情况。",
+      "exampleZh": "我不知道这个消息的真假。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16464,12 +16787,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhēn jiǎ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "某件事真实或虚假的情况。"
     },
     {
       "id": "zh-vocab-0083",
@@ -16477,8 +16804,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "房間",
       "pinyinNumeric": "fang2 jian1",
       "translationEn": "room",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "建筑物内部用墙壁分隔出来的空间。",
+      "exampleZh": "我的房间很明亮。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16487,12 +16814,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fáng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "建筑内部由墙壁分隔出来的空间。"
     },
     {
       "id": "zh-vocab-0084",
@@ -16500,8 +16831,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "中間",
       "pinyinNumeric": "zhong1 jian1",
       "translationEn": "the middle; the inside; in the middle; within; between; among; during; in the meantime",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "两个位置、事物或时间段之间的部分。",
+      "exampleZh": "学校在银行和商店的中间。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16510,12 +16841,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "zhōng jiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "两端或两个对象之间的部分。"
     },
     {
       "id": "zh-vocab-0085",
@@ -16523,8 +16858,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "看見",
       "pinyinNumeric": "kan4 jian4",
       "translationEn": "to see; to catch sight of",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用眼睛发现或看到某个人或某件东西。",
+      "exampleZh": "我刚才看见一只小猫。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16533,12 +16868,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kàn jiàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用眼睛发现某人或某物。"
     },
     {
       "id": "zh-vocab-0086",
@@ -16546,8 +16885,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "見面",
       "pinyinNumeric": "jian4 mian4",
       "translationEn": "to meet; to see each other",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "两个人或多个人来到同一地点并相互见到。",
+      "exampleZh": "我们约好星期六见面。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16556,12 +16895,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiàn miàn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "两人或多人在同一地点相互见到。"
     },
     {
       "id": "zh-vocab-0087",
@@ -16569,8 +16912,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "教室",
       "pinyinNumeric": "jiao4 shi4",
       "translationEn": "classroom",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "学校里供教师教学和学生上课的房间。",
+      "exampleZh": "学生们已经回到教室了。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16579,12 +16922,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学校里进行课堂教学的房间。"
     },
     {
       "id": "zh-vocab-0088",
@@ -16592,8 +16939,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "教師",
       "pinyinNumeric": "jiao4 shi1",
       "translationEn": "teacher",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "以教学为职业，负责指导学生学习的人。",
+      "exampleZh": "这位教师教数学。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16601,10 +16948,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "contentStatus": "draft",
       "pinyin": "jiào shī",
       "availableModes": [
-        "word"
+        "word",
+        "definition",
+        "sentence",
+        "translation"
       ],
       "difficulty": "beginner",
-      "translationLanguages": []
+      "translationLanguages": [
+        "zh"
+      ],
+      "translationZh": "以教学为职业并指导学生学习的人。"
     },
     {
       "id": "zh-vocab-0089",
@@ -16612,8 +16965,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "叫作",
       "pinyinNumeric": "jiao4 zuo4",
       "translationEn": "to call; to be called",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用某个名称称呼某人或某种事物。",
+      "exampleZh": "这种植物叫作向日葵。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16622,12 +16975,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào zuò",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用某个名称称呼某人或某物。"
     },
     {
       "id": "zh-vocab-0090",
@@ -16635,8 +16992,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "叫醒",
       "pinyinNumeric": "jiao4 xing3",
       "translationEn": "to awaken; to wake sb up; to rouse",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "让正在睡觉的人醒过来。",
+      "exampleZh": "妈妈每天早上叫醒我。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16645,12 +17002,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiào xǐng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "使睡眠中的人恢复清醒。"
     },
     {
       "id": "zh-vocab-0091",
@@ -16658,8 +17019,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "覺得",
       "pinyinNumeric": "jue2 de5",
       "translationEn": "to think that...; to feel that...; to feel (uncomfortable etc)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "根据自己的想法或感受形成某种看法。",
+      "exampleZh": "我觉得这本书很有意思。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16668,12 +17029,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jué de",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "根据想法或感受形成某种看法。"
     },
     {
       "id": "zh-vocab-0092",
@@ -16681,8 +17046,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "睡覺",
       "pinyinNumeric": "shui4 jiao4",
       "translationEn": "to go to bed; to sleep",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "进入睡眠状态，让身体和大脑休息。",
+      "exampleZh": "孩子晚上九点睡觉。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16691,12 +17056,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shuì jiào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "夜间或休息时进入的生理状态。"
     },
     {
       "id": "zh-vocab-0093",
@@ -16704,8 +17073,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "介紹",
       "pinyinNumeric": "jie4 shao4",
       "translationEn": "to introduce (sb to sb); to give a presentation; to present (sb for a job etc); introduction",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "向别人说明某人、某物或某件事情的情况。",
+      "exampleZh": "请你向大家介绍一下自己。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16714,12 +17083,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiè shào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "向别人说明某人或某事的情况。"
     },
     {
       "id": "zh-vocab-0094",
@@ -16727,8 +17100,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "介入",
       "pinyinNumeric": "jie4 ru4",
       "translationEn": "to intervene; to get involved",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "参与原本由别人处理的事情，并对其发展产生影响。",
+      "exampleZh": "医生及时介入，避免情况变得更严重。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16737,12 +17110,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiè rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "参与原由他人处理的事情，并影响其发展。"
     },
     {
       "id": "zh-vocab-0095",
@@ -16750,8 +17127,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "今天",
       "pinyinNumeric": "jin1 tian1",
       "translationEn": "today; the present time; now",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "说话或写作当天的这一天。",
+      "exampleZh": "今天的会议改到下午举行。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16760,12 +17137,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīn tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前日历日期所对应的当天。"
     },
     {
       "id": "zh-vocab-0096",
@@ -16773,8 +17154,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "今年",
       "pinyinNumeric": "jin1 nian2",
       "translationEn": "this year",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "当前所在的这一年。",
+      "exampleZh": "今年冬天比去年暖和。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16783,12 +17164,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jīn nián",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "当前所在的公历或农历年份。"
     },
     {
       "id": "zh-vocab-0097",
@@ -16796,8 +17181,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "進來",
       "pinyinNumeric": "jin4 lai2",
       "translationEn": "to come in",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "从外面进入说话者所在的地方。",
+      "exampleZh": "请进来坐一会儿。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16806,12 +17191,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìn lái",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "从外部进入说话者所在的地方。"
     },
     {
       "id": "zh-vocab-0098",
@@ -16819,8 +17208,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "進入",
       "pinyinNumeric": "jin4 ru4",
       "translationEn": "to enter; to go into",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "从外部到达某个空间、阶段或状态之中。",
+      "exampleZh": "进入房间前请先敲门。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16829,12 +17218,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìn rù",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "由外向内，或由一阶段转到另一阶段。"
     },
     {
       "id": "zh-vocab-0099",
@@ -16842,8 +17235,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "北京",
       "pinyinNumeric": "Bei3 jing1",
       "translationEn": "Beijing municipality, capital of the People's Republic of China",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国的首都，位于中国北部。",
+      "exampleZh": "我第一次去北京时参观了故宫。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16852,12 +17245,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Běi jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "中国北部的国家首都。"
     },
     {
       "id": "zh-vocab-0100",
@@ -16865,8 +17262,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "南京",
       "pinyinNumeric": "Nan2 jing1",
       "translationEn": "Nanjing, capital of the Ming dynasty (1368–1421) and of the Republic of China (1927–1937 and 1946–1949)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "中国江苏省的省会，是一座历史悠久的城市。",
+      "exampleZh": "南京有许多历史悠久的建筑。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16875,12 +17272,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Nán jīng",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "江苏省省会，一座历史悠久的城市。"
     },
     {
       "id": "zh-vocab-0101",
@@ -16888,8 +17289,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "淨水",
       "pinyinNumeric": "jing4 shui3",
       "translationEn": "purified water; to purify water",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "经过处理、杂质较少并适合特定用途的水。",
+      "exampleZh": "净水可以用来饮用和做饭。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16898,12 +17299,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jìng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "经过处理且杂质较少的水。"
     },
     {
       "id": "zh-vocab-0102",
@@ -16911,8 +17316,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "九月",
       "pinyinNumeric": "Jiu3 yue4",
       "translationEn": "September; ninth month (of the lunar year)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "一年中的第九个月。",
+      "exampleZh": "九月开学后，校园里又热闹起来。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16921,12 +17326,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "Jiǔ yuè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "公历一年中的第九个月。"
     },
     {
       "id": "zh-vocab-0103",
@@ -16934,8 +17343,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "就是",
       "pinyinNumeric": "jiu4 shi4",
       "translationEn": "exactly; precisely; only; simply; just; even; even if",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "用于确认或强调某人、某物或某种情况。",
+      "exampleZh": "这就是我昨天买的那本书。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16944,12 +17353,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiù shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "用于确认或强调某人、某物或某种情况的表达。"
     },
     {
       "id": "zh-vocab-0104",
@@ -16957,8 +17370,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "就要",
       "pinyinNumeric": "jiu4 yao4",
       "translationEn": "will; shall; to be going to",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "表示某件事情很快就会发生或即将开始。",
+      "exampleZh": "火车就要进站了。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16967,12 +17380,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiù yào",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "表示某事很快发生或即将开始。"
     },
     {
       "id": "zh-vocab-0105",
@@ -16980,8 +17397,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "考試",
       "pinyinNumeric": "kao3 shi4",
       "translationEn": "to take an exam; exam",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "通过回答问题或完成任务来检查学习成果。",
+      "exampleZh": "明天我们有一场英语考试。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -16990,12 +17407,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǎo shì",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "通过答题或任务检查学习成果。"
     },
     {
       "id": "zh-vocab-0106",
@@ -17003,8 +17424,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "考慮",
       "pinyinNumeric": "kao3 lu:4",
       "translationEn": "to think over; to consider; consideration",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "认真思考某件事，再决定应该怎么做。",
+      "exampleZh": "请仔细考虑再做决定。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17013,12 +17434,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǎo lǜ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "认真思考后再作决定。"
     },
     {
       "id": "zh-vocab-0107",
@@ -17026,8 +17451,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "口渴",
       "pinyinNumeric": "kou3 ke3",
       "translationEn": "thirsty",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "口腔干燥，想要喝水的感觉。",
+      "exampleZh": "运动以后，我觉得很口渴。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17036,12 +17461,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kǒu kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "口腔干燥并想喝水的感觉。"
     },
     {
       "id": "zh-vocab-0108",
@@ -17049,8 +17478,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "解渴",
       "pinyinNumeric": "jie3 ke3",
       "translationEn": "to quench",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "喝水或其他饮料后减轻口渴的感觉。",
+      "exampleZh": "天气很热时，喝水可以解渴。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17059,12 +17488,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "jiě kě",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "喝水或饮料后减轻口干的状态。"
     },
     {
       "id": "zh-vocab-0109",
@@ -17072,8 +17505,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "客人",
       "pinyinNumeric": "ke4 ren2",
       "translationEn": "visitor; guest; customer",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "受到邀请或前来拜访、消费的人。",
+      "exampleZh": "客人已经到了，我们去开门吧。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17082,12 +17515,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "受邀或前来拜访、消费的人。"
     },
     {
       "id": "zh-vocab-0110",
@@ -17095,8 +17532,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "客氣",
       "pinyinNumeric": "ke4 qi5",
       "translationEn": "polite; courteous; formal; modest",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "说话或待人有礼貌，也可表示过分谦让。",
+      "exampleZh": "不用这么客气，大家都是朋友。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17105,12 +17542,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè qi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "待人有礼貌，也可表示过分谦让。"
     },
     {
       "id": "zh-vocab-0111",
@@ -17118,8 +17559,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "上課",
       "pinyinNumeric": "shang4 ke4",
       "translationEn": "to go to class; to attend class; to go to teach a class",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "教师进行教学，或学生参加课堂学习。",
+      "exampleZh": "老师八点开始上课。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17128,12 +17569,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "shàng kè",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "教师授课或学生参加课堂学习。"
     },
     {
       "id": "zh-vocab-0112",
@@ -17141,8 +17586,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "課本",
       "pinyinNumeric": "ke4 ben3",
       "translationEn": "textbook",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "学生在课程中使用的教材或教科书。",
+      "exampleZh": "请把课本翻到第三页。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17151,12 +17596,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "kè běn",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "学生在课程中使用的教材。"
     },
     {
       "id": "zh-vocab-0113",
@@ -17164,8 +17613,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "一塊",
       "pinyinNumeric": "yi1 kuai4",
       "translationEn": "a piece; a chunk; (fig.) (coll.) aspect; area; dimension \"); (coll.) one yuan; a dollar; together; in the same place; in company",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "口语中表示一起，也可表示一片或一部分。",
+      "exampleZh": "下课后，我们一块去食堂吃饭。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17174,12 +17623,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "yī kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "口语中表示一起或处于同一地点。"
     },
     {
       "id": "zh-vocab-0114",
@@ -17187,8 +17640,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "方塊",
       "pinyinNumeric": "fang1 kuai4",
       "translationEn": "cube; block; square; diamond ♦ (in card games)",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "形状像正方形或立方体的块状物。",
+      "exampleZh": "孩子用积木搭了一个方块。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17197,12 +17650,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "fāng kuài",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "四边相等的平面图形或立体单元。"
     },
     {
       "id": "zh-vocab-0115",
@@ -17210,8 +17667,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "老師",
       "pinyinNumeric": "lao3 shi1",
       "translationEn": "teacher",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "负责教导学生知识和技能的人。",
+      "exampleZh": "老师正在给学生讲解问题。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17220,12 +17677,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lǎo shī",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "beginner",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "在学校负责授课与指导的人。"
     },
     {
       "id": "zh-vocab-0116",
@@ -17233,8 +17694,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "老人",
       "pinyinNumeric": "lao3 ren2",
       "translationEn": "old man or woman; the elderly; one's aged parents or grandparents",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "年纪较大的人。",
+      "exampleZh": "那位老人每天早上在公园散步。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17243,12 +17704,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lǎo rén",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "年长者。"
     },
     {
       "id": "zh-vocab-0117",
@@ -17256,8 +17721,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "勞累",
       "pinyinNumeric": "lao2 lei4",
       "translationEn": "tired; exhausted; worn out; to toil",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "因为工作或活动太多而感到疲倦。",
+      "exampleZh": "工作了一整天，他感到十分劳累。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17266,12 +17731,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "láo lèi",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "因工作或活动过多而感到疲倦。"
     },
     {
       "id": "zh-vocab-0118",
@@ -17279,8 +17748,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "冷水",
       "pinyinNumeric": "leng3 shui3",
       "translationEn": "cold water; unboiled water",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "温度较低、没有加热的水。",
+      "exampleZh": "天气很热时，我喜欢用冷水洗脸。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17289,12 +17758,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lěng shuǐ",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "没有加热、温度较低的水。"
     },
     {
       "id": "zh-vocab-0119",
@@ -17302,8 +17775,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "traditional": "冷天",
       "pinyinNumeric": "leng3 tian1",
       "translationEn": "cold day",
-      "definitionZh": null,
-      "exampleZh": null,
+      "definitionZh": "天气寒冷的日子。",
+      "exampleZh": "冷天出门要多穿衣服。",
       "examplePinyin": null,
       "sourceIds": [
         "cc-cedict-2026-11-20"
@@ -17312,12 +17785,16 @@ window.SWIFT_CHINESE_FLASHCARDS =
       "pinyin": "lěng tiān",
       "availableModes": [
         "word",
-        "translation"
+        "translation",
+        "definition",
+        "sentence"
       ],
       "difficulty": "intermediate",
       "translationLanguages": [
-        "en"
-      ]
+        "en",
+        "zh"
+      ],
+      "translationZh": "气温较低的日子。"
     },
     {
       "id": "zh-vocab-0120",
@@ -35765,7 +36242,8 @@ window.SWIFT_CHINESE_FLASHCARDS =
         "swift-authored"
       ],
       "contentStatus": "draft",
-      "sentenceExampleZh": "我搬不动这个箱子，可以帮我吗？"
+      "sentenceExampleZh": "我第一次来这里，可以帮我吗？",
+      "sentenceExamplePinyin": "Wǒ dì yī cì lái zhèlǐ, kěyǐ bāng wǒ ma?"
     },
     {
       "id": "zh-phrase-017",
@@ -35964,6 +36442,1050 @@ window.SWIFT_CHINESE_FLASHCARDS =
       ],
       "sourceIds": [
         "swift-authored"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-001",
+      "word": "当然可以",
+      "pinyin": "dāngrán kěyǐ",
+      "translationEn": "Of course.",
+      "definitionCueZh": "用于明确表示同意或肯定对方的请求。",
+      "definitionZh": "用于明确表示同意或肯定对方的请求。",
+      "translationZh": "完全没有问题。",
+      "exampleZh": "如果你需要帮忙，我当然可以帮你。",
+      "examplePinyin": "Rúguǒ nǐ xūyào bāngmáng, wǒ dāngrán kěyǐ bāng nǐ.",
+      "exampleEn": "If you need help, of course I can help you.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-002",
+      "word": "我来看看",
+      "pinyin": "wǒ lái kànkan",
+      "translationEn": "Let me take a look.",
+      "definitionCueZh": "表示说话者愿意亲自查看某件事。",
+      "definitionZh": "表示说话者愿意亲自查看某件事。",
+      "translationZh": "让我检查一下。",
+      "exampleZh": "把这份文件给我，我来看看。",
+      "examplePinyin": "Bǎ zhè fèn wénjiàn gěi wǒ, wǒ lái kànkan.",
+      "exampleEn": "Give me the document and I'll take a look.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-003",
+      "word": "请稍等",
+      "pinyin": "qǐng shāo děng",
+      "translationEn": "Please wait a moment.",
+      "definitionCueZh": "请对方短暂等待的礼貌说法。",
+      "definitionZh": "请对方短暂等待的礼貌说法。",
+      "translationZh": "麻烦等一会儿。",
+      "exampleZh": "请稍等，我马上为你查询。",
+      "examplePinyin": "Qǐng shāo děng, wǒ mǎshàng wèi nǐ cháxún.",
+      "exampleEn": "Please wait a moment; I'll check it for you.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-004",
+      "word": "我马上回来",
+      "pinyin": "wǒ mǎshàng huílái",
+      "translationEn": "I'll be right back.",
+      "definitionCueZh": "告知别人自己暂时离开后很快返回。",
+      "definitionZh": "告知别人自己暂时离开后很快返回。",
+      "translationZh": "我很快就回到这里。",
+      "exampleZh": "我马上回来，你在这里等我一下。",
+      "examplePinyin": "Wǒ mǎshàng huílái, nǐ zài zhèlǐ děng wǒ yíxià.",
+      "exampleEn": "I'll be right back; wait here for me.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-005",
+      "word": "你说得对",
+      "pinyin": "nǐ shuō de duì",
+      "translationEn": "You're right.",
+      "definitionCueZh": "认可对方所说内容正确的表达。",
+      "definitionZh": "认可对方所说内容正确的表达。",
+      "translationZh": "你的看法正确。",
+      "exampleZh": "你说得对，我们应该先检查数据。",
+      "examplePinyin": "Nǐ shuō de duì, wǒmen yīnggāi xiān jiǎnchá shùjù.",
+      "exampleEn": "You're right; we should check the data first.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-006",
+      "word": "我同意",
+      "pinyin": "wǒ tóngyì",
+      "translationEn": "I agree.",
+      "definitionCueZh": "表达赞同某项看法或决定。",
+      "definitionZh": "表达赞同某项看法或决定。",
+      "translationZh": "我赞成这个意见。",
+      "exampleZh": "我同意这个方案，因为它更安全。",
+      "examplePinyin": "Wǒ tóngyì zhège fāng'àn, yīnwèi tā gèng ānquán.",
+      "exampleEn": "I agree with this plan because it is safer.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-007",
+      "word": "我不太确定",
+      "pinyin": "wǒ bú tài quèdìng",
+      "translationEn": "I'm not quite sure.",
+      "definitionCueZh": "表示说话者对某事缺乏完全把握。",
+      "definitionZh": "表示说话者对某事缺乏完全把握。",
+      "translationZh": "我没有十足把握。",
+      "exampleZh": "这个答案我不太确定，需要再查一次。",
+      "examplePinyin": "Zhège dá'àn wǒ bú tài quèdìng, xūyào zài chá yí cì.",
+      "exampleEn": "I'm not quite sure about this answer; I need to check again.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-008",
+      "word": "这是什么意思",
+      "pinyin": "zhè shì shénme yìsi",
+      "translationEn": "What does this mean?",
+      "definitionCueZh": "询问某个词句或现象的含义。",
+      "definitionZh": "询问某个词句或现象的含义。",
+      "translationZh": "这句话表达什么含义？",
+      "exampleZh": "你问的“这是什么意思”是指哪一部分？",
+      "examplePinyin": "Nǐ wèn de “zhè shì shénme yìsi” shì zhǐ nǎ yí bùfen?",
+      "exampleEn": "Which part are you referring to when you ask what this means?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-009",
+      "word": "怎么使用",
+      "pinyin": "zěnme shǐyòng",
+      "translationEn": "How do I use it?",
+      "definitionCueZh": "询问某种工具、方法或服务的操作方式。",
+      "definitionZh": "询问某种工具、方法或服务的操作方式。",
+      "translationZh": "操作方法是什么？",
+      "exampleZh": "这台机器怎么使用？",
+      "examplePinyin": "Zhè tái jīqì zěnme shǐyòng?",
+      "exampleEn": "How do I use this machine?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-010",
+      "word": "请慢一点",
+      "pinyin": "qǐng màn yìdiǎn",
+      "translationEn": "Please slow down a little.",
+      "definitionCueZh": "礼貌地请求对方降低说话或行动速度。",
+      "definitionZh": "礼貌地请求对方降低说话或行动速度。",
+      "translationZh": "请放慢速度。",
+      "exampleZh": "你说得太快了，请慢一点。",
+      "examplePinyin": "Nǐ shuō de tài kuài le, qǐng màn yìdiǎn.",
+      "exampleEn": "You're speaking too fast; please slow down a little.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-011",
+      "word": "我听不懂",
+      "pinyin": "wǒ tīng bù dǒng",
+      "translationEn": "I don't understand what I'm hearing.",
+      "definitionCueZh": "说明说话者无法理解听到的内容。",
+      "definitionZh": "说明说话者无法理解听到的内容。",
+      "translationZh": "听到的信息没有被理解。",
+      "exampleZh": "他说得太快，我听不懂。",
+      "examplePinyin": "Tā shuō de tài kuài, wǒ tīng bù dǒng.",
+      "exampleEn": "He spoke too quickly, so I couldn't understand.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-012",
+      "word": "可以再解释一下吗",
+      "pinyin": "kěyǐ zài jiěshì yíxià ma",
+      "translationEn": "Could you explain it again?",
+      "definitionCueZh": "请求对方重新说明之前的内容。",
+      "definitionZh": "请求对方重新说明之前的内容。",
+      "translationZh": "能否再说明一次？",
+      "exampleZh": "这个步骤可以再解释一下吗？",
+      "examplePinyin": "Zhège bùzhòu kěyǐ zài jiěshì yíxià ma?",
+      "exampleEn": "Could you explain this step again?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "beginner",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-013",
+      "word": "我需要预约",
+      "pinyin": "wǒ xūyào yùyuē",
+      "translationEn": "I need to make an appointment.",
+      "definitionCueZh": "说明需要预先安排会面或服务时段。",
+      "definitionZh": "说明需要预先安排会面或服务时段。",
+      "translationZh": "我必须先安排见面时间。",
+      "exampleZh": "看医生之前，我需要预约。",
+      "examplePinyin": "Kàn yīshēng zhīqián, wǒ xūyào yùyuē.",
+      "exampleEn": "I need to make an appointment before seeing the doctor.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-014",
+      "word": "我想改时间",
+      "pinyin": "wǒ xiǎng gǎi shíjiān",
+      "translationEn": "I'd like to change the time.",
+      "definitionCueZh": "提出调整已经安排的时间。",
+      "definitionZh": "提出调整已经安排的时间。",
+      "translationZh": "我希望调整原定时段。",
+      "exampleZh": "原来的安排不方便，我想改时间。",
+      "examplePinyin": "Yuánlái de ānpái bù fāngbiàn, wǒ xiǎng gǎi shíjiān.",
+      "exampleEn": "The original arrangement is inconvenient; I'd like to change the time.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-015",
+      "word": "请给我收据",
+      "pinyin": "qǐng gěi wǒ shōujù",
+      "translationEn": "Please give me a receipt.",
+      "definitionCueZh": "向商家索取付款凭证。",
+      "definitionZh": "向商家索取付款凭证。",
+      "translationZh": "请提供付款凭证。",
+      "exampleZh": "付款后，请给我收据。",
+      "examplePinyin": "Fùkuǎn hòu, qǐng gěi wǒ shōujù.",
+      "exampleEn": "Please give me a receipt after payment.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-016",
+      "word": "可以刷卡吗",
+      "pinyin": "kěyǐ shuākǎ ma",
+      "translationEn": "Can I pay by card?",
+      "definitionCueZh": "询问是否接受银行卡作为付款方式。",
+      "definitionZh": "询问是否接受银行卡作为付款方式。",
+      "translationZh": "能否使用银行卡付款？",
+      "exampleZh": "我没有现金，可以刷卡吗？",
+      "examplePinyin": "Wǒ méiyǒu xiànjīn, kěyǐ shuākǎ ma?",
+      "exampleEn": "I don't have cash. Can I pay by card?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-017",
+      "word": "我迷路了",
+      "pinyin": "wǒ mílù le",
+      "translationEn": "I'm lost.",
+      "definitionCueZh": "说明自己无法辨认前往目的地的路线。",
+      "definitionZh": "说明自己无法辨认前往目的地的路线。",
+      "translationZh": "我找不到前往目的地的路线。",
+      "exampleZh": "我迷路了，请问车站怎么走？",
+      "examplePinyin": "Wǒ mílù le, qǐngwèn chēzhàn zěnme zǒu?",
+      "exampleEn": "I'm lost. Could you tell me how to get to the station?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-018",
+      "word": "最近的车站在哪里",
+      "pinyin": "zuìjìn de chēzhàn zài nǎlǐ",
+      "translationEn": "Where is the nearest station?",
+      "definitionCueZh": "询问距离当前位置最近的交通站点。",
+      "definitionZh": "询问距离当前位置最近的交通站点。",
+      "translationZh": "离这里最近的公共交通站点在哪儿？",
+      "exampleZh": "请问，最近的车站在哪里？",
+      "examplePinyin": "Qǐngwèn, zuìjìn de chēzhàn zài nǎlǐ?",
+      "exampleEn": "Excuse me, where is the nearest station?",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-019",
+      "word": "我需要帮助",
+      "pinyin": "wǒ xūyào bāngzhù",
+      "translationEn": "I need help.",
+      "definitionCueZh": "表达希望得到他人协助的需要。",
+      "definitionZh": "表达希望得到他人协助的需要。",
+      "translationZh": "我希望有人提供协助。",
+      "exampleZh": "我的手机不见了，我需要帮助。",
+      "examplePinyin": "Wǒ de shǒujī bú jiàn le, wǒ xūyào bāngzhù.",
+      "exampleEn": "My phone is missing, and I need help.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-020",
+      "word": "请联系我",
+      "pinyin": "qǐng liánxì wǒ",
+      "translationEn": "Please contact me.",
+      "definitionCueZh": "礼貌地请求对方通过某种方式与自己沟通。",
+      "definitionZh": "礼貌地请求对方通过某种方式与自己沟通。",
+      "translationZh": "请通过电话或信息与我沟通。",
+      "exampleZh": "如果时间有变化，请联系我。",
+      "examplePinyin": "Rúguǒ shíjiān yǒu biànhuà, qǐng liánxì wǒ.",
+      "exampleEn": "Please contact me if the time changes.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-021",
+      "word": "这取决于情况",
+      "pinyin": "zhè qǔjué yú qíngkuàng",
+      "translationEn": "It depends on the situation.",
+      "definitionCueZh": "表示结果会受到具体条件影响。",
+      "definitionZh": "表示结果会受到具体条件影响。",
+      "translationZh": "要看实际条件如何。",
+      "exampleZh": "是否延期，这取决于情况。",
+      "examplePinyin": "Shìfǒu yánqī, zhè qǔjué yú qíngkuàng.",
+      "exampleEn": "Whether we postpone it depends on the situation.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-022",
+      "word": "从我的角度来看",
+      "pinyin": "cóng wǒ de jiǎodù láikàn",
+      "translationEn": "From my perspective.",
+      "definitionCueZh": "从个人立场提出看法或判断。",
+      "definitionZh": "从个人立场提出看法或判断。",
+      "translationZh": "以我个人的立场而言。",
+      "exampleZh": "从我的角度来看，这个方案更公平。",
+      "examplePinyin": "Cóng wǒ de jiǎodù láikàn, zhège fāng'àn gèng gōngpíng.",
+      "exampleEn": "From my perspective, this plan is fairer.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-023",
+      "word": "换句话说",
+      "pinyin": "huàn jù huà shuō",
+      "translationEn": "In other words.",
+      "definitionCueZh": "用另一种说法重述刚才的内容。",
+      "definitionZh": "用另一种说法重述刚才的内容。",
+      "translationZh": "也可以这样表达。",
+      "exampleZh": "换句话说，我们需要更多时间。",
+      "examplePinyin": "Huàn jù huà shuō, wǒmen xūyào gèng duō shíjiān.",
+      "exampleEn": "In other words, we need more time.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-024",
+      "word": "总的来说",
+      "pinyin": "zǒng de lái shuō",
+      "translationEn": "Overall; generally speaking.",
+      "definitionCueZh": "用于概括前文的主要内容或结论。",
+      "definitionZh": "用于概括前文的主要内容或结论。",
+      "translationZh": "概括而言。",
+      "exampleZh": "总的来说，这次合作很成功。",
+      "examplePinyin": "Zǒng de lái shuō, zhè cì hézuò hěn chénggōng.",
+      "exampleEn": "Overall, this cooperation was successful.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "intermediate",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-025",
+      "word": "值得注意的是",
+      "pinyin": "zhíde zhùyì de shì",
+      "translationEn": "It is worth noting that.",
+      "definitionCueZh": "提醒听者特别留意某个重要信息。",
+      "definitionZh": "提醒听者特别留意某个重要信息。",
+      "translationZh": "有一点尤其需要留意。",
+      "exampleZh": "值得注意的是，结果仍有不确定性。",
+      "examplePinyin": "Zhíde zhùyì de shì, jiéguǒ réng yǒu bù quèdìngxìng.",
+      "exampleEn": "It is worth noting that the result is still uncertain.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-026",
+      "word": "与此同时",
+      "pinyin": "yǔcǐ tóngshí",
+      "translationEn": "Meanwhile; at the same time.",
+      "definitionCueZh": "表示两件事情在相同时间发生。",
+      "definitionZh": "表示两件事情在相同时间发生。",
+      "translationZh": "在同一时间。",
+      "exampleZh": "团队继续收集资料，与此同时，我们开始分析结果。",
+      "examplePinyin": "Tuánduì jìxù shōují zīliào, yǔcǐ tóngshí, wǒmen kāishǐ fēnxī jiéguǒ.",
+      "exampleEn": "The team continued collecting information; meanwhile, we began analyzing the results.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-027",
+      "word": "另一方面",
+      "pinyin": "lìng yì fāngmiàn",
+      "translationEn": "On the other hand.",
+      "definitionCueZh": "引出与前面观点不同的另一个方面。",
+      "definitionZh": "引出与前面观点不同的另一个方面。",
+      "translationZh": "从另一个层面来看。",
+      "exampleZh": "另一方面，我们也要考虑成本。",
+      "examplePinyin": "Lìng yì fāngmiàn, wǒmen yě yào kǎolǜ chéngběn.",
+      "exampleEn": "On the other hand, we also need to consider the cost.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-028",
+      "word": "根据目前的资料",
+      "pinyin": "gēnjù mùqián de zīliào",
+      "translationEn": "Based on the current information.",
+      "definitionCueZh": "说明判断所依据的是现阶段已掌握的信息。",
+      "definitionZh": "说明判断所依据的是现阶段已掌握的信息。",
+      "translationZh": "按照现阶段掌握的信息。",
+      "exampleZh": "根据目前的资料，这个结论仍然合理。",
+      "examplePinyin": "Gēnjù mùqián de zīliào, zhège jiélùn réngrán hélǐ.",
+      "exampleEn": "Based on the current information, this conclusion is still reasonable.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-029",
+      "word": "在这种情况下",
+      "pinyin": "zài zhè zhǒng qíngkuàng xià",
+      "translationEn": "In this situation.",
+      "definitionCueZh": "引出适用于当前环境或条件的说明。",
+      "definitionZh": "引出适用于当前环境或条件的说明。",
+      "translationZh": "处于这样的条件之下。",
+      "exampleZh": "在这种情况下，我们应该先暂停操作。",
+      "examplePinyin": "Zài zhè zhǒng qíngkuàng xià, wǒmen yīnggāi xiān zàntíng cāozuò.",
+      "exampleEn": "In this situation, we should pause the operation first.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-030",
+      "word": "只要有机会",
+      "pinyin": "zhǐyào yǒu jīhuì",
+      "translationEn": "As long as there is an opportunity.",
+      "definitionCueZh": "表示某项行动以机会出现为条件。",
+      "definitionZh": "表示某项行动以机会出现为条件。",
+      "translationZh": "一旦出现合适的时机。",
+      "exampleZh": "只要有机会，我就想继续学习。",
+      "examplePinyin": "Zhǐyào yǒu jīhuì, wǒ jiù xiǎng jìxù xuéxí.",
+      "exampleEn": "As long as there is an opportunity, I want to keep learning.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-031",
+      "word": "除非有特殊情况",
+      "pinyin": "chúfēi yǒu tèshū qíngkuàng",
+      "translationEn": "Unless there are special circumstances.",
+      "definitionCueZh": "说明一般规则在出现特别情况时可能例外。",
+      "definitionZh": "说明一般规则在出现特别情况时可能例外。",
+      "translationZh": "没有特别例外时。",
+      "exampleZh": "除非有特殊情况，否则会议照常举行。",
+      "examplePinyin": "Chúfēi yǒu tèshū qíngkuàng, fǒuzé huìyì zhàocháng jǔxíng.",
+      "exampleEn": "Unless there are special circumstances, the meeting will take place as scheduled.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-032",
+      "word": "以免造成误会",
+      "pinyin": "yǐmiǎn zàochéng wùhuì",
+      "translationEn": "To avoid misunderstanding.",
+      "definitionCueZh": "说明采取某种做法是为了防止理解偏差。",
+      "definitionZh": "说明采取某种做法是为了防止理解偏差。",
+      "translationZh": "为了避免彼此理解错误。",
+      "exampleZh": "请把要求说清楚，以免造成误会。",
+      "examplePinyin": "Qǐng bǎ yāoqiú shuō qīngchu, yǐmiǎn zàochéng wùhuì.",
+      "exampleEn": "Please explain the requirements clearly to avoid misunderstanding.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-033",
+      "word": "我会尽快处理",
+      "pinyin": "wǒ huì jǐnkuài chǔlǐ",
+      "translationEn": "I'll handle it as soon as possible.",
+      "definitionCueZh": "表示会在较短时间内完成某项任务。",
+      "definitionZh": "表示会在较短时间内完成某项任务。",
+      "translationZh": "我将优先安排并迅速完成。",
+      "exampleZh": "收到你的邮件后，我会尽快处理。",
+      "examplePinyin": "Shōudào nǐ de yóujiàn hòu, wǒ huì jǐnkuài chǔlǐ.",
+      "exampleEn": "After receiving your email, I will handle it as soon as possible.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-034",
+      "word": "请确认一下",
+      "pinyin": "qǐng quèrèn yíxià",
+      "translationEn": "Please confirm.",
+      "definitionCueZh": "请求对方检查信息是否正确。",
+      "definitionZh": "请求对方检查信息是否正确。",
+      "translationZh": "请核实相关内容。",
+      "exampleZh": "提交表格前，请确认一下信息。",
+      "examplePinyin": "Tíjiāo biǎogé qián, qǐng quèrèn yíxià xìnxī.",
+      "exampleEn": "Please confirm the information before submitting the form.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-035",
+      "word": "我们保持联系",
+      "pinyin": "wǒmen bǎochí liánxì",
+      "translationEn": "Let's keep in touch.",
+      "definitionCueZh": "提议双方以后继续交换消息或意见。",
+      "definitionZh": "提议双方以后继续交换消息或意见。",
+      "translationZh": "之后继续互相沟通。",
+      "exampleZh": "项目结束后，我们保持联系。",
+      "examplePinyin": "Xiàngmù jiéshù hòu, wǒmen bǎochí liánxì.",
+      "exampleEn": "Let's keep in touch after the project ends.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
+      ],
+      "contentStatus": "draft"
+    },
+    {
+      "id": "zh-phrase-u35-036",
+      "word": "这只是一个建议",
+      "pinyin": "zhè zhǐ shì yí ge jiànyì",
+      "translationEn": "This is only a suggestion.",
+      "definitionCueZh": "说明当前提出的是供参考的想法。",
+      "definitionZh": "说明当前提出的是供参考的想法。",
+      "translationZh": "这并非强制要求的方案。",
+      "exampleZh": "你可以参考，这只是一个建议。",
+      "examplePinyin": "Nǐ kěyǐ cānkǎo, zhè zhǐ shì yí ge jiànyì.",
+      "exampleEn": "You may refer to this; it is only a suggestion.",
+      "availableModes": [
+        "word",
+        "definition",
+        "translation",
+        "sentence"
+      ],
+      "translationLanguages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "difficulty": "advanced",
+      "sourceIds": [
+        "swift-authored",
+        "u3.5-phase5-phrase-expansion"
       ],
       "contentStatus": "draft"
     }
