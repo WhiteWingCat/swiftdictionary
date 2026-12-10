@@ -234,3 +234,8 @@ The generator includes the full 1,710-character catalogue when auditing legacy R
 - Licence: **CC BY-SA 4.0**. The upstream project identifies itself as CC BY-SA 4.0 and documents its data as based on English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT. Upstream source tags `w` (Wiktionary/Kaikki) and `m` (MDBG/CEDICT) are retained per generated record.
 - Use: exact-headword supplemental pinyin/definition fallback only when CC-CEDICT has no usable exact match or its gloss pair fails validation. Definitions and pinyin are taken from FMLD; Chinese and Malaysian Malay explanations are generated with offline Argos translation from the English gloss. These translations remain machine-assisted and are not independently human-reviewed.
 - Attribution and share-alike notices are embedded in the generated Related Words lexicon. Unmatched or ambiguous terms remain hidden rather than guessed.
+
+
+### FMLD filtering and attribution details
+
+The pinned upstream project describes FMLD as alpha-stage. Its human-editable text format carries source tags and definition tags. The Phase 8 parser retains source tags `w` and `m`, selects exact-headword pinyin, excludes definitions marked AI-assisted (`a`/`A`) and obsolete/archaic/dated entries, and prefers non-name definitions when available. This filtering does not independently validate the Argos en→zh/ms translations; those remain machine-assisted and are clearly disclosed in the About dialog. The upstream licence text is `dict/LICENSE.txt` at the pinned commit; the applicable licence is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
