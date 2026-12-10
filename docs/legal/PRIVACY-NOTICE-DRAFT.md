@@ -2,7 +2,7 @@
 
 > **STATUS: INTERNAL DRAFT — NOT FOR PUBLICATION, NOT LEGAL ADVICE, AND NOT AN OWNER-APPROVED NOTICE.**
 >
- > This document is a working draft to identify the information that a future public Privacy Notice may need to disclose. The public operator name and contact email are intentionally reserved for the owner to provide later. All `[OWNER CONFIRMATION REQUIRED]` and `[LEGAL REVIEW REQUIRED]` items must be resolved before publication. Do not link this file from the website or treat it as an effective privacy notice.
+> This document is a working draft to identify the information that a future public Privacy Notice may need to disclose. The public operator name and contact email are intentionally reserved for the owner to provide later. All `[OWNER CONFIRMATION REQUIRED]` and `[LEGAL REVIEW REQUIRED]` items must be resolved before publication. Do not link this file from the website or treat it as an effective privacy notice.
 >
 > **2026-12-10 owner direction:** Privacy/legal publication readiness is deferred and must not block U3.5 Phase 7 regression closeout. This placeholder is internal only; it does not authorize publication or imply legal compliance.
 
