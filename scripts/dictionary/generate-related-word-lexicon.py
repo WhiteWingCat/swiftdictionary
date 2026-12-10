@@ -118,7 +118,7 @@ def main():
         cleaned=[clean_gloss(value) for value in meanings]
         cleaned=list(dict.fromkeys(value for value in cleaned if value))[:4]
         def repeated_words(value):
-            tokens=re.findall(r"[A-Za-zÀ-žüÜ]+|[\u3400-\u9fff]{2,}",str(value).casefold())
+            tokens=[token.casefold() for token in re.split(r"[\\s;；,，、]+",str(value or "")) if token]
             return any(left==right for left,right in zip(tokens,tokens[1:]))
         # Cache translations by gloss because many headwords reuse the same meanings.
         # Retain valid gloss pairs instead of discarding a whole word for one bad gloss.
