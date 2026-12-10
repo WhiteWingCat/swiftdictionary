@@ -2078,7 +2078,7 @@
       "word": "bachelor",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "boyfriend",
@@ -2204,7 +2204,7 @@
       "word": "guy",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "husband",
@@ -2222,13 +2222,13 @@
       "word": "kid",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "lady",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "leader",
@@ -2240,7 +2240,7 @@
       "word": "male",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "manager",
@@ -2294,7 +2294,7 @@
       "word": "peer",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "parent",
@@ -2312,7 +2312,7 @@
       "word": "people",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "player",
@@ -2324,24 +2324,24 @@
       "word": "police",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "officer",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "politician",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "population",
       "priority": "core",
-      "status": "candidate",
+      "status": "u3.6-authored-batch-02",
       "categories": [
         "People & Relationships",
         "History & Culture"
@@ -2369,7 +2369,7 @@
       "word": "sailor",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "scientist",
@@ -2387,13 +2387,13 @@
       "word": "sister",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "son",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "stranger",
@@ -2426,7 +2426,7 @@
       "word": "uncle",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "visitor",
@@ -2438,31 +2438,31 @@
       "word": "waiter",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "wife",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "woman",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "worker",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "youth",
       "category": "People & Relationships",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "algorithm",
@@ -2720,7 +2720,7 @@
       "word": "art",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "artist",
@@ -2738,13 +2738,13 @@
       "word": "character",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "civilization",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "community",
@@ -2762,7 +2762,7 @@
       "word": "costume",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "custom",
@@ -2774,7 +2774,7 @@
       "word": "democracy",
       "category": "History & Culture",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-02"
     },
     {
       "word": "festival",
