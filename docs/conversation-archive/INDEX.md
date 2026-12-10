@@ -1,3 +1,4 @@
+- [U3.6 owner expansion targets](2026-12-10-u3-6-owner-expansion-targets.md) — records the 2,000+ English headword target, 72 permanent lessons benchmark, doubled Daily Learning minimums, and quality-led Quiz/Games expansion.
 - [U3.6 Phase 0 English baseline audit checkpoint](2026-12-10-u3-6-phase-0-baseline-audit.md) — records the read-only current-main and Production inventory for English Dictionary, Lessons, Daily Learning, Quiz, Flashcards and EducationTile; British/American representation gaps; Daily Discovery discrepancy; source-size/lazy-loading findings; and remaining Phase 0 verification gates.
 # SwiftDictionary conversation archive index
 
