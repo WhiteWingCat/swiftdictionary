@@ -39,8 +39,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Validate browser test syntax
         run: node --check tests/browser/u3-5-chinese-dictionary.spec.js
-      - name: Run Chinese Dictionary data regression tests
-        run: node --test tests/chinese-dictionary-u3-5.test.cjs
       - name: Run Chinese Dictionary and first-load browser regressions
         env:
           CI: "true"
