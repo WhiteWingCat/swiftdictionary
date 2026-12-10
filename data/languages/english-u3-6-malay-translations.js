@@ -2,23 +2,20 @@
 (() => { window.SWIFT_DICTIONARY_MS_TRANSLATIONS ||= {schemaVersion:1,targetLanguage:"ms",status:"machine_assisted_draft",reviewerId:null,provenance:"U3.6 original-authored English content; AI-assisted translation draft; Malaysian Standard Malay review pending.",languages:{}}; const root=window.SWIFT_DICTIONARY_MS_TRANSLATIONS; root.languages ||= {}; root.languages.en ||= {}; Object.assign(root.languages.en,{
   "sort": {
     "entryId": "u36.en.dictionary.sort",
-    "headwordMs": "整理；分类；种类",
+    "headwordMs": "mengasingkan; menyusun; jenis",
     "headwordTranslationMethod": "curated_ai_assisted_draft",
     "translationStatus": "machine_assisted_draft",
     "senses": [
       {
         "id": "u36.en.dictionary.sort.sense.1",
-        "definitionMs": [
-          "请按日期把表格分类。",
-          "你喜欢哪一类音乐？"
-        ],
+        "definitionMs": "Mengasingkan atau menyusun sesuatu mengikut kumpulan atau aturan tertentu; atau jenis sesuatu.",
         "examplesMs": [
           "Susun borang itu mengikut tarikh.",
-          "Apakah jenis muzik yang anda suka?"
+          "Apakah jenis muzik yang anda gemari?"
         ],
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -30,13 +27,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.stage.sense.1",
-        "definitionMs": [
-          "Projek itu masih pada peringkat awal.",
-          "Pihak sekolah akan menganjurkan konsert pada bulan hadapan."
-        ],
+        "definitionMs": "Peringkat dalam proses atau perkembangan; atau acara yang dianjurkan dan dipersembahkan.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Projek itu masih pada peringkat awal.",
+          "Pihak sekolah akan mengadakan konsert pada bulan hadapan."
+        ]
       }
     ]
   },
@@ -48,13 +46,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.state.sense.1",
-        "definitionMs": [
-          "Bangunan itu berada dalam keadaan yang kurang baik.",
-          "Sila nyatakan nama penuh anda pada borang."
-        ],
+        "definitionMs": "Keadaan atau situasi; negeri dalam sesebuah negara; atau menyatakan sesuatu secara jelas dan rasmi.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Bangunan itu berada dalam keadaan penyelenggaraan yang kurang baik.",
+          "Sila nyatakan nama penuh anda pada borang."
+        ]
       }
     ]
   },
@@ -66,13 +65,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.suggestion.sense.1",
-        "definitionMs": [
-          "Terima kasih atas cadangan anda yang berguna.",
-          "Pasukan itu mempertimbangkan cadangannya dengan teliti."
-        ],
+        "definitionMs": "Idea atau rancangan yang dikemukakan untuk dipertimbangkan oleh orang lain.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Terima kasih atas cadangan anda yang bermanfaat.",
+          "Pasukan itu mempertimbangkan cadangannya dengan teliti."
+        ]
       }
     ]
   },
@@ -84,13 +84,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.system.sense.1",
-        "definitionMs": [
-          "Pihak sekolah memperkenalkan sistem tempahan yang baharu.",
-          "Sistem suria kita mempunyai lapan planet."
-        ],
+        "definitionMs": "Kumpulan bahagian atau peraturan yang saling berkaitan dan berfungsi bersama untuk tujuan tertentu.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pihak sekolah memperkenalkan sistem tempahan baharu.",
+          "Sistem suria kita merangkumi lapan planet."
+        ]
       }
     ]
   },
@@ -102,13 +103,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.term.sense.1",
-        "definitionMs": [
-          "Istilah “dwibahasa” merujuk kepada seseorang yang menggunakan dua bahasa.",
-          "Peraturan baharu itu berkuat kuasa selama enam bulan."
-        ],
+        "definitionMs": "Perkataan atau ungkapan dengan makna tertentu; atau tempoh masa yang ditetapkan.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Istilah “dwibahasa” menggambarkan seseorang yang menggunakan dua bahasa.",
+          "Peraturan baharu itu berkuat kuasa selama enam bulan."
+        ]
       }
     ]
   },
@@ -120,13 +122,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.test.sense.1",
-        "definitionMs": [
+        "definitionMs": "Peperiksaan atau percubaan untuk menilai pengetahuan, kualiti atau prestasi.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Kami akan menduduki ujian bahasa Inggeris pada hari Jumaat.",
           "Jurutera itu akan menguji peralatan baharu tersebut."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -138,13 +141,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thing.sense.1",
-        "definitionMs": [
-          "Sila letakkan barang-barang anda di atas meja.",
-          "Satu perkara yang saya suka tentang membaca ialah dapat mempelajari idea baharu."
-        ],
+        "definitionMs": "Objek, idea, peristiwa atau perkara yang tidak dinyatakan dengan lebih khusus.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Sila letakkan barang-barang anda di atas meja.",
+          "Satu perkara yang saya gemari tentang membaca ialah mempelajari idea baharu."
+        ]
       }
     ]
   },
@@ -156,13 +160,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.thought.sense.1",
-        "definitionMs": [
-          "Saya mendapat satu idea tentang cara menambah baik reka bentuk itu.",
-          "Fikirannya tertumpu pada peperiksaan yang bakal tiba."
-        ],
+        "definitionMs": "Idea, pendapat atau proses memikirkan sesuatu.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Saya terfikir tentang cara untuk menambah baik reka bentuk itu.",
+          "Fikirannya tertumpu pada peperiksaan yang bakal tiba."
+        ]
       }
     ]
   },
@@ -174,13 +179,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.time.sense.1",
-        "definitionMs": [
+        "definitionMs": "Ukuran berterusan bagi detik dan peristiwa; atau masa atau tempoh tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Kami tiba tepat pada masanya untuk mesyuarat itu.",
           "Saya pernah mengunjungi muzium itu sebanyak tiga kali."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -192,13 +198,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.tool.sense.1",
-        "definitionMs": [
-          "Pisau yang tajam ialah alat dapur yang berguna.",
-          "Pereka itu menggunakan alat digital untuk menyunting imej."
-        ],
+        "definitionMs": "Objek atau perisian yang digunakan untuk melaksanakan tugas atau memudahkan kerja.",
         "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pisau tajam ialah alat dapur yang berguna.",
+          "Pereka itu menggunakan alat digital untuk menyunting imej."
+        ]
       }
     ]
   },
@@ -210,13 +217,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.topic.sense.1",
-        "definitionMs": [
+        "definitionMs": "Perkara yang dibincangkan, dipelajari atau ditulis.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Perubahan iklim ialah topik utama perbincangan itu.",
           "Pilih satu topik untuk pembentangan ringkas anda."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -228,13 +236,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.total.sense.1",
-        "definitionMs": [
+        "definitionMs": "Jumlah keseluruhan; atau hasil penambahan yang mencapai sesuatu jumlah.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Jumlah kos itu termasuk caj penghantaran.",
           "Kos pembaikan berjumlah dua ratus ringgit."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -246,13 +255,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.touch.sense.1",
-        "definitionMs": [
+        "definitionMs": "Menyentuh sesuatu dengan anggota badan atau objek; atau sentuhan fizikal.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Sila jangan sentuh cat yang masih basah itu.",
           "Kain itu terasa lembut apabila disentuh."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -264,13 +274,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.traffic.sense.1",
-        "definitionMs": [
+        "definitionMs": "Kenderaan atau orang yang bergerak di jalan; atau pergerakan data melalui rangkaian.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Lalu lintas sesak berhampiran pusat bandar.",
           "Laman web itu menerima lebih banyak trafik selepas kemas kini."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -282,13 +293,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.trouble.sense.1",
-        "definitionMs": [
+        "definitionMs": "Masalah, kesukaran atau keadaan yang menyebabkan kebimbangan atau kesulitan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Kami menghadapi kesukaran untuk mencari alamat yang betul.",
           "Maaf kerana menyusahkan anda dengan satu lagi permintaan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -300,13 +312,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.view.sense.1",
-        "definitionMs": [
+        "definitionMs": "Pendapat atau cara berfikir; atau sesuatu yang dapat dilihat dari tempat tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Pada pandangan saya, rancangan itu memerlukan lebih banyak perincian.",
           "Bilik itu mempunyai pemandangan laut yang indah."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -318,13 +331,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.voice.sense.1",
-        "definitionMs": [
+        "definitionMs": "Bunyi yang dihasilkan ketika seseorang bercakap atau menyanyi; atau keupayaan menyuarakan pendapat.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Dia bercakap dengan suara yang perlahan.",
           "Setiap pelajar patut diberi peluang untuk menyuarakan pendapat dalam perbincangan itu."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -336,13 +350,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.way.sense.1",
-        "definitionMs": [
+        "definitionMs": "Kaedah melakukan sesuatu, laluan ke sesuatu tempat atau cara berkelakuan.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Ini ialah cara yang mudah untuk mengingati peraturan itu.",
           "Bolehkah anda tunjukkan jalan ke stesen itu?"
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -354,13 +369,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.weather.sense.1",
-        "definitionMs": [
+        "definitionMs": "Keadaan atmosfera pada masa dan tempat tertentu, termasuk suhu, hujan dan angin.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Cuaca dijangka cerah esok.",
           "Cuaca buruk menyebabkan perkhidmatan feri tertangguh."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -372,13 +388,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.week.sense.1",
-        "definitionMs": [
+        "definitionMs": "Tempoh tujuh hari.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Saya melawat datuk dan nenek sekali seminggu.",
           "Kursus itu berlangsung selama enam minggu."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -390,13 +407,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.weight.sense.1",
-        "definitionMs": [
+        "definitionMs": "Ukuran berat seseorang atau objek; atau objek berat yang digunakan untuk bersenam.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Berat bungkusan itu tertera pada label.",
           "Dia mengangkat beban ringan semasa latihan."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -408,13 +426,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.whole.sense.1",
-        "definitionMs": [
+        "definitionMs": "Lengkap dengan setiap bahagian disertakan; atau keseluruhan sesuatu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Dia membaca seluruh buku itu dalam masa dua hari.",
           "Seluruh pasukan bersetuju dengan keputusan tersebut."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -426,13 +445,14 @@
     "senses": [
       {
         "id": "u36.en.dictionary.word.sense.1",
-        "definitionMs": [
+        "definitionMs": "Unit bahasa yang mempunyai makna dan boleh dituturkan atau ditulis.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Cari perkataan itu dalam kamus.",
           "Dia menulis beberapa patah perkataan pada kad itu."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   },
@@ -444,14 +464,16 @@
     "senses": [
       {
         "id": "u36.en.dictionary.world.sense.1",
-        "definitionMs": [
+        "definitionMs": "Bumi dan semua manusia serta tempat di dalamnya; atau bidang aktiviti atau pengalaman tertentu.",
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
           "Orang di seluruh dunia menggunakan Internet.",
           "Dia berharap dapat bekerja dalam bidang reka bentuk."
-        ],
-        "translationStatus": "machine_assisted_draft",
-            "sourceLanguage": "en",
-            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        ]
       }
     ]
   }
-}); })();
+});
+})();
