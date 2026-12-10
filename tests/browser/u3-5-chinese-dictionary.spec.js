@@ -166,11 +166,13 @@ test("Chinese expansion and detail assets remain lazy until the Chinese Dictiona
   await expect.poll(() => requested.some(url => url.includes("js/languages/chinese-dictionary-detail.js"))).toBe(true);
   expect(requested.some(url => url.includes("chinese-dictionary-u3-5.css"))).toBe(false);
   expect(requested.some(url => url.includes("chinese-dictionary-u3-5-details.js"))).toBe(false);
+  expect(requested.some(url => url.includes("chinese-dictionary-u3-5-related-lexicon.js"))).toBe(false);
 
   await page.locator("#search").fill("暗");
   await page.locator('#wordGrid .word-card[aria-label="Learn 暗"]').click();
   await expect(page.locator("#chineseContextsSection")).toBeVisible();
   await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5-details.js"))).toBe(true);
+  await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5-related-lexicon.js"))).toBe(true);
   await expect.poll(() => requested.some(url => url.includes("chinese-dictionary-u3-5.css"))).toBe(true);
   await page.locator("#translationSelect").selectOption("ms");
   await expect(page.locator("#modalChineseContexts")).toContainText("tempat yang gelap");
