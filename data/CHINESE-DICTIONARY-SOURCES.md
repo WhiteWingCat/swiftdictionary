@@ -239,3 +239,6 @@ The generator includes the full 1,710-character catalogue when auditing legacy R
 ### FMLD filtering and attribution details
 
 The pinned upstream project describes FMLD as alpha-stage. Its human-editable text format carries source tags and definition tags. The Phase 8 parser retains source tags `w` and `m`, selects exact-headword pinyin, excludes definitions marked AI-assisted (`a`/`A`) and obsolete/archaic/dated entries, and prefers non-name definitions when available. This filtering does not independently validate the Argos en→zh/ms translations; those remain machine-assisted and are clearly disclosed in the About dialog. The upstream licence text is `dict/LICENSE.txt` at the pinned commit; the applicable licence is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+
+The adapted/generated Phase 8 Related Words lexicon is distributed under **CC BY-SA 4.0** to comply with the share-alike condition. The public About dialog identifies the upstream sources, credits their contributors, links the sources and licence, and discloses machine-assisted Chinese/Malay translations.
