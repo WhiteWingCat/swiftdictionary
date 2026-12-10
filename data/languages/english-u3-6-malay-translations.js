@@ -949,6 +949,481 @@
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
+  },
+  "branch": {
+    "entryId": "u36.en.dictionary.branch",
+    "headwordMs": "樹枝；分行",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.branch.sense.1",
+        "definitionMs": "Bahagian pokok yang tumbuh dari batangnya; atau pejabat setempat bagi sesebuah organisasi.",
+        "examplesMs": [
+          "Seekor burung hinggap pada dahan yang rendah.",
+          "Bank itu membuka cawangan baharu berhampiran stesen."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "creature": {
+    "entryId": "u36.en.dictionary.creature",
+    "headwordMs": "makhluk; haiwan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.creature.sense.1",
+        "definitionMs": "Benda hidup, khususnya haiwan.",
+        "examplesMs": [
+          "Hutan itu menjadi habitat bagi banyak makhluk kecil.",
+          "Seekor makhluk laut yang kecil bergerak di atas pasir."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "daylight": {
+    "entryId": "u36.en.dictionary.daylight",
+    "headwordMs": "cahaya siang; sinar matahari",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.daylight.sense.1",
+        "definitionMs": "Cahaya semula jadi daripada matahari pada waktu siang.",
+        "examplesMs": [
+          "Bilik itu menerima banyak cahaya siang.",
+          "Kami tiba di kampung itu sebelum cahaya siang menghilang."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "feather": {
+    "entryId": "u36.en.dictionary.feather",
+    "headwordMs": "bulu pelepah; bulu burung",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.feather.sense.1",
+        "definitionMs": "Salah satu struktur ringan yang menutupi badan burung dan membantunya terbang.",
+        "examplesMs": [
+          "Sebatang bulu putih jatuh daripada burung itu.",
+          "Bantal itu diisi dengan bulu burung yang lembut."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "fire": {
+    "entryId": "u36.en.dictionary.fire",
+    "headwordMs": "api; kebakaran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fire.sense.1",
+        "definitionMs": "Haba, cahaya dan nyalaan yang terhasil apabila sesuatu terbakar.",
+        "examplesMs": [
+          "Keluarga itu duduk di sekeliling unggun api.",
+          "Pasukan bomba berjaya mengawal kebakaran itu dengan cepat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "fog": {
+    "entryId": "u36.en.dictionary.fog",
+    "headwordMs": "kabus tebal; jerebu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.fog.sense.1",
+        "definitionMs": "Awan tebal yang terdiri daripada titisan air halus berhampiran permukaan tanah sehingga mengurangkan jarak penglihatan.",
+        "examplesMs": [
+          "Jalan sukar dilihat kerana kabus tebal.",
+          "Kabus menyelubungi lembah pada awal pagi."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "grass": {
+    "entryId": "u36.en.dictionary.grass",
+    "headwordMs": "rumput",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.grass.sense.1",
+        "definitionMs": "Tumbuhan biasa yang mempunyai daun hijau yang panjang dan sempit serta tumbuh di padang dan halaman.",
+        "examplesMs": [
+          "Kanak-kanak bermain di atas rumput.",
+          "Rumput tumbuh dengan cepat selepas hujan lebat."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "harvest": {
+    "entryId": "u36.en.dictionary.harvest",
+    "headwordMs": "hasil tuaian; penuaian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.harvest.sense.1",
+        "definitionMs": "Proses atau hasil mengumpulkan tanaman apabila sudah matang.",
+        "examplesMs": [
+          "Penuaian padi bermula pada bulan September.",
+          "Para petani meraikan hasil tuaian yang lumayan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "hill": {
+    "entryId": "u36.en.dictionary.hill",
+    "headwordMs": "bukit",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.hill.sense.1",
+        "definitionMs": "Kawasan tanah yang lebih tinggi daripada kawasan sekeliling tetapi biasanya lebih rendah dan kurang curam berbanding gunung.",
+        "examplesMs": [
+          "Rumah mereka terletak di atas bukit yang menghijau.",
+          "Kami berjalan mendaki bukit untuk menikmati pemandangan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "meadow": {
+    "entryId": "u36.en.dictionary.meadow",
+    "headwordMs": "padang rumput; tanah lapang",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.meadow.sense.1",
+        "definitionMs": "Kawasan lapang yang ditumbuhi rumput dan bunga liar, dan sering digunakan untuk haiwan meragut.",
+        "examplesMs": [
+          "Bunga liar memenuhi padang rumput itu.",
+          "Kuda-kuda meragut rumput di padang yang tenang."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "metal": {
+    "entryId": "u36.en.dictionary.metal",
+    "headwordMs": "logam",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.metal.sense.1",
+        "definitionMs": "Bahan keras seperti besi, tembaga atau aluminium yang boleh mengalirkan haba dan elektrik.",
+        "examplesMs": [
+          "Rangka itu diperbuat daripada logam yang kuat.",
+          "Sesetengah logam boleh dikitar semula berkali-kali."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "mineral": {
+    "entryId": "u36.en.dictionary.mineral",
+    "headwordMs": "mineral; bahan galian",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.mineral.sense.1",
+        "definitionMs": "Bahan pepejal semula jadi yang terdapat di dalam bumi dan lazimnya mempunyai komposisi kimia tertentu.",
+        "examplesMs": [
+          "Kuarza ialah mineral yang biasa ditemui.",
+          "Tanah itu mengandungi mineral yang membantu tumbuhan tumbuh."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "moon": {
+    "entryId": "u36.en.dictionary.moon",
+    "headwordMs": "bulan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.moon.sense.1",
+        "definitionMs": "Objek semula jadi yang mengelilingi Bumi dan kelihatan terang di langit malam.",
+        "examplesMs": [
+          "Bulan kelihatan terang di atas laut.",
+          "Mereka melihat bulan terbit di sebalik bukit."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "organic": {
+    "entryId": "u36.en.dictionary.organic",
+    "headwordMs": "organik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.organic.sense.1",
+        "definitionMs": "Berkaitan dengan benda hidup; atau menerangkan makanan yang ditanam tanpa kebanyakan racun perosak dan baja sintetik.",
+        "examplesMs": [
+          "Ladang itu menanam sayur-sayuran organik.",
+          "Bahan organik membantu memperbaik keadaan tanah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "plant": {
+    "entryId": "u36.en.dictionary.plant",
+    "headwordMs": "tumbuhan; pokok",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.plant.sense.1",
+        "definitionMs": "Benda hidup yang biasanya tumbuh di dalam tanah dan menggunakan cahaya matahari untuk menghasilkan makanannya sendiri.",
+        "examplesMs": [
+          "Tumbuhan ini memerlukan cahaya matahari dan air.",
+          "Dia meletakkan pokok kecil di sebelah tingkap."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "pond": {
+    "entryId": "u36.en.dictionary.pond",
+    "headwordMs": "kolam",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.pond.sense.1",
+        "definitionMs": "Kawasan air yang kecil dan tenang, sama ada terbentuk secara semula jadi atau dibina oleh manusia.",
+        "examplesMs": [
+          "Itik berenang di dalam kolam.",
+          "Taman itu mempunyai kolam kecil yang berisi ikan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "rain": {
+    "entryId": "u36.en.dictionary.rain",
+    "headwordMs": "hujan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rain.sense.1",
+        "definitionMs": "Air yang turun dari awan dalam bentuk titisan.",
+        "examplesMs": [
+          "Hujan lebat menyebabkan jalan itu banjir.",
+          "Kami berada di dalam rumah kerana hujan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "rainbow": {
+    "entryId": "u36.en.dictionary.rainbow",
+    "headwordMs": "pelangi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rainbow.sense.1",
+        "definitionMs": "Jalur warna berbentuk lengkung yang boleh muncul di langit apabila cahaya matahari menembusi hujan.",
+        "examplesMs": [
+          "Pelangi yang terang muncul selepas ribut.",
+          "Kami melihat pelangi di atas kawasan sawah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "rock": {
+    "entryId": "u36.en.dictionary.rock",
+    "headwordMs": "batuan; batu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.rock.sense.1",
+        "definitionMs": "Bahan semula jadi yang keras dan membentuk sebahagian daripada permukaan Bumi.",
+        "examplesMs": [
+          "Laluan itu dipenuhi batu-batu kecil.",
+          "Ombak menghempas batuan di pesisir pantai."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "root": {
+    "entryId": "u36.en.dictionary.root",
+    "headwordMs": "akar; umbi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.root.sense.1",
+        "definitionMs": "Bahagian tumbuhan yang biasanya tumbuh di bawah tanah dan menyerap air serta nutrien.",
+        "examplesMs": [
+          "Akar pokok itu merebak di bawah tanah.",
+          "Air membantu akar menyerap nutrien."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "solar": {
+    "entryId": "u36.en.dictionary.solar",
+    "headwordMs": "suria; solar",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.solar.sense.1",
+        "definitionMs": "Berkaitan dengan matahari, khususnya tenaga atau aktivitinya.",
+        "examplesMs": [
+          "Rumah itu menggunakan tenaga suria untuk memanaskan air.",
+          "Panel solar boleh menghasilkan tenaga elektrik."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "spring": {
+    "entryId": "u36.en.dictionary.spring",
+    "headwordMs": "musim bunga",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.spring.sense.1",
+        "definitionMs": "Musim antara musim sejuk dengan musim panas, apabila cuaca menjadi lebih panas dan tumbuhan mula tumbuh.",
+        "examplesMs": [
+          "Bunga-bunga berkembang pada musim bunga.",
+          "Taman itu kelihatan sangat berwarna-warni pada musim bunga."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "stone": {
+    "entryId": "u36.en.dictionary.stone",
+    "headwordMs": "batu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.stone.sense.1",
+        "definitionMs": "Kepingan kecil bahan semula jadi yang keras daripada batuan.",
+        "examplesMs": [
+          "Dia mengambil sebiji batu yang licin dari pantai.",
+          "Dinding itu dibina menggunakan batu tempatan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "stream": {
+    "entryId": "u36.en.dictionary.stream",
+    "headwordMs": "anak sungai; aliran air",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.stream.sense.1",
+        "definitionMs": "Aliran air yang kecil dan sempit yang bergerak merentasi daratan.",
+        "examplesMs": [
+          "Anak sungai yang jernih mengalir melalui hutan itu.",
+          "Mereka mengikuti aliran sungai kecil ke arah hulu lembah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "summer": {
+    "entryId": "u36.en.dictionary.summer",
+    "headwordMs": "musim panas",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.summer.sense.1",
+        "definitionMs": "Musim paling panas dalam setahun，通常接在春季之後。",
+        "examplesMs": [
+          "Kami biasanya melancong pada musim panas.",
+          "Waktu siang lebih panjang pada musim panas."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
   }
 });
 })();
