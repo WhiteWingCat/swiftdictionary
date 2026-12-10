@@ -17,7 +17,7 @@ for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
 }
 new vm.Script(dataFile, { filename: "data/chinese-characters.js" });
 assert.ok(inlineScripts > 0, "Expected at least one inline application script.");
-assert.match(html, /js\\/core\\/content-loader\\.js\\?v=3\\.5\\.0-p\\d+/, "The language content loader must be versioned and available before dictionary content is requested.");
+assert.match(html, /js\/core\/content-loader\.js\?v=3\.5\.0-p\d+/, "The language content loader must be versioned and available before dictionary content is requested.");
 assert.ok(contentLoader.includes('"data/languages/chinese-dictionary.js?v=3.0.0"') && contentLoader.includes('"data/chinese-characters.js?v=3.2.0-p2"'), "Chinese base and character data must be registered in the on-demand dictionary package.");
 assert.ok(contentLoader.indexOf('"data/languages/chinese-dictionary.js?v=3.0.0"') < contentLoader.indexOf('"data/chinese-characters.js?v=3.2.0-p2"'), "Chinese base dictionary must load before its external character data.");
 
