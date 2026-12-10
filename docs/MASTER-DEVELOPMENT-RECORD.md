@@ -1,3 +1,16 @@
+## 2026-12-10 — U3.6 Phase 1 proposal COMPLETE; awaiting owner approval (LATEST)
+
+- Read MDR Section 2 standing rules in full, the U3.6 plan, Phase 0 audit and latest U3.6 scope/target archives before planning.
+- Completed the detailed requirements, curriculum outline, language/translation contract, British/American variant model, content quality/provenance policy, performance/privacy safeguards and acceptance checklist in [U3.6 Phase 1 requirements](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md).
+- Proposed targets: English Dictionary 2,000+ unique headwords (+684 minimum); 72 permanent Lessons (24/24/24); Daily Topics 56+, Applications 50+, Discovery 186+. Revision remains adaptive.
+- Translation requirement: English learning must support English, Simplified Chinese and Malaysian Standard Malay as selected translation languages. New Dictionary senses and both example sentences require Chinese and Malay translations. Retained content with missing Malay support is included in the completion audit. Lessons require complete support-language fields including practice prompts/options/feedback. English variant (UK/US) is separate from translation selection.
+- The current English manifest lists only zh as a translation target even though Malay overlays exist in the runtime; English Quiz authoring also records Malay as unavailable. Phase 1 flags this contract inconsistency for implementation reconciliation and end-to-end pair verification; it does not claim Malay completeness today.
+- Recommended Quiz quality floor: 120 approved unique questions per pair and at least three meaningful types per pair, with viable difficulty/session pools. EducationTile retains its existing 240 approved questions per pair as the floor; further additions require an evidenced gap. Flashcard mode eligibility must be measured after unique-cue/four-choice filtering; Malay Sentence Recall retains its reviewed-example gate (43 reviewed examples at Phase 0 source level).
+- Proposed English variety preference: Both (default), British English, American English; awaiting owner decision. Variant metadata must cover linked spellings, dialect-labelled IPA/usage/examples and fair answer acceptance without duplicate quota padding.
+- Documentation-only Phase 1. No application branch/code/content generation, Supabase/Staging/Production write or migration, preview, hosting change, merge or deployment occurred. Application baseline remains main 301997e3d8ee9efa7c27f57a975c6e68663d0035.
+- Phase 1 status: COMPLETE / AWAITING OWNER APPROVAL. Do not begin Phase 2 until the owner explicitly approves or revises the detailed proposal.
+- Archive: [U3.6 Phase 1 requirements proposal](conversation-archive/2026-12-10-u3-6-phase-1-requirements.md).
+
 ## 2026-12-10 — U3.6 Phase 0 CLOSED; Phase 1 planning authorized (LATEST)
 
 - Phase 0 is closed for planning after reconciling current-main English content sources and read-only Production catalogues. See [Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md) and [Phase 1 plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md).
