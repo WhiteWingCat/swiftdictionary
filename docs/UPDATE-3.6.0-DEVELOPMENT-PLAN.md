@@ -176,3 +176,17 @@ The following are questions for Phase 0 evidence and Phase 1 owner review, not d
 - Current-main source sizes and lazy-loading boundaries are recorded in the audit. Exact-main browser/performance measurements remain Not Run; do not substitute historical U3.5 candidate metrics.
 - **Phase 0 remains OPEN.** Continue with Daily Discovery wiring/payload reconciliation, Flashcard mode eligibility, exact-main browser/performance baseline, variant-pair audit and provenance review. Do not set numerical expansion targets or start implementation until the audit is reconciled and Phase 1 receives owner approval.
 - No application code, Staging, Production data, migration, branch or deployment changed.
+
+
+## Owner expansion targets — 2026-12-10
+
+These are planning targets to guide Phase 0/1, not authorization for content generation, imports, schema changes, Staging work or Production changes.
+
+- **English Dictionary:** at least **2,000 unique headwords total**. Current baseline is 1,316, so minimum net-new requirement is 684. Count shared UK/US headwords once where possible; represent variant spellings/usage/pronunciation through linked metadata, not duplicate entries.
+- **Permanent English Lessons:** aim to match Chinese and Malay at **72 active lessons each**, with 24 Beginner / 24 Intermediate / 24 Advanced if curriculum quality supports it. English currently has 20 (8/6/6), implying up to 52 additions.
+- **Daily Learning:** at least double current English catalogue counts: Topics 28→56, Applications 25→50, Discovery 93→186. Explore a larger increase only after resolving Discovery source/runtime reconciliation and demonstrating variety, balanced levels and quality. Revision remains adaptive and should be evaluated by coverage/algorithm quality, not a fixed item count.
+- **Quiz and Games:** no arbitrary quota. Expand to a comfortable sustainable amount based on distinct learning objectives, types, translation pairs, difficulty, answer fairness, review capacity and repetition thresholds.
+- **British and American English:** both remain first-class. Count shared headwords once; label variant spelling, pronunciation, vocabulary and usage. Accept both valid varieties unless a question explicitly tests one standard.
+
+### Verified benchmarks
+A read-only Production query of `private.learning_content_catalog` confirms 72 active permanent lessons for Chinese and 72 for Malay, each split 24/24/24 by level. English has 20 (8/6/6). Current Daily Learning counts are 28 Topics (10/12/6), 25 Applications (9/12/4), and 93 Discovery IDs (no difficulty field). The Discovery discrepancy recorded in the Phase 0 audit must be resolved before treating 186 as an authoring commitment.
