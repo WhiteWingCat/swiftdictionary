@@ -1,8 +1,9 @@
 const { test, expect } = require("@playwright/test");
 
 async function englishHeadwordCount(page) {
+  await expect(page.locator("#count")).toHaveText(/^[0-9]+ words$/);
   const text = await page.locator("#count").textContent();
-  return Number((text || "").match(/^\\d+/)?.[0] || 0);
+  return Number.parseInt(text || "", 10);
 }
 
 test.beforeEach(async ({ page }) => {
