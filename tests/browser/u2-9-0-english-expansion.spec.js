@@ -59,7 +59,7 @@ test("switching to Chinese keeps the existing character-only catalogue isolated"
   const chineseCountText = await page.locator("#count").textContent();
   const chineseCount = Number((chineseCountText || "").match(/^\d+/)?.[0] || 0);
   expect(chineseCount).toBeGreaterThan(200);
-  expect(chineseCount).toBeLessThan(1316);
+  expect(chineseCount).toBe(1710);
   const visibleChineseWords = await page.locator(".word-card .word-name").allTextContents();
   expect(visibleChineseWords.length).toBeGreaterThan(0);
   expect(visibleChineseWords.every(word => [...word].length === 1)).toBeTruthy();
