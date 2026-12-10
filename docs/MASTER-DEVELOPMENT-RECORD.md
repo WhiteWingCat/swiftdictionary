@@ -3692,3 +3692,15 @@ Phase 6 is technically complete. Phase 7 remains responsible for exact staging c
 ### Residual coverage boundary
 
 The final 3,119/3,506 result leaves **387 legacy rows unresolved** (11.0%). The 364 skipped unique terms are mostly absent from the pinned exact-match CC-CEDICT source (208), or fail paired translation/quality validation (153); three additional cases fail exact/ambiguous pinyin validation. The resolver omits these rows rather than displaying missing pinyin/translations or guessing. Reaching 100% requires an additional appropriately licensed Chinese lexical source and/or human-reviewed translations; this is a documented data-coverage limitation, not an incomplete-field row returned by the resolver.
+
+
+### U3.5 Phase 8 final translation-quality audit — corrective candidate in progress (2026-12-10)
+
+A manual sample audit of the first 2,099-record generated lexicon found semantic issues that the structural CI checks did not detect (notably the first-sense selection for `一个`, singular/plural drift in `朋友`, long editorial parentheticals in `书本`, awkward Malay output for `堆积`, and a secondary English sense for `乌龟`). The follow-up candidate preserves the broader Phase 8 work from PR #46 and adds: all same-pronunciation CC-CEDICT glosses, complete existing dictionary-record fallback where an exact headword exists, parenthetical cleanup, contextual en/zh/ms overrides for high-risk examples, and stricter symbol/formatting-artifact rejection.
+
+- PR #48 is the current draft candidate, based on the PR #46 artifact-remediation head and targeting `release/u3.5-phase8-preview`; PR #47 was closed as redundant. PR #46 remains open until the superset PR #48 is validated.
+- PR #46 baseline had 2,116 records from 2,480 candidates, 3,119/3,506 legacy rows resolved (89.0%), 364 unique terms skipped, 29/29 Node tests and 17/17 Chromium tests. It included 34 contextual overrides and removed the previously identified music-note/known translation artefacts.
+- PR #48 added further sense/translation corrections for `一个`, `朋友`, `书本`, `堆积`, and `乌龟`. Its fresh generator and browser regression workflows are still pending; do not mark this remediation complete until generated output, coverage, Node tests, Chromium tests and a refreshed Pages deployment all pass.
+- Preliminary Pages preview for PR #48 commit `766890f`: https://2d5c95f9.swiftdictionary.pages.dev (branch alias https://fix-u3-5-related-word-final.swiftdictionary.pages.dev). This preview predates the latest generated-data commit and is not yet the final preview.
+- The resolver continues to omit unresolved legacy rows rather than display missing pinyin/translations or guess. The 387-row residual boundary from the PR #46 baseline is a source-coverage limitation requiring another compatible licensed lexicon and/or human review.
+- No `main` merge, Production Supabase change/migration, or Production deployment has occurred.
