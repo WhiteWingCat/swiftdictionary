@@ -342,7 +342,7 @@ test("legacy Related Words are enriched with tone-marked pinyin and refresh en/z
 
 test("all Chinese dictionary examples have complete pinyin coverage", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#dictionarySearch")).toBeVisible();
+  await expect(page.locator("#search")).toBeVisible();
   await page.waitForFunction(() => typeof window.SwiftDictionaryPinyin?.forText === "function");
   const audit = await page.evaluate(() => {
     const entries = [
