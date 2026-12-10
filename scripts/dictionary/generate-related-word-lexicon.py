@@ -349,6 +349,7 @@ def main():
         pkg.install_from_path(p.download())
     ls={x.code:x for x in tr.get_installed_languages()}; zh=ls["en"].get_translation(ls["zh"]);ms=ls["en"].get_translation(ls["ms"])
     fmld_entries=parse_fmld(FMLD)
+    translation_cache={}
     # Pre-translate unique source glosses in CTranslate2 batches. Argos' public
     # translate() method processes one paragraph at a time; batching 32 short
     # dictionary glosses per model call avoids thousands of tiny inference calls.
