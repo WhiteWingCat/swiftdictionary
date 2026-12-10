@@ -20,7 +20,7 @@ The standing rule is unchanged: Production migrations and deployment require exp
 - Updated `README.md` and `data/release-notes.json` on the release branch to include the Related Words and Pinyin completion, first-route loading correction, and explicit Staging-vs-Production content boundaries.
 - Clarified that the 585-question Chinese Quiz packs are prepared and activated in Staging, not yet imported/promoted in Production; the 180 EducationTile additions remain Staging preview/pending-review. The existing Production EducationTile bank remains 2,160 approved questions.
 - Current release branch / PR #42 head: `2a0826918106e883504a216c4bf0a1a46a52a6dc`. PR #42 remains draft/open against `main`; `main` is unchanged at `4428bf4f1dbff204eca97caf8aa384942cfa7beb`.
-- Current Cloudflare Pages preview deployed successfully for the candidate: https://6dc4afc1.swiftdictionary.pages.dev; branch alias https://release-u3-5-phase8-preview.swiftdictionary.pages.dev.
+- Current Cloudflare Pages preview deployed successfully for the candidate: https://10d57425.swiftdictionary.pages.dev; branch alias https://release-u3-5-phase8-preview.swiftdictionary.pages.dev.
 - PR #42 description was refreshed with the candidate, preview, deliverables, verification references and Production migration boundary.
 
 ## Phase 8 content and regression status
@@ -50,7 +50,7 @@ Production does not contain any of these versions. Read-only Production counts s
 - 208 approved zh→en Quiz rows (plus 133 retired zh→en rows).
 - 63 approved zh→ms legacy fill-blank rows; no approved zh→ms knowledge/chinese_translation bank is currently present.
 - 2,160 approved EducationTile rows (720 Chinese pair rows).
-- The new 585-question zh→en/zh→ms packs are not imported into Production.
+- Staging has 497 new zh→en rows and 585 zh→ms rows active for review; 88 older zh→en draft revisions remain draft because newer approved revisions already exist. None of these new rows is imported into Production.
 
 Migration effects reviewed:
 - The two lesson migrations add the 55 missing Chinese permanent lesson catalogue IDs, bringing the catalogue from 17 to 72.
@@ -62,8 +62,8 @@ Migration effects reviewed:
 
 - PR #42 is still draft/open and targets `main`; no merge has occurred.
 - The three U3.5 Production migrations are a prerequisite to releasing the matching 72-lesson catalogue and selected-language Quiz RPC behaviour. They must not be applied until the owner explicitly approves the Production database action.
-- The 585 Quiz packs and 180 EducationTile additions remain separate content-promotion decisions; do not silently promote them as a side effect of the code merge.
+- The 497 zh→en and 585 zh→ms active Quiz rows and the 180 EducationTile additions remain separate content-promotion decisions; do not silently promote them as a side effect of the code merge.
 - Human/native linguistic review remains a post-main community-review activity; no native-speaker certification is claimed. The 387 unresolved Related Words rows remain hidden.
 - Privacy/legal publication readiness remains deferred; the internal Privacy Notice is unpublished and has no legal clearance.
-- Next: reconcile all latest-head CI checks, obtain explicit owner authorization for the three Production migrations (and separately for any Quiz/EducationTile content promotion if desired), apply approved migrations before merging, then merge PR #42 and verify the Cloudflare Pages Production deployment only within the owner's release authorization.
+- Next: obtain explicit owner authorization for the three Production migrations and for promotion of the 497 zh→en and 585 zh→ms Quiz rows; keep the 180 EducationTile additions pending. Apply only the approved Production changes before merging, then merge PR #42 and verify the Cloudflare Pages Production deployment only within the owner's release authorization.
 
