@@ -18,15 +18,17 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
-## 2026-12-10 — U3.5 Phase 8 Related Words continuation (CURRENT CHECKPOINT)
+## 2026-12-10 — U3.5 Phase 8 Related Words final staging checkpoint (CURRENT)
 
-- Generator now batches unique primary CC-CEDICT glosses through Argos/CTranslate2 in groups of 32, defers FMLD translation until fallback is actually needed, skips MT for curated contextual overrides, and emits batch progress. Latest optimization commit `a11ecac`.
-- Enrichment workflow uses binary-preferred pip install with bounded retries and validates Python syntax before dependencies.
-- Fresh generator workflow [#48501952310](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501952310) is still in generation; final data validation and generated-file commit pending.
-- Browser regression [#48501329084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501329084) passed **17/17**.
-- Latest Pages preview for `a11ecac`: https://a256b575.swiftdictionary.pages.dev. It predates regenerated data and is not the final data-complete preview.
-- No Production changes or merge. PR #46 remains open.
-- Detailed evidence: [Phase 8 Related Words continuation archive](conversation-archive/2026-12-10-u3-5-phase8-related-words-continuation.md).
+- Candidate branch `fix/u3.5-related-translation-artifacts`, commit `cecaddfd638fb0280c11071b4e56f8f3e752977c`; open PR [#46](https://github.com/WhiteWingCat/swiftdictionary/pull/46) targets `release/u3.5-phase8-preview` only.
+- Final checked-in Related Words lexicon: **2,116 complete records**, **2,115 CC-CEDICT + 1 FMLD** records, 57 contextual override records, 364 skipped candidate terms. Source counts reconcile with all records; both sources are pinned and CC BY-SA 4.0 with About-dialog attribution.
+- Corrected 18 further malformed/semantically corrupted translations found by the strict whole-artifact audit, plus the earlier `乖巧` and `一套` issues. All displayed rows have pinyin and en/zh/ms values. Unresolved rows remain hidden rather than guessed.
+- Full legacy Related Words resolution is **3,119/3,506 (89.0%)**, leaving 387 unresolved; both the 3,000-row and 85% acceptance thresholds pass. Lexicon size is 1,154,521 bytes.
+- Faster completion approach: full offline Argos/CTranslate2 workflow [#48498275289](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48498275289) ran ~13 minutes without reaching first progress output and was cancelled before validation. Rather than block delivery, the existing 2,116-record candidate was deterministically corrected and committed, and CI now validates the checked-in artifact directly. Generator source retains all contextual corrections for future offline regeneration; a fresh full-model regeneration is **not** claimed complete.
+- Exact-head artifact/provenance + Node workflow [#48507090979](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48507090979) passed, including **30/30 Node tests**. Exact-head Chromium workflow [#48507091031](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48507091031) passed **17/17**.
+- Cloudflare Pages preview for `cecaddf` deployed successfully: https://45f1a5f3.swiftdictionary.pages.dev; branch alias https://fix-u3-5-related-translation.swiftdictionary.pages.dev. The disconnected legacy Worker `swiftdictionary-testing` did not deploy and is not the hosting target.
+- Phase 8 technical gates for Related Words are satisfied; owner review of the staging preview remains. PR #46 stays open. No `main` merge, Production Supabase write/migration, or Production deployment occurred.
+- Detailed evidence: [Phase 8 Related Words final staging checkpoint](conversation-archive/2026-12-10-u3-5-phase8-related-words-continuation.md).
 
 ## 2026-12-10 — U3.5 owner feedback: Chinese Dictionary and loading transition audit
 
