@@ -544,3 +544,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-09 — U3.5 Phase 7 responsive, accessibility and performance regression
 
 - [U3.5 Phase 7 responsive, accessibility, language-pair and performance regression results](2026-12-09-u3-5-phase7-responsive-performance-regression.md) — records the 17/17 passing main-based Chromium suite, all nine language pairs, phone/tablet/desktop viewport metrics, 4× CPU search latency, lazy-loading results and test-fixture corrections. Exact candidate regression is tracked separately in PR #39; privacy/legal readiness remains blocked.
+
+
+## 2026-12-10 — U3.5 Chinese Dictionary and loading-transition feedback audit
+
+- [U3.5 Chinese Dictionary related-word and loading-transition feedback audit](2026-12-10-u3-5-chinese-dictionary-loading-feedback-audit.md) — identifies the structured Related Words coverage gap (322/1,710 characters), the legacy fallback's missing-translation/pinyin behavior, and the translucent route-loading overlay that reveals underlying UI before destination assets finish loading. Records regression coverage gaps and a focused remediation plan. Source-only audit; no application, Staging or Production changes.
