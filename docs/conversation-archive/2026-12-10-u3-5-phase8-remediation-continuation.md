@@ -44,3 +44,10 @@ Feature branch: `fix/u3.5-related-word-completeness`.
 - The startup-loading fix is already in the release candidate branch. The Related Words branch is separate and has not been merged.
 - Reconcile the generator run against the latest branch head; inspect record counts, skipped reasons, translation quality patterns and provenance; run Node and Chromium regressions; then open a PR into `release/u3.5-phase8-preview`.
 - Verify the Pages staging preview after the release-branch update. No `main` merge, Production migration/write/deployment or Production Supabase change is authorized by this work.
+
+
+## Generator run #24 result and correction
+
+- Run #24 generated **2,085** complete records from 2,480 candidate unique terms (395 skipped), output size 1,136,273 bytes. Structural lexicon validation passed. Full legacy coverage audit resolved **3,080/3,506 rows (87.8%)**, exceeding both the 3,000-row and 85% floors.
+- The Node suite passed **28/29**. Its only failure was the Argos Malay token fusion `Bukuno kuno` for 旧书; the duplicate-token check correctly caught the suffix repetition. The generated output remained on the CI runner and was not committed because the quality gate failed.
+- Corrected the generator to normalize this known fused form to `Buku kuno`, without weakening the repeated-token assertion. Latest branch head: `8383e69014db09e9574bb7d4cbd102f80f45005c`. Workflow #25 [#48477621503](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48477621503) is running against that latest head. If it passes, inspect the committed data and samples before opening the staging PR.
