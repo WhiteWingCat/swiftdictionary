@@ -35,7 +35,7 @@ def normalize_malay_translation(value):
     value=remove_adjacent_duplicates(value)
     # Argos occasionally fuses the preceding noun with the following adjective:
     # "Bukuno kuno" is an invalid fusion; the intended phrase is "Buku kuno".
-    return re.sub(r"\\bBukuno\\b","Buku",value,flags=re.I)
+    return re.sub(r"\bBukuno\b","Buku",value,flags=re.I)
 
 def clean_translation(x):
     parts=[]
