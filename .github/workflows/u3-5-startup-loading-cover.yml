@@ -1,0 +1,46 @@
+name: U3.5 Startup Loading Cover Regression
+
+on:
+  push:
+    branches:
+      - fix/u3.5-startup-loading-cover
+    paths:
+      - "index.html"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-startup-loading-cover.yml"
+  pull_request:
+    branches:
+      - release/u3.5-phase8-preview
+    paths:
+      - "index.html"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-startup-loading-cover.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  startup-cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Validate browser test syntax
+        run: node --check tests/browser/u3-5-chinese-dictionary.spec.js
+      - name: Verify first-load cover stays active while dictionary data is delayed
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          --grep "initial loading cover appears immediately"
+          --config=playwright.config.js
+          --workers=1
+          --retries=0
