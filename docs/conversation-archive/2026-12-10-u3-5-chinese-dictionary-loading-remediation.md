@@ -46,7 +46,7 @@ The catalogue contains 1,710 unique characters. Only 322 currently have U3.5 str
 - U2.7 Chinese filter checks [workflow #48466354334](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48466354334): passed after the pagination helper was made deterministic.
 - Quiz database foundation [workflow #48466354319](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48466354319): passed using a disposable local Supabase workspace; no Production database was touched.
 - EducationTile content validation [workflow #48466354432](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48466354432): passed.
-- U3.5 Phase 5 content validation passed; Games/EducationTile Chromium regression passed 13/13. The Flashcards/Recall Chromium job in [workflow #48466354393](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48466354393) was still running at archive time.
+- U3.5 Phase 5 content validation passed; Games/EducationTile Chromium regression passed 13/13. The exact-head U3.5 Phase 5 workflow [#48466354393](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48466354393) completed successfully: Games/EducationTile **13/13 Chromium** and Flashcards/Recall **47/47 Chromium**. Its content validator also passed.
 - Cloudflare Pages deployment check passed for the current candidate commit. The branch alias above points to the latest Pages preview. Cloudflare Pages remains the intended host; legacy Workers Builds are not used.
 
 ## Scope and safety
