@@ -18,6 +18,14 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
+## 2026-12-10 — U3.5 owner feedback: Chinese Dictionary and loading transition audit
+
+- Source-only inspection of candidate `60d262fd00992fed750c48e4e6701a232879e7dd` identified a real Chinese Related Words completeness gap: 322/1,710 catalogue characters have structured detail records; their 966 related-word rows all have pinyin and en/zh/ms translations. The other 1,388 entries have no U3.5 detail object and fall back to parsing legacy `related` strings. That fallback can extract pinyin but never renders translations, and its narrow parser can also omit pinyin. Existing tests only cover representative structured entries, not full-catalogue coverage.
+- Loading flash root cause: `showPage()` reveals the destination before feature assets/content resolve; the 120 ms delayed loading overlay uses a translucent background, allowing static/stale UI to remain visible beneath it. Existing tests assert overlay/blur/inert behavior, not visual concealment.
+- `index.html` is ~406 KB with ~245.8 KB inline application script and static page shells for all major sections. Feature scripts/data are partly lazy-loaded, but the central runtime is not fully modular. Static shell DOM and legacy IDs are not automatically dead code; dependency audit is required before removal.
+- Full findings and remediation plan: [2026-12-10 Chinese Dictionary related-word and loading-transition feedback audit](conversation-archive/2026-12-10-u3-5-chinese-dictionary-loading-feedback-audit.md).
+- No application files, Staging/Production data, deployment or branch preview were changed in this audit. The existing Phase 8 candidate remains unmodified; owner feedback defects are outstanding before final acceptance.
+
 ## 2026-12-10 — U3.5 Phase 8 Staging preview (CURRENT CHECKPOINT)
 
 - Owner authorized Phase 8 and a consolidated Staging preview; this does not authorize a merge to `main`, Production database writes/migrations, or Production deployment.
