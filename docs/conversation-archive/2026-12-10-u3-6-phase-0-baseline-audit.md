@@ -17,7 +17,7 @@
 - Remaining English Dictionary candidate inventory: 154 (historical 2026-11-24 snapshot; not an approved target).
 - Permanent Lessons: 20 total (8 Beginner / 6 Intermediate / 6 Advanced); manifest reports Malay support translations for 17.
 - Daily Learning Production catalogue: 28 Topics, 25 Applications, 93 Discovery IDs; Revision is adaptive. Topic/Application difficulty distributions were recorded in the audit report.
-- Daily Discovery discrepancy: the explicit English runtime payload array contains 39 records, but the module declares a 93-item schedule pool and Production catalogue has 93 IDs. The database catalogue stores IDs/topic mappings, not answer-level payloads. The module references `dailyContentFor(...)`, whose definition was not found in the inspected loaded helpers. Browser confirmation is Not Run; treat as a high-priority static runtime risk.
+- Daily Discovery reconciliation correction: the active English source contains 12 core + 81 additional records = 93 complete payloads; Production's 93 catalogue IDs match the source sequence. `dailyContentFor(language)` is defined in `daily-learning.js`. The earlier 39-record estimate and missing-helper warning were a static parsing/search error and are withdrawn. Browser-level confirmation remains Not Run.
 - Quiz Production: 388 approved English questions: 63 en→en, 63 en→ms, 262 en→zh. en→en and en→ms are fill-blank only; en→zh has knowledge, word-definition, Chinese-translation and fill-blank types. Only three typed answer keys per pair currently carry generic accepted alternatives.
 - EducationTile Production: 720 approved/review-approved English questions: 240 per pair across en→en, en→ms and en→zh; 60 per Q/T/L/B type per pair, 20 per type/difficulty. Across all English pairs, 600 are original, 108 Quiz reuse and 12 Lesson reuse.
 - English Flashcards: dictionary-derived from 1,316 English entries plus 25 curated multiword-expression candidates. English→Malay support has 73 machine-assisted draft glosses; untranslated cards are excluded. Exact mode eligibility counts remain open.
@@ -48,3 +48,8 @@
 - Plan: `docs/UPDATE-3.6.0-DEVELOPMENT-PLAN.md`
 - MDR: `docs/MASTER-DEVELOPMENT-RECORD.md`
 - Application baseline: `main` `301997e3d8ee9efa7c27f57a975c6e68663d0035`
+
+
+## Correction note
+
+A deeper follow-up inspection on 2026-12-10 corrected the earlier Discovery count/helper finding. There are 12 core and 81 additional English Discovery payload records (93 total), matching the 93 Production catalogue IDs. The helper is defined in `daily-learning.js`. The earlier discrepancy was a static audit parsing/search error, not a confirmed application defect. Browser execution remains Not Run.
