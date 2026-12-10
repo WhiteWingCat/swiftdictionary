@@ -380,11 +380,10 @@ def main():
                 cleaned=[clean_gloss(value) for value in meanings]
                 for value in list(dict.fromkeys(x for x in cleaned if x))[:2]:
                     translation_inputs.setdefault(value.casefold(),value)
-        if not choices:
-            fallback=select_fmld(fmld_entries.get(word),hint)
-            if fallback:
-                for value in fallback["meanings"][:2]:
-                    translation_inputs.setdefault(value.casefold(),value)
+        fallback=select_fmld(fmld_entries.get(word),hint)
+        if fallback:
+            for value in fallback["meanings"][:2]:
+                translation_inputs.setdefault(value.casefold(),value)
     gloss_values=list(translation_inputs.values())
     def batch_translate(translation, values, label):
         raw=getattr(translation,"underlying",None)
