@@ -23,6 +23,7 @@
         "data/languages/english-dictionary.js?v=3.0.0",
         "data/english-expansion.js?v=2.9.0-u1",
         "data/english-expansion-u3-6-batch-01.js?v=3.6.0-p1",
+        "data/english-expansion-u3-6-batch-02.js?v=3.6.0-p1",
         "data/english-baseline-categories.js?v=2.9.0-p3"
       ]),
       zh: Object.freeze([
@@ -140,7 +141,8 @@
       return [
         ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
         ...(window.SWIFT_ENGLISH_EXPANSION || []),
-        ...(window.SWIFT_ENGLISH_U36_BATCH_01 || [])
+        ...(window.SWIFT_ENGLISH_U36_BATCH_01 || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_02 || [])
       ];
     }
     if (code === "zh") {
