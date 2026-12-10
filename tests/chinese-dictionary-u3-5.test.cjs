@@ -544,6 +544,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.equal(row.reviewBasis, "ai_assisted_owner_approved_for_live_review");
     assert.equal(row.provenance?.sourceId, "cc-cedict-2026-11-20");
     assert.equal(row.provenance?.licence, "CC BY-SA 4.0");
+    assert.doesNotMatch(row.translations.zh, /[A-Za-z]/);
     assert.doesNotMatch(row.translations.ms, /\p{Script=Han}/u);
   }
 });
