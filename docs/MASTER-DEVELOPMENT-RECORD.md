@@ -20,13 +20,13 @@
 
 ## 2026-12-10 — U3.5 Phase 8 Related Words continuation (CURRENT CHECKPOINT)
 
-- Generator performance revision committed to app branch: retain two glosses per term, bypass Argos for fully curated contextual overrides, and emit progress every 100 terms (`dbd1827`); workflow-trigger commit `14dfb1b`.
-- Fresh enrichment workflow [#48500322609](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48500322609) was still in Argos installation at checkpoint; no final data metrics yet.
-- Updated Chromium regression [#48500297855](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48500297855) passed **17/17**.
-- Cloudflare Pages preview for optimized application commit `14dfb1b` deployed successfully: https://49ecb585.swiftdictionary.pages.dev. It predates regenerated lexicon; refresh preview after generated data is committed.
-- The corrected `乖巧` overrides and stronger record-existence/provenance assertions remain in place. CI ordering race remains fixed.
+- Generator now batches unique primary CC-CEDICT glosses through Argos/CTranslate2 in groups of 32, defers FMLD translation until fallback is actually needed, skips MT for curated contextual overrides, and emits batch progress. Latest optimization commit `a11ecac`.
+- Enrichment workflow uses binary-preferred pip install with bounded retries and validates Python syntax before dependencies.
+- Fresh generator workflow [#48501952310](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501952310) is still in generation; final data validation and generated-file commit pending.
+- Browser regression [#48501329084](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48501329084) passed **17/17**.
+- Latest Pages preview for `a11ecac`: https://a256b575.swiftdictionary.pages.dev. It predates regenerated data and is not the final data-complete preview.
 - No Production changes or merge. PR #46 remains open.
-- Detailed checkpoint: [Phase 8 Related Words continuation archive](conversation-archive/2026-12-10-u3-5-phase8-related-words-continuation.md).
+- Detailed evidence: [Phase 8 Related Words continuation archive](conversation-archive/2026-12-10-u3-5-phase8-related-words-continuation.md).
 
 ## 2026-12-10 — U3.5 owner feedback: Chinese Dictionary and loading transition audit
 
