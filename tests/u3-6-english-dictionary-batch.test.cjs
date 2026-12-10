@@ -6,7 +6,7 @@ global.window = {};
 require("../data/languages/english-dictionary.js");
 require("../data/english-expansion.js");
 require("../data/english-expansion-u3-6-batch-01.js");
-require("../data/languages/malay-dictionary-translations.js");
+require("../data/languages/malay-dictionary-translations-en.js");
 require("../data/languages/english-u3-6-malay-translations.js");
 require("../js/core/dictionary-translation-overlay.js");
 
