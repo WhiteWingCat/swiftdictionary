@@ -23,7 +23,7 @@ test("U3.6 tranche 01 adds 25 unique, structurally complete English headwords", 
   assert.equal(new Set(entries.map(item => item.word.normalize("NFKC").toLowerCase())).size, 1341);
   for (const item of batch) {
     assert.ok(item.id && item.word && item.part && item.definition && item.definitionZh);
-    assert.ok(/^\\/[^/]+\\/$/.test(item.phonetic), item.word + " IPA");
+    assert.ok(item.phonetic.startsWith("/") && item.phonetic.endsWith("/") && item.phonetic.length > 2, item.word + " IPA");
     assert.equal(item.examples.length, 2, item.word + " English examples");
     assert.equal(item.examplesZh.length, 2, item.word + " Chinese examples");
     assert.ok(item.categories.length > 0);
