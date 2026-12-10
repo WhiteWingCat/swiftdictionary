@@ -1,4 +1,4 @@
-name: U3.5 Startup Loading Cover Regression
+name: U3.5 Chinese Dictionary and Startup Loading Regression
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
       - fix/u3.5-startup-loading-cover
     paths:
       - "index.html"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "data/chinese-dictionary-u3-5-related-lexicon.js"
       - "tests/browser/u3-5-chinese-dictionary.spec.js"
       - ".github/workflows/u3-5-startup-loading-cover.yml"
   pull_request:
@@ -34,13 +36,12 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Validate browser test syntax
         run: node --check tests/browser/u3-5-chinese-dictionary.spec.js
-      - name: Verify first-load cover stays active while dictionary data is delayed
+      - name: Run Chinese Dictionary and first-load browser regressions
         env:
           CI: "true"
         run: >-
           npx playwright test
           tests/browser/u3-5-chinese-dictionary.spec.js
-          --grep "initial loading cover appears immediately"
           --config=playwright.config.js
           --workers=1
           --retries=0
