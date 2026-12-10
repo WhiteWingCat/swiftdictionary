@@ -550,9 +550,9 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     };
     assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
     assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
-    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\\p{S}/u, "unexpected symbol artefact in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\p{S}/u, "unexpected symbol artefact in " + row.word);
   }
-  assert.match(lexicon.records["一个"]?.translations.en || "", /\\b(one|a\\/an)\\b/i, "same-reading CC-CEDICT senses should not lose the common numeral meaning");
+  assert.match(lexicon.records["一个"]?.translations.en || "", /\b(one|a\/an)\b/i, "same-reading CC-CEDICT senses should not lose the common numeral meaning");
 });
 
 test("legacy Related Words resolver never returns a row without pinyin and all selected-language translations", () => {
