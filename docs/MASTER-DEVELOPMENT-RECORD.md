@@ -31,7 +31,7 @@
 
 **Last consolidated:** 2026-12-10 — **U3.5 Phase 7 COMPLETE (risk-based candidate regression); Phase 8 NOT STARTED.** No main merge, database write, Pages preview or deployment.
 
-## 2026-12-09 — U3.5 Phase 6 closeout and Phase 7 kickoff (CURRENT CHECKPOINT)
+## 2026-12-09 — U3.5 Phase 6 closeout and Phase 7 kickoff (HISTORICAL CHECKPOINT — SUPERSEDED 2026-12-10)
 
 - Owner explicitly approved the documented non-blocking disposition for the remaining Argos upstream training-corpus/embedded-component attribution uncertainty. The approval is limited to this release and is conditional: no Argos model binaries or training datasets are redistributed; available CC-BY-4.0 attribution information is retained; machine-assisted content is transparently identified; no independent linguistic or legal certification is claimed; and any future model redistribution receives a separate licensing review.
 - This decision does **not** convert the upstream corpus provenance into a verified licence finding. Argos maintainer confirmation covers .argosmodel binary licensing (MIT/CC0); official package index metadata lacks a per-package licence field; package-specific CC-BY-4.0 and corpus/component attribution evidence remains imperfect/incomplete. Record `modelLicensingStatus: owner_approved_non_blocking_risk` for this release only, with the limitation and conditions preserved.
