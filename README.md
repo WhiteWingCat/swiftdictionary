@@ -1,18 +1,19 @@
-# SwiftDictionary — Update 3.5.0 Staging Candidate
+# SwiftDictionary — Update 3.5.0 Release Candidate
 
-> **Status (2026-12-10):** U3.5 Phases 0–7 are complete. This is the consolidated Phase 8 staging candidate for owner review. It is not merged to `main`, is not a Production release, and must not be treated as linguistic/legal certification.
+> **Status (2026-12-10):** U3.5 Phases 0–8 are technically complete and the owner has indicated readiness to merge. The consolidated candidate is under final release verification. Production Supabase migrations are still pending explicit owner authorization; no Production database changes have been made. AI-assisted language content is not independently human/native-speaker certified, and this release is not legal/privacy certification.
 
 ## Update 3.5.0 — Chinese Expansion
 
 ### Added
 - Expanded the Chinese Dictionary to **1,710 unique characters**, including enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.
+- Added a translated Related Words lexicon with **2,116 complete records** (2,115 CC-CEDICT and 1 FMLD source records), each with pinyin and English, Chinese and Malaysian Malay values. The full catalogue resolves **3,119 of 3,506 legacy rows (89.0%)**; 387 unresolved or ambiguous rows remain hidden rather than showing guessed or incomplete metadata.
 - Expanded the permanent Chinese Lessons library to **72 lessons** (24 Beginner, 24 Intermediate, 24 Advanced), with **442 practice questions** and Malaysian Standard Malay support across all 72 lessons.
-- Expanded Chinese Quiz authoring banks to **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72 lessons and three difficulty levels. Staging content is prepared for owner/community review; answer keys remain server-side.
+- Expanded Chinese Quiz authoring banks to **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72-lesson curriculum. Production bank promotion remains a separate approval/release step; answer keys remain server-side.
 - Expanded the Chinese Flashcards runtime bank to **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. Eligible modes: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
 - Added **180 additive EducationTile draft questions** for Chinese→English, Chinese→Malay and Chinese→Chinese (60 per pair). These remain preview/pending-review content in isolated Staging, not Production-approved content.
 
 ### Changed
-- Chinese Quiz now follows the selected support language (English, Malay or Chinese) while Chinese remains the learning and answer language.
+- Chinese Quiz follows the selected support language (English, Malay or Chinese) while Chinese remains the learning and answer language.
 - Chinese Lessons and Quiz refresh correctly across English, Chinese and Malaysian Malay support-language selections, including same-language selections.
 - U3.5 Chinese content remains feature/language-loaded on demand; the initial Dictionary path does not eagerly download every learning feature or content bank.
 
@@ -20,6 +21,8 @@
 - Restored Malay→Malay course/translation selection and immediate content refresh.
 - Corrected the Chinese Lessons legacy-catalogue fallback.
 - Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.
+- Reworked the first-route loading cover so stale/unhydrated UI is concealed until destination assets are ready.
+- Completed a full-catalogue Chinese example-Pinyin audit: all **1,676/1,676** examples now render complete pinyin or safely suppress incomplete readings.
 - Added regression checks for all nine English/Chinese/Malay course/translation pairs, responsive layouts, lazy loading, EducationTile viewport preservation and accessibility.
 
 ### Review and release boundaries
@@ -28,7 +31,7 @@
 - The 36 new Malay phrase examples remain unreviewed and excluded from Malay Sentence Recall.
 - The Argos upstream corpus/component attribution risk remains under the Phase 6 owner-approved non-blocking disposition. Argos model binaries and training datasets are not redistributed.
 - The internal Privacy Notice remains unpublished with owner-supplied operator/contact placeholders. Legal/privacy publication readiness is not cleared.
-- This candidate targets the isolated SwiftDictionary Indie Staging Supabase project. No Production Supabase changes, `main` merge or Production deployment are authorized by this staging candidate.
+- The candidate has been tested against isolated SwiftDictionary Indie Staging. The three additive U3.5 database migrations are present in the candidate but are not yet applied to Production. No Production database changes have been made.
 
 ---
 
