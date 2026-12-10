@@ -163,6 +163,43 @@
     }
   }
 
+  function buildRelatedWordIndex(detailData, entries) {
+    const index = new Map();
+    for (const detail of Object.values(detailData || {})) {
+      for (const key of ["relatedWords", "commonContexts"]) {
+        for (const record of detail?.[key] || []) {
+          const word = String(record.word || record.chinese || "").trim();
+          if (!word || !record.pinyin || !record.translations) continue;
+          if (record.contentStatus && record.contentStatus !== "approved") continue;
+          if (["en", "zh", "ms"].some(language => !String(record.translations[language] || "").trim())) continue;
+          if (!index.has(word)) index.set(word, record);
+        }
+      }
+    }
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      const word = String(entry?.word || "").trim();
+      if (!word || index.has(word)) continue;
+      const translations = {en:entry.definition || "",zh:entry.definitionZh || "",ms:entry.definitionMs || ""};
+      if (entry.phonetic && Object.values(translations).every(value => String(value).trim())) {
+        index.set(word, {word,pinyin:entry.phonetic,translations});
+      }
+    }
+    return index;
+  }
+
+  function parseLegacyRelated(value, index) {
+    return String(value || "").split(/[；;]/).map(part => {
+      const source = part.trim();
+      if (!source) return null;
+      const match = source.match(/^([\\p{Script=Han}]+)\\s*(.*)$/u);
+      const word = match?.[1] || source;
+      const tail = (match?.[2] || "").trim();
+      const lexical = index.get(word);
+      const pinyinMatch = tail.match(/^[\\p{Script=Latin}üÜ:]+(?:[ \\-’'][\\p{Script=Latin}üÜ:]+)*/u);
+      return {word,pinyin:lexical?.pinyin || pinyinMatch?.[0] || "",translations:lexical?.translations || {}};
+    }).filter(Boolean);
+  }
+
   function renderFamily(host, section, item, entries, language, onSelect) {
     host.replaceChildren();
     const index = cachedPinyinFamilyIndex(entries);
@@ -231,15 +268,9 @@
       if (related.length) appendEnrichedRows(relatedHost,related,translationLanguage,"word");
       else {
         relatedHost.replaceChildren();
-        String(item.related || "").split(/[；;]/).map(value=>value.trim()).filter(Boolean).forEach(value=>{
-          const match=value.match(/^([\u3400-\u9fff]+)\s+(.+)$/u);
-          const row=document.createElement("div");
-          row.className="chinese-enrichment-row";
-          const word=document.createElement("div");word.className="chinese-enrichment-word";word.textContent=match?match[1]:value;
-          row.appendChild(word);
-          if(match){const p=document.createElement("div");p.className="chinese-enrichment-pinyin";p.textContent=match[2];row.appendChild(p);}
-          relatedHost.appendChild(row);
-        });
+        const relatedIndex = buildRelatedWordIndex(window.SWIFT_CHINESE_DETAIL_U35, entries);
+        const legacyRecords = parseLegacyRelated(item.related, relatedIndex);
+        if (legacyRecords.length) appendEnrichedRows(relatedHost, legacyRecords, translationLanguage, "word");
         if (!relatedHost.childNodes.length) relatedHost.textContent="No related words listed yet.";
       }
     }
