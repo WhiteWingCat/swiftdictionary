@@ -226,3 +226,11 @@ The generator includes the full 1,710-character catalogue when auditing legacy R
 - Skip reasons: 208 had no exact CC-CEDICT headword match; 108 had no gloss passing paired-translation validation; 62 failed translation quality validation; two legacy pinyin readings did not match an exact CC-CEDICT reading; one had ambiguous CC-CEDICT readings without contextual pinyin. Some skipped candidate terms may still be resolved by the structured detail or exact Dictionary index. Unresolved rows are omitted, not guessed.
 - Example reviewed by automated checks: 旧书 — pinyin `jiù shū`; English `second-hand book; old book; ancient book`; Chinese `二手书; 旧书; 古书`; Malay `Buku bekas; Buku lama; Buku kuno`.
 - All generated records retain the pinned source ID, CC BY-SA 4.0 licence, and the note that Argos translations are machine-assisted and not independently human-reviewed. Automated tests establish structure/quality gates, not native-speaker certification.
+
+
+### Supplemental Phase 8 Related Words source — Free Mandarin Learner's Dictionary (FMLD)
+
+- Source: [jiong3/fmld](https://github.com/jiong3/fmld), pinned commit `de1a3c543fb35ede7f46e335d12f28572578c2b6`, file `dict/fmld.en.txt`; source snapshot ID `fmld-2026-05-17-de1a3c5`.
+- Licence: **CC BY-SA 4.0**. The upstream project identifies itself as CC BY-SA 4.0 and documents its data as based on English-Chinese Wiktionary via Kaikki (January 2025) and MDBG/CEDICT. Upstream source tags `w` (Wiktionary/Kaikki) and `m` (MDBG/CEDICT) are retained per generated record.
+- Use: exact-headword supplemental pinyin/definition fallback only when CC-CEDICT has no usable exact match or its gloss pair fails validation. Definitions and pinyin are taken from FMLD; Chinese and Malaysian Malay explanations are generated with offline Argos translation from the English gloss. These translations remain machine-assisted and are not independently human-reviewed.
+- Attribution and share-alike notices are embedded in the generated Related Words lexicon. Unmatched or ambiguous terms remain hidden rather than guessed.
