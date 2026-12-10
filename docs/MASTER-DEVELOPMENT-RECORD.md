@@ -3709,3 +3709,12 @@ A manual sample audit of the first 2,099-record generated lexicon found semantic
 ### Correction to the Phase 8 checkpoint above — consolidated candidate
 
 PR #48 has been closed as redundant. Its semantic-quality fixes have been ported directly into the newer PR #46 branch, which now also contains the supplemental FMLD fallback work. The FMLD source is pinned to `jiong3/fmld` commit `de1a3c543fb35ede7f46e335d12f28572578c2b6`, CC BY-SA 4.0; source tags `w` and `m` are retained in provenance. The generator workflow now downloads the pinned FMLD text file and validates both source IDs/licence notices. The PR #46 generator and browser workflows are rerunning against the consolidated candidate; the earlier 89.0%/387-row baseline is no longer the final coverage figure. Do not use the preliminary PR #48 preview as the release preview.
+
+
+### Consolidated candidate implementation details
+
+- CC-CEDICT download now uses the pinned raw snapshot commit `9f027e342cc57310780f4db0355f54f90d33674d` and verifies the downloaded blob SHA `f78ede59be528797ba1ff6aa625f0b0ba77befae`. This avoids the GitHub API 403/rate-limit failure observed in the earlier run.
+- The generator workflow fetches the pinned FMLD file at commit `de1a3c543fb35ede7f46e335d12f28572578c2b6`, validates its presence, and validates both source IDs, licence notices and non-zero FMLD use.
+- The generated-data commit step rebases onto the latest feature-branch tip before pushing, preventing non-fast-forward failures when About/source-notice documentation changes during a long generation run.
+- The About dialog now visibly credits MDBG/CC-CEDICT contributors and Paul Andrew Denisowski, credits Jiong3/FMLD contributors, links both sources and CC BY-SA 4.0, and states that the adapted Related Words dataset is distributed under the same share-alike licence. Machine-assisted translations are disclosed.
+- The latest consolidated generation run is still pending; no final coverage count or final Pages URL is confirmed yet.
