@@ -549,3 +549,8 @@ This directory contains structured handover archives for meaningful SwiftDiction
 ## 2026-12-10 — U3.5 Chinese Dictionary and loading-transition feedback audit
 
 - [U3.5 Chinese Dictionary related-word and loading-transition feedback audit](2026-12-10-u3-5-chinese-dictionary-loading-feedback-audit.md) — identifies the structured Related Words coverage gap (322/1,710 characters), the legacy fallback's missing-translation/pinyin behavior, and the translucent route-loading overlay that reveals underlying UI before destination assets finish loading. Records regression coverage gaps and a focused remediation plan. Source-only audit; no application, Staging or Production changes.
+
+
+## 2026-12-10 — U3.5 Phase 8 Chinese Dictionary and loading remediation
+
+- [U3.5 Phase 8 Chinese Dictionary and loading-transition remediation](2026-12-10-u3-5-chinese-dictionary-loading-remediation.md) — records the legacy Related Words resolver, opaque loading-overlay fix and pagination-test stabilization; exact-head 23/23 candidate, 30/30 Chinese Dictionary, 13/13 Games/EducationTile and 47/47 Flashcards regression evidence; synthetic cold-load/search metrics and HTML size; and the still-open catalogue data gap (2,725 related rows need verified translations, 578 lack pinyin). Cloudflare Pages preview deployed; no main/Production changes.
