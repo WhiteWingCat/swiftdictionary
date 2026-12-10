@@ -36,14 +36,14 @@ async function chooseDictionaryOption(page,id,label){
 
 async function resetChineseGridToFirstPage(page) {
   const previous = page.locator("#previousPage");
-  for (let i = 0; i < 20 && await previous.isEnabled(); i++) await previous.click();
+  for (let i = 0; i < 100 && await previous.isEnabled(); i++) await previous.click();
 }
 
 async function expectChineseCharacterInFilteredGrid(page, character) {
   await resetChineseGridToFirstPage(page);
   const words = page.locator("#wordGrid .word-card .word-name");
   const next = page.locator("#nextPage");
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 100; i++) {
     if (await words.filter({ hasText: character }).count() === 1) return;
     if (!(await next.isEnabled())) break;
     await next.click();
