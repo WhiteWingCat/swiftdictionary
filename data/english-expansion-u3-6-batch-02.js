@@ -971,7 +971,7 @@ window.SWIFT_ENGLISH_U36_BATCH_02 = [
     "part": "noun",
     "phonetic": "/ˈkɑː.stuːm/",
     "definition": "A set of clothes worn to represent a particular character, period, or activity.",
-    "definitionZh": "服装；戏服； costume",
+    "definitionZh": "服装；戏服",
     "examples": [
       "The actors wore colourful costumes on stage.",
       "She designed a costume for the school performance."
