@@ -21,6 +21,7 @@
         const translatedSense = record.senses?.[index];
         if (!translatedSense?.definitionMs) continue;
         sourceSense.definitionMs = translatedSense.definitionMs;
+        if (Array.isArray(translatedSense.examplesMs)) sourceSense.examplesMs = [...translatedSense.examplesMs];
         sourceSense.translationStatus = {
           ...(sourceSense.translationStatus || {}),
           ms: "machine_assisted_draft"
