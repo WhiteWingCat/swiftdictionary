@@ -72,3 +72,8 @@ Feature branch: `fix/u3.5-related-word-completeness`.
 - Latest available Chromium run [#48480639074](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48480639074) passed 17/17 in 11.5s, but must be repeated after final data and cache-busting changes.
 - Current staging `index.html`: 429,872 bytes; inline JS 269,595 bytes; inline CSS 102,427 bytes. These are uncompressed source sizes. Machine translations remain machine-assisted and not independently human-reviewed.
 - Phase 8 is not closed. No main merge or Production change occurred.
+
+
+## Clean staging branch reconstruction
+
+A diff review found that draft PR #45 was based on a stale feature branch. Its `index.html` omitted the newer immediate-first-load loading-cover guard and its browser test file omitted the first-load regression test; merging would have reverted that fix. PR #45 is not to be merged. A clean branch `fix/u3.5-related-translation-artifacts` was created from `release/u3.5-phase8-preview` and currently contains only six follow-up files, preserving the release branch loading logic. It adds the cache revision updates (`u3.5-dictionary-p3`, Related Words `r2`), artifact rejection tests and browser coverage. Workflow #42 [#48487594459](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48487594459) is generating the corrected data on the original branch; copy its validated output into the clean branch and open a clean staging PR after the run succeeds.
