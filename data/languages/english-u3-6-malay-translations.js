@@ -1528,7 +1528,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.great.sense.1",
-        "definitionMs": "Sangat baik、重要或令人印象深刻；或比平均程度大得多。",
+        "definitionMs": "Sangat baik, penting atau mengagumkan; atau jauh lebih besar daripada purata.",
         "examplesMs": [
           "Kami sangat seronok semasa pesta itu.",
           "Penemuan itu merupakan satu pencapaian yang besar."
