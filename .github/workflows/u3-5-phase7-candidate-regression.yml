@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - u3.5-phase6-linguistic-qa
+      - main
     paths:
       - "tests/browser/u3-5-phase7-candidate-regression.spec.js"
       - "tests/browser/u3-5-phase7-candidate-responsive.spec.js"
@@ -11,6 +12,7 @@ on:
   push:
     branches:
       - u3.5-phase6-linguistic-qa
+      - release/u3.5-phase8-preview
     paths:
       - "tests/browser/u3-5-phase7-candidate-regression.spec.js"
       - "tests/browser/u3-5-phase7-candidate-responsive.spec.js"
