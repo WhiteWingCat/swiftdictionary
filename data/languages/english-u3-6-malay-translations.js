@@ -474,6 +474,481 @@
         ]
       }
     ]
+  },
+  "bachelor": {
+    "entryId": "u36.en.dictionary.bachelor",
+    "headwordMs": "lelaki bujang; ijazah sarjana muda",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.bachelor.sense.1",
+        "definitionMs": "Lelaki yang belum berkahwin; atau seseorang yang telah memperoleh ijazah pertama di universiti.",
+        "examplesMs": [
+          "Dia berkongsi sebuah apartmen dengan seorang lagi lelaki bujang.",
+          "Dia menamatkan ijazah sarjana mudanya pada tahun lepas."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "guy": {
+    "entryId": "u36.en.dictionary.guy",
+    "headwordMs": "lelaki; orang itu",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.guy.sense.1",
+        "definitionMs": "Kata tidak formal untuk merujuk kepada seorang lelaki atau budak lelaki; bentuk jamaknya boleh merujuk kepada sekumpulan orang.",
+        "examplesMs": [
+          "Lelaki itu membantu saya mengangkat kotak-kotak tersebut.",
+          "Kamu semua sudah bersedia untuk bertolak?"
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "kid": {
+    "entryId": "u36.en.dictionary.kid",
+    "headwordMs": "kanak-kanak; budak",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.kid.sense.1",
+        "definitionMs": "Kata tidak formal untuk merujuk kepada seorang kanak-kanak atau orang muda.",
+        "examplesMs": [
+          "Kanak-kanak itu bermain di taman selepas sekolah.",
+          "Semasa kecil, saya sangat suka melukis."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "lady": {
+    "entryId": "u36.en.dictionary.lady",
+    "headwordMs": "wanita; puan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.lady.sense.1",
+        "definitionMs": "Kata yang sopan untuk merujuk kepada seorang wanita, khususnya sebagai tanda hormat.",
+        "examplesMs": [
+          "Seorang wanita yang baik hati menunjukkan arah kepada kami.",
+          "Puan di kaunter penerimaan tetamu menjawab soalan saya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "male": {
+    "entryId": "u36.en.dictionary.male",
+    "headwordMs": "lelaki; jantan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.male.sense.1",
+        "definitionMs": "Berkaitan dengan jantina yang lazimnya menghasilkan sperma; atau menerangkan lelaki atau haiwan jantan.",
+        "examplesMs": [
+          "Kajian itu melibatkan peserta lelaki dan perempuan.",
+          "Gajah jantan dewasa dipanggil gajah jantan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "peer": {
+    "entryId": "u36.en.dictionary.peer",
+    "headwordMs": "rakan sebaya; individu setaraf",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.peer.sense.1",
+        "definitionMs": "Seseorang yang setara dengan orang lain dari segi umur, status, kebolehan atau kedudukan.",
+        "examplesMs": [
+          "Pelajar sering belajar daripada rakan sebaya mereka.",
+          "Dia membincangkan projek itu dengan rakan setaraf dari jabatan lain."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "people": {
+    "entryId": "u36.en.dictionary.people",
+    "headwordMs": "orang; masyarakat; penduduk",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.people.sense.1",
+        "definitionMs": "Manusia secara umum, atau anggota dalam kumpulan atau komuniti tertentu.",
+        "examplesMs": [
+          "Orang di seluruh dunia menggunakan bahasa yang berbeza.",
+          "Penduduk tempatan menyambut para pengunjung."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "police": {
+    "entryId": "u36.en.dictionary.police",
+    "headwordMs": "polis; pihak polis",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.police.sense.1",
+        "definitionMs": "Organisasi rasmi yang bertanggungjawab menjaga ketenteraman awam dan menguatkuasakan undang-undang.",
+        "examplesMs": [
+          "Pihak polis sedang menyiasat kejadian itu.",
+          "Dia melaporkan kehilangan basikal itu kepada pihak polis."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "officer": {
+    "entryId": "u36.en.dictionary.officer",
+    "headwordMs": "pegawai; anggota polis; pegawai tentera",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.officer.sense.1",
+        "definitionMs": "Seseorang yang memegang jawatan berkuasa dalam organisasi, khususnya polis atau angkatan tentera.",
+        "examplesMs": [
+          "Seorang anggota polis bercakap dengan saksi-saksi.",
+          "Pegawai keselamatan itu memeriksa bangunan tersebut."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "politician": {
+    "entryId": "u36.en.dictionary.politician",
+    "headwordMs": "ahli politik; ahli politik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.politician.sense.1",
+        "definitionMs": "Seseorang yang terlibat dalam politik, khususnya sebagai wakil rakyat yang dipilih atau pegawai kerajaan.",
+        "examplesMs": [
+          "Ahli politik itu menjawab soalan daripada orang ramai.",
+          "Beberapa orang ahli politik menghadiri mesyuarat penduduk bandar."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "population": {
+    "entryId": "u36.en.dictionary.population",
+    "headwordMs": "penduduk; populasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.population.sense.1",
+        "definitionMs": "Semua orang yang tinggal di sesuatu tempat, atau jumlah keseluruhan mereka.",
+        "examplesMs": [
+          "Populasi bandar itu meningkat dengan pesat.",
+          "Sebahagian besar penduduk tinggal berhampiran pantai."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sailor": {
+    "entryId": "u36.en.dictionary.sailor",
+    "headwordMs": "kelasi; pelaut",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sailor.sense.1",
+        "definitionMs": "Seseorang yang bekerja di atas kapal atau mahir dalam pelayaran.",
+        "examplesMs": [
+          "Kelasi itu memeriksa tali sebelum kapal berlepas.",
+          "Datuknya pernah menjadi pelaut selama bertahun-tahun."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "sister": {
+    "entryId": "u36.en.dictionary.sister",
+    "headwordMs": "kakak; adik perempuan; saudara perempuan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.sister.sense.1",
+        "definitionMs": "Anak perempuan atau wanita yang mempunyai ibu bapa yang sama dengan seseorang, atau berkongsi seorang ibu atau bapa.",
+        "examplesMs": [
+          "Kakak saya belajar seni bina.",
+          "Dia mempunyai seorang kakak dan dua orang adik lelaki."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "son": {
+    "entryId": "u36.en.dictionary.son",
+    "headwordMs": "anak lelaki; putera",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.son.sense.1",
+        "definitionMs": "Anak lelaki dalam hubungan kekeluargaan dengan seorang atau kedua-dua ibu bapanya.",
+        "examplesMs": [
+          "Anak lelaki mereka akan mula bersekolah minggu hadapan.",
+          "Dia berbangga dengan anak lelakinya yang paling muda."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "uncle": {
+    "entryId": "u36.en.dictionary.uncle",
+    "headwordMs": "bapa saudara; pak cik",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.uncle.sense.1",
+        "definitionMs": "Abang atau adik kepada ibu atau bapa seseorang, atau suami kepada ibu saudaranya.",
+        "examplesMs": [
+          "Bapa saudara saya tinggal di Pulau Pinang.",
+          "Kami melawat bapa saudara semasa cuti sekolah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "waiter": {
+    "entryId": "u36.en.dictionary.waiter",
+    "headwordMs": "pelayan; pelayan restoran",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.waiter.sense.1",
+        "definitionMs": "Seseorang yang tugasnya menghidangkan makanan dan minuman di restoran.",
+        "examplesMs": [
+          "Pelayan itu membawa menu kepada kami.",
+          "Seorang pelayan mengambil pesanan kami di meja."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "wife": {
+    "entryId": "u36.en.dictionary.wife",
+    "headwordMs": "isteri",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.wife.sense.1",
+        "definitionMs": "Wanita yang telah berkahwin dalam hubungan dengan pasangannya.",
+        "examplesMs": [
+          "Isterinya bekerja di hospital.",
+          "Mereka menjemput abang saya dan isterinya untuk makan malam."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "woman": {
+    "entryId": "u36.en.dictionary.woman",
+    "headwordMs": "wanita; perempuan",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.woman.sense.1",
+        "definitionMs": "Manusia dewasa yang berjantina perempuan.",
+        "examplesMs": [
+          "Wanita di kaunter hadapan membantu kami.",
+          "Dia ialah wanita pertama yang mengetuai organisasi itu."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "worker": {
+    "entryId": "u36.en.dictionary.worker",
+    "headwordMs": "pekerja; buruh",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.worker.sense.1",
+        "definitionMs": "Seseorang yang melakukan sesuatu pekerjaan, khususnya kerja fizikal atau praktikal.",
+        "examplesMs": [
+          "Kilang itu menggaji dua ratus orang pekerja.",
+          "Setiap pekerja mesti mematuhi peraturan keselamatan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "youth": {
+    "entryId": "u36.en.dictionary.youth",
+    "headwordMs": "zaman muda; golongan belia",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.youth.sense.1",
+        "definitionMs": "Tempoh kehidupan ketika seseorang masih muda, atau golongan orang muda secara keseluruhan.",
+        "examplesMs": [
+          "Dia menghabiskan zaman mudanya di sebuah pekan kecil di tepi pantai.",
+          "Program itu menyediakan latihan untuk golongan belia tempatan."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "art": {
+    "entryId": "u36.en.dictionary.art",
+    "headwordMs": "seni; seni halus",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.art.sense.1",
+        "definitionMs": "Hasil kreatif yang menyampaikan idea atau perasaan melalui lukisan, arca, muzik atau bentuk lain.",
+        "examplesMs": [
+          "Muzium itu mempamerkan karya seni moden.",
+          "Dia sedang mempelajari seni dan reka bentuk di kolej."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "character": {
+    "entryId": "u36.en.dictionary.character",
+    "headwordMs": "watak; karakter; sifat",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.character.sense.1",
+        "definitionMs": "Watak dalam cerita, atau sifat yang menjadikan seseorang atau sesuatu itu tersendiri.",
+        "examplesMs": [
+          "Watak utama berubah sepanjang novel itu.",
+          "Kesabaran ialah sebahagian penting daripada sifat dirinya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "civilization": {
+    "entryId": "u36.en.dictionary.civilization",
+    "headwordMs": "tamadun; peradaban",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.civilization.sense.1",
+        "definitionMs": "Masyarakat manusia yang mempunyai sistem pemerintahan, budaya, ilmu dan teknologi yang maju.",
+        "examplesMs": [
+          "Tamadun purba itu membina bandar yang mengagumkan.",
+          "Sistem tulisan membantu tamadun itu memelihara sejarahnya."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "costume": {
+    "entryId": "u36.en.dictionary.costume",
+    "headwordMs": "kostum; pakaian khas",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.costume.sense.1",
+        "definitionMs": "Pakaian yang dipakai untuk menggambarkan watak, zaman atau aktiviti tertentu.",
+        "examplesMs": [
+          "Para pelakon memakai kostum berwarna-warni di atas pentas.",
+          "Dia mereka kostum untuk persembahan sekolah."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
+  },
+  "democracy": {
+    "entryId": "u36.en.dictionary.democracy",
+    "headwordMs": "demokrasi",
+    "headwordTranslationMethod": "curated_ai_assisted_draft",
+    "translationStatus": "machine_assisted_draft",
+    "senses": [
+      {
+        "id": "u36.en.dictionary.democracy.sense.1",
+        "definitionMs": "Sistem pemerintahan yang membolehkan rakyat memainkan peranan dalam memilih pemimpin dan membuat keputusan.",
+        "examplesMs": [
+          "Pengundian ialah sebahagian penting daripada demokrasi.",
+          "Kelas itu membincangkan cara demokrasi berfungsi."
+        ],
+        "translationStatus": "machine_assisted_draft",
+        "sourceLanguage": "en",
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    ]
   }
 });
 })();
