@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# U3.5 related-word generator: per-gloss translation and duplicate-output quality gates.
 import json, os, re, subprocess, unicodedata
 from pathlib import Path
 from datetime import datetime, timezone
