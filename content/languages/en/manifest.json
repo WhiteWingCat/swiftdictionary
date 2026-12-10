@@ -29,10 +29,11 @@
         "data/english-expansion-u3-6-batch-04.js",
         "data/english-expansion-u3-6-batch-05.js",
         "data/english-expansion-u3-6-batch-06.js",
+        "data/english-expansion-u3-6-batch-07.js",
         "data/languages/english-u3-6-malay-translations.js"
       ],
-      "knownHeadwordCount": 1466,
-      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 150 U3.6 tranche-01/02/03/04/05/06 records"
+      "knownHeadwordCount": 1491,
+      "sourceComposition": "810 inline baseline records plus 506 U2.9 expansion records plus 175 U3.6 tranche-01/02/03/04/05/06/07 records"
     },
     "lessons": {
       "files": [
