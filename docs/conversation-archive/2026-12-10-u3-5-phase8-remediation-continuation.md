@@ -102,3 +102,8 @@ PR #48's fresh generator and regression workflows remain pending. The PR #46 bas
 ### Consolidated Phase 8 candidate update
 
 PR #48 has been closed as redundant. The semantic-quality corrections are now ported into PR #46's branch, which also adds a pinned FMLD CC BY-SA 4.0 fallback source. The workflow downloads the pinned FMLD text file, validates attribution and requires non-zero FMLD use. Fresh generation and regression workflows are pending. The previous 89.0% coverage is a baseline only, not the final consolidated result.
+
+
+### Source/licence and workflow hardening
+
+The CC-CEDICT snapshot is now fetched from a pinned raw commit with blob-SHA verification to avoid GitHub API rate limits. FMLD is downloaded from its pinned CC BY-SA 4.0 commit. The workflow rebases generated-data commits before pushing. The public About dialog now credits MDBG/CC-CEDICT contributors and Paul Andrew Denisowski, Jiong3/FMLD contributors, links the sources and CC BY-SA 4.0, and states the adapted lexicon is released under the same share-alike licence. Final generation and browser gates are pending.
