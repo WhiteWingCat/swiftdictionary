@@ -1,28 +1,29 @@
 {
-  "currentVersion": "3.4.0",
-  "title": "SwiftDictionary Update 3.4.0",
-  "releasedAt": "2026-12-08",
-  "intro": "Update 3.4.0 brings a unified multilingual experience, clearer Lessons and Quiz flows, richer Dashboard progress and achievements, and a more consistent Games experience.",
+  "currentVersion": "3.5.0",
+  "title": "SwiftDictionary Update 3.5.0",
+  "releasedAt": "2026-12-10",
+  "intro": "The U3.5 staging candidate expands Simplified Chinese across Dictionary, permanent Lessons, Quiz, Flashcards and EducationTile, with multilingual support and focused accessibility and responsive fixes.",
   "sections": {
     "added": [
-      "A unified English, Simplified Chinese and Malaysian Standard Malay language-control experience across the Dictionary and learning features.",
-      "Dashboard progress analytics with course-aware history, localized charts and 30 course-specific achievement cards.",
-      "A clearer Quiz challenge selector with Beginner, Intermediate and Advanced difficulty choices.",
-      "Expanded responsive Lessons, Dictionary and Dashboard interfaces, with on-demand loading for Dashboard assets."
+      "Expanded the Chinese Dictionary to 1,710 unique characters, with enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.",
+      "Expanded permanent Chinese Lessons to 72 lessons across Beginner, Intermediate and Advanced, with 442 practice questions and Malaysian Standard Malay support.",
+      "Expanded Chinese Quiz content to 585 Chinese–English and 585 Chinese–Malay questions across the 72-lesson curriculum.",
+      "Expanded the Chinese Flashcards bank to 1,483 cards, including 60 phrase cards and broader Definition, Translation and Sentence Recall eligibility.",
+      "Added 180 Chinese EducationTile draft questions across Chinese–English, Chinese–Malay and Chinese–Chinese staging preview packs."
     ],
     "changed": [
-      "Lessons and Daily Learning use a more consistent multilingual layout, with clearer activity sections and allowance information.",
-      "Dictionary language selectors and shared website controls use the U3.4 visual system.",
-      "Games and Flashcards retain their existing gameplay while using the shared responsive and notification components."
+      "Chinese Quiz follows the selected English, Malay or Chinese support language while keeping Chinese as the learning and answer language.",
+      "Chinese learning content refreshes with course/translation changes, including same-language selections.",
+      "Chinese Dictionary, Lessons, Quiz and Games content remains lazy-loaded by active feature and language."
     ],
     "fixed": [
-      "Corrected mobile Data Sources horizontal overflow and responsive notification placement.",
-      "Language dropdown options now render only when opened, reducing unnecessary initial page content.",
-      "Course and translation refresh messages now share one compact notification instead of overlapping.",
-      "Verified EducationTile/Games and Flashcards feedback, transition and mobile behaviour."
+      "Restored Malay–Malay course/translation selection and refresh.",
+      "Corrected the Chinese Lessons legacy-catalogue fallback.",
+      "Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.",
+      "Added responsive, language-pair, lazy-loading and accessibility regression coverage."
     ],
     "removed": [
-      "Removed the duplicate language-refresh notification element and its separate styling."
+      "Removed development-only test adapters, draft authoring packs, answer-key sources, migration files and internal documentation from Cloudflare Pages preview artifacts."
     ]
   }
 }
