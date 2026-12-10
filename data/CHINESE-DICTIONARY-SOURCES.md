@@ -1,6 +1,6 @@
 # Chinese Dictionary Expansion — Data Sources and Provenance
 
-Last reviewed: 2026-11-21
+Last reviewed: 2026-12-10
 
 This file records source provenance for the new Chinese single-character records. The per-entry `sourceIds` field points to the sources below. This document is a data notice, not legal advice.
 
