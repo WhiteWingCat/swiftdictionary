@@ -1,3 +1,13 @@
+## 2026-12-10 — U3.6 Phase 0 CLOSED; Phase 1 planning authorized (LATEST)
+
+- Phase 0 is closed for planning after reconciling current-main English content sources and read-only Production catalogues. See [Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md) and [Phase 1 plan](UPDATE-3.6.0-DEVELOPMENT-PLAN.md).
+- Verified baseline: 1,316 unique English headwords; 20 permanent Lessons (8/6/6); Daily Topics 28, Applications 25, Discovery 93 complete source payloads; 388 approved Quiz questions; 720 approved EducationTile questions.
+- Flashcards source-level reconciliation: 1,341 raw English candidates (1,316 dictionary + 25 curated phrases); 1,316 dictionary + 25 phrase candidates have Malay definitions; 43 examples have reviewed Malay example metadata (18 dictionary + 25 phrase). Actual runtime candidate pools still require uniqueness/distractor testing. Preserve the reviewed-example gate.
+- Owner's planning targets: 2,000+ unique headwords (+684 minimum); aim for 72 permanent Lessons (24 per level; +52); Daily Topics 56+, Applications 50+, Discovery 186+; Quiz/Games scale by quality and sustainability. Both British and American English are first-class variants; shared entries count once.
+- Daily Discovery source/catalogue mismatch warning is withdrawn: 12 core + 81 additional = 93 payloads; Production IDs match; helper exists. The earlier 39/missing-helper claim was a static audit parsing error.
+- Explicit limitations: exact-main browser execution and performance measurements are Not Run because no browser runner was available; semantic/native-speaker and legal certification are Not Run; runtime Flashcards distractor viability needs automated/browser verification; no systematic UK/US metadata exists; English Dictionary records lack per-record provenance; 17/20 Lessons have Malay support; en→en and en→ms Quiz currently have only fill-blank type coverage.
+- Phase 1 may begin as detailed planning only. It must return a complete proposal for explicit owner approval before Phase 2 implementation. No app code/content/database/Staging/Production/hosting change was made in Phase 0.
+
 ## 2026-12-10 — U3.6 Phase 0 Daily Discovery correction supersedes prior checkpoint (LATEST)
 
 - Confirmed active English Discovery payloads: 12 core + 81 additional = 93. Production has the matching 93 IDs in source rotation order. `dailyContentFor(language)` is defined in `daily-learning.js`.
