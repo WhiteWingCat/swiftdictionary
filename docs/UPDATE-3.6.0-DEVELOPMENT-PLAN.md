@@ -1,7 +1,7 @@
 # U3.6 — English Expansion Development Plan
 
 **Planning opened:** 2026-12-10  
-**Status:** Phase 0 — baseline and feasibility audit initiated; owner-approved scope includes British and American English plus Daily Learning, Quiz and Games expansion  
+**Status:** Phase 0 closed for planning; Phase 1 detailed requirements/curriculum/data-contract proposal is the next step and requires owner approval before implementation  
 **Documentation branch:** `docs/master-development-record`  
 **Application baseline:** current Production `main` after U3.5 release commit `301997e3d8ee9efa7c27f57a975c6e68663d0035`
 
@@ -195,3 +195,12 @@ A read-only Production query of `private.learning_content_catalog` confirms 72 a
 ## Daily Discovery audit correction — 2026-12-10
 
 A deeper inspection corrected the earlier static audit estimate. The active English Discovery pool is 12 core records plus 81 additional-word records = 93 complete payloads. Production's 93 English Discovery catalogue IDs match the active source sequence. `dailyContentFor(language)` is defined in `daily-learning.js`; the earlier report that the helper was missing and only 39 payloads existed was an audit parsing/search error. Browser-level execution remains Not Run. See the corrected Phase 0 audit report.
+
+
+## 2026-12-10 — Phase 0 closeout and Phase 1 entry gate
+
+Phase 0 is closed for planning. The evidence-based baseline and unresolved verification limits are recorded in [U3.6 Phase 0 audit](UPDATE-3.6.0-PHASE-0-AUDIT.md). Phase 1 may now prepare a detailed proposal only; it must not change application code, content packages, databases, Staging, Production or hosting.
+
+The proposal must operationalize the owner's targets: 2,000+ unique English headwords (minimum +684), aim for 72 permanent English Lessons (24 per level; up to +52), Daily Topics 56+, Applications 50+, Discovery 186+, and quality-led Quiz/Games expansion. British and American English remain first-class variants; shared entries are counted once. Include a source/provenance contract, explicit human/AI review states, translation-pair matrix, answer fairness, repetition limits, content validation, lazy-loading/performance budgets, regression plan and exact acceptance criteria. Preserve the known limitations: only 43 English→Malay reviewed example sentences are currently eligible at source level; runtime pool viability still needs testing; Daily Discovery browser behaviour and exact-main performance remain Not Run; 17/20 English Lessons have Malay support; en→en/en→ms Quiz banks lack question-type diversity; English source records lack per-record provenance metadata.
+
+**Approval gate:** return the complete Phase 1 proposal to the owner for explicit approval before beginning Phase 2 or making any implementation/content/database change.
