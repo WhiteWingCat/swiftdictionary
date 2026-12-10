@@ -22,6 +22,7 @@
       en: Object.freeze([
         "data/languages/english-dictionary.js?v=3.0.0",
         "data/english-expansion.js?v=2.9.0-u1",
+        "data/english-expansion-u3-6-batch-01.js?v=3.6.0-p1",
         "data/english-baseline-categories.js?v=2.9.0-p3"
       ]),
       zh: Object.freeze([
@@ -111,7 +112,8 @@
     if (translationCode !== "ms" || code === "ms") return [];
     if (feature === "dictionary") return [
       "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
-      "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+      "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2",
+      "data/languages/english-u3-6-malay-translations.js?v=3.6.0-p1"
     ];
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
@@ -134,7 +136,8 @@
     if (code === "en") {
       return [
         ...(window.SWIFT_ENGLISH_BASE_DICTIONARY || []),
-        ...(window.SWIFT_ENGLISH_EXPANSION || [])
+        ...(window.SWIFT_ENGLISH_EXPANSION || []),
+        ...(window.SWIFT_ENGLISH_U36_BATCH_01 || [])
       ];
     }
     if (code === "zh") {
