@@ -31,6 +31,15 @@ function loadChineseDetail() {
   return window;
 }
 
+test("About dialog attributes CC-CEDICT and FMLD data sources", () => {
+  const html = read("index.html");
+  assert.match(html, /CC-CEDICT contributors/);
+  assert.match(html, /Free Mandarin Learner's Dictionary \(FMLD\)/);
+  assert.match(html, /Creative Commons Attribution-ShareAlike 4\.0/);
+  assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+  assert.match(html, /Chinese and Malaysian Malay explanations are machine-assisted/);
+});
+
 test("U3.5 Phase 2 adds unique, sourced, owner-approved Chinese character records", () => {
   const window = loadChineseDetail();
   const additions = window.SWIFT_CHINESE_WORDS;
