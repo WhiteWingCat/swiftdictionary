@@ -10,8 +10,8 @@ SOURCE="cc-cedict-2026-11-20"
 def clean(x): return " ".join(str(x or "").split()).strip()
 def normalize_pinyin(value):
     value=str(value or "").lower().replace("u:","ü").replace("v","ü")
-    value=unicodedata.normalize("NFD",value).replace("u\\u0308","ü")
-    return "".join(ch for ch in value if ch in "abcdefghijklmnopqrstuvwxyzü")
+    value=unicodedata.normalize("NFD",value).replace("ü","ü")
+    return "".join(ch for ch in value if unicodedata.category(ch)!="Mn" and ch in "abcdefghijklmnopqrstuvwxyzü")
 
 def tone_mark(token):
     token=token.lower().replace("u:","ü").replace("v","ü")
