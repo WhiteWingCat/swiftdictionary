@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - fix/u3.5-startup-loading-cover
-      - fix/u3.5-related-word-completeness
     paths:
       - "index.html"
       - "js/languages/chinese-dictionary-detail.js"
