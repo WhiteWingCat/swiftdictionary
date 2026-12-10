@@ -2,10 +2,11 @@
   "currentVersion": "3.5.0",
   "title": "SwiftDictionary Update 3.5.0",
   "releasedAt": "2026-12-10",
-  "intro": "The U3.5 staging candidate expands Simplified Chinese across Dictionary, permanent Lessons, Quiz, Flashcards and EducationTile, with multilingual support and focused accessibility and responsive fixes.",
+  "intro": "Update 3.5.0 expands Simplified Chinese across Dictionary, permanent Lessons, Quiz, Flashcards and EducationTile, with multilingual support, enriched Related Words and full-catalogue example Pinyin coverage.",
   "sections": {
     "added": [
       "Expanded the Chinese Dictionary to 1,710 unique characters, with enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.",
+      "Added 2,116 translated Chinese Related Words records with pinyin and English, Chinese and Malaysian Malay values; unresolved entries remain hidden.",
       "Expanded permanent Chinese Lessons to 72 lessons across Beginner, Intermediate and Advanced, with 442 practice questions and Malaysian Standard Malay support.",
       "Expanded Chinese Quiz content to 585 Chinese–English and 585 Chinese–Malay questions across the 72-lesson curriculum.",
       "Expanded the Chinese Flashcards bank to 1,483 cards, including 60 phrase cards and broader Definition, Translation and Sentence Recall eligibility.",
@@ -20,7 +21,8 @@
       "Restored Malay–Malay course/translation selection and refresh.",
       "Corrected the Chinese Lessons legacy-catalogue fallback.",
       "Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.",
-      "Added responsive, language-pair, lazy-loading and accessibility regression coverage."
+      "Added responsive, language-pair, lazy-loading and accessibility regression coverage.",
+      "Completed the Chinese Dictionary example-Pinyin audit across all 1,676 examples and concealed stale UI during first-route loading."
     ],
     "removed": [
       "Removed development-only test adapters, draft authoring packs, answer-key sources, migration files and internal documentation from Cloudflare Pages preview artifacts."
