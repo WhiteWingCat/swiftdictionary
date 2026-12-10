@@ -27,7 +27,7 @@
 
 ## Important inconsistencies and gaps
 
-1. Daily Discovery's 39 explicit English payload records vs 93 catalogue/schedule expectation; unresolved helper wiring.
+1. Daily Discovery source/catalogue count reconciles to 93; browser-level runtime/quality checks remain Not Run.
 2. English Quiz authoring README says 214 questions, while its JSON source and manifest say 229 (199 prior approved + 30 draft-only). Live en→zh count reconciles separately as 199 approved content + 63 typing rows.
 3. en→en and en→ms Quiz banks lack knowledge/word-definition variety.
 4. Only 17/20 English Lessons have Malay support translations.
@@ -40,7 +40,7 @@
 - Production queries were SELECT-only.
 - No app code, content, migrations, database rows, branches, Pages configuration, preview or deployment changed.
 - No Phase 1 targets or implementation are approved by this checkpoint.
-- Phase 0 remains OPEN until Daily Discovery and Flashcard mode eligibility are reconciled and exact-main browser/performance evidence is obtained.
+- Phase 0 remains OPEN pending Flashcard mode eligibility, exact-main browser/performance evidence, variant-pair and provenance review. Daily Discovery source/catalogue reconciliation is complete; browser behaviour remains Not Run.
 
 ## Recovery point
 
