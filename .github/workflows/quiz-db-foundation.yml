@@ -452,6 +452,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -c "alter table private.quiz_question_bank add column if not exists prompt_pinyin text"
           # Quiz allowance is charged on successful session creation in U2.8.0.
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261123140000_swiftdictionary_update_2_8_0_quiz_start_allowance_and_chinese_question_quality.sql
+          # U3.5 selected-support-language RPCs are part of the current Chinese Quiz contract.
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261209150000_swiftdictionary_u3_5_chinese_quiz_selected_translation_language.sql
 
       - name: Validate and import draft Quiz content in PostgreSQL
         run: |
