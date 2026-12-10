@@ -550,6 +550,7 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     };
     assert.equal(hasAdjacentDuplicate(row.translations.zh), false, "repeated Chinese phrase in " + row.word);
     assert.equal(hasAdjacentDuplicate(row.translations.ms), false, "repeated Malay word in " + row.word);
+    assert.doesNotMatch(row.translations.zh + row.translations.ms, /\p{S}/u, "unexpected symbol artefact in " + row.word);
     assert.doesNotMatch(row.translations.zh + row.translations.ms, /[♪♫♬]/u, "translation model artefact in " + row.word);
     assert.doesNotMatch(row.translations.zh + row.translations.ms, /\bFiji\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i, "known translation artefact in " + row.word);
   }
@@ -561,11 +562,24 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     "乌龟": ["一种有坚硬甲壳的爬行动物。", "kura-kura."],
     "博物馆": ["收藏、研究和展示文物或标本的机构。", "muzium."],
     "厨师": ["以烹饪为职业的人。", "tukang masak; cef."],
-    "地图": ["显示地理位置、地形或路线的图。", "peta."]
+    "地图": ["显示地理位置、地形或路线的图。", "peta."],
+    "一个": ["用于数量表达，表示一个人或一件事物。", "satu; seorang; sebuah."],
+    "朋友": ["关系亲近、彼此友好的人。", "rakan; sahabat."],
+    "堆积": ["把许多东西一层层地放在一起。", "menimbun; longgokan."]
   };
   for (const [word, translations] of Object.entries(contextualOverrides)) {
     assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
     assert.equal(lexicon.records[word].provenance.contextualOverride, true, "override provenance missing for " + word);
+  }
+  const englishOverrides = {
+    "一个": "one; a/an; a single person or thing",
+    "朋友": "friend; companion",
+    "书本": "book; books; printed material",
+    "堆积": "to pile up; to heap; accumulation",
+    "乌龟": "tortoise; turtle"
+  };
+  for (const [word, meaning] of Object.entries(englishOverrides)) {
+    assert.equal(lexicon.records[word].translations.en, meaning, "English sense override missing for " + word);
   }
 });
 
