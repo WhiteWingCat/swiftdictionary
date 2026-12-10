@@ -16,7 +16,7 @@ The owner has approved the sequence:
 - U3.9 — Japanese preparation and performance
 - U4.0 — Japanese Expansion
 
-U3.6's approved high-level purpose is to expand English dictionary content, vocabulary, lessons, learning materials, exercises and overall content quality.
+U3.6's approved purpose is to expand English dictionary content, vocabulary, permanent Lessons, Daily Learning activities, Quiz and Games (including existing Flashcards/Recall and EducationTile experiences where Phase 0 demonstrates a content need), and overall content quality. The English language experience must support both British English and American English.
 
 The high-level direction and inclusion of both English variants plus Daily Learning, Quiz and Games expansion are approved. Detailed content targets, curriculum structure, variant-selection/presentation details, language-pair coverage, exact feature deliverables and phase acceptance criteria are **not yet approved**. Do not infer them from the roadmap or invent volume targets.
 
@@ -91,7 +91,7 @@ Audit:
 
 1. English Dictionary headwords, lemmas, parts of speech, senses, IPA/pronunciation conventions, examples, categories, related terms, usage notes, source provenance and duplicate/variant handling.
 2. Current U2.9 expansion batches, candidate backlog, baseline correction patches and generated runtime data; reconcile source, build artifact, actual runtime and searchable counts.
-3. English permanent Lessons by level, curriculum sequence, objectives, explanation/example/practice quality, translation support and progress compatibility.
+3. English permanent Lessons by level, curriculum sequence, objectives, explanation/example/practice quality, translation support, British/American suitability and progress compatibility.
 4. Daily Learning coverage (Topics, Applications, Discovery and Revision where applicable), assignment persistence and allowances; identify meaningful content gaps and repeat/rotation patterns.
 5. English Quiz content by type/difficulty, English variant and selected translation language; confirm answer-key privacy, RPC/session behaviour, variant-fair evaluation and same-language handling.
 6. Flashcards/Recall mode coverage and eligibility; EducationTile Q/T/L/B/R coverage, difficulty balance, source reuse, variant correctness and no-repeat behaviour.
