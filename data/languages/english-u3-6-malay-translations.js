@@ -2307,7 +2307,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.weird.sense.1",
-        "definitionMs": "Sangat不 biasa atau aneh, kadangkala sukar difahami.",
+        "definitionMs": "Sangat tidak biasa atau aneh, dan kadangkala sukar difahami.",
         "examplesMs": [
           "Itu soalan yang pelik untuk ditanya.",
           "Kami terdengar bunyi ganjil dari garaj."
