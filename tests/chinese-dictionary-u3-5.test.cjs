@@ -553,6 +553,20 @@ test("generated Related Words lexicon is provenance-backed and complete in all d
     assert.doesNotMatch(row.translations.zh + row.translations.ms, /[♪♫♬]/u, "translation model artefact in " + row.word);
     assert.doesNotMatch(row.translations.zh + row.translations.ms, /\bFiji\b|DENGAN\s*=|BAHASA[- ]atas|bergerake|mengangkatangan/i, "known translation artefact in " + row.word);
   }
+  const contextualOverrides = {
+    "一套": ["一组相互配套的物品或一系列相关事物。", "一套；一组配套的物品。"],
+    "上坡": ["沿着斜坡向上行走或行驶；也指向上的坡道。", "mendaki cerun; jalan yang menaik."],
+    "一元": ["数学中指只含一个变量的。", "berpemboleh ubah tunggal; univariat."],
+    "主人": ["拥有某物的人；也指接待客人的东道主。", "pemilik; tuan rumah."],
+    "乌龟": ["一种有坚硬甲壳的爬行动物。", "kura-kura."],
+    "博物馆": ["收藏、研究和展示文物或标本的机构。", "muzium."],
+    "厨师": ["以烹饪为职业的人。", "tukang masak; cef."],
+    "地图": ["显示地理位置、地形或路线的图。", "peta."]
+  };
+  for (const [word, translations] of Object.entries(contextualOverrides)) {
+    assert.deepEqual([lexicon.records[word].translations.zh, lexicon.records[word].translations.ms], translations, "contextual translation override missing for " + word);
+    assert.equal(lexicon.records[word].provenance.contextualOverride, true, "override provenance missing for " + word);
+  }
 });
 
 test("legacy Related Words resolver never returns a row without pinyin and all selected-language translations", () => {
