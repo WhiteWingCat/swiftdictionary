@@ -3320,7 +3320,7 @@
       "word": "blackboard",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "chapter",
@@ -3338,7 +3338,7 @@
       "word": "coach",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "curriculum",
@@ -3416,7 +3416,7 @@
       "word": "mark",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "mathematics",
@@ -3446,7 +3446,7 @@
       "word": "pen",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "pencil",
@@ -3458,13 +3458,13 @@
       "word": "presentation",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "principal",
       "category": "Education",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "pupil",
@@ -3950,115 +3950,115 @@
       "word": "special",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "strange",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "strong",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "stupid",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "sweet",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tall",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "terrible",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "thirsty",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tired",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "tough",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "ugly",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "unhappy",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "unique",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "warm",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "weak",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "weird",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "wise",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "worried",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     },
     {
       "word": "young",
       "category": "Emotions & Descriptions",
       "priority": "core",
-      "status": "candidate"
+      "status": "u3.6-authored-batch-05"
     }
   ]
 }
