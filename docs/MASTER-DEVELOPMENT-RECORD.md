@@ -18,6 +18,19 @@
 >
 > Do not treat a historical status note as current without checking the latest branch, commit, CI and production state.
 
+## 2026-12-10 — U3.5 Phase 8 Related Words continuation (CURRENT CHECKPOINT)
+
+- Read MDR Section 2, U3.5 plan and relevant Phase 8 archives before continuing.
+- Application branch `fix/u3.5-related-translation-artifacts`, open PR #46 targeting `release/u3.5-phase8-preview`; current branch head at checkpoint `a8a982e8f307a67d068cbfa2ecf52ba7984d8007`.
+- Added contextual en/zh/ms corrections for `乖巧` after the prior generated Malay translation contained unrelated artefacts. Generator now reports missing contextual overrides; Node tests assert override record existence, exact translations and provenance.
+- Corrected CI ordering: startup-cover workflow no longer runs the data suite against stale pre-generation lexicon; enrichment workflow validates the freshly generated lexicon and runs Node tests after generation. Focused startup-cover Chromium workflow [#48498431278](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48498431278) passed **17/17** on the branch with the CI correction.
+- Prior generator run [#48496553937](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48496553937) produced diagnostic output 2,202/2,480 terms but failed post-generation validation; output was not committed. Do not treat those figures as final.
+- Fresh generator workflow [#48498275289](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48498275289) was still running generation at this checkpoint. Fresh data validation, Node tests and generated lexicon commit remain unverified.
+- Cloudflare Pages preview for `a8a982e` deployed successfully: https://56a316a3.swiftdictionary.pages.dev. It predates final generated data and must be refreshed.
+- Unresolved/ambiguous entries remain hidden, not guessed. The previous checked-in baseline resolved 3,214/3,506 legacy rows (91.7%); this is not the final regenerated result. Human/native-speaker review remains a post-main follow-up.
+- No Staging data/schema write, Production change, main merge or Production deployment. PR #46 remains open; no merge is authorized by this checkpoint.
+- Detailed evidence and next actions: [Phase 8 Related Words continuation archive](conversation-archive/2026-12-10-u3-5-phase8-related-words-continuation.md).
+
 ## 2026-12-10 — U3.5 owner feedback: Chinese Dictionary and loading transition audit
 
 - Source-only inspection of candidate `60d262fd00992fed750c48e4e6701a232879e7dd` identified a real Chinese Related Words completeness gap: 322/1,710 catalogue characters have structured detail records; their 966 related-word rows all have pinyin and en/zh/ms translations. The other 1,388 entries have no U3.5 detail object and fall back to parsing legacy `related` strings. That fallback can extract pinyin but never renders translations, and its narrow parser can also omit pinyin. Existing tests only cover representative structured entries, not full-catalogue coverage.
