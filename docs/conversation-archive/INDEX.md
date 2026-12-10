@@ -2,6 +2,10 @@
 
 ## 2026-12-10
 
+- [U3.5 closeout and U3.6 English Expansion planning kickoff](2026-12-10-u3-5-closeout-u3-6-english-planning.md) — records U3.5 Production closeout, verified migration/content/deployment sequence, residual follow-ups, preliminary English source inventory and the U3.6 Phase 0 planning boundary.
+
+## 2026-12-10
+
 - [U3.5 release readiness and Production migration gate (2026-12-10)](2026-12-10-u3-5-release-readiness-and-production-migration-gate.md) — records PR #46 consolidation, owner authorization, all three Live Supabase migrations applied before merge, 72 active Chinese Lessons, promotion of 440 zh→en and 585 zh→ms Quiz questions, the 180 pending EducationTile boundary, PR #42 squash-merge, both successful Cloudflare Pages Production deployments, and the blocked direct HTTP smoke-check limitation.
 
 
