@@ -410,3 +410,8 @@ The full offline Argos/CTranslate2 regeneration attempt [#48498275289](https://g
 ### Source and attribution
 
 The pinned CC-CEDICT and FMLD sources are both CC BY-SA 4.0. The generated lexicon includes per-record provenance and source counts, and the About dialog visibly attributes both sources, links the licence, and discloses machine-assisted Chinese/Malay explanations.
+
+
+### Chinese example pinyin follow-up — 2026-12-10
+
+The staging review identified partial pinyin in some Chinese Dictionary examples. Audit covered 1,676 example sentences; 153 had at least one unmapped Han character. Added 137 supplemental CC-CEDICT-backed character readings, made pinyin generation fail closed rather than silently omitting unknown characters, and added a browser regression over the complete loaded example set. Static coverage now reports 1,676/1,676. Browser CI is pending at this checkpoint. PR #46 remains unmerged; no Production changes.
