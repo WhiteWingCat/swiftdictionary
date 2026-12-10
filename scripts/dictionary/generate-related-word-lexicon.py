@@ -26,6 +26,11 @@ def source_numbers(gloss):
         if re.search(r"\b"+word+r"\b",gloss,re.I): numbers.add(number)
     if re.search(r"\b(noon|midday)\b",gloss,re.I): numbers.add("12")
     return numbers
+def remove_adjacent_duplicates(value):
+    value=re.sub(r"([\\u3400-\\u9fff]{2,})(?:\\s+\\1)+",r"\\1",str(value or ""))
+    value=re.sub(r"([A-Za-zÀ-žüÜ]+)(?:\\s+\\1)+",r"\\1",value,flags=re.I)
+    return value
+
 def clean_translation(x):
     parts=[]
     for part in str(x or "").split(";"):
@@ -115,7 +120,7 @@ def main():
         for source_gloss in cleaned:
             cache_key=source_gloss.casefold()
             if cache_key not in translation_cache:
-                translation_cache[cache_key]=(clean_translation(zh.translate(source_gloss)),clean_translation(ms.translate(source_gloss)))
+                translation_cache[cache_key]=(clean_translation(remove_adjacent_duplicates(zh.translate(source_gloss))),clean_translation(remove_adjacent_duplicates(ms.translate(source_gloss))))
             z_part,m_part=translation_cache[cache_key]
             han_part=len(re.findall(r"[\u3400-\u9fff]",z_part))
             latin_part=len(re.findall(r"[A-Za-z]",z_part))
