@@ -110,11 +110,14 @@
 
   function translationAssets(code, feature, translationCode) {
     if (translationCode !== "ms" || code === "ms") return [];
-    if (feature === "dictionary") return [
-      "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
-      "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2",
-      "data/languages/english-u3-6-malay-translations.js?v=3.6.0-p1"
-    ];
+    if (feature === "dictionary") {
+      const sources = [
+        "data/languages/malay-dictionary-translations-" + code + ".js?v=3.2.0-p1",
+        "data/languages/malay-dictionary-manual-overrides.js?v=3.0.0-ms2"
+      ];
+      if (code === "en") sources.push("data/languages/english-u3-6-malay-translations.js?v=3.6.0-p1");
+      return sources;
+    }
     if (feature === "lessons") return [
       "data/languages/malay-lesson-translations.js?v=3.5.0-p2",
       "data/languages/malay-learning-support-lessons.js?v=3.2.0-p2",
