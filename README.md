@@ -1,18 +1,34 @@
-# SwiftDictionary — Update 3.4.0
+# SwiftDictionary — Update 3.5.0 Staging Candidate
 
-> **Release (2026-12-08):** U3.4 is prepared in [PR #35](https://github.com/WhiteWingCat/swiftdictionary/pull/35). Cloudflare Pages Production deployment is triggered by the release merge and verified as part of release closeout. No Supabase migration is required for U3.4.
+> **Status (2026-12-10):** U3.5 Phases 0–7 are complete. This is the consolidated Phase 8 staging candidate for owner review. It is not merged to `main`, is not a Production release, and must not be treated as linguistic/legal certification.
 
-## Update 3.4.0 — Multilingual experience, learning progress and application readiness
+## Update 3.5.0 — Chinese Expansion
 
-- Unifies English, Simplified Chinese and Malaysian Standard Malay language controls across the Dictionary and learning experience.
-- Adds Dashboard progress analytics with course-aware history, localized charts and 30 course-specific achievement cards.
-- Reworks Quiz into a clearer Beginner / Intermediate / Advanced challenge selector while preserving the existing authenticated session and answer-review lifecycle.
-- Refines Lessons and Daily Learning presentation, activity sections, progress and allowance information.
-- Keeps Dashboard scripts and styles lazy-loaded until the Dashboard is opened; custom language-selector options are rendered only when their selector is opened.
-- Fixes Data Sources mobile horizontal overflow and consolidates course/translation refresh messages into one compact shared notification.
-- Preserves EducationTile and Flashcards gameplay. Focused regression passed: EducationTile/Games 13/13 and Flashcards 5/5, including feedback timing, transitions, Next round and mobile behaviour.
-- Responsive QA covered 320, 360, 375, 390, 430, 768, 1024 and 1440 CSS-pixel widths. Candidate cold/warm LCP remained below one second in the recorded test conditions.
-- No Supabase schema, data, RLS, RPC or configuration change is part of U3.4; no Production or Staging Supabase migration is required.
+### Added
+- Expanded the Chinese Dictionary to **1,710 unique characters**, including enriched readings, contextual meanings, related vocabulary and Pinyin Family discovery.
+- Expanded the permanent Chinese Lessons library to **72 lessons** (24 Beginner, 24 Intermediate, 24 Advanced), with **442 practice questions** and Malaysian Standard Malay support across all 72 lessons.
+- Expanded Chinese Quiz authoring banks to **585 Chinese→English and 585 Chinese→Malaysian Malay questions**, mapped across the 72 lessons and three difficulty levels. Staging content is prepared for owner/community review; answer keys remain server-side.
+- Expanded the Chinese Flashcards runtime bank to **1,483 cards**: 519 characters, 904 vocabulary and 60 phrases. Eligible modes: Word 1,483; Definition 201; English Translation 1,451; Chinese Translation 227; Sentence 697.
+- Added **180 additive EducationTile draft questions** for Chinese→English, Chinese→Malay and Chinese→Chinese (60 per pair). These remain preview/pending-review content in isolated Staging, not Production-approved content.
+
+### Changed
+- Chinese Quiz now follows the selected support language (English, Malay or Chinese) while Chinese remains the learning and answer language.
+- Chinese Lessons and Quiz refresh correctly across English, Chinese and Malaysian Malay support-language selections, including same-language selections.
+- U3.5 Chinese content remains feature/language-loaded on demand; the initial Dictionary path does not eagerly download every learning feature or content bank.
+
+### Fixed
+- Restored Malay→Malay course/translation selection and immediate content refresh.
+- Corrected the Chinese Lessons legacy-catalogue fallback.
+- Fixed the lesson-detail accessible-name relationship and Flashcards setup-modal keyboard focus lifecycle.
+- Added regression checks for all nine English/Chinese/Malay course/translation pairs, responsive layouts, lazy loading, EducationTile viewport preservation and accessibility.
+
+### Review and release boundaries
+- Linguistic content is AI-assisted and owner-approved for live community review; it is not independently human/native-speaker certified. Corrections are expected during review.
+- Chinese Flashcard Malay examples: 639 translations exist, but only 42 are marked reviewed/eligible for Malay Sentence Recall. Unreviewed examples remain excluded.
+- The 36 new Malay phrase examples remain unreviewed and excluded from Malay Sentence Recall.
+- The Argos upstream corpus/component attribution risk remains under the Phase 6 owner-approved non-blocking disposition. Argos model binaries and training datasets are not redistributed.
+- The internal Privacy Notice remains unpublished with owner-supplied operator/contact placeholders. Legal/privacy publication readiness is not cleared.
+- This candidate targets the isolated SwiftDictionary Indie Staging Supabase project. No Production Supabase changes, `main` merge or Production deployment are authorized by this staging candidate.
 
 ---
 
