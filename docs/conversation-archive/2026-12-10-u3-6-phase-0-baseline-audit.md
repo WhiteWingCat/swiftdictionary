@@ -53,3 +53,36 @@
 ## Correction note
 
 A deeper follow-up inspection on 2026-12-10 corrected the earlier Discovery count/helper finding. There are 12 core and 81 additional English Discovery payload records (93 total), matching the 93 Production catalogue IDs. The helper is defined in `daily-learning.js`. The earlier discrepancy was a static audit parsing/search error, not a confirmed application defect. Browser execution remains Not Run.
+
+
+## Phase 0 closeout — 2026-12-10
+
+Phase 0 is closed for planning. The read-only audit reconciled the current English source inventory and Production activity catalogues sufficiently to begin Phase 1 detailed planning.
+
+### Final baseline
+
+- English Dictionary: 1,316 unique headwords (810 baseline + 506 expansion), no duplicates. Owner target: 2,000+ unique headwords, requiring at least 684 net-new records.
+- Permanent Lessons: 20 (8 Beginner / 6 Intermediate / 6 Advanced); Chinese and Malay each have 72 (24/24/24). Owner target: aim for 72 English Lessons, up to 52 additions.
+- Daily Learning: 28 Topics, 25 Applications, 93 Discovery. Discovery reconciles to 12 core + 81 additional source payloads, with 93 matching Production catalogue IDs. Owner minimums: 56 Topics, 50 Applications, 186 Discovery. Revision remains adaptive.
+- Quiz: 388 approved English questions; en→en 63 and en→ms 63 are fill-blank only; en→zh 262 has broader type coverage.
+- EducationTile: 720 approved English questions, 240 per en→en/en→ms/en→zh pair; each pair has 60 Q/T/L/B items and R is runtime random selection.
+- Flashcards: 1,316 dictionary records + 25 curated English phrases = 1,341 raw candidates. Source overlays support Malay definitions for 1,316 dictionary + 25 phrases. Reviewed Malay example coverage is 18 dictionary + 25 phrase records = 43; unreviewed examples remain excluded from Malay Sentence Recall. Actual runtime candidate pools can be smaller after duplicate cue/four-distinct-choice filtering.
+
+### British/American English
+
+The current schema is not variant-aware: dictionary records have one IPA field and no UK/US labels; Lessons, Quiz, Flashcards and EducationTile have no consistent variant metadata contract. A focused spelling-pair sample found some existing counterpart gaps (e.g. organize/organise, analyze/analyse, program/programme, favorite/favourite; color/colour and center/centre absent). This is not an exhaustive catalogue audit. Phase 1 must define shared headwords, linked spelling variants, dialect-specific IPA/audio conventions, learner preference/display, and fair answer normalization.
+
+### Provenance and risk
+
+English Dictionary records lack per-record source/licence/reviewer fields; inspected base/expansion files do not identify an external English corpus. Do not infer that this proves legal clearance. Require provenance and review metadata for new content. The inactive Cambridge-linked Discovery backlog is not part of the active 93 items and must not be reactivated without review. AI-assisted material is not native-speaker certified. Privacy/legal certification is outside this read-only Phase 0 audit.
+
+### Verification disposition
+
+- Source inventory, Production catalogue counts, Daily Discovery source/catalogue reconciliation, Flashcards source-support reconciliation and variant-schema gap assessment: **Passed**.
+- Daily Learning browser runtime, Flashcards runtime pool/distractor viability, exact-main browser regression and compressed transfer/performance metrics: **Not Run**; no browser/Playwright execution tool was available in this audit session. These must be included in Phase 6 and run earlier if a browser runner becomes available.
+- Native-speaker and legal certification: **Not Run**.
+- Production writes/migrations and Staging/deployment: **Not Applicable**; none were performed.
+
+### Phase 1 boundary
+
+Phase 1 may now prepare the detailed curriculum, data contracts, translation-pair matrix, UK/US handling, provenance/review model, per-area targets, performance budgets, QA and acceptance plan. Owner targets are planning constraints only. No implementation, content import, schema/database change, Staging, Production or deployment is authorized until the Phase 1 proposal is explicitly approved.
