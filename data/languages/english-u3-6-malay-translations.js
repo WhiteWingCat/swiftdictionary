@@ -17,7 +17,8 @@
           "Apakah jenis muzik yang anda suka?"
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -34,7 +35,8 @@
           "Pihak sekolah akan menganjurkan konsert pada bulan hadapan."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -51,7 +53,8 @@
           "Sila nyatakan nama penuh anda pada borang."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -68,7 +71,8 @@
           "Pasukan itu mempertimbangkan cadangannya dengan teliti."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -85,7 +89,8 @@
           "Sistem suria kita mempunyai lapan planet."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -102,7 +107,8 @@
           "Peraturan baharu itu berkuat kuasa selama enam bulan."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -119,7 +125,8 @@
           "Jurutera itu akan menguji peralatan baharu tersebut."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -136,7 +143,8 @@
           "Satu perkara yang saya suka tentang membaca ialah dapat mempelajari idea baharu."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -153,7 +161,8 @@
           "Fikirannya tertumpu pada peperiksaan yang bakal tiba."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -170,7 +179,8 @@
           "Saya pernah mengunjungi muzium itu sebanyak tiga kali."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -187,7 +197,8 @@
           "Pereka itu menggunakan alat digital untuk menyunting imej."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -204,7 +215,8 @@
           "Pilih satu topik untuk pembentangan ringkas anda."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -221,7 +233,8 @@
           "Kos pembaikan berjumlah dua ratus ringgit."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -238,7 +251,8 @@
           "Kain itu terasa lembut apabila disentuh."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -255,7 +269,8 @@
           "Laman web itu menerima lebih banyak trafik selepas kemas kini."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -272,7 +287,8 @@
           "Maaf kerana menyusahkan anda dengan satu lagi permintaan."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -289,7 +305,8 @@
           "Bilik itu mempunyai pemandangan laut yang indah."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -306,7 +323,8 @@
           "Setiap pelajar patut diberi peluang untuk menyuarakan pendapat dalam perbincangan itu."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -323,7 +341,8 @@
           "Bolehkah anda tunjukkan jalan ke stesen itu?"
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -340,7 +359,8 @@
           "Cuaca buruk menyebabkan perkhidmatan feri tertangguh."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -357,7 +377,8 @@
           "Kursus itu berlangsung selama enam minggu."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -374,7 +395,8 @@
           "Dia mengangkat beban ringan semasa latihan."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -391,7 +413,8 @@
           "Seluruh pasukan bersetuju dengan keputusan tersebut."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -408,7 +431,8 @@
           "Dia menulis beberapa patah perkataan pada kad itu."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   },
@@ -425,7 +449,8 @@
           "Dia berharap dapat bekerja dalam bidang reka bentuk."
         ],
         "translationStatus": "machine_assisted_draft",
-        "sourceLanguage": "en"
+            "sourceLanguage": "en",
+            "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
       }
     ]
   }
