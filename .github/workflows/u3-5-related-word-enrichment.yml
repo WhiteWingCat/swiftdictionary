@@ -1,4 +1,5 @@
 name: U3.5 Related Words enrichment
+# Re-run on the optimized generator revision; keep generation and validation in one job.
 on:
   push:
     branches: [fix/u3.5-related-word-completeness, fix/u3.5-related-translation-artifacts]
