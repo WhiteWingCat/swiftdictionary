@@ -349,7 +349,68 @@ def main():
         pkg.install_from_path(p.download())
     ls={x.code:x for x in tr.get_installed_languages()}; zh=ls["en"].get_translation(ls["zh"]);ms=ls["en"].get_translation(ls["ms"])
     fmld_entries=parse_fmld(FMLD)
-    records={}; skipped=[]; translation_cache={}; source_counts={SOURCE:0,FMLD_SOURCE:0}
+    # Pre-translate unique source glosses in CTranslate2 batches. Argos' public
+    # translate() method processes one paragraph at a time; batching 32 short
+    # dictionary glosses per model call avoids thousands of tiny inference calls.
+    translation_inputs={}
+    for word,hint in sorted(terms.items()):
+        choices=ced.get(word)
+        if choices:
+            matching_choices=choices
+            if not hint:
+                signatures={tuple(normalize_pinyin(x) for x in option[0]) for option in choices}
+                if len(signatures)>1:
+                    choices=None
+                else:
+                    selected_signature=next(iter(signatures))
+                    matching_choices=[option for option in choices if tuple(normalize_pinyin(x) for x in option[0])==selected_signature]
+            if choices and hint:
+                target=normalize_pinyin(hint)
+                matching_choices=[]
+                for reading,glosses in choices:
+                    source="".join(normalize_pinyin(x) for x in reading)
+                    if target and target==source: matching_choices.append((reading,glosses))
+                if not matching_choices: choices=None
+            if choices:
+                meanings=list(dict.fromkeys(gloss for _,glosses in matching_choices for gloss in glosses))
+                cleaned=[clean_gloss(value) for value in meanings]
+                for value in list(dict.fromkeys(x for x in cleaned if x))[:2]:
+                    translation_inputs.setdefault(value.casefold(),value)
+        fallback=select_fmld(fmld_entries.get(word),hint)
+        if fallback:
+            for value in fallback["meanings"][:2]:
+                translation_inputs.setdefault(value.casefold(),value)
+    gloss_values=list(translation_inputs.values())
+    def batch_translate(translation, values):
+        raw=getattr(translation,"underlying",None)
+        if raw is None or not hasattr(raw,"pkg"):
+            return [translation.translate(value) for value in values]
+        if raw.translator is None:
+            from ctranslate2 import Translator
+            from argostranslate import settings
+            raw.translator=Translator(str(raw.pkg.package_path/"model"),device=settings.device)
+        tokenizer=raw.pkg.tokenizer
+        translated=[]
+        for offset in range(0,len(values),32):
+            chunk=values[offset:offset+32]
+            tokenized=[tokenizer.encode(value) for value in chunk]
+            target_prefix=[[raw.pkg.target_prefix]]*len(chunk) if raw.pkg.target_prefix else None
+            results=raw.translator.translate_batch(
+                tokenized,target_prefix=target_prefix,replace_unknowns=True,
+                max_batch_size=32,beam_size=4,num_hypotheses=1,
+                length_penalty=0.2,return_scores=True
+            )
+            translated.extend(tokenizer.decode(result.hypotheses[0]) for result in results)
+        return translated
+    if gloss_values:
+        zh_batch=batch_translate(zh,gloss_values)
+        ms_batch=batch_translate(ms,gloss_values)
+        for source_gloss,z_value,m_value in zip(gloss_values,zh_batch,ms_batch):
+            translation_cache[source_gloss.casefold()]=(
+                clean_translation(remove_adjacent_duplicates(z_value)),
+                clean_translation(normalize_malay_translation(m_value))
+            )
+    records={}; skipped=[]; source_counts={SOURCE:0,FMLD_SOURCE:0}
     def repeated_words(value):
         tokens=[token.casefold() for token in re.split(r"[\s;；,，、]+",str(value or "")) if token]
         return any(left==right for left,right in zip(tokens,tokens[1:]))
@@ -358,7 +419,9 @@ def main():
         for source_gloss in cleaned:
             cache_key=source_gloss.casefold()
             if cache_key not in translation_cache:
-                translation_cache[cache_key]=(clean_translation(remove_adjacent_duplicates(zh.translate(source_gloss))),clean_translation(normalize_malay_translation(ms.translate(source_gloss))))
+                z_value=clean_translation(remove_adjacent_duplicates(zh.translate(source_gloss)))
+                m_value=clean_translation(normalize_malay_translation(ms.translate(source_gloss)))
+                translation_cache[cache_key]=(z_value,m_value)
             z_part,m_part=translation_cache[cache_key]
             han_part=len(re.findall(r"[\u3400-\u9fff]",z_part))
             latin_part=len(re.findall(r"[A-Za-z]",z_part))
