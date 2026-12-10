@@ -12,7 +12,7 @@
   const loadedPackages = new Set();
 
   const versions = Object.freeze({
-    en: "legacy-u2.9.1",
+    en: "u3.6.0-phase2-p1",
     zh: "u3.5.0-p7",
     ms: "u3-ms-dict-0.8.0"
   });
