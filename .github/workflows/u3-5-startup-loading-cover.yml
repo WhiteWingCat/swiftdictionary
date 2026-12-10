@@ -1,0 +1,48 @@
+name: U3.5 Chinese Dictionary and Startup Loading Regression
+
+on:
+  push:
+    branches:
+      - fix/u3.5-startup-loading-cover
+      - fix/u3.5-related-word-completeness
+    paths:
+      - "index.html"
+      - "js/languages/chinese-dictionary-detail.js"
+      - "data/chinese-dictionary-u3-5-related-lexicon.js"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-startup-loading-cover.yml"
+  pull_request:
+    branches:
+      - release/u3.5-phase8-preview
+    paths:
+      - "index.html"
+      - "tests/browser/u3-5-chinese-dictionary.spec.js"
+      - ".github/workflows/u3-5-startup-loading-cover.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  startup-cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Validate browser test syntax
+        run: node --check tests/browser/u3-5-chinese-dictionary.spec.js
+      - name: Run Chinese Dictionary and first-load browser regressions
+        env:
+          CI: "true"
+        run: >-
+          npx playwright test
+          tests/browser/u3-5-chinese-dictionary.spec.js
+          --config=playwright.config.js
+          --workers=1
+          --retries=0
