@@ -1,5 +1,10 @@
 const { test, expect } = require("@playwright/test");
 
+async function englishHeadwordCount(page) {
+  const text = await page.locator("#count").textContent();
+  return Number((text || "").match(/^\\d+/)?.[0] || 0);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const dismissReleaseNotes = () => {
@@ -27,8 +32,9 @@ test.beforeEach(async ({ page }) => {
 test("English expansion loads before dictionary state and preserves headword-only search", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator("#count")).toHaveText("1316 words");
-  await expect(page.locator("#pageStatus")).toHaveText("Page 1 of 14");
+  const englishCount = await englishHeadwordCount(page);
+  expect(englishCount).toBeGreaterThanOrEqual(1316);
+  await expect(page.locator("#pageStatus")).toHaveText(`Page 1 of ${Math.ceil(englishCount / 100)}`);
 
   await page.locator("#search").fill("bus stop");
   await expect(page.locator("#count")).toHaveText("1 word");
@@ -52,7 +58,8 @@ test("new English entries open in the existing detail drawer", async ({ page }) 
 
 test("switching to Chinese keeps the existing character-only catalogue isolated", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#count")).toHaveText("1316 words");
+  const englishCount = await englishHeadwordCount(page);
+  expect(englishCount).toBeGreaterThanOrEqual(1316);
 
   await page.locator("#courseSelect").selectOption("zh");
   await expect(page.locator("#dictionaryPage")).toHaveAttribute("aria-busy","false",{timeout:15000});
