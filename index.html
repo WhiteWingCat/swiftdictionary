@@ -1229,6 +1229,7 @@ Lessons and Quiz use one text anchor and size. */
       "他是我的好朋友。":"tā shì wǒ de hǎo péngyou.",
       "这家店几点关门？":"zhè jiā diàn jǐ diǎn guānmén?"
     });
+    // Supplemental single-character readings checked against the pinned CC-CEDICT 2026-11-20 snapshot; polyphonic choices follow the audited example context.
     const extraSensePinyin = {
       "夫":"fū","京":"jīng","办":"bàn","室":"shì","桥":"qiáo","阵":"zhèn","哀":"āi","假":"jiǎ","穷":"qióng","灾":"zāi",
       "锦":"jǐn","炒":"chǎo","博":"bó","胡":"hú","银":"yín","深":"shēn","练":"liàn","诉":"sù","宵":"xiāo","李":"lǐ",
@@ -1252,7 +1253,9 @@ Lessons and Quiz use one text anchor and size. */
     function pinyinForSenseExample(text, targetCharacter, senseLabel) {
       const reading = String(senseLabel || "").match(/读音\s+([^\s/]+)/)?.[1] || "";
       if (!reading) return pinyinForText(text);
-      return [...String(text)].map(ch => /[\u3400-\u9fff]/.test(ch)
+      const characters = [...String(text || "")];
+      if (characters.some(ch => /[\u3400-\u9fff]/.test(ch) && ch !== targetCharacter && !(hanziPinyin[ch] || extraSensePinyin[ch]))) return "";
+      return characters.map(ch => /[\u3400-\u9fff]/.test(ch)
         ? (ch === targetCharacter ? reading : (hanziPinyin[ch] || extraSensePinyin[ch] || "")) : "").filter(Boolean).join(" ").replace(/\s+/g," ").trim();
     }
     function renderChineseLine(text, suppliedPinyin = "") {
