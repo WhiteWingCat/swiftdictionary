@@ -274,10 +274,10 @@ The owner's example is the `ma` family: `妈 mā` (first tone), `麻 má` (secon
 
 ### Phase 8 — Staging review and release authorization
 
-**Status: IN PROGRESS — owner-authorized Staging preview deployed; final browser gates and owner review pending.**
+**Status: IN PROGRESS — owner-authorized Staging preview deployed; all current scoped automated regression gates passed; owner review pending.**
 
 - Candidate branch: `release/u3.5-phase8-preview`; draft [PR #42](https://github.com/WhiteWingCat/swiftdictionary/pull/42); commit `60d262fd00992fed750c48e4e6701a232879e7dd`. No merge to `main`.
-- Cloudflare Pages Staging preview deployed successfully: https://release-u3-5-phase8-preview.swiftdictionary.pages.dev. The Pages build-routing guard confirms non-`main` branches use Staging config and internal docs/tests/migrations/draft content are pruned from preview artifacts.
+- Cloudflare Pages Staging preview deployed successfully: [branch preview](https://release-u3-5-phase8-preview.swiftdictionary.pages.dev) and [exact commit preview](https://01df56a5.swiftdictionary.pages.dev). The Pages build-routing guard confirms non-`main` branches use Staging config and internal docs/tests/migrations/draft content are pruned from preview artifacts.
 - Staging Quiz content: 497 new zh→en pack rows and 585 zh→ms pack rows activated for community review; 88 older English draft revisions remain draft because newer approved revisions already exist. Staging EducationTile: 180 rows imported as preview/pending and combined with the existing 240 rows per pair (300 per pair); Q/T/L/B and terminal-state RPC smoke tests passed for all three language pairs.
 - Staging RLS/security checks passed for private question-bank access. Supabase advisor reports no critical findings; leaked-password protection and the authenticated age-attestation SECURITY DEFINER warning remain documented and unchanged.
 - Passed: candidate Phase 7 21/21 Chromium; focused Chinese Dictionary/lesson allowance; English Dictionary QA; Cloudflare build-routing; EducationTile content validation; Quiz database foundation job. See [Phase 8 Staging preview archive](conversation-archive/2026-12-10-u3-5-phase8-staging-preview.md).
