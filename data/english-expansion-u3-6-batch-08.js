@@ -59,7 +59,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Uncountable noun: say “some advice” or “a piece of advice”.",
     "course": "en",
     "categories": [
-      "nasihat"
+      "Education & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -100,7 +100,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Commonly used with “can” or “cannot”.",
     "course": "en",
     "categories": [
-      "mampu; berkemampuan"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -141,7 +141,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "British spelling: analyse.",
     "course": "en",
     "categories": [
-      "menganalisis"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -182,7 +182,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "As a verb, it can mean to move closer to something.",
     "course": "en",
     "categories": [
-      "pendekatan; menghampiri"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -223,7 +223,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common patterns: arrange something and arrange for something.",
     "course": "en",
     "categories": [
-      "menyusun; mengatur"
+      "Actions"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -264,7 +264,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often followed by a clause beginning with “that”.",
     "course": "en",
     "categories": [
-      "menganggap; membuat andaian"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -305,7 +305,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common pattern: aware of something.",
     "course": "en",
     "categories": [
-      "sedar; mengetahui"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -346,7 +346,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Can also be used as a verb meaning to help.",
     "course": "en",
     "categories": [
-      "manfaat; faedah"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -387,7 +387,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "As a verb, it can mean to question or test someone.",
     "course": "en",
     "categories": [
-      "cabaran"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -428,7 +428,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Use “compare A with B” for a direct comparison.",
     "course": "en",
     "categories": [
-      "membandingkan"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -469,7 +469,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often followed by “that” when introducing a conclusion.",
     "course": "en",
     "categories": [
-      "membuat kesimpulan; mengakhiri"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -510,7 +510,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common pattern: consider doing something.",
     "course": "en",
     "categories": [
-      "mempertimbangkan"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -551,7 +551,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Do not confuse “contain” with “include” in every context.",
     "course": "en",
     "categories": [
-      "mengandungi"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -592,7 +592,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common pattern: contribute to something.",
     "course": "en",
     "categories": [
-      "menyumbang"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -633,7 +633,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: creation; person: creator.",
     "course": "en",
     "categories": [
-      "mencipta; menghasilkan"
+      "Actions"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -674,7 +674,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Common patterns: decide to do something; decide on something.",
     "course": "en",
     "categories": [
-      "membuat keputusan; memilih"
+      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -715,7 +715,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Can describe gradual growth or deliberate creation.",
     "course": "en",
     "categories": [
-      "membangunkan; mengembangkan"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -756,7 +756,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Do not confuse with “efficient”, which focuses on using resources well.",
     "course": "en",
     "categories": [
-      "berkesan"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -797,7 +797,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Can refer to natural surroundings or a working/study setting.",
     "course": "en",
     "categories": [
-      "alam sekitar; persekitaran"
+      "Nature & Environment"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -838,7 +838,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Related noun: evaluation.",
     "course": "en",
     "categories": [
-      "menilai; membuat penilaian"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -879,7 +879,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Usually uncountable: “a piece of evidence”.",
     "course": "en",
     "categories": [
-      "bukti"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -920,7 +920,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Can be countable for an event and uncountable for general knowledge.",
     "course": "en",
     "categories": [
-      "pengalaman"
+      "Everyday Terms"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -961,7 +961,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Often used with “improve on” when making something better than before.",
     "course": "en",
     "categories": [
-      "menambah baik; meningkatkan"
+      "Actions"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -1002,7 +1002,7 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "tip": "Formal alternative to “need” in many contexts.",
     "course": "en",
     "categories": [
-      "memerlukan; menghendaki"
+      "Education & Work"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
