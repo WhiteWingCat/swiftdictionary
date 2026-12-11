@@ -100,11 +100,11 @@ const app = read("index.html");
 const adapters = read("js/languages/adapters.js");
 if (manifest.contentVersion !== "u3.6.0-phase2-p8" || manifest.packages?.dictionary?.knownHeadwordCount !== 1850) failures.push("English manifest version/count does not match the current package.");
 if (JSON.stringify(manifest.translationTargets) !== JSON.stringify(["en", "zh", "ms"])) failures.push("English translation targets must be en, zh, ms in that order.");
-for (let n = 1; n <= 10; n += 1) {
+for (let n = 1; n <= 11; n += 1) {
   const suffix = String(n).padStart(2, "0");
   if (!manifest.packages.dictionary.files.includes(`data/english-expansion-u3-6-batch-${suffix}.js`) || !loader.includes(`SWIFT_ENGLISH_U36_BATCH_${suffix}`)) failures.push("Tranche " + n + " is not registered in the manifest and runtime loader.");
 }
-for (const suffix of ["08", "09", "10"]) {
+for (const suffix of ["08", "09", "10", "11"]) {
   if (!manifest.packages.dictionary.files.includes(`data/languages/english-u3-6-malay-translations-${suffix}.js`) || !loader.includes(`english-u3-6-malay-translations-${suffix}.js?v=3.6.0-p${suffix === "08" ? "3" : suffix === "09" ? "4" : suffix === "10" ? "5" : "7"}`)) failures.push("Tranche " + suffix + " Malay overlay is not registered/cache-versioned.");
 }
 if (!loader.includes("english-u3-6-malay-translations-11.js?v=3.6.0-p7")) failures.push("Tranche 11 Malay overlay is not cache-versioned in the runtime loader.");
