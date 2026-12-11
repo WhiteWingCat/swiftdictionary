@@ -1,3 +1,15 @@
+## 2026-12-11 — U3.6 Phase 2 legacy English translation audit (LATEST)
+
+- Audited the 810-entry English base dictionary and 506-entry U2.9 expansion against the canonical Malay translation source. All 1,316/1,316 legacy headwords had a matching Malay definition record and matching sense count.
+- Found that all 1,316 legacy entries lacked Malay example translations and Simplified Chinese example translations. Corrected 14 entries in this pass; **1,302 legacy headwords still need both language example translations**.
+- Corrected 14 malformed/incorrect Malay headwords: ability, abiotic, abrogate, accretion, accurate, apoptosis, heuristic, lacunary, overwhelm, parsimony, pleiotropy, shudder, transdisciplinary and measure.
+- Added 34 Malaysian Standard Malay example translations and 34 Simplified Chinese example translations across those 14 entries, preserving multi-sense alignment.
+- Regenerated data/languages/malay-dictionary-translations-en.js from the canonical data/languages/malay-dictionary-translations.js; cache-busted the base English dictionary, legacy expansion, Malay translation slice and content loader. Added Node regression assertions for all 14 corrections and the cache version.
+- The audit exposed broader translation-quality issues; the 14 fixes are a targeted first pass, not full linguistic certification. All machine-assisted content remains draft pending independent review.
+- Latest audit patch CI is **Not Yet Verified**: no new workflow run was observed at this checkpoint. No PR/preview, Staging/Production Supabase operation, migration, database write, merge or deployment.
+- Recovery/archive: [legacy translation audit checkpoint](conversation-archive/2026-12-11-u3-6-legacy-translation-audit.md).
+- Next: continue the retained-catalogue Malay/Chinese example translation work in large, quality-controlled batches, then resume the remaining English headword expansion to 2,000+ and UK/US preference work.
+
 ## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 10 checkpoint (LATEST)
 
 - Continued implementation on `u3.6-phase2-english-dictionary`. The owner reiterated the previously agreed batch target of approximately **200 entries per batch**, provided quality is maintained and no padding is used; tranche 10 contains 200 entries.
