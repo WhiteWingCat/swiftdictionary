@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u3.6-educationtile-en-en-uk-us-variants-01",
+  "learning_language_code": "en",
+  "translation_language_code": "en",
+  "notes": "Twelve additive, variant-aware questions (3 Q, 3 T, 3 L, 3 B). Each prompt identifies British English, American English, or explicitly accepts both. All items remain pending review and are not importable without a later release gate.",
+  "questions": [
+    {
+      "question_id": "u36-et-en-en-variant-centre",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, which spelling is usual for the middle of a town?",
+      "explanation_learning": "“Centre” is the usual British spelling; “center” is the usual American spelling.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "centre",
+        "american_form": "center",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "centre"
+        },
+        {
+          "id": "b",
+          "learning_text": "center"
+        },
+        {
+          "id": "c",
+          "learning_text": "centar"
+        },
+        {
+          "id": "d",
+          "learning_text": "centere"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-traveling",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Which spelling is usual in American English for the action of going from place to place?",
+      "explanation_learning": "American English usually uses “traveling” with one l; British English commonly uses “travelling” with two.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "travelling",
+        "american_form": "traveling",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "traveling"
+        },
+        {
+          "id": "b",
+          "learning_text": "travelling"
+        },
+        {
+          "id": "c",
+          "learning_text": "travaling"
+        },
+        {
+          "id": "d",
+          "learning_text": "travelin"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-cheque",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, which word names a written order instructing a bank to pay money?",
+      "explanation_learning": "“Cheque” is the British spelling for the bank-payment document; American English uses “check”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "cheque",
+        "american_form": "check",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "cheque"
+        },
+        {
+          "id": "b",
+          "learning_text": "check"
+        },
+        {
+          "id": "c",
+          "learning_text": "cheq"
+        },
+        {
+          "id": "d",
+          "learning_text": "chequee"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-en-variant-colour",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "“Colour” is the usual British spelling, while “color” is the usual American spelling.",
+      "explanation_learning": "The two forms are valid regional spellings of the same word.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "colour",
+        "american_form": "color",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-en-variant-licence",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, “licence” is the noun and “license” is the verb.",
+      "explanation_learning": "British English distinguishes the noun “licence” from the verb “license”; American English uses “license” for both.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "licence",
+        "american_form": "license",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-en-variant-defence",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "“Defence” is the usual American spelling, while “defense” is the usual British spelling.",
+      "explanation_learning": "The statement reverses the regional forms: British English commonly uses “defence”, and American English uses “defense”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "defence",
+        "american_form": "defense",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "expected_boolean": false
+    },
+    {
+      "question_id": "u36-et-en-en-variant-favourite",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: f＿v＿u＿ite (preferred or liked most).",
+      "explanation_learning": "The completed British spelling is “favourite”; American English uses “favorite”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "favourite",
+        "american_form": "favorite",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "favourite"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-jewellery",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: j＿w＿l＿ery (ornaments such as rings and necklaces).",
+      "explanation_learning": "The completed British spelling is “jewellery”; American English uses “jewelry”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "jewellery",
+        "american_form": "jewelry",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "jewellery"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-organisation",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the common British -ise spelling: o＿g＿n＿s＿tion (the act of arranging something).",
+      "explanation_learning": "“Organisation” is a common British form; “organization” is the usual American form. The -ize spelling also occurs in some British styles.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "organisation",
+        "american_form": "organization",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "organisation"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-colour-accepted",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In standard English, the word for a hue may be spelled {{blank}}.",
+      "explanation_learning": "Both answers are correct: “colour” is British English and “color” is American English.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "colour",
+        "american_form": "color",
+        "both_variants_accepted": true
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "colour",
+        "color"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-tire",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, a car with a flat {{blank}} needs a replacement.",
+      "explanation_learning": "American English spells this word “tire”; British English usually spells it “tyre”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "tyre",
+        "american_form": "tire",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "tire"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-en-variant-programme",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, the museum published a visitor {{blank}} for the summer season.",
+      "explanation_learning": "“Programme” is the British form in this event-information context; American English uses “program”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "programme",
+        "american_form": "program",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": null,
+      "explanation_translation": null,
+      "accepted_answers": [
+        "programme"
+      ]
+    }
+  ]
+}

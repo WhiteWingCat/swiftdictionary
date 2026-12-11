@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "content_version": "u3.6-educationtile-en-ms-uk-us-variants-01",
+  "learning_language_code": "en",
+  "translation_language_code": "ms",
+  "notes": "Twelve additive, variant-aware questions (3 Q, 3 T, 3 L, 3 B). Each prompt identifies British English, American English, or explicitly accepts both. All items remain pending review and are not importable without a later release gate.",
+  "questions": [
+    {
+      "question_id": "u36-et-en-ms-variant-centre",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, which spelling is usual for the middle of a town?",
+      "explanation_learning": "“Centre” is the usual British spelling; “center” is the usual American spelling.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "centre",
+        "american_form": "center",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Dalam bahasa Inggeris British, ejaan yang manakah lazim bagi bahagian tengah sebuah bandar?",
+      "explanation_translation": "“Centre” ialah ejaan yang lazim dalam bahasa Inggeris British, manakala “center” ialah ejaan bahasa Inggeris Amerika.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "centre",
+          "translation_text": "ejaan British"
+        },
+        {
+          "id": "b",
+          "learning_text": "center",
+          "translation_text": "ejaan Amerika"
+        },
+        {
+          "id": "c",
+          "learning_text": "centar",
+          "translation_text": "ejaan tidak standard"
+        },
+        {
+          "id": "d",
+          "learning_text": "centere",
+          "translation_text": "ejaan tidak standard"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-traveling",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Which spelling is usual in American English for the action of going from place to place?",
+      "explanation_learning": "American English usually uses “traveling” with one l; British English commonly uses “travelling” with two.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "travelling",
+        "american_form": "traveling",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Ejaan yang manakah lazim dalam bahasa Inggeris Amerika bagi perbuatan bergerak dari satu tempat ke tempat lain?",
+      "explanation_translation": "Bahasa Inggeris Amerika biasanya menggunakan “traveling” dengan satu huruf l, manakala bahasa Inggeris British lazimnya menggunakan “travelling” dengan dua huruf l.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "traveling",
+          "translation_text": "ejaan Amerika"
+        },
+        {
+          "id": "b",
+          "learning_text": "travelling",
+          "translation_text": "ejaan British"
+        },
+        {
+          "id": "c",
+          "learning_text": "travaling",
+          "translation_text": "ejaan tidak standard"
+        },
+        {
+          "id": "d",
+          "learning_text": "travelin",
+          "translation_text": "ejaan tidak standard"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-cheque",
+      "revision": 1,
+      "question_type": "Q",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, which word names a written order instructing a bank to pay money?",
+      "explanation_learning": "“Cheque” is the British spelling for the bank-payment document; American English uses “check”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "cheque",
+        "american_form": "check",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Dalam bahasa Inggeris British, perkataan manakah merujuk kepada arahan bertulis kepada bank untuk membayar wang?",
+      "explanation_translation": "“Cheque” ialah ejaan British bagi dokumen pembayaran bank; bahasa Inggeris Amerika menggunakan “check”.",
+      "options": [
+        {
+          "id": "a",
+          "learning_text": "cheque",
+          "translation_text": "ejaan British"
+        },
+        {
+          "id": "b",
+          "learning_text": "check",
+          "translation_text": "ejaan Amerika"
+        },
+        {
+          "id": "c",
+          "learning_text": "cheq",
+          "translation_text": "ejaan tidak standard"
+        },
+        {
+          "id": "d",
+          "learning_text": "chequee",
+          "translation_text": "ejaan tidak standard"
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-colour",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "“Colour” is the usual British spelling, while “color” is the usual American spelling.",
+      "explanation_learning": "The two forms are valid regional spellings of the same word.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "colour",
+        "american_form": "color",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "“Colour” ialah ejaan yang lazim dalam bahasa Inggeris British, manakala “color” ialah ejaan yang lazim dalam bahasa Inggeris Amerika.",
+      "explanation_translation": "Kedua-dua bentuk ini ialah ejaan serantau yang betul bagi perkataan yang sama.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-licence",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, “licence” is the noun and “license” is the verb.",
+      "explanation_learning": "British English distinguishes the noun “licence” from the verb “license”; American English uses “license” for both.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "licence",
+        "american_form": "license",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Dalam bahasa Inggeris British, “licence” ialah kata nama manakala “license” ialah kata kerja.",
+      "explanation_translation": "Bahasa Inggeris British membezakan kata nama “licence” daripada kata kerja “license”; bahasa Inggeris Amerika menggunakan “license” bagi kedua-duanya.",
+      "expected_boolean": true
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-defence",
+      "revision": 1,
+      "question_type": "T",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "“Defence” is the usual American spelling, while “defense” is the usual British spelling.",
+      "explanation_learning": "The statement reverses the regional forms: British English commonly uses “defence”, and American English uses “defense”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "defence",
+        "american_form": "defense",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "“Defence” ialah ejaan yang lazim dalam bahasa Inggeris Amerika, manakala “defense” ialah ejaan yang lazim dalam bahasa Inggeris British.",
+      "explanation_translation": "Pernyataan ini menterbalikkan bentuk serantau: bahasa Inggeris British lazimnya menggunakan “defence”, manakala bahasa Inggeris Amerika menggunakan “defense”.",
+      "expected_boolean": false
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-favourite",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: f＿v＿u＿ite (preferred or liked most).",
+      "explanation_learning": "The completed British spelling is “favourite”; American English uses “favorite”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "favourite",
+        "american_form": "favorite",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Lengkapkan ejaan bahasa Inggeris British: f＿v＿u＿ite (paling disukai).",
+      "explanation_translation": "Ejaan British yang lengkap ialah “favourite”; bahasa Inggeris Amerika menggunakan “favorite”.",
+      "accepted_answers": [
+        "favourite"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-jewellery",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the British English spelling: j＿w＿l＿ery (ornaments such as rings and necklaces).",
+      "explanation_learning": "The completed British spelling is “jewellery”; American English uses “jewelry”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "jewellery",
+        "american_form": "jewelry",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Lengkapkan ejaan bahasa Inggeris British: j＿w＿l＿ery (perhiasan seperti cincin dan rantai leher).",
+      "explanation_translation": "Ejaan British yang lengkap ialah “jewellery”; bahasa Inggeris Amerika menggunakan “jewelry”.",
+      "accepted_answers": [
+        "jewellery"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-organisation",
+      "revision": 1,
+      "question_type": "L",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "Complete the common British -ise spelling: o＿g＿n＿s＿tion (the act of arranging something).",
+      "explanation_learning": "“Organisation” is a common British form; “organization” is the usual American form. The -ize spelling also occurs in some British styles.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "organisation",
+        "american_form": "organization",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Lengkapkan ejaan lazim British dengan akhiran -ise: o＿g＿n＿s＿tion (perbuatan menyusun sesuatu).",
+      "explanation_translation": "“Organisation” ialah bentuk British yang lazim; “organization” ialah bentuk yang lazim dalam bahasa Inggeris Amerika. Ejaan -ize juga digunakan dalam sesetengah gaya penulisan British.",
+      "accepted_answers": [
+        "organisation"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-colour-accepted",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "beginner",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In standard English, the word for a hue may be spelled {{blank}}.",
+      "explanation_learning": "Both answers are correct: “colour” is British English and “color” is American English.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "Both",
+        "british_form": "colour",
+        "american_form": "color",
+        "both_variants_accepted": true
+      },
+      "prompt_translation": "Dalam bahasa Inggeris standard, perkataan bagi sesuatu warna boleh dieja sebagai {{blank}}.",
+      "explanation_translation": "Kedua-dua jawapan betul: “colour” digunakan dalam bahasa Inggeris British dan “color” dalam bahasa Inggeris Amerika.",
+      "accepted_answers": [
+        "colour",
+        "color"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-tire",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "intermediate",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In American English, a car with a flat {{blank}} needs a replacement.",
+      "explanation_learning": "American English spells this word “tire”; British English usually spells it “tyre”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "American",
+        "british_form": "tyre",
+        "american_form": "tire",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Dalam bahasa Inggeris Amerika, kereta yang mempunyai {{blank}} pancit memerlukan tayar gantian.",
+      "explanation_translation": "Bahasa Inggeris Amerika mengeja perkataan ini sebagai “tire”; bahasa Inggeris British biasanya menggunakan ejaan “tyre”.",
+      "accepted_answers": [
+        "tire"
+      ]
+    },
+    {
+      "question_id": "u36-et-en-ms-variant-programme",
+      "revision": 1,
+      "question_type": "B",
+      "difficulty": "advanced",
+      "topic": "British and American English spelling",
+      "answer_language_code": "en",
+      "prompt_learning": "In British English, the museum published a visitor {{blank}} for the summer season.",
+      "explanation_learning": "“Programme” is the British form in this event-information context; American English uses “program”.",
+      "source_kind": "educationtile_original",
+      "source_question_id": null,
+      "source_revision": null,
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null
+      },
+      "variant_focus": {
+        "target_variety": "British",
+        "british_form": "programme",
+        "american_form": "program",
+        "both_variants_accepted": false
+      },
+      "prompt_translation": "Dalam bahasa Inggeris British, muzium itu menerbitkan {{blank}} untuk pengunjung bagi musim panas.",
+      "explanation_translation": "“Programme” ialah bentuk British dalam konteks maklumat acara ini; bahasa Inggeris Amerika menggunakan “program”.",
+      "accepted_answers": [
+        "programme"
+      ]
+    }
+  ]
+}
