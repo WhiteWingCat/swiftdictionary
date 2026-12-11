@@ -22,7 +22,8 @@ const malay = load([
   "data/languages/malay-lesson-translations.js",
   "data/languages/english-u3-6-lessons-ms-tranche-01.js",
   "data/languages/english-u3-6-lessons-ms-tranche-02.js",
-  "data/languages/english-u3-6-lessons-ms-tranche-03.js"
+  "data/languages/english-u3-6-lessons-ms-tranche-03.js",
+  "data/languages/english-u3-6-lessons-ms-tranche-04.js"
 ]);
 
 test("U3.6 tranche 01 adds four unique Beginner lessons without changing existing IDs", () => {
