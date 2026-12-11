@@ -58,35 +58,66 @@ test("Malay Sentence Recall still requires a reviewed translated example",()=>{
  assert.equal(pool.candidates.some(card=>card.word==="epsilon"),false);
 });
 
-test("English dictionary-derived pools remain large and cue-unique for English and Chinese support",()=>{
+test("English dictionary-derived pools remain large and cue-unique across English, Chinese and Malay support",()=>{
  const dataContext={window:{}};
  vm.createContext(dataContext);
- for(const file of ["data/languages/english-dictionary.js","data/english-expansion.js"])vm.runInContext(fs.readFileSync(file,"utf8"),dataContext);
+ const load=path=>vm.runInContext(fs.readFileSync(path,"utf8"),dataContext);
+ for(const file of [
+  "data/languages/english-dictionary.js",
+  "data/english-expansion.js",
+  "data/languages/chinese-dictionary.js",
+  "data/chinese-characters.js",
+  "data/chinese-flashcards.js",
+  "data/languages/malay-dictionary.js",
+  "data/languages/malay-dictionary-manual-overrides.js",
+  "data/languages/malay-dictionary-translations.js",
+  "data/languages/malay-learning-support-translations.js",
+  "data/languages/malay-learning-support-flashcards.js",
+  "data/languages/malay-learning-support-overrides.js",
+  "data/languages/malay-flashcard-translations.js",
+  "js/core/dictionary-translation-overlay.js"
+ ])load(file);
  const dictionary=[...(dataContext.window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),...(dataContext.window.SWIFT_ENGLISH_EXPANSION||[])];
- const phraseStart=flashSource.indexOf("const curatedEnglishPhrases = [");
- const arrayStart=flashSource.indexOf("[",phraseStart);
- const arrayEnd=flashSource.indexOf("\n  ];",arrayStart);
- const phrases=vm.runInNewContext(flashSource.slice(arrayStart,arrayEnd+4));
+ const overlay=dataContext.window.SWIFT_DICTIONARY_TRANSLATION_OVERLAY.apply(dictionary,"en");
+ assert.equal(overlay.complete,true);
+ const helperStart=flashSource.indexOf("const reviewWordIndexCache=new Map();");
+ const helperEnd=flashSource.indexOf("function words(",helperStart);
+ assert.ok(helperStart>=0&&helperEnd>helperStart,"Malay Flashcard support helper block must exist");
+ vm.runInContext("let malayGlossLookupCache=null; "+flashSource.slice(helperStart,helperEnd)+"; window.__addMalayFlashcardSupport=addMalayFlashcardSupport;",dataContext);
+ const add=dataContext.window.__addMalayFlashcardSupport;
+ const malayDictionary=add(dictionary,"en");
+ const phraseMatch=flashSource.match(/const curatedEnglishPhrases = (\[[\s\S]*?\n  \]);/);
+ assert.ok(phraseMatch,"Curated English phrase bank must be available");
+ vm.runInContext("window.__curatedEnglishPhrases = "+phraseMatch[1]+";",dataContext);
  const existing=new Set(dictionary.map(card=>String(card.word).trim().toLowerCase()));
- const deck=[...dictionary,...phrases.filter(card=>!existing.has(String(card.word).trim().toLowerCase()))];
+ const phrases=dataContext.window.__curatedEnglishPhrases.filter(card=>!existing.has(String(card.word).trim().toLowerCase()));
+ const malayPhrases=add(phrases,"en");
+ const englishDeck=[...dictionary,...phrases];
+ const malayDeck=[...malayDictionary,...malayPhrases];
  assert.equal(dictionary.length,1316);
- assert.equal(deck.length,1341);
- for(const language of ["en","zh"]){
+ assert.equal(englishDeck.length,1341);
+ assert.equal(malayDeck.filter(card=>card.exampleMsReviewed&&card.exampleMs).length,43);
+ const counts={};
+ for(const language of ["en","zh","ms"]){
+  counts[language]={};
+  const deck=language==="ms"?malayDeck:englishDeck;
   for(const mode of ["word","definition","sentence"]){
    const {build,context}=createBuilder({translationLanguage:language,mode});
    const pool=build(deck).pools[0];
    const cue=card=>mode==="word"?card.word:mode==="definition"?card.definition:context.blankAllOccurrences(card.examples?.[0]||"",card.word,false);
-   const answer=card=>mode==="word"?(language==="zh"?card.definitionZh:card.definition):card.word;
+   const answer=card=>mode==="word"?(language==="zh"?card.definitionZh:language==="ms"?card.definitionMs:card.definition):card.word;
    const cues=pool.candidates.map(card=>normalise(cue(card)));
    const answers=pool.candidates.map(card=>normalise(answer(card)));
    assert.equal(new Set(cues).size,cues.length,language+"/"+mode+" contains duplicate cues");
    assert.equal(new Set(answers).size,answers.length,language+"/"+mode+" contains duplicate answers");
-   assert.ok(pool.candidates.length>1200,language+"/"+mode+" lost too much usable content");
    assert.ok(pool.optionEntries.length>=4,language+"/"+mode+" has fewer than four choices");
+   if(language==="ms"&&mode==="sentence")assert.ok(pool.candidates.length>30,"Malay Sentence Recall should retain its reviewed eligible pool");
+   else assert.ok(pool.candidates.length>1200,language+"/"+mode+" lost too much usable content");
+   counts[language][mode]=pool.candidates.length;
   }
  }
+ console.log("English Flashcard eligible unique-cue pools:",JSON.stringify(counts));
 });
-
 test("Recall refuses a deck with fewer than four distinct answer choices",()=>{
  const {build}=createBuilder({mode:"definition"});
  assert.throws(()=>build(synthetic.slice(0,3)),/four distinct choices/);
