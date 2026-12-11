@@ -1,5 +1,13 @@
 ## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
 
+- Added 15 more permanent English Lessons (tranche 05). Catalogue is now **62/72**: Beginner 22, Intermediate 21, Advanced 19; 10 remain (2/3/5).
+- New topics cover pronouns, there is/are, future perfect forms, modal deduction, question tags, relative-pronoun omission, participle adjectives, past habits, causatives, nominalisation, mixed/inverted conditionals, concession, participle clauses, counterarguments and register.
+- Added separate English and Malay support assets, lazy-loader registrations, manifest count/cache version `u3.6.0-phase3-l5`, and expanded the focused test's IDs and catalogue assertions.
+- Tranche has five points, five examples, three mistake notes and five practice items per lesson. Machine-assisted Chinese/Malay teaching prose and practice prompts are drafts; English examples/options are retained where they test English grammar. Some generic guidance/option patterns need editorial review for lesson-specific fit.
+- Node/browser regression not run. No staging, Supabase, Production, PR, merge or deployment. Continue on existing `u3.6-phase2-english-dictionary`; no phase-specific branch creation.
+
+## 2026-12-11 — U3.6 Phase 3 English Lessons implementation (LATEST)
+
 - Added 15 further English permanent Lessons on the existing feature branch. Catalogue is now **47/72**: Beginner 20, Intermediate 14, Advanced 13; 25 remain (4/10/11).
 - Tranche 04 covers countability/articles, past continuous, possessives, present-perfect experience, past perfect, conditionals, passive voice, reported speech, gerunds after prepositions, inversion, subjunctive, cleft sentences, academic hedging and parallel structure.
 - Updated lazy-load registration, content version and manifest; expanded the focused test's expected catalogue totals.
