@@ -41,3 +41,16 @@
 - Phase 4 verified at `059f8f9e778ef6bc7e30f6cb215c5fac115f5d3e`.
 - Phase 5 current application branch head at final archive update: `9282cd8412c488a3eb6c1175e1939fcbdf1de0ac`.
 - Continue Phase 5 on `u3.6-phase5-quiz-expansion`; documentation only remains on `docs/master-development-record`.
+
+
+## Phase 5 — English Quiz expansion batch 02 (2026-12-11)
+
+- Continued on `u3.6-phase5-quiz-expansion`; latest exact application head at this archive update: `16cf4d9c9da5221281de15bbf7cdf5f891dfd71e`.
+- Added **57 new English→English questions** to the existing 12-question U3.6 draft pack, giving 69 new U3.6 records total: 36 knowledge and 33 word-definition. Combined with the 63 approved legacy fill-blank baseline, the candidate inventory is 132.
+- Added **57 new English→Malaysian Standard Malay questions** to the existing 18-question U3.6 draft pack, giving 75 new U3.6 records total: 40 knowledge, 29 word-definition and 6 Malay translation-answer records. Combined with the 63 approved legacy fill-blank baseline, the candidate inventory is 120.
+- All records map to the 72 permanent English lesson curriculum and valid lesson objective; all three difficulty levels are represented. MCQ answer positions are rotated. All new content remains draft and not release-approved. Existing English→Chinese bank was not modified.
+- The 6 `malay_translation` records remain non-importable until the additive schema/RPC/session snapshot/answer-redaction/server scoring/review/UI support is implemented and fully tested. The 51 other new English→Malay MCQs use currently supported English-answer question types with Malaysian Malay supporting prompt/option/explanation text.
+- First validation caught a stale fixed-count test after expansion. Updated tests to reflect the new bank size. A later validation found one duplicate relative-clause distractor and two repeated generic prompts; corrected those exact records rather than suppressing validation.
+- Exact-head draft validation [#54686](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753054686) passed: validator succeeded and all four focused Node tests passed. The full Quiz database foundation workflow [#54779](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48753054779) was still running against the exact same head when this archive update was prepared; record its final outcome before considering this batch fully regression-verified.
+- Updated `content/quiz/README.md` with the U3.6 bank totals, import boundary and release-review requirements.
+- No Supabase project was changed. No content SQL was generated or imported. No Staging preview, Production migration/write, PR, main merge or deployment.
