@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft",
-  "content_version": "u33-et-en-ms-0.2",
+  "content_version": "u3.6-et-en-ms-0.3",
   "learning_language_code": "en",
   "translation_language_code": "ms",
   "notes": "Complete 120-question draft pack: 96 EducationTile-original questions and 24 source-attributed reuse candidates (six each of Q/T/L/B). Quiz reuse source identities are unique across directional packs. All questions remain pending review; not approved or importable.",
@@ -3045,12 +3045,12 @@
     },
     {
       "question_id": "et-en-ms-quiz-q-003",
-      "revision": 1,
+      "revision": 2,
       "question_type": "Q",
       "difficulty": "intermediate",
       "topic": "Quiz source reuse",
       "answer_language_code": "en",
-      "prompt_learning": "Given the clear weather forecast, it is ___ that the outdoor concert will be canceled.",
+      "prompt_learning": "Given the clear weather forecast, it is ___ that the outdoor concert will be called off.",
       "prompt_translation": "Berdasarkan ramalan cuaca yang cerah, acara konsert luar itu ___ akan dibatalkan.",
       "explanation_learning": "“Highly unlikely” is the natural collocation meaning very improbable.",
       "explanation_translation": "“Highly unlikely” ialah kolokasi semula jadi yang bermaksud sangat tidak mungkin berlaku.",
