@@ -2174,7 +2174,7 @@
     "senses": [
       {
         "id": "u36.en.dictionary.podcast.sense.1",
-        "definitionMs": "Program audio atau video digital yang disediakan dalam talian, lazimnya meng分 episod.",
+        "definitionMs": "Program audio atau video digital yang disediakan dalam talian, lazimnya mengikut episod.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
         "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
