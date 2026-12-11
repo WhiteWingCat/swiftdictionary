@@ -1,3 +1,16 @@
+## 2026-12-11 — U3.6 Phase 4 rendered Daily Learning / Lessons translation UI regression added (LATEST)
+
+- Current application branch: `u3.6-phase2-english-dictionary`; exact head `4a73c5cafccb9b229f9afb375bba2362dc2dae01`.
+- Confirmed permanent English Lessons catalogue at 72/72 (24/24/24) and Daily Learning catalogue at 56 Topics / 50 Applications / 186 Discovery. Revision remains adaptive.
+- Previous exact-head CI #262 passed all focused Node validation, dictionary validators and the existing English browser suite. It verified all lesson translation fields and Daily Learning content translation objects/lazy-load support.
+- Identified a remaining verification gap: the previous browser suite did not fully assert visible Daily Learning cards and permanent lesson-library titles/summaries update when the translation selector changes.
+- Added two focused Playwright cases to `tests/browser/u2-9-0-english-expansion.spec.js` for rendered Daily Topic/Application cards and permanent English lesson cards across English → Chinese → Malay → English. Commit `4a73c5c`.
+- Exact-head CI run [#263](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48749171384) was triggered. Node validation group passed; Playwright setup passed; Chromium installation was still running at this checkpoint. The new rendered UI tests are **Not Run / pending**, not passed.
+- Machine-assisted Chinese/Malay translation drafts still need independent human language review. Browser verification of Daily Learning content rendering in all three languages is not yet complete until run #263 finishes.
+- No Staging preview, Supabase operation/migration/write, PR, main merge, Production deployment or hosting change. No session assignment, persistence, allowance or adaptive Revision behaviour was intentionally changed.
+- Next: inspect and resolve run #263; then continue approved Phase 4 Quiz expansion under the Phase 1 requirements (120 approved unique questions and at least three meaningful types per supported English translation pair, with difficulty balance and variant-fair answers). Later Phase 5–8 QA/release gates remain separate; do not present this checkpoint as release readiness.
+- Archive: `docs/conversation-archive/2026-12-11-u3-6-phase4-daily-learning-ui-regression-checkpoint.md`; index updated.
+
 ## 2026-12-11 — U3.6 Phase 4 English Daily Learning targets reached and CI green (LATEST)
 
 - English Daily Learning baseline plus tranches 01–04 now reaches the approved minimum catalogue counts: **56 Topics / 50 Applications / 186 Discovery**; Revision remains adaptive.
