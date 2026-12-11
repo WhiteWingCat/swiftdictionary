@@ -205,12 +205,19 @@ async function openEnglishLessonsForTranslationCheck(page) {
     const start = () => { observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); dismiss(); };
     if (document.documentElement) start(); else document.addEventListener("DOMContentLoaded",start,{once:true});
   });
-  await page.goto("/");
+  await page.route("**/supabase-config.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.SWIFT_SUPABASE_CONFIG = { url: "https://swift-test.supabase.co", anonKey: "mock-publishable-key" };'}));
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",route=>route.fulfill({status:200,contentType:"application/javascript",body:"window.supabase = { createClient: function(){ return { auth: { getSession: async function(){ return { data: { session: null }, error: null }; }, onAuthStateChange: function(){ return { data: { subscription: { unsubscribe: function(){} } } }; }, signOut: async function(){ return { error: null }; } } }; } };"}));
+  await page.route("https://*.supabase.co/**",route=>route.abort());
+  await page.goto("/?swiftMock=1");
+  await expect(page.locator("#swiftMockPanel")).toBeVisible({timeout:10000});
+  await page.locator("#swiftMockPanel").evaluate(panel=>{panel.style.pointerEvents="none";});
   await page.locator("#courseSelect").selectOption("en");
   await page.locator('[data-page="lessons"]').click();
   await expect(page.locator("#lessonsPage")).toBeVisible();
+  if(await page.locator("#learningIntroBackdrop").isVisible().catch(()=>false)) await page.locator("#learningIntroDismiss").click();
   await expect(page.locator("#dailyTab-daily_topic")).toBeAttached({timeout:15000});
   await page.locator("#lessonsPage").evaluate(node => node.classList.remove("learning-signed-out"));
+  await expect(page.locator("#lessonLibrary")).toBeVisible();
 }
 
 test("U3.6 Daily Learning cards refresh their rendered support language between English, Chinese and Malay", async ({page}) => {
