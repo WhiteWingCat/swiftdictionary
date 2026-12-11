@@ -21,6 +21,14 @@ const english = load([
   "data/english-lessons-u3-6-tranche-06.js"
 ]);
 const malay = load([
+  "data/languages/english-lessons.js",
+  "data/english-lessons-expansion.js",
+  "data/english-lessons-u3-6-tranche-01.js",
+  "data/english-lessons-u3-6-tranche-02.js",
+  "data/english-lessons-u3-6-tranche-03.js",
+  "data/english-lessons-u3-6-tranche-04.js",
+  "data/english-lessons-u3-6-tranche-05.js",
+  "data/english-lessons-u3-6-tranche-06.js",
   "data/languages/malay-lesson-translations.js",
   "data/languages/english-u3-6-lessons-ms-tranche-01.js",
   "data/languages/english-u3-6-lessons-ms-tranche-02.js",
