@@ -4145,3 +4145,13 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 
 - Exact-head English Quiz draft workflow [#48756661050](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661050) passed on `06e265e5989935ce19afbfa36ab4498a5750c8c3`: the U3.6 draft validator and all four focused Node tests passed. This verifies the 94-record English→English and 100-record English→Malay draft packs, including their current type counts and mapped lesson objectives.
 - Exact-head quiz-db-foundation run [#48756661263](https://github.com/WhiteWingCat/swiftdictionary/actions/runs/48756661263) was still running at the time of this note; do not infer its completion from the dedicated content workflow.
+
+
+## U3.6 Phase 5 — Final English Quiz expansion batch 04 (2026-12-11)
+
+- Added 34 new English→English and 34 new English→Malaysian Standard Malay questions (68 new records). Per pair: 19 knowledge and 15 word-definition questions, mapped to the 72-lesson English curriculum and distributed across Beginner, Intermediate and Advanced.
+- Final authoring pack totals: English→English **128** (68 knowledge, 60 word-definition); English→Malay **134** (72 knowledge, 56 word-definition, 6 Malay-answer records). Supported candidate inventory including the 63-question legacy fill-blank baseline is **191 per pair**. The six Malay-answer records remain excluded from runtime import until dedicated schema/RPC/session snapshot, answer-redaction, server-side scoring/review and UI support is implemented.
+- The final additions cover verb combinations, articles, countability, question forms, modals, imperatives, connectors, comparatives, prepositions, future forms, relative clauses, gerunds/infinitives, perfect tenses, question tags, modal deduction, subjunctive, clefting, parallelism, concession, participle clauses, ellipsis, nominalisation, academic stance and signposting.
+- The first exact-head validator identified a repeated research prompt and two repeated prompts in the Malay pack, then a punctuation-only duplicate distractor in the relative-clause question. These were corrected with context-specific prompts and semantically distinct options. Latest application branch head: `5dfd583f879e625c9720bdd135652315fc0a8b6f`.
+- Latest exact-head draft validation run **#48757717776** was still in progress at this note; the first run on the preceding head failed only because the relative-clause distractor differed from another option by punctuation alone. Await the corrected-head run before calling the final batch validated.
+- All U3.6 question additions remain draft pending educational and Malaysian Standard Malay language review. No SQL import, Staging or Production database change, PR, main merge or deployment was performed.
