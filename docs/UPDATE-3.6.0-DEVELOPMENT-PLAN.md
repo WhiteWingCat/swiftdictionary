@@ -237,7 +237,7 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Added 25 more English headwords in tranche 08, bringing the full catalogue to **1,516 unique headwords** (810 baseline + 506 legacy + 200 U3.6); **484 additional unique headwords** remain to reach 2,000+.
 - Tranche 08 has English definitions/examples, Simplified Chinese definitions/example translations and Malaysian Standard Malay headwords/definitions/two example translations. Draft/provenance status remains explicit.
 - Registered the new batch and separate Malay overlay in the manifest and lazy loader; package cache version is now `u3.6.0-phase2-p3`.
-- The latest U3.6 validator passed with 1,516 unique headwords, 200/200 Chinese and 200/200 Malay tranche translations, zero failures. All 9 Node regression tests passed. Four Playwright browser checks are pending the current run's completion.
+- The latest U3.6 validator passed with 1,516 unique headwords, 200/200 Chinese and 200/200 Malay tranche translations, zero failures. All 9 Node regression tests and all 4 English Dictionary Playwright browser checks passed in CI run `48708806573`.
 - An initial validation correctly caught duplicate candidates and malformed Malay mappings; all 21 duplicate words were replaced with unused headwords and the translation records corrected before this checkpoint.
 - No merge, PR, preview, Supabase migration, Staging/Production write or deployment.
 
