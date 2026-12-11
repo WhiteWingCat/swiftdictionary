@@ -49,6 +49,30 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
  for(const path of [
   "data/languages/english-dictionary.js",
   "data/english-expansion.js",
+  "data/english-expansion-u3-6-batch-01.js",
+  "data/english-expansion-u3-6-batch-02.js",
+  "data/english-expansion-u3-6-batch-03.js",
+  "data/english-expansion-u3-6-batch-04.js",
+  "data/english-expansion-u3-6-batch-05.js",
+  "data/english-expansion-u3-6-batch-06.js",
+  "data/english-expansion-u3-6-batch-07.js",
+  "data/english-expansion-u3-6-batch-08.js",
+  "data/english-expansion-u3-6-batch-09.js",
+  "data/english-expansion-u3-6-batch-10.js",
+  "data/english-expansion-u3-6-batch-11.js",
+  "data/english-expansion-u3-6-batch-12.js",
+  "data/english-expansion-u3-6-batch-13.js",
+  "data/english-expansion-u3-6-batch-14.js",
+  "data/english-expansion-u3-6-batch-15.js",
+  "data/languages/english-u3-6-malay-translations.js",
+  "data/languages/english-u3-6-malay-translations-08.js",
+  "data/languages/english-u3-6-malay-translations-09.js",
+  "data/languages/english-u3-6-malay-translations-10.js",
+  "data/languages/english-u3-6-malay-translations-11.js",
+  "data/languages/english-u3-6-malay-translations-12.js",
+  "data/languages/english-u3-6-malay-translations-13.js",
+  "data/languages/english-u3-6-malay-translations-14.js",
+  "data/languages/english-u3-6-malay-translations-15.js",
   "data/languages/chinese-dictionary.js",
   "data/chinese-characters.js",
   "data/chinese-flashcards.js",
@@ -62,9 +86,11 @@ test("Malay Flashcard coverage is measured across dictionary, phrase and sentenc
   "js/core/dictionary-translation-overlay.js"
  ]) load(path);
 
+ const englishBatches=Array.from({length:15},(_,index)=>context.window["SWIFT_ENGLISH_U36_BATCH_"+String(index+1).padStart(2,"0")]||[]);
  const english=[
   ...(context.window.SWIFT_ENGLISH_BASE_DICTIONARY||[]),
-  ...(context.window.SWIFT_ENGLISH_EXPANSION||[])
+  ...(context.window.SWIFT_ENGLISH_EXPANSION||[]),
+  ...englishBatches.flat()
  ].filter(word=>word&&word.course==="en"&&word.word&&word.definition);
  const chinese=[...new Map([
   ...(context.window.SWIFT_CHINESE_BASE_DICTIONARY||[]),
