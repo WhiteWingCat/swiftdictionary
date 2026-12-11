@@ -101,7 +101,11 @@
         "definitionMs": "Menghubungkan seseorang, sesuatu benda atau sesuatu idea dengan perkara lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Ramai orang mengaitkan warna biru dengan ketenangan.",
+          "Kajian itu mengaitkan senaman berkala dengan tidur yang lebih baik."
+        ]
       }
     ]
   },
@@ -176,7 +180,11 @@
         "definitionMs": "Berjanji atau memberikan komitmen terhadap sesuatu tindakan atau tanggungjawab.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Dia beriltizam untuk menyiapkan projek itu.",
+          "Syarikat itu memperuntukkan lebih banyak sumber untuk latihan kakitangan."
+        ]
       }
     ]
   },
@@ -221,7 +229,11 @@
         "definitionMs": "Menggunakan, memakan atau meminum sesuatu, atau menghabiskan sumber.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Peralatan ini menggunakan tenaga elektrik yang sangat sedikit.",
+          "Banyak keluarga mengambil sayur-sayuran segar setiap hari."
+        ]
       }
     ]
   },
@@ -266,7 +278,11 @@
         "definitionMs": "Menukar sesuatu kepada bentuk, kegunaan atau sistem yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Aplikasi itu boleh menukar fail kepada format yang berbeza.",
+          "Mereka menukar gudang lama itu menjadi sebuah studio."
+        ]
       }
     ]
   },
@@ -326,7 +342,11 @@
         "definitionMs": "Menerangkan maksud atau batas sesuatu dengan tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kamus itu mentakrifkan istilah tersebut dengan jelas.",
+          "Pasukan itu perlu menetapkan matlamatnya."
+        ]
       }
     ]
   },
@@ -356,7 +376,11 @@
         "definitionMs": "Menunjukkan dengan jelas cara sesuatu berfungsi atau membuktikan sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Eksperimen itu menunjukkan bagaimana haba mempengaruhi logam.",
+          "Sila tunjukkan teknik yang betul."
+        ]
       }
     ]
   },
@@ -386,7 +410,11 @@
         "definitionMs": "Menemui atau menyedari sesuatu yang sukar dilihat atau dikenal pasti.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Penderia itu boleh mengesan asap.",
+          "Doktor menggunakan ujian untuk mengesan keadaan itu lebih awal."
+        ]
       }
     ]
   },
@@ -416,7 +444,11 @@
         "definitionMs": "Memberikan atau menghantar sesuatu kepada orang atau tempat yang berlainan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Sukarelawan mengagihkan makanan kepada keluarga setempat.",
+          "Pihak sekolah akan mengedarkan borang itu esok."
+        ]
       }
     ]
   },
@@ -491,7 +523,11 @@
         "definitionMs": "Menubuhkan organisasi atau sistem, atau membuktikan bahawa sesuatu perkara benar.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Organisasi itu ditubuhkan pada tahun 2010.",
+          "Bukti itu membantu menentukan puncanya."
+        ]
       }
     ]
   },
@@ -506,7 +542,11 @@
         "definitionMs": "Membuat anggaran tentang jumlah, saiz, nilai atau tempoh tanpa mengetahui nilai tepatnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kami menganggarkan perjalanan itu akan mengambil masa dua jam.",
+          "Sila anggarkan jumlah kos."
+        ]
       }
     ]
   },
@@ -551,7 +591,11 @@
         "definitionMs": "Menjadi lebih besar daripada angka, had atau jangkaan tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kos akhir mungkin melebihi belanjawan asal.",
+          "Jangan melebihi had laju."
+        ]
       }
     ]
   },
@@ -566,7 +610,11 @@
         "definitionMs": "Menghalang seseorang atau sesuatu daripada dimasukkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Harga itu tidak termasuk caj penghantaran.",
+          "Peraturan melarang pelawat memasuki kawasan larangan."
+        ]
       }
     ]
   },
@@ -701,7 +749,11 @@
         "definitionMs": "Melaksanakan rancangan, keputusan atau sistem.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pihak sekolah akan melaksanakan jadual waktu baharu pada bulan hadapan.",
+          "Pasukan itu melaksanakan perubahan tersebut dengan teliti."
+        ]
       }
     ]
   },
@@ -746,7 +798,11 @@
         "definitionMs": "Pada peringkat permulaan sesuatu proses atau keadaan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pada mulanya, pasukan itu menggunakan kaedah yang mudah.",
+          "Projek itu pada awalnya menumpukan perhatian pada keperluan asas."
+        ]
       }
     ]
   },
@@ -821,7 +877,11 @@
         "definitionMs": "Menggabungkan beberapa bahagian supaya semuanya berfungsi sebagai satu keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kursus itu menggabungkan teori dengan kerja amali.",
+          "Sistem itu menyepadukan data daripada beberapa sumber."
+        ]
       }
     ]
   },
@@ -941,7 +1001,11 @@
         "definitionMs": "Memerhati atau memeriksa sesuatu proses atau keadaan dari semasa ke semasa.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kakitangan memantau kualiti udara sepanjang hari.",
+          "Aplikasi itu membantu pengguna memantau perbelanjaan mereka."
+        ]
       }
     ]
   },
@@ -1091,7 +1155,11 @@
         "definitionMs": "Berjaya menangani sesuatu masalah atau kesukaran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Dia berusaha keras untuk mengatasi ketakutannya.",
+          "Pasukan itu berjaya mengatasi beberapa masalah teknikal."
+        ]
       }
     ]
   },
@@ -1121,7 +1189,11 @@
         "definitionMs": "Menyedari, memahami atau menganggap sesuatu dengan cara tertentu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kanak-kanak mungkin melihat keadaan itu secara berbeza.",
+          "Dia menganggap komen itu sebagai kritikan."
+        ]
       }
     ]
   },
@@ -1166,7 +1238,11 @@
         "definitionMs": "Membenarkan seseorang melakukan sesuatu atau membenarkan sesuatu berlaku.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Peraturan itu tidak membenarkan makanan dari luar.",
+          "Pas ini membenarkan pemegangnya memasuki bangunan tersebut."
+        ]
       }
     ]
   },
@@ -1271,7 +1347,11 @@
         "definitionMs": "Mempunyai atau memiliki sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Atlet itu mempunyai kekuatan yang luar biasa.",
+          "Peranti itu mempunyai beberapa ciri yang berguna."
+        ]
       }
     ]
   },
@@ -1301,7 +1381,11 @@
         "definitionMs": "Dengan tepat dan jitu, termasuk dari segi butiran.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Laporan itu menyatakan dengan tepat perkara yang telah berubah.",
+          "Sila ikuti arahan tersebut dengan tepat."
+        ]
       }
     ]
   },
@@ -1361,7 +1445,11 @@
         "definitionMs": "Sebelum masa atau peristiwa yang sedang dibincangkan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Bangunan itu pernah digunakan sebagai perpustakaan.",
+          "Dia pernah bekerja dalam bidang pendidikan."
+        ]
       }
     ]
   },
@@ -1421,7 +1509,11 @@
         "definitionMs": "Meneruskan sesuatu atau bergerak ke peringkat seterusnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Selepas rehat, kita akan meneruskan topik seterusnya.",
+          "Projek itu tidak dapat diteruskan tanpa kelulusan."
+        ]
       }
     ]
   },
@@ -1601,7 +1693,11 @@
         "definitionMs": "Mempunyai atau memperoleh kemahiran atau syarat yang diperlukan untuk sesuatu perkara.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Dia berharap dapat melayakkan diri ke pusingan akhir.",
+          "Sijil ini mungkin melayakkan anda untuk jawatan tersebut."
+        ]
       }
     ]
   },
@@ -1796,7 +1892,11 @@
         "definitionMs": "Mengubah sistem atau organisasi untuk memperbaik keadaannya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Kerajaan merancang untuk mereformasi sistem pendidikan.",
+          "Organisasi itu memperbaik proses pengambilan pekerjanya."
+        ]
       }
     ]
   },
@@ -1811,7 +1911,11 @@
         "definitionMs": "Mengawal aktiviti atau proses melalui peraturan atau undang-undang.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Agensi itu mengawal selia keselamatan makanan.",
+          "Peraturan ini mengawal cara data disimpan."
+        ]
       }
     ]
   },
@@ -1841,7 +1945,11 @@
         "definitionMs": "Menjadikan idea, struktur atau perasaan lebih kukuh.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Guru itu menggunakan contoh untuk mengukuhkan pelajaran.",
+          "Jambatan itu diperkukuh untuk meningkatkan keselamatan."
+        ]
       }
     ]
   },
@@ -1946,7 +2054,11 @@
         "definitionMs": "Menjadikan sesuatu aktif, sah atau baharu semula.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Anda boleh memperbaharui keahlian perpustakaan dalam talian.",
+          "Mereka memutuskan untuk memperbaharui kontrak itu."
+        ]
       }
     ]
   },
@@ -2291,7 +2403,11 @@
         "definitionMs": "Berusaha mencari atau mendapatkan sesuatu.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Pasukan itu akan mendapatkan nasihat daripada pakar.",
+          "Ramai graduan mencari peluang di luar negara."
+        ]
       }
     ]
   },
@@ -2381,7 +2497,11 @@
         "definitionMs": "Menjadikan sesuatu lebih mudah difahami atau dilakukan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Panduan itu memudahkan proses yang rumit.",
+          "Kita harus memudahkan arahan tersebut."
+        ]
       }
     ]
   },
@@ -2426,7 +2546,11 @@
         "definitionMs": "Pada tahap tertentu, tetapi tidak sepenuhnya.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Tugasan itu agak lebih sukar daripada yang dijangkakan.",
+          "Reka bentuk baharu itu agak lebih mudah digunakan."
+        ]
       }
     ]
   },
@@ -2456,7 +2580,11 @@
         "definitionMs": "Menyatakan atau menerangkan sesuatu dengan jelas dan tepat.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Sila nyatakan tarikh pilihan anda.",
+          "Kontrak itu menetapkan syarat penghantaran."
+        ]
       }
     ]
   },
@@ -2786,7 +2914,11 @@
         "definitionMs": "Menghantar atau memindahkan maklumat atau isyarat dari satu tempat ke tempat lain.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Peranti itu boleh menghantar data secara wayarles.",
+          "Nyamuk boleh menyebarkan penyakit tertentu."
+        ]
       }
     ]
   },
@@ -2846,7 +2978,11 @@
         "definitionMs": "Mengalami atau melalui sesuatu proses, perubahan atau rawatan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Bangunan itu akan menjalani kerja pembaikan besar.",
+          "Semua pemohon mesti menjalani pemeriksaan keselamatan."
+        ]
       }
     ]
   },
@@ -2861,7 +2997,11 @@
         "definitionMs": "Bersetuju untuk melakukan atau memulakan tugas, tanggungjawab atau projek.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Syarikat itu akan menjalankan semakan terhadap dasar-dasarnya.",
+          "Dia bersetuju untuk melaksanakan tugasan tambahan itu."
+        ]
       }
     ]
   },
@@ -2906,7 +3046,11 @@
         "definitionMs": "Menggabungkan orang atau perkara supaya menjadi satu kumpulan atau keseluruhan.",
         "translationStatus": "machine_assisted_draft",
         "sourceLanguage": "en",
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending.",
+        "examplesMs": [
+          "Cadangan itu bertujuan menyatukan kedua-dua jabatan.",
+          "Pemimpin itu berusaha menyatukan masyarakat."
+        ]
       }
     ]
   },
