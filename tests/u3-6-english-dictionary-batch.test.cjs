@@ -101,7 +101,7 @@ test("final tranche 15 examples use the English, Chinese and Malay headwords in 
     const primaryMs = window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word].headwordMs.split(/[;]/)[0];
     assert.ok(item.examples.every(example => example.includes(item.word)), item.word + " English examples");
     assert.ok(item.examplesZh.every(example => example.includes(primaryZh)), item.word + " Chinese examples");
-    assert.ok(item.examplesMs.every(example => example.includes(primaryMs)), item.word + " Malay examples");
+    assert.ok(window.SWIFT_DICTIONARY_MS_TRANSLATIONS.languages.en[item.word].senses[0].examplesMs.every(example => example.includes(primaryMs)), item.word + " Malay examples");
   }
 });
 
