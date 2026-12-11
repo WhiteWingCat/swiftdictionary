@@ -3928,3 +3928,11 @@ A staging review found incomplete pinyin on some Chinese Dictionary examples. Ro
 - Feature branch only: u3.6-phase2-english-dictionary. No PR, staging preview, Supabase operation, Production deployment, merge or main change.
 - The earlier 157-item candidate inventory was based on the 1,741-entry baseline; eight candidates overlap with tranche 11 and must be excluded from the next tranche. The remaining candidate pool is 149 unique words before any further duplicate/sense audit. Target remains 2,000+.
 - See [tranche 11 implementation and QA archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-11-implementation.md).
+
+
+### Tranche 11 regression closeout — GitHub Actions run #121 (2026-12-11)
+
+- Current corrected feature-branch head: d2c118287f1f05857bd35bfc182061f0d7f6f52a.
+- GitHub Actions run #121 passed both dictionary validators, all 10 Node tests across the three dictionary test files, and all 4 Chromium browser regression tests.
+- The earlier failing run #120 exposed two issues in sequence: a CJK example left in the Malay translation for accuracy, then a stale test expectation of 1,741 translated entries. Both were corrected. The corrected audit found no CJK in tranche 11 Malay fields and no Latin text in its Chinese examples.
+- Tranche 11 is regression-verified. Staging preview and device acceptance are still pending; no PR, database operation, migration, merge or deployment.
