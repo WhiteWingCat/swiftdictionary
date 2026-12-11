@@ -311,3 +311,5 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 
 - The 157-word editorial inventory was compared against the 1,850-entry catalogue after tranche 11. Eight overlapping terms were excluded; **149 unique candidate headwords remain**. The next tranche should use this deduplicated pool, maintain a batch size above 100 where quality permits, and include full English/Chinese/Malaysian Standard Malay records with IPA and translated examples.
 - Current runtime total: 1,850; at least 151 additional unique entries are needed to exceed the 2,000 target.
+
+- Created the dedicated tranche 12 queue at data/english-expansion-u3-6-candidates-12.json on the feature branch: 149 unique candidates, with eight terms overlapping tranche 11 excluded. This is an editorial queue only and does not change the runtime count.
