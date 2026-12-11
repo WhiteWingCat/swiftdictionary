@@ -6,12 +6,12 @@ The owner explicitly corrected an unnecessary new phase branch. SwiftDictionary 
 
 ## Content implemented
 
-Added eight permanent English Lessons with stable IDs:
-- Beginner (4): adjectives/adverbs; comparative and superlative forms; prepositions of time and place; future forms (will, going to, present continuous).
+Added twelve permanent English Lessons with stable IDs:
+- Beginner (8): adjectives/adverbs; comparative and superlative forms; prepositions of time and place; future forms; frequency adverbs; can/could; imperatives and instructions; basic connectors.
 - Intermediate (2): defining/non-defining relative clauses; gerund and infinitive verb patterns.
 - Advanced (2): paraphrasing and synthesis; argument and evidence.
 
-Current catalogue: **28/72** (Beginner 12, Intermediate 8, Advanced 8), from the 20-record reconciled baseline.
+Current catalogue: **32/72** (Beginner 16, Intermediate 8, Advanced 8), from the 20-record reconciled baseline. Forty further records remain to reach the 24/24/24 target.
 
 Each new lesson has English teaching content, at least five practice questions, common errors and examples. Each has paired Simplified Chinese and Malaysian Standard Malay translations for all displayed content fields, including practice prompts and option text. The source answer index remains authoritative. These are machine-assisted drafts; independent language review remains pending.
 
@@ -19,7 +19,7 @@ Each new lesson has English teaching content, at least five practice questions, 
 
 - Added `data/english-lessons-u3-6-tranche-01.js` and `data/english-lessons-u3-6-tranche-02.js`.
 - Added Malay support assets `data/languages/english-u3-6-lessons-ms-tranche-01.js` and `data/languages/english-u3-6-lessons-ms-tranche-02.js`.
-- Updated `js/core/content-loader.js` to lazy-load both tranches and both Malay support assets, with refreshed English content version.
+- Updated `js/core/content-loader.js` to lazy-load all three tranches and both Malay support assets, with refreshed English content version.
 - Updated `content/languages/en/manifest.json` to register both tranches and the 28-lesson catalogue count.
 - Added `tests/u3-6-english-lessons-tranche-01.test.mjs` for unique IDs, per-level counts, full zh/ms body and practice coverage, answer-index bounds, and en→en self-translation bypass.
 - A frozen-object extension issue was found during source review and corrected: Malay tranche files now safely replace the frozen translation root with an extended frozen `en` map.
