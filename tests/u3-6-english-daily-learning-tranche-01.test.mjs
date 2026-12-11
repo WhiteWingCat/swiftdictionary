@@ -21,14 +21,14 @@ test("U3.6 English Daily Learning tranche 01 appends unique translated content",
     assert.ok(item.title && item.titleZh && item.titleMs && item.body && item.bodyZh && item.bodyMs && item.exampleZh && item.exampleMs);
   }
   for(const item of en.applications.slice(1)){
-    assert.ok(item.questions.length>=2);
+    assert.ok(item.title && item.titleZh && item.titleMs && item.questions.length>=2);
     for(const q of item.questions){
       assert.ok(Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length);
       assert.ok(q.qZh && q.qMs && q.explanationZh && q.explanationMs);
     }
   }
   for(const item of en.discovery.slice(1)){
-    assert.ok(item.definition && item.definitionZh && item.definitionMs);
+    assert.ok(item.definition && item.definitionZh && item.definitionMs && item.partZh && item.partMs);
     assert.ok(item.body && item.bodyZh && item.bodyMs);
     assert.ok(item.examples.length>=2 && item.exampleZh && item.exampleMs && item.tip && item.tipZh && item.tipMs);
   }
