@@ -1,4 +1,15 @@
-## 2026-12-10 — U3.6 Phase 2 implementation checkpoint (LATEST)
+## 2026-12-11 — U3.6 Phase 2 English Dictionary tranche 08 checkpoint (LATEST)
+
+- Continued implementation on `u3.6-phase2-english-dictionary`; no merge, PR opening, preview, Staging operation, Production change, Supabase migration or database write was performed.
+- Added tranche 08 with 25 English headwords, each carrying an English definition and two examples, Simplified Chinese definition and two example translations, and Malaysian Standard Malay headword, definition and two example translations. All provenance remains AI-assisted draft/review pending; no native-speaker review is claimed.
+- The catalogue now contains **1,516 unique English headwords**: 810 baseline + 506 legacy expansion + 200 U3.6 tranche entries. **484 additional unique headwords** remain to reach the 2,000+ target.
+- Registered tranche 08 and its separate Malay overlay in the language manifest and lazy content loader. Advanced English package cache version to `u3.6.0-phase2-p3`; updated the HTML loader cache-buster and regression coverage.
+- The first tranche-08 validation identified 21 duplicate candidate headwords and incomplete Malay example mappings. Those records were replaced/corrected before the current checkpoint. The latest validator reported 1,516 unique headwords, 200/200 Chinese translations, 200/200 Malay translations and zero validator failures. The latest Node regression run passed all 9 tests. The 4-test Playwright browser regression is still running/pending confirmation.
+- The legacy validator continues to report its historical 1,316-word scope (810 baseline + 506 legacy expansion); use the U3.6 validator for the full 1,516-word catalogue.
+- Phase 2 remains active. Outstanding work includes the remaining 484 unique headwords, broader retained-catalogue example translation audit, complete Both/British/American preference UI and regional audit, Lessons/Daily Learning/Quiz/Games expansion, performance/mobile acceptance and later staging gates.
+- Requirements and recovery: [Phase 1 requirements](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md), [Phase 2 development plan/checkpoint](UPDATE-3.6.0-DEVELOPMENT-PLAN.md), [latest Phase 2 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-08.md).
+
+## 2026-12-10 — U3.6 Phase 2 implementation checkpoint (superseded 2026-12-11)
 
 - The owner explicitly approved the complete Phase 1 requirements on 2026-12-10 and authorized Phase 2. Phase 1 status is now APPROVED; Phase 2 is in progress.
 - Application work is isolated on `u3.6-phase2-english-dictionary`, based on main `301997e3d8ee9efa7c27f57a975c6e68663d0035`. Checkpoint commit: `74d17beda7285001f3e97b83bed307e0668c0ca1`.
@@ -13,7 +24,7 @@
 - Legacy retained-catalogue example translation completeness, full UK/US preference UI, whole-catalogue regional audit, performance benchmarking and mobile acceptance remain outstanding. Phase 2 is not complete; 509 unique headwords remain to the Dictionary target.
 - Requirements and recovery: [Phase 1 requirements](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md), [Phase 2 development plan/checkpoint](UPDATE-3.6.0-DEVELOPMENT-PLAN.md), [Phase 2 archive](conversation-archive/2026-12-10-u3-6-phase2-dictionary-foundation.md).
 
-## 2026-12-10 — U3.6 Phase 1 proposal COMPLETE; awaiting owner approval (LATEST)
+## 2026-12-10 — U3.6 Phase 1 requirements APPROVED (historical proposal record)
 
 - Read MDR Section 2 standing rules in full, the U3.6 plan, Phase 0 audit and latest U3.6 scope/target archives before planning.
 - Completed the detailed requirements, curriculum outline, language/translation contract, British/American variant model, content quality/provenance policy, performance/privacy safeguards and acceptance checklist in [U3.6 Phase 1 requirements](UPDATE-3.6.0-PHASE-1-REQUIREMENTS.md).
@@ -23,7 +34,7 @@
 - Recommended Quiz quality floor: 120 approved unique questions per pair and at least three meaningful types per pair, with viable difficulty/session pools. EducationTile retains its existing 240 approved questions per pair as the floor; further additions require an evidenced gap. Flashcard mode eligibility must be measured after unique-cue/four-choice filtering; Malay Sentence Recall retains its reviewed-example gate (43 reviewed examples at Phase 0 source level).
 - Proposed English variety preference: Both (default), British English, American English; awaiting owner decision. Variant metadata must cover linked spellings, dialect-labelled IPA/usage/examples and fair answer acceptance without duplicate quota padding.
 - Documentation-only Phase 1. No application branch/code/content generation, Supabase/Staging/Production write or migration, preview, hosting change, merge or deployment occurred. Application baseline remains main 301997e3d8ee9efa7c27f57a975c6e68663d0035.
-- Phase 1 status: COMPLETE / AWAITING OWNER APPROVAL. Do not begin Phase 2 until the owner explicitly approves or revises the detailed proposal.
+- Phase 1 status at proposal closeout: COMPLETE; owner approval was subsequently recorded on 2026-12-10 and Phase 2 was authorized. Do not begin Phase 2 until the owner explicitly approves or revises the detailed proposal.
 - Archive: [U3.6 Phase 1 requirements proposal](conversation-archive/2026-12-10-u3-6-phase-1-requirements.md).
 
 ## 2026-12-10 — U3.6 Phase 0 CLOSED; Phase 1 planning authorized (LATEST)
