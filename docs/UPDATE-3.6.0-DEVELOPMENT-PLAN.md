@@ -286,3 +286,14 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - Added a separate 157-word editorial candidate inventory on the feature branch, spanning everyday communication, work/society, learning/ideas, places/travel, nature/science, and technology/media. Candidates are not runtime records and do not change the verified dictionary count.
 - The next tranche must author complete English/Chinese/Malay records and pass the existing uniqueness, translation, loader, provenance, Node and browser gates before updating the count. Current verified runtime total remains 1,741; 259 are needed to reach 2,000.
 - See [tranche 11 candidate inventory archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-11-candidate-inventory.md).
+
+
+## 2026-12-11 — tranche 11 runtime implementation and corrective QA
+
+- Added 109 unique English headwords (tranche 11) with IPA, English definitions/examples, Simplified Chinese definitions/examples, categories and provenance.
+- Added 109 Malaysian Standard Malay overlays. A post-write audit caught that the first draft had English definitions and Chinese examples in Malay fields; corrected all 109 Malay definitions and both examples before counting the batch as complete. Added IPA for all 109 and removed Latin-script headwords from the Chinese example translations.
+- Updated manifest and runtime loader to u3.6.0-phase2-p8, count 1,850, tranche 11 asset registration and cache busting. Updated validator and Node regression tests to cover tranche 11.
+- Static verification: baseline 810 + legacy 506 + tranche totals 534 = **1,850**; 1,850/1,850 unique; no duplicates; 109/109 new Malay definitions and example pairs; no CJK characters in tranche 11 Malay fields; no Latin text in tranche 11 Chinese examples.
+- GitHub Actions/Chromium run on the corrected current head is not yet confirmed. No PR, preview, database operation, migration, merge or deployment.
+- Next: run current-head CI/browser regression, then continue with the 149 still-unique candidates from the 157-word tranche 11 inventory after excluding eight overlaps. At least 151 further unique entries are needed to exceed 2,000.
+- See [tranche 11 implementation archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-11-implementation.md).
