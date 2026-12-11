@@ -1,457 +1,6 @@
 /* SwiftDictionary U3.6 Phase 2 — English Dictionary tranche 08. AI-assisted original drafts; review pending. */
 window.SWIFT_ENGLISH_U36_BATCH_08 = [
   {
-    "id": "u36.en.dictionary.adapt",
-    "word": "adapt",
-    "part": "verb",
-    "phonetic": "/əˈdæpt/",
-    "definition": "To change something or yourself to suit a new situation.",
-    "definitionZh": "适应；调整",
-    "examples": [
-      "Children adapt quickly to new routines.",
-      "The team adapted its plan after receiving feedback."
-    ],
-    "examplesZh": [
-      "孩子们很快适应了新的日常安排。",
-      "团队收到反馈后调整了计划。"
-    ],
-    "tip": "Often used with “to” when describing a new situation.",
-    "course": "en",
-    "categories": [
-      "Actions"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.advice",
-    "word": "advice",
-    "part": "noun",
-    "phonetic": "/ədˈvaɪs/",
-    "definition": "An opinion or suggestion about what someone should do.",
-    "definitionZh": "建议；忠告",
-    "examples": [
-      "My teacher gave me useful advice.",
-      "You should ask for professional advice before making a decision."
-    ],
-    "examplesZh": [
-      "老师给了我有用的建议。",
-      "作出决定前，你应该寻求专业意见。"
-    ],
-    "tip": "Uncountable noun: say “some advice” or “a piece of advice”.",
-    "course": "en",
-    "categories": [
-      "Education & Communication"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.afford",
-    "word": "afford",
-    "part": "verb",
-    "phonetic": "/əˈfɔːrd/",
-    "definition": "To have enough money, time, or resources to do or buy something.",
-    "definitionZh": "负担得起；抽得出时间",
-    "examples": [
-      "We cannot afford a larger apartment right now.",
-      "Can you afford to spend another hour on this task?"
-    ],
-    "examplesZh": [
-      "我们目前负担不起更大的公寓。",
-      "你能再花一个小时处理这项任务吗？"
-    ],
-    "tip": "Commonly used with “can” or “cannot”.",
-    "course": "en",
-    "categories": [
-      "Everyday Terms"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.analyze",
-    "word": "analyze",
-    "part": "verb",
-    "phonetic": "/ˈæn.ə.laɪz/",
-    "definition": "To examine information or something carefully in order to understand it.",
-    "definitionZh": "分析",
-    "examples": [
-      "The students analyzed the results of the experiment.",
-      "We need to analyze the data before drawing a conclusion."
-    ],
-    "examplesZh": [
-      "学生们分析了实验结果。",
-      "我们需要先分析数据，再得出结论。"
-    ],
-    "tip": "British spelling: analyse.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.approach",
-    "word": "approach",
-    "part": "noun",
-    "phonetic": "/əˈproʊtʃ/",
-    "definition": "A way of dealing with a task, problem, or situation.",
-    "definitionZh": "方法；途径",
-    "examples": [
-      "We need a different approach to this problem.",
-      "Her calm approach helped the group work together."
-    ],
-    "examplesZh": [
-      "我们需要用不同的方法处理这个问题。",
-      "她沉着的处事方式帮助团队合作。"
-    ],
-    "tip": "As a verb, it can mean to move closer to something.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.arrange",
-    "word": "arrange",
-    "part": "verb",
-    "phonetic": "/əˈreɪndʒ/",
-    "definition": "To put things in a particular order or make plans for something.",
-    "definitionZh": "安排；整理",
-    "examples": [
-      "Please arrange the books by subject.",
-      "I arranged a meeting with the project team."
-    ],
-    "examplesZh": [
-      "请按主题整理这些书。",
-      "我安排了一场与项目团队的会议。"
-    ],
-    "tip": "Common patterns: arrange something and arrange for something.",
-    "course": "en",
-    "categories": [
-      "Actions"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.assume",
-    "word": "assume",
-    "part": "verb",
-    "phonetic": "/əˈsuːm/",
-    "definition": "To believe something is true without having proof.",
-    "definitionZh": "假设；认为",
-    "examples": [
-      "Do not assume that everyone understands the instructions.",
-      "I assumed the shop was closed because the lights were off."
-    ],
-    "examplesZh": [
-      "不要以为每个人都理解这些说明。",
-      "我以为商店关门了，因为灯都关着。"
-    ],
-    "tip": "Often followed by a clause beginning with “that”.",
-    "course": "en",
-    "categories": [
-      "Thinking & Communication"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.aware",
-    "word": "aware",
-    "part": "adjective",
-    "phonetic": "/əˈwer/",
-    "definition": "Knowing or understanding that something exists or is happening.",
-    "definitionZh": "意识到；知道",
-    "examples": [
-      "Are you aware of the changes to the schedule?",
-      "She became aware of the noise outside."
-    ],
-    "examplesZh": [
-      "你知道日程安排有所改变吗？",
-      "她注意到了外面的噪音。"
-    ],
-    "tip": "Common pattern: aware of something.",
-    "course": "en",
-    "categories": [
-      "Thinking & Communication"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.benefit",
-    "word": "benefit",
-    "part": "noun",
-    "phonetic": "/ˈben.ə.fɪt/",
-    "definition": "An advantage or helpful result that something provides.",
-    "definitionZh": "益处；好处",
-    "examples": [
-      "Regular reading has many benefits.",
-      "One benefit of the course is its flexible schedule."
-    ],
-    "examplesZh": [
-      "定期阅读有许多好处。",
-      "这门课程的一个优点是时间安排灵活。"
-    ],
-    "tip": "Can also be used as a verb meaning to help.",
-    "course": "en",
-    "categories": [
-      "Everyday Terms"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.challenge",
-    "word": "challenge",
-    "part": "noun",
-    "phonetic": "/ˈtʃæl.ɪndʒ/",
-    "definition": "A difficult task or situation that requires effort and skill.",
-    "definitionZh": "挑战；难题",
-    "examples": [
-      "Learning a new language can be a challenge.",
-      "The team accepted the challenge of improving the service."
-    ],
-    "examplesZh": [
-      "学习一门新语言可能是一项挑战。",
-      "团队接受了改善服务的挑战。"
-    ],
-    "tip": "As a verb, it can mean to question or test someone.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.compare",
-    "word": "compare",
-    "part": "verb",
-    "phonetic": "/kəmˈper/",
-    "definition": "To examine two or more things to notice their similarities and differences.",
-    "definitionZh": "比较；对比",
-    "examples": [
-      "Compare the two designs before choosing one.",
-      "The report compares prices from several suppliers."
-    ],
-    "examplesZh": [
-      "选择之前先比较这两种设计。",
-      "报告比较了几家供应商的价格。"
-    ],
-    "tip": "Use “compare A with B” for a direct comparison.",
-    "course": "en",
-    "categories": [
-      "Thinking & Communication"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
     "id": "u36.en.dictionary.conclude",
     "word": "conclude",
     "part": "verb",
@@ -470,47 +19,6 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     "course": "en",
     "categories": [
       "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.consider",
-    "word": "consider",
-    "part": "verb",
-    "phonetic": "/kənˈsɪd.ər/",
-    "definition": "To think carefully about something before making a decision.",
-    "definitionZh": "考虑；斟酌",
-    "examples": [
-      "Please consider all the options before replying.",
-      "We are considering a change to the timetable."
-    ],
-    "examplesZh": [
-      "回复之前请仔细考虑所有选项。",
-      "我们正在考虑调整时间表。"
-    ],
-    "tip": "Common pattern: consider doing something.",
-    "course": "en",
-    "categories": [
-      "Thinking & Communication"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
@@ -616,211 +124,6 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     }
   },
   {
-    "id": "u36.en.dictionary.create",
-    "word": "create",
-    "part": "verb",
-    "phonetic": "/kriˈeɪt/",
-    "definition": "To make something new or cause something to exist.",
-    "definitionZh": "创造；创建",
-    "examples": [
-      "The designer created a simple logo for the project.",
-      "We created a shared folder for the team."
-    ],
-    "examplesZh": [
-      "设计师为这个项目设计了一个简洁的标志。",
-      "我们为团队创建了一个共享文件夹。"
-    ],
-    "tip": "Related noun: creation; person: creator.",
-    "course": "en",
-    "categories": [
-      "Actions"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.decide",
-    "word": "decide",
-    "part": "verb",
-    "phonetic": "/dɪˈsaɪd/",
-    "definition": "To choose something after thinking about different possibilities.",
-    "definitionZh": "决定；选择",
-    "examples": [
-      "We need to decide which topic to study first.",
-      "She decided to apply for the position."
-    ],
-    "examplesZh": [
-      "我们需要决定先学习哪个主题。",
-      "她决定申请这个职位。"
-    ],
-    "tip": "Common patterns: decide to do something; decide on something.",
-    "course": "en",
-    "categories": [
-      "Thinking & Communication"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.develop",
-    "word": "develop",
-    "part": "verb",
-    "phonetic": "/dɪˈvel.əp/",
-    "definition": "To grow, change, or make something become more advanced.",
-    "definitionZh": "发展；培养",
-    "examples": [
-      "The company plans to develop a new learning tool.",
-      "Children develop language skills through practice."
-    ],
-    "examplesZh": [
-      "公司计划开发一种新的学习工具。",
-      "孩子们通过练习培养语言能力。"
-    ],
-    "tip": "Can describe gradual growth or deliberate creation.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.effective",
-    "word": "effective",
-    "part": "adjective",
-    "phonetic": "/ɪˈfek.tɪv/",
-    "definition": "Producing the result that is wanted or intended.",
-    "definitionZh": "有效的",
-    "examples": [
-      "A clear study plan can be very effective.",
-      "The new system is effective at reducing delays."
-    ],
-    "examplesZh": [
-      "清晰的学习计划可以非常有效。",
-      "新系统在减少延误方面很有效。"
-    ],
-    "tip": "Do not confuse with “efficient”, which focuses on using resources well.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.environment",
-    "word": "environment",
-    "part": "noun",
-    "phonetic": "/ɪnˈvaɪ.rən.mənt/",
-    "definition": "The natural world or the conditions in which a person, animal, or thing exists.",
-    "definitionZh": "环境；周围条件",
-    "examples": [
-      "Plastic waste can harm the marine environment.",
-      "A quiet environment helps me concentrate."
-    ],
-    "examplesZh": [
-      "塑料垃圾会危害海洋环境。",
-      "安静的环境有助于我集中注意力。"
-    ],
-    "tip": "Can refer to natural surroundings or a working/study setting.",
-    "course": "en",
-    "categories": [
-      "Nature & Environment"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
     "id": "u36.en.dictionary.evaluate",
     "word": "evaluate",
     "part": "verb",
@@ -862,103 +165,21 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     }
   },
   {
-    "id": "u36.en.dictionary.evidence",
-    "word": "evidence",
-    "part": "noun",
-    "phonetic": "/ˈev.ɪ.dəns/",
-    "definition": "Facts or information that show whether something is true.",
-    "definitionZh": "证据；根据",
-    "examples": [
-      "There is strong evidence that the method works.",
-      "The report provides evidence for the team's conclusion."
-    ],
-    "examplesZh": [
-      "有充分证据表明这种方法有效。",
-      "报告为团队的结论提供了证据。"
-    ],
-    "tip": "Usually uncountable: “a piece of evidence”.",
-    "course": "en",
-    "categories": [
-      "Education & Work"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.experience",
-    "word": "experience",
-    "part": "noun",
-    "phonetic": "/ɪkˈspɪr.i.əns/",
-    "definition": "Knowledge or skill gained by doing or seeing things over time.",
-    "definitionZh": "经验；经历",
-    "examples": [
-      "She has experience in graphic design.",
-      "Travelling can be a valuable learning experience."
-    ],
-    "examplesZh": [
-      "她拥有平面设计方面的经验。",
-      "旅行可以成为宝贵的学习经历。"
-    ],
-    "tip": "Can be countable for an event and uncountable for general knowledge.",
-    "course": "en",
-    "categories": [
-      "Everyday Terms"
-    ],
-    "sourceMetadata": {
-      "sourceKind": "swift-dictionary-original",
-      "authoringMethod": "ai-assisted",
-      "reviewStatus": "draft",
-      "revision": 1,
-      "sourceReference": "U3.6 Phase 2 tranche 08",
-      "reviewerId": null
-    },
-    "translationMetadata": {
-      "zh": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
-      },
-      "ms": {
-        "status": "machine_assisted_draft",
-        "reviewerId": null,
-        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
-      }
-    }
-  },
-  {
-    "id": "u36.en.dictionary.improve",
-    "word": "improve",
+    "id": "u36.en.dictionary.accomplish",
+    "word": "accomplish",
     "part": "verb",
-    "phonetic": "/ɪmˈpruːv/",
-    "definition": "To make something better or become better.",
-    "definitionZh": "改善；提高",
+    "phonetic": "/əˈkɑːm.plɪʃ/",
+    "definition": "To succeed in doing or completing something.",
+    "definitionZh": "完成；实现",
     "examples": [
-      "Daily practice can improve your pronunciation.",
-      "The team is working to improve the website's speed."
+      "She accomplished her goal through steady practice.",
+      "The team accomplished more than expected this month."
     ],
     "examplesZh": [
-      "每天练习可以改善你的发音。",
-      "团队正在努力提高速度。"
+      "她通过持续练习实现了自己的目标。",
+      "团队本月完成的工作超出了预期。"
     ],
-    "tip": "Often used with “improve on” when making something better than before.",
+    "tip": "Often used with a task, goal, or result.",
     "course": "en",
     "categories": [
       "Actions"
@@ -985,24 +206,803 @@ window.SWIFT_ENGLISH_U36_BATCH_08 = [
     }
   },
   {
-    "id": "u36.en.dictionary.require",
-    "word": "require",
+    "id": "u36.en.dictionary.acquire",
+    "word": "acquire",
     "part": "verb",
-    "phonetic": "/rɪˈkwaɪr/",
-    "definition": "To need something or make it necessary for someone to do something.",
-    "definitionZh": "需要；要求",
+    "phonetic": "/əˈkwaɪr/",
+    "definition": "To gain or obtain something, such as knowledge, a skill, or an object.",
+    "definitionZh": "获得；取得",
     "examples": [
-      "This task requires careful attention.",
-      "Some courses require students to complete a project."
+      "You can acquire new skills through regular practice.",
+      "The library acquired several books on design."
     ],
     "examplesZh": [
-      "这项任务需要仔细处理。",
-      "有些课程要求学生完成一个项目。"
+      "你可以通过定期练习获得新技能。",
+      "图书馆添置了几本设计类书籍。"
     ],
-    "tip": "Formal alternative to “need” in many contexts.",
+    "tip": "Formal alternative to “get” in many contexts.",
     "course": "en",
     "categories": [
-      "Education & Work"
+      "memperoleh; mendapatkan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.additional",
+    "word": "additional",
+    "part": "adjective",
+    "phonetic": "/əˈdɪʃ.ən.əl/",
+    "definition": "Extra or more than what is usual, expected, or already available.",
+    "definitionZh": "额外的；附加的",
+    "examples": [
+      "Please provide additional information if necessary.",
+      "The project needs additional time to finish."
+    ],
+    "examplesZh": [
+      "如有需要，请提供额外信息。",
+      "这个项目需要更多时间才能完成。"
+    ],
+    "tip": "Often used before a noun.",
+    "course": "en",
+    "categories": [
+      "tambahan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.affect",
+    "word": "affect",
+    "part": "verb",
+    "phonetic": "/əˈfekt/",
+    "definition": "To cause a change in or have an influence on someone or something.",
+    "definitionZh": "影响",
+    "examples": [
+      "Lack of sleep can affect your concentration.",
+      "The weather may affect our travel plans."
+    ],
+    "examplesZh": [
+      "睡眠不足会影响你的注意力。",
+      "天气可能会影响我们的旅行计划。"
+    ],
+    "tip": "Usually a verb; compare with the noun “effect”.",
+    "course": "en",
+    "categories": [
+      "menjejaskan; mempengaruhi"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.annual",
+    "word": "annual",
+    "part": "adjective",
+    "phonetic": "/ˈæn.ju.əl/",
+    "definition": "Happening once every year or relating to a year.",
+    "definitionZh": "每年的；年度的",
+    "examples": [
+      "The school holds an annual sports day.",
+      "We review the budget during the annual meeting."
+    ],
+    "examplesZh": [
+      "学校每年都会举办运动会。",
+      "我们在年度会议上审查预算。"
+    ],
+    "tip": "Related noun: annually (adverb) and annual report.",
+    "course": "en",
+    "categories": [
+      "tahunan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.anticipate",
+    "word": "anticipate",
+    "part": "verb",
+    "phonetic": "/ænˈtɪs.ə.peɪt/",
+    "definition": "To expect something to happen and prepare for it.",
+    "definitionZh": "预料；预期",
+    "examples": [
+      "We anticipate a busy week after the launch.",
+      "The team anticipated possible delays."
+    ],
+    "examplesZh": [
+      "我们预计发布后会迎来忙碌的一周。",
+      "团队预料到可能出现延误。"
+    ],
+    "tip": "Often followed by a noun or an -ing form.",
+    "course": "en",
+    "categories": [
+      "menjangka; menjangkakan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.apparent",
+    "word": "apparent",
+    "part": "adjective",
+    "phonetic": "/əˈper.ənt/",
+    "definition": "Easy to see or understand; seeming to be true.",
+    "definitionZh": "明显的；表面上的",
+    "examples": [
+      "It became apparent that the instructions were unclear.",
+      "The apparent solution did not fix the problem."
+    ],
+    "examplesZh": [
+      "很明显，说明并不清楚。",
+      "表面上的解决方案并没有解决问题。"
+    ],
+    "tip": "“Apparently” is the related adverb.",
+    "course": "en",
+    "categories": [
+      "jelas; ketara"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.appropriate",
+    "word": "appropriate",
+    "part": "adjective",
+    "phonetic": "/əˈproʊ.pri.ət/",
+    "definition": "Suitable or right for a particular person, purpose, or situation.",
+    "definitionZh": "合适的；恰当的",
+    "examples": [
+      "Choose appropriate clothing for the interview.",
+      "This example is appropriate for beginner learners."
+    ],
+    "examplesZh": [
+      "选择适合面试的服装。",
+      "这个例子适合初学者。"
+    ],
+    "tip": "Often followed by “for” or “to”.",
+    "course": "en",
+    "categories": [
+      "sesuai; wajar"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.approximate",
+    "word": "approximate",
+    "part": "adjective",
+    "phonetic": "/əˈprɑːk.sə.mət/",
+    "definition": "Close to the actual amount, number, or value, but not exact.",
+    "definitionZh": "大约的；近似的",
+    "examples": [
+      "The approximate cost is two hundred ringgit.",
+      "Please give an approximate arrival time."
+    ],
+    "examplesZh": [
+      "大约费用是两百令吉。",
+      "请提供预计抵达时间。"
+    ],
+    "tip": "As a verb, it means to come close to a value.",
+    "course": "en",
+    "categories": [
+      "anggaran; hampir tepat"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.assess",
+    "word": "assess",
+    "part": "verb",
+    "phonetic": "/əˈses/",
+    "definition": "To make a judgement about the quality, value, or importance of something.",
+    "definitionZh": "评估；评价",
+    "examples": [
+      "The teacher assessed the students' speaking skills.",
+      "We need to assess the risks before proceeding."
+    ],
+    "examplesZh": [
+      "老师评估了学生的口语能力。",
+      "继续之前，我们需要评估风险。"
+    ],
+    "tip": "Related noun: assessment.",
+    "course": "en",
+    "categories": [
+      "menilai; mentaksir"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.assist",
+    "word": "assist",
+    "part": "verb",
+    "phonetic": "/əˈsɪst/",
+    "definition": "To help someone do something or make a task easier.",
+    "definitionZh": "协助；帮助",
+    "examples": [
+      "A staff member will assist you with registration.",
+      "The guide assisted the visitors during the tour."
+    ],
+    "examplesZh": [
+      "工作人员会协助你办理登记。",
+      "导游在参观期间帮助了游客。"
+    ],
+    "tip": "More formal than “help”; often followed by “with” or “in”.",
+    "course": "en",
+    "categories": [
+      "membantu; memberikan bantuan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.attitude",
+    "word": "attitude",
+    "part": "noun",
+    "phonetic": "/ˈæt̬.ə.tuːd/",
+    "definition": "A way of thinking or feeling about someone or something.",
+    "definitionZh": "态度；看法",
+    "examples": [
+      "A positive attitude can make learning easier.",
+      "His attitude towards feedback has improved."
+    ],
+    "examplesZh": [
+      "积极的态度能让学习变得更容易。",
+      "他对反馈的态度有所改善。"
+    ],
+    "tip": "Common pattern: attitude towards something.",
+    "course": "en",
+    "categories": [
+      "sikap; pendirian"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.behaviour",
+    "word": "behaviour",
+    "part": "noun",
+    "phonetic": "/bɪˈheɪ.vjər/",
+    "definition": "The way a person, animal, or group acts.",
+    "definitionZh": "行为；举止",
+    "examples": [
+      "The teacher discussed respectful behaviour in class.",
+      "The study examines changes in consumer behaviour."
+    ],
+    "examplesZh": [
+      "老师在课堂上讨论了尊重他人的行为。",
+      "这项研究探讨消费者行为的变化。"
+    ],
+    "tip": "US spelling: behavior.",
+    "course": "en",
+    "categories": [
+      "tingkah laku; perilaku"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.capacity",
+    "word": "capacity",
+    "part": "noun",
+    "phonetic": "/kəˈpæs.ə.t̬i/",
+    "definition": "The ability to do something or the maximum amount something can hold.",
+    "definitionZh": "能力；容量",
+    "examples": [
+      "The room has a capacity of fifty people.",
+      "She has the capacity to learn complex skills."
+    ],
+    "examplesZh": [
+      "这个房间最多可容纳五十人。",
+      "她有能力学习复杂的技能。"
+    ],
+    "tip": "Can refer to ability or physical space.",
+    "course": "en",
+    "categories": [
+      "keupayaan; kapasiti"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.circumstance",
+    "word": "circumstance",
+    "part": "noun",
+    "phonetic": "/ˈsɝː.kəm.stæns/",
+    "definition": "A fact or condition that affects a situation or someone's life.",
+    "definitionZh": "情况；环境",
+    "examples": [
+      "Under the circumstances, we decided to postpone the event.",
+      "The decision depends on your personal circumstances."
+    ],
+    "examplesZh": [
+      "考虑到当时的情况，我们决定推迟活动。",
+      "这个决定取决于你的个人情况。"
+    ],
+    "tip": "Often used in the plural: circumstances.",
+    "course": "en",
+    "categories": [
+      "keadaan; situasi"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.complex",
+    "word": "complex",
+    "part": "adjective",
+    "phonetic": "/ˈkɑːm.pleks/",
+    "definition": "Having many connected parts and therefore being difficult to understand or deal with.",
+    "definitionZh": "复杂的",
+    "examples": [
+      "The instructions describe a complex process.",
+      "It is a complex issue with no simple answer."
+    ],
+    "examplesZh": [
+      "说明描述了一个复杂的过程。",
+      "这是一个没有简单答案的复杂问题。"
+    ],
+    "tip": "The noun “complexity” refers to the state of being complex.",
+    "course": "en",
+    "categories": [
+      "rumit; kompleks"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.construct",
+    "word": "construct",
+    "part": "verb",
+    "phonetic": "/kənˈstrʌkt/",
+    "definition": "To build or create something, often by putting parts together.",
+    "definitionZh": "建造；构建",
+    "examples": [
+      "Workers will construct a new footbridge.",
+      "The students constructed a model of the solar system."
+    ],
+    "examplesZh": [
+      "工人将建造一座新的人行桥。",
+      "学生们制作了一个太阳系模型。"
+    ],
+    "tip": "Related noun: construction.",
+    "course": "en",
+    "categories": [
+      "membina; membangunkan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.consequence",
+    "word": "consequence",
+    "part": "noun",
+    "phonetic": "/ˈkɑːn.sə.kwens/",
+    "definition": "A result or effect of an action or situation.",
+    "definitionZh": "后果；结果",
+    "examples": [
+      "Every decision has a consequence.",
+      "The delay was a consequence of heavy rain."
+    ],
+    "examplesZh": [
+      "每个决定都会带来结果。",
+      "延误是大雨造成的后果。"
+    ],
+    "tip": "Often used in the phrase “as a consequence”.",
+    "course": "en",
+    "categories": [
+      "akibat; kesan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.considerable",
+    "word": "considerable",
+    "part": "adjective",
+    "phonetic": "/kənˈsɪd.ər.ə.bəl/",
+    "definition": "Large in amount, size, or importance.",
+    "definitionZh": "相当大的；可观的",
+    "examples": [
+      "The project requires considerable effort.",
+      "There has been considerable progress this year."
+    ],
+    "examplesZh": [
+      "这个项目需要付出相当大的努力。",
+      "今年已经取得了显著进展。"
+    ],
+    "tip": "Often used before an uncountable noun.",
+    "course": "en",
+    "categories": [
+      "besar; ketara"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.coordinate",
+    "word": "coordinate",
+    "part": "verb",
+    "phonetic": "/koʊˈɔːr.dən.eɪt/",
+    "definition": "To organize people or activities so that they work well together.",
+    "definitionZh": "协调；统筹",
+    "examples": [
+      "She coordinates the work of three departments.",
+      "We need to coordinate our schedules."
+    ],
+    "examplesZh": [
+      "她负责协调三个部门的工作。",
+      "我们需要协调彼此的日程。"
+    ],
+    "tip": "Related noun: coordination.",
+    "course": "en",
+    "categories": [
+      "menyelaras; menyelaraskan"
+    ],
+    "sourceMetadata": {
+      "sourceKind": "swift-dictionary-original",
+      "authoringMethod": "ai-assisted",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "sourceReference": "U3.6 Phase 2 tranche 08",
+      "reviewerId": null
+    },
+    "translationMetadata": {
+      "zh": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Simplified Chinese translation draft; independent review pending."
+      },
+      "ms": {
+        "status": "machine_assisted_draft",
+        "reviewerId": null,
+        "provenance": "AI-assisted Malaysian Standard Malay translation draft; language review pending."
+      }
+    }
+  },
+  {
+    "id": "u36.en.dictionary.credible",
+    "word": "credible",
+    "part": "adjective",
+    "phonetic": "/ˈkred.ə.bəl/",
+    "definition": "Able to be believed because it seems reasonable or trustworthy.",
+    "definitionZh": "可信的；可靠的",
+    "examples": [
+      "Use credible sources when researching a topic.",
+      "The witness gave a credible explanation."
+    ],
+    "examplesZh": [
+      "研究主题时应使用可靠的资料来源。",
+      "证人给出了可信的解释。"
+    ],
+    "tip": "Related noun: credibility.",
+    "course": "en",
+    "categories": [
+      "boleh dipercayai; sahih"
     ],
     "sourceMetadata": {
       "sourceKind": "swift-dictionary-original",
