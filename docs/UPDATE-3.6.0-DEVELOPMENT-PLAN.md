@@ -242,3 +242,17 @@ The proposal must operationalize the owner's targets: 2,000+ unique English head
 - No merge, PR, preview, Supabase migration, Staging/Production write or deployment.
 
 **Phase 2 remains in progress.** Continue toward 2,000+ unique headwords and complete the wider retained-catalogue translation, UK/US preference, and quality audits before moving to later phases.
+
+
+## 2026-12-11 tranche 10 checkpoint — larger-batch implementation
+
+- Owner reaffirmed the previously agreed batch target of approximately **200 headwords per batch**, provided quality is maintained and no low-quality padding is used.
+- Added 200 unique English headwords in tranche 10, each with pronunciation, English definition/examples, Simplified Chinese definition/examples, category and AI-assisted provenance metadata.
+- Added exact 200/200 Malaysian Standard Malay headword, definition and two-example mappings. English-placeholder Malay definitions and missing example arrays were corrected before integration; unsuitable verb/adverb examples were rewritten.
+- Catalogue reaches **1,741 unique headwords** (810 baseline + 506 legacy + 425 U3.6). **259** additional unique headwords remain to reach 2,000+.
+- English package version advanced to `u3.6.0-phase2-p5`; tranche 10 English and Malay assets are lazy-loaded; HTML loader cache-buster updated.
+- Static checks passed for 200 unique tranche entries, full-catalogue duplicate-free count, required English/Chinese fields, exact Malay overlay mapping, Malay definitions/examples, zero CJK leakage and lazy-loader wiring.
+- Node/Playwright/CI, real browser/mobile checks, performance benchmark and retained-catalogue translation audit are **Not Run**. No PR or preview was used to trigger CI. New translations remain AI-assisted drafts pending independent language review.
+- No PR, preview, Staging/Production Supabase operation, migration, database write, merge or deployment occurred. Continue Phase 2 with the remaining 259 entries and the other approved audit/feature work.
+- See [tranche 10 archive](conversation-archive/2026-12-11-u3-6-phase2-tranche-10.md).
+
