@@ -299,8 +299,8 @@
       "difficulty": "advanced",
       "topic": "British and American English spelling",
       "answer_language_code": "en",
-      "prompt_learning": "Complete the common British -ise spelling: o＿g＿n＿s＿tion (the act of arranging something).",
-      "explanation_learning": "“Organisation” is a common British form; “organization” is the usual American form. The -ize spelling also occurs in some British styles.",
+      "prompt_learning": "Complete the British English spelling: o＿g＿n＿s＿tion (the act of arranging something).",
+      "explanation_learning": "“Organisation” is the common British form; “organization” is the usual American form. The -ize spelling also occurs in some British styles.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
       "source_revision": null,
@@ -315,7 +315,7 @@
         "american_form": "organization",
         "both_variants_accepted": false
       },
-      "prompt_translation": "Lengkapkan ejaan lazim British dengan akhiran -ise: o＿g＿n＿s＿tion (perbuatan menyusun sesuatu).",
+      "prompt_translation": "Lengkapkan ejaan bahasa Inggeris British: o＿g＿n＿s＿tion (perbuatan menyusun sesuatu).",
       "explanation_translation": "“Organisation” ialah bentuk British yang lazim; “organization” ialah bentuk yang lazim dalam bahasa Inggeris Amerika. Ejaan -ize juga digunakan dalam sesetengah gaya penulisan British.",
       "accepted_answers": [
         "organisation"
@@ -328,7 +328,7 @@
       "difficulty": "beginner",
       "topic": "British and American English spelling",
       "answer_language_code": "en",
-      "prompt_learning": "In standard English, the word for a hue may be spelled {{blank}}.",
+      "prompt_learning": "My favourite {{blank}} is blue.",
       "explanation_learning": "Both answers are correct: “colour” is British English and “color” is American English.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
@@ -344,7 +344,7 @@
         "american_form": "color",
         "both_variants_accepted": true
       },
-      "prompt_translation": "Dalam bahasa Inggeris standard, perkataan bagi sesuatu warna boleh dieja sebagai {{blank}}.",
+      "prompt_translation": "Warna {{blank}} kegemaran saya ialah biru.",
       "explanation_translation": "Kedua-dua jawapan betul: “colour” digunakan dalam bahasa Inggeris British dan “color” dalam bahasa Inggeris Amerika.",
       "accepted_answers": [
         "colour",
@@ -358,7 +358,7 @@
       "difficulty": "intermediate",
       "topic": "British and American English spelling",
       "answer_language_code": "en",
-      "prompt_learning": "In American English, a car with a flat {{blank}} needs a replacement.",
+      "prompt_learning": "In American English, the car needs a new {{blank}}.",
       "explanation_learning": "American English spells this word “tire”; British English usually spells it “tyre”.",
       "source_kind": "educationtile_original",
       "source_question_id": null,
@@ -374,7 +374,7 @@
         "american_form": "tire",
         "both_variants_accepted": false
       },
-      "prompt_translation": "Dalam bahasa Inggeris Amerika, kereta yang mempunyai {{blank}} pancit memerlukan tayar gantian.",
+      "prompt_translation": "Dalam bahasa Inggeris Amerika, kereta itu memerlukan {{blank}} yang baharu.",
       "explanation_translation": "Bahasa Inggeris Amerika mengeja perkataan ini sebagai “tire”; bahasa Inggeris British biasanya menggunakan ejaan “tyre”.",
       "accepted_answers": [
         "tire"
